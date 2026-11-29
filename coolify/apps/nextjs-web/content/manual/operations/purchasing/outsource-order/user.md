@@ -33,6 +33,15 @@ screenshots: [outsource-order-list-01, outsource-order-list-02, outsource-order-
 
 外注をこの一覧に載せるには、[指示書](/manual/ja/operations/production/work-order/user)の工程で実施場所に「**外注**」を選び、外注先の会社を指定します。外注先の会社は[取引先マスタ](/manual/ja/operations/masters/business-partner/user)で登録します。
 
+どこで何を入れるかを図にすると、次のとおりです。
+
+```mermaid
+flowchart TD
+  wo["指示書の工程で<br/>実施場所に「外注」を選び、<br/>外注先を指定する"] --> list["外注依頼の一覧に出る<br/>（このアプリ・見るだけ）"]
+  list -->|"行をクリック"| step["工程の作業画面の<br/>「外注日程」に日付を入れる"]
+  step -.->|"保存すると日付が反映"| list
+```
+
 閲覧には外注依頼の権限が必要です。画面が開かないときは社内の担当者にご確認ください。
 
 ## 画面の見かた
@@ -41,6 +50,7 @@ screenshots: [outsource-order-list-01, outsource-order-list-02, outsource-order-
 
 ![外注依頼の一覧画面](../../../assets/screenshots/outsource-order-list-01.png)
 
+- **依頼番号** … `OUT-` で始まる番号です。工程に「依頼日」を入れた時点で、システムが自動で付けます。依頼日がまだの行は「—」と表示されます。
 - **指示書番号** … 青い数字です。クリックすると[指示書](/manual/ja/operations/production/work-order/user)の画面が開きます。
 - **製品** … その加工でつくっている製品の名前です。
 - **工程名** … お願いしている加工の名前です（センタレス研磨など）。
@@ -48,7 +58,9 @@ screenshots: [outsource-order-list-01, outsource-order-list-02, outsource-order-
 - **依頼日 / 入荷予定日 / 入荷日** … 出した日・戻る予定の日・実際に戻った日です。まだの日付は「—」と表示されます。
 - **状態** … 灰色は「未着手」、青は「進行中」、緑は「完了」、赤は「キャンセル」です。
 
-上の検索欄に指示書番号・製品・工程・外注先を入れると、探している行を絞り込めます。右の「**外注先**」と「**状態**」でも絞り込めます。
+上の検索欄に依頼番号・指示書番号・製品・工程・外注先を入れると、探している行を絞り込めます。右の「**外注先**」と「**状態**」でも絞り込めます。
+
+2 社以上の法人の書類を扱う人には、番号の横に法人コードの小さなバッジ（例 `TSP`）が出ます（[発行会社のバッジ](/manual/ja/operations/masters/own-company/user#company-badge)）。
 
 ![状態で絞り込んだ外注依頼の一覧](../../../assets/screenshots/outsource-order-list-02.png)
 
@@ -75,7 +87,7 @@ screenshots: [outsource-order-list-01, outsource-order-list-02, outsource-order-
 
 ![工程の作業画面の「外注日程」](../../../assets/screenshots/outsource-order-step-01.png)
 
-保存すると、外注依頼の一覧にもその日付が反映されます。
+保存すると、外注依頼の一覧にもその日付が反映されます。はじめて依頼日を入れたときは、一覧の「**依頼番号**」に番号が付きます。
 
 ## 入力項目
 
@@ -86,8 +98,8 @@ screenshots: [outsource-order-list-01, outsource-order-list-02, outsource-order-
 | 絞り込み | 何が変わるか |
 |----------|-------------|
 | [外注先](#field-supplier) | どの会社に出した分を見るか |
-| [状態](#field-status) | 依頼中・入荷済みなどで絞る |
-| [検索](#field-search) | 指示書番号・製品・工程・外注先で探す |
+| [状態](#field-status) | 工程の進み具合（未着手・進行中・完了・キャンセル）で絞る |
+| [検索](#field-search) | 依頼番号・指示書番号・製品・工程・外注先で探す |
 
 ### 外注先 [#field-supplier]
 
@@ -95,11 +107,11 @@ screenshots: [outsource-order-list-01, outsource-order-list-02, outsource-order-
 
 ### 状態 [#field-status]
 
-依頼中・入荷済みといった状態で絞り込みます。**入荷予定日を過ぎているのに入荷していない分**を探すときに使ってください。
+その工程の進み具合（未着手・進行中・完了・キャンセル）で絞り込みます。**入荷予定日を過ぎているのに戻っていない分**を探すときは、状態を「進行中」などに絞り、「入荷予定日」の列で並べ替えて、「入荷日」が「—」の行を確認してください。
 
 ### 検索 [#field-search]
 
-指示書番号・製品・工程・外注先で探せます。行をクリックすると、その工程を持つ指示書へ移動します。
+依頼番号・指示書番号・製品・工程・外注先で探せます。行をクリックすると、その工程の作業画面へ移動します（指示書番号の青い数字をクリックすると、指示書の画面が開きます）。
 
 ## よくある質問・困ったとき
 

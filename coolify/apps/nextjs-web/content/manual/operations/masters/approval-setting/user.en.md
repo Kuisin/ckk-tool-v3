@@ -11,6 +11,9 @@ You line up the approval steps a document must pass before it can be confirmed, 
 
 - Set an **approval flow** per document (which group approves at which step).
 - Choose per step whether **any one person** is enough, or **everyone** must approve.
+- Turn **approval on or off** per document type.
+- Change the steps depending on the document's contents, such as the amount (**conditional flows**).
+- Add approval steps only when a value was not carried over from the previous document (**custom value approval**).
 - Make **groups** of people who approve.
 - Add and remove **members** in a group — permanent members, or members **for a set period**.
 - When the person in charge is away on a business trip or on holiday, register a **stand-in** (a person who approves instead) for a set period.
@@ -35,35 +38,42 @@ You line up the approval steps a document must pass before it can be confirmed, 
 
 ## How the screen is laid out
 
-Opening the app shows two tabs.
+Opening the app shows three tabs.
 
 - **Approval flows** … the approval steps per document (the tab that opens first).
+- **Custom value approval** … approval steps added only when a value was not carried over from the previous document.
 - **Approval groups** … the list of groups of people who can approve.
 
 ## Setting an approval flow
 
-The **Approval flows** tab lists the six targets that can go through approval.
+The 「**承認フロー**」 (Approval flows) tab shows one card for each type of document that can go through approval.
 
 > 📷 A screenshot of this screen will be added at the next capture run.
 
-- The six are **Order acknowledgement**, **Work order**, **Material purchase order**, **Purchase request**, **Workflow change** and **Order acknowledgement cancellation**.
+- There are 15 types: **Order acceptance**, **Work order**, **Material purchase order**, **Purchase request**, **Workflow change**, **Order acceptance cancellation request**, **Internal documents**, **Design request**, **Delivery order**, **Stock-take**, **Invoice**, **Invoice payment**, **Drawing version**, **Work order close-out** and **Machining program change**. Some of them go through approval only in particular situations.
   - **Workflow change** … approval for adding, editing or removing step branches on an approved / in-progress work order.
-  - **Order acknowledgement cancellation** … approval for cancelling a confirmed order acknowledgement as a whole (there is no per-line cancellation).
-- Each card lists its steps as "1 First approval · Plant manager · Any one person".
-- A document with no approval flow is shown with a red border and the note that **no approval can be requested for it**. In that state the request button will not take you anywhere, so be sure to set one up.
-  - **Workflow change** and **Order acknowledgement cancellation** are exceptions: with no steps configured they are **applied immediately without approval** (so sites that do not run approvals are not blocked). Configure at least one step if you want them approved.
-- Each card also shows the **permission needed to approve** it — being able to **view or edit** that document (for example, an order acknowledgement needs read/edit rights for "Order acceptance"). There is no approve-action permission: **who can approve is decided solely by the approval groups on this screen**, and someone who cannot open the document cannot approve even when they are in the group.
+  - **Order acceptance cancellation request** … approval for cancelling a confirmed order acceptance as a whole (there is no per-line cancellation).
+  - **Delivery order** … approval only when shipping more or fewer than ordered (a quantity variance). A shipment of exactly the ordered quantity does not go through approval.
+  - **Invoice** … approval only when issuing an invoice with extra charges added from the charge items master.
+  - **Invoice payment** … approval for marking an invoice as paid.
+  - **Work order close-out** … approval for stopping a work order in progress and returning the parts in the flow to stock as WIP.
+  - **Machining program change** … approval for adding, editing, versioning, deleting or retiring the machining programs of a drawing version ([drawings](/manual/en/operations/production/design-file/user)).
+- **Price lists** and **forms** are not on this tab. Price lists are set in the 「**独自値の追加承認**」 (custom value approval) tab (see [custom value approval](#custom-value-approval)). Approval for a form is set per form, on the [forms](/manual/en/operations/general/forms/user) screen.
+- Each card lists its steps as "1 First approval Plant manager · Any one person". A card with conditional flows shows 「**条件付き N 本**」 (N conditional flows).
+- A document with no steps, which therefore cannot request approval, gets a red line on the left of its card and the note 「**未設定 — この書類は承認依頼を出せません**」 (not set — approval cannot be requested for this document). In that state the request button will not take you anywhere, so set up steps or turn off 「承認を使う」 (use approval) (see [Documents that do not use approval](#approval-policy)).
+- A card for a document that proceeds without approval shows 「**承認なし**」 (no approval). Workflow change, order acceptance cancellation request, delivery order, stock-take, invoice, invoice payment, drawing version, work order close-out and machining program change start with no steps, so they are **applied immediately without approval** (so sites that do not run approvals are not blocked). Set up steps if you want them approved.
+- Each card also shows the **permission needed to approve** it — being able to **view or edit** that document (for example, an order acceptance needs read/edit rights for "Order acceptance"). There is no approve-action permission: **who can approve is decided solely by the approval groups on this screen**, and someone who cannot open the document cannot approve even when they are in the group.
 - Every step carries a badge for the people who can approve it right now.
   - **N can approve** (green) … everyone in the step has the permission.
   - **N of N without permission** (red) … those people are turned away when they press Approve. Hover the badge to see their names.
   - **No members** (red) … nobody can approve that step at the moment, so a request would stall there.
-  - **N can approve (N limited)** (yellow) … they have the permission, but only for their own plants, so documents outside that range cannot be approved by them.
-- A card with any of these problems is bordered in red, the same as an unconfigured one.
+  - **N can approve (N limited)** (yellow) … they have the permission, but only for their own sites, so documents outside that range cannot be approved by them.
+- A card with any of these problems also gets the red line on the left (except cards whose 「承認を使う」 is off).
 
 To set it up, press **Edit** on the card (**Set up** when it is empty).
 
 1. Press **Add step** to add one approval step.
-2. Enter a **Name** for the step (for example First approval, Department approval).
+2. Enter the step's name in 「**名称（日本語）**」 (name in Japanese) (for example First approval, Department approval). It starts filled in as 「第N承認」 (Nth approval).
 3. Choose the **Approval group** that approves that step.
 4. Choose **Any one person** or **Everyone**.
    - **Any one person** … the step passes as soon as one person in the group approves.
@@ -71,6 +81,8 @@ To set it up, press **Edit** on the card (**Set up** when it is empty).
 5. To change the order, swap steps with the **↑** and **↓** buttons. The step numbers are renumbered for you.
 6. Remove a step you do not need with the **bin** button.
 7. Press **Save**.
+
+You cannot save with no steps at all (「**承認ステップを 1 段以上設定してください**」, set at least one approval step, appears). To stop approval, turn off 「承認を使う」 (use approval) instead of removing the steps. Choosing a disabled group, or a group with nobody who can approve right now, shows 「**第 N 段の承認グループは無効、または今承認できるメンバーがいません**」 (the approval group of step N is disabled or has no member who can approve now) and the flow is not saved.
 
 Once a group is chosen, the same badge and the member names appear below it as **people who can approve this step** — so you can check before saving that the group you picked really can approve.
 
@@ -81,7 +93,35 @@ The edit page for **Workflow change** has, besides the steps, an **Apply mode** 
 - **Pre-approval (applied after approval)** … the change is held until the approval finishes, and is reflected in the steps only once the final approval is given (this is the initial setting).
 - **Post-approval (applied immediately)** … the change is reflected in the steps first, and then the approval goes round. Choose this when you do not want to keep the floor waiting. However, **even when it is sent back, the steps are not put back automatically**. A red warning appears on the work order screen and stays until you deal with it — fixing the steps by hand if needed — and mark it as checked.
 
+As a diagram, the two modes differ like this:
+
+```mermaid
+flowchart TD
+  chg["A workflow change is submitted"] --> mode{"Apply mode"}
+  mode -->|"Pre-approval"| hold["The change is held"]
+  hold -->|"Final approval is given"| app1["Reflected in the steps"]
+  mode -->|"Post-approval"| app2["Reflected in the steps first"]
+  app2 --> appr["The approval goes round"]
+  appr -.->|"Sent back"| warn["The steps are not put back automatically<br/>Red warning on the work order<br/>stays until marked as checked"]
+```
+
 > ⚠️ **Changing the settings does not affect documents that are already in approval.** A document in progress runs to the end with the settings as they were when the approval was requested. Changes apply to approval requests made from now on.
+
+## Turning approval off for a document type (the 「承認を使う」 switch) [#approval-policy]
+
+Each card on the 「承認フロー」 (approval flow) tab has a 「**承認を使う**」 (use approval) switch. You can choose, per document type, whether it goes through approval.
+
+| Switch | Has steps | Has no steps |
+|--------|-----------|--------------|
+| On | Approved through the steps in order | **Approval cannot be requested** (the card turns red) |
+| Off | Proceeds without approval (steps are kept but not used) | Proceeds without approval |
+
+- **When it is off**, pressing 「**承認依頼**」 (request approval) on that document puts it straight into the same state as after approval (approved, etc.). Whatever normally happens on approval — reserving stock, notifying the next step — still happens. The history records 「**承認なし（承認設定で OFF）**」 (no approval — turned off in approval settings).
+- The steps are not deleted. If you turn it back on, the remaining steps are used as they are.
+- A document type whose switch has never been touched **behaves as before** (the card says 「**まだ設定していません（いまの動きを表示しています）**」, not set yet — showing the current behaviour). Until now, some types could not request approval without steps (order acceptance, work order, purchase request, material purchase order, design request, internal documents) and others passed through without approval when there were no steps (delivery quantity variance, invoice, invoice payment, drawing versions, process flow changes, order acceptance cancellation, stock-take, work order close-out, machining program change). Once the switch is changed, the table above applies.
+- Only people who can edit master data can move the switch. Each change is recorded in the activity log.
+
+> ⚠️ A document already part-way through approval is not stopped by changing the switch. It finishes with the approval it was requested under.
 
 ## Splitting the flow by document content (conditional flows)
 
@@ -92,17 +132,41 @@ Set this up in the "**条件付きフロー**" (conditional flows) section of th
 - A rule = **conditions** (matched when all of them hold) + **its own approval steps**.
 - At the moment an approval request is submitted, rules are evaluated **top to bottom** and the **first matching rule's** steps are used. Documents that match no rule proceed with the **default flow** configured above.
 - The available condition fields depend on the document type.
-  - **Order acknowledgement** … total amount / delivery method / assigned plant
+  - **Order acceptance** … total amount / delivery method / assigned site
   - **Work order** … type (made-to-order / from stock) / planned quantity
   - **Material purchase order** … total amount
   - **Purchase request** … line count
   - **Workflow change** … the work order's type / the work order's planned quantity
-  - **Order acknowledgement cancellation** … the acknowledgement's total amount / the acknowledgement's delivery method
+  - **Work order close-out** … the work order's type / the work order's planned quantity
+  - **Order acceptance cancellation request** … the order acceptance's total amount / the order acceptance's delivery method
+  - **Design request** … trigger / request kind / priority
+  - **Delivery order** … total shipped quantity / ship-from site
+  - **Stock-take** … site / number of differences
+  - **Invoice** / **Invoice payment** … total amount
+  - **Internal documents** / **Drawing version** / **Machining program change** … no fields can be used as conditions
 - Use "**条件付きフローを追加**" to add a rule with its name, conditions and steps. A rule with **no conditions matches every document** (rules below it and the default flow are never reached — mind the order).
 - Use **↑ ↓** to change the evaluation order and the switch to enable / disable a rule.
 - Conditional flows **replace** the default flow; they do not create an approval gate on their own. A document type with no default flow cannot submit approval requests even if rules exist — always configure the default flow too.
 
+As a diagram, this is how the flow to use is picked:
+
+```mermaid
+flowchart TD
+  req["An approval request is submitted"] --> ev{"Conditional flows are<br/>checked from the top"}
+  ev -->|"The first one that matches"| rule["Goes through that rule's<br/>own approval steps"]
+  ev -->|"None matches"| def["Goes through the default flow"]
+```
+
 > ⚠️ As with the default flow, **changes take effect from the next approval request**. Documents already in approval are unaffected.
+
+## Adding approval only for custom values (custom value approval) [#custom-value-approval]
+
+This adds approval steps **at the end** only when a document has **values not carried over from the previous document** (custom values). It is set **separately** from the regular approval flow, per document. The 「**独自値の追加承認**」 (custom value approval) tab of the approval settings shows cards for price lists and order acceptances; press 「**設定**」 (Set up) — or 「**編集**」 (Edit) once set — on a card to build the steps. Steps are built the same way as in an approval flow.
+
+- **Price list** … a base unit price not taken from a price estimate, a base unit price different from the estimate, or a manually set tier price (custom) counts as a custom value. Price lists have no regular approval flow, so they go through these steps only when they have custom values. Saving submits the approval request automatically, and **until it is approved the price list is not used to price quotes or order acceptances**.
+- **Order acceptance** … line unit prices that are not from the price list (overridden, differing from the price list, no price list, or no quantity tier) count as custom values. If even one line has one, these steps are added **after** the regular flow (or the matching conditional flow) when the approval request is submitted.
+
+With no steps there is no additional approval (as before). Here too, **changes take effect from the next approval request**.
 
 ## Making a group
 
@@ -110,8 +174,9 @@ Open the **Approval groups** tab and press **New** at the top right.
 
 ![Approval group list screen](../../../assets/screenshots/master-approval-setting-list-01.png)
 
-1. Enter the group's name in the Japanese field of **Name** (for example Plant manager, Manufacturing manager). English can be left empty.
-2. Press **Save**.
+1. Enter the group's name in 「**名称（日本語）**」 (name in Japanese) (for example Plant manager, Manufacturing manager). English and Chinese names can be entered from the 「**多言語**」 (Translations) button beside it. They can be left empty.
+2. Leave 「**有効**」 (enabled) on.
+3. Press **Save**.
 
 ![Approval group creation form](../../../assets/screenshots/master-approval-setting-new-01.png)
 
@@ -141,11 +206,11 @@ The member table shows **Name / Username / Term / State / Approval permission**.
 - **Ended** … fixed term, and the end has passed. Can no longer approve.
 - **Disabled** … stopped by hand; cannot approve regardless of the period.
 
-The **Approval permission** column shows one badge per document this group approves. **Green** … they can approve. **Yellow** … they have the permission but only within their own plants. **Red** … they cannot view or edit that document and are turned away when they press Approve. Permissions come from **roles in User management (SY01)**, not from this app.
+The **Approval permission** column shows one badge per document this group approves. **Green** … they can approve. **Yellow** … they have the permission but only within their own sites. **Red** … they cannot view or edit that document and are turned away when they press Approve. Permissions come from **roles in User management (SY01)**, not from this app.
 
 > 💡 The same column appears for stand-ins on the **Stand-ins** tab. A stand-in approves with **their own** permission, so they also need approval rights for the document.
 
-The buttons on the right of each row let you **change the term**, stop that member temporarily (**Disable member**), or take them out of the group (**Remove member**).
+The buttons on the right of each row let you **change the term**, stop that member temporarily (**Disable**), or take them out of the group (**Delete**).
 
 > 💡 Use "Disable" for stepping away from approvals for a while, "Remove" when the person is no longer involved, and "Fixed term" when the end is known in advance.
 
@@ -230,7 +295,7 @@ A. Three things must line up: (1) they can **view or edit** that document (green
 A. They do not have permission to view or edit that document. Permissions come from roles, so check that person in **User management (SY01)** — this app cannot change them. Pass on the permission name shown on the card or badge.
 
 **Q. It says "N limited" in yellow.**
-A. They have the permission, but only within their own plants. They can approve documents inside that range and not outside it. If they need to approve company-wide, review the scope of their permission in User management (SY01).
+A. They have the permission, but only within their own sites. They can approve documents inside that range and not outside it. If they need to approve company-wide, review the scope of their permission in User management (SY01).
 
 **Q. A step set to "Everyone" does not move on after one person approves.**
 A. That is how it works. "Everyone" waits until every member as of the approval request has approved. The document screen shows "N remaining" with the names of those who have not approved yet.
@@ -254,7 +319,7 @@ A. The real approver you want covered is not a member of this group, or is disab
 A. The same person is chosen for both. Choose someone else as the person who approves instead.
 
 **Q. I cannot delete a group.**
-A. It cannot be deleted while it is used by a step of an approval flow, or while approval requests that used it remain. Take it out of the approval flow first, or use **Disable** instead of deleting. Disabling stops it being used for new approvals and leaves the existing records as they are.
+A. It cannot be deleted while it is used by a step of an approval flow (including conditional flows, custom value approval and form approval), or while an [inspection template](/manual/en/operations/masters/inspection-template/user) names it as its approval group. Take it out of those first, or use **Disable** instead of deleting. Disabling stops it being used for new approvals and leaves the existing records as they are.
 
 <!-- permissions:start -->
 ## Permissions required

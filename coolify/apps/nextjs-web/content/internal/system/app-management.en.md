@@ -18,12 +18,28 @@ Operation code **SY05**. Turns each app's visibility ON/OFF per environment (**d
 
 ## How the environments work
 
-dev and main share the same database, so visibility is managed per environment. The default behavior differs.
+dev and main have **separate databases**. Visibility is stored with the environment in the key (`app:<app>:<env>`), and each environment reads **only its own environment's rows in its own database**. So **the main (production) switch takes effect in production only when you flip it on the production screen (`app.ckk-tool.co.jp`)**. Flipping the main switch on the dev screen just leaves a row in the dev database and does not reach production. The default behavior differs by environment.
 
 - **dev (staging)** — shown **by default**. Only apps explicitly switched OFF are hidden.
 - **main (production)** — hidden **by default**. Only apps explicitly switched ON are shown. This keeps the production launcher limited to released apps.
 
+How it is decided whether an app is shown, as a diagram:
+
+```mermaid
+flowchart TD
+  env{"Environment"} -->|"dev (staging)"| d{"Explicitly switched OFF?"}
+  env -->|"main (production)"| m{"Explicitly switched ON?"}
+  d -->|"Yes"| dh["Hidden"]
+  d -->|"No (default)"| ds["Shown"]
+  m -->|"Yes"| ms["Shown"]
+  m -->|"No (default)"| mh["Hidden"]
+```
+
 In other words, **turning the main switch ON is the production release itself**. Before flipping it, make sure the app has been verified on dev.
+
+On the dev screen, apps whose **main row in the dev DB** is OFF (including no row) get an orange 「**DEV**」 badge on their home-screen card (a not-yet-released marker). On the dev screen, the main switch only decides whether this badge is shown.
+
+**Apps that belong to an in-development feature (`src/config/dev-features.json`) stay hidden regardless of the switch.** Currently 「取引先ポータル」 (Partner portal, SY0H) and 「API クライアント」 (API clients, SY0I) are dev-only — turning their main switch ON does not show them in production (opening them there needs a PR and a deploy).
 
 ## What happens when an app is OFF
 
@@ -33,7 +49,7 @@ In other words, **turning the main switch ON is the production release itself**.
 
 ## Reading the list
 
-- **Category** — a badge: Sales / Purchasing / Production / Shipping / Billing / Master / Documents / System.
+- **Category** — a badge: General / Sales / Purchasing / Production / Inventory / Shipping / Billing / Master data / Documents / System.
 - **App** — the app name.
 - **Operation code** — the jump code such as `SA02` (monospace).
 - **dev (staging)** / **main (production)** — the per-environment visibility switches.
@@ -46,7 +62,7 @@ Every ON/OFF operation is written to the audit log. In the [Activity Log](/admin
 
 ## FAQ
 
-- **Release a new app to production** — once it is verified on dev, turn its **main (production)** switch ON.
+- **Release a new app to production** — once it is verified on dev, turn its **main (production)** switch ON **on the production screen**.
 - **Temporarily hide an app for maintenance** — switch it OFF in the relevant environment. Data is kept; switch it back ON to resume.
 - **Add an app to the list** — the list is generated from the app registry built into the system; adding one requires a development change.
 - Per-user permissions can be reviewed in [User Management](/admin-manual/en/system/user-management).

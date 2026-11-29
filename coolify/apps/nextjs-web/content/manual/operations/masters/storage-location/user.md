@@ -5,7 +5,7 @@ screenshots: [master-storage-location-01, master-storage-location-new-01, master
 ---
 「資材倉庫A」のような、**物を置いておく倉庫や置場** と、その中の **棚** を登録するアプリです。操作コードは `MS0E` です。
 
-在庫は「どの保管場所の、どの棚にあるか」まで分けて管理されます。[在庫管理](/manual/ja/operations/production/product-inventory/user)の在庫移動では、ここで登録した場所どうしで物を動かせます。
+在庫は「どの保管場所の、どの棚にあるか」まで分けて管理されます。[在庫管理](/manual/ja/operations/inventory/inventory-management/user)の在庫移動では、ここで登録した場所どうしで物を動かせます。
 
 > ⚠️ このアプリは試験公開中です。ご利用の環境によっては、まだ表示されないことがあります。
 
@@ -26,7 +26,7 @@ screenshots: [master-storage-location-01, master-storage-location-new-01, master
 - 拠点ごとに、倉庫や置場（保管場所）を登録できます。
 - その中の **棚** を登録できます。
 - 拠点の図面（フロアマップ）の上に、保管場所の **印**（ピン）を置けます。
-- 登録した保管場所と棚は、在庫の置き場所として選べるようになります。
+- 登録した保管場所と棚は、在庫の置き場所として選べるようになります。[指示書](/manual/ja/operations/production/work-order/user#field-storage-location)の「**保管場所**」（できた製品をしまう場所）でも選べます。
 
 ## 用語（このページで出てくる言葉）
 
@@ -34,6 +34,17 @@ screenshots: [master-storage-location-01, master-storage-location-new-01, master
 - **棚（たな）** … 保管場所の中の区画です（例 A-1、A-2）。在庫は「保管場所 + 棚」の単位で数えます。
 - **フロアマップ** … 拠点のフロアの図面です。図面そのものの登録は[拠点](/manual/ja/operations/masters/plant/user)で行います。
 - **ピン** … 図面の上に置く、保管場所の位置を示す印です。
+
+つながりを図にすると次のとおりです。
+
+```mermaid
+flowchart TD
+  plant["拠点"] --> loc["保管場所<br/>（例 資材倉庫A）"]
+  loc --> shelf["棚<br/>（例 A-1）"]
+  plant --> map["フロアマップ<br/>（拠点アプリで登録）"]
+  loc -.->|"ピンを置く"| map
+  shelf -.-> stock["在庫は「保管場所 + 棚」<br/>の単位で数える"]
+```
 
 ## はじめる前に
 
@@ -84,7 +95,7 @@ screenshots: [master-storage-location-01, master-storage-location-new-01, master
 
 1. 棚を足したい保管場所のカードで「**棚を追加**」を押します。
 2. 「**棚コード**」に、棚を表す文字を入れます（例 `A-1`）。
-3. 名前を付けたいときは「**名称（日本語・任意）**」に入れます（空欄でもかまいません）。
+3. 名前を付けたいときは「**名称（任意）（日本語）**」に入れます（空欄でもかまいません）。
 4. 「**表示順**」に数字を入れます。
 5. 「**保存**」を押します。
 
@@ -110,7 +121,7 @@ screenshots: [master-storage-location-01, master-storage-location-new-01, master
 | 項目 | 何を入れるか |
 |------|-------------|
 | [拠点 / フロア](#field-plant) | どの拠点のどのフロアの場所かです |
-| [コード / 名称（日本語・英語）](#field-code) | 場所の管理番号と名前です |
+| [コード / 名称](#field-code) | 場所の管理番号と名前です |
 | [表示順](#field-sort-order) | 選択肢での並び順です |
 | [有効 / 備考](#field-active) | 外すと保管場所の選択肢に出なくなります |
 
@@ -118,7 +129,7 @@ screenshots: [master-storage-location-01, master-storage-location-new-01, master
 
 どの拠点のどのフロアの場所かです。**在庫はこの場所の単位で置き場所が分かります。**
 
-### コード / 名称（日本語・英語） [#field-code]
+### コード / 名称 [#field-code]
 
 場所の管理番号と名前です。登録すると、在庫の置き場所として選べるようになります。
 
@@ -132,8 +143,8 @@ screenshots: [master-storage-location-01, master-storage-location-new-01, master
 
 ## よくある質問・困ったとき
 
-**Q.「この保管場所を参照する在庫があるため削除できません（在庫移動で空にするか、無効化してください）」と出ます。**
-A. その場所にまだ在庫が残っています。[在庫管理](/manual/ja/operations/production/product-inventory/user)の在庫移動で中身を別の場所へ移して空にするか、編集画面で「**有効**」を切って無効にしてください。棚を消すときも同じです。
+**Q.「この保管場所を参照するデータ（在庫・指示書）が存在するため削除できません（在庫移動で空にするか、無効化してください）」と出ます。**
+A. その場所にまだ在庫が残っているか、指示書の「**保管場所**」にその場所が選ばれています。[在庫管理](/manual/ja/operations/inventory/inventory-management/user)の在庫移動で中身を別の場所へ移して空にするか、編集画面で「**有効**」を切って無効にしてください。棚を消すときは「**この棚を参照する在庫があるため削除できません（在庫移動で空にするか、無効化してください）**」と出ます。対処は同じです。
 
 **Q. 保管場所を削除すると、中の棚はどうなりますか。**
 A. 一緒に消えます。確認の画面に、消える棚の件数が表示されます。この操作は取り消せません。

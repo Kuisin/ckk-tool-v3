@@ -36,6 +36,16 @@ screenshots: [purchase-request-list-01, purchase-request-new-01, purchase-reques
 
 購買依頼は、次の順番で進みます。いまどこにいるかは、画面の色つきバッジでわかります。
 
+```mermaid
+flowchart TD
+  draft("下書き"):::gray -->|"承認依頼"| req("承認依頼中"):::yellow
+  req -->|"承認"| appr("承認済"):::blue
+  appr -->|"発注書に変える"| ord("発注済"):::violet
+  req -->|"差し戻し"| rej("差し戻し"):::red
+  rej -.->|"直して出しなおす"| req
+  appr -.->|"取り下げ"| can("キャンセル"):::red
+```
+
 1. **下書き** … あなたが作っただけの状態です。何度でも直せます。
 2. **承認依頼中** … 上長の返事待ちです。この間は直せません。
 3. **承認済** … 認められました。発注書に変えられます。
@@ -53,6 +63,7 @@ screenshots: [purchase-request-list-01, purchase-request-new-01, purchase-reques
 - **状態** … 色つきのバッジで今の状況がわかります。灰色は「下書き」、黄色は「承認依頼中」、青は「承認済」、紫は「発注済」、赤は「差し戻し」または「キャンセル」です。
 - **主要素材** … 1 行目の素材が出ます。行が複数あるときは「他 2 件」のように付きます。
 - 上の検索欄に依頼番号・依頼者・素材コードを入れると、探している依頼を絞り込めます。
+- 2 社以上の法人の書類を扱う人には、依頼番号の横に法人コードの小さなバッジ（例 `TSP`）が出ます（[発行会社のバッジ](/manual/ja/operations/masters/own-company/user#company-badge)）。
 - 右の「**状態**」で、承認依頼中のものだけを表示することもできます。
 - 行をクリックすると、その依頼の詳しい画面が開きます。
 
@@ -63,7 +74,7 @@ screenshots: [purchase-request-list-01, purchase-request-new-01, purchase-reques
 3. 明細の「**素材**」の欄をクリックし、素材コードや名前で検索して選びます。
 4. 「**入荷先拠点**」で、受け取る拠点を選びます（空欄のままでも保存できます）。
 5. 「**数量**」に必要な本数を入れます。
-6. 「**単位**」を確認します（はじめは「本」が入っています）。
+6. 「**単位**」を確認します（素材を選ぶと、素材マスタの単位が自動で入ります。変えることはできません）。
 7. 「**希望納期**」に、この日までに欲しいという日付を入れます（空欄でもかまいません）。
 8. 素材を追加したいときは「**明細を追加**」を押して、3 〜 7 をくり返します。
 9. 最後に「**保存**」を押します。
@@ -81,7 +92,11 @@ screenshots: [purchase-request-list-01, purchase-request-new-01, purchase-reques
 1. 依頼の画面を開きます。
 2. 画面の上のほうに出ている「**承認依頼が必要です**」というカードの「**承認依頼**」を押します。
 
-状態が「**承認依頼中**」に変わり、承認する人に依頼が届きます。同じ依頼は[承認管理](/manual/ja/operations/production/approval/user)の画面にも並びます。
+状態が「**承認依頼中**」に変わり、承認する人に依頼が届きます。同じ依頼は[未処理一覧](/manual/ja/operations/general/my-tasks/user)（`CM01`）の画面にも並びます。
+
+> ⚠️ 承認の段は[承認設定](/manual/ja/operations/masters/approval-setting/user)（`MS0B`）で決まります。購買依頼の承認フローに段が 1 つも無いと、承認依頼は出せません（「**購買依頼の承認フローが未設定です**」のように表示されます）。管理者に承認設定を頼んでください。
+
+> 💡 承認設定で購買依頼の「承認を使う」がオフになっているときは、「**承認依頼**」を押すとすぐに「**承認済**」になります（「**承認なしで承認済にしました**」と表示されます）。そのまま発注書に変えられます。
 
 ![承認依頼中の購買依頼](../../../assets/screenshots/purchase-request-detail-02.png)
 
@@ -113,7 +128,7 @@ screenshots: [purchase-request-list-01, purchase-request-new-01, purchase-reques
 
 ![発注書へ変換の確認画面](../../../assets/screenshots/purchase-request-convert-01.png)
 
-明細をそのまま引き継いだ[素材発注書](/manual/ja/operations/purchasing/purchase-order/user)（下書き）ができ、その画面に移動します。依頼のほうは「**発注済**」になり、変換先の発注書番号へのリンクが表示されます。
+明細をそのまま引き継いだ[素材発注書](/manual/ja/operations/purchasing/purchase-order/user)（下書き）ができ、その画面に移動します。発注書の単位は、変換したときの素材マスタの単位になります。依頼のほうは「**発注済**」になり、変換先の発注書番号へのリンクが表示されます。
 
 > 💡 できあがった発注書は、**単価がすべて 0 円** で入っています。発注書の「編集」から単価を入れてから、発注書の承認依頼を出してください。
 
@@ -138,7 +153,7 @@ screenshots: [purchase-request-list-01, purchase-request-new-01, purchase-reques
 | [素材](#field-material) | 必須 | ほしい素材 |
 | [入荷先拠点](#field-plant) | 任意 | 受け取る拠点 |
 | [数量](#field-quantity) | 必須 | ほしい数 |
-| [単位](#field-unit) | 必須 | 本・kg など |
+| [単位](#field-unit) | 自動 | 素材マスタの単位（本・kg など） |
 | [希望納期](#field-desired-date) | 任意 | いつまでに欲しいか |
 | [明細の備考](#field-item-notes) | 任意 | その素材だけへの補足 |
 
@@ -164,7 +179,7 @@ screenshots: [purchase-request-list-01, purchase-request-new-01, purchase-reques
 
 ### 単位 [#field-unit]
 
-本・kg・m など、数え方の単位です。素材を選ぶと既定の単位が入ります。
+本・kg・m など、数え方の単位です。素材を選ぶと、その素材の素材マスタに登録された単位が自動で入ります（欄の説明に「**素材マスタの単位で登録します**」と出ます）。この欄は読み取り専用で、手で変えることはできません。素材を選び直すと、単位も入り直します。
 
 ### 希望納期 [#field-desired-date]
 
