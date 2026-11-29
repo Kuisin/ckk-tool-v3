@@ -8,10 +8,12 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_LOGIN_HISTORY_DAYS,
+  loginHistoryHrefForUser,
   parseDeviceOwnership,
   parseLoginHistoryDays,
   parseLoginOutcome,
   parseLoginSurface,
+  parseLoginUserId,
 } from "./login-history-filter-core";
 
 describe("parseLoginOutcome", () => {
@@ -71,5 +73,37 @@ describe("parseLoginHistoryDays", () => {
     expect(parseLoginHistoryDays("401")).toBe(DEFAULT_LOGIN_HISTORY_DAYS);
     expect(parseLoginHistoryDays("abc")).toBe(DEFAULT_LOGIN_HISTORY_DAYS);
     expect(parseLoginHistoryDays("Infinity")).toBe(DEFAULT_LOGIN_HISTORY_DAYS);
+  });
+});
+
+describe("parseLoginUserId", () => {
+  it("uuid はそのまま（小文字に揃える）", () => {
+    expect(parseLoginUserId("9a1c2e34-56f7-4890-abcd-ef0123456789")).toBe(
+      "9a1c2e34-56f7-4890-abcd-ef0123456789",
+    );
+    expect(parseLoginUserId("9A1C2E34-56F7-4890-ABCD-EF0123456789")).toBe(
+      "9a1c2e34-56f7-4890-abcd-ef0123456789",
+    );
+  });
+  it("uuid でない値は null（uuid 列へ届かせない）", () => {
+    expect(parseLoginUserId("admin")).toBeNull();
+    expect(parseLoginUserId("42")).toBeNull();
+    expect(parseLoginUserId("")).toBeNull();
+    expect(parseLoginUserId(null)).toBeNull();
+    expect(parseLoginUserId(undefined)).toBeNull();
+  });
+});
+
+describe("loginHistoryHrefForUser", () => {
+  const id = "9a1c2e34-56f7-4890-abcd-ef0123456789";
+  it("user を付けた SY0D の URL", () => {
+    expect(loginHistoryHrefForUser(id)).toBe(
+      `/settings/login-history?user=${id}`,
+    );
+  });
+  it("days を渡すと期間も付く", () => {
+    expect(loginHistoryHrefForUser(id, 30)).toBe(
+      `/settings/login-history?user=${id}&days=30`,
+    );
   });
 });

@@ -10,6 +10,7 @@
  * LoginAttemptFilter と、Prisma enum（LOGIN_OUTCOME / DEVICE_OWNERSHIP）が正。
  */
 
+import { isUuid } from "@/lib/audit-record-key-core";
 import type { DeviceOwnership } from "@/lib/device-ownership-core";
 
 export const LOGIN_OUTCOMES = ["SUCCESS", "FAILURE"] as const;
@@ -64,4 +65,34 @@ export function parseLoginHistoryDays(
   return Number.isFinite(days) && days > 0 && days <= MAX_LOGIN_HISTORY_DAYS
     ? days
     : DEFAULT_LOGIN_HISTORY_DAYS;
+}
+
+/**
+ * 「ユーザー」の絞り込み（`?user=<users.id>`）。uuid の形をしていない値は
+ * null（絞り込みなし）— user_id は uuid 列なので、形の違う値を Postgres に
+ * 渡すと invalid input syntax で 500 になる。
+ */
+export function parseLoginUserId(
+  value: string | null | undefined,
+): string | null {
+  return value != null && isUuid(value) ? value.toLowerCase() : null;
+}
+
+/**
+ * SY0D をあるユーザーに絞って開く URL（SY01 ユーザー詳細からの導線）。
+ * days を渡すと期間も合わせる（埋め込み表示は直近 30 日なので、
+ * 「続きを見る」で期間が縮まないように）。
+ */
+export function loginHistoryHrefForUser(userId: string, days?: number): string {
+  const q = new URLSearchParams({ user: userId });
+  if (days != null) q.set("days", String(days));
+  return `/settings/login-history?${q.toString()}`;
+}
+
+/** 「ユーザー」絞り込みの候補・選択中の表示名（同姓の人を見分けられる形）。 */
+export function loginHistoryUserLabel(u: {
+  displayName: string;
+  username: string;
+}): string {
+  return `${u.displayName}（${u.username}）`;
 }

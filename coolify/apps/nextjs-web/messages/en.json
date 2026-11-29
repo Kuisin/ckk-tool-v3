@@ -4701,6 +4701,7 @@
       "registeredDevicesWeb": "Registered devices (web)",
       "loginHistoryNeedsPersonalData": "Viewing login history and registered devices requires the \"Personal data access\" permission (personal_data).",
       "openLoginHistory": "Open login history (SY0D)",
+      "viewAllLoginHistory": "View all in login history (SY0D)",
       "passwordAndSso": "Password + SSO",
       "plantLabelDisabled": "{label} (disabled)",
       "requestApprovalButton": "Request approval",
