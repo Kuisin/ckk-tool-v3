@@ -28,13 +28,12 @@
  */
 
 import { apiEffectivePermissions, requireApiAuth } from "@/lib/api-authz";
-import { deletedRowId } from "@/lib/api-deletions-core";
+import { apiDocNumber, apiIdFromAudit } from "@/lib/api-doc-id-core";
 import { invalidCursorResponse } from "@/lib/api-list";
 import { parseLimit } from "@/lib/api-pagination-core";
 import { instanceOf } from "@/lib/api-problem";
 import { jsonOk } from "@/lib/api-response";
 import { prisma } from "@/lib/db";
-import { docNo } from "@/lib/doc-number";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -99,6 +98,7 @@ export async function GET(request: Request): Promise<Response> {
       recordId: true,
       recordKey: true,
       beforeData: true,
+      afterData: true,
       createdAt: true,
     },
   });
@@ -108,25 +108,22 @@ export async function GET(request: Request): Promise<Response> {
   const lastEventId = data.at(-1)?.id ?? since;
 
   return jsonOk({
-    data: data.map((r) => ({
-      eventId: String(r.id),
-      resource: r.tableName,
-      /**
-       * 消えた行の主キー — 一覧・詳細の `id` と同じ値（書類は uuid、マスタは
-       * int / uuid）。連携先はこれで行を突き合わせる。記録が古く分からない
-       * 行は `null`（そのときは `key` で同定する）。
-       */
-      id: deletedRowId(r.tableName, r.recordKey, r.beforeData),
-      /**
-       * 表示番号（`DOR-2026-00003` など）。**法人ごとの連番**なので、番号だけ
-       * では書類が決まらない（別の法人に同じ番号があり得る）。法人コード付きで
-       * 記録された行も、ここでは番号だけにして返す（契約を変えない）。
-       */
-      number: docNo(r.recordId),
-      /** 行を一意に指す鍵。同定はこちらで行う（番号は法人をまたいで重なる）。 */
-      key: r.recordKey,
-      deletedAt: r.createdAt.toISOString(),
-    })),
+    data: data.map((r) => {
+      const deletedId = apiIdFromAudit(r);
+      return {
+        eventId: String(r.id),
+        resource: r.tableName,
+        /**
+         * 消えた行の `id` — 一覧が返す `id` と同じ値（書類は `CKK~DOR-2026-00003`、
+         * マスタは主キー）。連携先はこれで行を突き合わせる。法人まで分からない
+         * 古い記録（番号だけ残っている行）は `null`（lib/api-doc-id-core.ts）。
+         */
+        id: deletedId,
+        /** 表示用の書類番号（id の後半）。マスタ・解決できない行は null。 */
+        number: apiDocNumber(deletedId),
+        deletedAt: r.createdAt.toISOString(),
+      };
+    }),
     lastEventId: String(lastEventId),
     hasMore,
   });

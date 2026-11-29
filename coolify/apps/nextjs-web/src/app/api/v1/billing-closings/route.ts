@@ -7,6 +7,10 @@
  * この表は `updated_at` を持っていなかった（PENDING → PROCESSED → EXPORTED と
  * 状態が動くのに、時刻は per-status の nullable だけ）。差分同期に載せるために
  * 追加した列で並べている。
+ *
+ * 締日処理は**番号を持たない**処理記録なので、`id` は行の uuid のまま
+ * （書類の id `CKK~…` にできない唯一の業務資源 — `_specs/api.md` §6.3）。
+ * 生成した請求書は書類の id で指す。
  */
 
 import { requireApiPermission } from "@/lib/api-authz";
@@ -14,7 +18,7 @@ import { dateOnly, iso, num } from "@/lib/api-dto";
 import { invalidCursorResponse, parseListQuery, runList } from "@/lib/api-list";
 import { instanceOf } from "@/lib/api-problem";
 import { prisma } from "@/lib/db";
-import { relatedDocNumber } from "../doc-fields";
+import { relatedDocId } from "../doc-fields";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -41,8 +45,7 @@ export async function GET(request: Request): Promise<Response> {
           closingDate: true,
           status: true,
           totalAmount: true,
-          invoiceId: true,
-          // 請求書の番号は関係から読む（旧い複合キーの列は読まない）。
+          // 請求書は関係から読む（id = 法人コード付きの番号）。
           invoice: { select: { docRef: true } },
           processedAt: true,
           notes: true,
@@ -59,10 +62,8 @@ export async function GET(request: Request): Promise<Response> {
       closingDate: dateOnly(r.closingDate),
       status: r.status,
       totalAmount: num(r.totalAmount),
-      /** 作られた請求書の uuid（`/invoices` の `id`）。未処理は null。 */
-      invoiceId: r.invoiceId,
-      /** 請求書の番号。法人ごとの連番なので、同定には `invoiceId` を使う。 */
-      invoiceNumber: relatedDocNumber(r.invoice),
+      /** 作られた請求書の id（`CKK~INV-…` — `/invoices` の `id`）。未処理は null。 */
+      invoiceId: relatedDocId(r.invoice),
       processedAt: iso(r.processedAt),
       notes: r.notes,
       createdAt: iso(r.createdAt),
