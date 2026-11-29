@@ -136,16 +136,16 @@ const SEED_FILES_POST = [
   // 監査ログ正規化より前に置く。
   "sql/general-demo-seed.sql",
   "sql/system-demo-seed.sql",
-  // 開発中の機能（取引先ポータル / API クライアント / ディスプレイ — manifest の
-  // `env: "dev"`）の撮影データ + ユーザーの作成日時の固定。dev-role-users-seed 等が
-  // now() で入れた行を固定するので、ユーザーを作るシードより後に置く。
-  "sql/dev-features-demo-seed.sql",
   // 再研磨品目（MS0H）だけ。工程リスト・注文・価格表は**作らない** —
   // 理由はシードの頭に書いてある（既存の撮影がずれる / e2e の自動選択が止まる）。
   "sql/regrind-demo-seed.sql",
   // キオスク撮影用の端末（既知トークン）+ カード（PIN 4321・demo_shot 割当）。
   // 拠点 F01（masters-demo）とユーザー demo_shot が先に要るので最後。
   "sql/kiosk-shot-seed.sql",
+  // 開発中の機能（取引先ポータル / API クライアント / ディスプレイ — manifest の
+  // `env: "dev"`）の撮影データ + now() で入った行の日時の固定。**必ず最後** —
+  // 日時の固定は「ここまでに流した行」にしか効かない。
+  "sql/dev-features-demo-seed.sql",
 ];
 
 const args = process.argv.slice(2);

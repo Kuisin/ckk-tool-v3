@@ -184,18 +184,40 @@ VALUES
 ON CONFLICT (id) DO NOTHING;
 
 -- ── 撮影で日時がぶれる行を固定する ────────────────────────────────────────────
--- demo-users-seed / dev-role-users-seed / screenshot-user-seed はユーザー・ロール割当・
--- 所属拠点を now() で入れる（dev の実 DB にも流すシードなので、そちらは変えない）。
--- そのままだとユーザー詳細（SY01）の作成・更新日時が撮った日になり、docs:verify が
--- 毎回落ちる。この 1 本の DB で今流した行（＝直近 1 時間に作られた行）だけを固定する。
-UPDATE app.users
-   SET created_at = '2026-07-01T09:00:00+09', updated_at = '2026-07-01T09:00:00+09'
- WHERE created_at > now() - interval '1 hour';
-UPDATE app.user_role_relation
-   SET assigned_at = '2026-07-01T09:00:00+09'
- WHERE assigned_at > now() - interval '1 hour';
-UPDATE app.user_plants
-   SET assigned_at = '2026-07-01T09:00:00+09'
- WHERE assigned_at > now() - interval '1 hour';
+-- いくつかのシード（demo-users / dev-role-users / screenshot-user / 取引先の
+-- レガシー import / 自社法人・拠点・品目など）と migration は行を now() で入れる
+-- （dev の実 DB にも流すものなので、そちらは変えない）。そのままだと一覧の
+-- 「更新日」やユーザー詳細（SY01）の作成・更新日時が**撮った日**になり、
+-- docs:verify が日をまたぐと落ちる。この 1 本の使い捨て DB で今流した行
+-- （＝直近 1 時間に作られた / 更新された行）の created_at / updated_at /
+-- assigned_at だけを固定の日時に寄せる。
+--
+-- touch_updated_at トリガー（UPDATE で updated_at を now() に戻す）を
+-- 効かせないよう、この 1 回だけ session_replication_role = replica にする
+-- （撮影 DB は postgres = superuser なので設定できる）。
+-- feature_flags / system_settings / numbering_sequences は画面に日時を出さない
+-- 設定行なので触らない。
+SET LOCAL session_replication_role = replica;
+DO $$
+DECLARE
+  r record;
+BEGIN
+  FOR r IN
+    SELECT c.table_schema, c.table_name, c.column_name
+      FROM information_schema.columns c
+      JOIN information_schema.tables t
+        ON t.table_schema = c.table_schema AND t.table_name = c.table_name
+     WHERE c.table_schema = 'app'
+       AND t.table_type = 'BASE TABLE'
+       AND c.column_name IN ('created_at', 'updated_at', 'assigned_at')
+       AND c.table_name NOT IN ('feature_flags', 'system_settings', 'numbering_sequences')
+  LOOP
+    EXECUTE format(
+      'UPDATE %I.%I SET %I = %L WHERE %I > now() - interval ''1 hour''',
+      r.table_schema, r.table_name, r.column_name,
+      '2026-07-01T09:00:00+09', r.column_name);
+  END LOOP;
+END
+$$;
 
 COMMIT;
