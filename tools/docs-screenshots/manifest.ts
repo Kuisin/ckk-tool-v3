@@ -2936,8 +2936,15 @@ export const shots: Shot[] = [
       await kioskLogin(page);
       await page.goto("/", { waitUntil: "networkidle" });
       await page.getByText("工程実行").first().waitFor();
-      await page.getByRole("button", { name: "利用者" }).first().click();
-      await page.getByText("ログアウト").first().waitFor();
+      // 「ログアウト」はメニューの外（本人の欄）にもあるので、それを待っても
+      // メニューが開いた証拠にならない — 水和の前に押すと開かないまま撮れていた。
+      // メニューにしか無い「文字の大きさ」が出るまで押し直す。
+      const menu = page.getByText("文字の大きさ").first();
+      for (let i = 0; i < 5 && !(await menu.isVisible()); i++) {
+        await page.getByRole("button", { name: "利用者" }).first().click();
+        await menu.waitFor({ timeout: 2_000 }).catch(() => {});
+      }
+      await menu.waitFor();
     },
   },
   {
@@ -2973,10 +2980,12 @@ export const shots: Shot[] = [
     id: "my-tasks-01",
     docPage: "operations/general/my-tasks/user",
     path: "/general/tasks",
-    user: "admin",
+    // 承認依頼中タブは「自分が承認する番の依頼」だけ（#1003）。管理者 demo1 は
+    // デモの承認グループに居ないので空になる — グループに居る demo_shot で撮る。
     steps: async (page) => {
       await page.getByRole("tab", { name: /^承認依頼中/ }).click();
-      await page.getByText(anyDocNumber("WOR")).first().waitFor();
+      // 作業予定タブ（隠れたまま DOM に残る）にも WOR 番号があるので、見えている方を待つ
+      await page.getByText(anyDocNumber("WOR")).filter({ visible: true }).first().waitFor();
     },
   },
   // ── 販売: 注文明細（SA05）──────────────────────────────────────────────────
