@@ -1,6 +1,7 @@
 ---
 title: "Login History — User Guide"
 description: "Look up who signed in, when, from where, and on which device — including the attempts that failed."
+screenshots: [login-history-user-01]
 ---
 This app shows **who signed in, when, from where, and on which device**, together with **the attempts that did not work**. Its operation code is `SY0D`.
 
@@ -101,6 +102,8 @@ Use the controls at the top to narrow the range.
 5. **端末区分** — for example, show only "未管理" (unmanaged).
 6. **Search box (IP / CIDR)** — type an IP address directly, or **give a whole range**. For example `192.168.50.0/24` covers everything from `192.168.50.1` to `192.168.50.254`.
 7. To clear every condition, press **リセット** (reset). This also clears the user.
+
+![Login history narrowed down to one person](../../../assets/screenshots/login-history-user-01.png)
 
 ## Looking at one record
 

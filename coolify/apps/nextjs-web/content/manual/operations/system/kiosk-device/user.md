@@ -1,7 +1,7 @@
 ---
 title: "端末管理 — 操作マニュアル"
 description: "工場に置く共有タブレットを登録して、使えるようにするアプリです。"
-screenshots: [kiosk-devices-01, kiosk-devices-create-01, kiosk-devices-link-01, kiosk-devices-detail-01, kiosk-devices-edit-01, kiosk-device-settings-01]
+screenshots: [kiosk-devices-01, kiosk-devices-create-01, kiosk-devices-link-01, kiosk-devices-detail-01, kiosk-devices-edit-01, kiosk-device-settings-01, kiosk-devices-displays-01, kiosk-display-detail-01]
 ---
 工場に置く **共有のタブレット** を登録して、使えるようにするアプリです。操作コードは `SY09` です。
 
@@ -224,10 +224,14 @@ flowchart TD
 3. 行の「**…**」から「**ディスプレイをリンク**」を選び、テレビに出ている QR を「**ディスプレイのQRをスキャン**」で読み取るか、12 文字の「**リンクコード**」を入れて「**リンク**」を押します。
 4. 行の「**…**」から「**有効化**」を選びます。テレビが表示を始めます。
 
+![端末管理の「ディスプレイ」タブ](../../../assets/screenshots/kiosk-devices-displays-01.png)
+
 行をクリックすると、ディスプレイの詳しい画面が開きます。「**表示内容**」「**設定**」「**履歴**」の 3 つのタブがあります。「表示内容」と「設定」は、「**編集**」を押してから直します。
 
 - 「**表示内容**」… 何を映すかです。「**アプリの画面**」（生産状況・未処理・手配待ち・出荷予定・品質・不良・お知らせ）か「**画像**」を選びます。保存すると、テレビの表示がその場で切り替わります。
 - 「**設定**」… 名前・設置場所・拠点・「**表示倍率**」（50〜200%）・「**この画面の表示言語**」です。
+
+![ディスプレイの詳細画面](../../../assets/screenshots/kiosk-display-detail-01.png)
 
 画面右上のボタンで、状態に応じて「**一時停止**」「**再開**」「**リンク解除**」「**失効**」「**削除**」ができます。一時停止したテレビには「この画面は一時停止されています。」と出ます。リンク・有効化・リンク解除・失効・削除は承認が要ります。
 

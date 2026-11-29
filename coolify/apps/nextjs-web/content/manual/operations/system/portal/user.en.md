@@ -1,6 +1,7 @@
 ---
 title: "Partner Portal — Operation Manual"
 description: "Settings for managing the entrance through which business partners view the documents addressed to them. You issue accounts and decide the sharing scope."
+screenshots: [portal-list-01, portal-detail-01, portal-share-01]
 ---
 Manage the entrance through which a business partner's contact person can **view the documents addressed to their own company by themselves**. The operation code is `SY0H`.
 
@@ -34,7 +35,11 @@ The list shows, for each account, 「取引先」 (Business partner), 「担当�
 
 Below the list is 「**書類リンク**」 (Document links). It shows the issued document links, newest first, up to 100 — including links not tied to any account (those issued from a document's 「ポータル共有」 (Portal sharing) or by emailing a quote).
 
+![Partner portal list (accounts and document links)](../../../assets/screenshots/portal-list-01.png)
+
 Press the contact person's name to open their detail screen. There you can check three things: 「**共有範囲**」 (Sharing scope), 「**発行済みのリンク**」 (Issued links) and 「**閲覧記録**」 (View log).
+
+![Portal account detail (sharing scope, issued links, view log)](../../../assets/screenshots/portal-detail-01.png)
 
 ## Creating an account
 
@@ -112,6 +117,8 @@ The 「**ポータル共有**」 (Portal sharing) tab appears only when all thre
 6. Copy the URL shown with 「**発行しました。この URL をお渡しください。**」 (Issued. Hand over this URL.) and give it to the recipient.
 
 Issued links are listed under 「**発行済みのリンク**」 (Issued links) on the same tab.
+
+![The 「ポータル共有」 (Portal sharing) tab on an invoice detail screen](../../../assets/screenshots/portal-share-01.png)
 
 ### Revoking a link
 
