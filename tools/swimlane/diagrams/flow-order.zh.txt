@@ -222,7 +222,7 @@ elseif (无) than
 endif
 [role_system: 确定审批流程] <block_system>
 label: 流程;
-desc: 按审批设置中合计金额、配送方式、据点的条件选出流程，并通知一级审批组。;
+desc: 按审批设置中合计金额、配送方式、据点的条件选出流程，并通知一级审批组。有不按价格表的单价时，会在后面追加自定义值追加审批的级别。关闭“使用审批”时，申请后立即变为“已批准”。;
 [role_appr: 逐级审批] <block_approve>
 label: 审批;
 props: APP_CM01,OA;

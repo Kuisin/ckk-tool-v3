@@ -197,7 +197,7 @@ desc: 分配申请编号（DSG-），状态为“草稿”。负责人收到通�
 [role_sales: 提交审批申请] <block_apply>
 label: 审批申请;
 props: APP_SA06;
-desc: 状态变为“审批中”，审批设置（MS0B）第一级的审批人收到通知。;
+desc: 状态变为“审批中”，审批设置（MS0B）第一级的审批人收到通知。关闭“使用审批”时，申请后立即变为“未开始”。;
 if (审批判断) is (退回) than #red
   [role_appr: 退回委托] <block_reject>
   label: 已退回;

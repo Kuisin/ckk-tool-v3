@@ -222,7 +222,7 @@ elseif (なし) than
 endif
 [role_system: 承認フローを決める] <block_system>
 label: フロー;
-desc: 承認設定で合計金額・配送方法・担当拠点の条件に合うフローを選び、1 段目の承認グループに通知する。;
+desc: 承認設定で合計金額・配送方法・担当拠点の条件に合うフローを選び、1 段目の承認グループに通知する。価格表どおりでない単価があれば独自値の追加承認の段が後ろに付く。「承認を使う」が切ってあれば依頼と同時に「承認済」。;
 [role_appr: 段ごとに承認する] <block_approve>
 label: 承認;
 props: APP_CM01,OA;
@@ -240,7 +240,7 @@ endif
 [role_support: 注文を確定する] <block_apply>
 label: 確定;
 props: APP_SA04,OA;
-desc: 「確定」→「展開する」。状態「承認済」→「確定済」。;
+desc: 「確定」→「展開する」。状態「承認済」→「確定」。;
 [role_system: 注文明細を作る] <block_system>
 label: 注文明細;
 props: OL;

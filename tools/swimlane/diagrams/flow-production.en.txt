@@ -275,6 +275,6 @@ if (WO type) is (Mfg / From stock) than #blue
   [role_system: Post product stock] <block_system>
   label: Stock in;
   props: MV;
-  desc: The finished quantity goes into product stock with the lot number; semi-finished defects and branches ending in semi-finished go into semi-finished stock. Reserved material is consumed. All on one stock movement (work order completed).;
+  desc: The finished quantity goes into product stock with the lot number; semi-finished defects and branches ending in semi-finished stock go in as WIP (by processing state and finished size). Reserved material is consumed. All on one stock movement (work order completed).;
 elseif (Regrind) than #purple
 endif

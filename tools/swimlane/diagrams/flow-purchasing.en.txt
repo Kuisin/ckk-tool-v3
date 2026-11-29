@@ -177,7 +177,7 @@ if (Sourcing) is (With a PO) than #blue
     [role_prod: Request approval] <block_apply>
     label: Approval req.;
     props: APP_PU01;
-    desc: Not possible unless a flow exists in Approval settings (MS0B). It becomes Pending approval and the first step's approval group is notified.;
+    desc: Not possible if 「承認を使う」 (Use approval) is on in Approval settings (MS0B) but there are no steps (turned off, it goes straight to Approved). It becomes Pending approval and the first step's approval group is notified.;
     if (Decision) is (Send back) than #red
       [role_prod: Fix and resubmit] <block_reject>
       label: Sent back;
@@ -217,7 +217,7 @@ if (Sourcing) is (With a PO) than #blue
   [role_purch: Request approval] <block_apply>
   label: Approval req.;
   props: APP_PU02;
-  desc: Not possible without an approval flow. It becomes Pending approval and the approval group is notified.;
+  desc: Not possible if 「承認を使う」 (Use approval) is on but there are no steps (turned off, it goes straight to Approved). It becomes Pending approval and the approval group is notified.;
   if (Decision) is (Send back) than #red
     [role_purch: Fix and resubmit] <block_reject>
     label: Sent back;

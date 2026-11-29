@@ -346,18 +346,18 @@ desc: Confirming creates the delivery note automatically.;
 [role_ship: Ship] <block_apply>
 label: Ship;
 props: APP_SH01;
-desc: Product stock goes down and the order line becomes 出荷済 (Shipped).;
+desc: Product stock goes down and the order line becomes 一部出荷 (Partially shipped) or 出荷済 (Shipped).;
 [role_ship: Mark as delivered] <block_apply>
 label: Deliver;
 props: APP_SH02;
 [role_acct: Close the period] <block_money>
 label: Closing;
 props: APP_BL02;
-desc: On each customer's closing day, the period's deliveries are gathered.;
+desc: On each customer's closing day, the period's shipments are gathered and an invoice draft is created.;
 [role_acct: Send the invoice] <block_money>
 label: Invoice;
 props: APP_BL01,INV;
-desc: An invoice is created from the closing; issue it and send the PDF.;
+desc: Check the invoice draft, issue it and send the PDF.;
 [role_cust: Pay] <block_neutral>
 label: Payment;
 [role_acct: Record the payment] <block_money>

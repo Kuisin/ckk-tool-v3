@@ -245,7 +245,7 @@ elseif (フロー未設定) than #orange
   [role_admin: 承認フローを組む] <block_apply>
   label: 承認設定;
   props: APP_MS0B;
-  desc: 指示書の承認フローに段が 1 つも無いと依頼できない。;
+  desc: 「承認を使う」がオンなのに指示書の承認フローに段が 1 つも無いと依頼できない。オフにすれば承認なしで「承認済」へ進む。;
   [loop]
 else
   [role_system: 承認フローを決める] <block_system>
