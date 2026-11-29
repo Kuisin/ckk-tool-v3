@@ -134,8 +134,8 @@ IP 範囲外 / 背後のユーザーが利用停止 — **どれも同じ本文�
 飛ばす。しかも呼び出し側からは飛んだことが分からない。
 
 カーソルは不透明な文字列で、中身は `(updated_at, id)` の組。**書類も同じ**
-で、決着キーは行の uuid（`id`）— 書類番号は法人ごとの連番で、番号だけでは
-行が決まらないので順序キーに使わない（§6.3。索引 `(updated_at, id)`）。
+で、決着キーは行の主キー（書類は**内部の** uuid — 外の `id` ではない。カーソルは
+不透明なので外には出ない。索引 `(updated_at, id)`）。
 時刻だけでは同一ミリ秒の行が落ちるので、必ず組で持つ。
 
 番号設計の切り替え（§6.3）より前に発行した**書類のカーソル**
@@ -173,18 +173,22 @@ IP 範囲外 / 背後のユーザーが利用停止 — **どれも同じ本文�
 `audit_logs.id` は単調増加の BigInt なので、そのままカーソルになる。
 **psql から直に消した行は観測できない** — これは仕様として明記する。
 
-1 件の形は `{ eventId, resource, id, number, key, deletedAt }`。**`id` は一覧・
-詳細が返す `id` と同じ値**（書類は行の uuid、マスタは主キー）で、連携先はこれで
-行を突き合わせる。書類の uuid は削除時に監査行の `before_data.id` に残し
-（`deleteDeliveryOrder`）、マスタは `record_key` がそのまま主キー
-（`lib/api-deletions-core.ts`）。`before_data.id` を書く前に記録された削除だけは
-`id` が `null` で、そのときは `key` で同定する。
+1 件の形は `{ eventId, resource, id, number, deletedAt }`。**`id` は一覧が返す
+`id` と同じ値**（書類は `CKK~DOR-2026-00003`、マスタは主キー — §6.3）で、連携先は
+これで行を突き合わせる。`number` は表示用の書類番号（id の後半。マスタは `null`）。
+
+`id` は監査行から作る（`lib/api-doc-id-core.ts` `apiIdFromAudit`）: 書類は
+`record_key`（保存形の参照 `CKK/DOR-…`）、それが無い古い行は法人付きの
+`record_id`、さらに `before_data` / `after_data` の `docRef` / `lineRef`。
+`deleteDeliveryOrder` は `before_data.docRef` も書く。**法人まで分からない行
+（番号だけが残っている記録）は `id` が `null`** — 既定の法人を黙って当てない。
+マスタは `record_key` がそのまま主キー。
 
 ## 6. 値の形
 
 | 対象 | 返し方 |
 |---|---|
-| 識別子 | 書類は `id`（行の uuid）と `companyCode` + `number`（`CKK` + `ORD-2026-00042`）。**番号だけでは一意でない**（§6.3） |
+| 識別子 | 書類は `id` = `CKK~ORD-2026-00042`（法人コード + 番号。これ 1 つで一意 — §6.3）。マスタは自分の主キー |
 | 状態 | DB の enum 値そのまま（`CONFIRMED`）。日本語ラベルは返さない |
 | 多言語列 | `{ "ja": "…", "en": "…" }` の生 JSON。`localized()` を通さない |
 | 金額 | 数値（文字列にしない）。通貨は別フィールド |
@@ -249,12 +253,48 @@ IP 範囲外 / 背後のユーザーが利用停止 — **どれも同じ本文�
 旧い形は `PREFIX-YYYYMM-NNNNN`（月次リセット・全社で 1 本）だった。
 
 **同じ番号が 2 つの法人に存在し得る。** 法人は番号の文字列に入らないので、
-`number` だけでは書類が決まらない。書類を同定するのは次のどちらか:
+`number` だけでは書類が決まらない。
 
-- `id` — 行の uuid。不変。**差分同期の突き合わせ・保存キーにはこれを使う**
-- `companyCode` + `number` — 人が読める組（`CKK` + `QOT-2026-00001`）。
-  URL やクエリで 1 つの文字列にするときは `CKK~QOT-2026-00001`（「id の姿」。
-  画面の URL と同じ）
+### 6.3.1 書類の id は 1 つだけ — `<法人コード>~<書類番号>`（2026-11-29・破壊的変更）
+
+**利用者の決定**: 書類の外部識別子は、法人と（会計）年度を含む業務キー
+**1 つ**にする。どこで見ても同じ値で 1 件に決まること。
+
+```
+CKK~QOT-2026-00001        見積書
+CKK~ORD-2026-00042-01     注文明細（請書の番号 + 枝番）
+```
+
+- 形は**画面の URL・Server Action が使う「id の姿」と同じ**
+  （`lib/doc-number.ts` `docIdOf`、純関数は `lib/api-doc-id-core.ts`）。
+  新しい形を発明していない。
+- 区切りが `~` なのは、**URL のパスの 1 区切りにそのまま入る**から
+  （`/` はパスの区切り、`%2F` は経路上のプロキシが戻すことがある。`~` は
+  予約されていない）。DB の列（`doc_ref` / `line_ref`）と多態参照は従来どおり
+  `/` の保存形 — 外向きの姿だけが `~`。
+- **行の uuid は外に出さない。** 一覧の `id`、関係の参照、`/deletions` の `id`、
+  Webhook の `resource.id` がすべてこの値。以前は一覧が uuid、Webhook が番号だけ +
+  別の `key`（`CKK/…`）で、同じ書類が場所によって 3 通りの名前を持っていた。
+- `companyCode` と `number` は **id の 2 つの部品**として残す（表示・絞り込み用）。
+  突き合わせ・保存キーには `id` を使う。
+
+番号を持たないもの（この形にできないもの）は自分の主キーのまま:
+
+| 対象 | `id` | 理由 |
+|---|---|---|
+| マスタ（`/business-partners` `/products` `/materials` `/material-types` `/plants` `/storage-locations`） | 主キー | 法人をまたいで共有し、年度ごとに採番しない |
+| `/billing-closings` | 行の uuid | 締日処理は番号を持たない処理記録 |
+| `/inventory/*` の行 | 行の uuid | 在庫の行・台帳の行で書類ではない |
+| 書類に埋め込んだ子行（`items[].id` / `steps[].id`） | 行の uuid | 親の書類の中でだけ意味を持つ |
+
+**注文明細は枝番の付いたものだけを返す。** 枝番は請書の確定で付き、以後
+変わらない。確定前の明細は外から指せる名前をまだ持たないので `/order-lines`
+に出さない（確定した時点で `updated_at` が動き、差分同期に載る）。
+
+**書類 1 件を引く口（`/api/v1/<resource>/{id}`）はまだ無い。** 作るときは
+この id（`parseApiDocId` — `~` の形だけを受け、uuid・番号だけは受けない）で引く。
+
+### 6.3.2 口ごとの項目
 
 書類を返す口（`/quotes` `/order-acceptances` `/delivery-orders`
 `/delivery-notes` `/invoices` `/work-orders`）の共通項目
@@ -262,45 +302,42 @@ IP 範囲外 / 背後のユーザーが利用停止 — **どれも同じ本文�
 
 | 項目 | 中身 |
 |---|---|
-| `id` | 行の uuid（**新規**。`/work-orders` は従来からある） |
-| `number` | 書類番号。**値が新しい形になった**（`QOT-2026-00001`）。項目名は従来のまま |
-| `companyCode` | 発行した自社法人のコード（**新規**） |
-| `fiscalYear` | 番号に入っている会計年度（**新規**） |
-| `docNumber` | `number` と同じ値（**新規**。別名） |
-| `legacyNumber` | 旧番号 `QOT-202607-00001`。切り替え前に採番された書類だけ、他は `null`（**新規**） |
+| `id` | 書類の id `CKK~QOT-2026-00001` |
+| `number` | 書類番号 `QOT-2026-00001`（id の後半） |
+| `companyCode` | 発行した自社法人のコード（id の前半） |
+| `fiscalYear` | 番号に入っている会計年度 |
+| `legacyNumber` | 旧番号 `QOT-202607-00001`。切り替え前に採番された書類だけ、他は `null` |
 
-個別の口:
+関係の参照（**すべて参照先の書類の id**）:
 
-| 口 | 変わったこと |
+| 口 | 項目 |
 |---|---|
-| `/order-lines` | `number` は `ORD-2026-00001-01`（未確定は従来どおり `null`）。`acceptanceNumber` は新しい形。**新規**: `companyCode` / `acceptanceId`（請書の uuid）/ `legacyNumber`（`ORD-202607-00001-01`） |
-| `/delivery-notes` | `deliveryOrderNumber` は新しい形。**新規**: `deliveryOrderId`（出荷書の uuid） |
-| `/billing-closings` | `invoiceNumber` は新しい形。**新規**: `invoiceId`（請求書の uuid）— 締日処理そのものは番号を持たない |
-| `/work-orders` | `number`（表示用の `WOR-2026-00001`）は新しい形。`lotNumber`（通し連番 int・法人をまたいで一意）は**変わらない** — 業務キーは引き続きこちら |
-| `/inventory/transactions` | `referenceId` は従来どおり番号。**新規**: `referenceCompanyCode`（書類を指す参照のときだけ。他は `null`） |
-| `/deletions` | `number` は新しい形の番号。`key`（主キー）で同定する — 番号は法人をまたいで重なる |
-| `/products` | **変わらない**（`PRD-YYYYMM-NNNN`。品目は法人をまたぐマスタで、書類の採番に載せない） |
+| `/order-lines` | `id`（`CKK~ORD-…-NN`）/ `acceptanceId` |
+| `/work-orders` | `orderLines[].orderLineId`。`lotNumber`（通し連番 int・法人をまたいで一意）は従来どおり現場の業務キー |
+| `/delivery-orders` | `workOrderId` / `items[].orderLineId` |
+| `/delivery-notes` | `deliveryOrderId` |
+| `/billing-closings` | `invoiceId` |
+| `/inventory/transactions` | `referenceId` — 出荷書・棚卸・指示書・注文明細を指すときは書類の id。指示書・注文明細は保存が uuid なので、ページごとに 1 回ずつ引いて直す。それ以外の参照（素材入荷の uuid など）は保存値そのまま |
+| `/deletions` | `id` |
+| Webhook | `resource.id` |
 
-親書類の番号（`acceptanceNumber` / `deliveryOrderNumber` / `invoiceNumber`）は
-**子と同じ法人の書類**なので、子の `companyCode` と組にすれば一意になる。
-uuid（`…Id`）で突き合わせるほうが確実。
+**消した項目**（2026-11-29）: `docNumber`（`number` の別名）、
+`acceptanceNumber` / `deliveryOrderNumber` / `invoiceNumber`（参照の id に
+番号が入っている）、`referenceCompanyCode`（同）、`/deletions` と Webhook の
+`key`（`id` が一意になったので不要）。**API は dev 限定**
+（`src/lib/dev-features.json` の `api`）で外部の連携先が居ないため、橋を
+架けずに切り替えた（§6.1 と同じ判断）。
 
-**旧番号は引ける。** 書類を番号で受ける入口（画面の URL・PDF・取込・
+**旧番号は引ける。** 書類を番号で受ける画面の入口（URL・PDF・取込・
 リンクプレビュー・ポータル）は、法人コード付きの id のほかに、番号だけ
 （`QOT-2026-00001`）と旧番号（`QOT-202607-00001`）も受ける
-（`lib/doc-ref.ts` `resolveDocId`）。番号だけで複数の法人に当たるときは
-**黙ってどれかを選ばない** — 「法人コードを付けて指定してほしい」と返す
-（機械向けの口では 409 相当。現時点で `/api/v1` に書類 1 件を引く口は無い）。
+（`lib/doc-ref.ts` `resolveDocId`）。`/api/v1` は id の形だけを受ける。
 
 **連携先がやること**
 
-1. 書類を `number` だけで保存・突き合わせているなら、`id`（または
-   `companyCode` + `number`）へ切り替える。切り替え前に保存した番号は
-   `legacyNumber` と突き合わせて引き直せる。
-2. 書類の口は**カーソル無しで全件同期からやり直す**（§5 — 旧カーソルは
-   `400 invalid_cursor`）。
-3. Webhook の `resource.id`（§9.2）も新しい形の番号になる。一意な鍵は
-   `resource.key`。
+1. 書類を uuid・番号だけ・`key` で保存しているなら、`id`（`CKK~…`）へ
+   切り替える。切り替え前に保存した番号は `legacyNumber` と突き合わせて引き直せる。
+2. 書類の口は**カーソル無しで全件同期からやり直す**。
 
 ## 7. 環境と公開
 
@@ -385,7 +422,7 @@ CKK ◀─(② 値の取得・Bearer GET)── n8n
 
 ### 9.2 送るのは**合図**であって中身ではない
 
-本文は「どの書類が・何をされ・いつ」まで（`event.type` / `resource.id` / `resource.key` /
+本文は「どの書類が・何をされ・いつ」まで（`event.type` / `resource.id`（一覧の `id` と同じ値 — §6.3）/
 `status.from→to` / 変わった**項目名**）。**値（金額・住所・数量）は載せない。**
 受け取った側が `/api/v1` を引き直す。
 
@@ -407,6 +444,11 @@ CKK ◀─(② 値の取得・Bearer GET)── n8n
 | VIEW / EXPORT / SEED / MIGRATE、登録簿に無い表 | 出さない |
 
 イベントを足すときは `WEBHOOK_RESOURCES`（`lib/webhook-core.ts`）へ 1 行。
+
+`resource.id` は一覧の `id` と同じ値で、監査行から作る（`apiIdFromAudit` —
+`/deletions` と同じ関数）。**指示書だけは監査行で決まらない**（`record_key` が
+行の uuid）ので、ディスパッチャが 1 回の問い合わせで `doc_ref` を引いて渡す
+（`webhook-dispatcher.ts` `resolveAuditIds`）。
 
 **監査行は 5 秒寝かせてから読む（`SETTLE_SECONDS`）。** `audit_logs.id` は挿入時に
 採番されコミットは少し遅れるので、id 101 が 100 より先にコミットすると、カーソルが

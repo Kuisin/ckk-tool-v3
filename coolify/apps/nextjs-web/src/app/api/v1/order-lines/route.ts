@@ -7,6 +7,9 @@
  * 行スコープは**親の注文請書の作成者**で決まる（明細に createdBy は無い）。
  * 画面（sales/order-lines/data.ts）と同じ考え方。
  *
+ * `id` は `CKK~ORD-FFFF-NNNNN-NN`（`_specs/api.md` §6.3）。枝番の付く前の
+ * （未確定の）明細は返さない — 外から指せる名前をまだ持たないため。
+ *
  * `shipToId` / `deliveryMethod` / `assignedPlantId` は §8 で明細ごとに
  * 持つようになったフィールド（`endUserId` は元々ここにあった）。新規の
  * 追加キーなので既存の読み手には非破壊。
@@ -22,12 +25,13 @@
 
 import { ownWhere } from "@ckk/authz-core";
 import { requireApiPermission } from "@/lib/api-authz";
+import { apiDocId } from "@/lib/api-doc-id-core";
 import { dateOnly, iso, localizedJson, num } from "@/lib/api-dto";
 import { invalidCursorResponse, parseListQuery, runList } from "@/lib/api-list";
 import { instanceOf } from "@/lib/api-problem";
 import { prisma } from "@/lib/db";
-import { docRefCompany } from "@/lib/doc-ref-core";
-import { relatedDocNumber } from "../doc-fields";
+import { docRefCompany, docRefNumber } from "@/lib/doc-ref-core";
+import { relatedDocId } from "../doc-fields";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -41,8 +45,15 @@ export async function GET(request: Request): Promise<Response> {
 
   // 明細そのものは作成者を持たないので、親の請書のスコープを継承する。
   const parentScope = ownWhere(gate.access, gate.ctx.userId, "createdBy");
-  const baseWhere =
-    Object.keys(parentScope).length === 0 ? {} : { acceptance: parentScope };
+  // **番号（枝番）の付いた明細だけ**を返す。明細の id は `CKK~ORD-…-NN` で、
+  // 枝番は請書の確定で初めて付く（以後不変）。確定前の明細は外から指せる名前を
+  // まだ持たないので出さない — 確定した時点で updated_at が動き、差分同期に載る。
+  const baseWhere = {
+    lineRef: { not: null },
+    ...(Object.keys(parentScope).length === 0
+      ? {}
+      : { acceptance: parentScope }),
+  };
 
   return runList({
     baseWhere,
@@ -55,9 +66,8 @@ export async function GET(request: Request): Promise<Response> {
         orderBy: orderBy as any,
         select: {
           id: true,
-          acceptanceId: true,
-          // 番号は DB が導出する（line_number。枝番の採番前は null）。
-          lineNumber: true,
+          // 番号・参照は DB が導出する（line_number / line_ref。枝番の採番前は null）。
+          lineRef: true,
           // 請書の番号・法人は関係から読む（旧い複合キーの列は読まない）。
           acceptance: { select: { docRef: true, legacyNumber: true } },
           branch: true,
@@ -90,15 +100,14 @@ export async function GET(request: Request): Promise<Response> {
     tiebreak: "id",
     toCursor: (r) => ({ kind: "id", id: r.id, t: r.updatedAt.toISOString() }),
     toDto: (r) => ({
-      id: r.id,
-      // 明細の番号は `ORD-FFFF-NNNNN-NN`。未確定は枝番が無いので null。
-      // **法人ごとの連番** — 同定は `id`（uuid）か `companyCode` + `number`。
-      number: r.lineNumber,
-      /** 発行した自社法人のコード（請書と同じ）。 */
+      /** 明細の id `CKK~ORD-FFFF-NNNNN-NN`（請書の id + 枝番）。 */
+      id: apiDocId(r.lineRef),
+      /** 明細の番号 `ORD-FFFF-NNNNN-NN`（id の後半。表示用）。 */
+      number: r.lineRef ? docRefNumber(r.lineRef) : null,
+      /** 発行した自社法人のコード（id の前半。請書と同じ）。 */
       companyCode: docRefCompany(r.acceptance.docRef),
-      /** 親の注文請書の uuid（`/order-acceptances` の `id`）。 */
-      acceptanceId: r.acceptanceId,
-      acceptanceNumber: relatedDocNumber(r.acceptance),
+      /** 親の注文請書の id（`CKK~ORD-…` — `/order-acceptances` の `id`）。 */
+      acceptanceId: relatedDocId(r.acceptance),
       /** 旧番号 `ORD-YYYYMM-NNNNN-NN`（切り替え前に採番された明細だけ）。 */
       legacyNumber:
         r.acceptance.legacyNumber && r.branch !== null

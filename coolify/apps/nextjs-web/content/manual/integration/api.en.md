@@ -38,11 +38,15 @@ Read everything once and **store the response's `syncedAt`**. From then on, pass
 
 ## Deletions are a separate door
 
-Physical deletions are **invisible** to `updatedSince`. Also read `GET /api/v1/deletions?sinceEventId=<last lastEventId>`. Most documents are represented by status instead of being deleted, so this mostly lists draft delivery orders. Rows deleted directly with psql cannot be observed — re-sync everything after any restore work.
+Physical deletions are **invisible** to `updatedSince`. Also read `GET /api/v1/deletions?sinceEventId=<last lastEventId>`. Most documents are represented by status instead of being deleted, so this mostly lists draft delivery orders. Each entry's `id` is the same value as the list `id`, so match the row to delete by it. Rows deleted directly with psql cannot be observed — re-sync everything after any restore work.
 
 ## Value shapes
 
-- Document numbers (`number`) look like `ORD-2026-00042`, the same as on screens and printouts. **A number alone does not identify a document** — the sequence runs per issuing company and per fiscal year, so another company can hold the same number. Match and store on `id` (the row uuid) or on the pair `companyCode` + `number`.
+- **A document's `id` is one value: the company code plus the document number** (e.g. `CKK~ORD-2026-00042`; an order line is `CKK~ORD-2026-00042-01`). The number sequence runs per issuing company and per fiscal year, so a bare number can collide with another company's document, but the `id` with its company code identifies exactly one document everywhere. Match and store on `id`.
+- The list `id`, every field that points at another document (`acceptanceId` / `workOrderId` / `orderLineId` / `deliveryOrderId` / `invoiceId` / `referenceId`), the `id` in the deletions feed and the webhook `resource.id` **all use the same form**. `~` is safe in URLs, so the value needs no encoding in a URL.
+- `companyCode` and `number` (`ORD-2026-00042`, as on screens and printouts) are the two parts of `id`, returned for display.
+- Master data (business partners, products, materials, material types, sites, storage locations) is shared across companies, so its `id` stays its own primary key. Rows without a number of their own — billing closings, stock rows, line rows inside a document (`items[].id` and so on) — also keep their row id.
+- An order line appears in the list once its order acceptance is confirmed and the line has a number.
 - Documents created with the earlier format (`ORD-202609-00042`) were renumbered; the original is in `legacyNumber`. See [Document number rules](/manual/en/start#doc-number).
 - Statuses are the raw DB values (`CONFIRMED`); no Japanese labels.
 - Multilingual columns are `{ "ja": "…", "en": "…" }`. Amounts are numbers with a separate currency field. Timestamps are RFC 3339 UTC.

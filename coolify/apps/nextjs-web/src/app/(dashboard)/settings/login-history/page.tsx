@@ -1,15 +1,18 @@
 import { getTranslations } from "next-intl/server";
 import { LoginHistoryView } from "@/components/settings/security/LoginHistoryView";
 import { requireAppRead } from "@/lib/authz-page";
+import { prisma } from "@/lib/db";
 import {
   getLoginAttemptSummary,
   listLoginAttempts,
 } from "@/lib/login-attempts";
 import {
+  loginHistoryUserLabel,
   parseDeviceOwnership,
   parseLoginHistoryDays,
   parseLoginOutcome,
   parseLoginSurface,
+  parseLoginUserId,
 } from "@/lib/login-history-filter-core";
 
 export const dynamic = "force-dynamic";
@@ -48,16 +51,30 @@ export default async function LoginHistoryPage({
     fingerprint: one("fp"),
     ownership: parseDeviceOwnership(one("own")),
     reason: one("reason"),
+    userId: parseLoginUserId(one("user")),
   };
 
   const tr = await getTranslations();
-  const [{ rows, nextCursor }, summary] = await Promise.all([
+  const [{ rows, nextCursor }, summary, filterUser] = await Promise.all([
     listLoginAttempts(filter),
     getLoginAttemptSummary(tr),
+    // 絞り込み中のユーザーの表示名（選択欄に名前を出すため）。一覧の
+    // 「ユーザー」列が見せる以上のものは読まない。
+    filter.userId
+      ? prisma.user.findUnique({
+          where: { id: filter.userId },
+          select: { id: true, displayName: true, username: true },
+        })
+      : null,
   ]);
 
   return (
     <LoginHistoryView
+      filterUser={
+        filterUser
+          ? { value: filterUser.id, label: loginHistoryUserLabel(filterUser) }
+          : null
+      }
       hasMore={nextCursor !== null}
       rows={rows}
       summary={summary}

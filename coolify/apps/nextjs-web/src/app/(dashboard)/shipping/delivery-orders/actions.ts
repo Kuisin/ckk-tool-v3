@@ -2324,8 +2324,10 @@ export async function deleteDeliveryOrder(
     return actionError(tr("common.outOfScope"));
   }
   try {
-    // 行の uuid を監査行に残す — 外部 API の /deletions が、一覧・詳細と同じ
-    // `id` で「どの行が消えたか」を返すため（番号は法人をまたいで重なる）。
+    // 監査行に参照（docRef）も残す — 外部 API の /deletions は一覧と同じ
+    // `id`（`CKK~DOR-…`）で「どの行が消えたか」を返す。ふだんは record_key から
+    // 決まるが、キーの解決に失敗した行でも本文から復元できるように（uuid は
+    // 監査の記録として従来どおり残す）。
     const target = await prisma.deliveryOrder.findFirst({
       where: { docRef: key.docRef, status: "DRAFT" },
       select: { id: true },
@@ -2344,7 +2346,7 @@ export async function deleteDeliveryOrder(
       action: "DELETE",
       tableName: "delivery_orders",
       recordId: number,
-      before: { id: target.id, status: "DRAFT" },
+      before: { id: target.id, docRef: key.docRef, status: "DRAFT" },
     });
     revalidate(number);
     return actionOk();

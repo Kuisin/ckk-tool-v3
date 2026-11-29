@@ -97,11 +97,12 @@ When there is nothing, 「**権限がありません**」 (No permissions) is sh
 
 The person's login records. Both successful and failed logins from the last 30 days are listed, newest first.
 
-> 💡 This block and 「登録端末（Web）」 below are shown only to people with the "Personal data access" permission. Others see the notice "Viewing login history and registered devices requires the "Personal data access" permission (personal_data)." and a link to [Login history](/manual/en/operations/system/login-history/user) (`SY0D`).
+> 💡 This block and 「登録端末（Web）」 below are shown only to people with the "Personal data access" permission. Others see the notice "Viewing login history and registered devices requires the "Personal data access" permission (personal_data)." and a link to [Login history](/manual/en/operations/system/login-history/user) (`SY0D`) narrowed to that person.
 
 - Each line shows 「**成功**」 (Success, green) or 「**失敗**」 (Failure, red) and how they logged in. For a failure, the reason is shown too.
 - The date and time are on the right. Details such as where they connected from (IP address) are checked in [Login history](/manual/en/operations/system/login-history/user) (`SY0D`) after approval.
 - If failures keep happening, it is a cue to check whether the person is mistyping or whether someone else is trying. To look at everyone at once, use [Login history](/manual/en/operations/system/login-history/user) (`SY0D`).
+- **View all in login history (SY0D)**, to the right of the heading, opens [Login history](/manual/en/operations/system/login-history/user) narrowed to this person over the whole period. This block only shows up to 30 records from the last 30 days, so use it to look further back.
 - When there are no records, 「**この期間のログイン記録はありません**」 (There are no login records in this period) is shown.
 
 ### 登録端末（Web） (Registered devices, web)

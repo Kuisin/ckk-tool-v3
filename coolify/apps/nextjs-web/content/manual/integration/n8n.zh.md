@@ -54,7 +54,7 @@ return [{ json: JSON.parse(raw) }];
 
    > 不同 n8n 版本获取原始请求体的方式不同。若无法运行，请确认 Webhook 节点的输出中是否有二进制数据。**若省略验证，请使 URL 无法猜测，并把 n8n 限制在内网**（不推荐）。
 3. **IF 节点**：`{{ $json.type }}` 是否为需要的事件（例如 `order_acceptance.status_changed` 且 `status.to == CONFIRMED`）。
-4. **HTTP Request 节点**：认证选 Header Auth，URL 为 `https://app-dev.ckk-tool.co.jp{{ $json.links.list }}`。从响应的 `data` 中选出 `number` 等于 `{{ $json.resource.id }}` 的行。数值到这一步才第一次收到。
+4. **HTTP Request 节点**：认证选 Header Auth，URL 为 `https://app-dev.ckk-tool.co.jp{{ $json.links.list }}`。从响应的 `data` 中选出 `id` 等于 `{{ $json.resource.id }}` 的行（`number` 可能在公司之间重复，请勿按 `number` 选择）。数值到这一步才第一次收到。
 
 需要去重时，把 `{{ $json.id }}` 记录到 n8n 的 Data Store（或数据库）中，已存在则停止。
 
