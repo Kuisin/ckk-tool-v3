@@ -54,7 +54,7 @@ return [{ json: JSON.parse(raw) }];
 
    > How to get the raw body differs between n8n versions. If it does not work, check that the Webhook node's output contains binary data. **If you skip verification, make the URL unguessable and keep n8n on the internal network** (not recommended).
 3. **IF node**: is `{{ $json.type }}` an event you want (e.g. `order_acceptance.status_changed` with `status.to == CONFIRMED`)?
-4. **HTTP Request node**: Header Auth credential, URL `https://app-dev.ckk-tool.co.jp{{ $json.links.list }}`. From the response's `data`, pick the row whose `number` equals `{{ $json.resource.id }}`. This is the first point where you receive values.
+4. **HTTP Request node**: Header Auth credential, URL `https://app-dev.ckk-tool.co.jp{{ $json.links.list }}`. From the response's `data`, pick the row whose `id` equals `{{ $json.resource.id }}` (do not pick by `number` — numbers can repeat across companies). This is the first point where you receive values.
 
 For deduplication, remember `{{ $json.id }}` in an n8n Data Store (or a DB) and stop if you have seen it.
 
