@@ -154,7 +154,7 @@ elseif (分配) than #blue
 elseif (工单完成) than #blue
   [role_system: 成品入库] <block_system>
   label: 工单完成;
-  desc: 所有工序完成后，良品带批次号入库，半成品作为半成品入库。材料预留解除，已用材料出库（不超过账面数量）。;
+  desc: 所有工序完成后，良品带批次号入库，半成品作为在制品入库。材料预留解除，已用材料出库（不超过账面数量）。;
 elseif (出货) than #blue
   if (库存) is (不足) than #orange
     [role_system: 以负数出库] <block_reject>

@@ -248,7 +248,7 @@ elseif (No flow) than #orange
   [role_admin: Set up flow] <block_apply>
   label: Approval set.;
   props: APP_MS0B;
-  desc: If the work order approval flow has no steps, the request cannot be sent.;
+  desc: If 「承認を使う」 (Use approval) is on but the work order approval flow has no steps, the request cannot be sent. Turned off, the work order goes straight to Approved without approval.;
   [loop]
 else
   [role_system: Pick approval flow] <block_system>

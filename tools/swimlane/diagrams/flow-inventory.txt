@@ -154,7 +154,7 @@ elseif (引当) than #blue
 elseif (指示書完了) than #blue
   [role_system: 完成品を入庫する] <block_system>
   label: 指示書完了;
-  desc: 全工程が完了すると良品がロット付きで、半製品は半製品として入庫する。素材の予約は外れ、使った分が出庫される（台帳に無い分は出庫しない）。;
+  desc: 全工程が完了すると良品がロット付きで、半製品は仕掛品として入庫する。素材の予約は外れ、使った分が出庫される（台帳に無い分は出庫しない）。;
 elseif (出荷) than #blue
   if (在庫) is (不足) than #orange
     [role_system: マイナスで出庫する] <block_reject>

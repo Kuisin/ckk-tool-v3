@@ -21,7 +21,7 @@ Both "Split" and "Merge" refer to **relationships between one document and anoth
 | Document (number) | How it is created | Split | Merge | Main related documents |
 |---|---|---|---|---|
 | [Price estimate](/manual/en/operations/sales/trial-estimate/user) (`EST`) | Created fresh (can optionally be linked to a product) | — | — | Product / price list |
-| [Price list](/manual/en/operations/sales/price-list/user) (`PRC`) | Created fresh (one entry per customer × product; variants added per order type) | — | — | Price estimate (basis for the unit price) / quote and order acceptance (source of the price) |
+| [Price list](/manual/en/operations/sales/price-list/user) (`PRC`) | Created fresh (one entry per issuing company × customer × item; a regrind item can also have one per target tool; variants added per order type) | — | — | Price estimate (basis for the unit price) / quote and order acceptance (source of the price) |
 | [Quote](/manual/en/operations/sales/quote/user) (`QOT`) | Created fresh | — | — | Price list (referenced) / order acceptance (can be raised on from it) / design request (can be raised in parallel) |
 | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`ORD`) | Imported from an order document (email / watched folder / upload), or created fresh. Can reference a quote as its source | — | — | Quote / order lines (generated on confirm) / design request (can be raised in parallel) |
 | Order line (`ORD-…-NN`) | Generated automatically when the order acceptance is confirmed (one per line; has no new/edit screen of its own) | **Yes** — split across several work orders (split fulfillment) / split across several delivery orders (split shipment) | — | Order acceptance (parent) / design request (can be raised when the order is taken) / work order / delivery order |
@@ -29,13 +29,13 @@ Both "Split" and "Merge" refer to **relationships between one document and anoth
 | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PRQ`) | Created fresh | — | — | Material purchase order (generated 1:1 by "convert to purchase order" once approved) |
 | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO`) | Converted from an approved purchase request (1:1), or created fresh without going through a purchase request | **Yes (partial receipt)** — the ordered quantity can be recorded as received over several separate deliveries | — | Purchase request (source of conversion, optional) / material receipt |
 | [Material receipt](/manual/en/operations/purchasing/material-receipt/user) | A record against a purchase order line, or a record of a direct receipt with no supplier | — | — | Material purchase order (order line, optional) |
-| [Outsource order](/manual/en/operations/purchasing/outsource-order/user) (`PU04`) | **Has no creation action of its own** — it appears in the list once a work order step's execution location is set to "outsourced" and a supplier is chosen (a list for watching status) | — | — | Work order (as the location a step is executed at) |
-| [Work order](/manual/en/operations/production/work-order/user) (`WOR`) | Created from an order line (stock portion / manufactured portion). Can also be copied from a previous work order, or created for independent stock with no order line attached | **Yes** — a finished lot can be shipped across several delivery orders (staged shipment) | **Yes (combined lot)** — several order lines for the same product can be gathered into one work order | Order lines (several, m:n) / drawing (can specify which version to use) / outsource order / delivery order |
+| [Outsource order](/manual/en/operations/purchasing/outsource-order/user) (`OUT`) | **Has no creation action of its own** — it appears in the list once a work order step's execution location is set to "outsourced" and a supplier is chosen (a list for watching status). Entering a request date on the step assigns the request number | — | — | Work order (as the location a step is executed at) |
+| [Work order](/manual/en/operations/production/work-order/user) (`WOR`) | Created from an order line (stock portion / manufactured portion / regrind). Can also be copied from a previous work order, or created for independent stock with no order line attached | **Yes** — a finished lot can be shipped across several delivery orders (staged shipment) | **Yes (combined lot)** — several order lines for the same product can be gathered into one work order | Order lines (several, m:n) / drawing (can specify which version to use) / outsource order / delivery order |
 | [Drawing](/manual/en/operations/production/design-file/user) (`PD06`) | Registered as a version on completion of a design request, or registered directly with no design request (such as importing an existing drawing) | — | — | Design request (source of registration, optional) / product / work order (can specify which version to use) |
 | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DOR`) | Created fresh. Choosing an order acceptance fills in the order lines that can be shipped | — (the downstream delivery note is created automatically on confirm; direct to end user makes two copies) | **Yes** — several order lines (which may span several order acceptances) can be gathered into one, but only for the combination of the same customer, the same ship-to, and the same delivery method (also the same end user for direct shipment) | Order acceptance / order lines (m:n) / delivery note (1:N) |
 | [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`DRN`) | **Has no creation action of its own** — generated automatically when a delivery order (a dispatch) is confirmed. One copy for standard delivery, two for direct to end user (without prices shown = to the end user / with prices shown = to the customer) | — | — | Delivery order (parent, 1:N) / invoice (source of its line items) |
-| [Invoice](/manual/en/operations/billing/invoice/user) (`INV`) | Generated from billing closing (one per billing closing) | — | — (its line items come from several documents totaled up by the billing closing; see below) | Billing closing (source, 1:1) / delivery order, delivery note, order line (source of line items) |
-| [Billing closing](/manual/en/operations/billing/billing-closing/user) | Run fresh for a customer × closing day (at most one per combination of the same customer and the same closing day) | — | **Yes** — totals up everything delivered in that period into one record | Invoice (destination, 1:1) |
+| [Invoice](/manual/en/operations/billing/invoice/user) (`INV`) | Generated from billing closing, or from shipments chosen in a manual invoice (`BL11`) that does not wait for the closing day. Either way, one per issuing own company (normally one) | — | — (its line items come from several documents totaled up by the billing closing; see below) | Billing closing (source) / delivery order, delivery note, order line, delivery order charges (source of line items) |
+| [Billing closing](/manual/en/operations/billing/billing-closing/user) | Running billing closing (from the screen, or automatically) makes one for each customer whose closing day has come (a scheduled closing is at most one per combination of the same customer and the same closing day). A manual invoice also makes one | — | **Yes** — totals up everything shipped (shipped, dispatch) and not yet invoiced in that period into one record | Invoice (destination, normally 1:1) |
 
 How the documents connect, as a diagram. First, the documents from order to invoice:
 
@@ -49,8 +49,8 @@ flowchart TD
   line -->|"split shipment / gathered (m:n)"| dor["Delivery order"]
   wo -->|"finished lot is shipped"| dor
   dor -->|"generated on confirm (1:N)"| drn["Delivery note"]
-  drn -->|"totals up the period's deliveries"| cls["Billing closing"]
-  cls -->|"generated (1:1)"| inv["Invoice"]
+  dor -->|"totals up the period's shipments"| cls["Billing closing"]
+  cls -->|"generated (normally 1:1)"| inv["Invoice"]
   qot -.->|"raised in parallel"| dsg["Design request"]
   line -.->|"raised when the order is taken"| dsg
   dsg -->|"registered as a version on completion"| dwg["Drawing"]
@@ -81,7 +81,7 @@ Conversely, the work order and the delivery order are the documents that can gat
 
 ### Billing closing and invoice — totaling up actuals
 
-Billing closing gathers up, for each customer's closing day, everything **delivered** in that period into a single total. The invoice is generated 1:1 from that billing closing, but its line items (`invoice_items`) line up as rows sourced from each of the several delivery orders, delivery notes and order lines that were totaled — the invoice itself is one document, but its content is a bundle of the actuals from several documents.
+Billing closing gathers up, for each customer's closing day, every delivery order **shipped (dispatch) and not yet invoiced** in that period into a single total. The invoice is generated from that billing closing (one per issuing own company; normally one), but its line items (`invoice_items`) line up as rows sourced from each of the several delivery orders, delivery notes and order lines that were totaled — the invoice itself is one document, but its content is a bundle of the actuals from several documents.
 
 ### Material purchase order — split receiving
 

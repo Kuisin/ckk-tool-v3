@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""コレクション内の全ダッシュボードに「期間」「通貨」フィルタを配線する（レイアウト非破壊）。
+"""コレクション内の全ダッシュボードに「期間」・状態（明細 / 請書）・表示通貨フィルタを配線する（レイアウト非破壊）。
 
   MB_URL=https://bi.ckk-tool.co.jp MB_API_KEY=mb_... MB_DB_ID=5 MB_COLLECTION_ID=6 \
     python3 wire-dashboard-filters.py
@@ -12,6 +12,11 @@ build-business-dashboards.py はダッシュボードを**自分のレイアウ�
 - パラメータ「期間」(slug date_range) が無ければ追加（既にあればその ID を使う —
   利用者が UI で付けたフィルタも壊さない）。「通貨」（原通貨）フィルタは廃止済み —
   このスクリプトは追加しない（換算切替は「表示通貨」が担う）。
+- 状態フィルタは 2 つ（enum が別なので混ぜない）。注文明細系ビューのカードがある
+  ダッシュボードには「状態（明細）」(slug line_status)、注文請書 / 注文明細系ビューの
+  カードがあるダッシュボードには「状態（請書）」(slug acceptance_status) を、無ければ
+  追加する。ID は build-business-dashboards.py と同じ決定的 ID。旧名「状態」の
+  line_status は「状態（明細）」へ改名する（本番は 2026-11 時点でこの 2 つ）。
 - 各カードのソーステーブル（analytics ビュー）の列から自動でマップ:
   期間 → DATE_PREF の優先順で最初に見つかった日付列 / 通貨 → currency 列があれば。
 - 既存の parameter_mappings は保持（同じパラメータの配線が無いときだけ追加）。
@@ -50,6 +55,12 @@ def api(method, path, body=None):
 def det_id(*parts):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "ckk-metabase://" + "/".join(parts)))
 
+
+# 状態フィルタ（slug → 既定名 / det_id の部品）。build-business-dashboards.py と同じ。
+STATUS_PARAMS = {
+    "line_status": ("状態（明細）", "param_status"),
+    "acceptance_status": ("状態（請書）", "param_acceptance_status"),
+}
 
 LINE_STATUS_TABLE_IDS = set()
 ACCEPTANCE_STATUS_TABLE_IDS = set()
@@ -113,8 +124,26 @@ def main():
                            "slug": "date_range", "type": "date/all-options", "sectionId": "date"})
             by_slug["date_range"] = params[-1]
             changed = True
-        # line_status（状態）はパラメータが既に存在するダッシュボードでのみ配線を管理
-        # （新規追加はしない — 状態フィルタはダッシュボード個別の判断）。
+        # 状態（明細）/ 状態（請書）— 該当ビューのカードがあるときだけ追加
+        card_tables = {(dc.get("card") or {}).get("table_id") for dc in d.get("dashcards", [])
+                       if dc.get("card_id")}
+        wants = {"line_status": bool(card_tables & LINE_STATUS_TABLE_IDS),
+                 "acceptance_status": bool(card_tables & ACCEPTANCE_STATUS_TABLE_IDS)}
+        for slug, (label, id_part) in STATUS_PARAMS.items():
+            if not wants[slug]:
+                continue
+            if slug not in by_slug:
+                new = {"id": det_id(d["name"], id_part)[:8], "name": label, "slug": slug,
+                       "type": "string/=", "sectionId": "string"}
+                # 本番の並び（期間 → 状態（明細）→ 状態（請書）→ 表示通貨）に寄せる
+                at = next((i for i, p in enumerate(params)
+                           if p.get("slug") == "display_currency"), len(params))
+                params.insert(at, new)
+                by_slug[slug] = new
+                changed = True
+            elif slug == "line_status" and by_slug[slug].get("name") == "状態":
+                by_slug[slug]["name"] = label
+                changed = True
         pid_by_slug = {slug: p["id"] for slug, p in by_slug.items()
                        if slug in ("date_range", "line_status", "currency",
                                    "acceptance_status", "display_currency")}

@@ -245,7 +245,7 @@ elseif (未设流程) than #orange
   [role_admin: 设置审批流程] <block_apply>
   label: 审批设置;
   props: APP_MS0B;
-  desc: 工单的审批流程一级都没有时无法申请。;
+  desc: 「承認を使う」（使用审批）为开启但工单的审批流程一级都没有时，无法申请。关闭后不经审批直接变为「已批准」。;
   [loop]
 else
   [role_system: 确定审批流程] <block_system>

@@ -321,7 +321,7 @@ desc: 送货单随货送达。直送时将不记载价格的一张交给最终�
 [role_ship: 设为已交货] <block_apply>
 label: 交货;
 props: APP_SH02,DN;
-desc: 送货单变为“已交货”并记录交货日。出货单必须已出货。完成至此的发货部分成为请款对象。;
+desc: 送货单变为“已交货”并记录交货日。出货单必须已出货。请款对象是已出货的发货部分，与是否已交货无关。;
 if (退货) is (有) than #orange
   [role_cust: 退回货物] <block_neutral>
   label: 退货;

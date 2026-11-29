@@ -28,6 +28,7 @@ Start with **0. The whole flow** to get the big picture, then open the section f
 - **Diamonds** are decisions; the text on each branch is the condition. Line colours: red = send back / reject, orange = exception / shortage, blue = normal alternative, purple = the user chooses. A line going back up is a "fix and try again" loop.
 - Box colours: blue = action, green = approval, red = send-back / error, yellow = waiting, grey = end (cancelled etc.), indigo = automatic system processing.
 - Click a diagram to open it full-screen and zoom in.
+- Where a table says a request cannot be raised without steps, or that a document passes straight through without steps, that is how a document behaves while its「**承認を使う**」(Use approval) switch in [Approval settings](/manual/en/operations/masters/approval-setting/user) (`MS0B`) has never been touched. Once the switch is changed, On means a request is refused without steps, and Off means the document proceeds without approval even if steps exist ([Turning approval off for a document type](/manual/en/operations/masters/approval-setting/user#approval-policy)).
 
 ## 0. The whole flow [#overview]
 
@@ -198,7 +199,7 @@ Covers raising a design request when a drawing is needed, through approval, star
 | 27 | Show the latest | System | (automatic) | When not pinned: latest of the ordering customer's series, otherwise latest generic. Another customer's series is never used. A work order mixing customers uses generic |
 
 ### Patterns to know
-- Approval settings has no steps for "Design request" → Request approval is refused and the request stays in Draft (unlike drawing versions, it does not pass straight through).
+- Approval settings has no steps for "Design request" → Request approval is refused and the request stays in Draft (unlike drawing versions, it does not pass straight through; only with「承認を使う」(Use approval) turned off does it proceed without approval).
 - Sending back while Pending approval (approval axis) differs from reopening after completion (work axis) → the first goes to Sent back and needs approval again; the second just returns to In progress and leaves approval records alone.
 - While Not started or In progress, only assignee and product can be changed from ⋯ → the request content was approved as is; to change it, cancel and raise a new request.
 - Completing the request and confirming the version are separate → a request can complete with a draft version, and confirming (20–24) may happen before or after completion. Work orders and the product master read confirmed versions only.
@@ -352,7 +353,7 @@ Covers everything from finding that material is short to ordering it, receiving 
 
 ### Patterns to keep in mind
 - A sent-back purchase request stays in Sent back and can be fixed and resubmitted; a sent-back material purchase order returns to Draft — the two documents go back to different places.
-- Without an approval flow (Approval settings `MS0B`), neither a purchase request nor a material purchase order can be sent for approval at all (it is not waved through).
+- Without an approval flow (Approval settings `MS0B`), neither a purchase request nor a material purchase order can be sent for approval at all (it is not waved through; only with「承認を使う」(Use approval) turned off do they proceed without approval).
 - Once Ordered, the open quantity (ordered − received) shows as incoming in Stock & requirements (`ST03`) and in the work order's material hint. Approved alone does not.
 - When only part of an ordered material arrives, record it with "Partial receipt" on the material purchase order. New entries and delivery-note intake in Material receipt (`PU03`) are direct purchases not linked to the PO, so the PO's open quantity does not fall, and pressing "Received" later puts the material into stock twice.
 - An Ordered PO left open instead of using "Close without receiving" keeps the missing quantity as incoming and inflates the stock outlook.
@@ -409,7 +410,7 @@ Stock is not typed in by people: it goes up and down automatically when the surr
 
 ## 8. Shipping — from delivery order to delivery [#shipping]
 
-This process puts finished products on a delivery order, ships them, and delivers the automatically created delivery notes until they are marked Delivered. Finishing products and stock belong to [Inventory](#inventory); closing and invoicing the delivered dispatches belongs to the next process, [Billing](#billing).
+This process puts finished products on a delivery order, ships them, and delivers the automatically created delivery notes until they are marked Delivered. Finishing products and stock belong to [Inventory](#inventory); closing and invoicing the shipped dispatches belongs to the next process, [Billing](#billing).
 
 ![Shipping flow (the four entry points of a delivery order, quantity-variance approval, number of delivery notes, shipping with a stock shortage, and returns)](../assets/diagrams/flow-shipping.en.svg)
 
@@ -445,7 +446,7 @@ This process puts finished products on a delivery order, ships them, and deliver
 | 26 | Mark partially shipped | System | (automatic) | Dispatch, total below the ordered quantity, not closed → order line Partially shipped. Product stock goes down |
 | 27 | Mark shipped | System | (automatic) | Dispatch, total at or above the ordered quantity, or closed → order line Shipped. Product stock goes down |
 | 28 | Receive the goods | Customer | — | The delivery note travels with the goods; for direct delivery the unpriced one goes to the end user |
-| 29 | Mark delivered | Shipping | [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`SH02`) | Issued → Delivered. Only once the delivery order is Shipped. From here on to [Billing](#billing) |
+| 29 | Mark delivered | Shipping | [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`SH02`) | Issued → Delivered. Only once the delivery order is Shipped. Closing in [Billing](#billing) does not wait for Delivered — it takes shipped dispatches |
 | 30 | Return the goods | Customer | — | Return → 31 / none → end |
 | 31 | Record the return | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`SH01`) | Shipped dispatches only. Stock goes back to the same lot (no shelf). The delivery order, order lines and billing do not change |
 

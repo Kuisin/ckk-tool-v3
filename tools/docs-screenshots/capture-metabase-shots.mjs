@@ -3,6 +3,8 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT_DIR = process.argv[2];
+// metabase-demo-shots.sh が MB_PORT を渡す（並行セッションと衝突しないよう可変）
+const MB = `http://localhost:${process.env.MB_PORT ?? "3033"}`;
 mkdirSync(OUT_DIR, { recursive: true });
 
 const TARGETS = [
@@ -25,19 +27,19 @@ async function main() {
   });
   const page = await context.newPage();
 
-  await page.goto("http://localhost:3033/auth/login", { waitUntil: "networkidle" });
+  await page.goto(`${MB}/auth/login`, { waitUntil: "networkidle" });
   // Language-agnostic selectors — the login page renders in Japanese now that
   // site-locale=ja is set (matching production), so English placeholder text
   // ("you@email.com" / "Sign in") no longer matches.
   await page.locator('input[type="email"], input[name="username"]').fill("manual-shots@example.invalid");
   await page.locator('input[type="password"]').fill("ManualShots2026!");
   await page.locator('button[type="submit"]').click();
-  await page.waitForURL("http://localhost:3033/", { timeout: 30000 });
+  await page.waitForURL(`${MB}/`, { timeout: 30000 });
   console.log("logged in");
 
   for (const t of TARGETS) {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(`http://localhost:3033/dashboard/${t.dashboard}`, { waitUntil: "networkidle" });
+    await page.goto(`${MB}/dashboard/${t.dashboard}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(3000);
     try {
       await page.waitForSelector('[data-testid="loading-spinner"]', { state: "detached", timeout: 15000 });

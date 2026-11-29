@@ -154,7 +154,7 @@ elseif (Allocation) than #blue
 elseif (WO completed) than #blue
   [role_system: Put away output] <block_system>
   label: WO done;
-  desc: When every step is completed, good pieces go into stock with the lot number and semi-finished ones as semi-finished. Material reservations are released and the used material is issued (never more than the ledger holds).;
+  desc: When every step is completed, good pieces go into stock with the lot number and semi-finished ones as WIP. Material reservations are released and the used material is issued (never more than the ledger holds).;
 elseif (Shipment) than #blue
   if (Stock) is (Short) than #orange
     [role_system: Ship into minus] <block_reject>
