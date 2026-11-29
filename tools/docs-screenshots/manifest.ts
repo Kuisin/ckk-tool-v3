@@ -67,6 +67,15 @@ export interface Shot {
   loggedOut?: boolean;
   /** "admin" = system 権限の管理者（demo1）で撮る（/settings/* 用）。既定は demo_shot。 */
   user?: "admin";
+  /**
+   * "dev" = **開発中の機能を開いたアプリ**（APP_ENV=dev の 2 本目・DEV_APP_URL）で撮る。
+   * src/config/dev-features.json が dev に閉じている機能（取引先ポータル / API
+   * クライアント / ディスプレイ）は、撮影の既定（APP_ENV=main = 本番の見た目）では
+   * 404 か非表示になるため。開発環境バーは撮影側で消すので見た目は main と同じ。
+   * orchestrate はこれを持つエントリを撮るときだけ 2 本目を起動する。
+   * 本番に出たら（dev-features.json の environments に main が入ったら）外すこと。
+   */
+  env?: "dev";
   /** "kiosk" = 現場タブレットアプリ（別ポート・端末 cookie 付き・縦長画面）で撮る。 */
   app?: "kiosk";
   /** ページ到達後の操作（モーダルを開く・フォームに入力する等）。 */
@@ -3086,7 +3095,7 @@ export const shots: Shot[] = [
     // 下書きの出荷書の概要タブ — 追加料金（送料 1 行）
     id: "delivery-order-charges-01",
     docPage: "operations/shipping/delivery-order/user",
-    path: "/shipping/delivery-orders/DOR-202607-00003",
+    path: "/shipping/delivery-orders/DOR-202607-00004",
     steps: async (page) => {
       await page.getByText("○○運輸 元払い").first().waitFor();
     },
@@ -3099,6 +3108,116 @@ export const shots: Shot[] = [
     steps: async (page) => {
       await page.getByText("梱包料").first().waitFor();
     },
+  },
+  // ── 開発中の機能（env: "dev" — APP_ENV=dev の 2 本目のアプリで撮る）─────────
+  // データは shared-db/sql/dev-features-demo-seed.sql。本番に出たら env を外す。
+  {
+    // SY0H 取引先ポータル — アカウント一覧 + 書類リンク
+    id: "portal-list-01",
+    docPage: "operations/system/portal/user",
+    path: "/settings/portal",
+    user: "admin",
+    env: "dev",
+    steps: async (page) => {
+      await page.getByText("田中 一郎").first().waitFor();
+      await page.getByText("鈴木 花子").first().waitFor();
+    },
+  },
+  {
+    // SY0H アカウント詳細 — 共有範囲・発行済みのリンク・閲覧記録
+    id: "portal-detail-01",
+    docPage: "operations/system/portal/user",
+    path: "/settings/portal/c9a00000-0000-4000-8000-000000000001",
+    user: "admin",
+    env: "dev",
+    steps: async (page) => {
+      await page.getByText("閲覧記録").first().waitFor();
+      await page.getByText("203.0.113.24").first().waitFor();
+    },
+  },
+  {
+    // 書類詳細の「ポータル共有」タブ（請求書。見積書はデモの有効期限が過ぎていて出ない）
+    id: "portal-share-01",
+    docPage: "operations/system/portal/user",
+    path: "/billing/invoices/INV-202606-00001?tab=portal",
+    user: "admin",
+    env: "dev",
+    steps: async (page) => {
+      await page.getByRole("button", { name: "リンクを発行" }).first().waitFor();
+      await page.getByText("t***@d***.example").first().waitFor();
+    },
+  },
+  {
+    // SY0I API クライアント — 一覧（クライアント・トークン）
+    id: "api-clients-list-01",
+    docPage: "operations/system/external-api/user",
+    path: "/settings/api-clients",
+    user: "admin",
+    env: "dev",
+    steps: async (page) => {
+      await page.getByText("販売管理システム連携").first().waitFor();
+      await page.getByText("••••••q7Xa").first().waitFor();
+    },
+  },
+  {
+    // SY0I 編集モーダル（説明・許可 IP 範囲・有効期限）
+    id: "api-clients-edit-01",
+    docPage: "operations/system/external-api/user",
+    path: "/settings/api-clients",
+    user: "admin",
+    env: "dev",
+    steps: async (page) => {
+      await page.getByText("販売管理システム連携").first().waitFor();
+      await page.getByRole("button", { name: "編集", exact: true }).first().click();
+      await page.getByRole("dialog").getByText("API クライアントを編集").first().waitFor();
+    },
+  },
+  {
+    // SY09 端末管理 — 「ディスプレイ」タブ
+    id: "kiosk-devices-displays-01",
+    docPage: "operations/system/kiosk-device/user",
+    path: "/settings/kiosk-devices",
+    user: "admin",
+    env: "dev",
+    steps: async (page) => {
+      await page.getByRole("tab", { name: "ディスプレイ" }).click();
+      await page.getByText("第1工場 生産ボード").first().waitFor();
+    },
+  },
+  {
+    // SY09 ディスプレイの詳細 — 表示内容 / 設定 / 履歴
+    id: "kiosk-display-detail-01",
+    docPage: "operations/system/kiosk-device/user",
+    path: "/settings/kiosk-devices/displays/c9a00000-0000-4000-8000-000000000201",
+    user: "admin",
+    env: "dev",
+    steps: async (page) => {
+      await page.getByText("第1工場 生産ボード").first().waitFor();
+      await page.getByRole("tab", { name: "表示内容" }).first().waitFor();
+    },
+  },
+  // ── SY0D ログイン履歴: 1 人に絞る（SY01 ユーザー詳細の「すべて見る」から）──
+  {
+    id: "login-history-user-01",
+    docPage: "operations/system/login-history/user",
+    path: "/settings/users?q=demo3",
+    user: "admin",
+    steps: async (page) => {
+      await page.getByText("demo3", { exact: true }).first().click();
+      await page.getByRole("link", { name: "ログイン履歴（SY0D）ですべて見る" }).click();
+      await page.waitForURL(/\/settings\/login-history\?/);
+      // 絞り込み欄に選んだ人の名前が出て、シードの 4 件が並ぶまで待つ
+      await page.getByText("198.51.100.7").first().waitFor();
+      // 選択欄は開いた直後に候補を取りに行き、その間だけ右端に読み込み中の印が
+      // 回る。写ると撮るたびに画像が変わるので、消えるまで待つ。
+      await page.waitForLoadState("networkidle");
+      await page
+        .locator(".mantine-InputWrapper-root:has(input[role=combobox]) .mantine-Loader-root")
+        .waitFor({ state: "detached" });
+    },
+    // 上のまとめ（直近 24 時間の件数）は撮影中のログインで変わる
+    mask: [".mantine-SimpleGrid-root"],
+    highlight: [{ role: "combobox", name: "ユーザー" }],
   },
   {
     id: "analytics-sales-01",

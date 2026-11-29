@@ -45,6 +45,9 @@
  *   SHOT_DB_PORT       DB のホスト側ポート（既定 55432）
  *   SHOT_APP_PORT      nextjs-web のポート（既定 3100）
  *   SHOT_KIOSK_PORT    nextjs-kiosk のポート（既定 3101）
+ *   SHOT_DEV_APP_PORT  開発中の機能を撮る 2 本目の nextjs-web（APP_ENV=dev）のポート
+ *                      （既定 3103）。manifest の `env: "dev"` のエントリを撮るときだけ
+ *                      起動する（下の startApps 参照）。
  *   SHOT_GOTENBERG_PORT PDF レンダラ（Gotenberg）のポート（既定 3102）。
  *                      コンテナ名は `<SHOT_DB_CONTAINER>-gotenberg`。これが無いと
  *                      PDF タブの撮影が「PDF generation failed」の画像になる
@@ -64,6 +67,7 @@ import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { shots } from "../manifest";
 
 const HERE = join(fileURLToPath(import.meta.url), "../..");
 const REPO = resolve(HERE, "../..");
@@ -75,6 +79,8 @@ const SHOT_DIR = join(NEXTJS_WEB, "content/manual/assets/screenshots");
 const DB_PORT = Number(process.env.SHOT_DB_PORT ?? 55432);
 const APP_PORT = Number(process.env.SHOT_APP_PORT ?? 3100);
 const APP_URL = process.env.APP_URL ?? `http://localhost:${APP_PORT}`;
+const DEV_APP_PORT = Number(process.env.SHOT_DEV_APP_PORT ?? 3103);
+const DEV_APP_URL = process.env.DEV_APP_URL ?? `http://localhost:${DEV_APP_PORT}`;
 const KIOSK_PORT = Number(process.env.SHOT_KIOSK_PORT ?? 3101);
 const KIOSK_URL = process.env.KIOSK_URL ?? `http://localhost:${KIOSK_PORT}`;
 // 同じマシンで別のワークツリーが同時に撮っていることがある（この машина は
@@ -130,6 +136,10 @@ const SEED_FILES_POST = [
   // 監査ログ正規化より前に置く。
   "sql/general-demo-seed.sql",
   "sql/system-demo-seed.sql",
+  // 開発中の機能（取引先ポータル / API クライアント / ディスプレイ — manifest の
+  // `env: "dev"`）の撮影データ + ユーザーの作成日時の固定。dev-role-users-seed 等が
+  // now() で入れた行を固定するので、ユーザーを作るシードより後に置く。
+  "sql/dev-features-demo-seed.sql",
   // 再研磨品目（MS0H）だけ。工程リスト・注文・価格表は**作らない** —
   // 理由はシードの頭に書いてある（既存の撮影がずれる / e2e の自動選択が止まる）。
   "sql/regrind-demo-seed.sql",
@@ -420,43 +430,87 @@ function stopKiosk(): void {
 }
 
 let appProc: ChildProcess | null = null;
+let devAppProc: ChildProcess | null = null;
 
-async function startApp(): Promise<void> {
-  log(`next start on :${APP_PORT}`);
-  appProc = spawn("pnpm", ["exec", "next", "start", "-p", String(APP_PORT)], {
+/**
+ * nextjs-web を 1 本起動する。同じビルド（.next）を 2 本で共有してよい —
+ * `next start` は読むだけ。
+ *
+ * appEnv は見た目と公開範囲を決める（lib/app-env.ts）:
+ *   main … 本番相当の見た目（開発環境バーなし・リリース済みアプリのみ）。既定。
+ *   dev  … src/config/dev-features.json が dev に閉じている機能も開く。manifest の
+ *          `env: "dev"` のエントリだけがこちらを撮る。開発環境バーは撮影側
+ *          （screenshots.spec.ts DEV_LOOK_CSS）が隠して main と同じ見た目に揃える。
+ */
+async function startAppInstance(
+  port: number,
+  url: string,
+  appEnv: "main" | "dev",
+): Promise<ChildProcess> {
+  log(`next start on :${port} (APP_ENV=${appEnv})`);
+  const proc = spawn("pnpm", ["exec", "next", "start", "-p", String(port)], {
     cwd: NEXTJS_WEB,
     env: {
       ...process.env,
       DATABASE_URL,
       AUTH_SECRET,
-      AUTH_URL: APP_URL,
+      AUTH_URL: url,
       ...(EXTERNAL_DATABASE_URL ? {} : { GOTENBERG_URL }),
       NODE_ENV: "production",
-      // 本番相当の見た目で撮る: 開発環境バー非表示 + リリース済みアプリのみ表示
-      APP_ENV: "main",
+      APP_ENV: appEnv,
+      // 外向き Webhook（SY0I）は署名鍵を暗号化して保管する鍵が無いと「暗号鍵が
+      // 設定されていません」の警告を出す。撮影用の固定値（本物の秘密ではない）。
+      // dev だけに渡す — main の撮影（SY0E AI プロバイダの未設定表示など）は変えない。
+      ...(appEnv === "dev"
+        ? { SETTINGS_ENCRYPTION_KEY: "docs-screenshots-fixed-settings-key-not-production" }
+        : {}),
     },
     stdio: "inherit",
   });
   for (let i = 0; i < 60; i++) {
     try {
-      const res = await fetch(`${APP_URL}/login`);
+      const res = await fetch(`${url}/login`);
       if (res.ok) {
-        log("app is up");
-        return;
+        log(`app is up (:${port})`);
+        return proc;
       }
     } catch {
       /* not up yet */
     }
     await sleep(1000);
   }
-  throw new Error("app did not become ready in 60s");
+  throw new Error(`app on :${port} did not become ready in 60s`);
+}
+
+/** 今回撮る manifest のエントリ（--only で絞ったもの）。 */
+function selectedShots(): typeof shots {
+  const only = flagValue("--only");
+  if (!only) return shots;
+  const ids = new Set(only.split(",").map((s) => s.trim()).filter(Boolean));
+  return shots.filter((s) => ids.has(s.id));
+}
+
+/**
+ * 今回の撮影に dev のアプリが要るか。**要らなければ起動しない** — 既定の撮影
+ * （env を書いていない 300 枚弱）の挙動と所要時間は変えない。
+ */
+function needsDevApp(): boolean {
+  return selectedShots().some((s) => s.env === "dev");
+}
+
+async function startApp(): Promise<void> {
+  // 本番相当の見た目で撮る: 開発環境バー非表示 + リリース済みアプリのみ表示
+  appProc = await startAppInstance(APP_PORT, APP_URL, "main");
+  if (needsDevApp()) {
+    devAppProc = await startAppInstance(DEV_APP_PORT, DEV_APP_URL, "dev");
+  }
 }
 
 function stopApp(): void {
-  if (appProc && !appProc.killed) {
-    appProc.kill("SIGTERM");
-    log("app stopped");
+  for (const p of [appProc, devAppProc]) {
+    if (p && !p.killed) p.kill("SIGTERM");
   }
+  log("app stopped");
 }
 
 // ── 4. capture / verify / lint ───────────────────────────────────────────────
@@ -481,6 +535,7 @@ function capture(outDir?: string): void {
     env: {
       ...process.env,
       APP_URL,
+      DEV_APP_URL,
       KIOSK_URL,
       SHOT_LOCALE: LOCALE,
       ...(outDir ? { PW_OUT_DIR: outDir } : {}),
