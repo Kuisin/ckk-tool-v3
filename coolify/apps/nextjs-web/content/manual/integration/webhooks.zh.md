@@ -56,8 +56,7 @@ webhook-signature: v1,K5oZfzN95Z9UhFK…=
   "occurredAt": "2026-09-10T04:11:52.881Z",
   "resource": {
     "type": "order_acceptance",
-    "id": "ORD-2026-00042",
-    "key": "CKK/ORD-2026-00042"
+    "id": "CKK~ORD-2026-00042"
   },
   "status": { "from": "DRAFT", "to": "CONFIRMED" },
   "links": {
@@ -68,7 +67,7 @@ webhook-signature: v1,K5oZfzN95Z9UhFK…=
 
 - `id` / `webhook-id` 在**重发时保持不变**，用于接收端去重。
 - `changedFields` 仅在 `.updated` 时出现，且**只有字段名**（不含数值）。`status` 仅在 `.status_changed` 时出现。
-- `resource.id` 是与画面一致的单据编号。**同一编号可能同时存在于另一家开具公司**，因此同时提供带公司代码的 `resource.key`（`<公司代码>/<单据编号>`），匹配时请使用它（编号规则见[单据编号规则](/manual/zh/start#doc-number)）。
+- `resource.id` 与 **API 列表返回的 `id` 是同一个值**。单据为带公司代码的单据编号（`<公司代码>~<单据编号>`），即使与另一家开具公司的编号相同，也只对应一张单据；主数据为主键。请在列表的 `data` 中选出 `id` 等于该值的行（编号规则见[单据编号规则](/manual/zh/start#doc-number)）。
 - 需要数据本身时，用 API 客户端的令牌 GET `links.list`。
 
 ### 事件类型

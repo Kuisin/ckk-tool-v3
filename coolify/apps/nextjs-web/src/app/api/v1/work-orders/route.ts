@@ -13,6 +13,9 @@
  * `_specs/api.md` §6.1）。項目名は従来のままで、それぞれ `/api/v1/products` /
  * `/api/v1/materials` の `id` と同じ id 空間を指す。
  *
+ * `id` は書類の id `CKK~WOR-FFFF-NNNNN`（`_specs/api.md` §6.3）。工程の `id` は
+ * 指示書の子行の uuid（番号を持たない）で、指示書の中でだけ意味を持つ。
+ *
  * `type` に **`REGRIND`** が増えている（2026-10-18 — `_specs/api.md` §6.2）。
  * 消した値は無いが、`default` 節の無い switch を書いた読み手は取りこぼす。
  */
@@ -23,7 +26,7 @@ import { iso, localizedJson } from "@/lib/api-dto";
 import { invalidCursorResponse, parseListQuery, runList } from "@/lib/api-list";
 import { instanceOf } from "@/lib/api-problem";
 import { prisma } from "@/lib/db";
-import { DOC_FIELDS_SELECT, docFields } from "../doc-fields";
+import { DOC_FIELDS_SELECT, docFields, relatedLineId } from "../doc-fields";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -73,7 +76,10 @@ export async function GET(request: Request): Promise<Response> {
           updatedAt: true,
           productItem: { select: { name: true, code: true } },
           orderLineLinks: {
-            select: { orderLineId: true, quantity: true },
+            select: {
+              quantity: true,
+              orderLine: { select: { lineRef: true } },
+            },
             orderBy: { sortOrder: "asc" },
           },
           ...(withSteps
@@ -105,8 +111,8 @@ export async function GET(request: Request): Promise<Response> {
     tiebreak: "id",
     toCursor: (r) => ({ kind: "id", id: r.id, t: r.updatedAt.toISOString() }),
     toDto: (r) => ({
-      // id / number（表示用の書類番号 WOR-FFFF-NNNNN）/ companyCode /
-      // fiscalYear / docNumber / legacyNumber
+      // id（`CKK~WOR-FFFF-NNNNN`）/ number / companyCode / fiscalYear /
+      // legacyNumber
       ...docFields(r),
       /** ロット番号 = 業務キー（QR `CKK:WO:<int>` と同じ値。法人をまたいで一意）。 */
       lotNumber: r.workOrderNumber,
@@ -121,7 +127,8 @@ export async function GET(request: Request): Promise<Response> {
       materialId: r.materialItemId,
       storageLocationId: r.storageLocationId,
       orderLines: r.orderLineLinks.map((l) => ({
-        orderLineId: l.orderLineId,
+        /** 注文明細の id（`CKK~ORD-…-NN` — `/order-lines` の `id`）。 */
+        orderLineId: relatedLineId(l.orderLine),
         quantity: l.quantity,
       })),
       ...("steps" in r && Array.isArray(r.steps)

@@ -17,7 +17,12 @@ import { iso } from "@/lib/api-dto";
 import { invalidCursorResponse, parseListQuery, runList } from "@/lib/api-list";
 import { instanceOf } from "@/lib/api-problem";
 import { prisma } from "@/lib/db";
-import { DOC_FIELDS_SELECT, docFields } from "../doc-fields";
+import {
+  DOC_FIELDS_SELECT,
+  docFields,
+  relatedDocId,
+  relatedLineId,
+} from "../doc-fields";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -46,7 +51,7 @@ export async function GET(request: Request): Promise<Response> {
           status: true,
           customerBpId: true,
           customerBranchBpId: true,
-          workOrderId: true,
+          workOrder: { select: { docRef: true } },
           fromPlantId: true,
           shippedAt: true,
           notes: true,
@@ -57,7 +62,7 @@ export async function GET(request: Request): Promise<Response> {
             select: {
               id: true,
               itemId: true,
-              orderLineId: true,
+              orderLine: { select: { lineRef: true } },
               lotNumber: true,
               quantity: true,
               notes: true,
@@ -74,7 +79,8 @@ export async function GET(request: Request): Promise<Response> {
       status: r.status,
       customerId: r.customerBpId,
       customerBranchId: r.customerBranchBpId,
-      workOrderId: r.workOrderId,
+      /** 指示書の id（`CKK~WOR-…` — `/work-orders` の `id`）。 */
+      workOrderId: relatedDocId(r.workOrder),
       fromPlantId: r.fromPlantId,
       shippedAt: iso(r.shippedAt),
       notes: r.notes,
@@ -82,7 +88,8 @@ export async function GET(request: Request): Promise<Response> {
       items: r.items.map((i) => ({
         id: i.id,
         productId: i.itemId,
-        orderLineId: i.orderLineId,
+        /** 注文明細の id（`CKK~ORD-…-NN`）。 */
+        orderLineId: relatedLineId(i.orderLine),
         lotNumber: i.lotNumber,
         quantity: i.quantity,
         notes: i.notes,

@@ -14,7 +14,7 @@ import { iso, num } from "@/lib/api-dto";
 import { invalidCursorResponse, parseListQuery, runList } from "@/lib/api-list";
 import { instanceOf } from "@/lib/api-problem";
 import { prisma } from "@/lib/db";
-import { DOC_FIELDS_SELECT, docFields, relatedDocNumber } from "../doc-fields";
+import { DOC_FIELDS_SELECT, docFields, relatedDocId } from "../doc-fields";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -41,8 +41,7 @@ export async function GET(request: Request): Promise<Response> {
         orderBy: orderBy as any,
         select: {
           ...DOC_FIELDS_SELECT,
-          deliveryOrderId: true,
-          // 親の出荷書の番号は関係から読む（旧い複合キーの列は読まない）。
+          // 親の出荷書は関係から読む（id = 法人コード付きの番号）。
           deliveryOrder: { select: { docRef: true } },
           status: true,
           deliveryMethod: true,
@@ -74,10 +73,8 @@ export async function GET(request: Request): Promise<Response> {
     toCursor: (r) => ({ kind: "id", id: r.id, t: r.updatedAt.toISOString() }),
     toDto: (r) => ({
       ...docFields(r),
-      /** 親の出荷書の uuid（`/delivery-orders` の `id`）。 */
-      deliveryOrderId: r.deliveryOrderId,
-      /** 親の出荷書の番号。納品書と同じ法人の書類（`companyCode` が共通）。 */
-      deliveryOrderNumber: relatedDocNumber(r.deliveryOrder),
+      /** 親の出荷書の id（`CKK~DOR-…` — `/delivery-orders` の `id`）。 */
+      deliveryOrderId: relatedDocId(r.deliveryOrder),
       status: r.status,
       deliveryMethod: r.deliveryMethod,
       recipientId: r.recipientBpId,

@@ -21,6 +21,7 @@
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import type { LookupAddress } from "node:dns";
 import type { LookupFunction } from "node:net";
+import { apiIdFromAudit } from "./api-doc-id-core";
 
 // ── 資源の登録簿 ─────────────────────────────────────────────────────────
 
@@ -321,13 +322,12 @@ export interface WebhookEventPayload {
   occurredAt: string;
   resource: {
     type: string;
-    /** 書類番号（`ORD-2026-00042`）またはマスタの id。画面・API と同じ公開識別子。 */
-    id: string | null;
     /**
-     * 安定キー。番号を持つ書類は法人コード付きの参照（`CKK/ORD-2026-00042`）—
-     * 番号（id）は自社法人ごとの連番なので、番号だけでは書類が 1 つに決まらない。
+     * 一覧（`/api/v1`）の `id` と同じ値。書類は法人コード付きの
+     * `CKK~ORD-2026-00042`（番号は法人ごとの連番なので番号だけでは決まらない）、
+     * マスタは主キー。決まらない古い記録だけ null。
      */
-    key: string | null;
+    id: string | number | null;
   };
   /** status が変わったとき（`.status_changed`）だけ。値は enum のまま。 */
   status?: { from: string; to: string };
@@ -344,6 +344,11 @@ export interface WebhookEventPayload {
 export function buildEventPayload(
   row: AuditRowLike,
   type: string,
+  /**
+   * DB で引いた id（監査行だけでは決まらない資源 — 指示書は record_key が
+   * uuid — のためにディスパッチャが渡す）。undefined なら監査行から決める。
+   */
+  resolvedId?: string | number | null,
 ): WebhookEventPayload | null {
   const res = resourceOfEventType(type);
   if (!res || res.table !== row.tableName) return null;
@@ -354,7 +359,10 @@ export function buildEventPayload(
     type,
     apiVersion: "v1",
     occurredAt,
-    resource: { type: res.resource, id: row.recordId, key: row.recordKey },
+    resource: {
+      type: res.resource,
+      id: resolvedId !== undefined ? resolvedId : apiIdFromAudit(row),
+    },
     links: {
       // 1 秒戻す: updatedSince は包含境界で、時計の丸めで取りこぼさないため。
       list: `/api/v1${res.apiPath}?updatedSince=${encodeURIComponent(
@@ -382,7 +390,7 @@ export function buildPingPayload(
     type: PING_EVENT_TYPE,
     apiVersion: "v1",
     occurredAt: now.toISOString(),
-    resource: { type: "webhook", id: null, key: null },
+    resource: { type: "webhook", id: null },
     links: { list: "/api/v1/me" },
   };
 }

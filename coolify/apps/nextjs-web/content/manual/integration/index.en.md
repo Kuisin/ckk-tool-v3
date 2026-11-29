@@ -24,6 +24,7 @@ flowchart TD
 
 - **A webhook is a signal, not the data.** It says "order acceptance `ORD-2026-00042` went from `DRAFT` to `CONFIRMED`" — and never carries **values** such as amounts or addresses. The receiver pulls values through the API. Authorization, row scope and output shape therefore live in **one place (the API)**, and webhooks never become a second leak path.
 - **Webhooks are allowed to be lossy.** Whether a delivery is missed, reordered or duplicated, API incremental sync always lets you catch up. Webhooks are the fast path; the API is the source of truth.
+- **One id per document.** In the API, in webhooks and in the deletions feed alike, a document appears under the same value: its document number with the company code (e.g. `CKK~ORD-2026-00042`). Store and match on that single value.
 - **Permissions come from the API client.** Each endpoint is bound to an API client and receives **only events for resources that client can read**. Remove the permission and delivery stops, even without deleting the endpoint.
 - **Only to places n8n can be reached.** Endpoint URLs must be https, or http to internal hosts (Docker service names, private IPs, `.loc`).
 
