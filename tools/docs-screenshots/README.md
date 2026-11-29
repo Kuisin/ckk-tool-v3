@@ -291,6 +291,39 @@ app :3130）。`--reuse` は起動済みのスタックに対して走らせる�
 > （docs:shots がビルド前に自動実行）。プレースホルダは撮影で上書きされるので、
 > **灰色一色の PNG が残っていたら、その id の撮影が失敗している** サインです。
 
+## 開発中の機能を撮る（manifest の `env: "dev"`）
+
+撮影の既定は **APP_ENV=main**（本番の見た目・リリース済みアプリだけ）。そのため
+`coolify/apps/nextjs-web/src/config/dev-features.json` が dev に閉じている機能
+（取引先ポータル SY0H と書類の「ポータル共有」タブ / API クライアント SY0I /
+SY09 の「ディスプレイ」タブ）は、そのままでは 404 か非表示になって撮れない。
+
+そういう 1 枚には manifest に `env: "dev"` を書く:
+
+```ts
+{ id: "portal-list-01", docPage: "…", path: "/settings/portal", user: "admin", env: "dev" }
+```
+
+- orchestrate は、今回撮るエントリに `env: "dev"` が 1 枚でもあるときだけ、同じ
+  ビルドから **2 本目の nextjs-web を APP_ENV=dev で起動する**
+  （`SHOT_DEV_APP_PORT`、既定 3103。外から渡すなら `DEV_APP_URL`）。無ければ起動
+  しない — 既定の撮影の挙動も所要時間も変わらない。
+- 撮影側（`screenshots.spec.ts` `DEV_LOOK_CSS`）が **開発環境バー（オレンジの帯）を
+  消し、ヘッダーの高さを main と同じに戻す**ので、画像は main と見分けがつかない。
+  dev と main で違うのはほかにホーム画面の「未リリース」印だけなので、**ホームは
+  dev で撮らないこと**。
+- dev のアプリには撮影用の固定 `SETTINGS_ENCRYPTION_KEY` を渡す（外向き Webhook の
+  「暗号鍵が設定されていません」警告を出さないため）。main には渡さない。
+- データは `shared-db/sql/dev-features-demo-seed.sql`（ポータルのアカウント・共有範囲・
+  書類リンク・閲覧記録 / API クライアント 2 件とトークン / ディスプレイ 2 台）。
+- `--reuse` で撮るときは、dev のアプリも自分で立てておく（`APP_ENV=dev`・同じ
+  `DATABASE_URL`・`AUTH_URL=http://localhost:<SHOT_DEV_APP_PORT>`）。cookie は
+  ポートを区別しないので、ログインは main 側のものがそのまま効く。
+- その機能が本番に出たら（`dev-features.json` の `environments` に main が入ったら）
+  `env: "dev"` を外す。
+- `content/internal/`（管理マニュアル）にはスクリーンショットの仕組みが無い
+  （lint も対象外）。ディスプレイの画像は操作マニュアル（SY09）側に載せている。
+
 ## Metabase ダッシュボードの撮影（`analytics.md` 用）
 
 `content/manual/analytics.md`（分析ダッシュボード / CKK 業務・労務分析）の
