@@ -18,10 +18,12 @@ written to ckk-db-dev. Run this AFTER `pnpm docs:seed` (needs a running
 `ckk-shots-db`) and BEFORE the Metabase build step.
 """
 import argparse
+import os
 import subprocess
 import sys
 
-LOCAL_CONTAINER = "ckk-shots-db"
+# metabase-demo-shots.sh と同じ名前（並行セッションと衝突しないよう上書き可）
+LOCAL_CONTAINER = os.environ.get("SHOT_DB_CONTAINER", "ckk-shots-db")
 
 
 def local_psql(args_list, input_data=None):

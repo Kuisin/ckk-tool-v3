@@ -301,14 +301,23 @@ manifest.ts / Playwright の通常フロー（本文 §撮影の追加手順）�
 ```bash
 cd tools/docs-screenshots
 pnpm exec playwright install chromium   # 初回のみ
-scripts/metabase-demo-shots.sh
+# ckk-db-dev の実コンテナ名（Coolify のハッシュ名 — 取り方はスクリプト冒頭）
+CKK_DB_DEV_CONTAINER=<name> \
+  SHOT_DB_CONTAINER=ckk-mbshots-db SHOT_DB_PORT=55472 MB_PORT=3043 \
+  scripts/metabase-demo-shots.sh
 ```
+
+コンテナ名・ポートは全部上書きできる（`SHOT_DB_CONTAINER` / `SHOT_DB_PORT` /
+`MB_PORT`、Metabase 側は `<SHOT_DB_CONTAINER>-mb` / `-mb-db` / `-net`）。
+既定の `ckk-shots-db` は他のワークツリーの `docs:shots` と同じ名前で、互いに
+`docker rm` し合うので、並行作業中は必ず別の名前を渡すこと。
 
 **本物の bi.ckk-tool.co.jp には一切触れない。** 使い捨ての Postgres（`pnpm
 docs:seed` と同じ仕組み）+ 使い捨ての `metabase/metabase:v0.63.14` コンテナを
 ローカルに立て、analytics ビュー・grants・JA ラベルを適用し、
 `coolify/common/metabase/build-business-dashboards.py` で CKK 業務の 4 枚を、
-`scripts/metabase-demo-build.py` 内で労務分析の 1 枚（4 カード）を組み立てて
+`scripts/metabase-demo-build.py` 内で労務分析の 1 枚（3 カード・フィルタ 3 つ —
+本番と同じ）を組み立てて
 撮影し、コンテナを破棄する。労務（`kot` スキーマ）は Prisma 管理外で本番
 （ckk-db-main）にしか実データが無いため、`scripts/metabase-kot-demo-seed.sql`
 が実物の DDL（`pg_dump --schema-only`）だけを流用し、社員・勤怠は完全に架空の
@@ -316,9 +325,11 @@ docs:seed` と同じ仕組み）+ 使い捨ての `metabase/metabase:v0.63.14` �
 
 ダッシュボード（カード構成・フィルタ）が本番で変わったら、このスクリプトも
 追随が要る。特に労務分析はビルドスクリプトを持たないぶん `scripts/
-metabase-demo-build.py` の `cards_spec` を直接書き換える。本番の実際の構成は
-`coolify/common/metabase/README.md`「業務ダッシュボード」と、
-`ssh 192.168.50.15` で metabase-db を直接読む方法（同 README）で確認できる。
+metabase-demo-build.py` の `build_labor_dashboard()`（カード・配置・`LABOR_P_*`
+フィルタ）を直接書き換える。本番の実際の構成は管理者 API キー（Keychain
+`ckk-metabase-admin-api-key`）で **GET だけ** — `/api/dashboard/<id>`（配置・
+フィルタ・配線）と `/api/card/<id>`（クエリ）— を読んで確かめる（2026-11 に
+この方法で照合済み）。
 
 ## 決定性の設計
 

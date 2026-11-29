@@ -49,7 +49,7 @@ Quote and order performance.
 - **注文請書 総数 / 注文明細 総数 (Order acceptance / order line totals)** — counts.
 - **受注金額 合計 (Total order amount)** — the total in the selected display currency (cancelled orders excluded).
 - **注文請書 状態別 / 注文明細 状態別 (By status)** — counts per status.
-- **受注金額 月次 (Monthly order amount)** — the monthly trend.
+- **受注金額 月次 (Monthly order amount)** — the order amount trend. Despite the name, it is grouped by week.
 - **顧客別 受注金額 上位 (Top customers by order amount)**.
 - **最近の注文明細 (Recent order lines)** — a table of recent order lines. Clicking an order line number opens its detail page in the main app.
 - **営業担当別 受注金額 (By sales rep)** — order amount per sales rep.
