@@ -65,7 +65,8 @@ function Field({ label, value }: { label: string; value: ReactNode }) {
       <Text c="dimmed" size="xs">
         {label}
       </Text>
-      <Text fw={500} size="sm">
+      {/* div: value に Badge（div）が来る。p の中に div を置くと hydration が割れる（#418） */}
+      <Text component="div" fw={500} size="sm">
         {value}
       </Text>
     </Stack>
