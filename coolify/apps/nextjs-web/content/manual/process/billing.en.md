@@ -40,7 +40,7 @@ The full list of each step's branches and the app to use is in [Business Flow](/
 
 At the **closing day** set for each customer, total up what was shipped in that period (delivery orders that are「出荷済」(shipped) with type「発送」(dispatch)). The closing day, payment terms and payment day registered in the [Customer master](/manual/en/operations/masters/business-partner/user) are used.
 
-The billing closing is run **for a date you choose** (up to today). One run closes every customer whose closing day has come by that date, and **where the closing day has already passed, a draft invoice is created right away**. A close whose closing day is exactly that date stays「未処理」(unprocessed) and can be invoiced from the next day, one at a time or in bulk from the list. To see in advance how much a later closing day will bill, use「**試算**」(Simulate) — it saves nothing and accepts future dates. Depending on settings, it also runs automatically every morning between 6 and 7 (steps … [Standard flow §11](/manual/en/process/default-flow#stage-11)).
+The billing closing is run **for a date you choose** (up to today). One run closes every customer whose closing day has come by that date, and **where the closing day has already passed, a draft invoice is created right away**. A close whose closing day is today (the day you run it) stays「未処理」(unprocessed) and can be invoiced from the next day, one at a time or in bulk from the list. To see in advance how much a later closing day will bill, use「**試算**」(Simulate) — it saves nothing and accepts future dates. Depending on settings, it also runs automatically every morning between 6 and 7 (steps … [Standard flow §11](/manual/en/process/default-flow#stage-11)).
 
 To bill without waiting for the closing, use「**手動請求**」(Manual invoice) in the invoice list to pick a customer's unbilled shipments and create a draft invoice.
 
@@ -50,7 +50,7 @@ To bill without waiting for the closing, use「**手動請求**」(Manual invoic
 
 ### 2–5. Invoice
 
-Check the line items and amounts (subtotal, tax, total) of the invoice that was created, and issue it. Issuing saves the PDF. Only invoices with manually added extra charges need approval before they are issued. Set it to「送付済」(sent) once it has been sent to the customer — **the app sends no email**; it only records that and when it was sent. Set it to「支払済」(paid) once payment is confirmed; if a payment approval flow is set up, the final approval makes it paid. Both approvals pass straight through when no steps are configured in the approval settings. **These states are money management itself**, so change them only after confirming the actual payment.
+Check the line items and amounts (subtotal, tax, total) of the invoice that was created, and issue it. Issuing saves the PDF. Only invoices with manually added extra charges need approval before they are issued. Set it to「送付済」(sent) once it has been sent to the customer — **the app sends no email**; it only records that and when it was sent. Set it to「支払済」(paid) once payment is confirmed; if a payment approval flow is set up, the final approval makes it paid. Both approvals pass straight through when「承認を使う」(use approval) is switched off in the approval settings, or no step is configured (with it switched on and no step, the request cannot be made). **These states are money management itself**, so change them only after confirming the actual payment.
 
 Invoices are created **per own company**. Even for the same customer and the same closing, when the shipments span more than one [own company](/manual/en/operations/masters/own-company/user), they are split into one invoice per company, and the number is taken from that company's sequence. The issuer block (name, address, registration number) and the company seal on the PDF are those of the invoice's issuer company.
 
@@ -60,7 +60,7 @@ Invoices are created **per own company**. Even for the same customer and the sam
 
 ### 6. Handing over to accounting
 
-An issued invoice can be exported **per invoice** as a journal CSV for the accounting software (TKC FX4 Cloud) (the invoice's「…」→「会計連携CSV」(Accounting CSV); not from the billing closing screen). The first export posts an accounting document that freezes its content, and the billing closing that created that invoice moves from「処理済」(processed) to「**エクスポート済**」(exported). Later downloads return the same CSV. Draft invoices cannot be exported. To correct a mistake, cancel it with「反対仕訳を作成」(Create reversal — a reason is required) and export again.
+An issued invoice can be exported **per invoice** as a journal CSV for the accounting software (TKC FX4 Cloud) (column order, character encoding and default account codes are set in [Accounting export](/manual/en/operations/system/accounting/user)) (the invoice's「…」→「会計連携CSV」(Accounting CSV); not from the billing closing screen). The first export posts an accounting document that freezes its content, and the billing closing that created that invoice moves from「処理済」(processed) to「**エクスポート済**」(exported). Later downloads return the same CSV. Draft invoices cannot be exported. To correct a mistake, cancel it with「反対仕訳を作成」(Create reversal — a reason is required) and export again.
 
 The sales account is normally the one from the tax category (or the default if none). **To book regrind sales to a different account from product sales**, enter the regrind account under "sales account code by order type" in [Accounting export](/manual/en/operations/system/accounting/user) (`SY0J`). When one invoice mixes products and regrinding, the sales rows are exported split by account.
 
@@ -82,7 +82,7 @@ Check whether the delivery order is「出荷済」(shipped). Also, a delivery or
 Check the customer master's closing day, payment terms and payment day settings. Billing follows those settings.
 
 **The amount differs from what was expected**
-The line items come from delivery orders. Check the delivery order's quantity and billing unit price.
+The line items come from delivery orders. Check the delivery order's quantity, billing unit price (fixed when the delivery order is confirmed) and extra charges.
 
 ## Related pages
 

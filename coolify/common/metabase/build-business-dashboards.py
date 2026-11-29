@@ -21,11 +21,17 @@
 値のカスタム表示 — /api/field/:id/dimension + /values）で行う。表・グラフ・
 フィルタのドロップダウンすべてで日本語になる。
 
-ダッシュボードフィルタ: 全ダッシュボードに「期間」（日付範囲）+「通貨」。MBQL
-カードはダッシュボードパラメータを **列に直接マップ**できる（template tag 不要）。
-通貨列が無いビューのカード（工程・素材在庫・在庫予約・締日処理）は通貨フィルタの
-対象外（未マップ = フィルタで変化しない）。指示書・製品在庫の通貨は「製品の通貨」。
+ダッシュボードフィルタ: 全ダッシュボードに「期間」（日付範囲）。金額カードを持つ
+ダッシュボード（受注・売上 / 請求）には「表示通貨」（JPY/USD 切替・既定 JPY）。
+受注・売上にはさらに「状態（明細）」（slug line_status = 注文明細の status）と
+「状態（請書）」（slug acceptance_status = 注文請書の status。明細系ビューでは
+acceptance_status 列）の 2 つ — enum が別なので 1 つにまとめない。MBQL カードは
+ダッシュボードパラメータを **列に直接マップ**できる（template tag 不要）。
 工程の期間は started_at（実行日）基準。請求月次は issued_at 基準。
+
+レイアウト（DASHBOARDS）は本番（bi.ckk-tool.co.jp）の現物に合わせてある
+（2026-11 に GET で読んで照合）。「営業担当別 受注金額 月次」はカードとしては
+残すが（_カード に存在する）ダッシュボードには置かない — 本番がそうなっている。
 """
 import json
 import os
@@ -158,9 +164,14 @@ LIST_VALUE_FIELDS = [
     ("v_order_lines", "status"), ("v_order_lines_disp", "status"),
 ]
 
-# 状態フィルタ（受注・売上）— 注文明細の status を持つビューのカードに配線する。
-# 注文請書の status は別 enum（取込ワークフロー）なので対象外。
+# 状態フィルタ（受注・売上）は 2 つ。enum が別なので混ぜない。
+#   状態（明細）line_status       … 注文明細の status（明細系ビューのみ）
+#   状態（請書）acceptance_status … 注文請書の status。明細系ビューでは
+#                                    acceptance_status 列（請書ヘッダの状態）
 STATUS_FILTER_TABLES = {"v_order_lines", "v_order_lines_disp"}
+ACCEPTANCE_STATUS_COL = {"v_order_acceptances": "status",
+                         "v_order_lines": "acceptance_status",
+                         "v_order_lines_disp": "acceptance_status"}
 
 # ─── カード定義（MBQL） ──────────────────────────────────────────────
 # table   … analytics ビュー名（source-table + フィルタマップ先）
@@ -190,9 +201,13 @@ CARDS = [
     dict(key="ol_by_status", name="注文明細 状態別", display="bar",
          table="v_order_lines", date_col="order_date", cur=True,
          q=dict(agg=("count",), breakout=["status"], order_desc_agg=True)),
+    # 名前は「月次」だが本番は週単位で集計している（UI で変更されたものに合わせる）
     dict(key="sales_monthly", name="受注金額 月次", display="bar",
          table="v_order_lines_disp", date_col="order_date", disp=True,
-         q=dict(agg=("sum", "amount_disp"), breakout=[("order_date", "month"), "display_currency"],
+         viz={"graph.x_axis.title_text": "注文日", "graph.y_axis.title_text": "合計金額",
+              "graph.x_axis.scale": "timeseries",
+              "graph.dimensions": ["order_date", "display_currency"], "graph.metrics": ["sum"]},
+         q=dict(agg=("sum", "amount_disp"), breakout=[("order_date", "week"), "display_currency"],
                 filters=[("!=", "status", "CANCELLED")])),
     dict(key="sales_by_customer", name="顧客別 受注金額 上位", display="row",
          table="v_order_lines_disp", date_col="order_date", disp=True,
@@ -205,6 +220,7 @@ CARDS = [
                 expressions={"営業担当": ("coalesce", "sales_staff", "（担当未設定）")},
                 breakout=[("expr", "営業担当"), "display_currency"],
                 filters=[("!=", "status", "CANCELLED")], order_desc_agg=True)),
+    # ダッシュボードには置かない（カードだけ残す — 本番と同じ）
     dict(key="sales_staff_monthly", name="営業担当別 受注金額 月次", display="bar", stacked=True,
          table="v_order_lines_disp", date_col="order_date", disp=True,
          q=dict(agg=("sum", "amount_disp"),
@@ -284,10 +300,11 @@ CARDS = [
 # ─── ダッシュボード定義（グリッド: 幅 24。row/col/sizeX/sizeY） ──────
 DASHBOARDS = [
     dict(name="受注・売上", description="注文請書・注文明細・受注金額の概況", layout=[
-        ("oa_total", 0, 0, 6, 3), ("ol_total", 0, 6, 6, 3), ("sales_total", 0, 12, 12, 3),
-        ("oa_by_status", 3, 0, 8, 6), ("ol_by_status", 3, 8, 8, 6), ("sales_monthly", 3, 16, 8, 6),
-        ("sales_by_customer", 9, 0, 12, 7), ("oa_recent", 9, 12, 12, 7),
-        ("sales_by_staff", 16, 0, 12, 7), ("sales_staff_monthly", 16, 12, 12, 7),
+        ("oa_total", 0, 0, 8, 3), ("ol_total", 0, 8, 8, 3), ("sales_total", 0, 16, 8, 3),
+        ("sales_monthly", 3, 0, 24, 11),
+        ("oa_by_status", 14, 0, 8, 6), ("sales_by_customer", 14, 8, 16, 6),
+        ("ol_by_status", 20, 0, 8, 7), ("oa_recent", 20, 8, 16, 7),
+        ("sales_by_staff", 27, 0, 24, 10),
     ]),
     dict(name="生産進捗", description="指示書・工程の状態と進行中の指示書", layout=[
         ("wo_total", 0, 0, 8, 3), ("wo_inprogress", 0, 8, 8, 3), ("step_total", 0, 16, 8, 3),
@@ -421,7 +438,7 @@ NO_UNIT_TABLES = {"v_material_inventory"}
 def viz_for(c):
     """表示設定。単位の接頭/接尾辞はクエリ仕様から導出する:
     件数(count) → 「件」 / 金額 sum → 「¥」 / 本数系 quantity → 「本」。"""
-    vs = {}
+    vs = dict(c.get("viz") or {})
     if c.get("stacked"):
         vs["stackable.stack_type"] = "stacked"
 
@@ -521,6 +538,7 @@ def main():
                        "collection_id": COLLECTION_ID})["id"]
         date_pid = det_id(d["name"], "param_date")[:8]
         status_pid = det_id(d["name"], "param_status")[:8]
+        acc_status_pid = det_id(d["name"], "param_acceptance_status")[:8]
         disp_pid = det_id(d["name"], "param_display_currency")[:8]
         has_status = any(cards_by_key[ck]["table"] in STATUS_FILTER_TABLES for ck, *_ in d["layout"])
         has_disp = any(cards_by_key[ck].get("disp") for ck, *_ in d["layout"])
@@ -530,16 +548,20 @@ def main():
             {"id": date_pid, "name": "期間", "slug": "date_range",
              "type": "date/all-options", "sectionId": "date"},
         ]
+        # 並びは本番と同じ: 期間 → 状態（明細）→ 状態（請書）→ 表示通貨
+        if has_status:
+            parameters.append({"id": status_pid, "name": "状態（明細）", "slug": "line_status",
+                               "type": "string/=", "sectionId": "string"})
+            parameters.append({"id": acc_status_pid, "name": "状態（請書）",
+                               "slug": "acceptance_status",
+                               "type": "string/=", "sectionId": "string"})
         if has_disp:
             # 表示通貨（JPY/USD 切替ボタン）。金額は事前計算列（amount_disp）から。
             # 縦持ちビューは 1 通貨に絞らないと二重計上のため required + 既定 JPY。
             parameters.append({"id": disp_pid, "name": "表示通貨", "slug": "display_currency",
                                "type": "string/=", "sectionId": "string",
-                               "default": ["JPY"], "required": True})
-        if has_status:
-            # 状態（注文明細 enum。注文請書カードは別 enum のため未配線）
-            parameters.append({"id": status_pid, "name": "状態", "slug": "line_status",
-                               "type": "string/=", "sectionId": "string"})
+                               "default": ["JPY"], "required": True,
+                               "isMultiSelect": False})
         dashcards = []
         for i, (ck, row, col, sx, sy) in enumerate(d["layout"]):
             c = cards_by_key[ck]
@@ -557,6 +579,12 @@ def main():
                 mappings.append({
                     "parameter_id": status_pid, "card_id": key_to_id[ck],
                     "target": ["dimension", ["field", fields[(c["table"], "status")], None]],
+                })
+            if has_status and c["table"] in ACCEPTANCE_STATUS_COL:
+                mappings.append({
+                    "parameter_id": acc_status_pid, "card_id": key_to_id[ck],
+                    "target": ["dimension", ["field",
+                               fields[(c["table"], ACCEPTANCE_STATUS_COL[c["table"]])], None]],
                 })
             dashcards.append({
                 "id": -(i + 1), "card_id": key_to_id[ck],

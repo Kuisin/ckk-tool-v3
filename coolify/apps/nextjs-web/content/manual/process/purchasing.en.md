@@ -53,7 +53,7 @@ The approver checks the content and approves. **If it is sent back, fix the cont
 
 ### 3. Making the purchase order (material purchase order)
 
-Make a purchase order from the approved request (it can also be made directly without going through a request). This is where you decide the **supplier, the unit price and the expected date**. Since the unit price is later also used as a reference for material cost in price estimates, enter the actual transaction price.
+Make a purchase order from the approved request (it can also be made directly without going through a request). This is where you decide the **supplier, the unit price and the expected date**. Since the unit price is later also used as a reference for material cost in price estimates, enter the actual transaction price. If you have the supplier's quote or order acceptance, 「AI で読み取る」 (Read with AI) on the new screen can fill in the form (no purchase order exists until you save). Once a purchase order is made from a request, the request becomes Ordered.
 
 ![Approved purchase request. The convert-to-purchase-order button is highlighted with a red box](../assets/screenshots/flow-purchase-order-create-01.png)
 
@@ -65,11 +65,11 @@ Check the amount and terms, and request approval. Once approved, place the order
 
 ### 6. Recording the receipt
 
-Record the material that arrived. **The stock at the receiving site increases as of the recorded date.** Ordered material is recorded **on its material purchase order screen**; doing so creates a material receipt record linked to the purchase order automatically.
+Record the material that arrived. **Recording it increases the stock at the receiving site** (a receipt recorded on a purchase order takes the day it is recorded as its received date). Ordered material is recorded **on its material purchase order screen**; doing so creates a material receipt record linked to the purchase order automatically.
 
 **The split-receiving branch** — when everything has arrived,「**入荷完了**」(Receiving complete) receives the rest at once. When only part has arrived,「**分割入荷**」(Partial receipt) receives just that part (receiving more than the ordered quantity is refused). When every line reaches its ordered quantity, the purchase order becomes「入荷完了」(received) automatically. When it is decided that the rest will not come,「**未入荷のまま完了**」(Close without receiving) closes the order with a reason, without receiving anything.
 
-> ⚠️ Do not record arrivals of ordered material with「新規作成」(New) or「納品書から登録」(From a delivery note) in [Material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PU03`). Those receipts are not linked to the purchase order, so its remaining quantity does not go down, and pressing「入荷完了」(Receiving complete) later puts the same material into stock a second time. The Material receipt screen is only for material bought without a purchase order (direct purchases).
+> ⚠️ Do not record arrivals of ordered material with「新規作成」(New) or「納品書から登録」(From a delivery note) in [Material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PU03`). Those receipts are not linked to the purchase order, so its remaining quantity does not go down, and pressing「入荷完了」(Receiving complete) later puts the same material into stock a second time. The Material receipt screen is only for material bought without a purchase order (direct purchases). If the same material has an ordered purchase order still waiting for receipt, a confirmation appears before registering.
 
 The screen below is Material receipt, used to record a direct purchase.
 
@@ -85,8 +85,8 @@ Outsourcing does not come from a purchase request or a purchase order but from a
 
 | Document | How the state moves |
 |----------|----------------------|
-| Purchase request | Draft → Pending approval → Approved → Ordered (can be sent back or cancelled) |
-| Material purchase order | Draft → Pending approval → Approved → Ordered → Received (can be cancelled) |
+| Purchase request | Draft → Pending approval → Approved → Ordered (Ordered as soon as it is converted to a purchase order. Can be sent back. Can be cancelled until it is converted) |
+| Material purchase order | Draft → Pending approval → Approved → Ordered → Received (sending back returns it to Draft. Can be cancelled until it is ordered) |
 
 ## Where things tend to get stuck
 
@@ -94,7 +94,7 @@ Outsourcing does not come from a purchase request or a purchase order but from a
 Check whether the reason for the request says nothing more than "because we need it". It can be judged when it states which step of which product it is for, and by when.
 
 **Approval cannot be requested**
-If the purchase request or material purchase order approval flow has no steps, approval cannot be requested. An administrator creates the steps in [Approval settings](/manual/en/operations/masters/approval-setting/user) (`MS0B`).
+If 「承認を使う」 (Use approval) is on for purchase requests or material purchase orders but the approval flow has no steps, approval cannot be requested. An administrator creates the steps in [Approval settings](/manual/en/operations/masters/approval-setting/user) (`MS0B`) (if you do not route them through approval, turning 「承認を使う」 off makes the approval request go straight to Approved).
 
 **Stock does not increase**
 The receipt may not have been recorded yet. Record the quantity that arrived and the receiving site — with「入荷完了」(Receiving complete) or「分割入荷」(Partial receipt) on the purchase order for ordered material, or in Material receipt for material bought without a purchase order.

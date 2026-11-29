@@ -346,18 +346,18 @@ desc: 確定すると納品書が自動で作られる。;
 [role_ship: 出荷する] <block_apply>
 label: 出荷;
 props: APP_SH01;
-desc: 製品在庫が減り、注文明細が「出荷済」になる。;
+desc: 製品在庫が減り、注文明細が「一部出荷」か「出荷済」になる。;
 [role_ship: 納品済にする] <block_apply>
 label: 納品;
 props: APP_SH02;
 [role_acct: 締日で締める] <block_money>
 label: 締日処理;
 props: APP_BL02;
-desc: 顧客ごとの締日で、その期間の納品分をまとめる。;
+desc: 顧客ごとの締日で、その期間に出荷した分をまとめ、請求書の下書きまで作る。;
 [role_acct: 請求書を送付する] <block_money>
 label: 請求;
 props: APP_BL01,INV;
-desc: 締めた内容から請求書をつくり、発行して PDF を送る。;
+desc: 請求書の下書きを確かめて発行し、PDF を送る。;
 [role_cust: 代金を支払う] <block_neutral>
 label: 支払い;
 [role_acct: 入金を記録する] <block_money>

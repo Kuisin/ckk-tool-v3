@@ -222,7 +222,7 @@ elseif (No) than
 endif
 [role_system: Pick approval flow] <block_system>
 label: Flow;
-desc: Approval settings choose the flow by total, delivery method and site, and notify the first group.;
+desc: Approval settings choose the flow by total, delivery method and site, and notify the first group. Unit prices not as on the price list append the custom-value approval steps. With approval turned off, it is Approved at once.;
 [role_appr: Approve each step] <block_approve>
 label: Approval;
 props: APP_CM01,OA;

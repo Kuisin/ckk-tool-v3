@@ -76,6 +76,7 @@ The full list of each step's branches and the app to use is in [Business Flow](/
 
 - The price and the valid period are saved, and from then on this price list is referenced by later quotes and orders.
 - A price estimate used as the basis for a unit price becomes「**価格表登録済**」(Registered) and can no longer be edited as it is (this is so that a past amount never changes afterward).
+- A price list holding values not carried over from the price estimate (a hand-entered base price, per-tier custom prices, and so on) goes through approval if Approval settings has steps for「独自値の追加承認」(additional approval for custom values). Until that approval is done, the price list is not used for unit prices on quotes or order acceptances.
 
 ## 3. Quote — presenting the amount to the customer [#stage-3]
 
@@ -95,7 +96,7 @@ The full list of each step's branches and the app to use is in [Business Flow](/
 - On save, a quote number (QOT-) is assigned automatically.
 - Issuing saves a PDF and puts the quote in a state ready to hand to the customer.
 
-> 💡 A product not in the price list gets no unit price and shows a warning. You must register a price estimate, then a price list, before making the quote.
+> 💡 A product not in the price list (or a line whose quantity matches no quantity tier) gets no unit price, and the quote cannot be saved. You must register a price estimate, then a price list, before making the quote.
 
 ## (In parallel) Design request — when there is no drawing [#design-request]
 
@@ -118,13 +119,13 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 - Registering to the drawing bundles the files uploaded at that time into a single version (v1, v2, …), and it replaces the [product master](/manual/en/operations/masters/product/user)'s latest drawing. A work order can also specify which version to use.
 - Versions are counted per "product × ordering customer". The request's ordering customer becomes the series directly; if it is empty, the version becomes **generic** (used by work orders for customers with no drawing of their own).
 
-> 💡 If [Approval settings](/manual/en/operations/masters/approval-setting/user) has no step at all for "Design request", an approval request cannot be raised. The steps can be varied by trigger, request kind (new / revision) and priority.
+> 💡 If [Approval settings](/manual/en/operations/masters/approval-setting/user) has no step at all for "Design request", an approval request cannot be raised. The steps can be varied by trigger, request kind (new / revision) and priority. To run without approval, turn off「承認を使う」(Use approval) in Approval settings (pressing the approval request then moves the request straight to「**未着手**」(Not started)).
 
 ## 4. Order acceptance — receiving the order [#stage-4]
 
 ### What happens (who does what)
 
-1. Bring the order document (fax, PDF) received from the customer into [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SA04`), then check and correct the results of the read. The delivery method (standard delivery / direct to end user) and the end user are also decided here. **If it is direct to end user and the end user is left unspecified, neither an approval request nor confirmation is possible.** If the customer will bring their own delivery note (e.g. with a barcode printed), attach 「顧客提供の納品書」(customer-supplied delivery note) here (a marker for whoever prepares the shipment — it can only be changed while still a draft).
+1. Bring the order document (fax, PDF) received from the customer into [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SA04`), then check and correct the results of the read. The delivery method (standard delivery / direct to end user) and the end user are also decided here, line by line. **If a direct-to-end-user line has no end user specified, neither an approval request nor confirmation is possible.** If the customer will bring their own delivery note (e.g. with a barcode printed), attach 「顧客提供の納品書」(customer-supplied delivery note) here (a marker for whoever prepares the shipment — it can only be changed while still a draft).
 2. Once the content is confirmed, request approval. The approver checks the content and presses「**承認**」(Approve).
 
 ![Order acceptance pending approval. The approve action is highlighted with a red box](../assets/screenshots/flow-order-acceptance-01.png)
@@ -133,7 +134,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 - Reading the imported order document happens automatically, and the customer, product, quantity and price are filled into the draft.
 - The total amount is calculated automatically.
-- Each line's unit price is filled in automatically from the customer's price list (customer × product × order type × quantity). To accept a different price, enter "override the unit price" on that line. A line that does not match the price list without being overridden is shown on screen as a price mismatch — how to fix it is covered in [Sales flow](/manual/en/process/sales).
+- Each line's unit price is filled in automatically from the customer's price list (customer × product × order type × quantity). To accept a different price, enter "override the unit price" on that line. A line that does not match the price list without being overridden is shown on screen as a price mismatch — how to fix it is covered in [Sales flow](/manual/en/process/sales). If any line was accepted at a price different from the price list, the「独自値の追加承認」(additional approval for custom values) steps, when set in Approval settings, are added after the normal approval steps.
 
 ## 5. Confirming order lines — the order becomes final [#stage-5]
 
@@ -159,7 +160,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What the system does automatically
 
-- A work order number (a running number) is assigned automatically. This number becomes the lot number as-is, and a QR code that the shop floor scans is printed on the work order document.
+- A work order number (WOR-) and a separate running **lot number** are assigned automatically. The lot number is also given to the allocated order lines and the stock lot, and a QR code (the lot number) that the shop floor scans is printed on the work order document.
 - Creating a work order does not allocate stock by itself. For the portion taken from stock, the stock allocated by「在庫照合」(stock matching) on the order line is issued when the work order completes. See [Production flow](/manual/en/process/production) for how to read stock.
 
 ## 7. Approval — confirming that manufacturing may begin [#stage-7]
@@ -176,7 +177,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 - Each step's approval is recorded, and the next step's approver is notified.
 - Once every step is approved, manufacturing can begin.
 
-> 💡 If [Approval settings](/manual/en/operations/masters/approval-setting/user) has no step at all for "Work order", an approval request cannot be raised.
+> 💡 If [Approval settings](/manual/en/operations/masters/approval-setting/user) has no step at all for "Work order", an approval request cannot be raised. To run without approval, turn off「承認を使う」(Use approval) (pressing the approval request then makes it「**承認済**」(Approved) straight away).
 
 ## 8. Manufacturing — the shop floor runs the steps [#stage-8]
 
@@ -204,7 +205,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What happens (who does what)
 
-1. Choosing an order acceptance in [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`SH01`) fills in the order lines that can be shipped. Decide the quantity to ship from the finished lot and save. Multiple order acceptances can be put on one delivery order only when they share **the same customer, the same ship-to, and the same delivery method**.
+1. Choosing an order acceptance in [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`SH01`) fills in the order lines that can be shipped. Decide the quantity to ship from the finished lot and save. Multiple order acceptances can be put on one delivery order only when they share **the same customer, the same ship-to, and the same delivery method** (for direct to end user, also the same end user).
 
 ![New delivery order screen. The order acceptance selection field is highlighted with a red box](../assets/screenshots/flow-delivery-order-01.png)
 
@@ -215,7 +216,8 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 ### What the system does automatically
 
 - On save, a delivery order number (DOR-) is assigned automatically.
-- Setting it to shipped reduces stock, and the order line's state changes to「**一部出荷**」(Partially shipped) or「**出荷済**」(Shipped).
+- Setting it to shipped reduces stock, and the order line's state changes to「**一部出荷**」(Partially shipped) or「**出荷済**」(Shipped). Even short of the ordered quantity, it becomes「**出荷済**」(Shipped) if「この出荷で注文明細を締める」(Close the order lines with this shipment) was chosen on the delivery order.
+- When closing at a quantity different from the order (over/short delivery), depending on the partner's settings an approval may be required before confirming.
 
 ## 10. Delivery note — delivering it [#stage-10]
 
@@ -238,11 +240,11 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What happens (who does what)
 
-1. In [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BL02`), choose a customer's closing day and run「**締日処理を実行**」(Run billing closing).
+1. In [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BL02`), choose a date (today by default) and run「**締日処理を実行**」(Run billing closing). Every customer whose closing day has come by that date is closed at once.
 
 ![Billing closing list screen. The run button is highlighted with a red box](../assets/screenshots/flow-billing-closing-01.png)
 
-2. Check the closed content, then press「**請求書を生成**」(Generate invoice).
+2. For closings whose closing day has passed, the invoice draft is already created by the run. A closing left「**未処理**」(Unprocessed) — for example one whose closing day was that very day — is turned into an invoice with「**請求書を生成**」(Generate invoice) on its detail screen from the day after the closing day.
 
 ![Billing closing detail screen. The generate invoice button is highlighted with a red box](../assets/screenshots/flow-invoice-generate-01.png)
 
@@ -252,8 +254,9 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What the system does automatically
 
-- Running billing closing automatically totals up everything delivered in that period.
-- Generating the invoice assigns an invoice number (INV-) automatically, and issuing it saves a PDF.
+- Running billing closing automatically totals up, per customer, everything shipped in that period (shipped delivery orders of type dispatch).
+- When the invoice draft is created, an invoice number (INV-) is assigned automatically, and issuing it saves a PDF.
+- Depending on the company's settings, billing closing also runs automatically every morning around 6 a.m.
 - A closed period can be exported as a journal CSV file for the accounting software.
 
 ## Related pages

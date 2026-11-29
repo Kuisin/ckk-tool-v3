@@ -43,8 +43,10 @@
 #      *-ja.sql, with the data-source name swapped), and runs
 #      coolify/common/metabase/build-business-dashboards.py against it for
 #      the 4 CKK業務 dashboards. The 労務分析 dashboard has no reusable
-#      builder script (it predates that pattern) — its 4 cards are recreated
-#      here as native SQL against kot.v_labor.
+#      builder script (it predates that pattern) — its 3 cards are recreated
+#      in metabase-demo-build.py as query-builder (MBQL) questions against
+#      kot.v_labor, mirroring the live ones (names, joins, aggregations,
+#      layout, and the 3 filters 期間 / 会社 / 時間のグルーピング).
 #   7. Captures all 5 dashboards full-page with Playwright
 #      (capture-metabase-shots.mjs) into content/manual/assets/screenshots/.
 #   8. Tears down every local container/network. Nothing persists except the
@@ -75,11 +77,20 @@ cd "$(dirname "$0")/.."   # tools/docs-screenshots/
 
 REPO_ROOT="$(cd ../.. && pwd)"
 SHOT_DEST="$REPO_ROOT/coolify/apps/nextjs-web/content/manual/assets/screenshots"
-MB_PORT=3033
+# Every container/network/port is overridable — other worktrees run
+# `pnpm docs:shots` with the same defaults and `docker rm` each other's
+# containers otherwise (see repo memory "throwaway DB name collision").
+export SHOT_DB_CONTAINER="${SHOT_DB_CONTAINER:-ckk-shots-db}"
+export SHOT_DB_PORT="${SHOT_DB_PORT:-55432}"
+export MB_PORT="${MB_PORT:-3033}"
+MB_CONTAINER="${MB_CONTAINER:-${SHOT_DB_CONTAINER}-mb}"
+MB_DB_CONTAINER="${MB_DB_CONTAINER:-${SHOT_DB_CONTAINER}-mb-db}"
+MB_NET="${MB_NET:-${SHOT_DB_CONTAINER}-net}"
+MB_TMP="${MB_TMP:-/tmp/mb-shots-${SHOT_DB_CONTAINER}}"
 MB_ADMIN_EMAIL="manual-shots@example.invalid"
 MB_ADMIN_PASSWORD="ManualShots2026!"
 
-echo "== 1. throwaway seeded app DB (127.0.0.1:55432) =="
+echo "== 1. throwaway seeded app DB (127.0.0.1:${SHOT_DB_PORT}, ${SHOT_DB_CONTAINER}) =="
 pnpm docs:seed
 
 echo "== 2. overwrite app schema with real ckk-db-dev data (read-only pull) =="
@@ -92,27 +103,27 @@ python3 scripts/pull-ckk-dev-data.py --dev-container "$DEV_CONTAINER"
 # ckk-db-dev has had 0 invoices before — if that's still true, seed a few
 # synthetic ones (referencing REAL customer names already loaded) so 請求
 # isn't an empty dashboard in the manual. No-op if invoices already exist.
-docker exec -i ckk-shots-db psql -U postgres -d ckk -v ON_ERROR_STOP=1 < scripts/metabase-billing-fallback-seed.sql
+docker exec -i "$SHOT_DB_CONTAINER" psql -U postgres -d ckk -v ON_ERROR_STOP=1 < scripts/metabase-billing-fallback-seed.sql
 
 echo "== 3. analytics views + grants =="
-docker exec -i ckk-shots-db psql -U postgres -d ckk -v ON_ERROR_STOP=1 < "$REPO_ROOT/shared-db/sql/analytics-views.sql"
-docker exec -i ckk-shots-db psql -U postgres -d ckk -v ON_ERROR_STOP=1 < "$REPO_ROOT/shared-db/sql/grants.sql"
-docker exec -i ckk-shots-db psql -U postgres -d ckk -c "ALTER ROLE metabase_ro WITH LOGIN PASSWORD 'localshots';"
-docker exec -i ckk-shots-db psql -U postgres -d ckk -c "ALTER ROLE kot_ro WITH LOGIN PASSWORD 'localshots';"
+docker exec -i "$SHOT_DB_CONTAINER" psql -U postgres -d ckk -v ON_ERROR_STOP=1 < "$REPO_ROOT/shared-db/sql/analytics-views.sql"
+docker exec -i "$SHOT_DB_CONTAINER" psql -U postgres -d ckk -v ON_ERROR_STOP=1 < "$REPO_ROOT/shared-db/sql/grants.sql"
+docker exec -i "$SHOT_DB_CONTAINER" psql -U postgres -d ckk -c "ALTER ROLE metabase_ro WITH LOGIN PASSWORD 'localshots';"
+docker exec -i "$SHOT_DB_CONTAINER" psql -U postgres -d ckk -c "ALTER ROLE kot_ro WITH LOGIN PASSWORD 'localshots';"
 
 echo "== 4. synthetic kot/directory labor demo data =="
-docker exec -i ckk-shots-db psql -U postgres -d ckk -v ON_ERROR_STOP=1 < scripts/metabase-kot-demo-seed.sql
+docker exec -i "$SHOT_DB_CONTAINER" psql -U postgres -d ckk -v ON_ERROR_STOP=1 < scripts/metabase-kot-demo-seed.sql
 
 echo "== 5. throwaway Metabase =="
-docker network inspect ckk-shots-net >/dev/null 2>&1 || docker network create ckk-shots-net
-docker network connect ckk-shots-net ckk-shots-db 2>/dev/null || true
-docker rm -f ckk-shots-mb ckk-shots-mb-db >/dev/null 2>&1 || true
-docker run -d --rm --name ckk-shots-mb-db --network ckk-shots-net \
+docker network inspect "$MB_NET" >/dev/null 2>&1 || docker network create "$MB_NET"
+docker network connect "$MB_NET" "$SHOT_DB_CONTAINER" 2>/dev/null || true
+docker rm -f "$MB_CONTAINER" "$MB_DB_CONTAINER" >/dev/null 2>&1 || true
+docker run -d --rm --name "$MB_DB_CONTAINER" --network "$MB_NET" \
   -e POSTGRES_DB=metabase -e POSTGRES_USER=metabase -e POSTGRES_PASSWORD=metabase \
   --tmpfs /var/lib/postgresql/data postgres:17-alpine
-until docker exec ckk-shots-mb-db pg_isready -U metabase >/dev/null 2>&1; do sleep 1; done
-docker run -d --rm --name ckk-shots-mb --network ckk-shots-net -p ${MB_PORT}:3000 \
-  -e MB_DB_TYPE=postgres -e MB_DB_HOST=ckk-shots-mb-db -e MB_DB_PORT=5432 \
+until docker exec "$MB_DB_CONTAINER" pg_isready -U metabase >/dev/null 2>&1; do sleep 1; done
+docker run -d --rm --name "$MB_CONTAINER" --network "$MB_NET" -p ${MB_PORT}:3000 \
+  -e MB_DB_TYPE=postgres -e MB_DB_HOST="$MB_DB_CONTAINER" -e MB_DB_PORT=5432 \
   -e MB_DB_DBNAME=metabase -e MB_DB_USER=metabase -e MB_DB_PASS=metabase \
   metabase/metabase:v0.63.14
 until curl -sf --max-time 3 "http://localhost:${MB_PORT}/api/health" >/dev/null 2>&1; do sleep 3; done
@@ -120,21 +131,22 @@ until curl -sf --max-time 3 "http://localhost:${MB_PORT}/api/health" >/dev/null 
 echo "== 6. first-run setup + data sources + dashboards =="
 python3 scripts/metabase-demo-build.py \
   --mb-url "http://localhost:${MB_PORT}" \
+  --db-host "$SHOT_DB_CONTAINER" --mb-container "$MB_CONTAINER" --mb-db-container "$MB_DB_CONTAINER" \
   --admin-email "$MB_ADMIN_EMAIL" --admin-password "$MB_ADMIN_PASSWORD" \
   --ja-business-sql "$REPO_ROOT/coolify/common/metabase/sql/metabase-business-ja.sql" \
   --ja-labor-sql "$REPO_ROOT/coolify/common/metabase/sql/metadata-ja.sql" \
   --builder-py "$REPO_ROOT/coolify/common/metabase/build-business-dashboards.py"
 
 echo "== 7. capture =="
-mkdir -p /tmp/mb-shots
-node capture-metabase-shots.mjs /tmp/mb-shots
+mkdir -p "$MB_TMP"
+node capture-metabase-shots.mjs "$MB_TMP"
 mkdir -p "$SHOT_DEST"
 for f in sales production billing inventory labor; do
-  cp "/tmp/mb-shots/sy0e-mb-${f}.png" "$SHOT_DEST/analytics-${f}-01.png"
+  cp "$MB_TMP/sy0e-mb-${f}.png" "$SHOT_DEST/analytics-${f}-01.png"
 done
 
 echo "== 8. teardown =="
-docker rm -f ckk-shots-mb ckk-shots-mb-db ckk-shots-db >/dev/null 2>&1 || true
-docker network rm ckk-shots-net >/dev/null 2>&1 || true
+docker rm -f "$MB_CONTAINER" "$MB_DB_CONTAINER" "$SHOT_DB_CONTAINER" >/dev/null 2>&1 || true
+docker network rm "$MB_NET" >/dev/null 2>&1 || true
 
 echo "done — screenshots refreshed in $SHOT_DEST"

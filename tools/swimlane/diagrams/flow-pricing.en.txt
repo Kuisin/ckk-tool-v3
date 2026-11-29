@@ -226,12 +226,12 @@ if (Price list) is (Create) than #blue
   [role_sales: Create price list] <block_apply>
   label: Price list;
   props: APP_SA02,PL;
-  desc: One per customer × item, with base price, valid period and quantity tiers per order type. Products take Production / Test / Sample / Other, regrind items only Regrind. Test and Sample need an end date.;
+  desc: One per issuing company × customer × item (a regrind item can also have one per target tool), with base price, valid period and quantity tiers per order type. Products take Production / Test / Sample / Other, regrind items only Regrind. Test and Sample need an end date.;
   if (Pair) is (Exists) than #orange
     [role_sales: Edit existing one] <block_reject>
     label: Duplicate;
     props: APP_SA02;
-    desc: The same customer × item already exists, so it cannot be saved. Open the existing price list and add order types or prices by editing it.;
+    desc: The same issuing company × customer × item already exists, so it cannot be saved. Open the existing price list and add order types or prices by editing it.;
   elseif (New) than
   endif
   if (Base price) is (Estimate) than #blue
@@ -243,7 +243,7 @@ if (Price list) is (Create) than #blue
     [role_sales: Enter base price] <block_apply>
     label: Manual;
     props: APP_SA02;
-    desc: Enter the base price by hand with "Use custom price". The estimate source shows "Manual". Custom prices can also be set per tier.;
+    desc: Enter the base price by hand with "Use custom price". The estimate source shows "Manual". Custom prices can also be set per tier. With custom-value approval steps, it is not used for prices until approved.;
   endif
   if (Discount) is (Add) than #purple
     [role_sales: Add discount rule] <block_apply>

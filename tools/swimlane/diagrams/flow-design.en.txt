@@ -199,7 +199,7 @@ desc: A request number (DSG-) is assigned and it becomes Draft. The assignee is 
 [role_sales: Request approval] <block_apply>
 label: Approval request;
 props: APP_SA06;
-desc: It becomes Pending approval and the first-step approvers in Approval settings (MS0B) are notified.;
+desc: It becomes Pending approval and the first-step approvers in Approval settings (MS0B) are notified. With approval turned off, it is Not started at once.;
 if (Decision) is (Send back) than #red
   [role_appr: Send back] <block_reject>
   label: Sent back;

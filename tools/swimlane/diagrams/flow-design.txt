@@ -197,7 +197,7 @@ desc: 依頼番号（DSG-）が付き「下書き」になる。担当者に通�
 [role_sales: 承認を依頼する] <block_apply>
 label: 承認依頼;
 props: APP_SA06;
-desc: 「承認依頼中」になり、承認設定（MS0B）の 1 段目の承認者に通知が届く。;
+desc: 「承認依頼中」になり、承認設定（MS0B）の 1 段目の承認者に通知が届く。「承認を使う」が切ってあれば依頼と同時に「未着手」。;
 if (承認判断) is (差し戻し) than #red
   [role_appr: 依頼を差し戻す] <block_reject>
   label: 差し戻し;
