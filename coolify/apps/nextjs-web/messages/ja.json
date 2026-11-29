@@ -4701,6 +4701,7 @@
       "registeredDevicesWeb": "登録端末（Web）",
       "loginHistoryNeedsPersonalData": "ログイン履歴と登録端末を見るには「個人データの閲覧」（personal_data）の権限が必要です。",
       "openLoginHistory": "ログイン履歴（SY0D）を開く",
+      "viewAllLoginHistory": "ログイン履歴（SY0D）ですべて見る",
       "passwordAndSso": "パスワード + SSO",
       "plantLabelDisabled": "{label}（無効）",
       "requestApprovalButton": "承認を依頼",

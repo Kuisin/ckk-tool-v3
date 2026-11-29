@@ -23,8 +23,10 @@ import {
 import { IconSearch, IconShieldLock } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { searchLoginHistoryUserOptions } from "@/app/(dashboard)/settings/login-history/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { type Column, DataTable } from "@/components/ui/DataTable";
+import { SearchSelect } from "@/components/ui/SearchSelect";
 import { ListShell } from "@/components/ui/shells";
 import { useUrlSelectState, useUrlStringState } from "@/hooks/useUrlState";
 import { useIsMobile } from "@/hooks/useViewport";
@@ -33,6 +35,7 @@ import type {
   LoginAttemptRow,
   LoginAttemptSummary,
 } from "@/lib/login-attempts";
+import type { RecentOption } from "@/lib/recents";
 import { LoginAttemptDrawer } from "./LoginAttemptDrawer";
 import { OwnershipBadge, ownershipOptions } from "./ownership";
 
@@ -61,10 +64,13 @@ export function LoginHistoryView({
   rows,
   summary,
   hasMore,
+  filterUser,
 }: {
   rows: LoginAttemptRow[];
   summary: LoginAttemptSummary;
   hasMore: boolean;
+  /** `?user=` で絞り込み中のユーザー（選択欄に名前を出すため）。 */
+  filterUser: RecentOption | null;
 }) {
   const tr = useTranslations();
   const locale = useLocale();
@@ -82,8 +88,10 @@ export function LoginHistoryView({
   const [app, setApp] = useUrlSelectState("app", "server");
   const [ownership, setOwnership] = useUrlSelectState("own", "server");
   const [ip, setIp] = useUrlStringState("ip", "", "server");
+  const [user, setUser] = useUrlSelectState("user", "server");
 
   const reset = () => {
+    setUser(null);
     setDays(null);
     setOutcome(null);
     setApp(null);
@@ -245,6 +253,18 @@ export function LoginHistoryView({
         ]}
         filters={
           <>
+            <SearchSelect
+              aria-label={tr("common.user")}
+              clearable
+              flex={isMobile ? 1 : undefined}
+              initialOption={filterUser}
+              onChange={(v) => setUser(v)}
+              onSearch={searchLoginHistoryUserOptions}
+              placeholder={tr("common.user")}
+              storageKey="login-history-user"
+              value={user}
+              w={isMobile ? undefined : 200}
+            />
             <Select
               aria-label={tr("common.period")}
               data={DAY_OPTIONS}

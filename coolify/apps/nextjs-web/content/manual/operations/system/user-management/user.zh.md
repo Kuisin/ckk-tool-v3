@@ -97,11 +97,12 @@ screenshots: [settings-users-list-01, settings-users-detail-01, settings-users-r
 
 这个人的登录记录。最近 30 天内成功和失败的记录都会按从新到旧的顺序排列。
 
-> 💡 此栏与下面的「登録端末（Web）」只对拥有「个人数据查看」权限的人显示。没有该权限的人会看到「查看登录历史与已登记终端需要“个人数据查看”（personal_data）权限。」的提示，以及前往[登录历史](/manual/zh/operations/system/login-history/user)（`SY0D`）的链接。
+> 💡 此栏与下面的「登録端末（Web）」只对拥有「个人数据查看」权限的人显示。没有该权限的人会看到「查看登录历史与已登记终端需要“个人数据查看”（personal_data）权限。」的提示，以及前往已筛选为此人的[登录历史](/manual/zh/operations/system/login-history/user)（`SY0D`）的链接。
 
 - 显示「**成功**」（绿色）或「**失敗**」（失败，红色）以及登录方式。失败时还会显示原因。
 - 右侧是日期时间。连接来源（IP 地址）等详细内容，请在[登录历史](/manual/zh/operations/system/login-history/user)（`SY0D`）获得审批后查看。
 - 若失败持续发生，可以借此确认是本人输错，还是有人在尝试登录。要统一查看所有人的记录时，请使用[登录历史](/manual/zh/operations/system/login-history/user)（`SY0D`）。
+- 点击标题右侧的「**在登录历史（SY0D）中查看全部**」，即可以全部期间打开已筛选为此人的[登录历史](/manual/zh/operations/system/login-history/user)。此栏只显示最近 30 天内最多 30 条，查看更早的记录时使用。
 - 没有记录时显示「**この期間のログイン記録はありません**」（此期间没有登录记录）。
 
 ### 登録端末（Web）（已登记终端，Web）
