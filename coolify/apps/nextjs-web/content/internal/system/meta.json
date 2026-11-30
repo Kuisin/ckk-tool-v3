@@ -1,6 +1,7 @@
 {
   "title": "システム管理マニュアル",
   "pages": [
+    "architecture",
     "user-management",
     "app-management",
     "file-management",
