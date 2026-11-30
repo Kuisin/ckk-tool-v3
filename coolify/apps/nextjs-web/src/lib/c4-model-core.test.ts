@@ -86,14 +86,14 @@ describe("parseC4", () => {
   });
 
   it.each([
-    ['person a "A"\nperson a "B"', "重複"],
-    ['system s "S" {\n person a "A"', "閉じていない"],
-    ['person a "A"\na -> b', "要素が無い"],
-    ['widget a "A"', "知らない種類"],
-    ['person A "A"', "id は"],
-    ['person a "A"\na -> a', "自分自身"],
-    ['person a "A', "閉じていない"],
-  ])("誤りを行番号つきで返す: %s", (src, msg) => {
+    ['person a "A"\nperson a "B"', "duplicate id"],
+    ['system s "S" {\n person a "A"', "unclosed"],
+    ['person a "A"\na -> b', "unknown element"],
+    ['widget a "A"', "unknown kind"],
+    ['person A "A"', "id must be"],
+    ['person a "A"\na -> a', "to itself"],
+    ['person a "A', "unterminated string"],
+  ])("誤りを返す（行番号つき・作者向けなので英語）: %s", (src, msg) => {
     expect(() => parseC4(src)).toThrow(C4ParseError);
     expect(() => parseC4(src)).toThrow(msg);
   });

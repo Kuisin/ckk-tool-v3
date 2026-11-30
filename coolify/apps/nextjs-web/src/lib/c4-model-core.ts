@@ -106,7 +106,7 @@ function tokenize(src: string): Token[] {
       if (c === '"') {
         const end = s.indexOf('"', p + 1);
         if (end < 0)
-          throw new C4ParseError(`${line} 行目: 文字列が閉じていない`);
+          throw new C4ParseError(`line ${line}: unterminated string`);
         out.push({ t: "str", v: s.slice(p + 1, end), line });
         p = end + 1;
         continue;
@@ -142,27 +142,28 @@ export function parseC4(src: string): C4Model {
     if (toks.length === 0) continue;
     const line = toks[0].line;
     const fail = (msg: string): never => {
-      throw new C4ParseError(`${line} 行目: ${msg}`);
+      throw new C4ParseError(`line ${line}: ${msg}`);
     };
 
     if (toks.length === 1 && toks[0].t === "}") {
-      if (stack.length === 0) fail("対応する { が無い }");
+      if (stack.length === 0) fail("} without a matching {");
       stack.pop();
       continue;
     }
 
     const first = toks[0];
-    if (first.t !== "word") fail("行の先頭は種類か要素の id");
+    if (first.t !== "word")
+      fail("a line must start with a kind or an element id");
     const head = (first as { v: string }).v;
 
     // 関係: a -> b "文言"
     const arrow = toks[1];
     if (arrow?.t === "word" && (arrow.v === "->" || arrow.v === "-.->")) {
       const to = toks[2];
-      if (to?.t !== "word") fail("矢印の先が無い");
+      if (to?.t !== "word") fail("arrow has no target");
       const label = toks[3];
-      if (label && label.t !== "str") fail('矢印の文言は "…" で書く');
-      if (toks.length > 4) fail("矢印の行に余計なものがある");
+      if (label && label.t !== "str") fail("arrow label must be quoted");
+      if (toks.length > 4) fail("unexpected tokens after the arrow");
       relations.push({
         from: head,
         to: (to as { v: string }).v,
@@ -173,20 +174,23 @@ export function parseC4(src: string): C4Model {
     }
 
     // 要素: kind id "名前" ["説明"] ["技術"] [{]
-    if (!KINDS.has(head as C4Kind)) fail(`知らない種類「${head}」`);
+    if (!KINDS.has(head as C4Kind)) fail(`unknown kind "${head}"`);
     const idTok = toks[1];
     if (idTok?.t !== "word" || !ID.test(idTok.v))
-      fail("id は英小文字で始まる英数字と _");
+      fail(
+        "id must be lowercase letters, digits and _, starting with a letter",
+      );
     const id = (idTok as { v: string }).v;
-    if (elements.has(id)) fail(`id「${id}」が重複している`);
+    if (elements.has(id)) fail(`duplicate id "${id}"`);
     let k = 2;
     const strs: string[] = [];
     while (toks[k]?.t === "str") strs.push((toks[k++] as { v: string }).v);
-    if (strs.length === 0) fail('名前（"…"）が無い');
-    if (strs.length > 3) fail("文字列は 名前・説明・技術 の 3 つまで");
+    if (strs.length === 0) fail("missing quoted name");
+    if (strs.length > 3)
+      fail("at most 3 strings: name, description, technology");
     const opens = toks[k]?.t === "{";
     if (opens) k++;
-    if (k !== toks.length) fail("行の終わりに余計なものがある");
+    if (k !== toks.length) fail("unexpected tokens at end of line");
 
     const parent = stack.at(-1);
     elements.set(id, {
@@ -203,15 +207,15 @@ export function parseC4(src: string): C4Model {
     if (opens) stack.push(id);
   }
   if (stack.length > 0)
-    throw new C4ParseError(`「${stack.at(-1)}」の { が閉じていない`);
+    throw new C4ParseError(`unclosed { for "${stack.at(-1)}"`);
 
   for (const r of relations) {
     for (const end of [r.from, r.to]) {
       if (!elements.has(end))
-        throw new C4ParseError(`関係の端「${end}」という要素が無い`);
+        throw new C4ParseError(`relation refers to unknown element "${end}"`);
     }
     if (r.from === r.to)
-      throw new C4ParseError(`「${r.from}」から自分自身への関係`);
+      throw new C4ParseError(`relation from "${r.from}" to itself`);
   }
   return { elements, roots, relations };
 }

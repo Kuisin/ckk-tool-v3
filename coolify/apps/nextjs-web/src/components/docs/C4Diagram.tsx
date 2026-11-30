@@ -107,7 +107,8 @@ function sameSet(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
   return a.size === b.size && [...a].every((x) => b.has(x));
 }
 
-type Rendered = { svg: string } | { error: string } | null;
+/** chart = この SVG を描いた元。開閉の直後は古い SVG が残っているので、それと見分ける。 */
+type Rendered = { svg: string; chart: string } | { error: string } | null;
 
 export function C4Diagram({ source }: { source: string }) {
   const params = useParams<{ lang?: string }>();
@@ -150,7 +151,7 @@ export function C4Diagram({ source }: { source: string }) {
     loadMermaid()
       .then((mermaid) => mermaid.render(domId, chart))
       .then(({ svg }) => {
-        if (!cancelled) setRendered({ svg });
+        if (!cancelled) setRendered({ svg, chart });
       })
       .catch((e: unknown) => {
         document.getElementById(`d${domId}`)?.remove();
@@ -166,6 +167,8 @@ export function C4Diagram({ source }: { source: string }) {
   useEffect(() => {
     const root = figure.current;
     if (!model || !root || !rendered || !("svg" in rendered)) return;
+    // 開閉した直後はまだ前の SVG — 新しい図が届いてから印を付け、フォーカスを戻す。
+    if (rendered.chart !== chart) return;
     for (const g of root.querySelectorAll<SVGGElement>("g.node, g.cluster")) {
       const id = elementIdFromSvgId(g.id);
       const el = id ? model.elements.get(id) : undefined;
@@ -191,7 +194,7 @@ export function C4Diagram({ source }: { source: string }) {
         .querySelector<SVGElement>(`[data-c4-id="${back}"]`)
         ?.focus({ preventScroll: true });
     }
-  }, [model, rendered, expanded, t]);
+  }, [model, rendered, chart, expanded, t]);
 
   const toggle = (id: string) => {
     lastToggled.current = id;
