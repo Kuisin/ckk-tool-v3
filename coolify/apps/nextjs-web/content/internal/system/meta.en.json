@@ -1,6 +1,7 @@
 {
   "title": "System Administration Guides",
   "pages": [
+    "architecture",
     "user-management",
     "app-management",
     "file-management",

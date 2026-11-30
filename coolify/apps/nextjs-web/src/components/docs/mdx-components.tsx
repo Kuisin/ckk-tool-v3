@@ -24,10 +24,14 @@
  * `ManualVideo` — 本文の ```video フェンス（remarkManualVideo が
  * `<ManualVideo id="…" />` に置き換える）を動画プレーヤーにする。動画が無い環境では
  * 何も描かない。components/docs/ManualVideo.tsx。
+ *
+ * `C4Diagram` — 本文の ```c4 フェンス（remarkC4 が `<C4Diagram source="…" />` に
+ * 置き換える）を、段を切り替えて箱を開閉できる C4 図にする。components/docs/C4Diagram.tsx。
  */
 
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { ImgHTMLAttributes } from "react";
+import { C4Diagram } from "./C4Diagram";
 import { ManualVideo } from "./ManualVideo";
 import { Mermaid } from "./Mermaid";
 import { ZoomableImage } from "./ZoomableImage";
@@ -43,4 +47,5 @@ export const docsMdxComponents = {
   img: DocsImage,
   Mermaid,
   ManualVideo,
+  C4Diagram,
 };

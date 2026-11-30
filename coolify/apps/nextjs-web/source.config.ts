@@ -17,6 +17,7 @@ import {
   frontmatterSchema,
 } from "fumadocs-mdx/config";
 import { z } from "zod";
+import { remarkC4 } from "./src/lib/remark-c4";
 import { remarkManualVideo } from "./src/lib/remark-manual-video";
 
 export const manual = defineDocs({
@@ -65,6 +66,11 @@ export default defineConfig({
      * （components/docs/ManualVideo.tsx）。動画そのものはビルドに入らない —
      * デプロイ後に録画アプリが書き出し、ページを開いたときに有無を見る。
      */
-    remarkPlugins: [remarkMdxMermaid, remarkManualVideo],
+    /**
+     * ```c4 フェンス（C4 モデル — lib/c4-model-core.ts の書式）を
+     * `<C4Diagram source="…" />` に置き換える（components/docs/C4Diagram.tsx —
+     * 段の切り替えと、箱を押して中を開く / 閉じる）。
+     */
+    remarkPlugins: [remarkMdxMermaid, remarkManualVideo, remarkC4],
   },
 });
