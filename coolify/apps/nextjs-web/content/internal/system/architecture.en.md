@@ -19,52 +19,153 @@ This page shows what the CKK business management system talks to and what it is 
 | Light blue | A component inside a container |
 | Grey | External system (outside service or a separate server) |
 | Dashed frame | Boundary (system, server, app) |
+| ▶ Expand (n) | A box you can open (it contains n elements) |
 
 > **These diagrams are a design map.** The source of truth for what is actually running is `coolify/README.md` (the stack map) and the repository itself. When you add or remove a service, update this page too.
 
+## Overview — switch levels
+
+The diagram below is drawn from **one model**. Use the buttons to switch level (1 system context / 2 containers / 3 components), or click a box marked “▶ Expand” to open just that box. Click the title of an open boundary to close it. Arrows are redrawn to match: relations into a closed box become a single arrow to that box.
+
+```c4
+person emp "Employee" "Works in the browser"
+person op "Shop-floor operator" "Runs steps on a shared device (Android wrapper)"
+person ptn "Business partner" "Sends orders, receives documents"
+person adm "System administrator" "Settings, operations, releases"
+person pi "Display board" "Wall screen on the shop floor" "Raspberry Pi"
+ext n8n "n8n and other integrations" "Read the API, receive webhooks"
+ext cf "Cloudflare" "Public tunnel, DNS"
+system ckk "CKK business management system" "Sales, purchasing, production, inventory, shipping, billing, master data" {
+  group g_edge "Entry points" {
+    container cfd "cloudflared" "Public tunnel endpoint" "Container"
+    container ngx "nginx-proxy" "LAN TLS termination" "Container"
+  }
+  group g_env "Per environment (one set each for dev / main)" {
+    container web "nextjs-web" "Main app — UI, API, PDF, notifications, background jobs" "Next.js 16" {
+      group g_entry "Entry points" {
+        component proxy "proxy.ts" "Login gate" "Middleware"
+        component pages "Screens" "Lists, details, forms" "Server Component"
+        component actions "Server Action" "Permission → validate → save → audit" "Writes"
+        component routes "Route Handler" "PDF, SSE, uploads, intake" "/api/*"
+        component api "External API" "Bearer token, read-only" "/api/v1"
+        component docs "Manuals" "/manual・/admin-manual" "fumadocs"
+        component portal "Partner portal" "Email verification code, document links" "/portal"
+      }
+      group g_feat "Business features" {
+        component sales "Sales" "Price estimates, price lists, quotes, order acceptances, order lines, design requests" "SA"
+        component pur "Purchasing" "Purchase requests, material purchase orders, material receipts, outsource orders" "PU"
+        component prod "Production" "Work orders, step workflow, drawings, work locations" "PD"
+        component inv "Inventory" "Inventory, stock movements, stocktaking, WIP" "ST"
+        component ship "Shipping and billing" "Delivery orders, delivery notes, invoices, billing closing, accounting export" "SH・BL"
+        component mst "Master data, general, system" "Partners, products, steps, approval settings / pending list, forms, internal documents / SY screens" "MS・CM・SY"
+      }
+      group g_core "Shared parts (lib)" {
+        component authz "Permissions" "decide() + privileged access" "authz-core"
+        component appr "Approval flows" "Steps, conditional flows, custom value approval" "lib"
+        component audit "Audit" "audit_logs・login_attempts" "lib"
+        component wf "Step and inventory rules" "workflow-core / inventory (same files as shared devices)" "twin"
+        component price "Pricing" "Price list resolution, price estimate engine, tax" "lib"
+        component notif "Notifications" "In-app, email digest, push" "lib"
+        component rt "Realtime" "LISTEN/NOTIFY → SSE" "lib"
+        component jobs "Background jobs" "Intake poller, notification email, closing autorun" "instrumentation.ts"
+        component intake "Intake" "Folder scan, reading, matching, learning" "lib"
+        component pdf "Documents" "HTML templates → PDF" "lib"
+        component files "Files" "files table + S3" "lib"
+        component hook "Webhook delivery" "Outbox that tails audit_logs" "lib"
+      }
+    }
+    container kiosk "nextjs-kiosk" "Shared devices — QR + PIN, step execution, display boards" "Next.js + WebSocket"
+    container po "po-extract" "OCR + vision + LLM reading" "FastAPI"
+    store db "ckk-db" "Business data, permissions, audit, numbering" "PostgreSQL 17 + PGroonga + pg_cron"
+    store s3 "seaweedfs" "PDFs, attachments, drawings, photos" "S3 API"
+    container gb "gotenberg" "HTML → PDF" "Container"
+    store dir "Intake folder" "Order files" "INTAKE_DIR"
+  }
+  group g_common "Shared services (common environment)" {
+    container oll "ollama" "Local vision / LLM (shared by dev and main)" "GPU"
+    container ig "intake-gateway" "Receives order mail" "Python"
+    container mr "mailrelay + mail-api" "Outbound mail relay (with retries)" "Postfix"
+    container ldap "vpn-ldap + ldap-sync" "Route to AD and the IdP, employee directory sync" "OpenVPN + socat"
+    container fxr "fx-rates" "Fetches exchange rates" "Container"
+    container kotc "kot-import" "Imports attendance" "Container"
+    container mb "Metabase + open-webui" "BI, internal AI chat" "Container"
+  }
+}
+ext idp "Samba AD / Authentik" "Employee identity and SSO (separate server, over VPN)"
+ext sakura "Sakura mail server" "Sends notifications, receives order mail"
+ext ai "External AI provider (optional)" "OpenAI / Anthropic / Gemini"
+ext push "Push services" "Web Push"
+ext fx "Exchange-rate API" "open.er-api.com"
+ext kot "King of Time" "Attendance"
+ext tkc "TKC FX4 Cloud" "Accounting"
+
+emp -> cf "HTTPS"
+emp -> ngx "HTTPS (LAN)"
+op -> cf "HTTPS (shared device)"
+ptn -> cf "Portal, document links"
+adm -> ngx "Settings, operations"
+pi -> ngx "Display"
+n8n -> cf "API（Bearer）"
+ptn -.-> sakura "Order mail"
+cf -> cfd "Tunnel"
+cfd -> proxy
+ngx -> proxy
+cfd -> kiosk
+ngx -> kiosk
+proxy -> pages
+proxy -> routes
+proxy -> api
+proxy -> docs
+proxy -> portal
+proxy -> ldap "SSO (OIDC)"
+pages -> g_feat
+pages -> actions
+actions -> g_feat
+g_feat -> authz
+g_feat -> appr
+g_feat -> wf
+g_feat -> price
+g_feat -> audit
+routes -> pdf
+routes -> files
+routes -> rt
+routes -> intake
+api -> authz
+jobs -> intake
+jobs -> notif
+jobs -> hook
+appr -> notif
+authz -> db "SQL"
+audit -> db "SQL"
+wf -> db "SQL"
+price -> db "SQL"
+rt -> db "LISTEN/NOTIFY"
+kiosk -> db "SQL"
+intake -> dir "Scan"
+intake -> po "Reading request"
+pdf -> gb "PDF rendering"
+files -> s3 "Files"
+notif -> mr "Mail"
+notif -> push "Web Push"
+hook -> n8n "Webhook (signal only)"
+ship -.-> tkc "Journal CSV (imported by a person)"
+po -> oll "Local inference"
+po -.-> ai "Optional"
+ig -> sakura "IMAP"
+ig -> dir "Drops attachments (main only)"
+mr -> sakura "SMTP"
+ldap -> idp "VPN"
+ldap -> db "Employee directory"
+fxr -> fx "Daily fetch"
+fxr -> db "Rates"
+kotc -> kot "Fetch"
+kotc -> db "Attendance"
+mb -> db "Analytics views (read-only)"
+```
+
 ## 1. System context
 
-The whole system as a single box, with only its users and its connections to outside services.
-
-```mermaid
-flowchart TD
-  emp(["Employee<br/>[Person]<br/>Works in the browser"]):::person
-  op(["Shop-floor operator<br/>[Person]<br/>Runs steps on a shared device"]):::person
-  ptn(["Business partner<br/>[Person]<br/>Sends orders, receives documents"]):::person
-  adm(["System administrator<br/>[Person]<br/>Settings, operations, releases"]):::person
-  n8n["n8n and other integrations<br/>[External system]<br/>Read the API, receive webhooks"]:::ext
-  gh["GitHub<br/>[External system]<br/>Source code and deploy trigger"]:::ext
-  cf["Cloudflare<br/>[External system]<br/>Public tunnel, DNS"]:::ext
-  ckk["CKK business management system<br/>[Software system]<br/>Sales, purchasing, production, inventory, shipping, billing, master data"]:::system
-  idp["Samba AD / Authentik<br/>[External system, separate server]<br/>Employee identity and SSO (over VPN)"]:::ext
-  sakura["Sakura mail server<br/>[External system]<br/>Sends notifications, receives order mail"]:::ext
-  ai["External AI provider<br/>[External system, optional]<br/>OpenAI-compatible / Anthropic / Gemini"]:::ext
-  push["Push services<br/>[External system]<br/>Browser Web Push"]:::ext
-  fx["Exchange-rate API<br/>[External system]<br/>open.er-api.com"]:::ext
-  kot["King of Time<br/>[External system]<br/>Attendance"]:::ext
-  tkc["TKC FX4 Cloud<br/>[External system]<br/>Accounting"]:::ext
-
-  emp -->|"HTTPS"| cf
-  op -->|"HTTPS (shared device)"| cf
-  ptn -->|"Portal, document links"| cf
-  n8n -->|"API (Bearer)"| cf
-  cf -->|"Tunnel"| ckk
-  adm -->|"Push, merge"| gh
-  gh -->|"Webhook triggers build"| ckk
-  ckk -->|"LDAP sync, OIDC"| idp
-  ckk -->|"Send via SMTP / receive via IMAP"| sakura
-  ptn -.->|"Order mail"| sakura
-  ckk -->|"Document reading (only when configured)"| ai
-  ckk -->|"Notifications"| push
-  ckk -->|"Daily rate fetch"| fx
-  ckk -->|"Attendance import"| kot
-  ckk -.->|"Journal CSV (imported by a person)"| tkc
-  ckk -->|"Webhook (signal only)"| n8n
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef system fill:#1168bd,stroke:#0b4884,color:#ffffff
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
-```
+The whole system as a single box, with only its users and its connections to outside services. This is level **1** of the overview above.
 
 ### External services
 
@@ -83,87 +184,9 @@ flowchart TD
 
 ## 2. Containers
 
-What runs on the server (`192.168.50.15`), drawn as two diagrams: **business flow** and **operations**. The apps, database, file storage and PDF renderer run **once for dev and once for main** (sharing nothing); the diagrams draw one set. The exceptions are the GPU `ollama` and the supporting services kept once in the `common` environment.
+What runs on the server (`192.168.50.15`). Level **2** of the overview shows the containers involved in the business flow. The apps, database, file storage and PDF renderer run **once for dev and once for main** (sharing nothing); the diagram draws one set. The exceptions are the GPU `ollama` and the supporting services kept once in the `common` environment.
 
 ### 2-1. Business flow
-
-```mermaid
-flowchart TD
-  emp(["Employee<br/>[Person]"]):::person
-  op(["Shop-floor operator<br/>[Person]<br/>Shared device (Android wrapper)"]):::person
-  ptn(["Business partner<br/>[Person]"]):::person
-  pi(["Display board<br/>[Raspberry Pi, browser]"]):::person
-
-  subgraph edge["Entry points"]
-    cfd["cloudflared<br/>[Container]<br/>Public tunnel"]:::container
-    ngx["nginx-proxy<br/>[Container]<br/>LAN TLS termination"]:::container
-  end
-
-  subgraph sys["CKK business management system (one set each for dev / main)"]
-    web["nextjs-web<br/>[Next.js 16]<br/>Main app — UI, API, PDF, notifications, jobs"]:::container
-    kiosk["nextjs-kiosk<br/>[Next.js + WebSocket]<br/>Shared devices — QR + PIN, step execution"]:::container
-    po["po-extract<br/>[FastAPI]<br/>OCR + vision + LLM reading"]:::container
-    db[("ckk-db<br/>[PostgreSQL 17 + PGroonga + pg_cron]<br/>Business data, permissions, audit, numbering")]:::container
-    s3[("seaweedfs<br/>[S3 API]<br/>PDFs, attachments, drawings, photos")]:::container
-    gb["gotenberg<br/>[Container]<br/>HTML → PDF"]:::container
-    dir[("Intake folder<br/>[INTAKE_DIR]<br/>Order files")]:::container
-  end
-
-  subgraph common["Shared services (common environment)"]
-    oll["ollama<br/>[GPU, shared by dev and main]<br/>Local vision / LLM"]:::container
-    ig["intake-gateway<br/>[Python]<br/>Receives order mail"]:::container
-    mr["mailrelay + mail-api<br/>[Postfix]<br/>Outbound mail relay"]:::container
-    ldap["vpn-ldap + ldap-sync<br/>[OpenVPN + socat]<br/>Route to AD and the IdP"]:::container
-    fxr["fx-rates<br/>[Container]<br/>Fetches exchange rates"]:::container
-    kotc["kot-import<br/>[Container]<br/>Imports attendance"]:::container
-    mb["Metabase + open-webui<br/>[Container]<br/>BI, internal AI chat"]:::container
-  end
-
-  idp["Samba AD / Authentik"]:::ext
-  sakura["Sakura mail server"]:::ext
-  ai["External AI provider"]:::ext
-  push["Push services"]:::ext
-  fx["Exchange-rate API"]:::ext
-  kot["King of Time"]:::ext
-  n8n["n8n and other integrations"]:::ext
-
-  emp -->|"HTTPS"| cfd
-  emp -->|"HTTPS (LAN)"| ngx
-  op --> cfd
-  ptn --> cfd
-  pi --> ngx
-  n8n -->|"/api/v1"| cfd
-  cfd --> web
-  cfd --> kiosk
-  ngx --> web
-  ngx --> kiosk
-  web -->|"SQL"| db
-  kiosk -->|"SQL"| db
-  web -->|"Files"| s3
-  web -->|"PDF rendering"| gb
-  web -->|"Reading request"| po
-  web -->|"Scan"| dir
-  po --> oll
-  po -.->|"Optional"| ai
-  ig -->|"Drops attachments (main only)"| dir
-  ig -->|"IMAP"| sakura
-  web -->|"Mail"| mr
-  mr -->|"SMTP"| sakura
-  web -->|"Web Push"| push
-  web -->|"Webhook"| n8n
-  web -->|"OIDC"| ldap
-  ldap --> idp
-  ldap -->|"Employee directory"| db
-  fxr --> fx
-  fxr -->|"Rates"| db
-  kotc --> kot
-  kotc -->|"Attendance"| db
-  mb -->|"Analytics views (read-only)"| db
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef container fill:#438dd5,stroke:#2e6295,color:#ffffff
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
-```
 
 | Container | Role | Environment |
 |---|---|---|
@@ -182,44 +205,40 @@ flowchart TD
 
 ### 2-2. Operations (deploy, backup, monitoring)
 
-```mermaid
-flowchart TD
-  adm(["System administrator<br/>[Person]"]):::person
-  gh["GitHub<br/>[External system]"]:::ext
+Deploy, backup and monitoring are drawn separately from the business flow. Open the server box to see the containers inside.
 
-  subgraph host["Server docker-mac-pro (192.168.50.15)"]
-    cool["Coolify<br/>[Container]<br/>Build, deploy, rollback"]:::container
-    mig["db-migrate<br/>[Container]<br/>Applies migrations"]:::container
-    vid["manual-videos<br/>[Container]<br/>Records manual videos"]:::container
-    apps["Business apps<br/>[nextjs-web / nextjs-kiosk / po-extract]"]:::container
-    db[("ckk-db<br/>[PostgreSQL 17]")]:::container
-    s3[("seaweedfs<br/>[S3 API]")]:::container
-    bk["db-backup<br/>[Container group]<br/>Incremental base backups, logical dumps, restore"]:::container
-    adt["admintools<br/>[FastAPI]<br/>Mailbox management, backup restore"]:::container
-    mon["monitoring<br/>[Grafana + Loki + Prometheus + Alloy]<br/>Logs, metrics, alerts"]:::container
-    ptr["Portainer<br/>[Container]<br/>Container overview"]:::container
-    wl["Weblate<br/>[Container]<br/>UI string translation"]:::container
-  end
+```c4
+person adm "System administrator" "Settings, operations, releases"
+ext gh "GitHub" "Source code and deploy trigger"
+system host "Server docker-mac-pro" "192.168.50.15 — business apps and operations platform" {
+  container cool "Coolify" "Build, deploy, rollback" "Container"
+  container mig "db-migrate" "Applies migrations" "Container"
+  container vid "manual-videos" "Records manual videos" "Container"
+  container apps "Business apps" "nextjs-web / nextjs-kiosk / po-extract" "Container"
+  store db "ckk-db" "Business database" "PostgreSQL 17"
+  store s3 "seaweedfs" "File storage" "S3 API"
+  container bk "db-backup" "Incremental base backups, logical dumps, restore" "Container"
+  container adt "admintools" "Mailbox management, backup restore" "FastAPI"
+  container mon "monitoring" "Logs, metrics, alerts" "Grafana + Loki + Prometheus + Alloy"
+  container ptr "Portainer" "Container overview" "Container"
+  container wl "Weblate" "UI string translation" "Container"
+}
 
-  adm -->|"PR, merge"| gh
-  gh -->|"Webhook"| cool
-  cool -->|"Build, start"| apps
-  cool -->|"Started on shared-db changes"| mig
-  cool -->|"Started by hand"| vid
-  mig -->|"migrate deploy + grants"| db
-  vid -->|"Writes videos"| apps
-  bk -->|"Backup"| db
-  bk -->|"Backup"| s3
-  adt -->|"Restore request"| bk
-  mon -.->|"Collects logs and metrics"| apps
-  wl -->|"Translation PR"| gh
-  adm --> ptr
-  adm --> mon
-  adm --> adt
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef container fill:#438dd5,stroke:#2e6295,color:#ffffff
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
+adm -> gh "PR, merge"
+gh -> cool "Webhook"
+cool -> apps "Build, start"
+cool -> mig "Started on shared-db changes"
+cool -.-> vid "Started by hand"
+mig -> db "migrate deploy + grants"
+vid -> apps "Writes videos"
+bk -> db "Backup"
+bk -> s3 "Backup"
+adt -> bk "Restore request"
+mon -.-> apps "Collects logs and metrics"
+wl -> gh "Translation PR"
+adm -> ptr
+adm -> mon
+adm -> adt
 ```
 
 - **Coolify does the deploying.** A merge into `dev` ships to the verification environment (`app-dev.ckk-tool.co.jp`); merging the `dev` → `main` promotion PR ships to production (`app.ckk-tool.co.jp`). There is deliberately no path for deploying or applying migrations by hand.
@@ -228,93 +247,7 @@ flowchart TD
 
 ## 3. Components (nextjs-web)
 
-The inside of the main app in three layers: **entry points, business features and shared parts**. Business features (screens) only reach the database and outside services through the shared parts.
-
-```mermaid
-flowchart TD
-  user(["Employees, partners, integrations"]):::person
-
-  subgraph webapp["nextjs-web"]
-    subgraph entry["Entry points"]
-      proxy["proxy.ts<br/>[Middleware]<br/>Login gate"]:::component
-      pages["Screens<br/>[Server Components]<br/>Lists, details, forms"]:::component
-      actions["Server Actions<br/>[Writes]<br/>Permission → validate → save → audit"]:::component
-      routes["Route Handlers<br/>[/api/*]<br/>PDF, SSE, uploads, intake"]:::component
-      api["External API<br/>[/api/v1]<br/>Bearer token, read-only"]:::component
-      docs["Manuals<br/>[fumadocs]<br/>/manual, /admin-manual"]:::component
-      portal["Partner portal<br/>[/portal]<br/>Email verification code, document links"]:::component
-    end
-
-    subgraph feat["Business features"]
-      sales["Sales<br/>Price estimates, price lists, quotes, order acceptances, order lines, design requests"]:::component
-      pur["Purchasing<br/>Purchase requests, material purchase orders, material receipts, outsource orders"]:::component
-      prod["Production<br/>Work orders, step workflow, drawings, work locations"]:::component
-      inv["Inventory<br/>Inventory, stock movements, stocktaking, WIP"]:::component
-      ship["Shipping and billing<br/>Delivery orders, delivery notes, invoices, billing closing, accounting export"]:::component
-      mst["Master data, general, system<br/>Partners, products, steps, approval settings / pending list, forms, internal documents / SY screens"]:::component
-    end
-
-    subgraph core["Shared parts (lib)"]
-      authz["Permissions<br/>authz-core decide() + privileged access"]:::component
-      appr["Approval flows<br/>Steps, conditional flows, custom value approval"]:::component
-      audit["Audit<br/>audit_logs, login_attempts"]:::component
-      wf["Step and inventory rules<br/>workflow-core / inventory (twin with shared devices)"]:::component
-      price["Pricing<br/>Price list resolution, price estimate engine, tax"]:::component
-      notif["Notifications<br/>In-app, email digest, push"]:::component
-      rt["Realtime<br/>LISTEN/NOTIFY → SSE"]:::component
-      jobs["Background jobs<br/>setInterval in instrumentation.ts"]:::component
-      intake["Intake<br/>Folder scan, reading, matching, learning"]:::component
-      pdf["Documents<br/>HTML templates → PDF"]:::component
-      files["Files<br/>files table + S3"]:::component
-      hook["Webhook delivery<br/>Outbox that tails audit_logs"]:::component
-    end
-  end
-
-  db[("ckk-db")]:::container
-  s3[("seaweedfs")]:::container
-  gb["gotenberg"]:::container
-  po["po-extract"]:::container
-  mr["mailrelay"]:::container
-  ext["Push services, n8n"]:::ext
-
-  user --> proxy
-  proxy --> pages
-  proxy --> routes
-  proxy --> api
-  proxy --> docs
-  proxy --> portal
-  pages --> feat
-  actions --> feat
-  feat --> authz
-  feat --> appr
-  feat --> wf
-  feat --> price
-  feat --> audit
-  routes --> pdf
-  routes --> files
-  routes --> rt
-  api --> authz
-  jobs --> intake
-  jobs --> notif
-  jobs --> hook
-  appr --> notif
-  authz --> db
-  audit --> db
-  wf --> db
-  price --> db
-  rt --> db
-  intake --> po
-  pdf --> gb
-  files --> s3
-  notif --> mr
-  notif --> ext
-  hook --> ext
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef container fill:#438dd5,stroke:#2e6295,color:#ffffff
-  classDef component fill:#85bbf0,stroke:#5d82a8,color:#0b2540
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
-```
+The inside of the main app. Level **3** of the overview (or clicking the nextjs-web box at level 2) shows three layers: **entry points, business features and shared parts**. Business features (screens) only reach the database and outside services through the shared parts.
 
 ### Rules the shared parts enforce
 

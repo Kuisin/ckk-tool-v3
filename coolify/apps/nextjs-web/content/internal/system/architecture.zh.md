@@ -19,52 +19,153 @@ description: "按 C4 模型的三层（系统上下文・容器・组件）展�
 | 浅蓝 | 容器中的部件（组件） |
 | 灰 | 外部系统（公司外部的服务・另一台服务器） |
 | 虚线框 | 边界（系统・服务器・应用） |
+| ▶ 展开（n） | 可以点击展开的方框（其中有 n 个元素） |
 
 > **这些图是“设计地图”。** 实际运行内容以 `coolify/README.md`（栈地图）和仓库内容为准。增加或移除服务时，请同时更新本页。
 
+## 全景图 — 切换层级查看
+
+下图由**同一个模型**绘制。可用上方按钮切换层级（1 系统上下文 / 2 容器 / 3 组件），也可以点击带有“▶ 展开”的方框只展开该方框。点击已展开边界的标题即可收起。箭头会随展开方式重新绘制（指向已收起方框内部的关系，会合并为指向该方框的一条箭头）。
+
+```c4
+person emp "员工" "在浏览器中处理业务"
+person op "现场作业员" "在共用终端（Android 封装）上执行工序"
+person ptn "业务伙伴" "发送订单、接收单据"
+person adm "系统管理员" "设置・运维・发布"
+person pi "管理显示屏" "现场墙上的屏幕" "Raspberry Pi"
+ext n8n "n8n 等外部对接" "通过 API 读取、接收 Webhook"
+ext cf "Cloudflare" "公开隧道・DNS"
+system ckk "CKK 业务管理系统" "销售・采购・生产・库存・出货・请款・主数据" {
+  group g_edge "入口" {
+    container cfd "cloudflared" "公开隧道的接收端" "容器"
+    container ngx "nginx-proxy" "LAN 的 TLS 终止" "容器"
+  }
+  group g_env "按环境（dev / main 各一套）" {
+    container web "nextjs-web" "主应用 — 画面・API・PDF・通知・定时处理" "Next.js 16" {
+      group g_entry "入口" {
+        component proxy "proxy.ts" "登录关卡" "中间件"
+        component pages "画面" "列表・详情・表单" "Server Component"
+        component actions "Server Action" "权限 → 校验 → 保存 → 审计" "写入"
+        component routes "Route Handler" "PDF・SSE・上传・导入" "/api/*"
+        component api "外部 API" "Bearer 令牌・只读" "/api/v1"
+        component docs "手册" "/manual・/admin-manual" "fumadocs"
+        component portal "客户门户" "邮件验证码・单据链接" "/portal"
+      }
+      group g_feat "业务功能" {
+        component sales "销售" "价格试算・价格表・报价单・订单确认书・订单明细・设计委托" "SA"
+        component pur "采购" "采购申请・材料采购单・材料到货・外协委托单" "PU"
+        component prod "生产" "工单・工序流程・图纸・作业场所" "PD"
+        component inv "库存" "库存管理・出入库单・盘点・在制品" "ST"
+        component ship "出货・请款" "出货单・送货单・请款单・结算处理・会计对接" "SH・BL"
+        component mst "主数据・通用・系统" "业务伙伴・产品・工序・审批设置 / 未处理列表・表单・内部文档 / SY 各画面" "MS・CM・SY"
+      }
+      group g_core "公共部件（lib）" {
+        component authz "权限" "decide() + 特权访问" "authz-core"
+        component appr "审批流程" "级・条件流程・自定义值追加审批" "lib"
+        component audit "审计" "audit_logs・login_attempts" "lib"
+        component wf "工序・库存规则" "workflow-core / inventory（与共用终端相同的文件）" "twin"
+        component price "价格" "价格表解析・价格试算引擎・税" "lib"
+        component notif "通知" "应用内・邮件合并发送・推送" "lib"
+        component rt "实时" "LISTEN/NOTIFY → SSE" "lib"
+        component jobs "定时处理" "导入轮询・通知邮件・结算自动运行" "instrumentation.ts"
+        component intake "导入" "文件夹扫描・识别・匹配・学习" "lib"
+        component pdf "单据" "HTML 模板 → PDF" "lib"
+        component files "文件" "files 表 + S3" "lib"
+        component hook "Webhook 发送" "追踪 audit_logs 的发件箱" "lib"
+      }
+    }
+    container kiosk "nextjs-kiosk" "共用终端 — 二维码 + PIN・工序执行・管理显示屏" "Next.js + WebSocket"
+    container po "po-extract" "OCR + 视觉 + LLM 识别" "FastAPI"
+    store db "ckk-db" "业务数据・权限・审计・编号" "PostgreSQL 17 + PGroonga + pg_cron"
+    store s3 "seaweedfs" "PDF・附件・图纸・照片" "S3 API"
+    container gb "gotenberg" "HTML → PDF" "容器"
+    store dir "导入文件夹" "订单文件" "INTAKE_DIR"
+  }
+  group g_common "共享的周边服务（common 环境）" {
+    container oll "ollama" "本地视觉 / LLM（dev 与 main 共享）" "GPU"
+    container ig "intake-gateway" "接收订单邮件" "Python"
+    container mr "mailrelay + mail-api" "发送邮件中继（会重发）" "Postfix"
+    container ldap "vpn-ldap + ldap-sync" "通往 AD・IdP 的线路与员工名册同步" "OpenVPN + socat"
+    container fxr "fx-rates" "获取汇率" "容器"
+    container kotc "kot-import" "导入考勤" "容器"
+    container mb "Metabase + open-webui" "BI・内部 AI 聊天" "容器"
+  }
+}
+ext idp "Samba AD / Authentik" "员工身份与单点登录（另一台服务器・经 VPN）"
+ext sakura "Sakura 邮件服务器" "发送通知・接收订单邮件"
+ext ai "外部 AI 服务商（可选）" "OpenAI / Anthropic / Gemini"
+ext push "推送服务" "Web Push"
+ext fx "汇率 API" "open.er-api.com"
+ext kot "King of Time" "考勤"
+ext tkc "TKC FX4クラウド" "会计"
+
+emp -> cf "HTTPS"
+emp -> ngx "HTTPS（LAN）"
+op -> cf "HTTPS（共用终端）"
+ptn -> cf "门户・单据链接"
+adm -> ngx "设置・运维"
+pi -> ngx "显示"
+n8n -> cf "API（Bearer）"
+ptn -.-> sakura "订单邮件"
+cf -> cfd "隧道"
+cfd -> proxy
+ngx -> proxy
+cfd -> kiosk
+ngx -> kiosk
+proxy -> pages
+proxy -> routes
+proxy -> api
+proxy -> docs
+proxy -> portal
+proxy -> ldap "单点登录（OIDC）"
+pages -> g_feat
+pages -> actions
+actions -> g_feat
+g_feat -> authz
+g_feat -> appr
+g_feat -> wf
+g_feat -> price
+g_feat -> audit
+routes -> pdf
+routes -> files
+routes -> rt
+routes -> intake
+api -> authz
+jobs -> intake
+jobs -> notif
+jobs -> hook
+appr -> notif
+authz -> db "SQL"
+audit -> db "SQL"
+wf -> db "SQL"
+price -> db "SQL"
+rt -> db "LISTEN/NOTIFY"
+kiosk -> db "SQL"
+intake -> dir "扫描"
+intake -> po "识别请求"
+pdf -> gb "生成 PDF"
+files -> s3 "文件"
+notif -> mr "邮件"
+notif -> push "Web Push"
+hook -> n8n "Webhook（仅信号）"
+ship -.-> tkc "记账凭证 CSV（由人导入）"
+po -> oll "本地推理"
+po -.-> ai "可选"
+ig -> sakura "IMAP"
+ig -> dir "放入附件（仅 main）"
+mr -> sakura "SMTP"
+ldap -> idp "VPN"
+ldap -> db "员工名册"
+fxr -> fx "每日获取"
+fxr -> db "汇率"
+kotc -> kot "获取"
+kotc -> db "考勤"
+mb -> db "分析视图（只读）"
+```
+
 ## 1. 系统上下文
 
-把整个系统视为一个方框，只画出使用者以及与外部服务的连接。
-
-```mermaid
-flowchart TD
-  emp(["员工<br/>[人]<br/>在浏览器中处理业务"]):::person
-  op(["现场作业员<br/>[人]<br/>在共用终端上执行工序"]):::person
-  ptn(["业务伙伴<br/>[人]<br/>发送订单、接收单据"]):::person
-  adm(["系统管理员<br/>[人]<br/>设置・运维・发布"]):::person
-  n8n["n8n 等外部对接<br/>[外部系统]<br/>通过 API 读取、接收 Webhook"]:::ext
-  gh["GitHub<br/>[外部系统]<br/>源代码与部署的起点"]:::ext
-  cf["Cloudflare<br/>[外部系统]<br/>公开隧道・DNS"]:::ext
-  ckk["CKK 业务管理系统<br/>[软件系统]<br/>销售・采购・生产・库存・出货・请款・主数据"]:::system
-  idp["Samba AD / Authentik<br/>[外部系统・另一台服务器]<br/>员工身份与单点登录（经 VPN）"]:::ext
-  sakura["Sakura 邮件服务器<br/>[外部系统]<br/>发送通知・接收订单邮件"]:::ext
-  ai["外部 AI 服务商<br/>[外部系统・可选]<br/>OpenAI 兼容 / Anthropic / Gemini"]:::ext
-  push["推送服务<br/>[外部系统]<br/>浏览器 Web Push"]:::ext
-  fx["汇率 API<br/>[外部系统]<br/>open.er-api.com"]:::ext
-  kot["King of Time<br/>[外部系统]<br/>考勤"]:::ext
-  tkc["TKC FX4クラウド<br/>[外部系统]<br/>会计"]:::ext
-
-  emp -->|"HTTPS"| cf
-  op -->|"HTTPS（共用终端）"| cf
-  ptn -->|"门户・单据链接"| cf
-  n8n -->|"API（Bearer）"| cf
-  cf -->|"隧道"| ckk
-  adm -->|"push・合并"| gh
-  gh -->|"Webhook 触发构建"| ckk
-  ckk -->|"LDAP 同步・OIDC"| idp
-  ckk -->|"SMTP 发送 / IMAP 接收"| sakura
-  ptn -.->|"订单邮件"| sakura
-  ckk -->|"单据识别（仅在设置时）"| ai
-  ckk -->|"通知"| push
-  ckk -->|"每日获取汇率"| fx
-  ckk -->|"导入考勤"| kot
-  ckk -.->|"记账凭证 CSV（由人导入）"| tkc
-  ckk -->|"Webhook（仅信号）"| n8n
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef system fill:#1168bd,stroke:#0b4884,color:#ffffff
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
-```
+把整个系统视为一个方框，只看使用者以及与外部服务的连接。即上方全景图的第 **1** 层。
 
 ### 外部服务
 
@@ -83,87 +184,9 @@ flowchart TD
 
 ## 2. 容器
 
-把服务器（`192.168.50.15`）上运行的内容分为**业务流程**和**运维**两张图。应用、数据库、文件和 PDF 生成在 **dev 和 main 中各有一套**（互不共享），图中只画一套。例外是 GPU 的 `ollama` 以及在 `common` 环境中只放一份的周边服务。
+服务器（`192.168.50.15`）上运行的内容。上方全景图的第 **2** 层显示与业务流程相关的容器。应用、数据库、文件和 PDF 生成在 **dev 和 main 中各有一套**（互不共享），图中只画一套。例外是 GPU 的 `ollama` 以及在 `common` 环境中只放一份的周边服务。
 
 ### 2-1. 业务流程
-
-```mermaid
-flowchart TD
-  emp(["员工<br/>[人]"]):::person
-  op(["现场作业员<br/>[人]<br/>Android 封装的共用终端"]):::person
-  ptn(["业务伙伴<br/>[人]"]):::person
-  pi(["管理显示屏<br/>[Raspberry Pi・浏览器]"]):::person
-
-  subgraph edge["入口"]
-    cfd["cloudflared<br/>[容器]<br/>公开隧道"]:::container
-    ngx["nginx-proxy<br/>[容器]<br/>LAN 的 TLS 终止"]:::container
-  end
-
-  subgraph sys["CKK 业务管理系统（dev / main 各一套）"]
-    web["nextjs-web<br/>[Next.js 16]<br/>主应用 — 画面・API・PDF・通知・作业"]:::container
-    kiosk["nextjs-kiosk<br/>[Next.js + WebSocket]<br/>共用终端 — 二维码 + PIN・工序执行"]:::container
-    po["po-extract<br/>[FastAPI]<br/>OCR + 视觉 + LLM 识别"]:::container
-    db[("ckk-db<br/>[PostgreSQL 17 + PGroonga + pg_cron]<br/>业务数据・权限・审计・编号")]:::container
-    s3[("seaweedfs<br/>[S3 API]<br/>PDF・附件・图纸・照片")]:::container
-    gb["gotenberg<br/>[容器]<br/>HTML → PDF"]:::container
-    dir[("导入文件夹<br/>[INTAKE_DIR]<br/>订单文件")]:::container
-  end
-
-  subgraph common["共享的周边服务（common 环境）"]
-    oll["ollama<br/>[GPU・dev 与 main 共享]<br/>本地视觉 / LLM"]:::container
-    ig["intake-gateway<br/>[Python]<br/>接收订单邮件"]:::container
-    mr["mailrelay + mail-api<br/>[Postfix]<br/>发送邮件中继"]:::container
-    ldap["vpn-ldap + ldap-sync<br/>[OpenVPN + socat]<br/>通往 AD・IdP 的线路"]:::container
-    fxr["fx-rates<br/>[容器]<br/>获取汇率"]:::container
-    kotc["kot-import<br/>[容器]<br/>导入考勤"]:::container
-    mb["Metabase + open-webui<br/>[容器]<br/>BI・内部 AI 聊天"]:::container
-  end
-
-  idp["Samba AD / Authentik"]:::ext
-  sakura["Sakura 邮件服务器"]:::ext
-  ai["外部 AI 服务商"]:::ext
-  push["推送服务"]:::ext
-  fx["汇率 API"]:::ext
-  kot["King of Time"]:::ext
-  n8n["n8n 等外部对接"]:::ext
-
-  emp -->|"HTTPS"| cfd
-  emp -->|"HTTPS（LAN）"| ngx
-  op --> cfd
-  ptn --> cfd
-  pi --> ngx
-  n8n -->|"/api/v1"| cfd
-  cfd --> web
-  cfd --> kiosk
-  ngx --> web
-  ngx --> kiosk
-  web -->|"SQL"| db
-  kiosk -->|"SQL"| db
-  web -->|"文件"| s3
-  web -->|"生成 PDF"| gb
-  web -->|"识别请求"| po
-  web -->|"扫描"| dir
-  po --> oll
-  po -.->|"可选"| ai
-  ig -->|"放入附件（仅 main）"| dir
-  ig -->|"IMAP"| sakura
-  web -->|"邮件"| mr
-  mr -->|"SMTP"| sakura
-  web -->|"Web Push"| push
-  web -->|"Webhook"| n8n
-  web -->|"OIDC"| ldap
-  ldap --> idp
-  ldap -->|"员工名册"| db
-  fxr --> fx
-  fxr -->|"汇率"| db
-  kotc --> kot
-  kotc -->|"考勤"| db
-  mb -->|"分析视图（只读）"| db
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef container fill:#438dd5,stroke:#2e6295,color:#ffffff
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
-```
 
 | 容器 | 职责 | 环境 |
 |---|---|---|
@@ -182,44 +205,40 @@ flowchart TD
 
 ### 2-2. 运维（部署・备份・监控）
 
-```mermaid
-flowchart TD
-  adm(["系统管理员<br/>[人]"]):::person
-  gh["GitHub<br/>[外部系统]"]:::ext
+部署・备份・监控与业务流程分开绘制。展开服务器方框即可看到其中的容器。
 
-  subgraph host["服务器 docker-mac-pro（192.168.50.15）"]
-    cool["Coolify<br/>[容器]<br/>构建・部署・回滚"]:::container
-    mig["db-migrate<br/>[容器]<br/>应用迁移"]:::container
-    vid["manual-videos<br/>[容器]<br/>录制手册视频"]:::container
-    apps["业务应用<br/>[nextjs-web / nextjs-kiosk / po-extract]"]:::container
-    db[("ckk-db<br/>[PostgreSQL 17]")]:::container
-    s3[("seaweedfs<br/>[S3 API]")]:::container
-    bk["db-backup<br/>[容器组]<br/>增量基础备份・逻辑转储・恢复"]:::container
-    adt["admintools<br/>[FastAPI]<br/>邮箱管理・备份恢复"]:::container
-    mon["monitoring<br/>[Grafana + Loki + Prometheus + Alloy]<br/>日志・指标・告警"]:::container
-    ptr["Portainer<br/>[容器]<br/>查看容器"]:::container
-    wl["Weblate<br/>[容器]<br/>界面文字翻译"]:::container
-  end
+```c4
+person adm "系统管理员" "设置・运维・发布"
+ext gh "GitHub" "源代码与部署的起点"
+system host "服务器 docker-mac-pro" "192.168.50.15 — 业务应用与运维基础" {
+  container cool "Coolify" "构建・部署・回滚" "容器"
+  container mig "db-migrate" "应用迁移" "容器"
+  container vid "manual-videos" "录制手册视频" "容器"
+  container apps "业务应用" "nextjs-web / nextjs-kiosk / po-extract" "容器"
+  store db "ckk-db" "业务数据库" "PostgreSQL 17"
+  store s3 "seaweedfs" "文件存储" "S3 API"
+  container bk "db-backup" "增量基础备份・逻辑转储・恢复" "容器"
+  container adt "admintools" "邮箱管理・备份恢复" "FastAPI"
+  container mon "monitoring" "日志・指标・告警" "Grafana + Loki + Prometheus + Alloy"
+  container ptr "Portainer" "查看容器" "容器"
+  container wl "Weblate" "界面文字翻译" "容器"
+}
 
-  adm -->|"PR・合并"| gh
-  gh -->|"Webhook"| cool
-  cool -->|"构建・启动"| apps
-  cool -->|"shared-db 变更时启动"| mig
-  cool -->|"手动启动"| vid
-  mig -->|"migrate deploy + grants"| db
-  vid -->|"写入视频"| apps
-  bk -->|"备份"| db
-  bk -->|"备份"| s3
-  adt -->|"恢复指令"| bk
-  mon -.->|"收集日志・指标"| apps
-  wl -->|"翻译 PR"| gh
-  adm --> ptr
-  adm --> mon
-  adm --> adt
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef container fill:#438dd5,stroke:#2e6295,color:#ffffff
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
+adm -> gh "PR・合并"
+gh -> cool "Webhook"
+cool -> apps "构建・启动"
+cool -> mig "shared-db 变更时启动"
+cool -.-> vid "手动启动"
+mig -> db "migrate deploy + grants"
+vid -> apps "写入视频"
+bk -> db "备份"
+bk -> s3 "备份"
+adt -> bk "恢复指令"
+mon -.-> apps "收集日志・指标"
+wl -> gh "翻译 PR"
+adm -> ptr
+adm -> mon
+adm -> adt
 ```
 
 - **部署由 Coolify 完成。** 合并到 `dev` 后发布到验证环境（`app-dev.ckk-tool.co.jp`），合并 `dev` → `main` 的晋级 PR 后发布到正式环境（`app.ckk-tool.co.jp`）。刻意不提供手动部署或手动应用迁移的途径。
@@ -228,93 +247,7 @@ flowchart TD
 
 ## 3. 组件（nextjs-web）
 
-把主应用内部分为**入口・业务功能・公共部件**三层。业务功能（画面）只通过公共部件访问数据库和外部服务。
-
-```mermaid
-flowchart TD
-  user(["员工・业务伙伴・外部对接"]):::person
-
-  subgraph webapp["nextjs-web"]
-    subgraph entry["入口"]
-      proxy["proxy.ts<br/>[中间件]<br/>登录关卡"]:::component
-      pages["画面<br/>[Server Component]<br/>列表・详情・表单"]:::component
-      actions["Server Action<br/>[写入]<br/>权限 → 校验 → 保存 → 审计"]:::component
-      routes["Route Handler<br/>[/api/*]<br/>PDF・SSE・上传・导入"]:::component
-      api["外部 API<br/>[/api/v1]<br/>Bearer 令牌・只读"]:::component
-      docs["手册<br/>[fumadocs]<br/>/manual・/admin-manual"]:::component
-      portal["客户门户<br/>[/portal]<br/>邮件验证码・单据链接"]:::component
-    end
-
-    subgraph feat["业务功能"]
-      sales["销售<br/>价格试算・价格表・报价单・订单确认书・订单明细・设计委托"]:::component
-      pur["采购<br/>采购申请・材料采购单・材料到货・外协委托单"]:::component
-      prod["生产<br/>工单・工序流程・图纸・作业场所"]:::component
-      inv["库存<br/>库存管理・出入库单・盘点・在制品"]:::component
-      ship["出货・请款<br/>出货单・送货单・请款单・结算处理・会计对接"]:::component
-      mst["主数据・通用・系统<br/>业务伙伴・产品・工序・审批设置 / 未处理列表・表单・内部文档 / SY 各画面"]:::component
-    end
-
-    subgraph core["公共部件（lib）"]
-      authz["权限<br/>authz-core decide() + 特权访问"]:::component
-      appr["审批流程<br/>级・条件流程・自定义值追加审批"]:::component
-      audit["审计<br/>audit_logs・login_attempts"]:::component
-      wf["工序・库存规则<br/>workflow-core / inventory（与共用终端 twin）"]:::component
-      price["价格<br/>价格表解析・价格试算引擎・税"]:::component
-      notif["通知<br/>应用内・邮件合并发送・推送"]:::component
-      rt["实时<br/>LISTEN/NOTIFY → SSE"]:::component
-      jobs["定时处理<br/>instrumentation.ts 的 setInterval"]:::component
-      intake["导入<br/>文件夹扫描・识别・匹配・学习"]:::component
-      pdf["单据<br/>HTML 模板 → PDF"]:::component
-      files["文件<br/>files 表 + S3"]:::component
-      hook["Webhook 发送<br/>追踪 audit_logs 的发件箱"]:::component
-    end
-  end
-
-  db[("ckk-db")]:::container
-  s3[("seaweedfs")]:::container
-  gb["gotenberg"]:::container
-  po["po-extract"]:::container
-  mr["mailrelay"]:::container
-  ext["推送服务・n8n"]:::ext
-
-  user --> proxy
-  proxy --> pages
-  proxy --> routes
-  proxy --> api
-  proxy --> docs
-  proxy --> portal
-  pages --> feat
-  actions --> feat
-  feat --> authz
-  feat --> appr
-  feat --> wf
-  feat --> price
-  feat --> audit
-  routes --> pdf
-  routes --> files
-  routes --> rt
-  api --> authz
-  jobs --> intake
-  jobs --> notif
-  jobs --> hook
-  appr --> notif
-  authz --> db
-  audit --> db
-  wf --> db
-  price --> db
-  rt --> db
-  intake --> po
-  pdf --> gb
-  files --> s3
-  notif --> mr
-  notif --> ext
-  hook --> ext
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef container fill:#438dd5,stroke:#2e6295,color:#ffffff
-  classDef component fill:#85bbf0,stroke:#5d82a8,color:#0b2540
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
-```
+主应用的内部。上方全景图的第 **3** 层（或在第 2 层点击 nextjs-web 方框）显示**入口・业务功能・公共部件**三层。业务功能（画面）只通过公共部件访问数据库和外部服务。
 
 ### 公共部件遵守的约定
 

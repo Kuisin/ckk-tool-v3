@@ -19,52 +19,153 @@ CKK 業務管理システムがどこと話し、何で出来ているかを、*
 | 水色 | コンテナの中の部品（コンポーネント） |
 | 灰 | 外部のシステム（社外のサービス・別サーバー） |
 | 点線の囲み | 境界（システム・サーバー・アプリ） |
+| ▶ 中を見る（n） | 押すと開ける箱（中に n 個の要素がある） |
 
 > **この図は「設計の地図」です。** 実際に何が動いているかの正は `coolify/README.md`（スタックの地図）とリポジトリの中身です。サービスを足したり外したりしたときは、このページも直してください。
 
+## 全体図 — 段を切り替えて見る
+
+下の図は**1 つのモデル**から描いています。上のボタンで段（1 システムコンテキスト / 2 コンテナ / 3 コンポーネント）を切り替えるか、「▶ 中を見る」の付いた箱を押してその中だけを開いてください。開いた囲みは見出しを押すと閉じます。矢印は開き方に合わせて付け直されます（閉じた箱の中への関係は、その箱への矢印にまとまります）。
+
+```c4
+person emp "社員" "ブラウザで業務を行う"
+person op "現場作業者" "共有端末（Android ラッパー）で工程を実行する"
+person ptn "取引先" "注文書を送り、書類を受け取る"
+person adm "システム管理者" "設定・運用・リリース"
+person pi "管理ディスプレイ" "現場の壁の画面" "Raspberry Pi"
+ext n8n "n8n ほか外部連携" "API で読み、Webhook を受ける"
+ext cf "Cloudflare" "公開トンネル・DNS"
+system ckk "CKK 業務管理システム" "販売・購買・生産・在庫・出荷・請求・マスタ" {
+  group g_edge "入口" {
+    container cfd "cloudflared" "公開トンネルの受け口" "コンテナ"
+    container ngx "nginx-proxy" "LAN の TLS 終端" "コンテナ"
+  }
+  group g_env "環境ごと（dev / main で 1 組ずつ）" {
+    container web "nextjs-web" "本体 — 画面・API・PDF・通知・定期処理" "Next.js 16" {
+      group g_entry "入口" {
+        component proxy "proxy.ts" "ログインの関所" "ミドルウェア"
+        component pages "画面" "一覧・詳細・フォーム" "Server Component"
+        component actions "Server Action" "権限 → 検証 → 保存 → 監査" "書き込み"
+        component routes "Route Handler" "PDF・SSE・アップロード・取込" "/api/*"
+        component api "外部 API" "Bearer トークン・読み取り" "/api/v1"
+        component docs "マニュアル" "/manual・/admin-manual" "fumadocs"
+        component portal "取引先ポータル" "メール確認コード・書類リンク" "/portal"
+      }
+      group g_feat "業務機能" {
+        component sales "販売" "価格試算・価格表・見積書・注文請書・注文明細・設計依頼" "SA"
+        component pur "購買" "購買依頼・素材発注書・素材入荷・外注依頼" "PU"
+        component prod "生産" "指示書・工程ワークフロー・設計図・作業場所" "PD"
+        component inv "在庫" "在庫管理・入出庫伝票・棚卸・仕掛品" "ST"
+        component ship "出荷・請求" "出荷書・納品書・請求書・締日処理・会計連携" "SH・BL"
+        component mst "マスタ・一般・システム" "取引先・製品・工程・承認設定 / 未処理一覧・フォーム・社内文書 / SY 各画面" "MS・CM・SY"
+      }
+      group g_core "共通の部品（lib）" {
+        component authz "権限" "decide() + 特権アクセス" "authz-core"
+        component appr "承認フロー" "段・条件付きフロー・独自値の追加承認" "lib"
+        component audit "監査" "audit_logs・login_attempts" "lib"
+        component wf "工程・在庫の規則" "workflow-core / inventory（共有端末と同じファイル）" "twin"
+        component price "価格" "価格表の解決・価格試算エンジン・税" "lib"
+        component notif "通知" "アプリ内・メールのまとめ送り・プッシュ" "lib"
+        component rt "リアルタイム" "LISTEN/NOTIFY → SSE" "lib"
+        component jobs "定期処理" "取込ポーラー・通知メール・締日オートラン" "instrumentation.ts"
+        component intake "取込" "フォルダ走査・読み取り・突合・学習" "lib"
+        component pdf "帳票" "HTML テンプレート → PDF" "lib"
+        component files "ファイル" "files 表 + S3" "lib"
+        component hook "Webhook 配送" "audit_logs を追う送信ボックス" "lib"
+      }
+    }
+    container kiosk "nextjs-kiosk" "共有端末 — QR + PIN・工程実行・管理ディスプレイ" "Next.js + WebSocket"
+    container po "po-extract" "OCR + Vision + LLM の読み取り" "FastAPI"
+    store db "ckk-db" "業務データ・権限・監査・採番" "PostgreSQL 17 + PGroonga + pg_cron"
+    store s3 "seaweedfs" "PDF・添付・図面・写真" "S3 API"
+    container gb "gotenberg" "HTML → PDF" "コンテナ"
+    store dir "取込フォルダ" "注文書ファイル" "INTAKE_DIR"
+  }
+  group g_common "共有の周辺（common 環境）" {
+    container oll "ollama" "ローカルの Vision / LLM（dev と main で共有）" "GPU"
+    container ig "intake-gateway" "注文書メールの受信" "Python"
+    container mr "mailrelay + mail-api" "送信メールの中継（再送あり）" "Postfix"
+    container ldap "vpn-ldap + ldap-sync" "AD・IdP への経路と社員名簿の同期" "OpenVPN + socat"
+    container fxr "fx-rates" "為替レートの取得" "コンテナ"
+    container kotc "kot-import" "勤怠の取込" "コンテナ"
+    container mb "Metabase + open-webui" "BI・社内 AI チャット" "コンテナ"
+  }
+}
+ext idp "Samba AD / Authentik" "社員の ID と SSO（別サーバー・VPN 越し）"
+ext sakura "さくらのメールサーバー" "通知の送信・注文書メールの受信"
+ext ai "外部 AI プロバイダ（任意）" "OpenAI / Anthropic / Gemini"
+ext push "プッシュ配信サービス" "Web Push"
+ext fx "為替レート API" "open.er-api.com"
+ext kot "King of Time" "勤怠"
+ext tkc "TKC FX4クラウド" "会計"
+
+emp -> cf "HTTPS"
+emp -> ngx "HTTPS（LAN）"
+op -> cf "HTTPS（共有端末）"
+ptn -> cf "ポータル・書類リンク"
+adm -> ngx "設定・運用"
+pi -> ngx "表示"
+n8n -> cf "API（Bearer）"
+ptn -.-> sakura "注文書メール"
+cf -> cfd "トンネル"
+cfd -> proxy
+ngx -> proxy
+cfd -> kiosk
+ngx -> kiosk
+proxy -> pages
+proxy -> routes
+proxy -> api
+proxy -> docs
+proxy -> portal
+proxy -> ldap "SSO（OIDC）"
+pages -> g_feat
+pages -> actions
+actions -> g_feat
+g_feat -> authz
+g_feat -> appr
+g_feat -> wf
+g_feat -> price
+g_feat -> audit
+routes -> pdf
+routes -> files
+routes -> rt
+routes -> intake
+api -> authz
+jobs -> intake
+jobs -> notif
+jobs -> hook
+appr -> notif
+authz -> db "SQL"
+audit -> db "SQL"
+wf -> db "SQL"
+price -> db "SQL"
+rt -> db "LISTEN/NOTIFY"
+kiosk -> db "SQL"
+intake -> dir "走査"
+intake -> po "読み取り依頼"
+pdf -> gb "PDF 生成"
+files -> s3 "ファイル"
+notif -> mr "メール"
+notif -> push "Web Push"
+hook -> n8n "Webhook（合図だけ）"
+ship -.-> tkc "仕訳 CSV（人が取り込む）"
+po -> oll "ローカル推論"
+po -.-> ai "任意"
+ig -> sakura "IMAP"
+ig -> dir "添付を置く（main のみ）"
+mr -> sakura "SMTP"
+ldap -> idp "VPN"
+ldap -> db "社員名簿"
+fxr -> fx "日次で取得"
+fxr -> db "レート"
+kotc -> kot "取得"
+kotc -> db "勤怠"
+mb -> db "分析ビュー（読み取り専用）"
+```
+
 ## 1. システムコンテキスト
 
-システム全体を 1 つの箱とみなし、使う人と、社外のサービスとの繋がりだけを描いたものです。
-
-```mermaid
-flowchart TD
-  emp(["社員<br/>[人]<br/>ブラウザで業務を行う"]):::person
-  op(["現場作業者<br/>[人]<br/>共有端末で工程を実行する"]):::person
-  ptn(["取引先<br/>[人]<br/>注文書を送り、書類を受け取る"]):::person
-  adm(["システム管理者<br/>[人]<br/>設定・運用・リリース"]):::person
-  n8n["n8n ほか外部連携<br/>[外部システム]<br/>API で読み、Webhook を受ける"]:::ext
-  gh["GitHub<br/>[外部システム]<br/>ソースとデプロイの起点"]:::ext
-  cf["Cloudflare<br/>[外部システム]<br/>公開トンネル・DNS"]:::ext
-  ckk["CKK 業務管理システム<br/>[ソフトウェアシステム]<br/>販売・購買・生産・在庫・出荷・請求・マスタ"]:::system
-  idp["Samba AD / Authentik<br/>[外部システム・別サーバー]<br/>社員の ID と SSO（VPN 越し）"]:::ext
-  sakura["さくらのメールサーバー<br/>[外部システム]<br/>通知の送信・注文書メールの受信"]:::ext
-  ai["外部 AI プロバイダ<br/>[外部システム・任意]<br/>OpenAI 互換 / Anthropic / Gemini"]:::ext
-  push["プッシュ配信サービス<br/>[外部システム]<br/>ブラウザの Web Push"]:::ext
-  fx["為替レート API<br/>[外部システム]<br/>open.er-api.com"]:::ext
-  kot["King of Time<br/>[外部システム]<br/>勤怠"]:::ext
-  tkc["TKC FX4クラウド<br/>[外部システム]<br/>会計"]:::ext
-
-  emp -->|"HTTPS"| cf
-  op -->|"HTTPS（共有端末）"| cf
-  ptn -->|"ポータル・書類リンク"| cf
-  n8n -->|"API（Bearer）"| cf
-  cf -->|"トンネル"| ckk
-  adm -->|"push・マージ"| gh
-  gh -->|"Webhook でビルド"| ckk
-  ckk -->|"LDAP 同期・OIDC"| idp
-  ckk -->|"SMTP で送信 / IMAP で受信"| sakura
-  ptn -.->|"注文書メール"| sakura
-  ckk -->|"読み取り（設定したときだけ）"| ai
-  ckk -->|"通知"| push
-  ckk -->|"日次でレート取得"| fx
-  ckk -->|"勤怠を取込"| kot
-  ckk -.->|"仕訳 CSV（人が取り込む）"| tkc
-  ckk -->|"Webhook（合図だけ）"| n8n
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef system fill:#1168bd,stroke:#0b4884,color:#ffffff
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
-```
+システム全体を 1 つの箱とみなし、使う人と、社外のサービスとの繋がりだけを見る段です。上の全体図の **1** がこの段です。
 
 ### 外部のサービス
 
@@ -83,87 +184,9 @@ flowchart TD
 
 ## 2. コンテナ
 
-サーバー（`192.168.50.15`）で動いているものを、**業務の流れ**と**運用**の 2 枚に分けて描きます。アプリと DB・ファイル・PDF 生成は **dev と main で 1 組ずつ**（何も共有しない）動いていますが、図では 1 組だけ描いています。例外は GPU の `ollama` と、`common` 環境に 1 つだけ置く周辺サービスです。
+サーバー（`192.168.50.15`）で動いているものの段です。上の全体図の **2** で、業務の流れに関わるコンテナが見えます。アプリと DB・ファイル・PDF 生成は **dev と main で 1 組ずつ**（何も共有しない）動いていますが、図では 1 組だけ描いています。例外は GPU の `ollama` と、`common` 環境に 1 つだけ置く周辺サービスです。
 
 ### 2-1. 業務の流れ
-
-```mermaid
-flowchart TD
-  emp(["社員<br/>[人]"]):::person
-  op(["現場作業者<br/>[人]<br/>Android ラッパーの共有端末"]):::person
-  ptn(["取引先<br/>[人]"]):::person
-  pi(["管理ディスプレイ<br/>[Raspberry Pi・ブラウザ]"]):::person
-
-  subgraph edge["入口"]
-    cfd["cloudflared<br/>[コンテナ]<br/>公開トンネル"]:::container
-    ngx["nginx-proxy<br/>[コンテナ]<br/>LAN の TLS 終端"]:::container
-  end
-
-  subgraph sys["CKK 業務管理システム（dev / main で 1 組ずつ）"]
-    web["nextjs-web<br/>[Next.js 16]<br/>本体 — 画面・API・PDF・通知・ジョブ"]:::container
-    kiosk["nextjs-kiosk<br/>[Next.js + WebSocket]<br/>共有端末 — QR + PIN・工程実行"]:::container
-    po["po-extract<br/>[FastAPI]<br/>OCR + Vision + LLM の読み取り"]:::container
-    db[("ckk-db<br/>[PostgreSQL 17 + PGroonga + pg_cron]<br/>業務データ・権限・監査・採番")]:::container
-    s3[("seaweedfs<br/>[S3 API]<br/>PDF・添付・図面・写真")]:::container
-    gb["gotenberg<br/>[コンテナ]<br/>HTML → PDF"]:::container
-    dir[("取込フォルダ<br/>[INTAKE_DIR]<br/>注文書ファイル")]:::container
-  end
-
-  subgraph common["共有の周辺（common 環境）"]
-    oll["ollama<br/>[GPU・dev と main で共有]<br/>ローカルの Vision / LLM"]:::container
-    ig["intake-gateway<br/>[Python]<br/>注文書メールの受信"]:::container
-    mr["mailrelay + mail-api<br/>[Postfix]<br/>送信メールの中継"]:::container
-    ldap["vpn-ldap + ldap-sync<br/>[OpenVPN + socat]<br/>AD・IdP への経路"]:::container
-    fxr["fx-rates<br/>[コンテナ]<br/>為替レートの取得"]:::container
-    kotc["kot-import<br/>[コンテナ]<br/>勤怠の取込"]:::container
-    mb["Metabase + open-webui<br/>[コンテナ]<br/>BI・社内 AI チャット"]:::container
-  end
-
-  idp["Samba AD / Authentik"]:::ext
-  sakura["さくらのメールサーバー"]:::ext
-  ai["外部 AI プロバイダ"]:::ext
-  push["プッシュ配信サービス"]:::ext
-  fx["為替レート API"]:::ext
-  kot["King of Time"]:::ext
-  n8n["n8n ほか外部連携"]:::ext
-
-  emp -->|"HTTPS"| cfd
-  emp -->|"HTTPS（LAN）"| ngx
-  op --> cfd
-  ptn --> cfd
-  pi --> ngx
-  n8n -->|"/api/v1"| cfd
-  cfd --> web
-  cfd --> kiosk
-  ngx --> web
-  ngx --> kiosk
-  web -->|"SQL"| db
-  kiosk -->|"SQL"| db
-  web -->|"ファイル"| s3
-  web -->|"PDF 生成"| gb
-  web -->|"読み取り依頼"| po
-  web -->|"走査"| dir
-  po --> oll
-  po -.->|"任意"| ai
-  ig -->|"添付を置く（main のみ）"| dir
-  ig -->|"IMAP"| sakura
-  web -->|"メール"| mr
-  mr -->|"SMTP"| sakura
-  web -->|"Web Push"| push
-  web -->|"Webhook"| n8n
-  web -->|"OIDC"| ldap
-  ldap --> idp
-  ldap -->|"社員名簿"| db
-  fxr --> fx
-  fxr -->|"レート"| db
-  kotc --> kot
-  kotc -->|"勤怠"| db
-  mb -->|"分析ビュー（読み取り専用）"| db
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef container fill:#438dd5,stroke:#2e6295,color:#ffffff
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
-```
 
 | コンテナ | 役割 | 環境 |
 |---|---|---|
@@ -182,44 +205,40 @@ flowchart TD
 
 ### 2-2. 運用（デプロイ・バックアップ・監視）
 
-```mermaid
-flowchart TD
-  adm(["システム管理者<br/>[人]"]):::person
-  gh["GitHub<br/>[外部システム]"]:::ext
+デプロイ・バックアップ・監視は業務の流れと別の図にしてあります。サーバーの箱を開くと中のコンテナが見えます。
 
-  subgraph host["サーバー docker-mac-pro（192.168.50.15）"]
-    cool["Coolify<br/>[コンテナ]<br/>ビルド・デプロイ・ロールバック"]:::container
-    mig["db-migrate<br/>[コンテナ]<br/>マイグレーション適用"]:::container
-    vid["manual-videos<br/>[コンテナ]<br/>マニュアル動画の録画"]:::container
-    apps["業務アプリ<br/>[nextjs-web / nextjs-kiosk / po-extract]"]:::container
-    db[("ckk-db<br/>[PostgreSQL 17]")]:::container
-    s3[("seaweedfs<br/>[S3 API]")]:::container
-    bk["db-backup<br/>[コンテナ群]<br/>差分ベースバックアップ・論理ダンプ・復元"]:::container
-    adt["admintools<br/>[FastAPI]<br/>メール口の管理・バックアップの復元"]:::container
-    mon["monitoring<br/>[Grafana + Loki + Prometheus + Alloy]<br/>ログ・メトリクス・アラート"]:::container
-    ptr["Portainer<br/>[コンテナ]<br/>コンテナの確認"]:::container
-    wl["Weblate<br/>[コンテナ]<br/>画面文言の翻訳"]:::container
-  end
+```c4
+person adm "システム管理者" "設定・運用・リリース"
+ext gh "GitHub" "ソースとデプロイの起点"
+system host "サーバー docker-mac-pro" "192.168.50.15 — 業務アプリと運用基盤" {
+  container cool "Coolify" "ビルド・デプロイ・ロールバック" "コンテナ"
+  container mig "db-migrate" "マイグレーション適用" "コンテナ"
+  container vid "manual-videos" "マニュアル動画の録画" "コンテナ"
+  container apps "業務アプリ" "nextjs-web / nextjs-kiosk / po-extract" "コンテナ"
+  store db "ckk-db" "業務 DB" "PostgreSQL 17"
+  store s3 "seaweedfs" "ファイル本体" "S3 API"
+  container bk "db-backup" "差分ベースバックアップ・論理ダンプ・復元" "コンテナ"
+  container adt "admintools" "メール口の管理・バックアップの復元" "FastAPI"
+  container mon "monitoring" "ログ・メトリクス・アラート" "Grafana + Loki + Prometheus + Alloy"
+  container ptr "Portainer" "コンテナの確認" "コンテナ"
+  container wl "Weblate" "画面文言の翻訳" "コンテナ"
+}
 
-  adm -->|"PR・マージ"| gh
-  gh -->|"Webhook"| cool
-  cool -->|"ビルド・起動"| apps
-  cool -->|"shared-db の変更で起動"| mig
-  cool -->|"手動で起動"| vid
-  mig -->|"migrate deploy + grants"| db
-  vid -->|"動画を書く"| apps
-  bk -->|"バックアップ"| db
-  bk -->|"バックアップ"| s3
-  adt -->|"復元の指示"| bk
-  mon -.->|"ログ・メトリクスを集める"| apps
-  wl -->|"翻訳の PR"| gh
-  adm --> ptr
-  adm --> mon
-  adm --> adt
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef container fill:#438dd5,stroke:#2e6295,color:#ffffff
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
+adm -> gh "PR・マージ"
+gh -> cool "Webhook"
+cool -> apps "ビルド・起動"
+cool -> mig "shared-db の変更で起動"
+cool -.-> vid "手動で起動"
+mig -> db "migrate deploy + grants"
+vid -> apps "動画を書く"
+bk -> db "バックアップ"
+bk -> s3 "バックアップ"
+adt -> bk "復元の指示"
+mon -.-> apps "ログ・メトリクスを集める"
+wl -> gh "翻訳の PR"
+adm -> ptr
+adm -> mon
+adm -> adt
 ```
 
 - **デプロイは Coolify が行います。** `dev` へのマージで検証環境（`app-dev.ckk-tool.co.jp`）、`dev` → `main` の昇格 PR のマージで本番（`app.ckk-tool.co.jp`）に出ます。手でデプロイ・マイグレーションを当てる経路は意図的にありません。
@@ -228,93 +247,7 @@ flowchart TD
 
 ## 3. コンポーネント（nextjs-web）
 
-本体アプリの中を、**入口・業務機能・共通の部品**の 3 層に分けて描きます。業務機能（画面）は共通の部品を通してだけ DB や外部と話します。
-
-```mermaid
-flowchart TD
-  user(["社員・取引先・外部連携"]):::person
-
-  subgraph webapp["nextjs-web"]
-    subgraph entry["入口"]
-      proxy["proxy.ts<br/>[ミドルウェア]<br/>ログインの関所"]:::component
-      pages["画面<br/>[Server Component]<br/>一覧・詳細・フォーム"]:::component
-      actions["Server Action<br/>[書き込み]<br/>権限 → 検証 → 保存 → 監査"]:::component
-      routes["Route Handler<br/>[/api/*]<br/>PDF・SSE・アップロード・取込"]:::component
-      api["外部 API<br/>[/api/v1]<br/>Bearer トークン・読み取り"]:::component
-      docs["マニュアル<br/>[fumadocs]<br/>/manual・/admin-manual"]:::component
-      portal["取引先ポータル<br/>[/portal]<br/>メール確認コード・書類リンク"]:::component
-    end
-
-    subgraph feat["業務機能"]
-      sales["販売<br/>価格試算・価格表・見積書・注文請書・注文明細・設計依頼"]:::component
-      pur["購買<br/>購買依頼・素材発注書・素材入荷・外注依頼"]:::component
-      prod["生産<br/>指示書・工程ワークフロー・設計図・作業場所"]:::component
-      inv["在庫<br/>在庫管理・入出庫伝票・棚卸・仕掛品"]:::component
-      ship["出荷・請求<br/>出荷書・納品書・請求書・締日処理・会計連携"]:::component
-      mst["マスタ・一般・システム<br/>取引先・製品・工程・承認設定 / 未処理一覧・フォーム・社内文書 / SY 各画面"]:::component
-    end
-
-    subgraph core["共通の部品（lib）"]
-      authz["権限<br/>authz-core decide() + 特権アクセス"]:::component
-      appr["承認フロー<br/>段・条件付きフロー・独自値の追加承認"]:::component
-      audit["監査<br/>audit_logs・login_attempts"]:::component
-      wf["工程・在庫の規則<br/>workflow-core / inventory（共有端末と twin）"]:::component
-      price["価格<br/>価格表の解決・価格試算エンジン・税"]:::component
-      notif["通知<br/>アプリ内・メールのまとめ送り・プッシュ"]:::component
-      rt["リアルタイム<br/>LISTEN/NOTIFY → SSE"]:::component
-      jobs["定期処理<br/>instrumentation.ts の setInterval"]:::component
-      intake["取込<br/>フォルダ走査・読み取り・突合・学習"]:::component
-      pdf["帳票<br/>HTML テンプレート → PDF"]:::component
-      files["ファイル<br/>files 表 + S3"]:::component
-      hook["Webhook 配送<br/>audit_logs を追う送信ボックス"]:::component
-    end
-  end
-
-  db[("ckk-db")]:::container
-  s3[("seaweedfs")]:::container
-  gb["gotenberg"]:::container
-  po["po-extract"]:::container
-  mr["mailrelay"]:::container
-  ext["プッシュ配信・n8n"]:::ext
-
-  user --> proxy
-  proxy --> pages
-  proxy --> routes
-  proxy --> api
-  proxy --> docs
-  proxy --> portal
-  pages --> feat
-  actions --> feat
-  feat --> authz
-  feat --> appr
-  feat --> wf
-  feat --> price
-  feat --> audit
-  routes --> pdf
-  routes --> files
-  routes --> rt
-  api --> authz
-  jobs --> intake
-  jobs --> notif
-  jobs --> hook
-  appr --> notif
-  authz --> db
-  audit --> db
-  wf --> db
-  price --> db
-  rt --> db
-  intake --> po
-  pdf --> gb
-  files --> s3
-  notif --> mr
-  notif --> ext
-  hook --> ext
-
-  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
-  classDef container fill:#438dd5,stroke:#2e6295,color:#ffffff
-  classDef component fill:#85bbf0,stroke:#5d82a8,color:#0b2540
-  classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
-```
+本体アプリの中の段です。上の全体図の **3**（または段 2 で nextjs-web の箱を押す）で、**入口・業務機能・共通の部品**の 3 層が見えます。業務機能（画面）は共通の部品を通してだけ DB や外部と話します。
 
 ### 共通の部品が守っている約束
 
