@@ -246,3 +246,104 @@ One row per app. `—` = the app has no such screen. "was" is the current 一覧
   (roughly 1,300 files match the old code pattern today).
 
 No data migration: codes are not stored in the database. URLs do not change.
+
+## 6. App names (ja / en / zh)
+
+Renaming happens in the same pass as the codes. Today the names follow no single rule:
+`工程マスタ` next to `製品`, `ユーザー管理` in ja but `Users` in en, `Quote` (singular) next to
+`Business partners` (plural), and several en/zh labels in `app-list.ts` that differ from
+`_specs/i18n-glossary.md` §3.2.
+
+### 6.1 Rules
+
+1. **An app is named after the thing it holds** — a plain noun. No `〜マスタ` / `〜管理` /
+   `〜一覧` suffix (zh: no `〜管理` / `〜主数据`); the category already says what kind of app it is.
+   A suffix stays only when the name is not a thing but an activity (`締日処理`, `棚卸`) or a
+   settings page (`承認設定`, `共有端末設定`).
+2. **Documents use the document's own name** (`見積書`, `指示書`). A request is `〜依頼`
+   without `書`, like 購買依頼 and 外注依頼.
+3. **en: plural for anything countable** (the app is the list), sentence case.
+   **zh:** the glossary term, no measure-word or `管理` padding.
+4. **Two apps never differ only by a suffix** (`作業場所` / `作業場所一覧`), and an app is never
+   named like its category (`Inventory` inside Inventory).
+5. `app-list.ts` and the glossary must say the same thing; where they differ today the
+   table below picks one.
+
+### 6.2 Names that change
+
+Only rows where at least one language changes. **Bold** = changed.
+
+| Code | ja now → proposed | en now → proposed | zh now → proposed |
+|------|-------------------|-------------------|-------------------|
+| GT11 | 未処理一覧 | Pending list | 未处理列表 |
+| SP11 | 価格試算 | Price estimate → **Price estimates** | 价格试算 |
+| SP21 | 価格表 | Price list → **Price lists** | 价格表 |
+| SQ11 | 見積書 | Quote → **Quotes** | 报价单 |
+| SO11 | 注文請書 | Order acceptance → **Order acceptances** | 订单确认书 |
+| SO21 | 注文明細 | Order line → **Order lines** | 订单明细 |
+| PR11 | 購買依頼 | Purchase request → **Purchase requests** | 采购申请 |
+| PO11 | 素材発注書 | Material purchase order → **Material purchase orders** | 材料采购单 |
+| PO21 | 素材入荷 | Material receipt → **Material receipts** | 材料到货 |
+| PS11 | 外注依頼 | Outsource order → **Outsource orders** | 外协委托单 |
+| WO11 | 指示書 | Work order → **Work orders** | 工单 |
+| WD11 | 設計依頼書 → **設計依頼** | Design request → **Design requests** | 设计委托单 |
+| WD21 | 設計図 | Drawing → **Drawings** | 图纸 |
+| WL11 | 作業場所一覧 → **作業場所ボード** | Work location board | 作业场所一览 → **作业场所看板** |
+| IS11 | 在庫管理 → **在庫** | Inventory → **Stock** | 库存管理 → **库存** |
+| IS21 | 在庫一覧 → **保管場所別在庫** | Stock overview → **Stock by location** | 库存总览 → **按存放位置库存** |
+| IS31 | 在庫・所要量 | Stock / requirements → **Stock requirements** | 库存与需求 → **库存・所要量** |
+| IM11 | 入出庫伝票 | Stock movement → **Stock movements** | 出入库单 |
+| IM21 | 手動入出庫 | Goods movement → **Manual stock movement** | 手动出入库 |
+| DO11 | 出荷書 | Delivery order → **Delivery orders** | 出货单 |
+| DN11 | 納品書 | Delivery note → **Delivery notes** | 送货单 |
+| BI11 | 請求書 | Invoice → **Invoices** | 请款单 |
+| MP31 | 製品項目 | Product items → **Product fields** | 产品项目 → **产品字段** |
+| MM31 | 採番構成 → **素材コード構成** | Code numbering → **Material code parts** | 编号构成 → **材料编号构成** |
+| MC11 | 料金マスタ → **料金項目** | Charge items | 费用项目 |
+| MR11 | 工程マスタ → **工程** | Process steps | 工序主数据 → **工序** |
+| CP11 | 価格試算計算 → **価格試算設定** | Price estimate engine → **Price estimate settings** | 价格试算计算 → **价格试算设置** |
+| KD11 | 端末管理 → **端末** | Devices | 终端管理 → **终端** |
+| KC11 | QRカード管理 → **QRカード** | QR cards | 二维码卡管理 → **二维码卡** |
+| ZU11 | ユーザー管理 → **ユーザー** | Users | 用户管理 → **用户** |
+| ZA11 | アプリ管理 → **アプリ** | Apps | 应用管理 → **应用** |
+| ZF11 | ファイル管理 → **ファイル** | Files | 文件管理 → **文件** |
+| ZK11 | リンク管理 → **リンク** | Links | 链接管理 → **链接** |
+| HM11 | マニュアル | Manual → **Manuals** | 操作手册 |
+
+(GT11 is listed only to record that it was reviewed and stays.)
+
+Unchanged in all three languages: フォーム, 社内文書, 未処理指示書, 未処理出荷書, 棚卸, 移動タイプ,
+締日処理, 取引先, 製品, 再研磨品目, 製品種別, 素材, 材種, 検査表テンプレート, 不良種類, 自社法人,
+拠点, 作業場所, 保管場所, 承認設定, 税区分, 通知メール, 注文書取込, 取引先ポータル,
+API クライアント, 会計連携, AI プロバイダ, 共有端末設定, 特権アクセス, 操作履歴, ログイン履歴,
+管理マニュアル.
+
+Glossary §3.2 is corrected where it disagrees with the app: `SY0I` is **API クライアント /
+API clients / API 客户端** (the glossary says 外部 API).
+
+### 6.3 Category names
+
+| | ja | en | zh | Note |
+|---|----|----|----|------|
+| `G` | 一般 | General | 通用 | |
+| `S` | 販売 | Sales | 销售 | |
+| `P` | 購買 | Purchasing | 采购 | |
+| `W` | 生産 | Production | 生产 | |
+| `I` | 在庫 | Inventory | 库存 | |
+| `D` | 出荷 | Shipping | 出货 | |
+| `B` | 請求 | Billing | 请款 | |
+| `M` | マスタ | Master data | 主数据 | |
+| `O` | **組織** | **Organization** | **组织** | new |
+| `C` | **業務設定** | **Configuration** | **业务设置** | new |
+| `X` | **連携** | **Integrations** | **集成** | new |
+| `K` | **共有端末** | **Shared devices** | **共用终端** | new |
+| `Z` | システム → **システム管理** | System → **Administration** | 系统 → **系统管理** | |
+| `H` | ドキュメント → **マニュアル** | Documents → **Manuals** | 文档 → **手册** | 社内文書 is also "documents" |
+
+### 6.4 To confirm
+
+- Dropping `〜管理` in ja for the admin apps (ユーザー / アプリ / ファイル / リンク / 端末 / QRカード).
+  en already reads this way. The alternative is to keep `〜管理` in ja and zh only.
+- `作業場所ボード`, `保管場所別在庫`, `素材コード構成`, `料金項目`, `価格試算設定` are new wordings —
+  each needs a row in the glossary before it is used.
+- Renames reach the manuals (ja/en/zh), permission labels and screenshots, not only the launcher.
