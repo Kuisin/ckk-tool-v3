@@ -13,237 +13,235 @@ The current code is `{CAT:2 letters}{MODE:1 digit}{IDX:1 char}` (`SA13` = 見積
   `SY0G` does not read as "the 16th system app".
 - Moves and removals left holes: `PD01` `PD03` `PD04` `PD07` `PD08` `MS02` `MS03` `SA15`.
 - The order no longer follows the work: `ST06` and `ST09` sit before `ST04` in the launcher.
-- Both letters are spent on the category, so nothing in the code says *which* app it is.
+- Both letters are spent on the category, so nothing in the code says *which* app it is,
+  and nothing shows that 注文請書 and 注文明細 belong together.
+- マスタ (16 apps) and システム (19 apps) mix unrelated things.
 
 ## 2. The rule
 
 ```
-L1  L2  NN
-│   │   └─ 2 digits   screen within the app
-│   └───── 1 letter   the app (a mnemonic inside its category)
-└───────── 1 letter   the category (work process)
+C  F  A  S
+│  │  │  └─ digit   Screen   1 一覧 / 2 新規 / 3 詳細 / 4–9 other screens of the app
+│  │  └──── digit   App      1, 2, 3 … inside the family
+│  └─────── letter  Family   apps that work on the same thing
+└────────── letter  Category the work process
 ```
 
-Always **2 letters + 2 digits**, pattern `^[A-Z]{2}[0-9]{2}$`. No letters in the digit part,
-no fifth character (the reserved `N` suffix is dropped).
+Always **2 letters + 2 digits**, pattern `^[A-Z]{2}[1-9]{2}$`. No letters in the digit
+part, no `0`, no fifth character (the reserved `N` suffix is dropped).
 
-**Digits** — the same meaning in every business app:
+- **Family (2nd letter)** — a mnemonic for the *thing*, not for one screen. Apps that work
+  on the same thing share it: `SO` = 注文, so 注文請書 is `SO1_` and 注文明細 is `SO2_`.
+  A stand-alone app is a family of one and is always app `1` (`SQ1_` 見積書).
+- **App (3rd character)** — numbered in the order the work flows.
+- **Screen (4th character)** — the same meaning everywhere. An app with no 新規 simply has
+  no `_2`; that is not a hole to fill later.
+- The code on a launcher card is the 一覧 screen, so it always ends in `1`.
+- **No code reuses an old one.** No family pair equals an old prefix
+  (`CM` `SA` `PU` `PD` `ST` `SH` `BL` `MS` `DC` `SY`), so an old code can never be
+  mistaken for a new one.
+- No exception is needed for system apps any more; they follow the same rule.
 
-| NN | Screen | Note |
-|----|--------|------|
-| `01` | 一覧 (the app itself) | the code shown on launcher cards |
-| `02` | 新規 | absent when the app has no create screen |
-| `03` | 詳細 (no id → search) | absent when the app has no detail screen |
-| `04`+ | companion screens of the same app | e.g. a work queue for that document |
+**Categories (1st letter)**
 
-An app with no 新規 simply has no `02` — that is not a hole to be filled later; the digit
-keeps its meaning.
-
-**Category letter (L1)**
-
-| L1 | Category | Reads as | Apps | was |
-|----|----------|----------|------|-----|
+| | Category | Reads as | Apps | was |
+|---|----------|----------|------|-----|
 | `G` | 一般 | General | 4 | `CM` |
 | `S` | 販売 | Sales | 6 | `SA` |
 | `P` | 購買 | Purchasing | 4 | `PU` |
-| `W` | 生産 | Work (work orders) | 3 | `PD` |
-| `I` | 在庫 | Inventory | 6 | `ST` |
-| `D` | 出荷 | Delivery | 2 | `SH` |
+| `W` | 生産 | Work (work orders) | 4 | `PD` |
+| `I` | 在庫 | Inventory | 7 | `ST` |
+| `D` | 出荷 | Delivery | 3 | `SH` |
 | `B` | 請求 | Billing | 2 | `BL` |
-| `M` | マスタ | Master data | 9 | `MS` (part) |
+| `M` | マスタ | Master data | 12 | `MS` + `SY` (part) |
 | `O` | 組織 | Organization | 4 | `MS` (part) — **new** |
-| `C` | 業務設定 | Configuration | 7 | `MS` + `SY` (part) — **new** |
+| `C` | 業務設定 | Configuration | 4 | `MS` + `SY` (part) — **new** |
 | `X` | 連携 | eXternal integration | 5 | `SY` (part) — **new** |
 | `K` | 共有端末 | Kiosk | 3 | `SY` (part) — **new** |
 | `Z` | システム管理 | (admin) | 7 | `SY` (part) |
 | `H` | ドキュメント | Help | 2 | `DC` |
 
-**マスタ and システム are split.** Today マスタ holds 16 apps and システム 19, and both mix
-unrelated things. They become six categories, sorted by *what kind of thing* is maintained:
-
-| Category | Holds | Who touches it |
-|----------|-------|----------------|
-| `M` マスタ | what we trade and how we make it — partners, items, steps | daily, by the business |
-| `O` 組織 | who and where we are — companies, sites, locations | rarely |
-| `C` 業務設定 | rules the business runs by — approval, tax, numbering, pricing formula | rarely, by a key user |
-| `X` 連携 | doors to the outside — intake, portal, API, accounting, AI | administrator |
-| `K` 共有端末 | plant-floor tablets and cards | administrator |
-| `Z` システム管理 | users, access, audit, the platform itself | administrator |
-
-With no category above 9 apps, **every app gets its own letter and the system exception is
-no longer needed** — `Z`, `K`, `X` and `C` follow the same `01`/`02`/`03` rule as the rest.
+マスタ has 12 apps but only 6 families, which is what the launcher groups by.
 
 ## 3. Proposed codes
 
-Columns `01` / `02` / `03` show which screens exist today. "was" is the current list code.
+One row per app. `—` = the app has no such screen. "was" is the current 一覧 code.
 
 ### 3.1 一般 — `G`
 
-| App | L2 | 01 | 02 | 03 | was |
-|-----|----|----|----|----|-----|
-| ホーム (ダッシュボード) | `GH` Home | GH01 | — | — | CM00 |
-| 未処理一覧 | `GT` Tasks | GT01 | — | — | CM01 |
-| フォーム | `GF` Forms | GF01 | GF02 | GF03 | CM02 |
-| 社内文書 | `GD` Documents | GD01 | GD02 | GD03 | CM03 |
+| Family | App | 一覧 | 新規 | 詳細 | was |
+|--------|-----|------|------|------|-----|
+| `GH` Home | ホーム（ダッシュボード） | GH11 | — | — | CM00 |
+| `GT` Tasks | 未処理一覧 | GT11 | — | — | CM01 |
+| `GF` Forms | フォーム | GF11 | GF12 | GF13 | CM02 |
+| `GD` Documents | 社内文書 | GD11 | GD12 | GD13 | CM03 |
 
 ### 3.2 販売 — `S`
 
-| App | L2 | 01 | 02 | 03 | was |
-|-----|----|----|----|----|-----|
-| 価格試算 | `SE` Estimate | SE01 | SE02 | SE03 | SA01 |
-| 価格表 | `SP` Price list | SP01 | SP02 | SP03 | SA02 |
-| 見積書 | `SQ` Quote | SQ01 | SQ02 | SQ03 | SA03 |
-| 注文請書 | `SO` Order | SO01 | SO02 | SO03 | SA04 |
-| 注文明細 | `SL` order Line | SL01 | — | SL03 | SA05 |
-| 設計依頼書 | `SD` Design request | SD01 | SD02 | SD03 | SA06 |
+| Family | App | 一覧 | 新規 | 詳細 | was |
+|--------|-----|------|------|------|-----|
+| `SP` 価格 Price | 価格試算 | SP11 | SP12 | SP13 | SA01 |
+| | 価格表 | SP21 | SP22 | SP23 | SA02 |
+| `SQ` 見積 Quote | 見積書 | SQ11 | SQ12 | SQ13 | SA03 |
+| `SO` 注文 Order | 注文請書 | SO11 | SO12 | SO13 | SA04 |
+| | 注文明細 | SO21 | — | SO23 | SA05 |
+| `SD` 設計依頼 Design request | 設計依頼書 | SD11 | SD12 | SD13 | SA06 |
 
 ### 3.3 購買 — `P`
 
-| App | L2 | 01 | 02 | 03 | 04 | was |
-|-----|----|----|----|----|----|-----|
-| 購買依頼 | `PR` Request | PR01 | PR02 | PR03 | | PU01 |
-| 素材発注書 | `PO` Order | PO01 | PO02 | PO03 | | PU02 |
-| 素材入荷 | `PG` Goods receipt | PG01 | PG02 | PG03 | PG04 納品書の読み取り | PU03 |
-| 外注依頼 | `PS` Subcontract | PS01 | PS02 | PS03 | | PU04 |
+| Family | App | 一覧 | 新規 | 詳細 | Other | was |
+|--------|-----|------|------|------|-------|-----|
+| `PR` 購買依頼 Request | 購買依頼 | PR11 | PR12 | PR13 | | PU01 |
+| `PO` 素材発注 Order | 素材発注書 | PO11 | PO12 | PO13 | | PU02 |
+| | 素材入荷 | PO21 | PO22 | PO23 | PO24 納品書の読み取り | PU03 |
+| `PS` 外注 Subcontract | 外注依頼 | PS11 | PS12 | PS13 | | PU04 |
 
 ### 3.4 生産 — `W`
 
-| App | L2 | 01 | 02 | 03 | 04 | was |
-|-----|----|----|----|----|----|-----|
-| 指示書 | `WO` work Order | WO01 | WO02 | WO03 | WO04 未処理指示書 | PD02 / PD05 |
-| 設計図 | `WD` Drawing | WD01 | WD02 | WD03 | | PD06 |
-| 作業場所一覧 | `WB` Board | WB01 | — | — | | PD09 |
+| Family | App | 一覧 | 新規 | 詳細 | was |
+|--------|-----|------|------|------|-----|
+| `WO` 指示書 Work order | 指示書 | WO11 | WO12 | WO13 | PD02 |
+| | 未処理指示書 | WO21 | — | — | PD05 |
+| `WD` 設計図 Drawing | 設計図 | WD11 | WD12 | WD13 | PD06 |
+| `WL` 作業場所 Location board | 作業場所一覧 | WL11 | — | — | PD09 |
 
 ### 3.5 在庫 — `I`
 
-| App | L2 | 01 | 02 | 03 | was |
-|-----|----|----|----|----|-----|
-| 在庫管理 | `IM` Management | IM01 | — | — | ST01 |
-| 在庫一覧 | `IO` Overview | IO01 | — | — | ST02 |
-| 在庫・所要量 | `IR` Requirements | IR01 | — | — | ST03 |
-| 入出庫伝票 | `IV` moVement | IV01 | IV02 手動入出庫 | IV03 | ST04 / ST06 |
-| 棚卸 | `IC` Count | IC01 | IC02 | IC03 | ST05 |
-| 移動タイプ | `IT` movement Type | IT01 | — | — | ST09 |
+| Family | App | 一覧 | 新規 | 詳細 | was |
+|--------|-----|------|------|------|-----|
+| `IS` 在庫 Stock | 在庫管理 | IS11 | — | — | ST01 |
+| | 在庫一覧 | IS21 | — | — | ST02 |
+| | 在庫・所要量 | IS31 | — | — | ST03 |
+| `IM` 入出庫 Movement | 入出庫伝票 | IM11 | — | IM13 | ST04 |
+| | 手動入出庫 | IM21 | — | — | ST06 |
+| | 移動タイプ | IM31 | — | — | ST09 |
+| `IC` 棚卸 Count | 棚卸 | IC11 | IC12 | IC13 | ST05 |
 
 ### 3.6 出荷 — `D`
 
-| App | L2 | 01 | 02 | 03 | 04 | was |
-|-----|----|----|----|----|----|-----|
-| 出荷書 | `DO` Delivery order | DO01 | DO02 | DO03 | DO04 未処理出荷書 | SH01 / SH03 |
-| 納品書 | `DN` Delivery note | DN01 | DN02 | DN03 | | SH02 |
+| Family | App | 一覧 | 新規 | 詳細 | was |
+|--------|-----|------|------|------|-----|
+| `DO` 出荷書 Delivery order | 出荷書 | DO11 | DO12 | DO13 | SH01 |
+| | 未処理出荷書 | DO21 | — | — | SH03 |
+| `DN` 納品書 Delivery note | 納品書 | DN11 | DN12 | DN13 | SH02 |
 
 ### 3.7 請求 — `B`
 
-| App | L2 | 01 | 02 | 03 | was |
-|-----|----|----|----|----|-----|
-| 請求書 | `BI` Invoice | BI01 | BI02 (手動請求) | BI03 | BL01 |
-| 締日処理 | `BC` Closing | BC01 | BC02 | BC03 | BL02 |
+| Family | App | 一覧 | 新規 | 詳細 | was |
+|--------|-----|------|------|------|-----|
+| `BI` 請求書 Invoice | 請求書 | BI11 | BI12（手動請求） | BI13 | BL01 |
+| `BC` 締日 Closing | 締日処理 | BC11 | BC12 | BC13 | BL02 |
 
 ### 3.8 マスタ — `M`
 
-| App | L2 | 01 | 02 | 03 | was |
-|-----|----|----|----|----|-----|
-| 取引先 | `MB` Business partner | MB01 | MB02 | MB03 | MS01 |
-| 製品 | `MP` Product | MP01 | MP02 | MP03 | MS04 |
-| 素材 | `MM` Material | MM01 | MM02 | MM03 | MS06 |
-| 材種 | `MT` material Type | MT01 | MT02 | MT03 | MS05 |
-| 再研磨品目 | `MG` reGrind item | MG01 | MG02 | — | MS0H |
-| 料金マスタ | `MC` Charge | MC01 | MC02 | — | MS0G |
-| 工程マスタ | `MR` pRocess step | MR01 | MR02 | MR03 | MS08 |
-| 検査表テンプレート | `MI` Inspection | MI01 | MI02 | MI03 | MS09 |
-| 不良種類 | `MD` Defect | MD01 | MD02 | MD03 | MS0A |
+| Family | App | 一覧 | 新規 | 詳細 | was |
+|--------|-----|------|------|------|-----|
+| `MB` 取引先 Business partner | 取引先 | MB11 | MB12 | MB13 | MS01 |
+| `MP` 製品 Product | 製品 | MP11 | MP12 | MP13 | MS04 |
+| | 再研磨品目 | MP21 | MP22 | — | MS0H |
+| | 製品項目 | MP31 | — | — | SY03 |
+| | 製品種別 | MP41 | — | — | SY04 |
+| `MM` 素材 Material | 素材 | MM11 | MM12 | MM13 | MS06 |
+| | 材種 | MM21 | MM22 | MM23 | MS05 |
+| | 採番構成 | MM31 | — | — | MS07 |
+| `MC` 料金 Charge | 料金マスタ | MC11 | MC12 | — | MS0G |
+| `MR` 工程 pRocess | 工程マスタ | MR11 | MR12 | MR13 | MS08 |
+| `MQ` 品質 Quality | 検査表テンプレート | MQ11 | MQ12 | MQ13 | MS09 |
+| | 不良種類 | MQ21 | MQ22 | MQ23 | MS0A |
 
 ### 3.9 組織 — `O` (new)
 
-| App | L2 | 01 | 02 | 03 | was |
-|-----|----|----|----|----|-----|
-| 自社法人 | `OC` Company | OC01 | OC02 | OC03 | MS0I |
-| 拠点 | `OS` Site | OS01 | OS02 | OS03 | MS0C |
-| 作業場所 | `OW` Work location | OW01 | — | — | MS0D |
-| 保管場所 | `OL` storage Location | OL01 | — | — | MS0E |
+| Family | App | 一覧 | 新規 | 詳細 | was |
+|--------|-----|------|------|------|-----|
+| `OC` 自社法人 Company | 自社法人 | OC11 | OC12 | OC13 | MS0I |
+| `OS` 拠点 Site | 拠点 | OS11 | OS12 | OS13 | MS0C |
+| `OL` 場所 Location | 作業場所 | OL11 | — | — | MS0D |
+| | 保管場所 | OL21 | — | — | MS0E |
 
 ### 3.10 業務設定 — `C` (new)
 
-| App | L2 | 01 | 02 | 03 | was |
-|-----|----|----|----|----|-----|
-| 承認設定 | `CA` Approval | CA01 | CA02 | CA03 | MS0B |
-| 税区分 | `CX` taX | CX01 | — | — | MS0F |
-| 採番構成 | `CN` Numbering | CN01 | — | — | MS07 |
-| 価格試算計算 | `CE` Estimate engine | CE01 | — | — | SY02 |
-| 製品項目 | `CF` product Fields | CF01 | — | — | SY03 |
-| 製品種別 | `CT` product Types | CT01 | — | — | SY04 |
-| 通知メール | `CM` notification Mail | CM01 | — | — | SY0F |
+| Family | App | 一覧 | 新規 | 詳細 | was |
+|--------|-----|------|------|------|-----|
+| `CA` 承認 Approval | 承認設定 | CA11 | CA12 | CA13 | MS0B |
+| `CT` 税 Tax | 税区分 | CT11 | — | — | MS0F |
+| `CP` 価格試算 Pricing engine | 価格試算計算 | CP11 | — | — | SY02 |
+| `CN` 通知 Notification | 通知メール | CN11 | — | — | SY0F |
 
 ### 3.11 連携 — `X` (new)
 
-| App | L2 | 01 | was |
-|-----|----|----|-----|
-| 注文書取込 | `XO` Order intake | XO01 | SY0C |
-| 取引先ポータル | `XP` Portal | XP01 | SY0H |
-| API クライアント | `XA` API | XA01 | SY0I |
-| 会計連携 | `XC` aCcounting | XC01 | SY0J |
-| AI プロバイダ | `XI` aI | XI01 | SY0E |
+| Family | App | 一覧 | was |
+|--------|-----|------|-----|
+| `XO` 注文書取込 Order intake | 注文書取込 | XO11 | SY0C |
+| `XP` ポータル Portal | 取引先ポータル | XP11 | SY0H |
+| `XA` API | API クライアント | XA11 | SY0I |
+| `XC` 会計 aCcounting | 会計連携 | XC11 | SY0J |
+| `XI` AI | AI プロバイダ | XI11 | SY0E |
 
 ### 3.12 共有端末 — `K` (new)
 
-| App | L2 | 01 | was |
-|-----|----|----|-----|
-| 端末管理 | `KD` Devices | KD01 | SY09 |
-| QRカード管理 | `KC` Cards | KC01 | SY08 |
-| 共有端末設定 | `KS` Settings | KS01 | SY0A |
+| Family | App | 一覧 | was |
+|--------|-----|------|-----|
+| `KD` 端末 Device | 端末管理 | KD11 | SY09 |
+| | 共有端末設定 | KD21 | SY0A |
+| `KC` カード Card | QRカード管理 | KC11 | SY08 |
 
 ### 3.13 システム管理 — `Z`
 
-| App | L2 | 01 | 03 | was |
-|-----|----|----|----|-----|
-| ユーザー管理 | `ZU` Users | ZU01 | ZU03 | SY01 |
-| 特権アクセス | `ZP` Privileged access | ZP01 | — | SY0G |
-| ログイン履歴 | `ZL` Login history | ZL01 | — | SY0D |
-| 操作履歴 | `ZH` History | ZH01 | — | SY07 |
-| アプリ管理 | `ZA` Apps | ZA01 | — | SY05 |
-| ファイル管理 | `ZF` Files | ZF01 | — | SY06 |
-| リンク管理 | `ZK` linKs | ZK01 | — | SY0B |
+| Family | App | 一覧 | 詳細 | was |
+|--------|-----|------|------|-----|
+| `ZU` ユーザー User | ユーザー管理 | ZU11 | ZU13 | SY01 |
+| | 特権アクセス | ZU21 | — | SY0G |
+| `ZL` 履歴 Log | 操作履歴 | ZL11 | — | SY07 |
+| | ログイン履歴 | ZL21 | — | SY0D |
+| `ZA` アプリ Apps | アプリ管理 | ZA11 | — | SY05 |
+| `ZF` ファイル Files | ファイル管理 | ZF11 | — | SY06 |
+| `ZK` リンク linKs | リンク管理 | ZK11 | — | SY0B |
 
 ### 3.14 ドキュメント — `H`
 
-| App | L2 | 01 | was |
-|-----|----|----|-----|
-| マニュアル | `HM` Manual | HM01 | DC01 |
-| 管理マニュアル | `HA` Admin manual | HA01 | DC02 |
+| Family | App | 一覧 | was |
+|--------|-----|------|-----|
+| `HM` マニュアル Manual | マニュアル | HM11 | DC01 |
+| | 管理マニュアル | HM21 | DC02 |
 
 ## 4. Decisions to confirm
 
 1. **Category letters.** 購買 and 生産 both want `P`, 生産 and マスタ both want `M`. The proposal
    gives 購買 `P`, マスタ `M`, and 生産 `W` (its documents are **w**ork orders, so 指示書 = `WO`).
-   The alternative is 生産 `F` (Factory). 出荷 is `D` because its documents are delivery
-   order / delivery note; 請求 keeps `B`.
-2. **Queues fold into their document.** 未処理指示書 → `WO04`, 未処理出荷書 → `DO04`. They stay
-   separate launcher cards; only the code says "this is a view of 指示書 / 出荷書".
-   Alternative: their own letters (`WQ01`, `DQ01`).
-3. **手動入出庫 = `IV02`.** It is the screen that creates an 入出庫伝票 by hand, so it takes the
-   新規 slot of 入出庫伝票. Alternative: its own app `IG01`.
-4. **The split of マスタ / システム (§2, §3.8–3.13).** Borderline placements:
-   - 工程マスタ・検査表テンプレート・不良種類 stay in `M` (9 apps). Alternative: a seventh
-     category for production master data, leaving `M` with 6.
-   - 承認設定・税区分・採番構成 move from マスタ to `C`; 通知メール sits in `C` rather than `Z`.
-   - 移動タイプ stays in 在庫 (`IT01`) although it is configuration.
-5. **URLs stay as they are** (`/master/*`, `/settings/*`). Only the launcher category, its
-   colour and the code change. Moving the routes to match (`/org/*`, `/config/*`, …) is
-   possible but is a much larger change with redirects of its own.
-6. **Home gets a code** (`GH01`) although it is not a launcher card — same as `CM00` today.
+   The alternative is 生産 `F` (Factory).
+2. **Families that join apps** — confirm each pairing:
+   価格試算 + 価格表 (`SP`) / 注文請書 + 注文明細 (`SO`) / 素材発注書 + 素材入荷 (`PO`) /
+   指示書 + 未処理指示書 (`WO`) / 出荷書 + 未処理出荷書 (`DO`) /
+   在庫管理 + 在庫一覧 + 在庫・所要量 (`IS`) / 入出庫伝票 + 手動入出庫 + 移動タイプ (`IM`) /
+   製品 + 再研磨品目 + 製品項目 + 製品種別 (`MP`) / 素材 + 材種 + 採番構成 (`MM`) /
+   検査表テンプレート + 不良種類 (`MQ`) / 作業場所 + 保管場所 (`OL`) /
+   端末管理 + 共有端末設定 (`KD`) / ユーザー管理 + 特権アクセス (`ZU`) /
+   操作履歴 + ログイン履歴 (`ZL`) / マニュアル + 管理マニュアル (`HM`).
+3. **Apps that moved category because of their family.** 製品項目・製品種別 go from システム to
+   マスタ (next to 製品); 採番構成 stays in マスタ (next to 素材); 移動タイプ stays in 在庫.
+   承認設定・税区分 move from マスタ to 業務設定.
+4. **Families cannot cross categories.** 設計依頼書 (`SD`, 販売) and 設計図 (`WD`, 生産) stay
+   apart, as do 作業場所一覧 (`WL`, 生産) and 作業場所 (`OL`, 組織), and 価格試算 (`SP`) and
+   価格試算計算 (`CP`).
+5. **Apps that look like duplicates of each other** — only the codes are cleaned here; whether
+   to merge the apps themselves is a separate decision:
+   在庫管理 / 在庫一覧 (two views of the same stock) and 入出庫伝票 / 手動入出庫 (the second
+   creates the first by hand — it could become the 新規 screen `IM12`).
+6. **URLs stay as they are** (`/master/*`, `/settings/*`). Only the launcher category, its
+   colour and the code change.
 
 ## 5. What the implementation will touch (after approval)
 
-- `lib/operation-codes.ts` — the registry, `OPERATION_CODE_PREFIX`, pattern, `makeResource`
-  (digits `01/02/03` instead of mode + index), and its tests.
+- `lib/operation-codes.ts` — the registry, pattern, `makeResource` (family + app + screen
+  digit instead of prefix + mode + index), and its tests.
 - `lib/app-list.ts` — `operationCode` and `category` of every app, four new `AppCategory`
   values with colour, icon and ja/en/zh label (`_specs/design.md` §1.1, glossary §3.1);
-  the launcher order follows §3.
+  the launcher order follows §3, with a family kept together.
 - `_specs/operation-code.md` (replaced by this file's content), `_specs/design.md` §6,
   `_specs/i18n-glossary.md` §3.2, `CLAUDE.md`, `coolify/apps/nextjs-web/CLAUDE.md`.
 - Manuals (`content/manual`, `content/internal`, ja/en/zh), `field-help`, screenshots tooling
   (`tools/docs-screenshots`), walkthrough scripts, `tools/rbac-matrix`.
 - Code comments across both apps and `shared-db` that name a screen by its code
-  (roughly 1,300 files mention a code today, most of them in comments).
+  (roughly 1,300 files match the old code pattern today).
 
 No data migration: codes are not stored in the database. URLs do not change.
