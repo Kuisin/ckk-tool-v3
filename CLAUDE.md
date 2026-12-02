@@ -105,6 +105,20 @@ docs/manual/spec-only PRs skip the 13-minute page crawl. PRs into `main` (promot
 and changes to the CI itself always run everything. When in doubt the rules run the
 job. That is why the local run matters: a skipped CI job is not a passed one.
 
+**The heavy CI jobs run on our own server, not on GitHub** — `web`, `kiosk`,
+`migrate-deploy`, `migrate-with-data`, `pages` (page-load crawl) and `walkthroughs` use
+`runs-on: [self-hosted, ckk-ci]`, picked up by three self-hosted runners on
+`docker-mac-pro` (Coolify app `gh-runner`, `common` / `main`, source
+`coolify/common/gh-runner/` — see its README). Only the light jobs (changed-area
+detection, the applied-migration guard, the dependency audit, Python, authz-core) stay on
+`ubuntu-latest`. They are still PR checks and still block a merge. **Runners connect out
+to GitHub; nothing connects in** — there is no domain, port or tunnel entry for CI.
+**If the runners are down the jobs stay queued (yellow), they do not fail** — check the
+runners before assuming CI is slow. Each runner has its own Docker inside (no host
+`docker.sock`), so PR code cannot reach the host's containers. When you add a heavy job,
+give it the same `runs-on`; a job that needs a tool the hosted image had for free
+(`psql`, a browser) needs it added to `gh-runner/Dockerfile`.
+
 ## Commands
 
 ```bash
@@ -362,7 +376,7 @@ pnpm import:legacy:remote      # 取引先マスタ (010_bp) — 再構築後の
 
 Overrides: `DB_SSH_HOST`, `DB_CONTAINER`, `DB_TUNNEL_PORT`. **From a cloud Claude session** (sandbox has no LAN route — no SSH, no 192.168.50.x): run the same steps through Claude Code Remote in the Mac bridge environment (`kaisei-mac-studio:ckk-tool-v3`) — `create_trigger` with `create_new_session_on_fire: true` + that `environment_id`, then `fire_trigger`; have the session post its result as a PR comment and subscribe to the PR to receive it.
 
-**Server** — `192.168.50.15` (hostname `docker-mac-pro`; despite the name it runs Linux — Ubuntu noble / t2 kernel). Access: `ssh 192.168.50.15` (key-based, user `kaiseisawada`). **Almost everything is Coolify-managed** — 14 apps in the `common` environment (`ai-stack`, `app-support`, `cloudflared`, `fx-rates`, `kot-import`, `legacy-db`, `mailrelay`, `metabase`, `monitoring`, `portainer`, `prisma-studio`, `secrets`, `vpn-ldap`) plus the per-environment apps in `development` / `production`. Only **three** things are deployed directly with `coolify/common/deploy-stack.sh`, each for a stated reason:
+**Server** — `192.168.50.15` (hostname `docker-mac-pro`; despite the name it runs Linux — Ubuntu noble / t2 kernel). Access: `ssh 192.168.50.15` (key-based, user `kaiseisawada`). **Almost everything is Coolify-managed** — 14 apps in the `common` environment (`ai-stack`, `app-support`, `cloudflared`, `fx-rates`, `gh-runner`, `kot-import`, `legacy-db`, `mailrelay`, `metabase`, `monitoring`, `portainer`, `prisma-studio`, `secrets`, `vpn-ldap`) plus the per-environment apps in `development` / `production`. Only **three** things are deployed directly with `coolify/common/deploy-stack.sh`, each for a stated reason:
 
 | Stack | なぜ Coolify に入れないか |
 |---|---|

@@ -1,0 +1,70 @@
+# gh-runner — GitHub Actions のセルフホストランナー（3 台）
+
+`nextjs-web CI` の重いジョブを、GitHub のホストランナーではなくこのサーバー
+（`docker-mac-pro`）で走らせる。
+
+| ここで走る（`runs-on: [self-hosted, ckk-ci]`） | GitHub のまま（`ubuntu-latest`） |
+|---|---|
+| `web` / `kiosk`（lint・試験・build）| 変更範囲の判定 |
+| `migrate-deploy` / `migrate-with-data` | 適用済みマイグレーションの保護 |
+| `pages`（全画面の読み込み確認）/ `walkthroughs`（業務の通し操作）| 依存の脆弱性監査・Python・authz-core |
+| `e2e — 出荷・検査（手動）` | Claude レビュー・昇格ガードなど |
+
+- **GitHub から繋ぎに来る口は無い。** ランナーが自分から GitHub へ繋いでジョブを
+  待つ（外向きの HTTPS だけ）。ドメイン・公開ポート・トンネルの設定は要らない
+- 3 台（`ckk-ci-1`〜`3`）= 同時に 3 ジョブ。それ以上は待ち行列
+- 各ランナーは中に自分の Docker を持つ（ホストの `docker.sock` は渡していない）。
+  ジョブ同士も、ジョブとホストのコンテナも、互いに触れない
+- ジョブの前に毎回 `job-started.sh` が前回の残り（コンテナ・`/tmp/base`・
+  起動したままのアプリ）を片付ける
+- ホストランナーに最初から入っていた道具（`psql`・ブラウザの依存）は
+  `Dockerfile` に入れてある。ジョブが新しい道具を要るようになったらここへ足す
+
+## デプロイ
+
+Coolify の `common` 環境・`main` ブランチの compose アプリ `gh-runner`。
+`coolify/common/gh-runner/**` を触って `main` に入ると自動でデプロイされる。
+手で流すなら `coolify/platform/deploy.sh gh-runner`。
+
+**再デプロイは走っているジョブを落とす**（落ちたジョブは GitHub で Re-run する）。
+
+## 登録（初回・作り直し）
+
+登録トークンは 1 時間で切れる使い捨てで、3 台とも同じものを使える。Mac から:
+
+```bash
+TOKEN=$(gh api -X POST repos/Kuisin/ckk-tool-v3/actions/runners/registration-token --jq .token)
+ssh 192.168.50.15 "RUNNER_TOKEN=$TOKEN bash -s" < coolify/platform/add-gh-runner-app.sh
+```
+
+スクリプトがアプリを作り（あれば設定だけ直し）、`RUNNER_TOKEN` を env に入れ、
+push 用の webhook の secret を表示する。登録が済んだら `RUNNER_TOKEN` は空で
+よい（以後は `/data/gh-runner/<n>/state` の資格情報でつながる）。確認:
+
+```bash
+gh api repos/Kuisin/ckk-tool-v3/actions/runners --jq '.runners[] | {name,status,busy}'
+```
+
+## 止まっているとき
+
+ランナーが落ちていると、重いジョブは**失敗ではなく待ち（queued）のまま**になる。
+PR のチェックが黄色のまま動かないときは、まずここを見る。
+
+```bash
+ssh 192.168.50.15 'docker ps -a --filter name=gh-runner --format "{{.Names}}\t{{.Status}}"'
+ssh 192.168.50.15 'docker logs --tail 40 $(docker ps -q --filter name=gh-runner-1)'
+```
+
+- `A session for this runner already exists` — 同じ登録で 2 つ動いている。片方を止める
+- 資格情報が無効（GitHub 側でランナーを消した等）— その台の
+  `/data/gh-runner/<n>/state` を空にして「登録」からやり直す
+- ディスク: `/data/gh-runner/<n>/docker`（中の Docker のイメージ）と `…/work`
+  （作業ディレクトリ・Node / pnpm のキャッシュ）。消しても次のジョブが遅くなるだけ
+- 急ぎで GitHub 側へ戻すには、ワークフローの `runs-on` を `ubuntu-latest` に
+  戻した PR を出す（その PR 自身は、ワークフローの変更なので全ジョブが走る）
+
+## 版を上げる
+
+- ランナー本体は自分で更新する（更新後に再起動される）。`Dockerfile` の
+  `RUNNER_VERSION` はイメージを作り直すときの出発点
+- Playwright を上げたら `Dockerfile` の `FROM` の版も揃える

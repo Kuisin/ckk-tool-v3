@@ -1,0 +1,70 @@
+# CKK gh-runner — GitHub Actions のセルフホストランナー（3 台）。
+#
+# **何のため**: nextjs-web CI の重いジョブ（web / kiosk の lint & build、
+# migration の適用 2 本、Playwright の全画面確認と通し操作）を、GitHub の
+# ホストランナーではなくこのサーバーで走らせる。PR のチェックとしては今まで
+# どおり出て、マージを止める力もそのまま — 使う計算機だけが変わる。
+# ワークフロー側は `runs-on: [self-hosted, ckk-ci]`。
+#
+# **GitHub から繋ぎに来る口は要らない。** ランナーは自分から GitHub へ
+# 繋ぎに行ってジョブを待つ（外向きの HTTPS だけ）。ドメインもポートの公開も
+# トンネルの設定も無い。
+#
+# **Coolify の `common` 環境・`main` ブランチの compose アプリ**
+# （`platform/add-gh-runner-app.sh` で登録。push で自動デプロイ）。
+#
+# **隔離**: ホストの /var/run/docker.sock は**渡さない**。ジョブが立てる使い捨て
+# DB は、各ランナーの中の Docker（DinD）に入る。PR のコードがホストのコンテナ
+# （本番 DB を含む）や `coolify` 網に触れる経路は無い。3 台はそれぞれ別の
+# Docker を持つので、同時に走るジョブ同士のポート・コンテナ名もぶつからない。
+#
+# 登録・更新・障害時の手順は README.md。
+
+x-runner: &runner
+  build: .
+  image: ckk-gh-runner
+  restart: unless-stopped
+  privileged: true # 中で dockerd を動かすため（docker.sock を渡すよりホストから遠い）
+  shm_size: 2gb # Chromium
+  stop_grace_period: 30s
+
+x-runner-env: &runner-env
+  RUNNER_REPO_URL: ${RUNNER_REPO_URL:-https://github.com/Kuisin/ckk-tool-v3}
+  RUNNER_LABELS: ${RUNNER_LABELS:-ckk-ci}
+  # 初回の登録にだけ使う使い捨てトークン。登録後は空でよい（README「登録」）。
+  RUNNER_TOKEN: ${RUNNER_TOKEN:-}
+
+# ボリュームは 3 本とも bind mount（Coolify は名前付きボリュームを改名する）:
+#   state  … 登録情報。消すと再登録が要る
+#   docker … 中の Docker のイメージ置き場（DB イメージを毎回引かないため）
+#   work   … ジョブの作業ディレクトリと道具のキャッシュ（Node・pnpm ストア）
+services:
+  gh-runner-1:
+    <<: *runner
+    environment:
+      <<: *runner-env
+      RUNNER_NAME: ckk-ci-1
+    volumes:
+      - /data/gh-runner/1/state:/state
+      - /data/gh-runner/1/docker:/var/lib/docker
+      - /data/gh-runner/1/work:/actions-runner/_work
+
+  gh-runner-2:
+    <<: *runner
+    environment:
+      <<: *runner-env
+      RUNNER_NAME: ckk-ci-2
+    volumes:
+      - /data/gh-runner/2/state:/state
+      - /data/gh-runner/2/docker:/var/lib/docker
+      - /data/gh-runner/2/work:/actions-runner/_work
+
+  gh-runner-3:
+    <<: *runner
+    environment:
+      <<: *runner-env
+      RUNNER_NAME: ckk-ci-3
+    volumes:
+      - /data/gh-runner/3/state:/state
+      - /data/gh-runner/3/docker:/var/lib/docker
+      - /data/gh-runner/3/work:/actions-runner/_work

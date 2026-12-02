@@ -41,6 +41,7 @@ promotion 後 — dev へのマージで ingress や監視が再起動しない�
 | `ai-stack` | ollama / open-webui / searxng / metabase-mcp。39GB はホストの固定パスへ |
 | `vpn-ldap` | `ldap.env` は Coolify env へ。AD 経路は専用網 `ckk-ldap` |
 | `app-support` | 旧 `nextjs-web` スタックの後継（gotenberg × 2 / seaweedfs × 2）|
+| `gh-runner` | CI のセルフホストランナー 3 台。データは `/data/gh-runner/<n>/`（bind）。登録は `platform/add-gh-runner-app.sh` |
 | `nginx-proxy` | **アプリ行はあるがデプロイしていない**（下記の理由で直接デプロイ）|
 
 ### 意図的に Coolify へ移さないもの
@@ -227,6 +228,7 @@ ollama は 1 プロセスで 1 枚しか使わないので**カードごとに 1
 | `monitoring` | grafana, prometheus, loki, alloy, node-exporter, cadvisor, gpu-exporter | メトリクス・ログ・アラート |
 | `db-backup` | db-backup, aux-backup, logical-dump, offsite-backup, restore-agent, seaweed-backup | バックアップ一式（`db-backup/README.md`） |
 | `portainer` | portainer | コンテナ GUI |
+| `gh-runner` | gh-runner-1 / -2 / -3 | GitHub Actions のセルフホストランナー 3 台。nextjs-web CI の重いジョブ（lint & build・migration の適用・Playwright）をここで走らせる。privileged（中に Docker を持つ）で、ホストの docker.sock も `coolify` 網も渡していない。GitHub から繋ぎに来る口は無い（`gh-runner/README.md`）|
 | `weblate` | weblate, weblate-db, weblate-cache | 翻訳の管理画面（`messages/*.json` を訳す。`weblate/README.md`）|
 | `coolify` | coolify, db, redis, realtime, sentinel | アプリのビルド・デプロイ基盤 |
 
