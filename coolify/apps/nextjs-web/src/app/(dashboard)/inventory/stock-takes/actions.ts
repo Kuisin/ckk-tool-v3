@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 棚卸 (app.stock_takes, PD08)。
+ * Server Actions — 棚卸 (app.stock_takes, IC11)。
  *
  * - 採番: DB が INSERT 時に払い出す（STK-FFFF-NNNNN。自社法人 × 会計年度）。
  *   引数の stockTakeNumber は **id の姿**（`CKK~STK-2026-00001`）— 行は doc_ref で引く。

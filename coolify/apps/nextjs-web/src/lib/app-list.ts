@@ -136,7 +136,7 @@ export const appList: AppEntry[] = [
   },
   {
     // 社内文書 — 利用者が書く Markdown 文書。手順書・議事録・ノウハウなど。
-    // DC02「管理マニュアル」（開発者が書くビルド時の MDX）とは別物。
+    // HM21「管理マニュアル」（開発者が書くビルド時の MDX）とは別物。
     // アプリを開けるのは internal_page:READ を持つ人で、個々の文書を誰に
     // 見せるかは share_grants（文書ごとの共有設定）が決める。
     key: "internal-pages",
@@ -183,7 +183,7 @@ export const appList: AppEntry[] = [
   },
   {
     // 注文請書 intake（§2）— 監視フォルダ / 優先取込の取込状況一覧が本体。
-    // 展開後の注文明細管理（SA05）は /sales/order-lines
+    // 展開後の注文明細管理（SO21）は /sales/order-lines
     // （取込一覧のヘッダーからリンク）。
     key: "order-acceptances",
     label: "注文請書",
@@ -197,7 +197,7 @@ export const appList: AppEntry[] = [
   {
     // 注文請書を確定すると明細ごとに ORD-…-NN が採番される。その明細を
     // 注文請書をまたいで横断表示し、指示書・出荷・引当の進捗を追う画面。
-    // 作成・編集は注文請書 (SA04) の明細エディタが唯一の入口。
+    // 作成・編集は注文請書 (SO11) の明細エディタが唯一の入口。
     key: "order-lines",
     label: "注文明細",
     operationCode: "SO21",
@@ -264,8 +264,8 @@ export const appList: AppEntry[] = [
   },
   {
     // 未処理指示書 — 「まだ指示書になっていない注文明細」＋「完了していない
-    // 指示書」の作業キュー。指示書一覧 (PD02) が台帳なのに対し、こちらは
-    // 「次に手を動かすもの」だけを出す。作成の入口は PD12（同じフォーム）。
+    // 指示書」の作業キュー。指示書一覧 (WO11) が台帳なのに対し、こちらは
+    // 「次に手を動かすもの」だけを出す。作成の入口は WO12（同じフォーム）。
     key: "pending-work-orders",
     label: "未処理指示書",
     operationCode: "WO21",
@@ -286,9 +286,9 @@ export const appList: AppEntry[] = [
   },
   {
     // 設計図 — 図面（design_files）の台帳。版は (製品 × 受注元) ごとに数える。
-    // 設計依頼 (SA06) は「作ってほしい」という起票で、こちらはその成果物と
+    // 設計依頼 (WD11) は「作ってほしい」という起票で、こちらはその成果物と
     // 依頼を経ない取り込みの両方を持つ。**版を登録・編集できる唯一の画面**で、
-    // 製品マスタ (MS24) と設計依頼 (SA26) は表示だけ。
+    // 製品マスタ (MP13) と設計依頼 (WD13) は表示だけ。
     key: "design-files",
     label: "設計図",
     operationCode: "WD21",
@@ -299,9 +299,9 @@ export const appList: AppEntry[] = [
     screens: { new: true, detail: true },
   },
   {
-    // 作業場所一覧 — 選んだ日（既定 = 今日）に、作業場所ごとに何の工程が
+    // 工程一覧（旧 作業場所一覧）— 選んだ日（既定 = 今日）に、作業場所ごとに何の工程が
     // 待っているか。共有端末の「作業場所の工程」(/work-location) を全作業場所
-    // ぶん事務所から見る画面。PD07 / PD08 は在庫へ移った欠番なので PD09。
+    // ぶん事務所から見る画面。マスタの「作業場所」(OL11) と紛れるので名前を変えた。
     key: "work-location-board",
     label: "工程一覧",
     operationCode: "WL11",
@@ -313,7 +313,7 @@ export const appList: AppEntry[] = [
 
   // ─── 在庫 ────────────────────────────────────────────────────────────────────
   {
-    // 在庫管理 — 旧 製品在庫 (PD04) / 素材在庫 (PD05) を統合した単一アプリ。
+    // 在庫 — 製品在庫 / 素材在庫 を統合した単一アプリ。
     // 製品・素材・仕掛品・ロケーション（保管場所×棚）+ 在庫移動。
     key: "inventory",
     label: "在庫",
@@ -324,8 +324,8 @@ export const appList: AppEntry[] = [
     requiredPermission: "inventory",
   },
   {
-    // 在庫一覧 — **拠点・保管場所から見る**画面。「この棚に何があるか」を答える。
-    // 品目 1 つを追うのは 在庫・所要量 (ST03) のほうで、目的が違う。
+    // 保管場所別在庫（旧 在庫一覧）— **拠点・保管場所から見る**画面。「この棚に何があるか」を答える。
+    // 品目 1 つを追うのは 在庫・所要量 (IS21) のほうで、目的が違う。
     key: "stock-overview",
     label: "保管場所別在庫",
     operationCode: "IS14",
@@ -338,7 +338,7 @@ export const appList: AppEntry[] = [
   {
     // 在庫・所要量 — **品目 1 つを追う**画面。「この品目は足りるのか」を答える。
     // 過去（入出庫の履歴）と未来（入出庫の予定）を 1 本の時系列に並べる。
-    // 在庫一覧 (ST02) とは見る向きが逆で、入口も別。
+    // 保管場所別在庫 (IS14) とは見る向きが逆で、入口も別。
     key: "stock-requirements",
     label: "在庫・所要量",
     operationCode: "IS21",
@@ -350,7 +350,7 @@ export const appList: AppEntry[] = [
   {
     // 入出庫伝票 — 在庫が動いた出来事 1 回 = 1 枚（明細は取引行そのもの）。
     // **作る画面は無い** — 伝票は在庫を動かした処理が自分で起こすもので、
-    // 人が手で起こすものではない（数を直したいときは棚卸 PD08）。
+    // 人が手で起こすものではない（数を直したいときは棚卸 IC11）。
     key: "inventory-movements",
     label: "入出庫伝票",
     operationCode: "IM11",
@@ -408,7 +408,7 @@ export const appList: AppEntry[] = [
   },
   {
     // 未処理出荷書 — 「完成したのに出荷書に載っていない注文明細」＋「まだ出て
-    // いない出荷書」の作業キュー。出荷書一覧 (SH01) が台帳、こちらが待ち行列。
+    // いない出荷書」の作業キュー。出荷書一覧 (DO11) が台帳、こちらが待ち行列。
     key: "pending-shipments",
     label: "未処理出荷書",
     operationCode: "DO21",
@@ -474,7 +474,7 @@ export const appList: AppEntry[] = [
   {
     // 再研磨品目（売る**役務**としての研ぎ直し）。値段はここに付く —
     // 旧 再研マスタ（材料 × 加工箇所 × 刃数 × サイズ帯 → 金額）が 1 行 1 品目に
-    // なったもの。研ぐ工具のほうは製品マスタ (MS04) の行。
+    // なったもの。研ぐ工具のほうは製品マスタ (MP11) の行。
     key: "master-regrind-items",
     label: "再研磨品目",
     operationCode: "MP21",
@@ -672,7 +672,7 @@ export const appList: AppEntry[] = [
   // ─── 連携 ────────────────────────────────────────────────────────────────────
   {
     // 注文書取込 — 受注請書の監視フォルダ（INTAKE_DIR）へまとめて投入し、
-    // 待ち / 取込済 / 失敗を見る。取り込まれた中身は SA04 受注請書で見る。
+    // 待ち / 取込済 / 失敗を見る。取り込まれた中身は SO11 受注請書で見る。
     key: "order-intake",
     label: "注文書取込",
     operationCode: "XO11",
@@ -683,7 +683,7 @@ export const appList: AppEntry[] = [
   },
   {
     // 取引先ポータル — 社外の人（取引先・需要家）に自社宛の書類を見せるための
-    // アカウントと書類リンクの管理。**SY01 ユーザー管理の拡張にはしない**:
+    // アカウントと書類リンクの管理。**ZU11 ユーザー管理の拡張にはしない**:
     // あちらの主体は社員（app.users）で、ポータルの主体は別の表
     // （app.portal_accounts）。混ぜると一覧が主体混在の表になる。
     //
@@ -703,14 +703,14 @@ export const appList: AppEntry[] = [
   },
   {
     // 外部 API クライアント — 社外のシステムが業務データを機械的に読むための
-    // 資格情報。**SY01 ユーザー管理には混ぜない**: 一覧に並ぶのは人ではなく
+    // 資格情報。**ZU11 ユーザー管理には混ぜない**: 一覧に並ぶのは人ではなく
     // 機械で、寿命も操作も違う（発行・差し替え・失効）。
     //
     // requiredPermission は api_client。**業務ロールには配っていない**
     // （rbac-seed.sql / roles-seed.sql の除外リスト）— トークンの発行は
     // 「ロールを帯びた資格情報を作る」操作なので、既定で全社員に渡ってはいけない。
     //
-    // ここで作るのは**身元**だけ。そのクライアントが何を読めるかは SY01 で
+    // ここで作るのは**身元**だけ。そのクライアントが何を読めるかは ZU11 で
     // ロールを割り当てて決める（発行と権限付与を別の人の別の操作に分ける）。
     key: "api-clients",
     label: "API クライアント",
@@ -748,7 +748,7 @@ export const appList: AppEntry[] = [
 
   // ─── 共有端末 ────────────────────────────────────────────────────────────────
   {
-    // 端末管理 — キオスク端末の有効化・状態管理・フロアマップ配置。
+    // 端末 — キオスク端末の有効化・状態管理・フロアマップ配置。
     key: "kiosk-devices",
     label: "端末",
     operationCode: "KD11",
@@ -769,7 +769,7 @@ export const appList: AppEntry[] = [
     parent: "kiosk-devices",
   },
   {
-    // QRカード管理 — キオスク（共有端末）ログイン用カードの発行・割当・印刷。
+    // QRカード — キオスク（共有端末）ログイン用カードの発行・割当・印刷。
     key: "kiosk-cards",
     label: "QRカード",
     operationCode: "KC11",
@@ -782,7 +782,7 @@ export const appList: AppEntry[] = [
 
   // ─── システム管理 ────────────────────────────────────────────────────────────
   {
-    // ユーザー管理 — app.users の一覧・詳細（ロール割当・実効権限の確認）。
+    // ユーザー — app.users の一覧・詳細（ロール割当・実効権限の確認）。
     key: "user-management",
     label: "ユーザー",
     operationCode: "ZU11",
@@ -790,8 +790,8 @@ export const appList: AppEntry[] = [
     icon: "IconUserCog",
     category: "システム管理",
     // 利用停止・所属拠点の変更は特権操作（user_admin）。入口もそこへ寄せる —
-    // system:READ を入口にすると、申請できるようにするために SY02 価格試算計算や
-    // SY0E AI プロバイダまで開いてしまう。
+    // system:READ を入口にすると、申請できるようにするために CP11 価格試算計算や
+    // XI11 AI プロバイダまで開いてしまう。
     requiredPermission: "user_admin",
   },
   {
@@ -833,7 +833,7 @@ export const appList: AppEntry[] = [
     parent: "activity-log",
   },
   {
-    // アプリ管理 — 環境別のアプリ表示 ON/OFF（feature_flags）。
+    // アプリ — 環境別のアプリ表示 ON/OFF（feature_flags）。
     key: "app-management",
     label: "アプリ",
     operationCode: "ZA11",
@@ -843,7 +843,7 @@ export const appList: AppEntry[] = [
     requiredPermission: "system",
   },
   {
-    // ファイル管理 — ファイル（SeaweedFS）の Finder 風ブラウザ。閲覧範囲は
+    // ファイル — ファイル（SeaweedFS）の Finder 風ブラウザ。閲覧範囲は
     // lib/file-access.ts（system:ADMIN / フォルダ権限 / 所有アプリ権限）で
     // 決まるため誰でも開ける — 権限が無ければ空表示になるだけ。
     key: "file-management",
@@ -855,7 +855,7 @@ export const appList: AppEntry[] = [
     requiredPermission: null,
   },
   {
-    // リンク管理 — メモ / コメント内の外部リンク索引とブロック指定。
+    // リンク — メモ / コメント内の外部リンク索引とブロック指定。
     key: "links",
     label: "リンク",
     operationCode: "ZK11",
@@ -878,9 +878,9 @@ export const appList: AppEntry[] = [
   },
   {
     // 管理マニュアル（/admin-manual）。端末セットアップ等の管理者向け手順。
-    // 公開マニュアル（DC01）とは別権限 — admin_manual を持つ人だけに見せる。
+    // 公開マニュアル（HM11）とは別権限 — admin_manual を持つ人だけに見せる。
     // 旧称は「社内ドキュメント」(/internal-docs, internal_docs)。一般カテゴリの
-    // 社内文書 (CM03) と紛らわしいので改名した。key はフィーチャーフラグの
+    // 社内文書 (GD11) と紛らわしいので改名した。key はフィーチャーフラグの
     // キーでもあるので、変えるときは feature_flags 側も一緒に直すこと。
     key: "admin-manual",
     label: "管理マニュアル",
@@ -1100,7 +1100,7 @@ export function appLabel(entry: AppEntry, locale: Locale): string {
  * アプリの表示名を **key だけ**から解決する。
  *
  * `appLabel` は `AppEntry` を要るが、アプリ一覧を写した行（`lib/app-flags.ts` の
- * SY05 の行など）は key と ja のラベルしか持っていない。そこで ja のまま出して
+ * ZA11 の行など）は key と ja のラベルしか持っていない。そこで ja のまま出して
  * いたので、英語・中国語でもアプリ管理の一覧だけ日本語で並んでいた。
  */
 export function appLabelForKey(

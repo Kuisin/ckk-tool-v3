@@ -4,7 +4,7 @@ import { fetchStockTakes } from "./data";
 
 export const dynamic = "force-dynamic";
 
-/** 棚卸 一覧 (PD08). */
+/** 棚卸 一覧 (IC11). */
 export default async function ProductionStockTakesPage() {
   const denied = await requireAppRead("stock-takes");
   if (denied) return denied;

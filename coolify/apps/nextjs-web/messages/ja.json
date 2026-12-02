@@ -6363,7 +6363,7 @@
       "thereAreNoStorageLocationsChoose": "保管場所がありません（拠点を選択して追加）",
       "deleteTheStorageLocation": "保管場所の削除",
       "deleteTheShelf": "棚の削除",
-      "warehousesYardsAndShelvesWithinA": "拠点内の倉庫・置場と棚。在庫はこの単位で保管され、在庫管理（PD04）\n          の在庫移動で場所間を動かせます。",
+      "warehousesYardsAndShelvesWithinA": "拠点内の倉庫・置場と棚。在庫はこの単位で保管され、在庫管理（IS11）\n          の在庫移動で場所間を動かせます。",
       "addAStorageLocation": "保管場所を追加",
       "noStorageLocationsAreRegisteredYet": "保管場所はまだ登録されていません",
       "addAShelf": "棚を追加",

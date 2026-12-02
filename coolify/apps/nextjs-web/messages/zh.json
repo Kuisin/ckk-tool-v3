@@ -6363,7 +6363,7 @@
       "thereAreNoStorageLocationsChoose": "没有存放位置（请选择据点并添加）",
       "deleteTheStorageLocation": "删除存放位置",
       "deleteTheShelf": "删除货架",
-      "warehousesYardsAndShelvesWithinA": "据点内的仓库・堆场和货架。库存以此为单位保管，可通过库存管理 (PD04) 的库存调拨在位置间移动。",
+      "warehousesYardsAndShelvesWithinA": "据点内的仓库・堆场和货架。库存以此为单位保管，可通过库存管理 (IS11) 的库存调拨在位置间移动。",
       "addAStorageLocation": "添加存放位置",
       "noStorageLocationsAreRegisteredYet": "尚未登记存放位置",
       "addAShelf": "添加货架",

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * StockTakeTable — 棚卸 一覧 (PD08, design.md §8.1 / §14)。
+ * StockTakeTable — 棚卸 一覧 (IC11, design.md §8.1 / §14)。
  *
  * Columns: 棚卸番号 / 拠点 / 保管場所 / 明細数 / 状態 / 承認状態 / 更新日。
  * フィルタ: 検索（棚卸番号・拠点・保管場所）+ 状態。行クリック → 詳細。

@@ -26,7 +26,7 @@ export async function generateMetadata({
   };
 }
 
-/** 入出庫伝票 詳細 (PD27). URL id = 法人コード付きの伝票番号（CKK~MOV-2026-00001）. */
+/** 入出庫伝票 詳細 (IM13). URL id = 法人コード付きの伝票番号（CKK~MOV-2026-00001）. */
 export default async function InventoryMovementDetailPage({
   params,
   searchParams,

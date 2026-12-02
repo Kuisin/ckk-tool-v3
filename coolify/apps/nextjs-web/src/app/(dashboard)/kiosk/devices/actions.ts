@@ -72,7 +72,7 @@ function newSettingsCode(): string {
 function revalidate() {
   revalidatePath(BASE_PATH);
   revalidatePath(`${BASE_PATH}/map`);
-  // フロアマップは OS11（拠点詳細）/ PD04（在庫管理）とも共用
+  // フロアマップは OS11（拠点詳細）/ IS11（在庫管理）とも共用
   revalidatePath("/org/plants");
   revalidatePath("/inventory");
 }

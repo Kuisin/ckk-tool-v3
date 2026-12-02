@@ -156,7 +156,7 @@ export const deliveryOrderTypeLabel = (value: string, locale: Locale) =>
 export const deliveryOrderTypeOptions = (locale: Locale) =>
   labelOptions("DELIVERY_ORDER_TYPE_LABEL", locale);
 
-/** 入出庫伝票の事由（PD07）。 */
+/** 入出庫伝票の事由（IM11）。 */
 export const movementCauseLabel = (value: string, locale: Locale) =>
   resolveLabel("INVENTORY_MOVEMENT_CAUSE_LABEL", value, locale);
 export const movementCauseOptions = (locale: Locale) =>

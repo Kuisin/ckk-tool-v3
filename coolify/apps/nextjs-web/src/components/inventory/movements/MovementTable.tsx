@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * MovementTable — 入出庫伝票 一覧 (PD07, design.md §8.1 / §14)。
+ * MovementTable — 入出庫伝票 一覧 (IM11, design.md §8.1 / §14)。
  *
  * Columns: 伝票番号（mono, 詳細リンク）/ 日時 / 事由（バッジ）/ 拠点 / 明細数 /
  * 元書類（sourceType + sourceId をテキストで）。

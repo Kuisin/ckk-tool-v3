@@ -1,4 +1,4 @@
--- production-demo-seed.sql — 生産アプリ（WO11 指示書 / GT11 未処理一覧 / PD04 在庫管理）
+-- production-demo-seed.sql — 生産アプリ（WO11 指示書 / GT11 未処理一覧 / IS11 在庫管理）
 -- のマニュアル撮影用デモデータ。
 --
 -- tools/docs-screenshots のローカル一時 DB に流す（orchestrate.ts SEED_FILES_POST —

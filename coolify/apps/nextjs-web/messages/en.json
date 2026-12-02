@@ -6363,7 +6363,7 @@
       "thereAreNoStorageLocationsChoose": "There are no storage locations (choose a site and add one)",
       "deleteTheStorageLocation": "Delete the storage location",
       "deleteTheShelf": "Delete the shelf",
-      "warehousesYardsAndShelvesWithinA": "Warehouses, yards and shelves within a site. Stock is held at this granularity and moved between them via stock transfer (PD04).",
+      "warehousesYardsAndShelvesWithinA": "Warehouses, yards and shelves within a site. Stock is held at this granularity and moved between them via stock transfer (IS11).",
       "addAStorageLocation": "Add a storage location",
       "noStorageLocationsAreRegisteredYet": "No storage locations are registered yet",
       "addAShelf": "Add a shelf",

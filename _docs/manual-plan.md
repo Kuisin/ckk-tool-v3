@@ -87,7 +87,7 @@
 - `using-docs`: 章構成の説明に flow / admin を追記。
 - `index.md`（3 ロケール）: 「内容」リストに業務フロー編・管理設定編を追加。
 - apps/product-inventory・material-inventory の 2 ページは統合アプリの
-  2 ビューとして現状維持（PD04 で正）。
+  2 ビューとして現状維持（IS11 で正）。
 
 ## 4. 撮影・図版
 

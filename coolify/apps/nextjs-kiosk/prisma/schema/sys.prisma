@@ -31,7 +31,7 @@ model File {
   @@schema("app")
 }
 
-// ファイル (ZF11) のフォルダ単位アクセス権。path_prefix はストレージキーの
+// ファイル管理 (ZF11) のフォルダ単位アクセス権。path_prefix はストレージキーの
 // 前方一致（例: "uploads" / "attachments/material_receipts"）。system:ADMIN は
 // 常に全フォルダ。アプリ生成ファイル（pdfs/* 等）は所有アプリの権限でも
 // 閲覧できる（lib/file-access.ts の prefix→権限マップ）。

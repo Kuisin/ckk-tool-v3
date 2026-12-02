@@ -863,7 +863,7 @@ export const shots: Shot[] = [
       await page.getByText("取引履歴").first().waitFor();
     },
   },
-  // ── 生産: 在庫管理（PD04）──────────────────────────────────────────────────
+  // ── 生産: 在庫管理（IS11）──────────────────────────────────────────────────
   {
     id: "inventory-products-01",
     docPage: "operations/production/product-inventory/user",

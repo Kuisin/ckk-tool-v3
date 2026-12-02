@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * StockTakeDetail — 棚卸 詳細 (PD28, design.md §8.2)。
+ * StockTakeDetail — 棚卸 詳細 (IC13, design.md §8.2)。
  *
  * ActionCard（承認依頼 / 承認・差し戻し / 承認依頼中 / 差し戻し —
  * components/approvals/ApprovalActionCard を共用。承認設定 (CA11) に段が
