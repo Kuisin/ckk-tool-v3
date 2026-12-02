@@ -376,7 +376,8 @@ links from rotting (`docs:lint` is not in CI).
 
 Per-user display settings live on **`app.users`** — `locale` (shared with the
 kiosk, which writes the same column) plus `date_format` / `time_format` /
-`time_zone` / `text_scale` / `bold_text` (the last two are web-only). Edited at
+`time_zone` / `text_scale` / `bold_text` / `font_family` / `color_scheme` (all but the
+first four are web-only). Edited at
 `/profile/preferences`; read via `lib/user-preferences.ts`
 (`getCurrentPreferences()`, `cache()`d per request). Timestamps stay **UTC in
 the DB** — `time_zone` only changes how they are read back for display.
@@ -400,6 +401,19 @@ the DB** — `time_zone` only changes how they are read back for display.
 - 太字は Mantine の太さ変数ごと 1 段上げる（400→500 / 600→700）。`fw={500}` の
   ようなインライン指定に CSS は勝てないので、本文を 600 まで上げると強調のほうが
   細く見える。理由は `BOLD_TEXT_WEIGHTS` のコメント。
+
+**配色（ライト / ダーク / 端末の設定に合わせる）.** `color_scheme` は
+`light`（既定 = 従来どおり）/ `dark` / `auto`。当て方は Mantine の仕組みに
+そのまま乗せる — html の `data-mantine-color-scheme` 属性 + localStorage
+`mantine-color-scheme-value`（globals.css の dark 規則と Tailwind `dark:` も同じ
+属性を見る）。`<head>` のスクリプトが localStorage で、ダッシュボードの
+`ColorSchemeBootstrap` が DB の値で、どちらも**描画前に**当てる。保存後の
+切り替えは `ColorSchemeSync`。**印刷用の画面（URL が `/print` で終わる）は常に
+ライト**（`providers.tsx` の `forceColorScheme`、起動スクリプトも同じ規則 —
+`lib/color-scheme-core.ts`）。PDF は設定を読まない。**色は `gray.0` / `blue.0`
+のような固定の淡色で塗らない** — ダークでは明るい帯になる。
+`var(--mantine-color-default-hover)` / `var(--mantine-color-blue-light)` のような
+配色に追従する変数を使う。
 
 **UI strings — `next-intl`, without i18n routing.** The language comes from the
 user's DB setting, not the URL. `src/i18n/request.ts` (`getRequestConfig`) reads

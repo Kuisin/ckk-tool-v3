@@ -35,6 +35,7 @@ describe("normalizePreferences", () => {
         textScale: "lg",
         boldText: true,
         fontFamily: "system",
+        colorScheme: "dark",
       }),
     ).toEqual({
       locale: "en",
@@ -44,6 +45,7 @@ describe("normalizePreferences", () => {
       textScale: "lg",
       boldText: true,
       fontFamily: "system",
+      colorScheme: "dark",
     });
   });
 
@@ -57,6 +59,7 @@ describe("normalizePreferences", () => {
         textScale: "huge",
         boldText: null,
         fontFamily: "meiryo",
+        colorScheme: "system",
       }),
     ).toEqual(DEFAULT_PREFERENCES);
     expect(normalizePreferences({})).toEqual(DEFAULT_PREFERENCES);
@@ -69,6 +72,7 @@ describe("normalizePreferences", () => {
         textScale: null,
         boldText: null,
         fontFamily: null,
+        colorScheme: null,
       }),
     ).toEqual(DEFAULT_PREFERENCES);
   });
@@ -89,10 +93,11 @@ describe("normalizePreferences", () => {
       textScale: DEFAULT_PREFERENCES.textScale,
       boldText: false,
       fontFamily: DEFAULT_PREFERENCES.fontFamily,
+      colorScheme: DEFAULT_PREFERENCES.colorScheme,
     });
   });
 
-  it("既定は従来の挙動（日本語 / JST / yyyy/MM/dd / 24h / 標準の大きさ / Noto Sans JP）", () => {
+  it("既定は従来の挙動（日本語 / JST / yyyy/MM/dd / 24h / 標準の大きさ / Noto Sans JP / ライト）", () => {
     expect(DEFAULT_PREFERENCES).toEqual({
       locale: "ja",
       dateFormat: "YYYY/MM/DD",
@@ -101,6 +106,7 @@ describe("normalizePreferences", () => {
       textScale: "md",
       boldText: false,
       fontFamily: "noto",
+      colorScheme: "light",
     });
   });
 });

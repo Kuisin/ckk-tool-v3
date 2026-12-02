@@ -211,7 +211,8 @@ export function PdfAttachmentPanel({
         <Paper p={0} radius="sm" style={{ overflow: "hidden" }} withBorder>
           <Box
             style={{
-              background: "var(--mantine-color-gray-2)",
+              background:
+                "light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5))",
               padding: 8,
             }}
           >
