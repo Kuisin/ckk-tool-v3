@@ -56,6 +56,10 @@ On the dev screen, apps whose **main row in the dev DB** is OFF (including no ro
 
 Toggling shows an "Enabled / Disabled" notification and takes effect right away. On failure the switch reverts and an error is shown.
 
+**The main (production) switch asks for confirmation first.** Pressing it opens "Publish to production? / Unpublish from production?", showing the app, what will happen, and whether this screen affects production at all. It switches only when you press "Publish / Unpublish"; Cancel changes nothing. The dev (staging) switch toggles without confirmation.
+
+Above the list are **this screen's environment**, the **number of apps published in production** and the **number shown in dev**, and the current environment's column header is marked "This environment". "Production status" filters the list to published or unpublished apps.
+
 ## Change records
 
 Every ON/OFF operation is written to the audit log. In the [Activity Log](/admin-manual/en/system/activity-log) (target "アプリ管理 / App Management") you can see who toggled which app, in which environment, and when.

@@ -25,6 +25,7 @@ When you turn a switch off, that app disappears from everyone's home screen. The
 - You need **system administration permission** to open this app. If you cannot open it, please ask your system administrator.
 - The practice screen and the real screen **each keep their own settings**. Whether an app appears on the real screen is switched in **App Management opened on the real screen**. Pressing the 「main（本番）」 switch on the practice screen does not change the real screen.
 - When you flip a switch, **it changes on everyone's screen straight away**. If you turn off a real switch during working hours, the app stops working for people at that moment. Please take care over the timing.
+- To prevent mis-taps, **pressing a main (production) switch asks you to confirm first**. It only changes when you press "Publish" or "Unpublish". If in doubt, press "Cancel" and nothing changes.
 
 ## How to open it
 
