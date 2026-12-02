@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * StockTransferModal — 在庫移動（在庫 IS11）。
+ * StockTransferModal — 在庫移動（在庫台帳 IS11）。
  *
  * 移動元（在庫行）から 移動先 = 拠点 → 保管場所 → 棚 を選んで数量を移す。
  * 予約分は動かせない（最大 = 利用可能数）。サーバー側 transferStock が

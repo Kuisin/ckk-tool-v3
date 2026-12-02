@@ -271,7 +271,7 @@ The apps per category and the containers behind them. The source of truth for ap
 | Sales | Price estimate SP11, Price list SP21, Quote SQ11, Order acceptance SO11, Order line SO21, Design request WD11 | + gotenberg (PDF), po-extract / intake-gateway (order intake) |
 | Purchasing | Purchase request PR11, Material purchase order PO11, Material receipt PO21, Outsource order PS11 | + po-extract (reading quotes and delivery notes) |
 | Production | Work order WO11, Pending work orders WO21, Drawing WD21, Step board WL11 | + nextjs-kiosk (step execution), seaweedfs (drawings) |
-| Inventory | Stock IS11, Stock movement IM11, Stocktaking IC11, Manual stock movement IM12 | nextjs-web, nextjs-kiosk |
+| Inventory | Stock ledger IS11, Stock movement IM11, Stocktaking IC11, Manual stock movement IM12 | nextjs-web, nextjs-kiosk |
 | Shipping | Delivery order DO11, Delivery note DN11, Pending shipments DO21 | + gotenberg |
 | Billing | Invoice BI11, Billing closing BC11 | + gotenberg, TKC FX4 Cloud (journal CSV) |
 | Master data | Partners, products, material types, materials, process steps, inspection templates, approval settings, sites, work locations, storage locations, tax categories, charge items, regrind items, own companies (MB11–OC11) | + fx-rates (currencies) |

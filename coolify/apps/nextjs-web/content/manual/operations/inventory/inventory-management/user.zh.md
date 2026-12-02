@@ -1,5 +1,5 @@
 ---
-title: "库存 — 操作手册"
+title: "库存台账 — 操作手册"
 description: "查看产品、材料、在制品在哪些地方各有多少库存的应用。变更存放位置时也在这里记录。"
 screenshots: [inventory-products-01, inventory-product-detail-01, inventory-materials-01, inventory-material-detail-01, inventory-wip-stock-01, inventory-wip-classify-01, inventory-wip-01, inventory-transfer-01, inventory-locations-01, inventory-transactions-01]
 ---
@@ -70,7 +70,7 @@ flowchart TD
 
 ## 产品标签的查看方式
 
-![库存的产品标签](../../../assets/screenshots/inventory-products-01.png)
+![库存台账的产品标签](../../../assets/screenshots/inventory-products-01.png)
 
 - **製品**（产品）… 产品名称和产品编号。
 - **拠点**（据点）… 位于哪个据点。
@@ -99,7 +99,7 @@ flowchart TD
 
 ## 材料标签的查看方式
 
-![库存的材料标签](../../../assets/screenshots/inventory-materials-01.png)
+![库存台账的材料标签](../../../assets/screenshots/inventory-materials-01.png)
 
 - **素材**（材料）… 材料编号和名称。
 - **拠点**（据点）… 位于哪个据点。
@@ -133,7 +133,7 @@ flowchart TD
 
 查看 **加工到一半后入库的物品** 的画面。在制品按「在制坯料」（材料类别・直径・长度相同的一组物品）汇总，再按 **加工到哪一步（加工状态）** 分开排列。
 
-![库存的在制品标签页](../../../assets/screenshots/inventory-wip-stock-01.png)
+![库存台账的在制品标签页](../../../assets/screenshots/inventory-wip-stock-01.png)
 
 - 灰色的标题行是 **材料类别・直径 × 长度**（在制坯料），右侧显示合计数量。
 - 「**加工状態**」（加工状态）… 已完成的「改变形状的工序」，按完成顺序排列，如「切断 › センタレス › 段加工」。什么都没完成的显示「**未加工**」。已命名的加工状态，会在上方显示该名称。
@@ -179,7 +179,7 @@ flowchart TD
 
 按工单和工序排列，展示目前正在制作中的数量的画面。
 
-![库存的工序内标签](../../../assets/screenshots/inventory-wip-01.png)
+![库存台账的工序内标签](../../../assets/screenshots/inventory-wip-01.png)
 
 - 按产品汇总，会显示「計 51」（合计 51）之类的合计数。
 - 下方并列显示「**指示書番号**」（工单编号）「**工程**」（工序）「**仕掛数**」（在制数）。
@@ -227,7 +227,7 @@ flowchart TD
 
 以「场所」形式查看「哪里有什么」的画面。
 
-![库存的位置标签](../../../assets/screenshots/inventory-locations-01.png)
+![库存台账的位置标签](../../../assets/screenshots/inventory-locations-01.png)
 
 - 在上方选择「**拠点**」（据点）后，会并列显示该据点的 **存放位置卡片**（名称和编号）。
 - 卡片中并列着 **货架格子**，显示其中的物品和数量。空货架显示为「**空き**」（空）。
@@ -241,7 +241,7 @@ flowchart TD
 
 ## 输入项目
 
-库存基本上是**用于查看的画面**，只有在把库存移到别处时才需要输入。
+库存台账基本上是**用于查看的画面**，只有在把库存移到别处时才需要输入。
 
 | 项目 | 必填 | 填什么 |
 |------|------|--------|

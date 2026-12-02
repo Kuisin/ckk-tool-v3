@@ -118,8 +118,8 @@ URL もカテゴリに合わせてある（`/org/*` `/config/*` `/integration/*`
 
 | コード | アプリ | 新規 | 詳細 | パス | en | zh |
 |---|---|---|---|---|---|---|
-| `IS11` | 在庫 | — | — | `/inventory` | Stock | 库存 |
-| `IS14` | 保管場所別在庫（在庫 のタブ） | — | — | `/inventory/stock` | Stock by location | 按存放位置库存 |
+| `IS11` | 在庫台帳 | — | — | `/inventory` | Stock ledger | 库存台账 |
+| `IS14` | 保管場所別在庫（在庫台帳 のタブ） | — | — | `/inventory/stock` | Stock by location | 按存放位置库存 |
 | `IS21` | 在庫・所要量 | — | — | `/inventory/requirements` | Stock requirements | 库存・所要量 |
 | `IM11` | 入出庫伝票 | — | `IM13` | `/inventory/movements` | Stock movements | 出入库单 |
 | `IM12` | 手動入出庫（入出庫伝票 の新規画面） | — | — | `/inventory/goods-movement` | Manual stock movement | 手动出入库 |

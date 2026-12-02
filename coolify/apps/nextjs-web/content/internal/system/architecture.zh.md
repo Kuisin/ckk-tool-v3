@@ -55,7 +55,7 @@ system ckk "CKK 业务管理系统" "销售・采购・生产・库存・出货�
         component sales "销售" "价格试算・价格表・报价单・订单确认书・订单明细・设计委托" "SA"
         component pur "采购" "采购申请・材料采购单・材料到货・外协委托单" "PU"
         component prod "生产" "工单・工序流程・图纸・作业场所" "PD"
-        component inv "库存" "库存・出入库单・盘点・在制品" "ST"
+        component inv "库存" "库存台账・出入库单・盘点・在制品" "ST"
         component ship "出货・请款" "出货单・送货单・请款单・结算处理・会计对接" "SH・BL"
         component mst "主数据・通用・系统" "业务伙伴・产品・工序・审批设置 / 未处理列表・表单・内部文档 / SY 各画面" "MS・CM・SY"
       }
@@ -271,7 +271,7 @@ adm -> adt
 | 销售 | 价格试算 SP11・价格表 SP21・报价单 SQ11・订单确认书 SO11・订单明细 SO21・设计委托单 WD11 | + gotenberg（PDF）・po-extract / intake-gateway（订单导入） |
 | 采购 | 采购申请 PR11・材料采购单 PO11・材料到货 PO21・外协委托单 PS11 | + po-extract（识别报价单・送货单） |
 | 生产 | 工单 WO11・未处理工单 WO21・图纸 WD21・工序看板 WL11 | + nextjs-kiosk（工序执行）・seaweedfs（图纸） |
-| 库存 | 库存 IS11・出入库单 IM11・盘点 IC11・手动出入库 IM12 | nextjs-web・nextjs-kiosk |
+| 库存 | 库存台账 IS11・出入库单 IM11・盘点 IC11・手动出入库 IM12 | nextjs-web・nextjs-kiosk |
 | 出货 | 出货单 DO11・送货单 DN11・未处理出货 DO21 | + gotenberg |
 | 请款 | 请款单 BI11・结算处理 BC11 | + gotenberg・TKC FX4クラウド（记账凭证 CSV） |
 | 主数据 | 业务伙伴・产品・材料类别・材料・工序・检查表・审批设置・据点・作业场所・存放位置・税种・费用项目・再研磨服务・本公司法人（MB11〜OC11） | + fx-rates（币种） |

@@ -31,12 +31,12 @@ process-production
 
 | 阶段 | 做什么 | 负责人 | 使用的应用 |
 |------|--------|--------|------------|
-| 1. 确认产品库存 | 区分已有库存的部分与需要新制作的部分 | 生产管理 | [库存](/manual/zh/operations/inventory/inventory-management/user)（`IS11`） |
-| 2. 确认材料 | 查看制作所需的材料是否充足 | 生产管理 | [库存](/manual/zh/operations/inventory/inventory-management/user)（`IS11`） |
+| 1. 确认产品库存 | 区分已有库存的部分与需要新制作的部分 | 生产管理 | [库存台账](/manual/zh/operations/inventory/inventory-management/user)（`IS11`） |
+| 2. 确认材料 | 查看制作所需的材料是否充足 | 生产管理 | [库存台账](/manual/zh/operations/inventory/inventory-management/user)（`IS11`） |
 | 3. 制作工单 | 分为库存分・制造分（排列工序的是制造分）。再研磨客户刀具的订单则为再研磨工单 | 内部销售助理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） |
 | 4. 获得审批 | 通过审批设置中确定的全部审批级，使其成为可以开始制造的状态 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） |
 | 5. 执行工序 | 现场记录开始・完成与支数 | 制造 | [工单](/manual/zh/operations/production/work-order/user) / 现场平板电脑 |
-| 6. 完成 | 全部工序结束后成为产品库存 | 制造・生产管理 | [库存](/manual/zh/operations/inventory/inventory-management/user) |
+| 6. 完成 | 全部工序结束后成为产品库存 | 制造・生产管理 | [库存台账](/manual/zh/operations/inventory/inventory-management/user) |
 
 ## 各阶段发生的事
 
@@ -44,9 +44,9 @@ process-production
 
 先查看产品库存，分为**可从库存出的部分**与**需要新制作的部分**。对于需要制作的部分，确认材料是否充足，不足时进入[采购流程](/manual/zh/process/purchasing)。从外部采购的半成品如何处理，请参见[采购流程](/manual/zh/process/purchasing)。
 
-![库存的产品标签页。可用列以红框强调](../assets/screenshots/flow-inventory-products-01.png)
+![库存台账的产品标签页。可用列以红框强调](../assets/screenshots/flow-inventory-products-01.png)
 
-![库存的材料标签页。可用列以红框强调](../assets/screenshots/flow-inventory-materials-01.png)
+![库存台账的材料标签页。可用列以红框强调](../assets/screenshots/flow-inventory-materials-01.png)
 
 ### 3. 制作工单
 

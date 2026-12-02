@@ -14,7 +14,7 @@ description: "由人手动记录库存入库・出库・调拨的唯一入口。
 - 只需输入品目・数量，当场即可生成一张[入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)（IM11）。
 - 为方便连续登记多条，上一次选择的「移动类型」「出库源」「入库目的地」会保留到下一次输入。
 
-**想由人手直接纠正库存数量时，请务必使用本应用。** [在庫](/manual/zh/operations/inventory/inventory-management/user)（IS11）的「移动」只是变更存放位置的专用入口，真正的入库・出库只能在这里记录。
+**想由人手直接纠正库存数量时，请务必使用本应用。** [在庫台帳](/manual/zh/operations/inventory/inventory-management/user)（IS11）的「移动」只是变更存放位置的专用入口，真正的入库・出库只能在这里记录。
 
 ## 术语（本页出现的词语）
 
@@ -63,7 +63,7 @@ description: "由人手动记录库存入库・出库・调拨的唯一入口。
 A. 该移动类型的设置为不需要出库源和入库目的地中的任何一个。请在[移動タイプ](/manual/zh/operations/inventory/movement-types/user)（IM21）中确认或修改。
 
 **Q. 我要登记时，出现了「数量不足」的提示。**
-A. 表示出库源该品目的库存不足以移动您想要的数量。请在[在庫](/manual/zh/operations/inventory/inventory-management/user)（IS11）或[保管場所別在庫](/manual/zh/operations/inventory/stock-overview/user)（IS14）中确认实际的库存数量。
+A. 表示出库源该品目的库存不足以移动您想要的数量。请在[在庫台帳](/manual/zh/operations/inventory/inventory-management/user)（IS11）或[保管場所別在庫](/manual/zh/operations/inventory/stock-overview/user)（IS14）中确认实际的库存数量。
 
 **Q. 我想修改已登记的内容。**
 A. 本应用没有修改操作。如登记有误，请登记一次反方向的操作来还原。

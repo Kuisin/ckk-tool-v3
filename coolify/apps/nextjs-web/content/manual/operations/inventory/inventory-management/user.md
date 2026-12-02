@@ -1,5 +1,5 @@
 ---
-title: "在庫 — 操作マニュアル"
+title: "在庫台帳 — 操作マニュアル"
 description: "製品・素材・仕掛品が、どこに何本あるかを確認できるアプリです。置き場所を変えたときの記録もここで行います。"
 screenshots: [inventory-products-01, inventory-product-detail-01, inventory-materials-01, inventory-material-detail-01, inventory-wip-stock-01, inventory-wip-classify-01, inventory-wip-01, inventory-transfer-01, inventory-locations-01, inventory-transactions-01]
 ---
@@ -70,7 +70,7 @@ flowchart TD
 
 ## 製品タブの見かた
 
-![在庫の製品タブ](../../../assets/screenshots/inventory-products-01.png)
+![在庫台帳の製品タブ](../../../assets/screenshots/inventory-products-01.png)
 
 - **製品** … 製品の名前と製品コードです。
 - **拠点** … どの拠点にあるかです。
@@ -99,7 +99,7 @@ flowchart TD
 
 ## 素材タブの見かた
 
-![在庫の素材タブ](../../../assets/screenshots/inventory-materials-01.png)
+![在庫台帳の素材タブ](../../../assets/screenshots/inventory-materials-01.png)
 
 - **素材** … 素材コードと名称です。
 - **拠点** … どの拠点にあるかです。
@@ -133,7 +133,7 @@ flowchart TD
 
 途中まで加工して **在庫に置いてある品物** を見る画面です。仕掛品は「仕掛ブランク」（材種・径・長さが同じ品物のまとまり）ごとに、**どこまで加工したか（加工状態）** で分けて並びます。
 
-![在庫の仕掛品タブ](../../../assets/screenshots/inventory-wip-stock-01.png)
+![在庫台帳の仕掛品タブ](../../../assets/screenshots/inventory-wip-stock-01.png)
 
 - 灰色の見出し行が **材種・径 × 長さ**（仕掛ブランク）で、その右に合計の本数が出ます。
 - **加工状態** … 済んだ「形を変える工程」が、済んだ順に「切断 › センタレス › 段加工」のように並びます。何も済んでいないものは「**未加工**」と出ます。名前を付けた加工状態は、その名前が上に出ます。
@@ -179,7 +179,7 @@ flowchart TD
 
 今どれだけ作っている途中かを、指示書と工程ごとに並べた画面です。
 
-![在庫の工程内タブ](../../../assets/screenshots/inventory-wip-01.png)
+![在庫台帳の工程内タブ](../../../assets/screenshots/inventory-wip-01.png)
 
 - 製品ごとにまとまり、「計 51」のように合計が出ます。
 - その下に「**指示書番号**」「**工程**」「**仕掛数**」が並びます。
@@ -227,7 +227,7 @@ flowchart TD
 
 「どこに何があるか」を場所の形で見る画面です。
 
-![在庫のロケーションタブ](../../../assets/screenshots/inventory-locations-01.png)
+![在庫台帳のロケーションタブ](../../../assets/screenshots/inventory-locations-01.png)
 
 - 上の「**拠点**」を選ぶと、その拠点の **保管場所のカード**（名前とコード）が並びます。
 - カードの中には **棚のマス目** が並び、そこにある品物と本数が表示されます。何も入っていない棚には「**空き**」と出ます。
@@ -241,7 +241,7 @@ flowchart TD
 
 ## 入力項目
 
-在庫は基本的に**見るための画面**ですが、在庫を別の場所へ移すときだけ入力します。
+在庫台帳は基本的に**見るための画面**ですが、在庫を別の場所へ移すときだけ入力します。
 
 | 項目 | 必須 | 何を入れるか |
 |------|------|-------------|

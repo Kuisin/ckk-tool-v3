@@ -55,7 +55,7 @@ system ckk "CKK 業務管理システム" "販売・購買・生産・在庫・�
         component sales "販売" "価格試算・価格表・見積書・注文請書・注文明細・設計依頼" "SA"
         component pur "購買" "購買依頼・素材発注書・素材入荷・外注依頼" "PU"
         component prod "生産" "指示書・工程ワークフロー・設計図・作業場所" "PD"
-        component inv "在庫" "在庫・入出庫伝票・棚卸・仕掛品" "ST"
+        component inv "在庫" "在庫台帳・入出庫伝票・棚卸・仕掛品" "ST"
         component ship "出荷・請求" "出荷書・納品書・請求書・締日処理・会計連携" "SH・BL"
         component mst "マスタ・一般・システム" "取引先・製品・工程・承認設定 / 未処理一覧・フォーム・社内文書 / SY 各画面" "MS・CM・SY"
       }
@@ -271,7 +271,7 @@ adm -> adt
 | 販売 | 価格試算 SP11・価格表 SP21・見積書 SQ11・注文請書 SO11・注文明細 SO21・設計依頼 WD11 | + gotenberg（PDF）・po-extract / intake-gateway（注文書の取込） |
 | 購買 | 購買依頼 PR11・素材発注書 PO11・素材入荷 PO21・外注依頼 PS11 | + po-extract（見積書・納品書の読み取り） |
 | 生産 | 指示書 WO11・未処理指示書 WO21・設計図 WD21・工程一覧 WL11 | + nextjs-kiosk（工程実行）・seaweedfs（図面） |
-| 在庫 | 在庫 IS11・入出庫伝票 IM11・棚卸 IC11・手動入出庫 IM12 | nextjs-web・nextjs-kiosk |
+| 在庫 | 在庫台帳 IS11・入出庫伝票 IM11・棚卸 IC11・手動入出庫 IM12 | nextjs-web・nextjs-kiosk |
 | 出荷 | 出荷書 DO11・納品書 DN11・未処理出荷書 DO21 | + gotenberg |
 | 請求 | 請求書 BI11・締日処理 BC11 | + gotenberg・TKC FX4クラウド（仕訳 CSV） |
 | マスタ | 取引先・製品・材種・素材・工程・検査表・承認設定・拠点・作業場所・保管場所・税区分・料金・再研磨品目・自社法人（MB11〜OC11） | + fx-rates（通貨） |

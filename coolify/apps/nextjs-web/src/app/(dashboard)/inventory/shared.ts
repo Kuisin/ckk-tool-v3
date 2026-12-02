@@ -1,5 +1,5 @@
 /**
- * shared.ts — 在庫 (IS11/IS11) 共通のサーバーサイド取得ヘルパ。
+ * shared.ts — 在庫台帳 (IS11/IS11) 共通のサーバーサイド取得ヘルパ。
  *
  * 取引履歴（inventory_transactions）の参照を表示用ラベルへ解決する:
  * - work_order (uuid)   → 指示書番号 #N

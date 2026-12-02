@@ -316,7 +316,7 @@ export const appList: AppEntry[] = [
     // 在庫 — 製品在庫 / 素材在庫 を統合した単一アプリ。
     // 製品・素材・仕掛品・ロケーション（保管場所×棚）+ 在庫移動。
     key: "inventory",
-    label: "在庫",
+    label: "在庫台帳",
     operationCode: "IS11",
     href: "/inventory",
     icon: "IconBoxSeam",
@@ -947,7 +947,7 @@ export const APP_LABEL_I18N: Record<string, { en: string; zh: string }> = {
   "material-receipts": { en: "Material receipts", zh: "材料到货" },
   "outsource-orders": { en: "Outsource orders", zh: "外协委托单" },
   "work-orders": { en: "Work orders", zh: "工单" },
-  inventory: { en: "Stock", zh: "库存" },
+  inventory: { en: "Stock ledger", zh: "库存台账" },
   "inventory-movements": { en: "Stock movements", zh: "出入库单" },
   "stock-overview": { en: "Stock by location", zh: "按存放位置库存" },
   "stock-requirements": { en: "Stock requirements", zh: "库存・所要量" },
@@ -1108,8 +1108,11 @@ export function appLabelForKey(
   fallbackJa: string,
   locale: Locale,
 ): string {
-  if (locale === "ja") return fallbackJa;
-  return APP_LABEL_I18N[key]?.[locale] ?? fallbackJa;
+  // ja もアプリ一覧から引く — 呼び出し側の既定値は、アプリ名を変えたときに
+  // 古い名前のまま残る（一覧に無い key のときだけ使う）。
+  const entry = appList.find((a) => a.key === key);
+  if (locale === "ja") return entry?.label ?? fallbackJa;
+  return APP_LABEL_I18N[key]?.[locale] ?? entry?.label ?? fallbackJa;
 }
 
 /** カテゴリの表示名を言語ごとに解決する。 */

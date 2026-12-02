@@ -398,7 +398,7 @@ Stock is not typed in by people: it goes up and down automatically when the surr
 
 ### Patterns to keep in mind
 - A stock check reserves only free own stock and leaves the rest as a shortage. Unconfirmed order lines and regrind lines cannot be stock-checked.
-- Material may be reserved beyond what is on hand. A negative "available" on the ATP timeline in Stock (`IS11`) or in Stock requirements (`IS21`) is the signal to order.
+- Material may be reserved beyond what is on hand. A negative "available" on the ATP timeline in Stock ledger (`IS11`) or in Stock requirements (`IS21`) is the signal to order.
 - When a work order completes and the material ledger holds less than the reservation, only what the ledger holds is issued; completion is not blocked (the material ledger catches up later).
 - Items that went negative at shipment show "shipped without stock" on the slip line. Bring them back with Stocktaking (`IC11`) or Manual stock movement (`IM12`).
 - A return only puts stock back; it does not change the delivery order status or billing. Returns of regrind lines go back to the customer-owned stock.

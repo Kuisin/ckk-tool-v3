@@ -31,7 +31,7 @@ description: "以单据形式查看库存每一次变动的记录。单据由业
 | 指示書打ち切り（工单中止） | 对进行中的[工单](/manual/zh/operations/production/work-order/user)执行「打ち切り」（中止），加工到一半的物品作为在制品退回库存时 |
 | 出荷（出货） | 通过[出货单](/manual/zh/operations/shipping/delivery-order/user)发货 |
 | 素材入荷（材料到货） | 在[材料到货](/manual/zh/operations/purchasing/material-receipt/user)（PO21）登记到货 |
-| 在庫移動（库存调拨） | 在[在庫](/manual/zh/operations/inventory/inventory-management/user)（IS11）中通过「移动」变更存放位置 |
+| 在庫移動（库存调拨） | 在[在庫台帳](/manual/zh/operations/inventory/inventory-management/user)（IS11）中通过「移动」变更存放位置 |
 | 引当予約（预留） | 订单明细的「库存核对」，或工单获得批准而预留库存 |
 | 予約解除（解除预留） | 占用被解除 |
 | 棚卸調整（盘点调整） | 确定[棚卸](/manual/zh/operations/inventory/stock-takes/user)（IC11）并纠正数量偏差时（没有偏差的盘点不会生成单据） |
@@ -40,7 +40,7 @@ description: "以单据形式查看库存每一次变动的记录。单据由业
 | 外注戻り（外协返回） | 物品从外协厂商返回时（寄存库存减少） |
 | 返品（销售退货） | 出货后客户退货时（库存返回；出货单与请款不会变动） |
 | 再研磨受入（再研磨接收） | 完成[工单](/manual/zh/operations/production/work-order/user)的「製品受入（再研磨）」，从客户接收的刀具作为**客户寄存品**入库时（不会进入本公司库存） |
-| 仕掛品の分類（在制品分类） | 在[在庫](/manual/zh/operations/inventory/inventory-management/user)（IS11）的在制品标签中执行「分類する」（分类）时。实物不移动，只改变登记的品目和加工状态 |
+| 仕掛品の分類（在制品分类） | 在[在庫台帳](/manual/zh/operations/inventory/inventory-management/user)（IS11）的在制品标签中执行「分類する」（分类）时。实物不移动，只改变登记的品目和加工状态 |
 | 不明（移行前）（未知・迁移前） | 库存系统重建之前遗留的旧记录，事由不明 |
 
 ## 画面的查看方式

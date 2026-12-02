@@ -69,7 +69,7 @@ A. 即使是已部分出货的订单明细，尚未出货的部分也会按**受
 A. 这表示到那一天为止，手持加预计到货的合计将低于预留・预计使用量。材料的话可考虑追加下单，产品的话可考虑重新评估工单。
 
 **Q. 实绩的行在 300 条处被截断了。**
-A. 更早的记录不会显示。若需要更详细的历史，请使用[在庫](/manual/zh/operations/inventory/inventory-management/user)（IS11）的「取引履歴」（交易历史）标签，或[入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)（IM11）的一览。
+A. 更早的记录不会显示。若需要更详细的历史，请使用[在庫台帳](/manual/zh/operations/inventory/inventory-management/user)（IS11）的「取引履歴」（交易历史）标签，或[入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)（IM11）的一览。
 
 <!-- permissions:start -->
 ## 所需权限

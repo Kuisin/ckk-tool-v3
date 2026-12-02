@@ -78,6 +78,8 @@ function withAppCategory(
   const app = pathname ? appForPath(pathname) : null;
   const [first, ...rest] = breadcrumbs;
   if (!app || typeof first !== "string") return breadcrumbs;
+  // カテゴリ名がそのまま書かれている（アプリ名と同じ語でも、まずカテゴリと読む）。
+  if (isAppCategory(first)) return [app.category, ...rest];
   const ownNames = [
     app.label,
     appLabel(app, locale),

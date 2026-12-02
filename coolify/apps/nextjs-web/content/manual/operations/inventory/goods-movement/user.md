@@ -14,7 +14,7 @@ description: "人が手で在庫の入庫・出庫・移動を記録する、唯
 - 品目・数量を入れるだけで、その場で 1 件の[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（IM11）ができます。
 - 続けて何件も登録できるように、直前に選んだ「移動タイプ」「出庫元」「入庫先」は次の入力にも残ります。
 
-**在庫の数を人が直接直したいときは、必ずこのアプリを使います。** [在庫](/manual/ja/operations/inventory/inventory-management/user)（IS11）の「移動」は場所を変えるだけの専用の入口で、入庫・出庫そのものはここでしか記録できません。
+**在庫の数を人が直接直したいときは、必ずこのアプリを使います。** [在庫台帳](/manual/ja/operations/inventory/inventory-management/user)（IS11）の「移動」は場所を変えるだけの専用の入口で、入庫・出庫そのものはここでしか記録できません。
 
 ## 用語（このページで出てくる言葉）
 
@@ -63,7 +63,7 @@ description: "人が手で在庫の入庫・出庫・移動を記録する、唯
 A. その移動タイプが出庫元・入庫先のどちらも必要としない設定になっています。[移動タイプ](/manual/ja/operations/inventory/movement-types/user)（IM21）で確認・変更してください。
 
 **Q. 登録しようとしたら、足りないという案内が出ます。**
-A. 出庫元にその品目の在庫が、入れたい数量ぶん無いということです。[在庫](/manual/ja/operations/inventory/inventory-management/user)（IS11）や[保管場所別在庫](/manual/ja/operations/inventory/stock-overview/user)（IS14）で実際の在庫数を確認してください。
+A. 出庫元にその品目の在庫が、入れたい数量ぶん無いということです。[在庫台帳](/manual/ja/operations/inventory/inventory-management/user)（IS11）や[保管場所別在庫](/manual/ja/operations/inventory/stock-overview/user)（IS14）で実際の在庫数を確認してください。
 
 **Q. 登録した内容を直したいのですが。**
 A. このアプリには直す操作がありません。間違えたときは、逆方向の登録をもう一度行って戻してください。

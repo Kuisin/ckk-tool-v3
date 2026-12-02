@@ -69,7 +69,7 @@ A. 一部出荷済みの注文明細でも、まだ出荷していない分は**
 A. その日までに手持ち・入荷見込みの合計が、予約・使用見込みを下回るという意味です。素材なら追加の発注、製品なら指示書の見直しを検討してください。
 
 **Q. 実績の行が 300 件で切れています。**
-A. もっと古い記録は表示されません。詳しい履歴が必要なときは、[在庫](/manual/ja/operations/inventory/inventory-management/user)（IS11）の「取引履歴」タブや[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（IM11）の一覧を使ってください。
+A. もっと古い記録は表示されません。詳しい履歴が必要なときは、[在庫台帳](/manual/ja/operations/inventory/inventory-management/user)（IS11）の「取引履歴」タブや[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（IM11）の一覧を使ってください。
 
 <!-- permissions:start -->
 ## 必要な権限

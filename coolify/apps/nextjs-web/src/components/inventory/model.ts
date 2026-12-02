@@ -1,5 +1,5 @@
 /**
- * model.ts — 在庫 (IS11/IS11) 共通の view-model types + pure ラベル定義。
+ * model.ts — 在庫台帳 (IS11/IS11) 共通の view-model types + pure ラベル定義。
  *
  * Decimal 列（素材数量・取引数量）はサーバー境界で Number() 済み。
  * ここは pure / client-safe のみ。

@@ -31,12 +31,12 @@ process-production
 
 | 段階 | 何をするか | 担当 | 使うアプリ |
 |------|-----------|------|-----------|
-| 1. 製品在庫を確認する | すでに在庫がある分と、新しく作る分を分ける | 生産管理 | [在庫](/manual/ja/operations/inventory/inventory-management/user)（`IS11`） |
-| 2. 素材を確認する | 作るのに必要な素材が足りるかを見る | 生産管理 | [在庫](/manual/ja/operations/inventory/inventory-management/user)（`IS11`） |
+| 1. 製品在庫を確認する | すでに在庫がある分と、新しく作る分を分ける | 生産管理 | [在庫台帳](/manual/ja/operations/inventory/inventory-management/user)（`IS11`） |
+| 2. 素材を確認する | 作るのに必要な素材が足りるかを見る | 生産管理 | [在庫台帳](/manual/ja/operations/inventory/inventory-management/user)（`IS11`） |
 | 3. 指示書を作る | 在庫分・製造分に分ける（工程を並べるのは製造分）。お客様の工具を研ぎ直す注文は再研磨 | 社内営業補助 | [指示書](/manual/ja/operations/production/work-order/user)（`WO11`） |
 | 4. 承認を受ける | 承認設定で決めた段をすべて通し、製造を始められる状態にする | 承認者 | [未処理一覧](/manual/ja/operations/general/my-tasks/user)（`GT11`） |
 | 5. 工程を実行する | 現場が開始・完了と本数を記録する | 製造 | [指示書](/manual/ja/operations/production/work-order/user) / 現場タブレット |
-| 6. 完了する | 全工程が終わると製品在庫になる | 製造・生産管理 | [在庫](/manual/ja/operations/inventory/inventory-management/user) |
+| 6. 完了する | 全工程が終わると製品在庫になる | 製造・生産管理 | [在庫台帳](/manual/ja/operations/inventory/inventory-management/user) |
 
 ## それぞれの段階でおきること
 
@@ -44,9 +44,9 @@ process-production
 
 まず製品在庫を見て、**在庫から出せる分**と**新しく作る分**に分ける。作る分については素材が足りるかを確認し、足りなければ[購買の流れ](/manual/ja/process/purchasing)へ進む。外部から調達した半製品の扱いは[購買の流れ](/manual/ja/process/purchasing)を参照する。
 
-![在庫の製品タブ。利用可能列が赤枠で強調されている](../assets/screenshots/flow-inventory-products-01.png)
+![在庫台帳の製品タブ。利用可能列が赤枠で強調されている](../assets/screenshots/flow-inventory-products-01.png)
 
-![在庫の素材タブ。利用可能列が赤枠で強調されている](../assets/screenshots/flow-inventory-materials-01.png)
+![在庫台帳の素材タブ。利用可能列が赤枠で強調されている](../assets/screenshots/flow-inventory-materials-01.png)
 
 ### 3. 指示書を作る
 

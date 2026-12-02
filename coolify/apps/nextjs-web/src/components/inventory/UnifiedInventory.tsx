@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * UnifiedInventory — 在庫 (IS11) 統合ビュー。
+ * UnifiedInventory — 在庫台帳 (IS11) 統合ビュー。
  *
  * 製品在庫・素材在庫・仕掛品を 1 アプリに統合し、タブで切り替える
  * （旧 IS11 製品在庫 / IS11 素材在庫 は本アプリへ統合 — 旧 URL はリダイレクト）。
