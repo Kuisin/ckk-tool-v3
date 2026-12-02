@@ -36,6 +36,17 @@ concurrency:
   group: nextjs-web-ci-${{ github.ref }}
   cancel-in-progress: true
 
+# ── どこで走るか ──────────────────────────────────────────────────────────
+# 重いジョブ（web / kiosk の lint & build、migration の適用 2 本、Playwright の
+# 全画面確認と通し操作）は GitHub のホストランナーで走らせない。サーバー
+# （docker-mac-pro）のセルフホストランナー 3 台が拾う — `runs-on: [self-hosted,
+# ckk-ci]`、中身は coolify/common/gh-runner/。軽いジョブ（変更範囲の判定・
+# 適用済み migration の保護・監査・Python・authz-core）だけが ubuntu-latest。
+#
+# ★ ランナーが止まっていると、重いジョブは**失敗ではなく待ち（queued）のまま**に
+#   なる。チェックが黄色のまま動かないときは gh-runner/README.md「止まっているとき」。
+# ★ 重いジョブを足すときは同じ runs-on を付けること。
+
 jobs:
   # どのジョブが要るかを決める（上の「費用を抑える約束」）。下書きでは
   # このジョブ自体が飛ぶので、`needs: changes` の全ジョブも一緒に飛ぶ。
@@ -105,7 +116,7 @@ jobs:
     name: shared-db — まっさらな DB へ migrate deploy
     needs: changes
     if: needs.changes.outputs.shared_db == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ckk-ci]
     timeout-minutes: 15
     services:
       postgres:
@@ -180,7 +191,7 @@ jobs:
     name: shared-db — base のデータ入り DB へ head の migration を当てる
     needs: changes
     if: needs.changes.outputs.shared_db == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ckk-ci]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -334,7 +345,7 @@ jobs:
     name: nextjs-web — lint & build (base ${{ github.base_ref }})
     needs: changes
     if: needs.changes.outputs.web == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ckk-ci]
     timeout-minutes: 15
     defaults:
       run:
@@ -458,11 +469,7 @@ jobs:
     name: nextjs-web — 全画面の読み込み確認 (Playwright)
     needs: changes
     if: needs.changes.outputs.pages == 'true'
-    # Playwright を全部回す重いジョブは GitHub のホストランナーで走らせない。
-    # サーバー（docker-mac-pro）のセルフホストランナーが拾う —
-    # coolify/common/gh-runner/README.md。ランナーが止まっていると、このジョブは
-    # 失敗ではなく待ち（queued）のままになる。
-    runs-on: [self-hosted, ckk-e2e]
+    runs-on: [self-hosted, ckk-ci]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -513,11 +520,7 @@ jobs:
     name: nextjs-web — 業務の通し操作 (Playwright)
     needs: changes
     if: needs.changes.outputs.walkthroughs == 'true'
-    # Playwright を全部回す重いジョブは GitHub のホストランナーで走らせない。
-    # サーバー（docker-mac-pro）のセルフホストランナーが拾う —
-    # coolify/common/gh-runner/README.md。ランナーが止まっていると、このジョブは
-    # 失敗ではなく待ち（queued）のままになる。
-    runs-on: [self-hosted, ckk-e2e]
+    runs-on: [self-hosted, ckk-ci]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -558,7 +561,7 @@ jobs:
     name: nextjs-kiosk — lint & build (base ${{ github.base_ref }})
     needs: changes
     if: needs.changes.outputs.kiosk == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ckk-ci]
     timeout-minutes: 15
     defaults:
       run:

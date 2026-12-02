@@ -1,4 +1,4 @@
-# GitHub Actions のセルフホストランナー（Playwright の重いジョブ専用）。
+# GitHub Actions のセルフホストランナー（nextjs-web CI の重いジョブ用）。
 #
 # ベースは Playwright 公式イメージ — Chromium が要る OS のライブラリが入っていて、
 # ジョブの `playwright install --with-deps chromium` が数秒で終わる。
@@ -15,6 +15,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       ca-certificates curl git jq tar unzip zstd docker.io iptables \
+      postgresql-client \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /actions-runner
@@ -26,8 +27,11 @@ RUN arch="$(dpkg --print-architecture)"; \
  && ./bin/installdependencies.sh \
  && rm -rf /var/lib/apt/lists/*
 
-COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+COPY entrypoint.sh job-started.sh /
+RUN chmod +x /entrypoint.sh /job-started.sh
+
+# ジョブの前に毎回走る片付け（ホストランナーは毎回まっさらだが、ここは使い回す）。
+ENV ACTIONS_RUNNER_HOOK_JOB_STARTED=/job-started.sh
 
 # コンテナの中は root で動かす（ジョブが apt と docker を使う）。隔離は
 # コンテナの境界が担う — ホストの docker.sock は渡していない。
