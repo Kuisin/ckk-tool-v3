@@ -47,9 +47,9 @@ part, no `0`, no fifth character (the reserved `N` suffix is dropped).
 | | Category | Reads as | Apps | was |
 |---|----------|----------|------|-----|
 | `G` | 一般 | General | 4 | `CM` |
-| `S` | 販売 | Sales | 6 | `SA` |
+| `S` | 販売 | Sales | 5 | `SA` |
 | `P` | 購買 | Purchasing | 4 | `PU` |
-| `W` | 生産 | Work (work orders) | 4 | `PD` |
+| `W` | 生産 | Work (work orders) | 5 | `PD` |
 | `I` | 在庫 | Inventory | 7 | `ST` |
 | `D` | 出荷 | Delivery | 3 | `SH` |
 | `B` | 請求 | Billing | 2 | `BL` |
@@ -85,7 +85,6 @@ One row per app. `—` = the app has no such screen. "was" is the current 一覧
 | `SQ` 見積 Quote | 見積書 | SQ11 | SQ12 | SQ13 | SA03 |
 | `SO` 注文 Order | 注文請書 | SO11 | SO12 | SO13 | SA04 |
 | | 注文明細 | SO21 | — | SO23 | SA05 |
-| `SD` 設計依頼 Design request | 設計依頼書 | SD11 | SD12 | SD13 | SA06 |
 
 ### 3.3 購買 — `P`
 
@@ -102,7 +101,8 @@ One row per app. `—` = the app has no such screen. "was" is the current 一覧
 |--------|-----|------|------|------|-----|
 | `WO` 指示書 Work order | 指示書 | WO11 | WO12 | WO13 | PD02 |
 | | 未処理指示書 | WO21 | — | — | PD05 |
-| `WD` 設計図 Drawing | 設計図 | WD11 | WD12 | WD13 | PD06 |
+| `WD` 設計 Design | 設計依頼書 | WD11 | WD12 | WD13 | SA06 |
+| | 設計図 | WD21 | WD22 | WD23 | PD06 |
 | `WL` 作業場所 Location board | 作業場所一覧 | WL11 | — | — | PD09 |
 
 ### 3.5 在庫 — `I`
@@ -211,7 +211,7 @@ One row per app. `—` = the app has no such screen. "was" is the current 一覧
    The alternative is 生産 `F` (Factory).
 2. **Families that join apps** — confirm each pairing:
    価格試算 + 価格表 (`SP`) / 注文請書 + 注文明細 (`SO`) / 素材発注書 + 素材入荷 (`PO`) /
-   指示書 + 未処理指示書 (`WO`) / 出荷書 + 未処理出荷書 (`DO`) /
+   指示書 + 未処理指示書 (`WO`) / 設計依頼書 + 設計図 (`WD`) / 出荷書 + 未処理出荷書 (`DO`) /
    在庫管理 + 在庫一覧 + 在庫・所要量 (`IS`) / 入出庫伝票 + 手動入出庫 + 移動タイプ (`IM`) /
    製品 + 再研磨品目 + 製品項目 + 製品種別 (`MP`) / 素材 + 材種 + 採番構成 (`MM`) /
    検査表テンプレート + 不良種類 (`MQ`) / 作業場所 + 保管場所 (`OL`) /
@@ -219,10 +219,11 @@ One row per app. `—` = the app has no such screen. "was" is the current 一覧
    操作履歴 + ログイン履歴 (`ZL`) / マニュアル + 管理マニュアル (`HM`).
 3. **Apps that moved category because of their family.** 製品項目・製品種別 go from システム to
    マスタ (next to 製品); 採番構成 stays in マスタ (next to 素材); 移動タイプ stays in 在庫.
-   承認設定・税区分 move from マスタ to 業務設定.
-4. **Families cannot cross categories.** 設計依頼書 (`SD`, 販売) and 設計図 (`WD`, 生産) stay
-   apart, as do 作業場所一覧 (`WL`, 生産) and 作業場所 (`OL`, 組織), and 価格試算 (`SP`) and
-   価格試算計算 (`CP`).
+   承認設定・税区分 move from マスタ to 業務設定. 設計依頼書 moves from 販売 to 生産
+   (next to 設計図) — decided.
+4. **Families cannot cross categories.** 作業場所一覧 (`WL`, 生産 — the daily board of what
+   runs where) and 作業場所 (`OL`, 組織 — the master that defines the places) stay apart, as
+   do 価格試算 (`SP`) and 価格試算計算 (`CP`).
 5. **Apps that look like duplicates of each other** — only the codes are cleaned here; whether
    to merge the apps themselves is a separate decision:
    在庫管理 / 在庫一覧 (two views of the same stock) and 入出庫伝票 / 手動入出庫 (the second
