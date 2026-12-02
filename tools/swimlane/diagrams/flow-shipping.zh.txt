@@ -84,56 +84,56 @@ icon: #circle-x;
 /prop/
 
 <APP_SH03>
-label: SH03;
+label: DO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SH01>
-label: SH01;
+label: DO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SH02>
-label: SH02;
+label: DN11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA04>
-label: SA04;
+label: SO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA05>
-label: SA05;
+label: SO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD02>
-label: PD02;
+label: WO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_CM01>
-label: CM01;
+label: GT11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST03>
-label: ST03;
+label: IS21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -244,7 +244,7 @@ if (差异判定) is (未经允许) than #red
 elseif (需要审批) than #orange
   [role_system: 提交审批申请] <block_system>
   label: 审批申请;
-  desc: 若客户设置要求对该差异审批，则不确定而改为提交审批申请，出货单仍为草稿。审批设置（MS0B）中没有级别时直接确定。;
+  desc: 若客户设置要求对该差异审批，则不确定而改为提交审批申请，出货单仍为草稿。审批设置（CA11）中没有级别时直接确定。;
   if (审批判断) is (退回) than #red
     [role_ship: 修改后重新确定] <block_reject>
     label: 已退回;

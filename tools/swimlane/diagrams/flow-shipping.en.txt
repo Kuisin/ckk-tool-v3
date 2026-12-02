@@ -84,56 +84,56 @@ icon: #circle-x;
 /prop/
 
 <APP_SH03>
-label: SH03;
+label: DO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SH01>
-label: SH01;
+label: DO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SH02>
-label: SH02;
+label: DN11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA04>
-label: SA04;
+label: SO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA05>
-label: SA05;
+label: SO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD02>
-label: PD02;
+label: WO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_CM01>
-label: CM01;
+label: GT11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST03>
-label: ST03;
+label: IS21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -244,7 +244,7 @@ if (Variance) is (Not allowed) than #red
 elseif (Needs approval) than #orange
   [role_system: Request approval] <block_system>
   label: Request;
-  desc: If the customer's settings require approval for this variance, an approval request is sent instead of confirming; the order stays Draft. With no steps in Approval settings (MS0B) it confirms straight away.;
+  desc: If the customer's settings require approval for this variance, an approval request is sent instead of confirming; the order stays Draft. With no steps in Approval settings (CA11) it confirms straight away.;
   if (Decision) is (Send back) than #red
     [role_ship: Fix and re-confirm] <block_reject>
     label: Sent back;

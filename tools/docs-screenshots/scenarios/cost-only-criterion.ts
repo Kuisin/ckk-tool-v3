@@ -1,5 +1,5 @@
 /**
- * 計算基準の「原価のみに含める」（#976・SY02 価格試算計算）。
+ * 計算基準の「原価のみに含める」（#976・CP11 価格試算設定）。
  *
  * 計算基準の「原価の扱い」が 3 択になった:
  *   原価に数えない / 原価と売価に数える（従来の「原価」）/ 原価のみに含める
@@ -68,10 +68,10 @@ export const costOnlyCriterion: Scenario = {
       },
     },
     {
-      caption: "SY02 計算基準でコート代を「原価のみに含める」にする — 一覧の印が「原価」から「原価のみ」に変わる",
+      caption: "CP11 計算基準でコート代を「原価のみに含める」にする — 一覧の印が「原価」から「原価のみ」に変わる",
       run: async (s) => {
         const p = s.page;
-        await s.goto("/settings/trial-pricing-engine/criteria/coating");
+        await s.goto("/config/trial-pricing-engine/criteria/coating");
         const mode = p.getByRole("combobox", { name: "原価の扱い" });
         await s.see("原価の扱い");
         s.check("変える前は「原価と売価に数える」", (await mode.inputValue()) === "原価と売価に数える", await mode.inputValue());
@@ -82,7 +82,7 @@ export const costOnlyCriterion: Scenario = {
         await s.click(p.getByRole("option", { name: "原価のみに含める", exact: true }));
         await s.click(p.getByRole("button", { name: "保存", exact: true }));
         await s.toast(/保存しました/);
-        await s.goto("/settings/trial-pricing-engine/criteria");
+        await s.goto("/config/trial-pricing-engine/criteria");
         const row = p.getByRole("link", { name: /^コート代/ });
         await row.waitFor({ state: "visible", timeout: 20_000 });
         const label = (await row.innerText()).replace(/\s+/g, " ");
@@ -98,7 +98,7 @@ export const costOnlyCriterion: Scenario = {
       caption: "中間の基準では選べない — 「原価のみに含める」は小計に足す基準（加算）だけの選択肢",
       run: async (s) => {
         const p = s.page;
-        await s.goto("/settings/trial-pricing-engine/criteria/shapeOut");
+        await s.goto("/config/trial-pricing-engine/criteria/shapeOut");
         await s.see("原価の扱い");
         s.check("（前提）形状出し単価の役割は「中間」", /中間/.test(await p.getByRole("combobox", { name: "役割" }).inputValue()), await p.getByRole("combobox", { name: "役割" }).inputValue());
         await s.click(p.getByRole("combobox", { name: "原価の扱い" }));

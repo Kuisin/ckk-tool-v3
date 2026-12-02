@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * TrialPricingHubSections — 価格試算計算（SY02）ハブのセクションカード一覧。
+ * TrialPricingHubSections — 価格試算設定（CP11）ハブのセクションカード一覧。
  *
- * SY01 システム設定ハブと同じ HubCard（アイコン + 説明 + ホバー）で統一する。
+ * ZU11 システム設定ハブと同じ HubCard（アイコン + 説明 + ホバー）で統一する。
  * アイコンはクライアント側で解決するため、サーバーページからは section key
  * （文字列）だけを受け取る。
  */

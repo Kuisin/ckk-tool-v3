@@ -64,7 +64,7 @@ export interface CatalogStep {
   /** 作業計画に 担当者 が要るか。未指定は false。 */
   planAssigneeRequired?: boolean;
   /**
-   * **この工程を載せてよい指示書種別**（工程マスタ MS08 が持つ）。
+   * **この工程を載せてよい指示書種別**（工程マスタ MR11 が持つ）。
    *
    * 省略可にしていない — 省いたときの既定を決めると、渡し忘れた呼び出しが
    * 「なぜか全部使える / なぜも使えない」として静かに通る。読む側は 1 つ
@@ -245,7 +245,7 @@ export const SEMI_FINISHED_ISSUE_STEP_CODE = "SEMI_FINISHED_ISSUE";
 
 /**
  * 出荷側の工程（任意・常に末尾）。出荷前検査のみ — **出荷そのものは工程では
- * なく出荷書（delivery_orders / SH01）が管理する**（旧 SHIPPING 工程は廃止）。
+ * なく出荷書（delivery_orders / DO11）が管理する**（旧 SHIPPING 工程は廃止）。
  */
 export const SHIP_STEP_CODES = ["PRE_SHIP_INSPECTION"] as const;
 
@@ -290,7 +290,7 @@ export function isRegrindStep(step: Pick<CatalogStep, "category">): boolean {
 // 工程リスト編集画面の絞り込みが同じ関数を読むので、「画面では選べたのに保存で
 // 弾かれた」も「保存は通ったのに別の画面で赤くなる」も起きない。
 //
-// **可否そのものは工程マスタ (MS08) が持つ**（`allowedWorkOrderTypes`）。以前は
+// **可否そのものは工程マスタ (MR11) が持つ**（`allowedWorkOrderTypes`）。以前は
 // ここがカテゴリから推測していたが、推測は現場の例外を表せなかった — 研ぎ直しの
 // ついでに円筒を当て直す、在庫から出すだけのロットにも受入検査を通す、どちらも
 // 普通の運用で、通すにはコードを直して配るしかなかった。
@@ -702,7 +702,7 @@ export interface StepLinkState {
 // `steps: true`（全列 SELECT）にすると 2 つの事故が起きる:
 //   1. 列が増えるたび、migration がまだの DB に対して P2022 で落ちる
 //      （Coolify のデプロイに migration は含まれず手動 — この窓は実際に開く。
-//      dev で branch_stock_disposition 追加時に SH03 が 500 になった）。
+//      dev で branch_stock_disposition 追加時に DO21 が 500 になった）。
 //   2. 手書きのフィールド写しが増え、branchStock のような後付け列の
 //      写し忘れで完成数の計算が黙って狂う（半製品行きの分岐終端を
 //      完成品として数える）。

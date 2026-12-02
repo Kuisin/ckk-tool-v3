@@ -1,7 +1,7 @@
 /**
  * POST /api/intake/inbound — 外部システムからの注文書投入（multipart: file）。
  *
- * SY0C の「フォルダへ投入」(/api/intake/folder) と**同じことをする**が、
+ * XO11 の「フォルダへ投入」(/api/intake/folder) と**同じことをする**が、
  * 認証がセッションではなく**共有シークレット**である点だけが違う。ログインを
  * 持たない相手 — FAX 事業者の webhook、複合機、社内スクリプト、cron —— が
  * 注文書を 1 通ずつ投げ込むための口。
@@ -112,7 +112,7 @@ export async function POST(request: Request): Promise<Response> {
       filename: file.name,
       bytes: Buffer.from(await file.arrayBuffer()),
     });
-    // この行が、この経路で来た注文書の唯一の来歴記録になる（SY07 で読める）。
+    // この行が、この経路で来た注文書の唯一の来歴記録になる（ZL11 で読める）。
     // トークンは絶対に載せない。
     await recordAudit({
       action: "CREATE",

@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * PrivilegedApprovalsList — 未処理一覧 (CM01) の「特権アクセス」タブ。
+ * PrivilegedApprovalsList — 未処理一覧 (GT11) の「特権アクセス」タブ。
  *
  * 自分が決裁できる特権アクセスの申請（承認依頼中）を並べるだけで、**決裁は
- * しない** — 承認は SY0G（/settings/privileged-access）へ送る。方式 A の
+ * しない** — 承認は ZU21（/settings/privileged-access）へ送る。方式 A の
  * 部分許可も方式 B の適用も、承認モーダルを 2 か所に置くと片方だけ直る事故に
  * なるため、操作の口は 1 つに保つ。
  *
- * カードは SY0G と同じ PrivilegedRequestCard を使う（申請の見え方が画面で
+ * カードは ZU21 と同じ PrivilegedRequestCard を使う（申請の見え方が画面で
  * 変わらない）。
  */
 

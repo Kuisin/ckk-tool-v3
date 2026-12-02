@@ -112,7 +112,7 @@ export const PROCESS_CATEGORY_COLOR: Record<string, string> = {
 
 /**
  * 指示書 種別のバッジ色。状態色（gray/blue/green/red）と衝突しない色を選ぶ。
- * 一覧・PD05・詳細が同じ表を読む（以前は component ごとの三項演算子だった —
+ * 一覧・WO21・詳細が同じ表を読む（以前は component ごとの三項演算子だった —
  * 3 つ目の種別を足したとき片方だけ色が付かない）。
  */
 export const WORK_ORDER_TYPE_COLOR: Record<string, string> = {
@@ -156,7 +156,7 @@ export const deliveryOrderTypeLabel = (value: string, locale: Locale) =>
 export const deliveryOrderTypeOptions = (locale: Locale) =>
   labelOptions("DELIVERY_ORDER_TYPE_LABEL", locale);
 
-/** 入出庫伝票の事由（PD07）。 */
+/** 入出庫伝票の事由（IM11）。 */
 export const movementCauseLabel = (value: string, locale: Locale) =>
   resolveLabel("INVENTORY_MOVEMENT_CAUSE_LABEL", value, locale);
 export const movementCauseOptions = (locale: Locale) =>
@@ -174,7 +174,7 @@ export const inventoryTypeLabel = (value: string, locale: Locale) =>
 export const inventoryTypeOptions = (locale: Locale) =>
   labelOptions("INVENTORY_TYPE_LABEL", locale);
 
-/** 移動タイプの向き（IN / OUT / TRANSFER — ST06/ST09）。 */
+/** 移動タイプの向き（IN / OUT / TRANSFER — IM12/IM21）。 */
 export const movementDirectionLabel = (value: string, locale: Locale) =>
   resolveLabel("MOVEMENT_DIRECTION_LABEL", value, locale);
 export const movementDirectionOptions = (locale: Locale) =>
@@ -296,13 +296,13 @@ export const stepExecutionLabel = (value: string, locale: Locale) =>
 export const stepExecutionOptions = (locale: Locale) =>
   labelOptions("STEP_EXECUTION_LABEL", locale);
 
-/** フォームの種類（アンケート / 申請・報告）。CM02 フォーム作成時の選択。 */
+/** フォームの種類（アンケート / 申請・報告）。GF11 フォーム作成時の選択。 */
 export const formKindLabel = (value: string, locale: Locale) =>
   resolveLabel("FORM_KIND_LABEL", value, locale);
 export const formKindOptions = (locale: Locale) =>
   labelOptions("FORM_KIND_LABEL", locale);
 
-/** ユーザー変更依頼の種類（利用停止・復帰・所属拠点変更・ロール変更）。SY01。 */
+/** ユーザー変更依頼の種類（利用停止・復帰・所属拠点変更・ロール変更）。ZU11。 */
 export const userChangeKindLabel = (value: string, locale: Locale) =>
   resolveLabel("USER_CHANGE_KIND_LABEL", value, locale);
 export const userChangeKindOptions = (locale: Locale) =>
@@ -315,7 +315,7 @@ export const itemTypeOptions = (locale: Locale) =>
   labelOptions("ITEM_TYPE_LABEL", locale);
 
 /**
- * 在庫・所要量 (ST03) の時系列の行区分 — 過去の実績 / いま / 未来の供給 / 未来の需要。
+ * 在庫・所要量 (IS21) の時系列の行区分 — 過去の実績 / いま / 未来の供給 / 未来の需要。
  * DB の enum ではなく画面だけの区分だが、他の値付きラベルと置き場を揃えるため
  * ここに置く（コードの中に訳を持たない、という enum-labels.ts 冒頭の約束）。
  */

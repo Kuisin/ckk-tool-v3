@@ -49,7 +49,7 @@ The full list of each step's branches and the app to use is in [Business Flow](/
 
 ### What happens (who does what)
 
-1. In [Price estimate](/manual/en/operations/sales/trial-estimate/user) (`SA01`), enter the product's material, dimensions and machining conditions, then save.
+1. In [Price estimate](/manual/en/operations/sales/trial-estimate/user) (`SP11`), enter the product's material, dimensions and machining conditions, then save.
 
 ![New price estimate screen with the material composition entered. The save button is highlighted with a red box](../assets/screenshots/flow-trial-estimate-save-01.png)
 
@@ -67,7 +67,7 @@ The full list of each step's branches and the app to use is in [Business Flow](/
 
 ### What happens (who does what)
 
-1. In [Price list](/manual/en/operations/sales/price-list/user) (`SA02`), choose the customer and the product, and pick a confirmed price estimate as the basis for the unit price (you can also type it in by hand).
+1. In [Price list](/manual/en/operations/sales/price-list/user) (`SP21`), choose the customer and the product, and pick a confirmed price estimate as the basis for the unit price (you can also type it in by hand).
 2. Decide the price and the quantity tiers for each order type (production, test, sample, other), then save.
 
 ![New price list screen. The save button is highlighted with a red box](../assets/screenshots/flow-price-list-01.png)
@@ -82,7 +82,7 @@ The full list of each step's branches and the app to use is in [Business Flow](/
 
 ### What happens (who does what)
 
-1. In [Quote](/manual/en/operations/sales/quote/user) (`SA03`), enter the customer, the product and the quantity.
+1. In [Quote](/manual/en/operations/sales/quote/user) (`SQ11`), enter the customer, the product and the quantity.
 
 ![New quote screen. The unit price automatically calculated from the price list is highlighted with a red box](../assets/screenshots/flow-quote-01.png)
 
@@ -104,10 +104,10 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What happens (who does what)
 
-1. Sales (or sales support) raises a [Design request](/manual/en/operations/sales/design-request/user) (`SA06`). Opening it from the「…」menu on a quote, an order line, or the product master starts it with the source already filled in. **The product and the assignee are required.**
+1. Sales (or sales support) raises a [Design request](/manual/en/operations/production/design-request/user) (`WD11`). Opening it from the「…」menu on a quote, an order line, or the product master starts it with the source already filled in. **The product and the assignee are required.**
 2. Once the content is settled, press「**承認依頼**」(Request approval). Once approved it becomes 「**未着手**」(Not started — approved and waiting to be picked up).
 3. The named production assignee presses「**着手**」(Start).
-4. Once the drawing is ready, register it as a version in [Drawing](/manual/en/operations/production/design-file/user) (`PD06`) from「**設計図に登録**」(Register to drawing) on the request screen, then go back to the request and press「**完了**」(Complete). **It cannot be completed while there are zero deliverables.**
+4. Once the drawing is ready, register it as a version in [Drawing](/manual/en/operations/production/design-file/user) (`WD21`) from「**設計図に登録**」(Register to drawing) on the request screen, then go back to the request and press「**完了**」(Complete). **It cannot be completed while there are zero deliverables.**
 
 ![A design request that has not been started. The start button is highlighted with a red box](../assets/screenshots/flow-design-request-01.png)
 
@@ -119,13 +119,13 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 - Registering to the drawing bundles the files uploaded at that time into a single version (v1, v2, …), and it replaces the [product master](/manual/en/operations/masters/product/user)'s latest drawing. A work order can also specify which version to use.
 - Versions are counted per "product × ordering customer". The request's ordering customer becomes the series directly; if it is empty, the version becomes **generic** (used by work orders for customers with no drawing of their own).
 
-> 💡 If [Approval settings](/manual/en/operations/masters/approval-setting/user) has no step at all for "Design request", an approval request cannot be raised. The steps can be varied by trigger, request kind (new / revision) and priority. To run without approval, turn off「承認を使う」(Use approval) in Approval settings (pressing the approval request then moves the request straight to「**未着手**」(Not started)).
+> 💡 If [Approval settings](/manual/en/operations/configuration/approval-setting/user) has no step at all for "Design request", an approval request cannot be raised. The steps can be varied by trigger, request kind (new / revision) and priority. To run without approval, turn off「承認を使う」(Use approval) in Approval settings (pressing the approval request then moves the request straight to「**未着手**」(Not started)).
 
 ## 4. Order acceptance — receiving the order [#stage-4]
 
 ### What happens (who does what)
 
-1. Bring the order document (fax, PDF) received from the customer into [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SA04`), then check and correct the results of the read. The delivery method (standard delivery / direct to end user) and the end user are also decided here, line by line. **If a direct-to-end-user line has no end user specified, neither an approval request nor confirmation is possible.** If the customer will bring their own delivery note (e.g. with a barcode printed), attach 「顧客提供の納品書」(customer-supplied delivery note) here (a marker for whoever prepares the shipment — it can only be changed while still a draft).
+1. Bring the order document (fax, PDF) received from the customer into [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`), then check and correct the results of the read. The delivery method (standard delivery / direct to end user) and the end user are also decided here, line by line. **If a direct-to-end-user line has no end user specified, neither an approval request nor confirmation is possible.** If the customer will bring their own delivery note (e.g. with a barcode printed), attach 「顧客提供の納品書」(customer-supplied delivery note) here (a marker for whoever prepares the shipment — it can only be changed while still a draft).
 2. Once the content is confirmed, request approval. The approver checks the content and presses「**承認**」(Approve).
 
 ![Order acceptance pending approval. The approve action is highlighted with a red box](../assets/screenshots/flow-order-acceptance-01.png)
@@ -153,7 +153,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What happens (who does what)
 
-1. Make a [Work order](/manual/en/operations/production/work-order/user) (`PD02`) from an order line. Split out the portion coming from stock and the portion to be manufactured, and line up the steps in order for the manufactured portion (you can also copy a previous work order).
+1. Make a [Work order](/manual/en/operations/production/work-order/user) (`WO11`) from an order line. Split out the portion coming from stock and the portion to be manufactured, and line up the steps in order for the manufactured portion (you can also copy a previous work order).
 2. Save it and request approval.
 
 ![New work order screen made from an order line. The save button is highlighted with a red box](../assets/screenshots/flow-work-order-new-01.png)
@@ -167,7 +167,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What happens (who does what)
 
-1. The approver checks the content in [Pending list](/manual/en/operations/general/my-tasks/user) (`CM01`) or on the work order screen, then presses「**承認**」(Approve). If there is a problem, they choose「**差し戻し**」(Send back).
+1. The approver checks the content in [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) or on the work order screen, then presses「**承認**」(Approve). If there is a problem, they choose「**差し戻し**」(Send back).
 
 ![Work order pending approval. The approve button is highlighted with a red box](../assets/screenshots/flow-approval-01.png)
 
@@ -177,7 +177,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 - Each step's approval is recorded, and the next step's approver is notified.
 - Once every step is approved, manufacturing can begin.
 
-> 💡 If [Approval settings](/manual/en/operations/masters/approval-setting/user) has no step at all for "Work order", an approval request cannot be raised. To run without approval, turn off「承認を使う」(Use approval) (pressing the approval request then makes it「**承認済**」(Approved) straight away).
+> 💡 If [Approval settings](/manual/en/operations/configuration/approval-setting/user) has no step at all for "Work order", an approval request cannot be raised. To run without approval, turn off「承認を使う」(Use approval) (pressing the approval request then makes it「**承認済**」(Approved) straight away).
 
 ## 8. Manufacturing — the shop floor runs the steps [#stage-8]
 
@@ -205,7 +205,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What happens (who does what)
 
-1. Choosing an order acceptance in [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`SH01`) fills in the order lines that can be shipped. Decide the quantity to ship from the finished lot and save. Multiple order acceptances can be put on one delivery order only when they share **the same customer, the same ship-to, and the same delivery method** (for direct to end user, also the same end user).
+1. Choosing an order acceptance in [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) fills in the order lines that can be shipped. Decide the quantity to ship from the finished lot and save. Multiple order acceptances can be put on one delivery order only when they share **the same customer, the same ship-to, and the same delivery method** (for direct to end user, also the same end user).
 
 ![New delivery order screen. The order acceptance selection field is highlighted with a red box](../assets/screenshots/flow-delivery-order-01.png)
 
@@ -223,7 +223,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What happens (who does what)
 
-1. You **do not make** a [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`SH02`) — it is already made automatically the moment the delivery order was「**確定**」(confirmed) in the previous stage. Open it from the delivery order's「納品書」(delivery note) tab, or from the delivery note app's list, and check the destination and whether prices are shown. **It is already issued the moment it is created**, so there is nothing to correct on the delivery note side — if there is a mistake, start over from the correct order acceptance and delivery order.
+1. You **do not make** a [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`DN11`) — it is already made automatically the moment the delivery order was「**確定**」(confirmed) in the previous stage. Open it from the delivery order's「納品書」(delivery note) tab, or from the delivery note app's list, and check the destination and whether prices are shown. **It is already issued the moment it is created**, so there is nothing to correct on the delivery note side — if there is a mistake, start over from the correct order acceptance and delivery order.
 
 ![Delivery note tab of a confirmed delivery order. The two automatically-created copies are listed](../assets/screenshots/flow-delivery-note-01.png)
 
@@ -240,7 +240,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What happens (who does what)
 
-1. In [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BL02`), choose a date (today by default) and run「**締日処理を実行**」(Run billing closing). Every customer whose closing day has come by that date is closed at once.
+1. In [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BC11`), choose a date (today by default) and run「**締日処理を実行**」(Run billing closing). Every customer whose closing day has come by that date is closed at once.
 
 ![Billing closing list screen. The run button is highlighted with a red box](../assets/screenshots/flow-billing-closing-01.png)
 
@@ -248,7 +248,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ![Billing closing detail screen. The generate invoice button is highlighted with a red box](../assets/screenshots/flow-invoice-generate-01.png)
 
-3. Issue the [Invoice](/manual/en/operations/billing/invoice/user) (`BL01`) and send it to the customer, then set it to「**送付済**」(Sent). Once payment is confirmed, set it to「**支払済**」(Paid).
+3. Issue the [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) and send it to the customer, then set it to「**送付済**」(Sent). Once payment is confirmed, set it to「**支払済**」(Paid).
 
 ![Invoice actions menu. Mark as sent is highlighted with a red box](../assets/screenshots/flow-invoice-send-01.png)
 

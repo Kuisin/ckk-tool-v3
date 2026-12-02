@@ -60,6 +60,6 @@ export async function POST(
   const result = await saveDisplayImage(id, file);
   if (!result.ok) return NextResponse.json(result, { status: 400 });
 
-  revalidatePath("/settings/kiosk-devices");
+  revalidatePath("/kiosk/devices");
   return NextResponse.json(result);
 }

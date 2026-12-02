@@ -1,7 +1,7 @@
 /**
  * regrind-item-label.ts — 再研磨品目の 1 行表示。
  *
- * ピッカー（`option-search.ts`）と再研磨品目マスタ (MS0H) の両方が読むので
+ * ピッカー（`option-search.ts`）と再研磨品目マスタ (MP21) の両方が読むので
  * ここに置く。`option-search.ts` は `"use server"` ファイルで、**async 関数
  * しか export できない**（定数や同期関数を置くとクライアントにはアクション
  * 参照が渡り、実行時に画面ごと落ちる）。

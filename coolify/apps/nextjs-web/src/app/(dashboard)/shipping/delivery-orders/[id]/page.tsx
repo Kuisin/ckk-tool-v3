@@ -33,7 +33,7 @@ export async function generateMetadata({
   };
 }
 
-/** 出荷書 詳細 (SH21). URL id = 法人コード + 番号（`CKK~DOR-2026-00001`）。 */
+/** 出荷書 詳細 (DO13). URL id = 法人コード + 番号（`CKK~DOR-2026-00001`）。 */
 export default async function ShippingDeliveryOrdersDetailPage({
   params,
   searchParams,

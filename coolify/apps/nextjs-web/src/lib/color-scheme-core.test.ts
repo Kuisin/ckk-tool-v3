@@ -22,7 +22,7 @@ describe("normalizeColorScheme", () => {
 describe("isPrintPath", () => {
   it("matches the (print) routes", () => {
     expect(isPrintPath("/production/work-orders/print")).toBe(true);
-    expect(isPrintPath("/settings/kiosk-cards/print/")).toBe(true);
+    expect(isPrintPath("/kiosk/cards/print/")).toBe(true);
   });
   it("does not match ordinary screens", () => {
     expect(isPrintPath("/production/work-orders")).toBe(false);

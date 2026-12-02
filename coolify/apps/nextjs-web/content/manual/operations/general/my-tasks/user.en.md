@@ -3,7 +3,7 @@ title: "Pending list — User guide"
 description: "A single screen for your own work: work plans, pending approvals, privileged access requests, unanswered forms, completed requests, and document comments."
 screenshots: [my-tasks-01]
 ---
-A single screen for the things you personally need to do. The operation code is `CM01`. It used to be a separate app called "Approval management" (`PD03`), which has been merged with the work plans here.
+A single screen for the things you personally need to do. The operation code is `GT11`. It used to be a separate app called "Approval management" (`PD03`), which has been merged with the work plans here.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 
@@ -45,31 +45,31 @@ Lists the documents waiting for approval, across document types — think of it 
 
 > 💡 This list shows **only documents whose current approval step is yours** (you are in that step's approval group, or you are standing in as someone's delegate). On steps that need all members, a document disappears once you have approved it.
 
-The following document types can appear. Which documents go through approval is decided in Approval settings (`MS0B`).
+The following document types can appear. Which documents go through approval is decided in Approval settings (`CA11`).
 
-- **Work order** — the step decided by approval settings ([Work order](/manual/en/operations/production/work-order/user), PD02)
+- **Work order** — the step decided by approval settings ([Work order](/manual/en/operations/production/work-order/user), WO11)
 - **Work order close-out** — a request to end a work order partway. Clicking the row opens that work order.
 - **Workflow change** — a change to branches in an approved/in-progress work order's process flow. Clicking the row opens that work order.
-- **Order acceptance** — approval before confirmation ([Order acceptance](/manual/en/operations/sales/order-acceptance/user), SA04)
+- **Order acceptance** — approval before confirmation ([Order acceptance](/manual/en/operations/sales/order-acceptance/user), SO11)
 - **Order acceptance cancellation request** — a request to cancel an already-confirmed order acceptance. Clicking the row opens that order acceptance.
-- **Price list** — only price lists with unit prices not carried over from a price estimate go through approval ([Price list](/manual/en/operations/sales/price-list/user), SA02)
-- **Design request** — [Design request](/manual/en/operations/sales/design-request/user), SA06
-- **Material purchase order** — approval before ordering ([Material purchase order](/manual/en/operations/purchasing/purchase-order/user), PU02)
-- **Purchase request** — [Purchase request](/manual/en/operations/purchasing/purchase-request/user), PU01
-- **Drawing version** — approval before a drawing version is finalized ([Drawing](/manual/en/operations/production/design-file/user), PD06)
+- **Price list** — only price lists with unit prices not carried over from a price estimate go through approval ([Price list](/manual/en/operations/sales/price-list/user), SP21)
+- **Design request** — [Design request](/manual/en/operations/production/design-request/user), WD11
+- **Material purchase order** — approval before ordering ([Material purchase order](/manual/en/operations/purchasing/purchase-order/user), PO11)
+- **Purchase request** — [Purchase request](/manual/en/operations/purchasing/purchase-request/user), PR11
+- **Drawing version** — approval before a drawing version is finalized ([Drawing](/manual/en/operations/production/design-file/user), WD21)
 - **Machining program change** — a request to add or change a machining program on a drawing version. Clicking the row opens that version.
 - **Delivery order** — goes through approval only when shipping more or less than the ordered quantity
 - **Stocktaking**
 - **Invoice** — approval before issuing an invoice that has extra-charge lines
 - **Invoice payment** — approval before marking an invoice as paid
-- **Form request** — responses to request/report [forms](/manual/en/operations/general/forms/user) (CM02)
-- **Internal documents** — requests to publish an [internal document](/manual/en/operations/general/internal-pages/user) (CM03)
+- **Form request** — responses to request/report [forms](/manual/en/operations/general/forms/user) (GF11)
+- **Internal documents** — requests to publish an [internal document](/manual/en/operations/general/internal-pages/user) (GD11)
 
 ### Terms used on this tab
 
-- **Approval group** — the roster of people allowed to approve. Only members can approve or send back. Which group approves at which step is decided in Approval settings (`MS0B`).
+- **Approval group** — the roster of people allowed to approve. Only members can approve or send back. Which group approves at which step is decided in Approval settings (`CA11`).
 - **Delegate** — someone assigned, for a set period, to approve in place of the regular approver while they are away.
-- **Step** — the position in the approval sequence. How many steps a document goes through is decided per document type in Approval settings (`MS0B`), and can vary by the document's content.
+- **Step** — the position in the approval sequence. How many steps a document goes through is decided per document type in Approval settings (`CA11`), and can vary by the document's content.
 - **Send back** — returning a document to its creator when there is a problem.
 
 ### Reading the screen
@@ -128,17 +128,17 @@ Each approval or send-back is recorded below "Progress" as an **approval record*
 
 ## Privileged access
 
-Lists the [privileged access](/manual/en/operations/system/privileged-access/user) (`SY0G`) requests waiting for your decision. **The tab is hidden if you cannot decide any of them.**
+Lists the [privileged access](/manual/en/operations/system/privileged-access/user) (`ZU21`) requests waiting for your decision. **The tab is hidden if you cannot decide any of them.**
 
 A notification also goes out to everyone who can decide the request (bell, email, device push — see [User settings](/manual/en/user-settings)). Notifications get missed, so this screen lets you see **how many are still open** at any time.
 
-You only read them here — **the decision itself is not made on this screen**. "**Decide**" opens the Privileged access (`SY0G`) screen; act on its "**Approve**" tab.
+You only read them here — **the decision itself is not made on this screen**. "**Decide**" opens the Privileged access (`ZU21`) screen; act on its "**Approve**" tab.
 
-Only requests you hold the approval permission for are listed, and **your own requests never appear** (you cannot approve yourself). Decided requests drop off this list and stay readable on the "History" tab of SY0G.
+Only requests you hold the approval permission for are listed, and **your own requests never appear** (you cannot approve yourself). Decided requests drop off this list and stay readable on the "History" tab of ZU21.
 
 ## Unanswered forms / Answered forms
 
-"Unanswered forms" lists [forms](/manual/en/operations/general/forms/user) (`CM02`) shared with you that are currently open and that you have not submitted yet (soonest deadline first).
+"Unanswered forms" lists [forms](/manual/en/operations/general/forms/user) (`GF11`) shared with you that are currently open and that you have not submitted yet (soonest deadline first).
 
 "Answered forms" lists the responses you've submitted, plus any drafts you started. Even for forms that hide the respondent from others, your own response is always visible to you (never to others). If still within the edit window, open it from here to change it.
 
@@ -148,7 +148,7 @@ Lists completion notices addressed to you — not every completed request, only 
 
 ## Document comments
 
-Collects unresolved line comments on [internal documents](/manual/en/operations/general/internal-pages/user) (`CM03`) you created or edited. Comments you left on your own work don't appear here. Think of it as a "review requests" inbox so feedback doesn't get missed.
+Collects unresolved line comments on [internal documents](/manual/en/operations/general/internal-pages/user) (`GD11`) you created or edited. Comments you left on your own work don't appear here. Think of it as a "review requests" inbox so feedback doesn't get missed.
 
 ## FAQ / Troubleshooting
 
@@ -177,7 +177,7 @@ A. The reason field is empty — it's required. Fill it in and click Send back a
 A. Someone else who could approve it likely already handled it. Completed requests disappear from this list automatically; you can still open the document itself from its own app.
 
 **Q. Approvals stall while I'm away.**
-A. You can set a delegate for a fixed period. This is configured in [Approval settings](/manual/en/operations/masters/approval-setting/user) — ask an administrator.
+A. You can set a delegate for a fixed period. This is configured in [Approval settings](/manual/en/operations/configuration/approval-setting/user) — ask an administrator.
 
 **Q. I want to remove tabs I don't use.**
 A. Hide them from "Tabs to show" at the top right. You can bring them back later.

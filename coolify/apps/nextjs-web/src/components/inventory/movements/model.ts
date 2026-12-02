@@ -1,5 +1,5 @@
 /**
- * model.ts — 入出庫伝票 (PD07) view-model types + pure ラベル定義。
+ * model.ts — 入出庫伝票 (IM11) view-model types + pure ラベル定義。
  *
  * Model (app.inventory_movements — uuid PK, 表示番号 MOV-FFFF-NNNNN は DB が
  * 払い出す（doc_number）。明細は app.inventory_transactions の movement_id 逆参照):
@@ -10,7 +10,7 @@
  * ここは pure / client-safe のみ。
  */
 
-/** 一覧 (PD07) の1行。 */
+/** 一覧 (IM11) の1行。 */
 export interface MovementRow {
   /** 伝票の id（`CKK~MOV-2026-00001` — 法人コード付き）。URL id にも使う。 */
   id: string;
@@ -51,7 +51,7 @@ export interface MovementLineRow {
   notes: string | null;
 }
 
-/** 詳細 (PD27) = 一覧行 + 明細。 */
+/** 詳細 (IM13) = 一覧行 + 明細。 */
 export interface MovementDetail extends MovementRow {
   lines: MovementLineRow[];
 }

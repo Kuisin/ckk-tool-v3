@@ -1,6 +1,6 @@
 /**
  * GET /api/pdf/portal-guide?account=<id>|bp=<id>[&download=1]
- *   — 取引先ポータルのご利用案内 PDF（SY0H から発行して手渡す紙）。
+ *   — 取引先ポータルのご利用案内 PDF（XP11 から発行して手渡す紙）。
  *
  * **ご担当者 1 名 = 1 ページ**の束で、1 枚が完結した案内になっている
  * （1 社に窓口が複数あるのは普通なので、切り離してそれぞれに渡せる）。
@@ -147,7 +147,7 @@ export async function GET(request: Request): Promise<Response> {
     };
   });
 
-  // 発行元（自社法人 MS0I）。ご案内はポータルのアカウント宛てで、書類でも
+  // 発行元（自社法人 OC11）。ご案内はポータルのアカウント宛てで、書類でも
   // 拠点でもないので法人を持たない → 既定の法人（マスタの値。コードに直書き
   // しない）。登録番号は載せない（税務書類ではない — テンプレートが出さない）。
   const { issuer, company } = await issuerForCompanyId(null, document.locale);

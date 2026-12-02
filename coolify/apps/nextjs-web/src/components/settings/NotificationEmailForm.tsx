@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * NotificationEmailForm — 通知メールのまとめ方（SY0F）。
+ * NotificationEmailForm — 通知メールのまとめ方（CN11）。
  *
  * 画面に出す軸は 4 つだけ:
  *   まとめるか / どれくらいの間隔で / どれだけ待ってから見逃しとみなすか /
@@ -25,7 +25,7 @@ import { IconInfoCircle } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { updateNotificationEmailSettings } from "@/app/(dashboard)/settings/notification-email/actions";
+import { updateNotificationEmailSettings } from "@/app/(dashboard)/config/notification-email/actions";
 import { EditablePanel } from "@/components/ui/EditablePanel";
 import { FieldValue } from "@/components/ui/FieldValue";
 import { FormActions, FormSection, SummaryGrid } from "@/components/ui/shells";
@@ -236,7 +236,7 @@ function NotificationEmailView({
 }
 
 /**
- * 通知メールのまとめ方（SY0F）。既定は閲覧、編集は「編集」ボタンから
+ * 通知メールのまとめ方（CN11）。既定は閲覧、編集は「編集」ボタンから
  * （design.md §10.10）。
  */
 export function NotificationEmailForm({

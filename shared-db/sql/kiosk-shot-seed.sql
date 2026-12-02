@@ -24,7 +24,7 @@ VALUES
   ('de000000-0000-4000-8000-000000000901'::uuid,
    '{"ja": "1F 加工場 タブレット（撮影用）", "en": "1F Machining Floor Tablet (docs)"}'::jsonb, '加工場入口',
    (SELECT id FROM app.plants WHERE code = 'F01'),
-   -- 既定の作業場所（撮影: SY09 編集モーダル・キオスク実行画面・端末設定画面）
+   -- 既定の作業場所（撮影: KD11 編集モーダル・キオスク実行画面・端末設定画面）
    (SELECT id FROM app.work_locations WHERE code = 'NC-01'), false,
    NULL, NULL, NULL, 'ACTIVE'::app."KIOSK_DEVICE_STATUS", '901234',
    '2026-07-01T09:00:00+09',

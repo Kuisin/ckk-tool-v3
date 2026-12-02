@@ -1,9 +1,9 @@
 ---
 title: "Displays (Devices) — how to use"
-description: "The \"Displays\" tab of Devices (SY09). Decides what each shop-floor TV shows. Registration follows the same three steps as a shared tablet (create, link, activate); changing what is shown and stopping a screen need no visit to the machine."
+description: "The \"Displays\" tab of Devices (KD11). Decides what each shop-floor TV shows. Registration follows the same three steps as a shared tablet (create, link, activate); changing what is shown and stopping a screen need no visit to the machine."
 ---
 
-The **"Displays" tab of Devices (SY09)**. Decides what each shop-floor TV shows.
+The **"Displays" tab of Devices (KD11)**. Decides what each shop-floor TV shows.
 
 It sits alongside shared tablets because both are equipment installed at a site,
 and the registration steps are the same (create, link, activate).
@@ -14,7 +14,7 @@ and the registration steps are the same (create, link, activate).
 > This app requires the **shared-device management** permission. **Linking** and
 > **activating** (privileged operation "register a display") and **unlinking**, **revoking** and
 > **deleting** ("revoke a display") work only for the period another person has approved
-> (Privileged access, SY0G). Creating, changing settings and pausing / resuming need no
+> (Privileged access, ZU21). Creating, changing settings and pausing / resuming need no
 > approval. Every action is recorded in the audit log.
 
 ## What you can do here

@@ -27,7 +27,7 @@ SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'kiosk_location_rete
 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'kiosk_unlock_pin_rotate';
 
 -- メンテナンス退出 PIN（全端末共通）を毎日 4:00 に自動更新。
--- SY09 端末詳細で確認（表示は監査ログ記録）。端末アプリ（v0.5.3+）は
+-- KD11 端末詳細で確認（表示は監査ログ記録）。端末アプリ（v0.5.3+）は
 -- /api/kiosk/unlock-pin から 1 時間ごと + ダイアログ表示時に同期する。
 -- （JST 4:00 = GMT 19:00）
 --

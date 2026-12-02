@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * CustomerProductCodesPanel — 顧客専用の製品コード（MS04「顧客品番」タブ）。
+ * CustomerProductCodesPanel — 顧客専用の製品コード（MP11「顧客品番」タブ）。
  *
  * 相手は自分の品番で注文を出し、自分の品番で納品書・請求書を照合する。ここが
  * 埋まっていると (1) 注文書の AI 突合がその顧客ぶんだけ品番で 1 発で決まり、

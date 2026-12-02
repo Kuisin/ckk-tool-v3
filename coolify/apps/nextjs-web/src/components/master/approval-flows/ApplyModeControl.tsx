@@ -13,7 +13,7 @@ import { Paper, SegmentedControl, Stack, Text, Title } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { setApprovalApplyMode } from "@/app/(dashboard)/master/approval-settings/actions";
+import { setApprovalApplyMode } from "@/app/(dashboard)/config/approval-settings/actions";
 import { useIsMobile } from "@/hooks/useViewport";
 
 export function ApplyModeControl({

@@ -1,5 +1,5 @@
 /**
- * bp-data.ts — server-side fetch/mapping for the 取引先マスタ (MS01).
+ * bp-data.ts — server-side fetch/mapping for the 取引先マスタ (MB11).
  *
  * One bp.business_partners row per 法人（支店は parent_id 参照の子 BP）。
  * 顧客 / 最終需要家 / 仕入先・外注先 は同じ 1 行にロール（bp_role_assignments）
@@ -237,7 +237,7 @@ export interface CustomerAttrs {
   deliveryToleranceOver: number | null;
   varianceApprovalWithin: boolean;
   varianceApprovalOutside: boolean;
-  // ── 会計連携（仕訳 CSV）— 空文字 = 未設定 = SY0J の既定に従う ──────────
+  // ── 会計連携（仕訳 CSV）— 空文字 = 未設定 = XC11 の既定に従う ──────────
   /** 売掛金の勘定科目コード（借方）。 */
   receivableAccountCode: string;
   /** 売掛金の補助科目コード（得意先）。社内の顧客コードとは別の番号体系。 */

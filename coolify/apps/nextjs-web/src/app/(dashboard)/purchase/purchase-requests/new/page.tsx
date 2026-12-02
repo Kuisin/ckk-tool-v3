@@ -5,7 +5,7 @@ import { fetchPlantOptions } from "../data";
 export const dynamic = "force-dynamic";
 
 /**
- * 購買依頼 新規作成 (PU11)。
+ * 購買依頼 新規作成 (PR12)。
  *
  * 保存時に DB が依頼番号（PRQ-FFFF-NNNNN）を
  * 採番して作成する。単価・仕入先は持たない（発注書側で確定）。保存後は詳細へ。

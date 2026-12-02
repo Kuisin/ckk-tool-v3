@@ -14,7 +14,7 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * 素材発注書 編集 (PU22 → edit)。
+ * 素材発注書 編集 (PO13 → edit)。
  *
  * 編集できるのは下書き（DRAFT）のみ — それ以外は詳細へリダイレクト
  * （サーバーアクション側でも同じガードを行う）。明細は保存時に全置換。

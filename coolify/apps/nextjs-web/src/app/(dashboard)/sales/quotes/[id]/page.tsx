@@ -11,7 +11,7 @@ import { isIssued, pdfStorageKey, storedPdfMeta } from "@/lib/document-pdf";
 import { formatDocPageTitle } from "@/lib/page-title";
 import { loadPortalShare } from "@/lib/portal-share";
 import { getServerLocale } from "@/lib/user-preferences";
-import { fetchDesignRequestsForQuote } from "../../design-requests/data";
+import { fetchDesignRequestsForQuote } from "../../../production/design-requests/data";
 import { fetchOrderAcceptancesForQuote } from "../../order-acceptances/data";
 import { fetchEntriesForQuote, fetchQuote } from "../data";
 
@@ -33,7 +33,7 @@ export async function generateMetadata({
   };
 }
 
-/** 見積書 詳細 (SA23). URL id = 法人コード付きの番号（CKK~QOT-2026-00001）。 */
+/** 見積書 詳細 (SQ13). URL id = 法人コード付きの番号（CKK~QOT-2026-00001）。 */
 export default async function SalesQuotesDetailPage({
   params,
   searchParams,

@@ -5,7 +5,7 @@ import { fetchClosings } from "./data";
 
 export const dynamic = "force-dynamic";
 
-/** 締日処理 一覧 (BL02). */
+/** 締日処理 一覧 (BC11). */
 export default async function BillingClosingsPage() {
   const denied = await requireAppRead("billing-closings");
   if (denied) return denied;

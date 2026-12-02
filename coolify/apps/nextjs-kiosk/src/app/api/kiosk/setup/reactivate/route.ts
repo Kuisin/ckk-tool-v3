@@ -4,7 +4,7 @@
  * ■ deviceId だけでは再発行しない（監査 H2）
  * 以前は `{ deviceId }` の POST 1 本で 30 日トークンを発行し、既存のハッシュを
  * 上書きしていた。deviceId は秘密ではない — link-status の応答・localStorage・
- * SY09 の URL・audit_logs に出る — ので、UUID を知る誰でも端末の信頼を作れ、
+ * KD11 の URL・audit_logs に出る — ので、UUID を知る誰でも端末の信頼を作れ、
  * 本物のタブレットは Cookie を失効させられていた。
  *
  * いまは「その端末である証明」を 2 通りのどちらかで要求する:
@@ -17,7 +17,7 @@
  *
  *   B. 端末設定コード（ブラウザ利用 / 鍵未束縛の端末）
  *      POST { deviceId, settingsCode } → kiosk_devices.settings_code と照合。
- *      管理者が SY09 で読んで現場に伝える 6 桁で、/api/kiosk/device-settings/
+ *      管理者が KD11 で読んで現場に伝える 6 桁で、/api/kiosk/device-settings/
  *      verify と同じロック（5 回失敗 → 15 分）。形式不正も 1 失敗と数える。
  *
  * どちらも無ければ 403 PROOF_REQUIRED（画面は設定コードの入力を求める）。

@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 納品書からの一括入荷登録 (PU03 の取込口)。
+ * Server Actions — 納品書からの一括入荷登録 (PO21 の取込口)。
  *
  * 納品書は 1 枚に何行も載るが `material_receipts` は **1 行 = 1 素材**。
  * だから 1 回の登録で N 行を作ることになり、**まとめて 1 トランザクション**で
@@ -143,7 +143,7 @@ export async function createReceiptsFromDelivery(
             itemId,
             supplierBpId: v.supplierBpId,
             // 納品書からの取込は発注明細に紐付けない（どの明細の分納かは
-            // 紙からは決まらない — 発注入荷は PU02 の「入荷完了」が作る）。
+            // 紙からは決まらない — 発注入荷は PO11 の「入荷完了」が作る）。
             purchaseOrderItemId: null,
             plantId: line.plantId ? Number(line.plantId) : null,
             quantity: line.quantity,

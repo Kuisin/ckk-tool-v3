@@ -11,7 +11,7 @@ import android.provider.Settings
  *
  * 目的は「この端末が社給の管理端末か」をサーバーが判定できるようにすること。
  * 判定の根拠になるのは主に isDeviceOwner / isProfileOwner / enrollmentId で、
- * Build 情報とリスクフラグ（test-keys・ADB・エミュレータ）は SY09 の警告表示用。
+ * Build 情報とリスクフラグ（test-keys・ADB・エミュレータ）は KD11 の警告表示用。
  *
  * ■ JSON は **キー順を固定して手で組み立てる**
  * この文字列がそのまま署名対象になるので、JSONObject のイテレーション順に

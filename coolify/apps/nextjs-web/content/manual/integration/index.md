@@ -31,11 +31,11 @@ flowchart TD
 ## いまできること・できないこと
 
 - ✅ 読み取り API（`/api/v1`）と、外向き Webhook。
-- ❌ n8n から業務データを**書き込む**口は、まだ開いていません（業務ルールを API から共通で呼べるよう整理してから開ける予定です）。注文書の PDF を n8n から投入する口は別にあります（[注文書取込](/manual/ja/operations/system/order-intake/user)）。
+- ❌ n8n から業務データを**書き込む**口は、まだ開いていません（業務ルールを API から共通で呼べるよう整理してから開ける予定です）。注文書の PDF を n8n から投入する口は別にあります（[注文書取込](/manual/ja/operations/integrations/order-intake/user)）。
 - ⚠️ この機能は現在 **検証環境（dev）でのみ** 使えます。
 
 ## 始める順番
 
-1. [API クライアント](/manual/ja/operations/system/external-api/user)（`SY0I`）で、n8n 用のクライアントを作り、ロールを付けて、トークンを発行する。
+1. [API クライアント](/manual/ja/operations/integrations/external-api/user)（`XA11`）で、n8n 用のクライアントを作り、ロールを付けて、トークンを発行する。
 2. 同じ画面の「外向き Webhook」に、n8n の Webhook URL を登録する。
 3. [n8n と組む](/manual/ja/integration/n8n) の手順で受け取り側を作る。

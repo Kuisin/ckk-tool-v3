@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { fetchDesignFilesForItem } from "@/app/(dashboard)/production/design-files/data";
-import { fetchDesignRequestsForItem } from "@/app/(dashboard)/sales/design-requests/data";
+import { fetchDesignRequestsForItem } from "@/app/(dashboard)/production/design-requests/data";
 import {
   ProductDetail,
   type ProductDetailData,
@@ -21,7 +21,7 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * 製品 詳細 (MS24).
+ * 製品 詳細 (MP13).
  *
  * URL の id は **items.id**（品目統合 第 3 段）。履歴だけは旧 products.id で
  * 積まれているので、その 1 件のためだけに対応を引く（actions.ts の監査の節）。

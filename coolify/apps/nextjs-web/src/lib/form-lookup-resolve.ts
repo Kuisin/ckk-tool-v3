@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * form-lookup-resolve.ts — フォーム (CM02) の業務データ検索項目（lookup）の値を
+ * form-lookup-resolve.ts — フォーム (GF11) の業務データ検索項目（lookup）の値を
  * **サーバー側でマスタに突き合わせる**。
  *
  * lookup の値は `{ id, label }` で、ラベルは選んだ時点のスナップショット。

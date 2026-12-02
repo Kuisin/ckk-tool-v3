@@ -10,7 +10,7 @@ import { type LocalizedText, localized } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 /**
- * 製品 一覧 (MS04).
+ * 製品 一覧 (MP11).
  *
  * 行の id は **items.id**（品目統合 第 3 段）— 詳細・編集の URL も同じ空間。
  * 材種・直径・全長は設計図の確定済みの版から読む（lib/design-spec.ts

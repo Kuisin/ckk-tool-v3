@@ -1,5 +1,5 @@
 /**
- * data.ts — 手動入出庫 (ST06) 画面が起動時に読む選択肢。
+ * data.ts — 手動入出庫 (IM12) 画面が起動時に読む選択肢。
  *
  * 品目は件数が多い（製品だけで数万件）ため一覧では配らず、
  * `_shared/option-search.ts` の `searchItemOptions`（SearchSelect 経由）で

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ToolTypeEditForm — 工具種ごとの適用基準の編集（SY02 工具種管理のサブページ）.
+ * ToolTypeEditForm — 工具種ごとの適用基準の編集（CP11 工具種管理のサブページ）.
  *
  * 1 つの工具種について、適用する計算基準（component/intermediate のチェック）と
  * 使用する見積単価（final 基準の選択）を設定する。実体は各基準の適用工具種
@@ -40,7 +40,7 @@ import {
   type ToolTypeDef,
 } from "@/lib/trial-pricing-criteria";
 
-const BASE = "/settings/trial-pricing-engine/tool-types";
+const BASE = "/config/trial-pricing-engine/tool-types";
 
 export function ToolTypeEditForm({
   toolType,

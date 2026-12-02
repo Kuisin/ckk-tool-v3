@@ -5,7 +5,7 @@ import { requireAppRead, requireElevation } from "@/lib/authz-page";
 
 export const dynamic = "force-dynamic";
 
-/** 操作履歴 詳細 (SY07) — audit_logs 1 件（関連ページ・ユーザーへのリンク付き）。 */
+/** 操作履歴 詳細 (ZL11) — audit_logs 1 件（関連ページ・ユーザーへのリンク付き）。 */
 export default async function AdminActivityDetailPage({
   params,
 }: {

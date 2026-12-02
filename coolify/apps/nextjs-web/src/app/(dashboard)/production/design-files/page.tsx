@@ -4,7 +4,7 @@ import { fetchDesignFileSeries } from "./data";
 
 export const dynamic = "force-dynamic";
 
-/** 設計図 一覧 (PD06). */
+/** 設計図 一覧 (WD21). */
 export default async function ProductionDesignFilesPage() {
   const denied = await requireAppRead("design-files");
   if (denied) return denied;

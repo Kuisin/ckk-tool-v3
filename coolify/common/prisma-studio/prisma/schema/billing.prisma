@@ -24,7 +24,7 @@ enum ClosingStatus {
 }
 
 /// 締日行の実行区分。SCHEDULED = 締日処理の定期実行（1顧客×1締日=1行、冪等）。
-/// MANUAL = 締日を待たない臨時請求（BL11 手動請求）— 同じ顧客・同じ日に何度でも
+/// MANUAL = 締日を待たない臨時請求（BI12 手動請求）— 同じ顧客・同じ日に何度でも
 /// 起こせるので、SCHEDULED とは別の unique 制約（部分 unique index）に分ける。
 enum ClosingKind {
   SCHEDULED
@@ -164,7 +164,7 @@ model InvoiceItem {
   deliveryNoteSeq        Int?    @map("delivery_note_seq") @ignore
   // 由来の注文明細（1 出荷書が複数明細を束ねるため、単価はこの行から取る）
   orderLineId            String? @map("order_line_id") @db.Uuid
-  /// **手動で足した追加費用**の由来（料金マスタ MS0G）。出荷書由来（送料等）の
+  /// **手動で足した追加費用**の由来（料金項目 MC11）。出荷書由来（送料等）の
   /// 追加料金行にも入るが、それは delivery_order_id が伴う。
   /// deliveryOrderId IS NULL かつ chargeItemId が入っている行だけが
   /// 「発行前承認が要る、人が足した費用」— lib/invoice-charges.ts が唯一の判定元。
@@ -213,7 +213,7 @@ model BillingClosing {
   customerBpId String        @map("customer_bp_id") @db.Uuid
   closingDate  DateTime      @map("closing_date") @db.Date
   /// 実行区分。SCHEDULED = 締日処理（自動 / 手動一括）が作る、顧客×締日で
-  /// 冪等な行。MANUAL = 締日を待たない臨時請求（BL11）— 同じ顧客・同じ日に
+  /// 冪等な行。MANUAL = 締日を待たない臨時請求（BI12）— 同じ顧客・同じ日に
   /// 何度でも作れるので unique の対象から外す（下の部分 unique index）。
   kind         ClosingKind   @default(SCHEDULED)
   status       ClosingStatus @default(PENDING)

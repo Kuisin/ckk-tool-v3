@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * WorkOrderDetail — 指示書 詳細 (PD22) / 承認詳細 (PD23) (design.md §8.2)。
+ * WorkOrderDetail — 指示書 詳細 (WO13) / 承認詳細 (PD23) (design.md §8.2)。
  *
  * 最上部の WorkOrderApprovalCard（いまやること — 権限で色が変わる）+
  * サマリ + ApprovalStatusPanel (§12.4) + 工程ワークフロー表示 (§12.2) +
@@ -132,7 +132,7 @@ export function WorkOrderDetail({
   designPinned?: boolean;
   /** 追加料金（送料など）— **予定**。請求される実体は出荷書側の行。 */
   charges?: ChargeRowView[];
-  /** 料金マスタの選択肢（編集時のみ使う）。 */
+  /** 料金項目の選択肢（編集時のみ使う）。 */
   chargeItems?: ChargeItemChoice[];
   canEditCharges?: boolean;
   /** 承認依頼中の工程フロー変更（承認設定が未設定なら常に null = 即適用）。 */
@@ -947,7 +947,7 @@ export function WorkOrderDetail({
                   <Anchor
                     onClick={() =>
                       router.push(
-                        `/sales/design-requests/${encodeURIComponent(designFile.requestNumber ?? "")}`,
+                        `/production/design-requests/${encodeURIComponent(designFile.requestNumber ?? "")}`,
                       )
                     }
                     size="sm"

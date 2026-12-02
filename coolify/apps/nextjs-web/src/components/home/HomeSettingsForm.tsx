@@ -48,9 +48,9 @@ import { useIsMobile } from "@/hooks/useViewport";
 import {
   type AppEntry,
   appLabel,
-  appList,
   CATEGORY_COLORS,
   categoryLabel,
+  launcherApps,
 } from "@/lib/app-list";
 import {
   type HomeMode,
@@ -158,7 +158,7 @@ function HomeSettingsEditor({
   const [newGroupName, setNewGroupName] = useState("");
 
   // 環境フラグで無効化されたアプリは選択肢に出さない
-  const apps = appList.filter((a) => !hiddenApps.has(a.key));
+  const apps = launcherApps.filter((a) => !hiddenApps.has(a.key));
 
   const toggleStar = (key: string) => {
     setStarred((prev) =>
@@ -413,7 +413,7 @@ function HomeSettingsView({ initial }: { initial: HomeSettings }) {
   const tr = useTranslations();
   const locale = useLocale() as Locale;
   const hiddenApps = useHiddenApps();
-  const apps = appList.filter((a) => !hiddenApps.has(a.key));
+  const apps = launcherApps.filter((a) => !hiddenApps.has(a.key));
   const appByKey = new Map(apps.map((a) => [a.key, a]));
   const starredApps = initial.starred
     .map((k) => appByKey.get(k))

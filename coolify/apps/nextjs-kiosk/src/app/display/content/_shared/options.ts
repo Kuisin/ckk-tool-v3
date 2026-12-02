@@ -32,7 +32,7 @@ export type BoardContext = {
    * つもりの画面に一部しか出ず、しかも理由が画面から読み取れない。
    */
   plantId: number | null;
-  /** 盤面自身の表示言語（SY09 の編集モーダルで設定。未設定 = ja）。 */
+  /** 盤面自身の表示言語（KD11 の編集モーダルで設定。未設定 = ja）。 */
   locale: Locale;
 };
 

@@ -3,7 +3,7 @@ title: "Drawing — user guide"
 screenshots: [design-file-list-01, design-file-detail-01, design-version-programs-01, design-version-series-memo-01, work-order-step-series-memo-01, design-file-new-01]
 description: "Register product drawings as versions and manage them separately per customer."
 ---
-Register product drawings **as versions** and keep them **separate per ordering customer**. The operation code is `PD06`.
+Register product drawings **as versions** and keep them **separate per ordering customer**. The operation code is `WD21`.
 
 > ⚠️ This app is still in trial release. Screens and steps may change.
 
@@ -16,9 +16,9 @@ Register product drawings **as versions** and keep them **separate per ordering 
 - Choose a **Zunou RAPID SXF (.sfc)** file and the title block and dimensions are read to fill in the specification automatically.
 - A version moves **Draft → (approval) → Confirmed**. Until it is confirmed you can correct it as many times as you like.
 - Open a registered version on screen (PDF and images render directly; 3D models such as STL can be rotated).
-- Register a version as the deliverable of a [design request](/manual/en/operations/sales/design-request/user), which is what lets that request be completed.
+- Register a version as the deliverable of a [design request](/manual/en/operations/production/design-request/user), which is what lets that request be completed.
 
-**This is the only app that can register or edit drawings and specifications.** They also appear in the [product master](/manual/en/operations/masters/product/user) and in [design requests](/manual/en/operations/sales/design-request/user), but those are read-only. Without one place to write, version numbering and specifications would drift apart from screen to screen.
+**This is the only app that can register or edit drawings and specifications.** They also appear in the [product master](/manual/en/operations/masters/product/user) and in [design requests](/manual/en/operations/production/design-request/user), but those are read-only. Without one place to write, version numbering and specifications would drift apart from screen to screen.
 
 ## Versions and series (how this app thinks)
 
@@ -45,9 +45,9 @@ A work order picks its drawing in this order: the series whose ordering customer
 | **Sent back** | A version the approver sent back. Correct it and submit it again | Yes |
 | **Confirmed** | A usable version. Work orders and the product master read this version | No |
 
-**Approval is optional.** It only goes through approval when steps are set up for "**Drawing version**" in [Approval settings](/manual/en/operations/masters/approval-setting/user) (MS0B). With no steps, one **Confirm** button confirms it.
+**Approval is optional.** It only goes through approval when steps are set up for "**Drawing version**" in [Approval settings](/manual/en/operations/configuration/approval-setting/user) (CA11). With no steps, one **Confirm** button confirms it.
 
-- If you turn off "**Use approval**" (承認を使う) on the same card in approval settings, the version is confirmed without approval even when steps exist ([Turning approval off for a document type](/manual/en/operations/masters/approval-setting/user#approval-policy)).
+- If you turn off "**Use approval**" (承認を使う) on the same card in approval settings, the version is confirmed without approval even when steps exist ([Turning approval off for a document type](/manual/en/operations/configuration/approval-setting/user#approval-policy)).
 - If "Use approval" is on but there are no steps at all, the version cannot be confirmed. If you see "approval flow is not set up" (承認フローが未設定です), ask an administrator to set up the steps.
 
 As a diagram, the status moves like this:
@@ -116,7 +116,7 @@ Choose a **.sfc file exported from Zunou RAPID in "SXF format"** as the 2D drawi
 
 - **Title block** … the part name, drawing No., tool No., material, surface treatment, flutes, helix angle, marking and drawn date written in the title block
 - **Diameter / length** … among the drawing's dimensions, the thickest φ dimension is read as the diameter and the longest length dimension as the length
-- **Product items** … the items in [Product items](/manual/en/operations/system/product-type/settings) (SY03) whose name matches a word in the title block (e.g. 「図番」 ← drawing No.)
+- **Product items** … the items in [Product items](/manual/en/operations/masters/product-type/settings) (MP31) whose name matches a word in the title block (e.g. 「図番」 ← drawing No.)
 - **Ordering customer** … selected only when the title block's customer name (「お得意先名」) resolves to exactly one ordering customer. Otherwise choose it by hand
 
 **Always check the values read before saving.** Items not written on the drawing are left unchanged. The material type cannot be decided from the drawing's "material" (such as ultra-fine-grain carbide), so choose it by hand.
@@ -155,7 +155,7 @@ The product master, the material candidates on a work order and product search p
 
 ## Registering as a design request deliverable
 
-Selecting **Register as a drawing** on a [design request](/manual/en/operations/sales/design-request/user) detail screen opens the registration form with the **product and ordering customer fixed to that request**. The request decides those two, so they cannot be changed.
+Selecting **Register as a drawing** on a [design request](/manual/en/operations/production/design-request/user) detail screen opens the registration form with the **product and ordering customer fixed to that request**. The request decides those two, so they cannot be changed.
 
 Once a version is registered (even as a draft), **Completed** becomes available on the request screen. **A request cannot be completed without at least one deliverable.** The version itself is confirmed on the Drawing side.
 
@@ -193,7 +193,7 @@ The **Machining programs** panel on the version screen holds the programs made f
 
 - **The program name and at least one step are required.**
 - **One program can cover several steps** (for example roughing and finishing in one program). Steps are picked from the process step master.
-- **A program is assigned to machine models (any number).** Machine models are registered on the **Machine models** tab of [work locations](/manual/en/operations/masters/work-location/user#machine-models), where each machine is given its model. However many machines of the same type you have, one program is enough. Leave it empty for a program that runs on any machine model.
+- **A program is assigned to machine models (any number).** Machine models are registered on the **Machine models** tab of [work locations](/manual/en/operations/organization/work-location/user#machine-models), where each machine is given its model. However many machines of the same type you have, one program is enough. Leave it empty for a program that runs on any machine model.
 - The program number (such as O0001) and the file are both optional. You can record only the number and keep the program on the machine.
 - **Programs can be added and changed even after the drawing is confirmed.** Confirming freezes only the drawing (files and specification).
 
@@ -213,7 +213,7 @@ A program has **versions (v1, v2 …)**. **When a step of a work order is starte
 
 ### Changes go through approval
 
-Adding, editing, creating a new version, deleting and retiring are all **requests**. If the **Machining program change** flow in [approval settings](/manual/en/operations/masters/approval-setting/user) has steps, the request goes for approval and is applied on the final approval. **With no steps, it is applied at the moment it is requested.** It is also applied immediately when "**Use approval**" (承認を使う) is turned off on that card in approval settings (if it is on and there are no steps, you cannot submit the request).
+Adding, editing, creating a new version, deleting and retiring are all **requests**. If the **Machining program change** flow in [approval settings](/manual/en/operations/configuration/approval-setting/user) has steps, the request goes for approval and is applied on the final approval. **With no steps, it is applied at the moment it is requested.** It is also applied immediately when "**Use approval**" (承認を使う) is turned off on that card in approval settings (if it is on and there are no steps, you cannot submit the request).
 
 1. Press **Edit**, **Create new version** or the like on the card (for a new program, **Add program** at the top right).
 2. Enter the content, write what you are changing and why in **Request note**, and press **Submit**.

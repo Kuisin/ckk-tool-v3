@@ -12,7 +12,7 @@ import { readWorkLocationTypes, typeLabelOf } from "@/lib/work-locations";
 
 export const dynamic = "force-dynamic";
 
-/** 工程マスタ 詳細 (MS28). 依存関係タブに使用依存・実行依存の 2 表を表示。 */
+/** 工程マスタ 詳細 (MR13). 依存関係タブに使用依存・実行依存の 2 表を表示。 */
 export default async function MasterProcessStepsDetailPage({
   params,
 }: {

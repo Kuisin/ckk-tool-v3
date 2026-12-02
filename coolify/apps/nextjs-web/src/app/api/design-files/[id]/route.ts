@@ -1,7 +1,7 @@
 /**
  * /api/design-files/[id] — 設計図（版）の配信。
  *
- * 設計図 (PD06) が持つ `design_files` は `file_id → files` を直接指して
+ * 設計図 (WD21) が持つ `design_files` は `file_id → files` を直接指して
  * いて、`document_attachments` の行ではない。そのため `/api/attachments/[id]`
  * では開けず、版一覧はファイル名を並べるだけで**中身を見る手段が無かった**。
  * ここがその手段。

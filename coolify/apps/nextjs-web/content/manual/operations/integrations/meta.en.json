@@ -1,0 +1,10 @@
+{
+  "title": "Integrations",
+  "pages": [
+    "order-intake",
+    "portal",
+    "external-api",
+    "accounting",
+    "ai-provider"
+  ]
+}

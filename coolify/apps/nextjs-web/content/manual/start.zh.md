@@ -26,7 +26,7 @@ screenshots: [login-01, launcher-01, home-01]
 ## 2. 界面说明
 
 - 点击 **左上角 Logo** → 打开应用启动器（应用列表）。
-- **右上角搜索框**（仅电脑） … 输入应用名称或“操作代码”（如 `SA01`）并按回车即可直接跳转。手机等窄屏设备不显示该输入框 — 相同的搜索位于上方的应用列表（启动器）中。
+- **右上角搜索框**（仅电脑） … 输入应用名称或“操作代码”（如 `SP11`）并按回车即可直接跳转。手机等窄屏设备不显示该输入框 — 相同的搜索位于上方的应用列表（启动器）中。
 - **右上角铃铛** … 通知。**头像** … 个人资料、通知设置、主页设置、显示设置、我的权限、退出登录。
 - **主页** … 按类别显示可用应用（在主页设置中选择“自定义（按分组）”后，会改为按自建分组排列）。无权限的应用不会显示；此外，不同环境（正式 / 开发）公开的应用也不同。
 
@@ -38,8 +38,8 @@ screenshots: [login-01, launcher-01, home-01]
 
 每个界面都有 4 位编号。记住后可从右上角搜索框（电脑）或应用列表中的搜索快速跳转。
 
-- `SA01` 价格试算 / `SA02` 价格表 / `SA03` 报价单
-- `MS01` 业务伙伴 / `MS0B` 审批设置
+- `SP11` 价格试算 / `SP21` 价格表 / `SQ11` 报价单
+- `MB11` 业务伙伴 / `CA11` 审批设置
 
 ## 4. 销售流程（先掌握这些）
 
@@ -49,9 +49,9 @@ screenshots: [login-01, launcher-01, home-01]
 想通盘了解从接单到请款的整体流程，请阅读
 [标准流程](/manual/zh/process/default-flow)。
 
-- 计算单价 … [价格试算](/manual/zh/operations/sales/trial-estimate/user)（`SA01`）
-- 确定客户价格 … [价格表](/manual/zh/operations/sales/price-list/user)（`SA02`）
-- 出具报价单 … [报价单](/manual/zh/operations/sales/quote/user)（`SA03`）
+- 计算单价 … [价格试算](/manual/zh/operations/sales/trial-estimate/user)（`SP11`）
+- 确定客户价格 … [价格表](/manual/zh/operations/sales/price-list/user)（`SP21`）
+- 出具报价单 … [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`）
 
 各应用的详细操作与输入栏的含义，请从左侧的 **操作方法** 打开。
 

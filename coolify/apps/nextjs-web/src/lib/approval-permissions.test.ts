@@ -1,5 +1,5 @@
 /**
- * approval-permissions.test.ts — 承認設定 (MS0B) が出す「権限あり / なし」の規則。
+ * approval-permissions.test.ts — 承認設定 (CA11) が出す「権限あり / なし」の規則。
  *
  * 画面の表示がサーバーの門番（lib/authz.ts checkApprovalDocAccess）と食い違うと、
  * 設定画面が嘘をつく（「権限あり」と出ているのに押せない、あるいはその逆）。

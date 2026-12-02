@@ -62,7 +62,7 @@ import {
 import { checkExpressionSyntax } from "@/lib/trial-pricing-engine";
 import type { TrialPricingSettings } from "@/lib/trial-pricing-settings";
 
-// 計算基準（criteria）は SY02 メインのリスト + 個別編集ページから
+// 計算基準（criteria）は CP11 メインのリスト + 個別編集ページから
 // `updateCriteria` で保存する。スカラー設定は下の settingsInput（criteria を
 // 含まない）で保存し、criteria は現状 DB 値を維持する（相互のクロバー防止）。
 function settingsInputSchema(tr: Awaited<ReturnType<typeof getTranslations>>) {
@@ -194,7 +194,7 @@ export async function updateCriteria(
       before: { criteria: before.criteria },
       after: { criteria: parsed.data },
     });
-    revalidatePath("/settings/trial-pricing-engine");
+    revalidatePath("/config/trial-pricing-engine");
     revalidatePath("/sales/trial-estimates");
     return actionOk();
   } catch (e) {
@@ -208,7 +208,7 @@ export async function updateCriteria(
   }
 }
 
-// ── 工具種（SY02 工具種管理） ────────────────────────────────────────────────
+// ── 工具種（CP11 工具種管理） ────────────────────────────────────────────────
 
 function addToolTypeInputSchema(
   tr: Awaited<ReturnType<typeof getTranslations>>,
@@ -243,8 +243,8 @@ async function persistToolTypes(
       before: { toolTypes: before.toolTypes, criteria: before.criteria },
       after: next,
     });
-    revalidatePath("/settings/trial-pricing-engine");
-    revalidatePath("/settings/trial-pricing-engine/tool-types");
+    revalidatePath("/config/trial-pricing-engine");
+    revalidatePath("/config/trial-pricing-engine/tool-types");
     revalidatePath("/sales/trial-estimates");
     return actionOk();
   } catch (e) {
@@ -459,8 +459,8 @@ async function persistLookupTables(
       before: { lookupTables: before.lookupTables },
       after: { lookupTables: next },
     });
-    revalidatePath("/settings/trial-pricing-engine");
-    revalidatePath("/settings/trial-pricing-engine/lookups");
+    revalidatePath("/config/trial-pricing-engine");
+    revalidatePath("/config/trial-pricing-engine/lookups");
     revalidatePath("/sales/trial-estimates");
     return actionOk();
   } catch (e) {
@@ -530,7 +530,7 @@ export async function deleteLookupTable(id: string): Promise<ActionResult> {
   return persistLookupTables(next, before, tr);
 }
 
-// ── 製品種別（SY04） ──────────────────────────────────────────────────────────
+// ── 製品種別（MP34） ──────────────────────────────────────────────────────────
 
 /** 種別 id / 種別内の項目キーの重複を検出。 */
 function validateItemDefs(
@@ -619,7 +619,7 @@ export async function updateProductItemDefs(
       before: { definitions: before },
       after: { definitions: parsed.data },
     });
-    revalidatePath("/settings/product-items");
+    revalidatePath("/master/product-items");
     revalidatePath("/master/products");
     return actionOk();
   } catch (e) {
@@ -660,8 +660,8 @@ export async function updateProductTypes(
       before: { types: before },
       after: { types: parsed.data },
     });
-    revalidatePath("/settings/product-items");
-    revalidatePath("/settings/product-items/types");
+    revalidatePath("/master/product-items");
+    revalidatePath("/master/product-items/types");
     revalidatePath("/master/products");
     return actionOk();
   } catch (e) {
@@ -703,7 +703,7 @@ export async function updateScalePreset(
       before: { rows: before },
       after: { rows: parsed.data },
     });
-    revalidatePath("/settings/trial-pricing-engine");
+    revalidatePath("/config/trial-pricing-engine");
     revalidatePath("/sales/price-lists");
     return actionOk();
   } catch (e) {

@@ -96,7 +96,7 @@ export async function GET(request: Request): Promise<Response> {
   // 宛先メタ: 支店 + ご担当者。
   const metaLines = [pdfAttnLine(lang, invoice.customerBranchName)];
 
-  // 発行元（自社法人 MS0I）— 作成時に焼いたスナップショット。null はこの列が
+  // 発行元（自社法人 OC11）— 作成時に焼いたスナップショット。null はこの列が
   // できる前の請求書で、既定の法人として刷る（従来どおり）。
   const { issuer, company } = await issuerForCompanyId(
     invoice.ownCompanyId,

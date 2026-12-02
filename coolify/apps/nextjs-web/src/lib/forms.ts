@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * forms.ts — フォーム (CM02) の読み取り。書き込みは
+ * forms.ts — フォーム (GF11) の読み取り。書き込みは
  * app/(dashboard)/general/forms/actions.ts が持つ。
  *
  * 可視性の考え方:
@@ -463,7 +463,7 @@ export async function resolveRelatedRecords(
   }
 }
 
-// ─── CM01 未処理一覧 のセクション用 ──────────────────────────────────────────
+// ─── GT11 未処理一覧 のセクション用 ──────────────────────────────────────────
 
 export interface PendingFormRow {
   code: string;

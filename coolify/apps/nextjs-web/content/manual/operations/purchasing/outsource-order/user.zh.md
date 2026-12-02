@@ -3,7 +3,7 @@ title: "外协委托 — 操作手册"
 description: "用一个列表确认委托给外部公司的加工现在在哪里、预计什么时候送回的应用。"
 screenshots: [outsource-order-list-01, outsource-order-list-02, outsource-order-work-order-01, outsource-order-step-01]
 ---
-这是用一个列表确认委托给外部公司的加工的 **外注依頼**（外协委托）应用。操作码是 `PU04`。
+这是用一个列表确认委托给外部公司的加工的 **外注依頼**（外协委托）应用。操作码是 `PS11`。
 
 > ⚠️ 本应用仍在准备中，正式环境上可能还看不到。找不到时请咨询公司内的负责人。
 
@@ -60,7 +60,7 @@ flowchart TD
 
 在上方搜索框输入申请编号、工单编号、产品、工序、外协厂，可以筛选出要找的行。也可以用右侧的「**外注先**」（外协厂）和「**状態**」（状态）筛选。
 
-处理 2 家以上本公司法人单据的人，会在编号旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/masters/own-company/user#company-badge)）。
+处理 2 家以上本公司法人单据的人，会在编号旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/organization/own-company/user#company-badge)）。
 
 ![按状态筛选后的外协委托列表](../../../assets/screenshots/outsource-order-list-02.png)
 

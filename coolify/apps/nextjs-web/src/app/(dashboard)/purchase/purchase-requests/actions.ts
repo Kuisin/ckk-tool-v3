@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 購買依頼 (app.purchase_requests, PU01)。
+ * Server Actions — 購買依頼 (app.purchase_requests, PR11)。
  *
  * - 採番: DB が INSERT 時に払い出す（PRQ-FFFF-NNNNN。自社法人 × 会計年度）。
  *   アプリは番号を渡さず、作った行の doc_ref を読み戻す。
@@ -124,7 +124,7 @@ function toHistoryJson(list: HistoryEntry[]): Record<string, string | null>[] {
 
 /**
  * 素材の単位を素材マスタから引く（id → unit）。依頼の単位は**マスタの単位で
- * 固定**する — 発注書（PU02）はマスタと違う単位を拒むので、依頼で違う単位を
+ * 固定**する — 発注書（PO11）はマスタと違う単位を拒むので、依頼で違う単位を
  * 通すと「発注書へ変換」した発注書が保存できなくなる。
  */
 async function materialUnits(itemIds: number[]): Promise<Map<number, string>> {
@@ -682,7 +682,7 @@ export async function cancelPurchaseRequest(
  * 発注書へ変換 — APPROVED のみ。1 tx で素材発注書（DRAFT）を生成し、
  * 依頼を ORDERED にして purchase_order_id で紐付ける。
  * 仕入先は変換時に指定（依頼は仕入先を持たない）。単価は 0 で複写し、
- * 金額・発注承認は発注書（PU02）側で確定する。
+ * 金額・発注承認は発注書（PO11）側で確定する。
  */
 export async function convertToPurchaseOrder(
   requestNumber: string,

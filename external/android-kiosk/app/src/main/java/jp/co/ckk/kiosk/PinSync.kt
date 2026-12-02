@@ -13,7 +13,7 @@ import org.json.JSONObject
  * PinSync — メンテナンス退出 PIN のサーバー同期。
  *
  * PIN は全端末共通で毎日自動更新される（system_settings kiosk.unlock_pin —
- * SY09 端末詳細で確認可能）。GET /api/kiosk/unlock-pin を端末 Cookie
+ * KD11 端末詳細で確認可能）。GET /api/kiosk/unlock-pin を端末 Cookie
  * （WebView の CookieManager から取得）付きで呼び、SharedPreferences に保存する。
  * 未同期（未リンク端末など）の間は BuildConfig.KIOSK_UNLOCK_PIN が
  * フォールバックとして使われる。

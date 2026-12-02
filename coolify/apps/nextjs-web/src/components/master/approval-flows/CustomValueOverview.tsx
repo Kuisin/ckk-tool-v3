@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * CustomValueOverview — 「独自値の追加承認」の一覧（承認設定 MS0B のタブ）。
+ * CustomValueOverview — 「独自値の追加承認」の一覧（承認設定 CA11 のタブ）。
  *
  * 通常の承認フローとは別建てで、書類に前の書類から引き継いでいない値（独自値）
  * があるときだけ、通常の段の後ろに足す段。1 書類 = 1 枚のカードで、何を独自値と
@@ -22,7 +22,7 @@ import { approvalModeLabel } from "@/lib/enum-labels";
 import type { FlowOverviewStep } from "./ApprovalFlowOverview";
 import { ApproverPermissionBadge } from "./ApproverPermissionBadge";
 
-const BASE_PATH = "/master/approval-settings";
+const BASE_PATH = "/config/approval-settings";
 
 export interface CustomValueOverviewRow {
   targetType: ApprovalTargetType;

@@ -6,7 +6,7 @@
  * `resolveLabel`（lib/enum-labels.ts）は鍵が無いと**生の enum 値で黙って
  * フォールバックする**ので、足し忘れは型でも lint でも止まらず、画面に
  * "MANUAL" のような英大文字がそのまま出るまで誰も気づかない
- * （2026-09 の ST06 手動入出庫がまさにそれだった — 事由 MANUAL を足したのに
+ * （2026-09 の IM12 手動入出庫がまさにそれだった — 事由 MANUAL を足したのに
  * INVENTORY_MOVEMENT_CAUSE_LABEL に鍵が無く、伝票一覧・詳細が全部 "MANUAL"）。
  *
  * 対応は名前で取る: ラベル表 `FOO_BAR_LABEL` ↔ Prisma enum `FooBar`。

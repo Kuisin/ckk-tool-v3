@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DeliveryOrderForm — 出荷書 新規作成 / 編集 (SH01, design.md §8.3).
+ * DeliveryOrderForm — 出荷書 新規作成 / 編集 (DO11, design.md §8.3).
  *
  * 出荷元は**注文請書**で選ぶ — ヘッダの SearchSelect は「追加」用で、選ぶと
  * その注文請書の出荷できる注文明細すべてがグループとして増える。出荷書 ↔
@@ -210,18 +210,18 @@ export function DeliveryOrderForm({
   /** 出荷元拠点 options（サーバーロード）。value = String(内部 id)。 */
   plantOptions: Option[];
   /**
-   * 新規時に `?orderLine=` でプリセレクトする注文明細（未処理出荷書 SH03 の
+   * 新規時に `?orderLine=` でプリセレクトする注文明細（未処理出荷書 DO21 の
    * 「出荷書作成」から来たとき）。ピッカーで選んだのと同じ経路を通す。
    */
   initialOrderLine?: { id: string; label: string } | null;
   /**
    * 新規時に `?acceptance=` でプリセレクトする注文請書番号（ORD-…。
-   * 注文請書詳細 SA24 の「出荷書を作成」から来たとき）。ピッカーで選んだのと
+   * 注文請書詳細 SO13 の「出荷書を作成」から来たとき）。ピッカーで選んだのと
    * 同じ経路で、出荷できる注文明細すべてをグループとして追加する。
    */
   initialAcceptance?: string | null;
   /**
-   * 新規時に `?workOrder=` でプリセレクトする指示書（指示書詳細 PD22 の
+   * 新規時に `?workOrder=` でプリセレクトする指示書（指示書詳細 WO13 の
    * 「次のステップ: 出荷書の作成」から来たとき）。その指示書が充当している
    * 注文明細を追加したあと、**同じ注文請書に他にも出せる明細があれば**
    * 「まとめて出荷しますか」と確認する（勝手にまとめない — 束ねるかどうかは

@@ -1,5 +1,5 @@
 /**
- * kiosk-card-sheet.ts — QR カード印刷シート（SY08）の寸法（mm）。
+ * kiosk-card-sheet.ts — QR カード印刷シート（KC11）の寸法（mm）。
  *
  * ここが原寸印刷の唯一の定義。印刷ページ（HTML）の CSS、Gotenberg へ渡す
  * 用紙サイズ、テンプレート src/pdf-templates/kiosk-cards.html の CSS を
@@ -11,7 +11,7 @@
  *
  * ★ 印刷経路は 2 つあり、原寸の担保の仕方が違う。
  *
- * 1. **ブラウザ印刷（主経路）** — /settings/kiosk-cards/print。CSS の
+ * 1. **ブラウザ印刷（主経路）** — /kiosk/cards/print。CSS の
  *    `@page { size: <length>{2} }` は **絶対ページボックス**で、UA は用紙に
  *    合わせて拡大縮小してはならない（`A4` などのキーワード指定は逆に
  *    "scalable" ＝ 縮小されうる。旧実装はこれで縮んでいた）。

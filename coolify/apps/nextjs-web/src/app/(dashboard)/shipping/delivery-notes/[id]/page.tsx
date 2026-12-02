@@ -30,7 +30,7 @@ export async function generateMetadata({
   };
 }
 
-/** 納品書 詳細 (SH22). URL id = 法人コード + 番号（`CKK~DRN-2026-00001`）。 */
+/** 納品書 詳細 (DN13). URL id = 法人コード + 番号（`CKK~DRN-2026-00001`）。 */
 export default async function ShippingDeliveryNotesDetailPage({
   params,
   searchParams,

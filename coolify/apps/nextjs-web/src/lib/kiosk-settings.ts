@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * kiosk-settings.ts — キオスク設定（SY0A）の型付きアダプタ。
+ * kiosk-settings.ts — キオスク設定（KD14）の型付きアダプタ。
  *
  * app.system_settings の名前空間 `kiosk` に保存する（app-config.ts 経由・
  * スキーマ変更なし）。キオスク側 nextjs-kiosk は同じキーを**読み取り専用**で

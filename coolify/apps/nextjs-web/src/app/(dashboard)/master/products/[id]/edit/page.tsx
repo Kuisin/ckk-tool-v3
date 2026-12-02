@@ -9,7 +9,7 @@ import { loadTaxCategoryOptions } from "@/lib/tax-categories";
 
 export const dynamic = "force-dynamic";
 
-/** 製品 編集 (MS24 edit). URL の id は items.id（品目統合 第 3 段）。 */
+/** 製品 編集 (MP13 edit). URL の id は items.id（品目統合 第 3 段）。 */
 export default async function MasterProductsEditPage({
   params,
 }: {

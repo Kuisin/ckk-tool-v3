@@ -1,7 +1,7 @@
 /**
  * audit-entity-name-core.ts — 履歴の「対象」を、番号ではなく**名前**で見せる。
  *
- * SY07 は「田中 が 製品「42」を更新しました」のように、マスタ系の表では
+ * ZL11 は「田中 が 製品「42」を更新しました」のように、マスタ系の表では
  * 内部 id をそのまま文に出していた — 読む人は id から製品名を思い出せない。
  * ここは「その表に人が読む名前があるか」の登録簿（純粋・DB に触れない）と、
  * 監査ペイロード（before/after）から名前を拾う共通ヘルパーを持つ。実際の
@@ -32,7 +32,7 @@ export const AUDIT_HAS_ENTITY_NAME: Record<string, boolean> = {
   inspection_template_groups: true,
   products: true,
   materials: true,
-  // 再研磨品目 (MS0H) — 実表名。products / materials と同じ app.items。
+  // 再研磨品目 (MP21) — 実表名。products / materials と同じ app.items。
   items: true,
   material_types: true,
   plants: true,

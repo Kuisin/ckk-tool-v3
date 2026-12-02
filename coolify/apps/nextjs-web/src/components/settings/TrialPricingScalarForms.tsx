@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * TrialPricingScalarForms — 価格試算計算（SY02）のスカラー系セクション編集フォーム。
+ * TrialPricingScalarForms — 価格試算設定（CP11）のスカラー系セクション編集フォーム。
  *
  * 材料参照ポリシー / 既定値・係数 / カスタム入力項目 をそれぞれ独立ページで編集。
  * いずれも全設定を読み込み、該当セクションだけ編集して updateTrialPricingSettings
@@ -39,7 +39,7 @@ import {
   type TrialPricingSettings,
 } from "@/lib/trial-pricing-settings";
 
-const BASE = "/settings/trial-pricing-engine";
+const BASE = "/config/trial-pricing-engine";
 
 /** 全設定を保持しつつ、指定セクションだけ編集する共通フック。 */
 function useSectionSettings(initial: TrialPricingSettings) {

@@ -1,5 +1,5 @@
 /**
- * audit-links.ts — 操作履歴 (SY07) から関連ドキュメント/アプリへのリンク解決。
+ * audit-links.ts — 操作履歴 (ZL11) から関連ドキュメント/アプリへのリンク解決。
  * pure / client-safe。
  *
  * audit_logs の recordId は業務識別子（文書番号 QOT-… / 通し番号 / マスタ id）。
@@ -68,7 +68,7 @@ const TABLE_ROUTES: Record<string, TableRoute> = {
   },
   design_requests: {
     appListKey: "design-requests",
-    listPath: "/sales/design-requests",
+    listPath: "/production/design-requests",
     directDetail: true,
   },
   // 生産
@@ -178,7 +178,7 @@ const TABLE_ROUTES: Record<string, TableRoute> = {
     listPath: "/master/materials",
     directDetail: true,
   },
-  // 再研磨品目 (MS0H)。詳細ページを持たない（編集は一覧のモーダル）ので
+  // 再研磨品目 (MP21)。詳細ページを持たない（編集は一覧のモーダル）ので
   // 一覧まで。`items` を書くのはこの画面だけ — 製品・素材は旧名のまま。
   items: {
     appListKey: "master-regrind-items",
@@ -195,23 +195,23 @@ const TABLE_ROUTES: Record<string, TableRoute> = {
   },
   plants: {
     appListKey: "master-plants",
-    listPath: "/master/plants",
+    listPath: "/org/plants",
     directDetail: true,
   },
   own_companies: {
     appListKey: "master-own-companies",
-    listPath: "/master/own-companies",
+    listPath: "/org/own-companies",
     directDetail: true,
   },
   storage_locations: {
     appListKey: "master-plants",
     suffixKey: "suffixStorageLocation",
-    listPath: "/master/plants",
+    listPath: "/org/plants",
   },
   storage_shelves: {
     appListKey: "master-plants",
     suffixKey: "suffixStorageLocation",
-    listPath: "/master/plants",
+    listPath: "/org/plants",
   },
   process_step_catalog: {
     appListKey: "master-process-steps",
@@ -229,25 +229,25 @@ const TABLE_ROUTES: Record<string, TableRoute> = {
   },
   approval_groups: {
     appListKey: "master-approval-groups",
-    listPath: "/master/approval-settings",
+    listPath: "/config/approval-settings",
     directDetail: true,
   },
   approval_flows: {
     appListKey: "master-approval-groups",
-    listPath: "/master/approval-settings",
+    listPath: "/config/approval-settings",
   },
   work_location_groups: {
     appListKey: "master-work-locations",
-    listPath: "/master/work-locations",
+    listPath: "/org/work-locations",
   },
   work_locations: {
     appListKey: "master-work-locations",
-    listPath: "/master/work-locations",
+    listPath: "/org/work-locations",
   },
   // 機種 — 作業場所マスタの「機種」タブ。
   machine_models: {
     appListKey: "master-work-locations",
-    listPath: "/master/work-locations",
+    listPath: "/org/work-locations",
   },
   // システム
   feature_flags: {
@@ -260,21 +260,21 @@ const TABLE_ROUTES: Record<string, TableRoute> = {
   },
   kiosk_cards: {
     appListKey: "kiosk-cards",
-    listPath: "/settings/kiosk-cards",
+    listPath: "/kiosk/cards",
   },
   kiosk_devices: {
     appListKey: "kiosk-devices",
-    listPath: "/settings/kiosk-devices",
+    listPath: "/kiosk/devices",
   },
   kiosk_floor_maps: {
     appListKey: "kiosk-devices",
     suffixKey: "suffixFloorMap",
-    listPath: "/settings/kiosk-devices/map",
+    listPath: "/kiosk/devices/map",
   },
   display_devices: {
     appListKey: "kiosk-devices",
     suffixKey: "suffixDisplay",
-    listPath: "/settings/kiosk-devices",
+    listPath: "/kiosk/devices",
   },
 };
 

@@ -1,5 +1,5 @@
 /**
- * model.ts — 在庫・所要量 (ST03) の view-model types + pure ラベル定義。
+ * model.ts — 在庫・所要量 (IS21) の view-model types + pure ラベル定義。
  *
  * サーバー側 (`../../app/(dashboard)/inventory/requirements/data.ts`) が
  * `lib/stock-requirements-core.ts` の `buildStockRequirementsTimeline()` を

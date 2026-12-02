@@ -1,5 +1,5 @@
 /**
- * data.ts — 出荷書 (SH01) ページのサーバーサイド取得・マッピング。
+ * data.ts — 出荷書 (DO11) ページのサーバーサイド取得・マッピング。
  *
  * 出荷書番号 DOR-FFFF-NNNNN は DB が払い出す（法人 × 会計年度の連番）。行は
  * 参照 doc_ref（`CKK/DOR-…`）で引き、画面の DTO は id（`CKK~DOR-…`）で持つ
@@ -237,7 +237,7 @@ function mapDeliveryOrder(
 /**
  * 一覧 — 新しい採番から順に。
  *
- * `extraWhere` は未処理出荷書 (SH03) の「出荷準備中」タブが未出荷だけを引く
+ * `extraWhere` は未処理出荷書 (DO21) の「出荷準備中」タブが未出荷だけを引く
  * ための追加条件。スコープ条件と AND で合成する。
  */
 export async function fetchDeliveryOrders(
@@ -277,11 +277,11 @@ export async function fetchDeliveryOrder(
 }
 
 /**
- * `?workOrder=` で出荷書フォームを開くときの種（指示書詳細 PD22 の
+ * `?workOrder=` で出荷書フォームを開くときの種（指示書詳細 WO13 の
  * 「次のステップ: 出荷書の作成」から来る）。
  *
  * 出荷書の明細は**注文明細**を単位に組み立てるので（フォームの
- * addSourceGroups と未処理出荷書 SH03 が同じ単位）、指示書はまず自分が
+ * addSourceGroups と未処理出荷書 DO21 が同じ単位）、指示書はまず自分が
  * 割り当てられている注文明細へ変換する。同じ注文請書の**他の**明細は
  * フォーム側が `fetchDeliveryAcceptanceSourceInfo` で引き直して
  * 「まとめて出荷しますか」と聞く — ここでは聞く相手（注文請書）だけを返す。

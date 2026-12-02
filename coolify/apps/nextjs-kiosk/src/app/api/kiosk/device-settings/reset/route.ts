@@ -3,9 +3,9 @@
  *
  * verify 成功時の単回チケット（DEVICE_SETTINGS・2分）を消費して実行する。
  *   mode "local"  — 端末ローカルの信頼のみ破棄（Cookie 削除）。DB のプロファイル
- *                   は LINKED/ACTIVE のまま — 再リンクには SY09 の「リンク解除」
+ *                   は LINKED/ACTIVE のまま — 再リンクには KD11 の「リンク解除」
  *                   が必要（UI 側で警告する）。
- *   mode "unlink" — サーバー側もリンク解除（SY09 unlinkDevice と同セマンティクス:
+ *   mode "unlink" — サーバー側もリンク解除（KD11 unlinkDevice と同セマンティクス:
  *                   PENDING に戻しトークン/鍵/セッションを破棄）。プロファイルは
  *                   オープンに戻り、/setup の新コードで再リンクできる。
  * どちらも実行後は端末を /setup 相当の初期状態にする（クライアントが

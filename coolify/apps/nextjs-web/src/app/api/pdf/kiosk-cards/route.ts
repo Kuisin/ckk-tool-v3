@@ -1,5 +1,5 @@
 /**
- * GET /api/pdf/kiosk-cards?ids=...&download=1 — QR カード印刷シート PDF (SY08)。
+ * GET /api/pdf/kiosk-cards?ids=...&download=1 — QR カード印刷シート PDF (KC11)。
  *
  * ブラウザ印刷（window.print）ではなく Gotenberg で PDF を生成して返す。
  * 用紙は **A4 名刺用紙 10 面**（エーワン等）。カードは日本名刺サイズ

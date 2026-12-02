@@ -3,7 +3,7 @@ title: "表单 — 操作手册"
 description: "自行制作问卷或申请、报告用的表单，并对收集到的回答进行汇总和导出。"
 screenshots: [forms-detail-01, forms-list-01, forms-responses-01]
 ---
-可以自行制作问卷或申请、报告用的表单，并汇总收集到的回答。操作代码为 `CM02`。
+可以自行制作问卷或申请、报告用的表单，并汇总收集到的回答。操作代码为 `GF11`。
 
 > ⚠️ 本应用仍在准备中，正式环境上可能还看不到。找不到时请咨询公司内的负责人。
 
@@ -93,12 +93,12 @@ screenshots: [forms-detail-01, forms-list-01, forms-responses-01]
    - **查看** … 可以查看回答。使用「限定显示的回答」，可以只显示符合条件的回答。
    - **编辑** … 可以修改表单的项目和设置。
    - **管理** … 还可以修改共享设置。
-6. 申请・报告表单中，勾选了「**完成后通知**」的对象，会在申请完成时收到通知。该通知也会出现在对方[未处理列表](/manual/zh/operations/general/my-tasks/user)（CM01）的「已完成的申请」中。
+6. 申请・报告表单中，勾选了「**完成后通知**」的对象，会在申请完成时收到通知。该通知也会出现在对方[未处理列表](/manual/zh/operations/general/my-tasks/user)（GT11）的「已完成的申请」中。
 7. 按「**保存**」。
 
 ## 填写表单（填写者的画面） [#respond]
 
-打开共享 URL，或从[未处理列表](/manual/zh/operations/general/my-tasks/user)（CM01）的「未回答的表单」中打开。
+打开共享 URL，或从[未处理列表](/manual/zh/operations/general/my-tasks/user)（GT11）的「未回答的表单」中打开。
 
 1. 回答问题。
 2. 中途停止时按「**保存草稿**」。之后可以接着填写草稿。

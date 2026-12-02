@@ -2,7 +2,7 @@
 title: "Movement Type — User Manual"
 description: "The master data for the \"kind of move\" chosen in Manual Stock Movement. Only the kinds registered here appear as choices there."
 ---
-The master data for the **"kind of move"** chosen in [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (ST06). The operation code is `ST09`.
+The master data for the **"kind of move"** chosen in [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (IM12). The operation code is `IM21`.
 
 > ⚠️ This app is currently available **only in the test environment**. The screens and the steps may change before it becomes available for real work.
 
@@ -14,7 +14,7 @@ The master data for the **"kind of move"** chosen in [Manual Stock Movement](/ma
 - Decide, per type, its direction (in / out / transfer) and whether a source and/or a destination is required.
 - Deactivate a type no longer used (it cannot be deleted — see "Why it cannot be deleted" below).
 
-What you register here becomes, directly, the choices for "movement type" in [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (ST06). A change here is reflected there immediately.
+What you register here becomes, directly, the choices for "movement type" in [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (IM12). A change here is reflected there immediately.
 
 ## Terms used on this page
 

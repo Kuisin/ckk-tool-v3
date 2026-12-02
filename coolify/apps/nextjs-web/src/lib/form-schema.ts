@@ -1,11 +1,11 @@
 /**
- * form-schema.ts — フォーム (CM02) の項目定義・検証・受付判定。
+ * form-schema.ts — フォーム (GF11) の項目定義・検証・受付判定。
  *
  * client-safe（`server-only` 無し）: ビルダー / 回答フォーム / Server Action の
  * すべてがここを使う。**検証は必ずこの 1 本を通す** — クライアント側の入力チェックと
  * サーバ側の受理判定が別実装だと、片方だけ直したときに静かに食い違う。
  *
- * 設計は lib/product-types.ts（SY03 製品項目）を手本にしつつ、選択肢ラベルは
+ * 設計は lib/product-types.ts（MP31 製品項目）を手本にしつつ、選択肢ラベルは
  * inspection-core.ts に合わせて {ja,en} にしてある（product-types は string で、
  * リポジトリ内で唯一 i18n から外れている）。
  *
@@ -90,7 +90,7 @@ export function isNestableFieldType(type: FormFieldType): boolean {
 }
 
 /**
- * 一覧の見出し（CM02 の回答一覧・CM01 の回答行）に使えない型。値が複雑すぎて
+ * 一覧の見出し（GF11 の回答一覧・GT11 の回答行）に使えない型。値が複雑すぎて
  * 一行の文字列にならない、または値そのものを持たない型を外す。
  */
 const NOT_TITLEABLE: ReadonlySet<FormFieldType> = new Set([
@@ -194,11 +194,11 @@ export function lookupHref(source: LookupSource, id: string): string | null {
     case "process_step":
       return `/master/process-steps/${enc}`;
     case "plant":
-      return `/master/plants/${enc}`;
+      return `/org/plants/${enc}`;
     case "storage_location":
-      return `/master/storage-locations`;
+      return `/org/storage-locations`;
     case "work_location":
-      return `/master/work-locations`;
+      return `/org/work-locations`;
     default:
       return null;
   }
@@ -260,7 +260,7 @@ export interface FormFieldDef {
   related?: RelatedConfig;
   order: number;
   /**
-   * 一覧（CM02 の回答一覧・CM01 の回答行）の見出しに使う項目か。
+   * 一覧（GF11 の回答一覧・GT11 の回答行）の見出しに使う項目か。
    * フォームにつき最大 1 つ（`formFieldsSchema` の superRefine が強制する）。
    * サブテーブルの列には意味を持たせない — ビルダーはトップレベルの項目にしか
    * 見せない。
@@ -833,7 +833,7 @@ export function shouldAutoRequestApproval(
 
 /**
  * その回答は「完了した申請・報告」か。完了通知（lib/form-completion.ts）と
- * CM01「完了した申請」の唯一の判定元。
+ * GT11「完了した申請」の唯一の判定元。
  *
  * 完了の意味はフォームの設定で変わる:
  *   - 承認フローを使う   … 全段の承認が下りた（APPROVED）

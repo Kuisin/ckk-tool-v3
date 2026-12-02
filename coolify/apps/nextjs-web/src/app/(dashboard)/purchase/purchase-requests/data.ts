@@ -1,5 +1,5 @@
 /**
- * data.ts — 購買依頼 (PU01) のサーバーサイド取得・マッピング。
+ * data.ts — 購買依頼 (PR11) のサーバーサイド取得・マッピング。
  *
  * URL id = 法人コード付きの依頼番号（`CKK~PRQ-2026-00001`）。DTO の
  * requestNumber もこの id の姿で持つ（表示は docNo / <DocNumber> で番号だけ）。
@@ -48,7 +48,7 @@ function purchaseRequestScope(
   }) as Prisma.PurchaseRequestWhereInput;
 }
 
-/** 一覧 (PU01) — 新しい依頼番号から順に。 */
+/** 一覧 (PR11) — 新しい依頼番号から順に。 */
 export async function fetchPurchaseRequests(): Promise<PurchaseRequestRow[]> {
   const tr = await getTranslations();
   const authz = await checkPermission("purchase_order", "READ");
@@ -83,7 +83,7 @@ export async function fetchPurchaseRequests(): Promise<PurchaseRequestRow[]> {
   });
 }
 
-/** 詳細 (PU21) view model。id = `CKK~PRQ-…`（法人コード付き）。未存在は null。 */
+/** 詳細 (PR13) view model。id = `CKK~PRQ-…`（法人コード付き）。未存在は null。 */
 export async function fetchPurchaseRequest(
   requestNumber: string,
 ): Promise<PurchaseRequestView | null> {

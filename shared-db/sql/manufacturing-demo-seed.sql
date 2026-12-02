@@ -3,7 +3,7 @@
 -- 承認グループを作成してシステムユーザーをメンバーに登録し、4 書類ぶんの
 -- 承認フロー（どの段でどのグループを使うか）を投入する。認証未実装の間は
 -- 操作 actor が常にシステムユーザーのため、これで承認ボタンが押せるようになる。
--- 本番のグループ・フローは /master/approval-settings から設定する。
+-- 本番のグループ・フローは /config/approval-settings から設定する。
 --
 -- 冪等: name の ja で存在確認。適用: gunzip 不要 — psql にそのまま流す。
 --   cd shared-db && pnpm remote sh -c 'psql "$DATABASE_URL" -f sql/manufacturing-demo-seed.sql'

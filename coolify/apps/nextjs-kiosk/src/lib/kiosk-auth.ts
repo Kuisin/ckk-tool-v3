@@ -56,7 +56,7 @@ export type DeviceAuth = {
   name: string | null;
   plantId: number | null;
   status: "PENDING" | "ACTIVE" | "DISABLED" | "REVOKED";
-  /** ログイン前画面の表示言語（SY09 で設定。未設定は "ja"）。 */
+  /** ログイン前画面の表示言語（KD11 で設定。未設定は "ja"）。 */
   locale: Locale;
   /**
    * このリクエストが有効なアテステーション Cookie を持っていたか。
@@ -130,7 +130,7 @@ export async function getDevice(
   const attested = Boolean(
     secret &&
       attestCookie &&
-      // fingerprint を MAC に含めるので、SY09 の鍵リセットで古い Cookie は落ちる
+      // fingerprint を MAC に含めるので、KD11 の鍵リセットで古い Cookie は落ちる
       verifyAttestCookie(secret, attestCookie, device.id, device.fingerprint),
   );
   if (!opts.skipAttest && attestationRequired() && !attested) {
@@ -140,7 +140,7 @@ export async function getDevice(
     ok: true,
     device: {
       id: device.id,
-      // 端末名は多言語 JSON。表示は SY09 で設定した端末言語（locale）に従う。
+      // 端末名は多言語 JSON。表示は KD11 で設定した端末言語（locale）に従う。
       name: deviceName(device.name, locale),
       plantId: device.plantId,
       status: device.status,
@@ -165,7 +165,7 @@ export type DeviceSettingsInfo = {
   defaultWorkLocationId: number | null;
   /** 作業場所の制限トグル（ON = 許可外の工程を開始できない）。 */
   enforceWorkLocation: boolean;
-  /** ログイン前画面の表示言語（SY09 で設定。未設定は "ja"）。 */
+  /** ログイン前画面の表示言語（KD11 で設定。未設定は "ja"）。 */
   locale: Locale;
 };
 
@@ -330,7 +330,7 @@ export async function getSession(): Promise<KioskUser | null> {
 
   const now = new Date();
   // カードが ASSIGNED でなくなっていたら（停止・取り消し・割当解除）セッションも
-  // 終わり。管理側（SY08）はセッションを失効させるが、それを忘れた経路が
+  // 終わり。管理側（KC11）はセッションを失効させるが、それを忘れた経路が
   // あってもここで止まる — セッションの根拠はカードなので、根拠が消えたら
   // 8h の期限まで生き残らせない。
   const alive =

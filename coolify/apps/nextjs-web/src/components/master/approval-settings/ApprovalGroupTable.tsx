@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ApprovalGroupTable.tsx — 承認グループ 一覧 (MS0B, design.md §8.1 / §14).
+ * ApprovalGroupTable.tsx — 承認グループ 一覧 (CA11, design.md §8.1 / §14).
  *
  * 列: 名称 / 種別 / メンバー数 / 状態。種別 + 状態フィルタ、
  * 一括有効化・無効化・削除。
@@ -23,7 +23,7 @@ import { useState, useTransition } from "react";
 import {
   deleteApprovalGroups,
   setApprovalGroupsActive,
-} from "@/app/(dashboard)/master/approval-settings/actions";
+} from "@/app/(dashboard)/config/approval-settings/actions";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import { type Column, DataTable } from "@/components/ui/DataTable";
 import { openConfirm } from "@/components/ui/modals";
@@ -37,7 +37,7 @@ import {
   ToggleApprovalGroupActiveModal,
 } from "./ApprovalGroupModals";
 
-const BASE_PATH = "/master/approval-settings";
+const BASE_PATH = "/config/approval-settings";
 
 /** 種別バッジ（FIRST=blue / SECOND=violet / WORKFLOW_CHANGE=orange）。 */
 export interface ApprovalGroupRow {

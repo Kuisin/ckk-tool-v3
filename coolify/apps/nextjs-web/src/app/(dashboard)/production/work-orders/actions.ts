@@ -1075,7 +1075,7 @@ export async function createWorkOrder(
       },
     });
     revalidate(workOrderNumber);
-    // 製品マスタ (MS04) の URL は items.id（品目統合 第 3 段）。
+    // 製品マスタ (MP11) の URL は items.id（品目統合 第 3 段）。
     if (v.route != null) {
       revalidatePath(`/master/products/${itemId}`);
     }
@@ -1313,7 +1313,7 @@ export async function updateWorkOrder(
     });
     const docNumber = formatDocNumber("WOR", prior);
     revalidate(workOrderNumber);
-    // 製品マスタ (MS04) の URL は items.id（品目統合 第 3 段）。
+    // 製品マスタ (MP11) の URL は items.id（品目統合 第 3 段）。
     if (v.route != null) {
       revalidatePath(`/master/products/${itemId}`);
     }
@@ -1854,7 +1854,7 @@ export async function cancelWorkOrder(
   }
 }
 
-// ── 承認フロー（段数は承認設定 MS0B が決める — lib/approvals） ──────────────
+// ── 承認フロー（段数は承認設定 CA11 が決める — lib/approvals） ──────────────
 
 /**
  * 最終承認の副作用 — 指示書を APPROVED にし、割当明細のロックを外して
@@ -2222,7 +2222,7 @@ export async function requestApproval(
 /**
  * 承認 — 現在の段に承認を 1 件記録する。
  *
- * 段数は承認設定（MS0B）で決まるので、この関数は「何段目か」を知らない。
+ * 段数は承認設定（CA11）で決まるので、この関数は「何段目か」を知らない。
  * 段が閉じてまだ後続があれば次段の依頼はエンジンが同一トランザクションで
  * 作るので、ここは指示書側の副作用（最終承認のときだけ）を足すだけ。
  *
@@ -2709,7 +2709,7 @@ export async function copyRouteToCustomer(input: {
         version: 1,
       },
     });
-    // 製品マスタ (MS04) の URL は items.id（品目統合 第 3 段）。
+    // 製品マスタ (MP11) の URL は items.id（品目統合 第 3 段）。
     if (route?.itemId != null) {
       revalidatePath(`/master/products/${route.itemId}`);
     }
@@ -2769,7 +2769,7 @@ export async function getLineAllocStatus(
 // ── 工程フロー変更の承認 ─────────────────────────────────────────────────────
 //
 // 対象は指示書ではなく「保留中の変更」（work_order_flow_changes の id）。
-// 段数・承認者は承認設定（MS0B）の「工程フロー変更」フローが決めるので、
+// 段数・承認者は承認設定（CA11）の「工程フロー変更」フローが決めるので、
 // ここは最終承認のときに実際の適用を呼ぶだけ。差し戻しは適用せずに閉じる。
 
 /** 工程フロー変更を承認する。最終承認なら、その場で工程へ適用する。 */
@@ -2939,7 +2939,7 @@ export async function rejectFlowChange(
 // ── 打ち切り（進行中の指示書を止め、品を仕掛品として在庫へ戻す） ──────────
 //
 // 対象は指示書ではなく「申請」（work_order_aborts の id）。段数・承認者は
-// 承認設定（MS0B）の「指示書の打ち切り」フローが決め、段が無ければ申請と
+// 承認設定（CA11）の「指示書の打ち切り」フローが決め、段が無ければ申請と
 // 同時に適用する（lib/work-order-aborts.ts）。理由は常に必須。
 
 const abortInputSchema = z.object({

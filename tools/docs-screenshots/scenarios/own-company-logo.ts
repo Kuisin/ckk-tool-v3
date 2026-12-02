@@ -1,5 +1,5 @@
 /**
- * 自社法人のロゴ（MS0I）— PDF の見出しに、その書類の法人のロゴが刷られる。
+ * 自社法人のロゴ（OC11）— PDF の見出しに、その書類の法人のロゴが刷られる。
  *
  *   - ロゴの無い既定の法人（CKK）は従来どおり同梱の logo.svg
  *   - ロゴの無い他の法人（TSP）は**何も刷らない**（CKK のマークを刷らない）
@@ -77,10 +77,10 @@ function idFromUrl(s: Scn): string {
   return decodeURIComponent(new URL(s.page.url()).pathname.split("/").pop() ?? "");
 }
 
-/** 法人の詳細画面（MS2I）を開く。 */
+/** 法人の詳細画面（OC13）を開く。 */
 async function openCompany(s: Scn, code: string): Promise<void> {
   const id = s.sql(`select id from app.own_companies where code = '${code}'`);
-  await s.goto(`/master/own-companies/${id}`);
+  await s.goto(`/org/own-companies/${id}`);
   await s.see("書類の発行元");
 }
 
@@ -163,10 +163,10 @@ export const ownCompanyLogo: Scenario = {
       },
     },
     {
-      caption: "TSP にロゴを上げる（MS0I）— 発行元の見本がそのロゴになり、TSP の見積書 PDF にだけ刷られる",
+      caption: "TSP にロゴを上げる（OC11）— 発行元の見本がそのロゴになり、TSP の見積書 PDF にだけ刷られる",
       run: async (s) => {
         const p = s.page;
-        await s.switchUser("admin", "/master/own-companies");
+        await s.switchUser("admin", "/org/own-companies");
         await openCompany(s, "TSP");
         await s.click(p.getByRole("tab", { name: "ロゴ" }));
         await p.locator('input[type="file"][aria-label="ロゴをアップロード"]').setInputFiles({

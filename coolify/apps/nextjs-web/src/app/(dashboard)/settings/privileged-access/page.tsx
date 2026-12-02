@@ -13,7 +13,7 @@ import { USER_ADMIN_CODE } from "@/lib/user-change-requests";
 export const dynamic = "force-dynamic";
 
 /**
- * 特権アクセス（SY0G）— 申請と決裁の 1 画面。
+ * 特権アクセス（ZU21）— 申請と決裁の 1 画面。
  *
  * requiredPermission は null（誰でも開ける）。中身は「自分が申請できるもの」と
  * 「自分が決裁できるもの」だけなので、権限の無い人には空の画面が出る。

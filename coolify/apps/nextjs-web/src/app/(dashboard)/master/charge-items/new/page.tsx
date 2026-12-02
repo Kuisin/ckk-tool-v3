@@ -5,7 +5,7 @@ import { getServerLocale } from "@/lib/user-preferences";
 
 export const dynamic = "force-dynamic";
 
-/** 料金マスタ 新規作成 (MS1G). */
+/** 料金項目 新規作成 (MC12). */
 export default async function MasterChargeItemsNewPage() {
   const denied = await requireAppRead("master-charge-items");
   if (denied) return denied;

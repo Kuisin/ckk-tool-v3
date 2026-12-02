@@ -37,7 +37,7 @@ END;
 $$;
 
 COMMENT ON FUNCTION app.restore_expired_user_suspensions() IS
-  '一時停止の期限が来たユーザーを有効へ戻す（SY01 の一時停止用・毎分実行）';
+  '一時停止の期限が来たユーザーを有効へ戻す（ZU11 の一時停止用・毎分実行）';
 
 -- 既存ジョブがあれば作り直す（冪等）。
 SELECT cron.unschedule(jobid)

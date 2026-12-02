@@ -1,5 +1,5 @@
 /**
- * bp-paths.ts — 取引先マスタ (MS01) のパス定数。
+ * bp-paths.ts — 取引先マスタ (MB11) のパス定数。
  *
  * クライアント（一覧・フォーム・詳細）とサーバー（Server Actions の
  * revalidatePath）の両方が使うので、Prisma を引き込む bp-schema.ts とは分けて

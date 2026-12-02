@@ -2,7 +2,7 @@
  * POST /api/kiosk/setup/begin — 端末リンクの開始（タブレット側でコード発行）。
  *
  * リンクリクエスト（kiosk_link_requests: 12桁コード・10分期限）を作成し、
- * /setup 画面が QR + テキストで表示する。管理者は SY09 でこのコードを
+ * /setup 画面が QR + テキストで表示する。管理者は KD11 でこのコードを
  * 入力/スキャンし、**オープン（PENDING）なプロファイルにのみ**リンクできる。
  * 成立はタブレットが /api/kiosk/setup/link-status でポーリング検知する。
  */

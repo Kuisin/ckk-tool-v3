@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LocationModal — 保管場所の新規作成 / 編集モーダル (MS0E)。
+ * LocationModal — 保管場所の新規作成 / 編集モーダル (OL21)。
  *
  * 新規作成は拠点の事前選択に依存しない（全拠点横断一覧からも作成できる）—
  * モーダル内で 拠点（必須）と フロア（任意 — 選んだ拠点のフロアマップ）を
@@ -28,7 +28,7 @@ import {
   createStorageLocation,
   type StorageLocationInput,
   updateStorageLocation,
-} from "@/app/(dashboard)/master/storage-locations/actions";
+} from "@/app/(dashboard)/org/storage-locations/actions";
 import { CancelButton, SaveButton } from "@/components/ui/buttons";
 import { HelpLabel } from "@/components/ui/HelpLabel";
 import { LocalizedTextInput } from "@/components/ui/shells";

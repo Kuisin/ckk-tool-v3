@@ -16,7 +16,7 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * 見積書 編集 (SA23 → edit).
+ * 見積書 編集 (SQ13 → edit).
  *
  * 編集できるのは下書き（DRAFT）のみ — それ以外は詳細へリダイレクト
  * （サーバーアクション側でも同じガードを行う）。直したくなったら複製する。

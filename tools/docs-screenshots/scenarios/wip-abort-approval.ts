@@ -1,7 +1,7 @@
 /**
  * 指示書の打ち切り（仕掛品の再設計 PR 6 — #987）— 承認設定に段があるとき。
  *
- *   1. 管理者が承認設定（MS0B）で「指示書の打ち切り」に 1 段を足す（画面から）
+ *   1. 管理者が承認設定（CA11）で「指示書の打ち切り」に 1 段を足す（画面から）
  *   2. 担当者が進行中の指示書 #9001 の打ち切りを申請する → 保留される
  *      （指示書は進行中のまま・在庫は動かない・同じ指示書に 2 本目は出せない）
  *   3. 承認者が承認する → その場で適用され、品が仕掛品として在庫へ戻る
@@ -34,12 +34,12 @@ export const wipAbortApproval: Scenario = {
   fixtures: ["scenarios/fixtures/wip-work-order-9001.sql"],
   steps: [
     {
-      caption: "管理者が承認設定（MS0B）を開く —「指示書の打ち切り」は書類種別の 1 つで、はじめは承認なし",
+      caption: "管理者が承認設定（CA11）を開く —「指示書の打ち切り」は書類種別の 1 つで、はじめは承認なし",
       run: async (s) => {
         const p = s.page;
-        await s.goto("/master/approval-settings");
+        await s.goto("/config/approval-settings");
         await s.see("指示書の打ち切り");
-        const link = p.locator('a[href="/master/approval-settings/flows/work_order_aborts"]').first();
+        const link = p.locator('a[href="/config/approval-settings/flows/work_order_aborts"]').first();
         s.check("「指示書の打ち切り」の行に設定への入口がある", (await link.count()) === 1);
         s.check("はじめは段が無い（承認なし = 申請と同時に適用）", s.sql("select count(*) from app.approval_flow_steps where target_type = 'work_order_aborts'") === "0");
         await link.scrollIntoViewIfNeeded();
@@ -62,7 +62,7 @@ export const wipAbortApproval: Scenario = {
              from app.approval_flow_steps f join app.approval_groups g on g.id = f.group_id where f.target_type = 'work_order_aborts'`,
         );
         s.check("台帳: 指示書の打ち切りに 1 段（第一承認グループ・いずれか 1 名）が入る", flow === "1:第一承認グループ（デモ）:ANY", flow);
-        const card = p.locator('a[href="/master/approval-settings/flows/work_order_aborts"]').first();
+        const card = p.locator('a[href="/config/approval-settings/flows/work_order_aborts"]').first();
         await card.scrollIntoViewIfNeeded();
         const main = (await p.locator("main").innerText()).replace(/\s+/g, " ");
         const section = main.slice(main.lastIndexOf("指示書の打ち切り"));
@@ -117,7 +117,7 @@ export const wipAbortApproval: Scenario = {
         await s.click(p.getByRole("tab", { name: /承認依頼中/ }));
         await p.waitForTimeout(600);
         const tasks = (await p.getByRole("tabpanel").innerText()).replace(/\s+/g, " ");
-        s.check("未処理一覧（CM01）の「承認依頼中」に指示書の打ち切りの承認依頼が載る", tasks.includes("打ち切り"), tasks.slice(0, 700));
+        s.check("未処理一覧（GT11）の「承認依頼中」に指示書の打ち切りの承認依頼が載る", tasks.includes("打ち切り"), tasks.slice(0, 700));
         await s.shot("承認者の未処理一覧");
         await s.goto(`/production/work-orders/${WO}`);
         await s.see("打ち切りの承認");

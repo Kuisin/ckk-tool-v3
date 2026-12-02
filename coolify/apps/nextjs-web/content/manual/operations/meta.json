@@ -9,7 +9,10 @@
     "shipping",
     "billing",
     "masters",
-    "system",
-    "kiosk"
+    "organization",
+    "configuration",
+    "integrations",
+    "kiosk",
+    "system"
   ]
 }

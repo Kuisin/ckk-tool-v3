@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 在庫管理 (PD04) の在庫移動。
+ * Server Actions — 在庫台帳 (IS11) の在庫移動。
  *
  * 在庫移動 = 同一品目の在庫を 拠点 × 保管場所 × 棚 の別バケットへ動かす。
  * 記録は inventory_transactions の OUT / IN ペア（referenceType

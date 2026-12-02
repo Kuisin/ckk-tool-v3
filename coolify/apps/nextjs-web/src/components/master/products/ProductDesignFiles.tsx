@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * ProductDesignFiles — 製品の設計図 (MS24 関連タブ)。**読み取り専用**。
+ * ProductDesignFiles — 製品の設計図 (MP13 関連タブ)。**読み取り専用**。
  *
  * 版は **(製品 × 受注元)** ごとの系列で育つので、系列ごとに見出しを付けて
  * 分ける。汎用（受注元なし）が先頭で、以降は版数の多い順。系列を混ぜて
  * 1 本の表にすると「どの顧客の v3 なのか」が読めなくなる。
  *
- * **ここからは変更できない。** 版の登録・メモ編集・削除は 設計図 (PD06) が
+ * **ここからは変更できない。** 版の登録・メモ編集・削除は 設計図 (WD21) が
  * 持つ。以前はここと設計依頼の完了の 2 箇所に書き込み口があり、採番と
  * is_latest の付け替えを二重に持つことになっていた。見るための場所は
  * 増えてよいが、書く場所は 1 つにする。
@@ -26,7 +26,7 @@ export function ProductDesignFiles({
   itemId,
   files,
 }: {
-  /** 対象製品の品目 id（items.id — 設計図 PD26 の URL id と同じ空間）。 */
+  /** 対象製品の品目 id（items.id — 設計図 WD23 の URL id と同じ空間）。 */
   itemId: number;
   files: ProductDesignFile[];
 }) {
@@ -54,7 +54,7 @@ export function ProductDesignFiles({
       ) : (
         series.map((g) => {
           // 系列の中で「いま見せたい 1 枚」。規則は design-files-core が持つ
-          // ので、設計依頼 (SA26) や設計図 (PD26) のサムネイルと必ず同じ
+          // ので、設計依頼 (WD13) や設計図 (WD23) のサムネイルと必ず同じ
           // 1 枚を指す。
           const thumb = pickThumbFile(g.files);
           return (

@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * RequirementsView — 在庫・所要量 (ST03)。
+ * RequirementsView — 在庫・所要量 (IS21)。
  *
  * 品目 1 つ × 拠点 1 つを選ぶと、過去の実績（inventory_transactions）と
  * 未来の供給・需要（発注残 / 指示書予定・受注残 / 引当予約）を 1 本の時系列に
- * 積んだ表を出す。ST02 在庫一覧（場所から見る）とは向きが逆で、入口も別。
+ * 積んだ表を出す。IS14 保管場所別在庫（場所から見る）とは向きが逆で、入口も別。
  *
  * 品目・拠点はどちらも URL の写し（`useUrlSelectState(..., "server")`）—
  * 選び直すたびにサーバー往復して `fetchStockRequirements` を呼び直す

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DeliveryOrderDetail — 出荷書 詳細 (SH21, design.md §8.2).
+ * DeliveryOrderDetail — 出荷書 詳細 (DO13, design.md §8.2).
  *
  * SummaryGrid（番号 / 注文明細番号 link / 顧客 / 種別 / 出荷元拠点 / 出荷日 …）+
  * 明細テーブル（製品 / ロット / 数量 / 備考）+
@@ -335,7 +335,7 @@ export function DeliveryOrderDetail({
   approvalTrail: ApprovalTrailEntry[];
   /** 追加料金（送料など）— **請求される実体**。締日処理が請求明細へ写す。 */
   charges?: ChargeRowView[];
-  /** 料金マスタの選択肢（編集時のみ使う）。 */
+  /** 料金項目の選択肢（編集時のみ使う）。 */
   chargeItems?: ChargeItemChoice[];
   canEditCharges?: boolean;
 }) {

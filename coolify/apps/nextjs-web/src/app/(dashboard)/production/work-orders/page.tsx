@@ -4,7 +4,7 @@ import { fetchWorkOrders } from "./data";
 
 export const dynamic = "force-dynamic";
 
-/** 指示書 一覧 (PD02). */
+/** 指示書 一覧 (WO11). */
 export default async function ProductionWorkOrdersPage() {
   const denied = await requireAppRead("work-orders");
   if (denied) return denied;

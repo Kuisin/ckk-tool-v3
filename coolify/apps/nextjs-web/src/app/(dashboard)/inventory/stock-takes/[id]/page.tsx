@@ -28,7 +28,7 @@ export async function generateMetadata({
   };
 }
 
-/** 棚卸 詳細 (PD28). URL id = 法人コード付きの棚卸番号（CKK~STK-2026-00001）. */
+/** 棚卸 詳細 (IC13). URL id = 法人コード付きの棚卸番号（CKK~STK-2026-00001）. */
 export default async function ProductionStockTakesDetailPage({
   params,
   searchParams,

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ProductRoutesPanel — 製品詳細の工程タブ (MS24)。
+ * ProductRoutesPanel — 製品詳細の工程タブ (MP13)。
  *
  * 製品の工程ルート（工程リスト）一覧。ルートごとにバージョン Select（既定 =
  * 最新）でスナップショットの工程を読み取り表示する。ルートの作成・新バージョン
@@ -49,7 +49,7 @@ export interface RoutePanelLinks {
   newVersion: (routeId: number) => string;
 }
 
-/** 製品の製造工程リスト（MS24 工程タブ）の行き先。`itemId` は items.id。 */
+/** 製品の製造工程リスト（MP13 工程タブ）の行き先。`itemId` は items.id。 */
 export function productRouteLinks(itemId: number): RoutePanelLinks {
   return {
     newRoute: `/master/products/${itemId}/routes/new`,
@@ -58,14 +58,14 @@ export function productRouteLinks(itemId: number): RoutePanelLinks {
   };
 }
 
-/** 準備工程リスト（共通 — 工程マスタ MS08 配下）の行き先。 */
+/** 準備工程リスト（共通 — 工程マスタ MR11 配下）の行き先。 */
 export const PREP_ROUTE_LINKS: RoutePanelLinks = {
   newRoute: "/master/process-steps/prep-routes/new",
   newVersion: (routeId) =>
     `/master/process-steps/prep-routes/${routeId}/new-version`,
 };
 
-/** 再研磨工程リスト（共通 — 工程マスタ MS08 配下）の行き先。 */
+/** 再研磨工程リスト（共通 — 工程マスタ MR11 配下）の行き先。 */
 export const REGRIND_ROUTE_LINKS: RoutePanelLinks = {
   newRoute: "/master/process-steps/regrind-routes/new",
   newVersion: (routeId) =>

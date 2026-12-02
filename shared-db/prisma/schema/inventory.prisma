@@ -37,7 +37,7 @@ enum TransactionType {
 
 // ─── 保管場所マスタ ──────────────────────────────────────────────────────────
 
-// 保管場所（拠点内の倉庫・置場。MS0B 拠点詳細の「保管場所」タブで管理）。
+// 保管場所（拠点内の倉庫・置場。CA11 拠点詳細の「保管場所」タブで管理）。
 // 在庫行は 保管場所 × 棚 の粒度で分かれ、在庫移動（stock_transfer 取引ペア）で
 // 場所間・拠点間を動く。未割当在庫は storage_location_id = null のバケット。
 model StorageLocation {
@@ -330,7 +330,7 @@ enum InventoryMovementCause {
   STOCK_RESERVATION // 引当予約
   RESERVATION_RELEASE // 予約解除（単独）
   ADJUSTMENT // 棚卸調整
-  /// 手動入出庫（ST06）。業務としてどの型かは movement_type_id が持つ。
+  /// 手動入出庫（IM12）。業務としてどの型かは movement_type_id が持つ。
   MANUAL
   /// 外注へ出した（預け在庫が増える）。
   OUTSOURCE_ISSUE
@@ -448,7 +448,7 @@ model InventoryTransaction {
 // バケットへ割り振るのはシステムの当て推量になる。
 //
 // ライフサイクルを持つのは棚卸のほうで、そこから出る入出庫伝票は不変。
-// 確定は承認を通す（承認設定 MS0B に段が 1 つも無ければ素通し — 工程フロー変更と
+// 確定は承認を通す（承認設定 CA11 に段が 1 つも無ければ素通し — 工程フロー変更と
 // 同じ規約）。最終承認が調整を**適用する**。
 enum StockTakeStatus {
   DRAFT // 下書き（対象バケットを取り込んだだけ）

@@ -1,0 +1,10 @@
+{
+  "title": "連携",
+  "pages": [
+    "order-intake",
+    "portal",
+    "external-api",
+    "accounting",
+    "ai-provider"
+  ]
+}

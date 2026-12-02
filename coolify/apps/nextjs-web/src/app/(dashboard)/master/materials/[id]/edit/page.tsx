@@ -11,7 +11,7 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * 素材 編集 (MS26 edit) — コード構成はロック、属性のみ編集可.
+ * 素材 編集 (MM13 edit) — コード構成はロック、属性のみ編集可.
  * URL の id は items.id（品目統合 第 3 段）。
  */
 export default async function MasterMaterialsEditPage({

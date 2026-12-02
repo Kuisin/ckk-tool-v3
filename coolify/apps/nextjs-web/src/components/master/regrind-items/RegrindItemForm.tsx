@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * RegrindItemForm.tsx — 再研磨品目 新規作成 (MS1H).
+ * RegrindItemForm.tsx — 再研磨品目 新規作成 (MP22).
  *
  * コードは保存時に採番する（RGD-YYYYMM-NNNN）ので入力欄が無い。
  * 詳細ページを持たないマスタなので、保存後は一覧へ戻る（編集は一覧のモーダル）。

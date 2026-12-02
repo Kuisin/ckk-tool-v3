@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * StockTakeForm — 棚卸 新規登録 (PD18, design.md §8.3)。
+ * StockTakeForm — 棚卸 新規登録 (IC12, design.md §8.3)。
  *
  * 拠点（必須）+ 保管場所（任意・選んだ拠点のものだけに絞る）+ 備考。
  * 保存すると対象バケット（product_inventory / material_inventory）をその場で

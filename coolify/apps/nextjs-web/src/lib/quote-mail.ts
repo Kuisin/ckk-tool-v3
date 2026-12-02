@@ -15,7 +15,7 @@
  *     切る）。期限の過ぎた見積書を開けるリンクを残さない。
  *   - 生のトークンは URL（＝メール本文）にしか存在しない。DB はハッシュだけ、
  *     監査にもトークン・URL は残さない。
- *   - 取消は SY0H（取引先ポータル）の書類リンク一覧から行える。
+ *   - 取消は XP11（取引先ポータル）の書類リンク一覧から行える。
  *
  * **ポータルが閉じている環境では送らない**（dev-features の `portal`）。
  * 閉じた環境で送ると、開けない（404 の）リンクが顧客に届くため。
@@ -188,7 +188,7 @@ export async function sendQuoteMail(
     return { ok: false, reason: "sendFailed" };
   }
 
-  // リンクの発行を SY0H の発行と同じ形で残す（**トークンも URL も残さない**）。
+  // リンクの発行を XP11 の発行と同じ形で残す（**トークンも URL も残さない**）。
   await recordAudit({
     action: "CREATE",
     tableName: "portal_document_links",

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * MaterialReceiptIntake — 納品書から素材入荷をまとめて登録する画面 (PU03)。
+ * MaterialReceiptIntake — 納品書から素材入荷をまとめて登録する画面 (PO21)。
  *
  * 納品書は 1 枚に何行も載るが `material_receipts` は **1 行 = 1 素材**なので、
  * 1 件ずつ登録する既存フォーム（../new）では紙 1 枚に何度も往復することに

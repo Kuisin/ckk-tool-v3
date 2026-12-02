@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * StorageLocationMapPanel — 保管場所アプリ (MS0E) のフロアマップ配置パネル。
+ * StorageLocationMapPanel — 保管場所アプリ (OL21) のフロアマップ配置パネル。
  *
- * 拠点マスタ (MS0C) で管理されているフロアマップ（端末管理 SY09 と共用の
+ * 拠点マスタ (OS11) で管理されているフロアマップ（端末 KD11 と共用の
  * 図面）を「閲覧のみ」で表示し、保管場所ピンのドラッグ配置 / 配置解除だけを
  * 行う。フロア自体の追加・名称変更・図面アップロード・削除はここでは
- * できない（拠点マスタ MS0C のフロアマップタブで行う）。
+ * できない（拠点マスタ OS11 のフロアマップタブで行う）。
  */
 
 import { Chip, Group, Paper, Stack, Tabs, Text } from "@mantine/core";
@@ -23,7 +23,7 @@ import { useState, useTransition } from "react";
 import {
   placeStorageLocation,
   unplaceStorageLocation,
-} from "@/app/(dashboard)/master/storage-locations/actions";
+} from "@/app/(dashboard)/org/storage-locations/actions";
 import type { PlantFloorMapRef } from "@/components/master/plants/FloorMapsPanel";
 import { AppTabs } from "@/components/ui/AppTabs";
 import { GhostButton } from "@/components/ui/buttons";

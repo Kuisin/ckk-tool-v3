@@ -1,4 +1,4 @@
--- regrind-demo-seed.sql — 再研磨品目（MS0H）の撮影・デモ用データ。
+-- regrind-demo-seed.sql — 再研磨品目（MP21）の撮影・デモ用データ。
 --
 -- **本番には入れない**（extended-master-seed.sql と同じ扱い）。流すのは
 -- 撮影用の使い捨て DB と dev だけ。
@@ -18,7 +18,7 @@
 -- 4 行だけ入れる。金額は採番表の実例に近い値（外周のみ 2枚刃 φ10 以下 = 390）。
 BEGIN;
 
--- 撮影用アプリ（APP_ENV=main）でも MS0H を出す。**本番公開ではない** —
+-- 撮影用アプリ（APP_ENV=main）でも MP21 を出す。**本番公開ではない** —
 -- このファイルは撮影用 DB と dev にしか流さないので、production の
 -- feature-flags-seed.sql は何も変わらない。撮影アプリが main として走る
 -- （orchestrate.ts）ため、行が無いと「この機能は現在利用できません」になる

@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 製品工程ルート（工程リスト）(MS24 工程タブ).
+ * Server Actions — 製品工程ルート（工程リスト）(MP13 工程タブ).
  *
  * ルートは製品ごとの名前付き工程リスト。バージョンは不変スナップショット
  * （作成のみ — 編集・削除不可）。工程構成の検証は指示書と同じ
@@ -32,7 +32,7 @@ import {
 import { validateAndOrderSteps } from "@/lib/workflow";
 
 const BASE_PATH = "/master/products";
-/** 準備工程リスト（共通）の管理画面 — 工程マスタ (MS08) のサブページ。 */
+/** 準備工程リスト（共通）の管理画面 — 工程マスタ (MR11) のサブページ。 */
 const PREP_ROUTES_PATH = "/master/process-steps/prep-routes";
 const REGRIND_ROUTES_PATH = "/master/process-steps/regrind-routes";
 

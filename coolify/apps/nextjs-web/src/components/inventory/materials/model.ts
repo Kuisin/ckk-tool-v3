@@ -1,5 +1,5 @@
 /**
- * model.ts — 素材在庫 (PD05) view-model types。pure / client-safe のみ。
+ * model.ts — 素材在庫 (IS11) view-model types。pure / client-safe のみ。
  *
  * id = material_inventory.id (uuid) — URL id と同一。
  * Decimal 列（数量・予約数量・ATP）はサーバー境界で Number() 済み。

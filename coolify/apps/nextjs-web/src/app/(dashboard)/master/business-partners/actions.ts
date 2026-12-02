@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 取引先マスタ (MS01) + 支店。
+ * Server Actions — 取引先マスタ (MB11) + 支店。
  *
  * 1 法人 = bp.business_partners 1 行。顧客 / 最終需要家 / 仕入先・外注先 は
  * ロール（bp_role_assignments）として付与し、ロール固有の情報は

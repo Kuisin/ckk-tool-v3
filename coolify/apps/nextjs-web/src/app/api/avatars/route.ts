@@ -9,7 +9,7 @@
  *
  * Server Action ではなく Route Handler なのは、Server Action のリクエスト
  * ボディが既定 1MB 上限で、写真（〜5MB）が 413 になるため
- * — 添付（/api/attachments/upload）・SY06 アップロードと同じ方式に揃える。
+ * — 添付（/api/attachments/upload）・ZF11 アップロードと同じ方式に揃える。
  */
 
 import { revalidatePath } from "next/cache";

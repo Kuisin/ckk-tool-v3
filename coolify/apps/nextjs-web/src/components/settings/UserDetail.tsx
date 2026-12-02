@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * UserDetail — ユーザー管理（SY01）の詳細。
+ * UserDetail — ユーザー（ZU11）の詳細。
  *
  * プロフィール概要 + ロール割当履歴（user_role_relation）+ 実効権限
  * （user_permissions ビュー = 有効ロール経由の全 grant 行）+ 所属拠点
@@ -255,7 +255,7 @@ function UserRolesCard({
   const fmt = useFormat();
 
   // 閲覧は**履歴のまま**にする — いま何を持っているかだけでなく、いつ誰の分が
-  // 外れたのかが SY01 を開く理由そのものなので、有効な行だけに絞らない。
+  // 外れたのかが ZU11 を開く理由そのものなので、有効な行だけに絞らない。
   const view =
     user.assignments.length === 0 ? (
       <Text c="dimmed" size="sm">
@@ -671,7 +671,7 @@ export function UserDetail({
 
       {loginAttempts === null || userDevices === null ? (
         // ログイン履歴・登録端末は個人データ（personal_data）。持たない人には
-        // 行を渡していないので、ここは案内だけ（SY0D の入口と同じ権限）。
+        // 行を渡していないので、ここは案内だけ（ZL14 の入口と同じ権限）。
         <Paper p="md" radius="md" withBorder>
           <Title mb="sm" order={5}>
             {tr("settings.userDetail.loginHistoryLast30Days")}
@@ -696,7 +696,7 @@ export function UserDetail({
               <Title order={5}>
                 {tr("settings.userDetail.loginHistoryLast30Days")}
               </Title>
-              {/* この人に絞った SY0D（全期間）へ。ここは直近 30 日・30 件まで。 */}
+              {/* この人に絞った ZL14（全期間）へ。ここは直近 30 日・30 件まで。 */}
               <Anchor
                 component={Link}
                 href={loginHistoryHrefForUser(user.id, MAX_LOGIN_HISTORY_DAYS)}

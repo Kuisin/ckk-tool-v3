@@ -3,7 +3,7 @@ title: "Internal Documents — Operation Manual"
 description: "An app for writing and sharing procedures and notices inside the company. Versions are kept, and a document can go through review and approval before it is published."
 screenshots: [internal-pages-list-01, internal-page-detail-01, internal-page-archived-01, internal-page-archive-01]
 ---
-An app for **writing and sharing documents inside the company** — procedures, cautions, handover notes and the like. The operation code is `CM03`.
+An app for **writing and sharing documents inside the company** — procedures, cautions, handover notes and the like. The operation code is `GD11`.
 
 > ⚠️ For now this app is available **in the test environment only**. Screens and steps may change before it becomes available in production.
 
@@ -27,7 +27,7 @@ An app for **writing and sharing documents inside the company** — procedures, 
 
 - Creating a document needs the Create permission (without it, the 「文書を作る」 (Create document) button does not appear).
 - The list shows only documents you can read. It shows 「タイトル」 (Title), 「状態」 (Status: Draft / Pending publish approval / Published / Archived), 「公開版」 (Published version), 「未解決」 (Unresolved — the number of comments not yet resolved) and 「更新日」 (Updated).
-- If publishing is to use approval, set up the steps in [Approval settings](/manual/en/operations/masters/approval-setting/user) beforehand.
+- If publishing is to use approval, set up the steps in [Approval settings](/manual/en/operations/configuration/approval-setting/user) beforehand.
 
 ![Internal document list](../../../assets/screenshots/internal-pages-list-01.png)
 
@@ -77,7 +77,7 @@ When you save, 「リビジョン 1 として保存しました」 (Saved as rev
 
 You can also 「**返信**」 (Reply) to a comment. Comments appear **on the review screen only**. People reading the published document do not see them.
 
-Unresolved comments on documents you created or edited are also listed under "Document comments" in the [Pending list](/manual/en/operations/general/my-tasks/user) (CM01).
+Unresolved comments on documents you created or edited are also listed under "Document comments" in the [Pending list](/manual/en/operations/general/my-tasks/user) (GT11).
 
 ## Publishing
 
@@ -87,7 +87,7 @@ When there are unpublished changes, a card saying 「**公開されていない�
 2. A confirmation appears. If there are unresolved comments, their number is shown. You can still go ahead.
 3. Press 「**申請する**」 (Request) or 「**公開する**」 (Publish).
 
-For a document that needs approval, the status becomes 「**公開承認依頼中**」 (Pending publish approval), and the published version is replaced once it is approved. Approvers see 「承認」 (Approve) and 「差し戻し」 (Send back) buttons in the same place. Documents waiting for approval also appear under "Pending approval" in the [Pending list](/manual/en/operations/general/my-tasks/user) (CM01). While approval is pending, the body cannot be edited.
+For a document that needs approval, the status becomes 「**公開承認依頼中**」 (Pending publish approval), and the published version is replaced once it is approved. Approvers see 「承認」 (Approve) and 「差し戻し」 (Send back) buttons in the same place. Documents waiting for approval also appear under "Pending approval" in the [Pending list](/manual/en/operations/general/my-tasks/user) (GT11). While approval is pending, the body cannot be edited.
 
 If you change the body after publishing, 「**未公開の変更あり**」 (Has unpublished changes) is shown next to the published version. Publish again and that version takes its place.
 

@@ -1,11 +1,11 @@
 import "server-only";
 
 /**
- * privileged-data.ts — 未処理一覧 (CM01) の「特権アクセス」セクションのデータソース。
+ * privileged-data.ts — 未処理一覧 (GT11) の「特権アクセス」セクションのデータソース。
  *
- * 中身は SY0G（/settings/privileged-access）の「承認する」タブと同じ行で、
- * 読み取りは listRequestsToApprove() 1 本に寄せてある。CM01 は**見えるようにする
- * ためだけ**の場所で、決裁そのものは SY0G で行う — 承認モーダル（方式 A の
+ * 中身は ZU21（/settings/privileged-access）の「承認する」タブと同じ行で、
+ * 読み取りは listRequestsToApprove() 1 本に寄せてある。GT11 は**見えるようにする
+ * ためだけ**の場所で、決裁そのものは ZU21 で行う — 承認モーダル（方式 A の
  * 部分許可・方式 B の適用）を 2 か所に持つと、片方だけ直る事故になる。
  *
  * 申請時には決裁できる人へ通知も飛ぶ（lib/privileged-notify.ts）。通知は

@@ -3,7 +3,7 @@ title: "取引先 — 操作マニュアル"
 description: "お取引のある会社をまとめて登録しておく台帳です。会社を登録したあと「ロール」（顧客・最終需要家・仕入先・外注先）を付けると、その会社が各書類の選択肢に出てくるようになります。"
 screenshots: [master-bp-list-01, master-bp-new-01, master-bp-roles-01, master-bp-new-customer-01, master-bp-new-vendor-01, master-bp-vendor-list-01, master-bp-detail-01, master-bp-vendor-detail-01, master-bp-branches-01, master-bp-branch-new-01, master-bp-deactivate-01]
 ---
-お取引のある会社を **まとめて登録しておく台帳** です。操作コードは `MS01` です。
+お取引のある会社を **まとめて登録しておく台帳** です。操作コードは `MB11` です。
 
 以前は「顧客」「最終需要家」「外注企業」の 3 つのアプリに分かれていましたが、いまはこの **取引先** 1 つにまとまりました。同じ会社を 3 か所に登録し直す必要はありません。
 
@@ -137,7 +137,7 @@ flowchart TD
 
 続けて、次の 2 つの区画も出てきます。
 
-- 「**会計連携**」… 会計ソフトへ渡す仕訳の CSV に出す「**売掛金 科目コード**」と「**補助科目コード（得意先）**」を入れます。値は経理に確認してください。空欄なら[会計連携](/manual/ja/operations/system/accounting/user)の既定に従います。
+- 「**会計連携**」… 会計ソフトへ渡す仕訳の CSV に出す「**売掛金 科目コード**」と「**補助科目コード（得意先）**」を入れます。値は経理に確認してください。空欄なら[会計連携](/manual/ja/operations/integrations/accounting/user)の既定に従います。
 - 「**営業担当**」… この顧客を担当する自社の営業を登録します。手順は次のとおりです。
   1. 「**営業担当を追加**」を押します。
   2. 出てきた欄で、担当する社員を選びます。
@@ -402,7 +402,7 @@ flowchart TD
 
 ### 売掛金 科目コード / 補助科目コード（得意先） [#field-receivable-account]
 
-請求書から会計ソフト向けの仕訳 CSV を書き出すときに使う番号です。半角英数字 16 文字までで、空欄でも保存できます。売掛金の科目コードが空欄なら[会計連携](/manual/ja/operations/system/accounting/user)の既定が使われます。補助科目コードは会計ソフト側の得意先の番号で、社内の顧客コードとは別のものです。
+請求書から会計ソフト向けの仕訳 CSV を書き出すときに使う番号です。半角英数字 16 文字までで、空欄でも保存できます。売掛金の科目コードが空欄なら[会計連携](/manual/ja/operations/integrations/accounting/user)の既定が使われます。補助科目コードは会計ソフト側の得意先の番号で、社内の顧客コードとは別のものです。
 
 ### 営業担当 [#field-sales-reps]
 

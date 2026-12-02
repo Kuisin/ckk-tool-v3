@@ -3,7 +3,7 @@ title: "Material Receipt — User Manual"
 description: "An app for recording that material has arrived. Once you record it, the stock at that site goes up by the same amount."
 screenshots: [material-receipt-list-01, material-receipt-new-01, material-receipt-detail-01, material-receipt-detail-02]
 ---
-This is the **素材入荷** (material receipt) app, where you record that material has arrived. The operation code is `PU03`.
+This is the **素材入荷** (material receipt) app, where you record that material has arrived. The operation code is `PO21`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 
@@ -28,7 +28,7 @@ This is the **素材入荷** (material receipt) app, where you record that mater
 ## Before you start
 
 - The **material that arrived must be registered in the [material master](/manual/en/operations/masters/material/user)**. You cannot choose a material that is not registered.
-- To choose the site whose stock should go up, that **[site](/manual/en/operations/masters/plant/user) must be registered**.
+- To choose the site whose stock should go up, that **[site](/manual/en/operations/organization/plant/user) must be registered**.
 - You need material receipt permission to register arrivals. If the buttons do not appear, please ask the person in charge at your company.
 
 > ⚠️ **This screen is only for material bought without a purchase order (direct purchases).** When material ordered with a purchase order arrives — all of it or only part — do not register it on this screen (「新規作成」 (New) or 「納品書から登録」 (From a delivery note)). Receipts registered here are **not linked to the purchase order**, so the order's remaining quantity does not go down, and pressing 「入荷完了」 (Receiving complete) later **puts the same material into stock a second time**. For ordered material, use the [material purchase order](/manual/en/operations/purchasing/purchase-order/user) screen: 「**入荷完了**」 (Receiving complete) when everything has arrived, or 「**分割入荷**」 (Partial receipt) when only part has. The receipt record is created automatically.

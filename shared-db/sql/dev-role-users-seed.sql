@@ -24,7 +24,7 @@ WITH seed(username, display_name, password_hash) AS (
     ('dev_accounting_mgr', '開発 経理部長', 'a59583f65c12fcc1c0eff6fc4622b7a2:ba5b3ea1485021f6793a8f3b2d3cb3a9713d491e121f45c5d3bfb6d77ca4289864d377bd71429fe384c8f6974109e3244d559dddf079c7999ba76abb100dfe49'),
     -- マスタ編集だけを持つ単機能ロールの検証用（業務書類は 1 つも見えないこと）。
     ('dev_master_editor', '開発 マスタ管理', '193c0b67eecc00f8ba945174bc5aeee5:0c4edec40c602061b730298b603602a594241a5e57054a0cd796f3a5e3bffb16b1f8b27e81f72233faed226e0766f18cb462f1d6fc11a7d5a5df21db3bd99d29'),
-    -- 特権アクセス（SY0G）の検証用。**申請する人と承認する人を分けてある** —
+    -- 特権アクセス（ZU21）の検証用。**申請する人と承認する人を分けてある** —
     -- 1 人で両方を持たせると、分離が効いているかを確かめられない。
     ('dev_priv_operator', '開発 特権申請', 'f6ec0af0074acf77bfeed6f3d6c478a8:256755d0c3ba4f7470073912a501e922d4dff8ae36786244269f52061a028de0abfbbd4be76df2af212a95964c2335cb857f9d8de8400e3635c56c600bc479da'),
     ('dev_priv_approver', '開発 特権承認', '6524adc22e86d789d690b6ad8e18e67e:0abfd5bf56d2bf2d9bc848bcf8491cc7bbf3669b5d2fc3d25a8d616c40ff723a4848541daeb3f769d359131c84f724a63d01c4758797f3791e87240fb2947fff'),

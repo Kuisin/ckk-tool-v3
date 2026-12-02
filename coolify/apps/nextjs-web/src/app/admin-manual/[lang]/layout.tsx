@@ -3,8 +3,8 @@
  *
  * 認証は三重: proxy.ts の matcher が /admin-manual を包含（未ログインは
  * /login へリダイレクト）+ このレイアウトでのセッション確認 + `admin_manual`
- * 権限の確認。ランチャー（DC02）を隠すだけでは URL 直打ちで開けてしまうため、
- * ルート側でも必ず権限を見る。公開マニュアル（DC01）とは別権限。
+ * 権限の確認。ランチャー（HM21）を隠すだけでは URL 直打ちで開けてしまうため、
+ * ルート側でも必ず権限を見る。公開マニュアル（HM11）とは別権限。
  */
 
 import { notFound, redirect } from "next/navigation";

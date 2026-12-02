@@ -37,7 +37,7 @@ export async function generateMetadata({
   };
 }
 
-/** 請求書 詳細 (BL21). URL id = 法人コード + 番号（`CKK~INV-2026-00001`）。 */
+/** 請求書 詳細 (BI13). URL id = 法人コード + 番号（`CKK~INV-2026-00001`）。 */
 export default async function BillingInvoicesDetailPage({
   params,
   searchParams,
@@ -93,7 +93,7 @@ export default async function BillingInvoicesDetailPage({
       ])
     : [null, []];
 
-  // 追加費用（§9） — 料金マスタの選択肢と、下書きだけ編集できるの判定。
+  // 追加費用（§9） — 料金項目の選択肢と、下書きだけ編集できるの判定。
   const locale = await getServerLocale();
   const [chargeItems, chargeAuthz] = await Promise.all([
     loadChargeItemOptions(locale),

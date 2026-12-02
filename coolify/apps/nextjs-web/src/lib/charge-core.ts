@@ -6,7 +6,7 @@
  * 「何にいくら掛かったのか」を読めない。
  *
  * **金額の決まり方が 2 通りある**というのがこのファイルが持つ唯一の判断:
- *   FIXED    … 料金マスタの金額をそのまま使う。**使うときに変えられない** —
+ *   FIXED    … 料金項目の金額をそのまま使う。**使うときに変えられない** —
  *              社内で決めた梱包費のように、担当者ごとにぶれてはいけないもの。
  *   VARIABLE … 使うたびに人が入れる。マスタの金額は入力欄の既定値（目安）。
  *              送料のように実費が都度違うもの。
@@ -20,7 +20,7 @@ import { lineAmountYen } from "./money";
 
 export type ChargeAmountMode = "FIXED" | "VARIABLE";
 
-/** 料金マスタ 1 件のうち、金額の決まり方に関わる部分。 */
+/** 料金項目 1 件のうち、金額の決まり方に関わる部分。 */
 export interface ChargeItemRef {
   id: number;
   amountMode: ChargeAmountMode;

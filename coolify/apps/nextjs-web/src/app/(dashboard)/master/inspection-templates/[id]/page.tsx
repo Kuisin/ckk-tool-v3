@@ -11,7 +11,7 @@ import { fetchApprovalGroupOptions, toItemRow } from "../data";
 
 export const dynamic = "force-dynamic";
 
-/** 検査表テンプレート 詳細 (MS29). */
+/** 検査表テンプレート 詳細 (MQ13). */
 export default async function MasterInspectionTemplatesDetailPage({
   params,
 }: {

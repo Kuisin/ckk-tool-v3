@@ -38,7 +38,7 @@
 // fail-closed になる**。
 //
 // ■ 秘密の守り方は 3 点セット（login_attempts / portal と同じ）
-//   画面を権限で閉じる（SY0I・api_client コード）/ metabase_ro から剥がす
+//   画面を権限で閉じる（XA11・api_client コード）/ metabase_ro から剥がす
 //   （sql/grants.sql）/ 期間を切る（sql/api-cron.sql）。1 つでも外すなら設計から。
 
 /// 外部システム 1 つ = 1 行。権限は backing user（group = SYSTEM）のロールが決める。

@@ -212,7 +212,7 @@ async function callPoExtract(file: {
   mimeType: string;
 }): Promise<unknown> {
   const endpoint = `${PO_EXTRACT_URL}/extract/order-request`;
-  // どのモデルで読むかは SY0E の設定で決まる（既定 = ローカル ollama = ヘッダ無し）。
+  // どのモデルで読むかは XI11 の設定で決まる（既定 = ローカル ollama = ヘッダ無し）。
   let aiHeaders: Record<string, string>;
   try {
     aiHeaders = await aiConfigHeaders();
@@ -227,7 +227,7 @@ async function callPoExtract(file: {
         cause: e.message,
         hint: L(
           "settings.orderIntake.pipeline.aiConfigHint",
-          "システム設定 → AI プロバイダ（SY0E）でトークンを設定し直してください", // i18n-ignore
+          "システム設定 → AI プロバイダ（XI11）でトークンを設定し直してください", // i18n-ignore
         ),
         detail: "ai provider config unavailable",
         retryable: false,
@@ -308,7 +308,7 @@ async function ingestFile(input: {
     select: { id: true },
   });
   // 取込の時点では担当拠点も明細もまだ無いので、取込口が法人を決める
-  // （SY0C の設定 — lib/intake-company.ts）。発行元は作成後に変えられない。
+  // （XO11 の設定 — lib/intake-company.ts）。発行元は作成後に変えられない。
   const company = await companyForIntakeAcceptance({
     source: input.source,
     uploaderId: actor,
@@ -488,7 +488,7 @@ const toMatchable = (r: ProductItemRow): ProductMatchable => {
 /**
  * キーワード（match_names）に probe を含む**品目 id**（製品のみ）。
  *
- * 名称は 1 つしか持てないので、相手の呼び方はマスタ MS04 の「キーワード」に
+ * 名称は 1 つしか持てないので、相手の呼び方はマスタ MP11 の「キーワード」に
  * 貯める（取引先の match_names と同じ考え方）。配列列は Prisma の where で
  * 部分一致を書けないため、`unnest + ILIKE` の生 SQL で id だけ引き、
  * 名称の probe と OR で足す。当たり方の判定はプールに入れたあと
@@ -1312,7 +1312,7 @@ type ScanTarget =
  * 法人コードの無い名前・旧番号（`ORD-YYYYMM-NNNNN-…`）の名前も、行が 1 つに
  * 決まれば続きとして扱う（lib/doc-ref.ts resolveDocId）。
  *
- * **二重登録を防ぐ唯一の関門** — 失敗の再取込（SY0C）や孤児 .processing の
+ * **二重登録を防ぐ唯一の関門** — 失敗の再取込（XO11）や孤児 .processing の
  * 回収でファイルは何度でも待ちへ戻ってくる。番号を見ずに取り込むと、そのたびに
  * 採番・files 行・添付が増え、同じ注文書が別番号で何通も並ぶ。
  * 行が実在するときだけ「続き」として扱い、原本は作り直さず抽出だけやり直す。

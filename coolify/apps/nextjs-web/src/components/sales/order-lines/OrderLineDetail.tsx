@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * OrderLineDetail — 注文明細 詳細 (SA25, design.md §8.2).
+ * OrderLineDetail — 注文明細 詳細 (SO23, design.md §8.2).
  *
  * SummaryGrid（番号 / 顧客(+支店) / 顧客注文書番号 / 製品 / 注文種別 / 数量 /
  * 単価 / 金額 / 納期 / ロット番号 / 見積元）+ ロック中 Alert +
  * Tabs: 概要 / 指示書（割当経由の指示書・行クリックで指示書詳細へ）/ 出荷 /
  * 設計依頼 / メモ / 履歴。
  *
- * 編集・確定・キャンセルはここに無い — 作成・編集は注文請書 (SA04) の明細
+ * 編集・確定・キャンセルはここに無い — 作成・編集は注文請書 (SO11) の明細
  * エディタ、キャンセルは注文請書の「キャンセル依頼」（承認を通す）。
  * Actions: 在庫照合 + 三点メニュー（指示書を作成 / 出荷書を作成 / 設計依頼を
  * 起票。押せないものはグレーアウトで理由を出す）。
@@ -316,7 +316,7 @@ export function OrderLineDetail({
   // 種別は書かない — 明細から決まる（lib/work-order-alloc-core
   // workOrderTypeForLine）。ここで書き足すと、付け忘れた入口だけ挙動が違う。
   const woCreateHref = `/production/work-orders/new?orderLine=${order.uuid}`;
-  const designCreateHref = `/sales/design-requests/new?orderLine=${order.uuid}`;
+  const designCreateHref = `/production/design-requests/new?orderLine=${order.uuid}`;
 
   // 出荷書作成の可否 — 確定済み以降（キャンセル・全量出荷済みを除く）で
   // 未出荷数量が残っているときだけ。プリフィルは ?orderLine= が担う。
@@ -374,7 +374,7 @@ export function OrderLineDetail({
               {tr("sales.orderLines.stockCheck")}
             </SecondaryButton>
           )}
-          {/* 明細単位のキャンセルは廃止 — キャンセルは注文請書（SA24）から
+          {/* 明細単位のキャンセルは廃止 — キャンセルは注文請書（SO13）から
               「キャンセル依頼」で承認を通す。操作は状態に依らず全て並べ、
               押せないものはグレーアウトで理由を出す。 */}
           <ResourceActions
@@ -593,7 +593,7 @@ export function OrderLineDetail({
           }
         />
         {/* 配送（§8）— 明細ごとに持つ（このアプリでは読み取り専用。編集は
-            注文請書 SA04 の明細エディタ）。 */}
+            注文請書 SO11 の明細エディタ）。 */}
         <FieldValue
           label={tr("sales.orderAcceptances.shipTo")}
           value={order.shipToName ?? "—"}

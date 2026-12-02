@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * OwnCompanyForm.tsx — 自社法人 新規作成 / 編集フォーム (MS1I / MS2I edit).
+ * OwnCompanyForm.tsx — 自社法人 新規作成 / 編集フォーム (OC12 / OC13 edit).
  *
  * コードは手入力（unique）。書類番号に埋め込まれる識別子のため編集時は
  * 読み取り専用（DB もトリガー own_companies_code_immutable で拒否する）。名称・住所は
@@ -26,7 +26,7 @@ import { z } from "zod";
 import {
   createOwnCompany,
   updateOwnCompany,
-} from "@/app/(dashboard)/master/own-companies/actions";
+} from "@/app/(dashboard)/org/own-companies/actions";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import {
   FormSection,
@@ -37,7 +37,7 @@ import { useIsMobile } from "@/hooks/useViewport";
 import { zodResolver } from "@/lib/form";
 import { isValidInvoiceRegistrationNo } from "@/lib/own-company-core";
 
-const BASE_PATH = "/master/own-companies";
+const BASE_PATH = "/org/own-companies";
 
 interface FormValues {
   code: string;

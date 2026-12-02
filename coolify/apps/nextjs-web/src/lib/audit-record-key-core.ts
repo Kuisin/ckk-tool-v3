@@ -61,7 +61,7 @@ export const AUDIT_KEY_SHAPES: Record<string, AuditKeyShapeKind> = {
   inspection_templates: "identity",
   inspection_template_groups: "identity",
   products: "identity",
-  // 再研磨品目 (MS0H)。**実表名そのまま** — products / materials が旧名のまま
+  // 再研磨品目 (MP21)。**実表名そのまま** — products / materials が旧名のまま
   // なのは移行の履歴（あの 2 つも中身は app.items）で、あとから作った
   // 再研磨品目は名乗り直す必要が無い。いま `items` を書くのはこの 1 画面だけ。
   items: "identity",
@@ -70,7 +70,7 @@ export const AUDIT_KEY_SHAPES: Record<string, AuditKeyShapeKind> = {
   material_types: "identity",
   material_type_prices: "identity",
   plants: "identity",
-  // 自社法人 (MS0I)。連番 int PK をそのまま record_id に入れる。
+  // 自社法人 (OC11)。連番 int PK をそのまま record_id に入れる。
   own_companies: "identity",
   regions: "identity",
   storage_shelves: "identity",
@@ -79,9 +79,9 @@ export const AUDIT_KEY_SHAPES: Record<string, AuditKeyShapeKind> = {
   product_process_routes: "identity",
   defect_types: "identity",
   work_location_groups: "identity",
-  // 機種（MS0D の中）。連番 int PK をそのまま record_id に入れる。
+  // 機種（OL11 の中）。連番 int PK をそのまま record_id に入れる。
   machine_models: "identity",
-  // 税区分マスタ (MS0F)。どちらも連番 int PK をそのまま record_id に入れる。
+  // 税区分マスタ (CT11)。どちらも連番 int PK をそのまま record_id に入れる。
   tax_categories: "identity",
   tax_category_rates: "identity",
   business_partners: "identity",
@@ -123,7 +123,7 @@ export const AUDIT_KEY_SHAPES: Record<string, AuditKeyShapeKind> = {
   // カードごとに 1 行へ直す（1.5）。直った後は record_id = カードの物理 ID
   // = kiosk_cards.id そのもの。
   kiosk_cards: "identity",
-  // 材種番号の部品マスタ（採番構成 MS07）。record_id は "code" または
+  // 材種番号の部品マスタ（素材コード構成 MM31）。record_id は "code" または
   // "parentCode/code" — どちらも複合 PK の文字列表現そのもの。
   material_manufacturers: "identity",
   material_manufacturer_grades: "identity",

@@ -23,7 +23,7 @@ import { splitDocNumber } from "@/lib/doc-number";
  *
  * `component="span"` は必須 — Alert の <Text>（= <p>）や表のセルの中に置かれる
  * ので、既定の <p> で描くと <p> の入れ子になり React 19 が hydration error
- * （#418）を出す（2026-09 の e2e で MS07 採番構成・素材の新規で発生）。
+ * （#418）を出す（2026-09 の e2e で MM31 素材コード構成・素材の新規で発生）。
  */
 export function DocNumber({
   children,

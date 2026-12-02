@@ -2,7 +2,7 @@
 
 /**
  * InspectionTemplateForm.tsx — 検査表テンプレート 新規作成 / 編集フォーム
- * (MS19 / MS29)。
+ * (MQ12 / MQ13)。
  *
  * code は識別子（作成時のみ入力・編集不可）。関連工程は工程マスタから
  * サーバー検索で選択する。検査項目は詳細画面の「検査項目」タブでインライン
@@ -132,7 +132,7 @@ export interface InspectionTemplateFormInitial {
   recordStyle: "VALUES" | "COUNTS";
   layoutStyle: "DIMENSIONAL" | "CHECKLIST";
   sampleNaming: "GENERIC" | "INITIAL_MID_FINAL";
-  /** 検査承認グループ（承認設定 MS0B）。null = 未設定 = 誰でも承認できる。 */
+  /** 検査承認グループ（承認設定 CA11）。null = 未設定 = 誰でも承認できる。 */
   approvalGroupId: string | null;
   /** カスタム承認者（この検査表だけの指名）。approvalGroupId とは排他。 */
   approvers: ApproverOption[];
@@ -145,7 +145,7 @@ export function InspectionTemplateForm({
   templateGroupOptions,
 }: {
   initial?: InspectionTemplateFormInitial;
-  /** 検査承認グループの選択肢（承認設定 MS0B の approval_groups）。 */
+  /** 検査承認グループの選択肢（承認設定 CA11 の approval_groups）。 */
   groupOptions: { value: string; label: string }[];
   /** 検査表のナビゲーション用グループの選択肢（有効のみ）。 */
   templateGroupOptions: { value: string; label: string }[];

@@ -73,7 +73,7 @@ function signedProfile(
 export type AttestOutcome =
   | "OK"
   | "NO_BRIDGE"
-  | "KEY_MISMATCH" // 別の鍵が束縛済み — 管理者が SY09 で鍵リセット
+  | "KEY_MISMATCH" // 別の鍵が束縛済み — 管理者が KD11 で鍵リセット
   | "FAILED";
 
 /** チャレンジ取得 → ブリッジ署名 → 検証 POST（成功で attest Cookie が付く）。 */

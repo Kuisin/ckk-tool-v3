@@ -1,9 +1,9 @@
 /**
- * portal-admin.ts — SY0H の読み取り。server-only.
+ * portal-admin.ts — XP11 の読み取り。server-only.
  *
  * ■ アドレスは既定でマスクする
  * 社外の個人データなので、一覧・詳細とも `k***@e***.co.jp` で出す。生値を
- * 見るのは別操作（監査行を書く）。login_attempts / SY0D の詳細ドロワーと同じ扱い。
+ * 見るのは別操作（監査行を書く）。login_attempts / ZL14 の詳細ドロワーと同じ扱い。
  */
 
 import "server-only";

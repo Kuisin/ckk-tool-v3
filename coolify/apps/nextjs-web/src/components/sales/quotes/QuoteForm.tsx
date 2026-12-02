@@ -493,7 +493,7 @@ export function QuoteForm({
                     // `item=` は品目 id（items.id）。製品マスタからの
                     // `product=`（products.id）とは別の入口。
                     designRequestHref={(itemId) =>
-                      `/sales/design-requests/new?item=${encodeURIComponent(itemId)}`
+                      `/production/design-requests/new?item=${encodeURIComponent(itemId)}`
                     }
                     entries={companyEntries}
                     onChange={(next: ResolverValue) => {

@@ -27,12 +27,12 @@ process-shipping
 
 | 段階 | 何をするか | 担当 | 使うアプリ |
 |------|-----------|------|-----------|
-| （入口）出荷待ちを確かめる | 完成したのにまだ出荷書に載っていない注文明細を確かめる | 出荷担当 | [未処理出荷書](/manual/ja/operations/shipping/pending-shipment/user)（`SH03`） |
-| 1. 出荷書を作る | 注文請書を選び、出す明細とロットを決める | 出荷担当 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`SH01`） |
-| 2. 確定する | 内容を確定する。**納品書はここで自動でできる**（承認の要る過不足があれば、先に承認を通す） | 出荷担当 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`SH01`） |
-| 3. 出荷する | 実際に送り出す。発送は在庫が減り、在庫保管は保管在庫として入る | 出荷担当 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`SH01`） |
-| 4. 納品書を確認する | 自動でできた納品書の中身（届け先・価格記載）を確かめる。できた時点で発行済で、直す操作は無い | 出荷担当 | [納品書](/manual/ja/operations/shipping/delivery-note/user)（`SH02`） |
-| 5. 納品 | PDF を印刷して同梱し、届いたら納品済にする | 出荷担当 | [納品書](/manual/ja/operations/shipping/delivery-note/user)（`SH02`） |
+| （入口）出荷待ちを確かめる | 完成したのにまだ出荷書に載っていない注文明細を確かめる | 出荷担当 | [未処理出荷書](/manual/ja/operations/shipping/pending-shipment/user)（`DO21`） |
+| 1. 出荷書を作る | 注文請書を選び、出す明細とロットを決める | 出荷担当 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`DO11`） |
+| 2. 確定する | 内容を確定する。**納品書はここで自動でできる**（承認の要る過不足があれば、先に承認を通す） | 出荷担当 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`DO11`） |
+| 3. 出荷する | 実際に送り出す。発送は在庫が減り、在庫保管は保管在庫として入る | 出荷担当 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`DO11`） |
+| 4. 納品書を確認する | 自動でできた納品書の中身（届け先・価格記載）を確かめる。できた時点で発行済で、直す操作は無い | 出荷担当 | [納品書](/manual/ja/operations/shipping/delivery-note/user)（`DN11`） |
+| 5. 納品 | PDF を印刷して同梱し、届いたら納品済にする | 出荷担当 | [納品書](/manual/ja/operations/shipping/delivery-note/user)（`DN11`） |
 
 ## それぞれの段階でおきること
 
@@ -102,7 +102,7 @@ flowchart TD
 1 つの出荷書に束ねられるのは、同一顧客・同一出荷先・同一配送方法の注文明細だけである。条件の合わない分は、別の出荷書に分けて作る。
 
 **出したいロットが選べない**
-選べるのは、その注文明細に紐づく**完了した指示書**のロットのうち、現物の在庫があるものだけである（仕掛品と、外注先へ預けている分は除く）。他の受注のために作ったロットを充てたいときは、先に在庫分の指示書でこの注文明細へ紐づける。在庫の場所は[在庫管理](/manual/ja/operations/inventory/inventory-management/user)で調べる。
+選べるのは、その注文明細に紐づく**完了した指示書**のロットのうち、現物の在庫があるものだけである（仕掛品と、外注先へ預けている分は除く）。他の受注のために作ったロットを充てたいときは、先に在庫分の指示書でこの注文明細へ紐づける。在庫の場所は[在庫台帳](/manual/ja/operations/inventory/inventory-management/user)で調べる。
 
 **在庫が減らない**
 出荷書が「確定」までで止まっていないかを確認する。在庫は出荷の記録で減る。

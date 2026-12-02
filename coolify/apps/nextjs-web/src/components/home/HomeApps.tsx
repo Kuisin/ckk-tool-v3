@@ -35,10 +35,10 @@ import { useIsMobile } from "@/hooks/useViewport";
 import {
   type AppEntry,
   appLabel,
-  appList,
   CATEGORY_COLORS,
   categoryLabel,
   isAppCategory,
+  launcherApps,
   WORKPROCESS_PARAM,
 } from "@/lib/app-list";
 import {
@@ -106,7 +106,7 @@ export function HomeApps({
   const rawWp = searchParams.get(WORKPROCESS_PARAM);
   const workprocess = rawWp && isAppCategory(rawWp) ? rawWp : null;
   // 環境別フラグで無効化されたアプリはカードを出さない。
-  const visibleApps = appList.filter((a) => !hiddenApps.has(a.key));
+  const visibleApps = launcherApps.filter((a) => !hiddenApps.has(a.key));
   // 工程絞り込み中はカスタマイズを適用せず、その工程のカテゴリ表示のみ。
   const organized = workprocess
     ? organizeHomeApps(

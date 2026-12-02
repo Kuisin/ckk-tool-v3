@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ClosingDetail — 締日処理 詳細 (BL22, design.md §8.2).
+ * ClosingDetail — 締日処理 詳細 (BC13, design.md §8.2).
  *
  * SummaryGrid（顧客 / 締日 / 合計金額 / 状態 / 生成請求書リンク / 処理日）+
  * 手続き状況（ProcedurePanel — 未処理→請求書生成→エクスポート済、対象出荷 ← /

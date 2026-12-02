@@ -1,4 +1,4 @@
--- system-demo-seed.sql — システムアプリ（SY01/SY08/SY09/SY0A + SY07）の
+-- system-demo-seed.sql — システムアプリ（ZU11/KC11/KD11/KD14 + ZL11）の
 -- マニュアル撮影用デモデータ。
 --
 -- tools/docs-screenshots のローカル一時 DB に流す（orchestrate.ts SEED_FILES_POST）。
@@ -14,7 +14,7 @@
 --
 -- RBAC 確認済み: rbac-seed.sql は admin ロールへ「全 permission コード × ADMIN」
 -- を CROSS JOIN で付与する — kiosk / system も含まれるため demo1（admin）は
--- SY01〜SY09 全ページを開ける。追加の role_permission_relation 行は不要。
+-- ZU11〜KD11 全ページを開ける。追加の role_permission_relation 行は不要。
 
 BEGIN;
 
@@ -37,7 +37,7 @@ INSERT INTO app.feature_flags (key, is_enabled, description, updated_at) VALUES
 ON CONFLICT (key) DO UPDATE
   SET is_enabled = EXCLUDED.is_enabled, updated_at = now();
 
--- ── QRカード（SY08）────────────────────────────────────────────────────────
+-- ── QRカード（KC11）────────────────────────────────────────────────────────
 -- id = Crockford 16 桁（I/L/O/U を含まない）。一覧では下 8 桁のみ表示される。
 --   1. 割当済（demo3 佐藤 三郎（製造））— PIN 設定済 / 無期限 / 使用実績あり
 --   2. 未割当 — PIN 未設定（「ユーザーに割当」アクションの実例）
@@ -74,7 +74,7 @@ VALUES
    NULL, NULL, '2026-01-05T08:55:00+09', '2026-01-31T23:59:59+09')
 ON CONFLICT (id) DO NOTHING;
 
--- ── 端末プロファイル（SY09）────────────────────────────────────────────────
+-- ── 端末プロファイル（KD11）────────────────────────────────────────────────
 -- 拠点は F01（本社工場 — migration シード済み。plants.id は int なので code で解決）。
 -- フロアマップは作らない（マップ撮影はスキップ — floor_map_id/map_x/map_y は NULL）。
 --   1. ACTIVE  — last_activity_at を固定の過去（5 分窓の外）にして
@@ -115,11 +115,11 @@ VALUES
    '2026-07-09T13:50:00+09', '2026-07-09T14:00:00+09')
 ON CONFLICT (id) DO NOTHING;
 
--- kiosk_link_requests は入れない — SY09 の UI はリンクコードを一切表示しない
--- （コードはタブレット側 /setup に表示され、SY09 は入力する側。actions.ts が
+-- kiosk_link_requests は入れない — KD11 の UI はリンクコードを一切表示しない
+-- （コードはタブレット側 /setup に表示され、KD11 は入力する側。actions.ts が
 -- 消費するのみ）。リンクモーダルの撮影はダミーコードを打鍵すれば足りる。
 
--- ── カードセッション履歴（SY08 詳細「最近のログイン」/ SY09「利用履歴」）────
+-- ── カードセッション履歴（KC11 詳細「最近のログイン」/ KD11「利用履歴」）────
 -- id = セッショントークンの SHA-256 hex（64 桁）— 固定ダミー値。
 -- 全行 revoked_at 済み + expires_at も過去 → 「利用中」バッジが出ない（決定的）。
 INSERT INTO app.kiosk_sessions (id, user_id, card_id, device_id,
@@ -137,7 +137,7 @@ VALUES
    '2026-07-09T12:00:00+09', '2026-07-09T12:00:00+09')
 ON CONFLICT (id) DO NOTHING;
 
--- ── 端末利用ログ（SY09 詳細「最近の利用者」= LOGIN 集計 / 利用履歴）────────
+-- ── 端末利用ログ（KD11 詳細「最近の利用者」= LOGIN 集計 / 利用履歴）────────
 -- id は bigserial — 固定 id（9001〜）で冪等にし、シーケンスを追い越しておく。
 INSERT INTO app.kiosk_device_logs (id, device_id, type, user_id, source, created_at)
 VALUES
@@ -154,7 +154,7 @@ ON CONFLICT (id) DO NOTHING;
 SELECT setval(pg_get_serial_sequence('app.kiosk_device_logs', 'id'),
               GREATEST((SELECT MAX(id) FROM app.kiosk_device_logs), 9004));
 
--- ── SY01 ユーザー管理の決定化 ───────────────────────────────────────────────
+-- ── ZU11 ユーザー管理の決定化 ───────────────────────────────────────────────
 -- demo/dev ユーザーのロール割当（rbac-seed / dev-role-users-seed）は
 -- assigned_at を now() で入れる → ユーザー詳細の「割当日」が DB 構築時刻に
 -- 依存する。全行を固定時刻へ正規化（冪等・表示専用値のため無害）。
@@ -163,9 +163,9 @@ SET assigned_at = '2026-07-01T09:00:00+09'
 WHERE assigned_at IS NOT NULL
   AND assigned_at <> '2026-07-01T09:00:00+09';
 
--- ── SY07 操作履歴のデモ行 ───────────────────────────────────────────────────
+-- ── ZL11 操作履歴のデモ行 ───────────────────────────────────────────────────
 -- 新規 DB では audit-demo-seed が製品未投入の段階で走るためスキップされ、監査
--- ログがほぼ空になる。SY07 の一覧・詳細撮影用に、既存デモ文書を指す代表的な
+-- ログがほぼ空になる。ZL11 の一覧・詳細撮影用に、既存デモ文書を指す代表的な
 -- CREATE/UPDATE 行を投入する（created_at は直後の正規化で固定時刻に再配置）。
 -- 書類は旧番号（シードが legacy_number に入れた値）で書類を引き、record_id には
 -- 人が読む番号（doc_number）、record_key には参照（doc_ref）を入れる — アプリの
@@ -202,9 +202,9 @@ WHERE NOT EXISTS (
    WHERE a.table_name = 'estimates' AND e.legacy_number = 'EST-202607-00001'
 );
 
--- ── audit_logs タイムスタンプ正規化（SY07 操作履歴の決定化）─────────────────
+-- ── audit_logs タイムスタンプ正規化（ZL11 操作履歴の決定化）─────────────────
 -- 先行シード（manufacturing-demo-seed / audit-demo-seed）は audit_logs の
--- created_at を now() で入れる → SY07 一覧（日時 desc）の表示がシード実行時刻に
+-- created_at を now() で入れる → ZL11 一覧（日時 desc）の表示がシード実行時刻に
 -- 依存してしまう。全行を id 順の固定時刻（2026-07-14 10:00 から 1 分刻み）に
 -- 揃える — 一覧の並び（id 降順 = 日時降順）とピクセルが毎回同一になる。
 -- 撮影中は読み取りのみで audit 行は増えないため、この正規化で完全に決定的。

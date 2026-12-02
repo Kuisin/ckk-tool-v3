@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * InspectionTemplateIoModal — 検査表テンプレートの書き出し / 取込（MS09）。
+ * InspectionTemplateIoModal — 検査表テンプレートの書き出し / 取込（MQ11）。
  *
  * 環境をまたいで持ち出す（dev で作って本番へ）ためと、現場・管理者が Excel で
  * 作った検査表をそのまま持ち込むための入口。

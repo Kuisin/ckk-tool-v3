@@ -29,7 +29,7 @@ flowchart TD
 
 ## Words used on this page
 
-- **作業場所** (work location) … a machine, area, or similar place where a step is carried out. It has a QR label on it (set up in the work location master, `MS0D`).
+- **作業場所** (work location) … a machine, area, or similar place where a step is carried out. It has a QR label on it (set up in the work location master, `OL11`).
 - **既定の作業場所** (default work location) … the usual work location set for this tablet. A system administrator sets this per device.
 - **グループ** (group) … a set of work locations bundled together (for example, machines on the same island). Choosing the whole group shows steps from every work location inside it.
 - **担当未設定** (no assignee) … a work plan made with only a date and a work location, and no assignee. Anyone standing at that place can operate it.
@@ -37,7 +37,7 @@ flowchart TD
 ## Before you start
 
 - You need the same **work order** permission as 「工程実行」 to use this app. If you cannot open it, please ask your system administrator.
-- This tablet needs a **default work location** set. If it is not set, the camera starts automatically when you open the app, and you are guided to scan a work-location QR code. This is set up in Device Management (`SY09`), so contact your administrator if it needs to be set first.
+- This tablet needs a **default work location** set. If it is not set, the camera starts automatically when you open the app, and you are guided to scan a work-location QR code. This is set up in Devices (`KD11`), so contact your administrator if it needs to be set first.
 
 ## How to open it
 

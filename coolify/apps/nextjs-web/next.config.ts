@@ -12,14 +12,14 @@ const MANUAL_APP_CATEGORY: Record<string, string> = {
   "price-list": "sales",
   quote: "sales",
   "order-acceptance": "sales",
-  "design-request": "sales",
+  "design-request": "production",
   "purchase-request": "purchasing",
   "purchase-order": "purchasing",
   "material-receipt": "purchasing",
   "outsource-order": "purchasing",
   "work-order": "production",
   // "approval" (旧 PD03 承認管理) はここに置かない — production 内のスラッグ
-  // 改称ではなく 一般カテゴリの my-tasks (CM01) への統合なので、個別の
+  // 改称ではなく 一般カテゴリの my-tasks (GT11) への統合なので、個別の
   // redirect エントリ（下の「旧 承認管理 (PD03) のマニュアル」節）で扱う。
   // 在庫の 2 ページ (product-inventory / material-inventory) も同様にここへ
   // 置かない — 生産→在庫カテゴリへの移設(2026-09) 後、7 アプリ構成への
@@ -32,7 +32,7 @@ const MANUAL_APP_CATEGORY: Record<string, string> = {
   "delivery-note": "shipping",
   invoice: "billing",
   "billing-closing": "billing",
-  "product-type": "system",
+  "product-type": "masters",
 };
 
 /**
@@ -139,20 +139,20 @@ const nextConfig: NextConfig = {
         destination: "/api/export/accounting",
         permanent: true,
       },
-      // ディスプレイ管理は独立アプリ（SY0I）をやめ、端末管理（SY09）の
+      // ディスプレイ管理は独立アプリ（XA11）をやめ、端末（KD11）の
       // タブに統合した。機器の登録手順が共有端末とまったく同じなので、
       // 別の場所に置くと「どっちの画面で直すのか」を現場が毎回考えることになる。
       {
         source: "/settings/displays",
-        destination: "/settings/kiosk-devices",
+        destination: "/kiosk/devices",
         permanent: true,
       },
       {
         source: "/settings/displays/:path*",
-        destination: "/settings/kiosk-devices",
+        destination: "/kiosk/devices",
         permanent: true,
       },
-      // 旧 承認管理 (PD03) → 一般カテゴリの 未処理一覧 (CM01)。
+      // 旧 承認管理 (PD03) → 一般カテゴリの 未処理一覧 (GT11)。
       // 詳細 URL は指示書詳細へ（承認カードは指示書詳細に出る）。
       // 在庫まわりは 生産 → 在庫 カテゴリへ移設した（2026-09）。
       // ブックマーク・履歴の記録・帳票に刷られた URL が生きているので恒久で送る。
@@ -177,8 +177,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // 在庫マニュアルの再編。product-inventory / material-inventory の
-      // 2 ページは 7 アプリ構成（ST01〜ST09）へ分割・統合し、旧 2 ページの
-      // 内容は inventory-management (ST01) に吸収した (2026-09-20)。
+      // 2 ページは 7 アプリ構成（IS11〜IM21）へ分割・統合し、旧 2 ページの
+      // 内容は inventory-management (IS11) に吸収した (2026-09-20)。
       // 1. 生産→在庫カテゴリへの移設前 (operations/production/...) から。
       {
         source:
@@ -215,7 +215,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // 旧 承認管理 (PD03) のマニュアル。1. 再編前の短い URL
-      // (apps/approval)、2. 再編後だが CM01 統合前の URL
+      // (apps/approval)、2. 再編後だが GT11 統合前の URL
       // (operations/production/approval) の両方から、統合後の
       // operations/general/my-tasks へ寄せる。
       {
@@ -276,7 +276,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // 社内ドキュメント → 管理マニュアル 改名（2026-08）。一般カテゴリの
-      // 社内文書 (CM03) と紛らわしかったので改名した。ブックマークと社内チャットに
+      // 社内文書 (GD11) と紛らわしかったので改名した。ブックマークと社内チャットに
       // 貼られた旧 URL を維持する。
       {
         source: "/internal-docs",
@@ -289,7 +289,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
 
-      // 顧客(MS01) / 最終需要家(MS02) / 外注企業(MS03) → 取引先マスタ(MS01)。
+      // 顧客(MB11) / 最終需要家(MS02) / 外注企業(MS03) → 取引先マスタ(MB11)。
       // 3 アプリを 1 台帳 + ロール付与に統合したので、旧パスは id ごと引き継ぐ
       // （BP の id はそのまま。支店パスも同形なので :path* で足りる）。
       ...(["customers", "end-users", "suppliers"] as const).map((old) => ({
@@ -303,7 +303,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
 
-      // 注文請書（PD01, /production/sales-orders）→ 注文明細（SA05,
+      // 注文請書（PD01, /production/sales-orders）→ 注文明細（SO21,
       // /sales/order-lines）。注文請書の明細に統合し、販売カテゴリへ移設した。
       // 新規・編集画面は廃止（作成は注文請書の明細エディタ）なので、
       // /new と /:id/edit は一覧・詳細へ寄せる。
@@ -328,17 +328,17 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
 
-      // 承認グループ (MS0B) → 承認設定。グループの箱を作るだけでなく、
+      // 承認グループ (CA11) → 承認設定。グループの箱を作るだけでなく、
       // 書類種別ごとの承認ステップ（何段目にどのグループか）も持つようになった
       // ため、旧パス名では中身と合わない。
       {
         source: "/master/approval-groups/:path*",
-        destination: "/master/approval-settings/:path*",
+        destination: "/config/approval-settings/:path*",
         permanent: true,
       },
       {
         source: "/master/approval-groups",
-        destination: "/master/approval-settings",
+        destination: "/config/approval-settings",
         permanent: true,
       },
 
@@ -368,7 +368,8 @@ const nextConfig: NextConfig = {
       {
         source:
           "/manual/:lang(ja|en|zh)/operations/masters/approval-group/:path*",
-        destination: "/manual/:lang/operations/masters/approval-setting/:path*",
+        destination:
+          "/manual/:lang/operations/configuration/approval-setting/:path*",
         permanent: true,
       },
 

@@ -6,7 +6,7 @@
  * 書類と同じ並び（_specs/design.md §8.2）:
  *   ActionCard（いまやること）→ SummaryGrid → 手続き状況 → 仕様 → ファイル → 履歴
  *
- * 版の一生は **下書き → (承認) → 確定**。承認の段は承認設定 (MS0B) の
+ * 版の一生は **下書き → (承認) → 確定**。承認の段は承認設定 (CA11) の
  * 「設計図の版」が決め、段が無ければ「確定」ボタン 1 つで確定する。
  * 確定前（下書き・差し戻し）だけ仕様とファイルを直せる（閲覧で開き、
  * 「編集」で編集 — §10.10）。確定した版は動かない。
@@ -124,7 +124,7 @@ export function DesignVersionDetail({
   productLabel: string;
   approval: ApprovalActionState;
   approvalTrail: ApprovalTrailView[];
-  /** 承認設定 (MS0B) に段があるか。無ければ「確定」で即確定する。 */
+  /** 承認設定 (CA11) に段があるか。無ければ「確定」で即確定する。 */
   flowConfigured: boolean;
   /** design_file:UPDATE — 仕様・ファイルを直し、確定へ進められる。 */
   canManage: boolean;
@@ -141,7 +141,7 @@ export function DesignVersionDetail({
   programs?: DesignProgramsData;
   /** 保留中の変更申請ごとの承認状態（申請 id → 状態）。 */
   changeApprovals?: Record<string, ApprovalActionState>;
-  /** 機種の選択肢（作業場所マスタ MS0D の中の機種）。 */
+  /** 機種の選択肢（作業場所マスタ OL11 の中の機種）。 */
   machineModelOptions?: { value: string; label: string }[];
   /** 工程マスタの選択肢。 */
   stepOptions?: { value: string; label: string }[];
@@ -307,7 +307,7 @@ export function DesignVersionDetail({
           value={
             v.requestNumber ? (
               <Anchor
-                href={`/sales/design-requests/${encodeURIComponent(v.requestNumber)}`}
+                href={`/production/design-requests/${encodeURIComponent(v.requestNumber)}`}
                 size="sm"
               >
                 {docNo(v.requestNumber)}

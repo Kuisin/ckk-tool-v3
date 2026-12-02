@@ -1,6 +1,6 @@
 /**
  * login-attempt-labels.test.ts — すべての method / reason に翻訳ラベルがある
- * ことを守る。無いと SY0D の一覧・詳細に生の enum 値がそのまま出る。
+ * ことを守る。無いと ZL14 の一覧・詳細に生の enum 値がそのまま出る。
  */
 
 import { describe, expect, it } from "vitest";

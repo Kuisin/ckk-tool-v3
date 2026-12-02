@@ -1,5 +1,5 @@
 /**
- * data.ts — 棚卸 (PD08) のサーバーサイド取得・マッピング。
+ * data.ts — 棚卸 (IC11) のサーバーサイド取得・マッピング。
  *
  * - 一覧: stock_takes（更新日の新しい順、拠点スコープ）。
  * - 詳細: 棚卸行 + 対象バケット（product_inventory / material_inventory を

@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * ディスプレイに映す画像の保存（SY09「ディスプレイ」）。
+ * ディスプレイに映す画像の保存（KD11「ディスプレイ」）。
  *
  * **Server Action ではなく Route Handler（POST /api/displays/[id]/image）から
  * 呼ぶ**こと。Server Action のリクエストボディは既定 1MB 上限で、掲示に使う

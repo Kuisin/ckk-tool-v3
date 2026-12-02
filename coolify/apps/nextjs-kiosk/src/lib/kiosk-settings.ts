@@ -1,7 +1,7 @@
 /**
  * kiosk-settings.ts — キオスク設定の**読み取り専用**アダプタ。server-only.
  *
- * 管理は nextjs-web の SY0A（/settings/kiosk）が行い、app.system_settings の
+ * 管理は nextjs-web の KD14（/kiosk/settings）が行い、app.system_settings の
  * `kiosk.apps` に保存する（nextjs-web/src/lib/kiosk-settings.ts と対応）。
  * ここではランチャーの表示 on/off を読むだけ。未設定・不正時は「全て有効」。
  */

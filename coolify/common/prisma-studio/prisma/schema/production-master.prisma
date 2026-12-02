@@ -9,7 +9,7 @@
 // ─── 地域（拠点のグループ。SCOPE.REGION の実体） ─────────────────────────────
 
 // scope_values は regions.code を参照する。管理 UI は 拠点マスタ配下
-// （/master/plants/regions — 変更頻度が低いため専用アプリ・opcode なし）。
+// （/org/plants/regions — 変更頻度が低いため専用アプリ・opcode なし）。
 model Region {
   id        Int      @id @default(autoincrement())
   code      String   @unique
@@ -485,9 +485,9 @@ model InspectionTemplate {
   sampleNaming          InspectionSampleNaming @default(GENERIC) @map("sample_naming")
   // 検査承認（InspectionRecord の検収）に要る宛先 — グループかカスタム
   // （この検査表だけの承認者・複数可）のどちらか一方（両方同時には設定
-  // しない。CM02 フォームの承認フロー（FormApprovalStep/
+  // しない。GF11 フォームの承認フロー（FormApprovalStep/
   // FormApprovalStepApprover）と同じ形）。グループは既存の承認設定アプリ
-  // MS0B が持つ approval_groups をそのまま使う。カスタムは
+  // CA11 が持つ approval_groups をそのまま使う。カスタムは
   // inspection_template_approvers（下記 InspectionTemplateApprover）。
   // どちらも未設定 = 誰でも検収できる（従来どおり）。
   // 段階を持つ N 段承認フロー（approval_flows）とは別物 — こちらは単段の
@@ -515,7 +515,7 @@ model InspectionTemplate {
 }
 
 // 検査表テンプレートのナビゲーション用グループ（例:「製品検査記録」
-// 「外観・コーティング検査」等）。判定・PDF には無関係 — MS09 一覧の
+// 「外観・コーティング検査」等）。判定・PDF には無関係 — MQ11 一覧の
 // 絞り込み・見出し分けだけに使う表示軸。承認グループ（ApprovalGroup）とは
 // 別物。
 model InspectionTemplateGroup {
@@ -533,7 +533,7 @@ model InspectionTemplateGroup {
 }
 
 // カスタム承認者（この検査表だけの指名。承認グループを作らずに 1..N 人を
-// 指す）。CM02 フォームの FormApprovalStepApprover と同じ形・同じ理由 —
+// 指す）。GF11 フォームの FormApprovalStepApprover と同じ形・同じ理由 —
 // 「この検査表は係長と品証の2人が見る」程度の単発の宛先のために毎回
 // 承認グループを作らせない。
 model InspectionTemplateApprover {

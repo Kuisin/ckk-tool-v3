@@ -9,7 +9,7 @@ import { fetchBillingOptions, fetchBpDetail } from "../../../_shared/bp-data";
 
 export const dynamic = "force-dynamic";
 
-/** 取引先 編集 (MS21). */
+/** 取引先 編集 (MB13). */
 export default async function MasterBusinessPartnersEditPage({
   params,
 }: {

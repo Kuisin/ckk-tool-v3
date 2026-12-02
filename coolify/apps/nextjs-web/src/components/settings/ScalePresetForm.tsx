@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * ScalePresetForm — 数量スケールのプリセット編集（SY02 の 1 セクション）。
+ * ScalePresetForm — 数量スケールのプリセット編集（CP11 の 1 セクション）。
  *
- * 「何本から何倍か」の表。価格表（SA02）で新しいバリアントを作るとき、この表が
+ * 「何本から何倍か」の表。価格表（SP21）で新しいバリアントを作るとき、この表が
  * 数量段階の初期値になる。行は**開始数量と倍率**だけ持ち、範囲（〜何本）は次の行の
  * 開始数量から導く — 隙間と重なりを作れない形にしてある。
  * 「単価」は画面上の試算用の基準単価 × 倍率で、保存はされない（読み合わせ用）。
@@ -38,7 +38,7 @@ import {
   validateScalePreset,
 } from "@/lib/price-scale-preset";
 
-const BASE = "/settings/trial-pricing-engine";
+const BASE = "/config/trial-pricing-engine";
 
 export function ScalePresetForm({ initial }: { initial: ScalePresetRow[] }) {
   const tr = useTranslations();

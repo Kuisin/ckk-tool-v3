@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 手動請求 (BL11)。締日を待たず、選んだ出荷から臨時の
+ * Server Actions — 手動請求 (BI12)。締日を待たず、選んだ出荷から臨時の
  * 請求書（下書き）を起こす。billing_closings には kind=MANUAL の行が
  * 1 本残る（実際の生成は lib/invoice-generation.ts generateManualInvoice —
  * 締日処理と同じ明細組み立て・税計算を通る）。

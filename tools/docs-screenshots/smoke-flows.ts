@@ -5,18 +5,18 @@
  *
  * いま見ているもの:
  *   1. AppTabs — 幅に収まらないときだけドロップダウンへ畳み、広げると戻る
- *   2. 未処理一覧 (CM01) のタブ表示設定（個人ごと）
- *   3. 申請・報告フォームの完了通知（共有設定 → 提出 → CM01 → 既読）
+ *   2. 未処理一覧 (GT11) のタブ表示設定（個人ごと）
+ *   3. 申請・報告フォームの完了通知（共有設定 → 提出 → GT11 → 既読）
  *   4. 個人の表示設定が **DB に入っていて端末をまたぐ**こと（別ブラウザ
  *      コンテキスト＝別端末で開き直して確かめる）
- *   5. 設計図 (PD06) と設計依頼 (SA06) の分離 — 版の系列が (製品 × 受注元) で
+ *   5. 設計図 (WD21) と設計依頼 (WD11) の分離 — 版の系列が (製品 × 受注元) で
  *      分かれること、依頼は成果物が無いと完了できないこと、成果物があれば
  *      完了できること、製品マスタ側からは書けないこと
  *   6. リッチテキスト — 設計依頼のコメント（スレッド）と設計図の版メモ
  *      （1 版 1 件）が書けて、読み込み直しても残ること
  *   7. 多言語の名称欄（LocalizedTextInput）— 打った文字がそのまま欄に入り、
- *      日本語も他言語も保存されること（MS0D 作業場所・地域）
- *   8. MS0D 作業場所が携帯幅で読めること — 表は 1 行 = 1 件へ、操作は「⋯」へ
+ *      日本語も他言語も保存されること（OL11 作業場所・地域）
+ *   8. OL11 作業場所が携帯幅で読めること — 表は 1 行 = 1 件へ、操作は「⋯」へ
  *      畳み、広げれば表に戻る
  *
  * 落ちたときに原因を追えるよう、check() には**実測値**（URL・幅・ラベル）を
@@ -75,7 +75,7 @@ async function main(): Promise<void> {
   await page.goto(`${APP}/general/tasks`, { waitUntil: "networkidle" });
   await page.waitForTimeout(400);
   const wideTabs = await page.locator('[role="tab"]:visible').count();
-  check("CM01: 広い画面ではタブが横並び", !(await collapsed(page)) && wideTabs > 1, `タブ ${wideTabs} 枚`);
+  check("GT11: 広い画面ではタブが横並び", !(await collapsed(page)) && wideTabs > 1, `タブ ${wideTabs} 枚`);
 
   // ── 2. AppTabs: 狭い画面ではドロップダウン ─────────────────────────
   await page.setViewportSize({ width: 390, height: 844 });
@@ -85,12 +85,12 @@ async function main(): Promise<void> {
   const menuButton = page.locator('.app-tabs-bar button[aria-haspopup="menu"]');
   const label = (await menuButton.count()) ? await menuButton.innerText() : "";
   check(
-    "CM01: 狭い画面ではドロップダウンへ畳む",
+    "GT11: 狭い画面ではドロップダウンへ畳む",
     isCollapsed && (await menuButton.isVisible()),
     `見出し「${label.trim()}」`,
   );
   check(
-    "CM01: 見出しに開いているタブが出る",
+    "GT11: 見出しに開いているタブが出る",
     label.includes("作業予定"),
     label.trim(),
   );
@@ -103,7 +103,7 @@ async function main(): Promise<void> {
   if (hasItem) await item.click();
   await page.waitForTimeout(600);
   check(
-    "CM01: 畳んだ状態でタブを選ぶと中身が切り替わる",
+    "GT11: 畳んだ状態でタブを選ぶと中身が切り替わる",
     hasItem > 0 && page.url().includes("tab=comments"),
     page.url(),
   );
@@ -111,7 +111,7 @@ async function main(): Promise<void> {
   // ── 3. 広げると横並びへ戻る ────────────────────────────────────────
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.waitForTimeout(600);
-  check("CM01: 広げると横並びに戻る", !(await collapsed(page)));
+  check("GT11: 広げると横並びに戻る", !(await collapsed(page)));
 
   // ── 4. 書類詳細でも不変条件（収まらないときだけ畳む）が成り立つ ────
   await page.goto(`${APP}/master/business-partners`, { waitUntil: "networkidle" });
@@ -142,7 +142,7 @@ async function main(): Promise<void> {
     check("取引先 詳細: 一覧に行が無く未確認", false, "demo データ無し");
   }
 
-  // ── 5. CM01 タブの表示/非表示（個人設定）────────────────────────────
+  // ── 5. GT11 タブの表示/非表示（個人設定）────────────────────────────
   await page.goto(`${APP}/general/tasks`, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "表示するタブ" }).click();
   await page.waitForTimeout(300);
@@ -153,7 +153,7 @@ async function main(): Promise<void> {
   await page.waitForTimeout(400);
   const labels = await page.locator('[role="tab"]:visible').allInnerTexts();
   check(
-    "CM01: 隠したタブが再読み込み後も出ない",
+    "GT11: 隠したタブが再読み込み後も出ない",
     !labels.some((l) => l.includes("文書のコメント")),
     labels.join(" / "),
   );
@@ -165,7 +165,7 @@ async function main(): Promise<void> {
     .locator('[role="tab"][aria-selected="true"]')
     .first()
     .innerText();
-  check("CM01: 隠したタブの URL は先頭タブへ落ちる", activeTab.includes("作業予定"), activeTab);
+  check("GT11: 隠したタブの URL は先頭タブへ落ちる", activeTab.includes("作業予定"), activeTab);
 
   // 元に戻す
   await page.goto(`${APP}/general/tasks`, { waitUntil: "networkidle" });
@@ -177,7 +177,7 @@ async function main(): Promise<void> {
 
   // ── 6. 申請・報告の完了通知（PR #656）を通しで ─────────────────────
   //    demo1 がフォームを作り、共有先（demo1 本人）に「完了通知」を付ける。
-  //    demo2 が提出 → demo1 に通知が届き、CM01 の「完了した申請」に出る。
+  //    demo2 が提出 → demo1 に通知が届き、GT11 の「完了した申請」に出る。
   const title = `E2E 完了通知 ${Date.now()}`;
   await page.goto(`${APP}/general/forms/new`, { waitUntil: "networkidle" });
   await page.getByLabel("タイトル").fill(title);
@@ -263,12 +263,12 @@ async function main(): Promise<void> {
   check("回答: 共有された相手が提出できる", canAnswer);
   await other.close();
 
-  // demo1 の CM01 に「完了した申請」が出る
+  // demo1 の GT11 に「完了した申請」が出る
   await page.goto(`${APP}/general/tasks`, { waitUntil: "networkidle" });
   await page.waitForTimeout(500);
   const tabShown =
     (await page.getByRole("tab", { name: /完了した申請/ }).count()) > 0;
-  check("CM01: 完了通知を受け取ると「完了した申請」タブが出る", tabShown);
+  check("GT11: 完了通知を受け取ると「完了した申請」タブが出る", tabShown);
   if (tabShown) {
     await selectTab(page, /完了した申請/);
     await page.waitForTimeout(400);
@@ -277,7 +277,7 @@ async function main(): Promise<void> {
     const panel = page.locator('[role="tabpanel"]:visible');
     const row = panel.getByText(title).first();
     const unread = await panel.getByText("未読").count();
-    check("CM01: 完了した申請が未読で並ぶ", (await row.count()) > 0 && unread > 0);
+    check("GT11: 完了した申請が未読で並ぶ", (await row.count()) > 0 && unread > 0);
     await row.click();
     let moved = true;
     try {
@@ -297,7 +297,7 @@ async function main(): Promise<void> {
       .filter({ hasText: title })
       .first();
     check(
-      "CM01: 開いた通知は既読になる",
+      "GT11: 開いた通知は既読になる",
       (await card.getByText("未読").count()) === 0,
     );
   }
@@ -361,7 +361,7 @@ async function main(): Promise<void> {
   await page.waitForTimeout(800);
   await device2.close();
 
-  // ── 5. 設計図 (PD06) × 設計依頼 (SA06) の分離 ───────────────────────
+  // ── 5. 設計図 (WD21) × 設計依頼 (WD11) の分離 ───────────────────────
   //
   // ここが今回いちばん壊れやすい。版の入口を 1 本にしたので、
   //   ・依頼の完了が「成果物あり」に依存する
@@ -372,7 +372,7 @@ async function main(): Promise<void> {
   await page.waitForTimeout(500);
   const seriesRows = await page.locator("tbody tr").allInnerTexts();
   check(
-    "PD06: 一覧が 1 行 = 1 系列（汎用と顧客別が別行）",
+    "WD21: 一覧が 1 行 = 1 系列（汎用と顧客別が別行）",
     seriesRows.some((r) => r.includes("汎用")) &&
       seriesRows.some((r) => r.includes("デモ商事")),
     `${seriesRows.length} 行`,
@@ -388,19 +388,19 @@ async function main(): Promise<void> {
     .count();
   const customerLatest = await page.locator("text=最新 v1").count();
   check(
-    "PD06: 版は (製品 × 受注元) ごとに数える（汎用 v2 / デモ商事 v1 が同居）",
+    "WD21: 版は (製品 × 受注元) ごとに数える（汎用 v2 / デモ商事 v1 が同居）",
     genericLatest > 0 && customerLatest > 0,
     `汎用 v2:${genericLatest} 顧客 v1:${customerLatest}`,
   );
 
   // 成果物ゼロの進行中依頼 → 「完了」ではなく登録への誘導が出る
-  await page.goto(`${APP}/sales/design-requests/DSG-202607-00001`, {
+  await page.goto(`${APP}/production/design-requests/DSG-202607-00001`, {
     waitUntil: "networkidle",
   });
   await page.waitForTimeout(500);
   const registerCta = page.getByRole("link", { name: "設計図に登録" });
   check(
-    "SA06: 成果物が無い依頼は完了できず、設計図の登録へ誘導する",
+    "WD11: 成果物が無い依頼は完了できず、設計図の登録へ誘導する",
     (await registerCta.count()) > 0,
     await page.getByText("図面を登録してください").first().innerText().catch(() => "(案内なし)"),
   );
@@ -408,7 +408,7 @@ async function main(): Promise<void> {
   await page.waitForTimeout(300);
   const doneItemAbsent =
     (await page.getByRole("menuitem", { name: "完了" }).count()) === 0;
-  check("SA06: そのとき操作メニューにも「完了」が出ない", doneItemAbsent);
+  check("WD11: そのとき操作メニューにも「完了」が出ない", doneItemAbsent);
   await page.keyboard.press("Escape");
 
   // 誘導先は製品・受注元が依頼で固定されている（選び直せない）
@@ -427,13 +427,13 @@ async function main(): Promise<void> {
     ? await customerSelect.isDisabled()
     : false;
   check(
-    "SA06→PD06: 依頼から来ると製品・受注元が固定される",
+    "WD11→WD21: 依頼から来ると製品・受注元が固定される",
     fixedNotice > 0 && customerDisabled,
     `案内:${fixedNotice} 受注元disabled:${customerDisabled}`,
   );
 
   // 成果物のある進行中依頼 → 完了できる
-  await page.goto(`${APP}/sales/design-requests/DSG-202607-00006`, {
+  await page.goto(`${APP}/production/design-requests/DSG-202607-00006`, {
     waitUntil: "networkidle",
   });
   await page.waitForTimeout(500);
@@ -441,7 +441,7 @@ async function main(): Promise<void> {
   await page.waitForTimeout(300);
   const doneItem = page.getByRole("menuitem", { name: "完了" });
   check(
-    "SA06: 成果物のある依頼は完了できる",
+    "WD11: 成果物のある依頼は完了できる",
     (await doneItem.count()) > 0,
     "DSG-202607-00006",
   );
@@ -459,7 +459,7 @@ async function main(): Promise<void> {
     .getByRole("link", { name: "設計図で管理" })
     .count();
   check(
-    "MS24: 製品マスタからは版を足せない（読み取り + 設計図へのリンクだけ）",
+    "MP13: 製品マスタからは版を足せない（読み取り + 設計図へのリンクだけ）",
     addFromMaster === 0 && manageLink > 0,
     `追加ボタン:${addFromMaster} 管理リンク:${manageLink}`,
   );
@@ -473,7 +473,7 @@ async function main(): Promise<void> {
   // 旧番号の URL は正規の URL へ送られる（転送で ?tab= が落ちないよう gotoDoc）。
   await gotoDoc(
     page,
-    `${APP}/sales/design-requests/DSG-202607-00001?tab=comments`,
+    `${APP}/production/design-requests/DSG-202607-00001?tab=comments`,
     { waitUntil: "networkidle" },
   );
   await page.waitForTimeout(800);
@@ -483,7 +483,7 @@ async function main(): Promise<void> {
   await page.getByRole("button", { name: "投稿" }).first().click();
   await page.waitForTimeout(1500);
   check(
-    "SA06: コメントを投稿できる",
+    "WD11: コメントを投稿できる",
     (await page.getByText(commentText).count()) > 0,
     commentText,
   );
@@ -492,7 +492,7 @@ async function main(): Promise<void> {
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForTimeout(800);
   check(
-    "SA06: コメントは再読み込み後も残る",
+    "WD11: コメントは再読み込み後も残る",
     (await page.getByText(commentText).count()) > 0,
   );
 
@@ -520,7 +520,7 @@ async function main(): Promise<void> {
   await memoDialog.getByRole("button", { name: "保存" }).first().click();
   await page.waitForTimeout(1500);
   check(
-    "PD06: 版ごとのメモを書ける",
+    "WD21: 版ごとのメモを書ける",
     (await page.getByText(memoText).count()) > 0,
     memoText,
   );
@@ -531,7 +531,7 @@ async function main(): Promise<void> {
   // TextInput にそのまま流すため）。値のつもりで `onChange: setNameJa` と
   // 書くと state にイベントが入り、欄が "[object Object]" になったうえ、
   // 保存で Server Action の直列化が落ちる（関数を含むオブジェクトは渡せない）。
-  // MS0D 作業場所 / 地域 / 承認フロー / SY09 端末名がまとめてこれで壊れていた。
+  // OL11 作業場所 / 地域 / 承認フロー / KD11 端末名がまとめてこれで壊れていた。
   // 型でも止めている（shells.tsx の jaProps）が、**入力→保存が通ること**は
   // 画面で見ないと分からないのでここで見る。
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -566,8 +566,8 @@ async function main(): Promise<void> {
 
   const stamp = Date.now().toString().slice(-6);
 
-  // MS0D 作業場所 — グループ追加
-  await page.goto(`${APP}/master/work-locations`, { waitUntil: "networkidle" });
+  // OL11 作業場所 — グループ追加
+  await page.goto(`${APP}/org/work-locations`, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "グループ追加" }).click();
   await page.waitForTimeout(600);
   const groupCode = `E2E-G${stamp}`;
@@ -577,16 +577,16 @@ async function main(): Promise<void> {
     .first()
     .fill(groupCode);
   const groupTyped = await fillLocalizedName("名称", `E2E 機械群 ${stamp}`, `E2E group ${stamp}`);
-  check("MS0D: 名称欄に打った文字がそのまま入る", groupTyped === `E2E 機械群 ${stamp}`, `欄の値「${groupTyped}」`);
+  check("OL11: 名称欄に打った文字がそのまま入る", groupTyped === `E2E 機械群 ${stamp}`, `欄の値「${groupTyped}」`);
   await page.getByRole("dialog").getByRole("button", { name: "作成" }).click();
   await page.waitForTimeout(2000);
   check(
-    "MS0D: グループを保存できる",
+    "OL11: グループを保存できる",
     (await page.getByText(groupCode).count()) > 0,
     groupCode,
   );
 
-  // MS0D 作業場所 — 場所追加（グループとは別のモーダル。両方直っているか）
+  // OL11 作業場所 — 場所追加（グループとは別のモーダル。両方直っているか）
   const groupCard = page
     .locator("div")
     .filter({ has: page.getByText(groupCode, { exact: true }) })
@@ -601,11 +601,11 @@ async function main(): Promise<void> {
     .first()
     .fill(locCode);
   const locTyped = await fillLocalizedName("名称", `E2E 機械 ${stamp}`, `E2E machine ${stamp}`);
-  check("MS0D: 場所の名称欄も文字がそのまま入る", locTyped === `E2E 機械 ${stamp}`, `欄の値「${locTyped}」`);
+  check("OL11: 場所の名称欄も文字がそのまま入る", locTyped === `E2E 機械 ${stamp}`, `欄の値「${locTyped}」`);
   await page.getByRole("dialog").getByRole("button", { name: "追加" }).click();
   await page.waitForTimeout(2000);
   check(
-    "MS0D: 作業場所を保存できる",
+    "OL11: 作業場所を保存できる",
     (await page.getByText(locCode).count()) > 0,
     locCode,
   );
@@ -628,14 +628,14 @@ async function main(): Promise<void> {
     .getByRole("textbox", { name: /名称（English）/ })
     .first()
     .inputValue();
-  check("MS0D: 多言語（English）も保存されている", savedEn === `E2E machine ${stamp}`, `「${savedEn}」`);
+  check("OL11: 多言語（English）も保存されている", savedEn === `E2E machine ${stamp}`, `「${savedEn}」`);
   await page.keyboard.press("Escape");
   await page.waitForTimeout(300);
   await page.keyboard.press("Escape");
   await page.waitForTimeout(300);
 
   // 地域（拠点マスタ配下）— 同じ部品を使う別画面
-  await page.goto(`${APP}/master/plants/regions`, { waitUntil: "networkidle" });
+  await page.goto(`${APP}/org/plants/regions`, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "地域を追加" }).click();
   await page.waitForTimeout(600);
   const regionCode = `e2e${stamp}`;
@@ -654,26 +654,26 @@ async function main(): Promise<void> {
     regionCode,
   );
 
-  // ── 9. MS0D 作業場所が携帯幅で読める ──────────────────────────────────
+  // ── 9. OL11 作業場所が携帯幅で読める ──────────────────────────────────
   //
   // 6 列の表を 390px に置くと 1 列 40px になり、操作 4 つのボタン列は幅を
   // 食い切る。design.md §20.2 のとおり「表 → 1 行 = 1 件」「ボタン列 →
   // メニュー」へ落とす。**幅で決まる**ので、広げれば表に戻ること
   // （デスクトップを犠牲にしていないこと）まで見る。
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${APP}/master/work-locations`, { waitUntil: "networkidle" });
+  await page.goto(`${APP}/org/work-locations`, { waitUntil: "networkidle" });
   await page.waitForTimeout(700);
   const overflowPx = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );
   check(
-    "MS0D 390px: 横にはみ出さない",
+    "OL11 390px: 横にはみ出さない",
     overflowPx <= 0,
     `はみ出し ${overflowPx}px`,
   );
   const theadCount = await page.locator("table thead").count();
   check(
-    "MS0D 390px: 6 列の表をやめて 1 行 = 1 件にする",
+    "OL11 390px: 6 列の表をやめて 1 行 = 1 件にする",
     theadCount === 0,
     `thead ${theadCount} 個`,
   );
@@ -682,11 +682,11 @@ async function main(): Promise<void> {
   const groupMenus = await page
     .getByRole("button", { exact: true, name: "操作メニュー" })
     .count();
-  check("MS0D 390px: 操作は「⋯」に畳む", groupMenus > 0, `${groupMenus} 個`);
+  check("OL11 390px: 操作は「⋯」に畳む", groupMenus > 0, `${groupMenus} 個`);
   const rowMenus = await page
     .getByRole("button", { exact: true, name: "操作" })
     .count();
-  check("MS0D 390px: 場所ごとの操作も「⋯」", rowMenus > 0, `${rowMenus} 個`);
+  check("OL11 390px: 場所ごとの操作も「⋯」", rowMenus > 0, `${rowMenus} 個`);
   await page
     .getByRole("button", { exact: true, name: "操作メニュー" })
     .first()
@@ -694,7 +694,7 @@ async function main(): Promise<void> {
   await page.waitForTimeout(400);
   const menuItems = await page.getByRole("menuitem").allInnerTexts();
   check(
-    "MS0D 390px: 畳んでも操作は 4 つとも残る",
+    "OL11 390px: 畳んでも操作は 4 つとも残る",
     menuItems.length === 4,
     menuItems.join(" / "),
   );
@@ -710,7 +710,7 @@ async function main(): Promise<void> {
     .first()
     .boundingBox();
   check(
-    "MS0D 390px: 種別管理の入力欄が細切れにならない",
+    "OL11 390px: 種別管理の入力欄が細切れにならない",
     (keyBox?.width ?? 0) > 200,
     `幅 ${Math.round(keyBox?.width ?? 0)}px`,
   );
@@ -722,9 +722,9 @@ async function main(): Promise<void> {
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForTimeout(700);
   const wideThead = await page.locator("table thead").count();
-  check("MS0D 1440px: 表に戻る", wideThead > 0, `thead ${wideThead} 個`);
+  check("OL11 1440px: 表に戻る", wideThead > 0, `thead ${wideThead} 個`);
   check(
-    "MS0D 1440px: 「⋯」は出さない",
+    "OL11 1440px: 「⋯」は出さない",
     (await page
       .getByRole("button", { exact: true, name: "操作メニュー" })
       .count()) === 0,

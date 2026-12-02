@@ -3,7 +3,7 @@ title: "出货单 — 操作手册"
 description: "把做好的产品发给客户时，用来记录发了什么、发了多少的单据。"
 screenshots: [delivery-order-list-01, delivery-order-new-01, delivery-order-detail-01, delivery-order-menu-01, delivery-order-confirm-01, delivery-order-delivery-notes-01, delivery-order-charges-01]
 ---
-把做好的产品发给客户时，用来记录 **发了什么、发了多少** 的 **出货单**（出荷書）。操作代码是 `SH01`。
+把做好的产品发给客户时，用来记录 **发了什么、发了多少** 的 **出货单**（出荷書）。操作代码是 `DO11`。
 
 > ⚠️ 本应用还在准备中。正式启用之前，界面和步骤可能会有变化。
 
@@ -48,7 +48,7 @@ screenshots: [delivery-order-list-01, delivery-order-new-01, delivery-order-deta
 - **状態（状态）** … 灰色是「下書き」（草稿），蓝色是「確定」（确定），绿色是「出荷済」（已出货）。
 - 上面的搜索框里可以输入出货单号、订单明细号、客户名称来筛选。这个搜索框是用来 **查找已经做好的出货单** 的，和新建时选择订单明细的那个栏位是两回事。
 - 一览里显示的是 **从自己所属据点发出的出货单**。
-- 处理 2 家以上本公司法人单据的人，会在出货单号旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/masters/own-company/user#company-badge)）。
+- 处理 2 家以上本公司法人单据的人，会在出货单号旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/organization/own-company/user#company-badge)）。
 - 点一行就能打开这张出货单的详细界面。
 
 ## 做一张出货单
@@ -192,7 +192,7 @@ flowchart TD
 
 能审批的人，画面上方会出现绿色的「**承認**」（审批）卡片，可以直接在那里批准或退回。不能审批的人，会看到灰色的「**承認依頼中**」（审批中）卡片。被退回后会变成红色的「**差し戻されました**」（已退回）卡片，请修改内容后重新确定。
 
-> 💡 是否需要审批由业务伙伴的设置决定（可分别针对允许范围的**内侧**和**外侧**设定）。**如果完全没有设置审批流程，或在[审批设置](/manual/zh/operations/masters/approval-setting/user)中把出货单的「使用审批」关闭了，就不会要求审批，直接确定。**
+> 💡 是否需要审批由业务伙伴的设置决定（可分别针对允许范围的**内侧**和**外侧**设定）。**如果完全没有设置审批流程，或在[审批设置](/manual/zh/operations/configuration/approval-setting/user)中把出货单的「使用审批」关闭了，就不会要求审批，直接确定。**
 
 ### 在详情画面确认
 
@@ -215,7 +215,7 @@ flowchart TD
 画面上有 3 项内容。
 
 - 不足的**品目・批次・不足数量**一览
-- 每行的「**在庫を見る**」（查看库存）… 在另一个标签页打开[库存・所要量](/manual/zh/operations/inventory/stock-requirements/user)（ST03），可以确认该品目之后是否有入库预定。
+- 每行的「**在庫を見る**」（查看库存）… 在另一个标签页打开[库存・所要量](/manual/zh/operations/inventory/stock-requirements/user)（IS21），可以确认该品目之后是否有入库预定。
 - 「**このまま出荷する**」（照样出货）和「**キャンセル**」（取消）
 
 点「キャンセル」（取消）则**什么都不会发生**（出货单仍是已确定状态）。
@@ -239,7 +239,7 @@ flowchart TD
 
 1. 出现**橙色提示**（「在庫が足りないまま出荷しました（品目 …: 不足 N）」——在库存不足的情况下出货了）。
    在自己关掉之前不会消失。
-2. 该品目的库存变为**负数**。在[库存一览](/manual/zh/operations/inventory/stock-overview/user)里以红色数字显示。
+2. 该品目的库存变为**负数**。在[按存放位置库存](/manual/zh/operations/inventory/stock-overview/user)里以红色数字显示。
 
 负数表示「台账与实物对不上」。修正方法有 2 种。
 

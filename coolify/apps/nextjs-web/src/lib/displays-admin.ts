@@ -1,9 +1,9 @@
 import "server-only";
 
 /**
- * displays-admin.ts — ディスプレイ（SY09 端末管理）の読み取り。server-only・読むだけ。
+ * displays-admin.ts — ディスプレイ（KD11 端末）の読み取り。server-only・読むだけ。
  *
- * 書き込みは settings/kiosk-devices/displays/actions.ts が持つ
+ * 書き込みは kiosk/devices/displays/actions.ts が持つ
  * （kiosk-admin.ts と同じ分担）。
  *
  * 死活は `last_seen_at` から**読むときに**計算する。状態列に持たせないのは、

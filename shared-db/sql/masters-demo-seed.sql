@@ -1,4 +1,4 @@
--- masters-demo-seed.sql — マスタアプリ（MS01〜MS0E）のマニュアル撮影用デモデータ。
+-- masters-demo-seed.sql — マスタアプリ（MB11〜OL21）のマニュアル撮影用デモデータ。
 --
 -- tools/docs-screenshots のローカル一時 DB に流す（orchestrate.ts SEED_FILES_POST）。
 -- sales-demo-seed.sql の「後」に適用する前提（デモ商事 BP-90001 =
@@ -20,8 +20,8 @@ BEGIN;
 -- ── 撮影用フラグ ────────────────────────────────────────────────────────────
 -- 撮影は APP_ENV=main で行うため、main 未公開のマスタアプリを撮影 DB に限り
 -- 明示有効化する（本番の feature-flags-seed.sql には影響しない）。
--- MS01（取引先）・MS04/MS05・MS0B（承認グループ）は feature-flags-seed.sql で
--- 有効化済み（顧客・最終需要家・外注企業は取引先マスタ MS01 に統合）。
+-- MB11（取引先）・MP11/MM21・CA11（承認グループ）は feature-flags-seed.sql で
+-- 有効化済み（顧客・最終需要家・外注企業は取引先マスタ MB11 に統合）。
 INSERT INTO app.feature_flags (key, is_enabled, description, updated_at) VALUES
   ('app:master-materials:main',            true, '素材（マニュアル撮影用）',             now()),
   ('app:master-process-steps:main',        true, '工程マスタ（マニュアル撮影用）',       now()),
@@ -115,7 +115,7 @@ UPDATE app.plants
 SET region_id = (SELECT id FROM app.regions WHERE code = 'R01')
 WHERE code IN ('F01', 'F02') AND region_id IS NULL;
 
--- ── 保管場所 + 棚（MS0E — F01 本社工場）────────────────────────────────────
+-- ── 保管場所 + 棚（OL21 — F01 本社工場）────────────────────────────────────
 -- フロアマップピン（floor_map_id/map_x/map_y）は未配置のまま（マップ画像は
 -- SeaweedFS が必要なため撮影ではマップ空状態を撮る）。
 INSERT INTO app.storage_locations (plant_id, code, name, sort_order, is_active, notes, created_at, updated_at)
@@ -140,7 +140,7 @@ VALUES
   ((SELECT id FROM app.storage_locations WHERE code = 'WH2'), 'B-2', '{"ja": "B-2", "en": "B-2"}'::jsonb, 1, true)
 ON CONFLICT (location_id, code) DO NOTHING;
 
--- ── 作業場所グループ + 作業場所（MS0D — F01 本社工場）──────────────────────
+-- ── 作業場所グループ + 作業場所（OL11 — F01 本社工場）──────────────────────
 -- type_key は組み込み種別（machine / area — lib/work-locations.ts）を使用。
 INSERT INTO app.work_location_groups (code, name, type_key, plant_id, sort_order, is_active, notes, created_at, updated_at)
 VALUES
@@ -171,7 +171,7 @@ VALUES
    '2026-07-01T10:12:00+09', '2026-07-01T10:12:00+09')
 ON CONFLICT (code) DO NOTHING;
 
--- ── 機種（MS0D「機種」タブ）と機械への割り当て ───────────────────────────────
+-- ── 機種（OL11「機種」タブ）と機械への割り当て ───────────────────────────────
 -- 加工プログラムは機種に当てる（design_program_machine_models）。NC旋盤 2 台は
 -- 同じ機種なので、プログラムは 1 本で両方に「この機種用」として出る。
 INSERT INTO app.machine_models (code, name, maker, sort_order, is_active, notes, created_at, updated_at)
@@ -191,7 +191,7 @@ UPDATE app.work_locations wl
   JOIN app.machine_models mm ON mm.code = v.model
  WHERE wl.code = v.loc AND wl.machine_model_id IS NULL;
 
--- ── 工程マスタの許可作業場所（MS08 — 段加工は「機械」種別 + 研磨機 1号機）──
+-- ── 工程マスタの許可作業場所（MR11 — 段加工は「機械」種別 + 研磨機 1号機）──
 -- 1 行 = 種別 or 個別のどちらか一方。行が無い工程は無制限。
 -- 固定 id + setval — テーブルに unique 制約が無いので再実行の重複を防ぐ。
 INSERT INTO app.process_step_work_locations (id, process_step_id, type_key, work_location_id, created_at)
@@ -204,7 +204,7 @@ ON CONFLICT (id) DO NOTHING;
 SELECT setval(pg_get_serial_sequence('app.process_step_work_locations', 'id'),
   GREATEST(9502, (SELECT COALESCE(MAX(id), 1) FROM app.process_step_work_locations)));
 
--- ── 検査表テンプレート（MS09 — DEMO-INS-01 v1/v2）──────────────────────────
+-- ── 検査表テンプレート（MQ11 — DEMO-INS-01 v1/v2）──────────────────────────
 -- 固定 id（9101/9102, 項目 9111〜/9121〜）+ setval — 項目 FK と撮影パスを決定的に
 -- する。v2 が最新（型付き項目 4 件・抜取 5 本）、v1 は旧版（バージョンタブ表示用。
 -- ロック表示は指示書/検査記録の参照で決まるため、未参照の v1 は「未使用」表示）。
@@ -272,7 +272,7 @@ UPDATE app.items                         SET created_at='2026-07-01T09:00:00+09'
 UPDATE app.plants                        SET created_at='2026-07-01T09:00:00+09', updated_at='2026-07-01T09:00:00+09'
   WHERE updated_at > '2026-07-31T00:00:00+09';
 
--- ── 料金マスタ（MS0G — 送料などの追加料金の項目）──────────────────────────────────────────
+-- ── 料金マスタ（MC11 — 送料などの追加料金の項目）──────────────────────────────────────────
 -- 出荷書の「追加料金」と料金マスタの撮影用。固定 id（9xxx）+ ON CONFLICT で冪等。
 --   9001 送料（VARIABLE — 使うたびに運賃を入れる。既定値は目安）
 --   9002 梱包料（FIXED — マスタの金額で固定）

@@ -3,7 +3,7 @@ title: "Delivery Order — User Manual"
 description: "A document that records what products you sent, and how many, when you ship finished products to a customer."
 screenshots: [delivery-order-list-01, delivery-order-new-01, delivery-order-detail-01, delivery-order-menu-01, delivery-order-confirm-01, delivery-order-delivery-notes-01, delivery-order-charges-01]
 ---
-This app creates a **delivery order** (出荷書) — a document that records **what you sent and how many** when finished products go out to a customer. The operation code is `SH01`.
+This app creates a **delivery order** (出荷書) — a document that records **what you sent and how many** when finished products go out to a customer. The operation code is `DO11`.
 
 > ⚠️ This app is still being prepared. Screens and steps may change before it is fully released.
 
@@ -48,7 +48,7 @@ When you open the app, you see a list of the delivery orders made so far.
 - **状態 (Status)** … Grey is 「下書き」 (Draft), blue is 「確定」 (Confirmed), green is 「出荷済」 (Shipped).
 - In the search box at the top you can type a delivery order number, a order line number, or a customer name to narrow the list. This box is for **finding delivery orders you have already made**; it is a different box from the one for picking a order line when you make a new delivery order.
 - The list shows **delivery orders sent from the site you belong to**.
-- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the delivery order number ([company badge](/manual/en/operations/masters/own-company/user#company-badge)).
+- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the delivery order number ([company badge](/manual/en/operations/organization/own-company/user#company-badge)).
 - Click a row to open the detail screen for that delivery order.
 
 ## Making a delivery order
@@ -193,7 +193,7 @@ flowchart TD
 
 If you can approve it, a green 「**承認**」 (Approve) card appears at the top of the screen, where you can approve or send it back on the spot. If you cannot, a gray 「**承認依頼中**」 (Pending approval) card appears instead. A rejection turns the card red — 「**差し戻されました**」 (Sent back) — so fix the contents and confirm again.
 
-> 💡 Whether approval is needed comes from the business partner's settings (set separately for **inside** and **outside** the tolerance). **In an environment where no approval flow has been set up at all, or when "use approval" is turned off for delivery orders in [approval settings](/manual/en/operations/masters/approval-setting/user), no approval is requested and it confirms straight away.**
+> 💡 Whether approval is needed comes from the business partner's settings (set separately for **inside** and **outside** the tolerance). **In an environment where no approval flow has been set up at all, or when "use approval" is turned off for delivery orders in [approval settings](/manual/en/operations/configuration/approval-setting/user), no approval is requested and it confirms straight away.**
 
 ### Checking it on the detail screen
 
@@ -216,7 +216,7 @@ When you press Ship, the stock is counted first. If there is enough, the shipmen
 It shows three things.
 
 - A list of the **items, lots and shortage quantities** that are short
-- 「**在庫を見る**」 (View stock) on each row … opens [Stock requirements](/manual/en/operations/inventory/stock-requirements/user) (ST03) in another tab, where you can check whether that item is due to come in.
+- 「**在庫を見る**」 (View stock) on each row … opens [Stock requirements](/manual/en/operations/inventory/stock-requirements/user) (IS21) in another tab, where you can check whether that item is due to come in.
 - 「**このまま出荷する**」 (Ship anyway) and 「**キャンセル**」 (Cancel)
 
 Pressing 「キャンセル」 (Cancel) **changes nothing** (the delivery order stays confirmed).
@@ -240,7 +240,7 @@ Two things then happen.
 
 1. An **orange notice** appears (「在庫が足りないまま出荷しました（品目 …: 不足 N）」 — shipped while stock was short).
    It stays until you close it yourself.
-2. The stock of that item goes **negative**. In [Stock overview](/manual/en/operations/inventory/stock-overview/user) it is shown as a red number.
+2. The stock of that item goes **negative**. In [Stock by location](/manual/en/operations/inventory/stock-overview/user) it is shown as a red number.
 
 A negative number is a sign that the ledger and the actual goods do not match. There are two ways to fix it.
 

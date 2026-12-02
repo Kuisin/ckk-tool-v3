@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PurchaseOrderDetail — 素材発注書 詳細 (PU22, design.md §8.2)。
+ * PurchaseOrderDetail — 素材発注書 詳細 (PO13, design.md §8.2)。
  *
  * 最上部の ActionCard（いまやること — 権限で色が変わる）+ SummaryGrid +
  * 手続き状況（ProcedurePanel — 依頼→承認→発注→入荷完了、購買依頼 ← / 素材入荷 →）
@@ -320,7 +320,7 @@ export function PurchaseOrderDetail({
    */
   let actionCard: ReactNode = null;
   if (po.status === "DRAFT" || po.status === "REQUESTED") {
-    // 依頼・承認・差し戻しは 4 書類共通のカードに任せる（段数は承認設定 MS0B）
+    // 依頼・承認・差し戻しは 4 書類共通のカードに任せる（段数は承認設定 CA11）
     actionCard = (
       <ApprovalActionCard
         approval={approval}

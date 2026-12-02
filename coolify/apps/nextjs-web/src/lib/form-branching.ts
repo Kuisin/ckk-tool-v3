@@ -1,9 +1,9 @@
 /**
- * form-branching.ts — フォーム (CM02) のセクション（複数ページ）と、
+ * form-branching.ts — フォーム (GF11) のセクション（複数ページ）と、
  * 回答による分岐（スキップ）の語彙・検証・評価（純ロジック）。
  *
  * 条件の語彙・評価そのものは lib/approval-conditions.ts
- * （条件付き承認フロー、MS0B）を再利用する — `FlowCondition` /
+ * （条件付き承認フロー、CA11）を再利用する — `FlowCondition` /
  * `evaluateCondition` / `evaluateConditions` / `matchFlowRule` は
  * `ApprovalTargetType` に依存しない純粋な形なので、ここではそのまま使う。
  * 書類種別ごとに固定された「条件へ使える属性」の一覧

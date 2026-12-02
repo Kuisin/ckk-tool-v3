@@ -93,42 +93,42 @@ icon: #circle-x;
 /prop/
 
 <APP_PD02>
-label: PD02;
+label: WO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PU01>
-label: PU01;
+label: PR11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PU02>
-label: PU02;
+label: PO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PU03>
-label: PU03;
+label: PO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PU04>
-label: PU04;
+label: PS11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_CM01>
-label: CM01;
+label: GT11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -167,7 +167,7 @@ text-color: #5b21b6;
 [role_prod: 发现材料不足] <block_neutral>
 label: 不足;
 props: APP_PD02;
-desc: 在工单中选择材料时会与库存比较，不足且无预计到货时显示「没有预计到货」。库存・需求量（ST03）中也能看到。不会自动生成采购申请。;
+desc: 在工单中选择材料时会与库存比较，不足且无预计到货时显示「没有预计到货」。库存・需求量（IS21）中也能看到。不会自动生成采购申请。;
 if (采购方式) is (通过采购单) than #blue
   if (起点) is (从采购申请) than #blue
     [role_prod: 创建采购申请] <block_apply>
@@ -177,7 +177,7 @@ if (采购方式) is (通过采购单) than #blue
     [role_prod: 申请审批] <block_apply>
     label: 审批申请;
     props: APP_PU01;
-    desc: 审批设置（MS0B）中「承認を使う」（使用审批）为开启但没有级时无法申请（关闭则不经审批直接「已批准」）。状态变为「审批中」，并通知第一级审批组。;
+    desc: 审批设置（CA11）中「承認を使う」（使用审批）为开启但没有级时无法申请（关闭则不经审批直接「已批准」）。状态变为「审批中」，并通知第一级审批组。;
     if (审批判断) is (退回) than #red
       [role_prod: 修改后重新申请] <block_reject>
       label: 退回;

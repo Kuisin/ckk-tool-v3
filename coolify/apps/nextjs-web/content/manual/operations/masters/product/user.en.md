@@ -3,7 +3,7 @@ title: "Product — User Manual"
 description: "A ledger for the products you make. The products you register here become the choices in the 「製品」 (Product) field of price estimates and quotes."
 screenshots: [master-product-list-01, master-product-new-01, master-product-detail-01, master-product-routes-01, master-product-route-new-01]
 ---
-This is a ledger for the products you make. The operation code is `MS04`.
+This is a ledger for the products you make. The operation code is `MP11`.
 
 **If a product is not registered, you cannot make a [Price Estimate](/manual/en/operations/sales/trial-estimate/user), a [Price List](/manual/en/operations/sales/price-list/user) or a [Quote](/manual/en/operations/sales/quote/user).** When a new product comes up, register it on this screen first.
 
@@ -98,7 +98,7 @@ The screen of a saved product has five tabs (an other-company product has no 「
 - **関連** (Related) … this product's drawings (one series per ordering customer), design requests and price lists, listed per customer. Click one to open it.
 - **履歴** (History) … the record of when and who changed this registration.
 
-To correct the content, press 「**編集**」 (Edit) at the top right of the screen. When you need a drawing made, 「**設計依頼を起票**」 (Raise a design request) in the menu at the top right (the button with three dots) opens a new [design request](/manual/en/operations/sales/design-request/user) with this product already chosen.
+To correct the content, press 「**編集**」 (Edit) at the top right of the screen. When you need a drawing made, 「**設計依頼を起票**」 (Raise a design request) in the menu at the top right (the button with three dots) opens a new [design request](/manual/en/operations/production/design-request/user) with this product already chosen.
 
 ## Registering customer product codes
 
@@ -119,13 +119,13 @@ The same customer cannot appear on two rows (one code per customer). A code alre
 
 ## Viewing drawings
 
-The "related" tab shows this product's drawings. **This view is read-only** — registering, editing and deleting happen in [Drawing](/manual/en/operations/production/design-file/user) (PD06). Keeping one place to write is what keeps version numbering consistent across screens. Use「**設計図で管理**」(manage in Drawing) at the top right to go there.
+The "related" tab shows this product's drawings. **This view is read-only** — registering, editing and deleting happen in [Drawing](/manual/en/operations/production/design-file/user) (WD21). Keeping one place to write is what keeps version numbering consistent across screens. Use「**設計図で管理**」(manage in Drawing) at the top right to go there.
 
 **Versions are counted per product and customer.** The same product grows a separate drawing for each customer, so customer A's v3 sits next to customer B's v1 on one product. A series with no customer is the **generic** one, used by work orders for customers that have no drawing of their own. Each series gets its own heading, with a thumbnail of the latest version on top (select it to enlarge; 3D models rotate in place).
 
 Each version carries a source tag.
 
-- **依頼 (request)** — registered as the deliverable of a [design request](/manual/en/operations/sales/design-request/user).
+- **依頼 (request)** — registered as the deliverable of a [design request](/manual/en/operations/production/design-request/user).
 - **手動 (manual)** — registered without going through a request.
 
 ## Registering the order of the process steps
@@ -213,7 +213,7 @@ How it is counted. The default is pieces.
 
 The consumption tax category for this product. It decides the tax on quotes and invoices.
 
-Left empty, the **default** of the [tax category](/manual/en/operations/masters/tax-category/user) master applies — normally the standard 10% rate. Only pick a category for products on the reduced rate.
+Left empty, the **default** of the [tax category](/manual/en/operations/configuration/tax-category/user) master applies — normally the standard 10% rate. Only pick a category for products on the reduced rate.
 
 If the business partner has a tax category of its own, **that wins** (for a tax-exempt partner, for example).
 

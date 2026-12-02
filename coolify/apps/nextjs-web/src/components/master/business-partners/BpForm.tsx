@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * BpForm.tsx — 取引先 新規作成 / 編集フォーム (MS11 / MS21).
+ * BpForm.tsx — 取引先 新規作成 / 編集フォーム (MB12 / MB13).
  *
  * 法人基本情報（BpBaseFields 共通）+ ロール付与 + ロール別の情報。
  * ロールのチェックを入れると、そのロールの入力セクションが現れる。外すと
@@ -140,7 +140,7 @@ export function BpForm({
   billingOptions: Option[];
   /** 営業担当に選べるユーザー（有効な社員アカウント）。 */
   salesRepOptions: Option[];
-  /** 税区分マスタ (MS0F) の選択肢。空欄は「製品に従う」。 */
+  /** 税区分マスタ (CT11) の選択肢。空欄は「製品に従う」。 */
   taxCategoryOptions: Option[];
 }) {
   const tr = useTranslations();

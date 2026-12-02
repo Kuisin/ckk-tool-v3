@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DesignRequestDetail — 設計依頼書 詳細 (SA26, design.md §8.2).
+ * DesignRequestDetail — 設計依頼書 詳細 (WD13, design.md §8.2).
  *
  * 最上部の ActionCard（いまやること — 権限で色が変わる）+ SummaryGrid +
  * 手続き状況（ProcedurePanel — 依頼→承認→着手→完了、見積書・注文明細 ← /
@@ -9,7 +9,7 @@
  *
  * 状態別アクション:
  *   DRAFT / REJECTED: 承認依頼 + 編集 / キャンセル
- *   REQUESTED: 承認 / 差し戻し（理由必須 → REJECTED）— 段数は承認設定 MS0B
+ *   REQUESTED: 承認 / 差し戻し（理由必須 → REJECTED）— 段数は承認設定 CA11
  *   PENDING: 着手 / 担当者変更 / 製品の紐付け / キャンセル
  *   IN_PROGRESS: 完了（要・設計図の版）/ 担当者変更 / 製品の紐付け / キャンセル
  *   COMPLETED: 差し戻し（作業の巻き戻し。承認は取りなおさない）
@@ -54,7 +54,7 @@ import {
   requestDesignApproval,
   setDesignAssignee,
   startDesign,
-} from "@/app/(dashboard)/sales/design-requests/actions";
+} from "@/app/(dashboard)/production/design-requests/actions";
 import {
   ApprovalActionCard,
   type ApprovalActionState,
@@ -125,7 +125,7 @@ import {
   isIssuedDesign,
 } from "./model";
 
-const BASE_PATH = "/sales/design-requests";
+const BASE_PATH = "/production/design-requests";
 
 interface Option {
   value: string;
@@ -435,8 +435,8 @@ export function DesignRequestDetail({
               {
                 key: "product",
                 label: request.productName,
-                // 見出しどおり製品マスタ (MS24) へ — 最新図面はそこに出る。
-                // 設計図 (PD06) へは「設計図で管理」ボタンから行ける。
+                // 見出しどおり製品マスタ (MP13) へ — 最新図面はそこに出る。
+                // 設計図 (WD21) へは「設計図で管理」ボタンから行ける。
                 href: `/master/products/${request.itemId}`,
                 note: tr("sales.designRequests.whereTheLatestDrawingApplies"),
               },
@@ -494,7 +494,7 @@ export function DesignRequestDetail({
       />
     );
   } else if (canComplete(request)) {
-    // 成果物 = この依頼から出来た版。登録は 設計図 (PD06) の仕事なので、
+    // 成果物 = この依頼から出来た版。登録は 設計図 (WD21) の仕事なので、
     // 未登録のうちは「完了」ではなく登録画面へ送る（押せない完了ボタンを
     // 置いても、次に何をすればいいかが判らない）。
     actionCard = hasProducedVersion ? (
@@ -843,7 +843,7 @@ export function DesignRequestDetail({
         </Tabs.Panel>
 
         {/* 設計ファイル — 作業ファイル（添付）と、成果物の版（読み取り専用）。
-            版の登録・編集・削除は 設計図 (PD06) が持つ。ここに 2 つ目の
+            版の登録・編集・削除は 設計図 (WD21) が持つ。ここに 2 つ目の
             書き込み口を作ると、採番と is_latest の付け替えが 2 箇所になる。 */}
         <Tabs.Panel pt="md" value="files">
           <Stack gap="md">

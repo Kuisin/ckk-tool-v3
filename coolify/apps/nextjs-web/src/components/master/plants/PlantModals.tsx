@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PlantModals.tsx — 拠点の削除 / 有効・無効切替ポップアップ (MS0C).
+ * PlantModals.tsx — 拠点の削除 / 有効・無効切替ポップアップ (OS11).
  *
  * 拠点コードは作成後不変のため複製モーダルは持たない（類似拠点は新規作成で
  * コードを変えて登録する）。
@@ -13,7 +13,7 @@ import { useTransition } from "react";
 import {
   deletePlants,
   setPlantsActive,
-} from "@/app/(dashboard)/master/plants/actions";
+} from "@/app/(dashboard)/org/plants/actions";
 import { ConfirmModal, type ModalBaseProps } from "@/components/ui/modals";
 
 export interface PlantModalTarget {

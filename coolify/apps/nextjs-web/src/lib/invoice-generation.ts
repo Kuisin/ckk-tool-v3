@@ -1,7 +1,7 @@
 /**
  * invoice-generation.ts — 出荷から請求書（DRAFT）を組み立てる唯一の場所。server-only.
  *
- * 締日処理（BL02, SCHEDULED — PENDING の締日行から）と手動請求（BL11,
+ * 締日処理（BC11, SCHEDULED — PENDING の締日行から）と手動請求（BI12,
  * MANUAL — 選んだ納品書/出荷書から）の両方が**同じ明細組み立て・税計算**を
  * 通る。別々に書くと、締め済みかどうかで請求額の数え方が変わり得る
  * （§9 更新: 締日処理は「締め → 下書きまで 1 回」、手動請求は締日を待たない
@@ -230,8 +230,8 @@ async function buildInvoiceDraft(
         deliveryOrderId: s.id,
         deliveryNoteId: deliveryNote?.id ?? null,
         orderLineId: null,
-        // 由来は料金マスタ（MS0G）— 手動費用の判定（deliveryOrderId が
-        // null かどうか）には効かないが、この行が MS0G のどの項目から
+        // 由来は料金項目（MC11）— 手動費用の判定（deliveryOrderId が
+        // null かどうか）には効かないが、この行が MC11 のどの項目から
         // 来たのかの追跡には要る（tables.md invoice_items.charge_item_id）。
         chargeItemId: c.chargeItemId,
         description: {

@@ -1,9 +1,9 @@
 ---
-title: "User Management — Operation Manual"
+title: "Users — Operation Manual"
 description: "An app for seeing the list of people who use the system, checking what each person is allowed to do, and changing their roles and assigned sites."
 screenshots: [settings-users-list-01, settings-users-detail-01, settings-users-roles-01, settings-users-plants-01, settings-users-permissions-01]
 ---
-An app for seeing the list of people who use the system and checking **what each person is allowed to do**. The operation code is `SY01`.
+An app for seeing the list of people who use the system and checking **what each person is allowed to do**. The operation code is `ZU11`.
 
 You cannot add a person or change a name or email here (those are brought in from the company's shared login system). The only things this screen changes are **roles**, **assigned sites** and **suspension (and restoring)**.
 
@@ -26,18 +26,18 @@ You cannot add a person or change a name or email here (those are brought in fro
 ## Before you start
 
 - You need the **User administration** (`user_admin`) permission to open this app. If you cannot open it, the screen says you lack the permission (`user_admin:READ`). Please ask your system administrator.
-- Changes to roles and assigned sites, and suspending or restoring a person, take effect immediately for a system administrator. Anyone else writes a reason and submits a request, and the change **takes effect when another person approves it** ([Privileged access](/manual/en/operations/system/privileged-access/user) (SY0G)).
+- Changes to roles and assigned sites, and suspending or restoring a person, take effect immediately for a system administrator. Anyone else writes a reason and submits a request, and the change **takes effect when another person approves it** ([Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21)).
 - You cannot add people, delete people, or change their names in this app. People are managed by the company's shared login system.
 
 ## How to open it
 
-Press **ユーザー管理** (User Management) inside 「システム」 (System) on the home screen. Or type `SY01` into the search box at the top of the screen.
+Press **ユーザー** (Users) inside 「システム管理」 (Administration) on the home screen. Or type `ZU11` into the search box at the top of the screen.
 
 ## How to read the screen
 
 When you open the app, the list of registered people is shown.
 
-![User Management list screen](../../../assets/screenshots/settings-users-list-01.png)
+![Users list screen](../../../assets/screenshots/settings-users-list-01.png)
 
 - **ユーザー名** (Username) … the ID used to log in.
 - **表示名** (Display name) … the name shown on the screen.
@@ -88,7 +88,7 @@ This is the list of what the person can actually do right now. However many role
 Here is how to read the table.
 
 - 「**権限コード**」 (Permission code) … which permission it is. The permission's name (for example 見積書 (quotes) or システム管理 (system administration)) is shown on top, with its short code (`quote`, `system` and so on) in small letters below. When you ask about it, either one is fine.
-- 「**アクション**」 (Action) … what the person may do: 閲覧 (look only), 作成 (create), 更新 (change), 削除 (remove), 書き出し (export), and 管理 (operations for administrators). Note that whether someone can **approve** documents is not decided here — who can approve is decided by the approval groups in [承認設定](/manual/en/operations/masters/approval-setting/user) (Approval Settings, MS0B).
+- 「**アクション**」 (Action) … what the person may do: 閲覧 (look only), 作成 (create), 更新 (change), 削除 (remove), 書き出し (export), and 管理 (operations for administrators). Note that whether someone can **approve** documents is not decided here — who can approve is decided by the approval groups in [承認設定](/manual/en/operations/configuration/approval-setting/user) (Approval Settings, CA11).
 - 「**スコープ**」 (Scope) … how far the permission reaches: 全社 (the whole company), 拠点 (their own site only), 地域 (their own region only), 自分の担当 (only the data they are responsible for), and so on. For site and region, the targets follow in brackets.
 
 When there is nothing, 「**権限がありません**」 (No permissions) is shown.
@@ -97,12 +97,12 @@ When there is nothing, 「**権限がありません**」 (No permissions) is sh
 
 The person's login records. Both successful and failed logins from the last 30 days are listed, newest first.
 
-> 💡 This block and 「登録端末（Web）」 below are shown only to people with the "Personal data access" permission. Others see the notice "Viewing login history and registered devices requires the "Personal data access" permission (personal_data)." and a link to [Login history](/manual/en/operations/system/login-history/user) (`SY0D`) narrowed to that person.
+> 💡 This block and 「登録端末（Web）」 below are shown only to people with the "Personal data access" permission. Others see the notice "Viewing login history and registered devices requires the "Personal data access" permission (personal_data)." and a link to [Login history](/manual/en/operations/system/login-history/user) (`ZL14`) narrowed to that person.
 
 - Each line shows 「**成功**」 (Success, green) or 「**失敗**」 (Failure, red) and how they logged in. For a failure, the reason is shown too.
-- The date and time are on the right. Details such as where they connected from (IP address) are checked in [Login history](/manual/en/operations/system/login-history/user) (`SY0D`) after approval.
-- If failures keep happening, it is a cue to check whether the person is mistyping or whether someone else is trying. To look at everyone at once, use [Login history](/manual/en/operations/system/login-history/user) (`SY0D`).
-- **View all in login history (SY0D)**, to the right of the heading, opens [Login history](/manual/en/operations/system/login-history/user) narrowed to this person over the whole period. This block only shows up to 30 records from the last 30 days, so use it to look further back.
+- The date and time are on the right. Details such as where they connected from (IP address) are checked in [Login history](/manual/en/operations/system/login-history/user) (`ZL14`) after approval.
+- If failures keep happening, it is a cue to check whether the person is mistyping or whether someone else is trying. To look at everyone at once, use [Login history](/manual/en/operations/system/login-history/user) (`ZL14`).
+- **View all in login history (ZL14)**, to the right of the heading, opens [Login history](/manual/en/operations/system/login-history/user) narrowed to this person over the whole period. This block only shows up to 30 records from the last 30 days, so use it to look further back.
 - When there are no records, 「**この期間のログイン記録はありません**」 (There are no login records in this period) is shown.
 
 ### 登録端末（Web） (Registered devices, web)
@@ -125,7 +125,7 @@ The 「**編集**」 (Edit) button appears at the top right of 「**ロール割
 4. To take a role away, click it once more to deselect it.
 5. Press 「**保存**」 (Save), or 「**承認を依頼**」 (Request approval) when approval is needed.
 
-For a system administrator the change takes effect straight away. **For everyone else nothing changes yet** — write 「**変更の理由**」 (Reason for the change) and submit, and an approval request appears in [Privileged access](/manual/en/operations/system/privileged-access/user) (SY0G). **The change takes effect when someone else approves it.** You cannot approve your own request.
+For a system administrator the change takes effect straight away. **For everyone else nothing changes yet** — write 「**変更の理由**」 (Reason for the change) and submit, and an approval request appears in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21). **The change takes effect when someone else approves it.** You cannot approve your own request.
 
 As a diagram:
 
@@ -134,7 +134,7 @@ flowchart TD
   e["Choose roles and save"] --> q{"System administrator?"}
   q -->|"Yes"| ok["The change takes effect straight away"]
   q -->|"No"| r["Write 変更の理由 (Reason for the change)<br/>and press 承認を依頼 (Request approval)"]
-  r --> w["An approval request appears in<br/>Privileged access (SY0G)"]
+  r --> w["An approval request appears in<br/>Privileged access (ZU21)"]
   w -->|"Someone else approves"| ok2["The change takes effect"]
 ```
 
@@ -212,7 +212,7 @@ A. You cannot add people from this app. Information about people is brought in f
 A. Press 「**編集**」 (Edit) on 「**ロール割当**」 on the detail screen (see "[Changing ロール (roles)](#changing-ロール-roles)"). If the button does not appear, you do not have permission. Please ask your system administrator.
 
 **Q. I saved the roles, but the person's permissions have not changed.**
-A. A change made by anyone who is not a system administrator **does not take effect until it is approved**. Check in [Privileged access](/manual/en/operations/system/privileged-access/user) (SY0G) whether your request is still pending approval.
+A. A change made by anyone who is not a system administrator **does not take effect until it is approved**. Check in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21) whether your request is still pending approval.
 
 **Q. The 「編集」 (Edit) button does not appear.**
 A. Changing roles and assigned sites needs the "User administration" permission. Everyone else can only look. Please ask your system administrator.

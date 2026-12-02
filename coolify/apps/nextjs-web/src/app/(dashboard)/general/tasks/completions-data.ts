@@ -1,5 +1,5 @@
 /**
- * completions-data.ts — 未処理一覧 (CM01)「完了した申請」のデータソース。
+ * completions-data.ts — 未処理一覧 (GT11)「完了した申請」のデータソース。
  *
  * 出すのは **自分宛に届いた完了通知**（form_completion_notices）だけ。
  * 「完了した申請ぜんぶ」ではない — 誰に知らせるかはフォームの共有設定
@@ -94,7 +94,7 @@ export async function fetchCompletedRequests(): Promise<CompletedRequestRow[]> {
       readAt: r.readAt?.toISOString() ?? null,
     }));
   } catch {
-    // CM01 はホームの次によく開く画面 — 1 セクションが読めなくても他は出す。
+    // GT11 はホームの次によく開く画面 — 1 セクションが読めなくても他は出す。
     return [];
   }
 }

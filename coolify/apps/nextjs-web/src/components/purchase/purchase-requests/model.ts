@@ -1,5 +1,5 @@
 /**
- * model.ts — 購買依頼 (PU01) view-model types + pure helpers.
+ * model.ts — 購買依頼 (PR11) view-model types + pure helpers.
  *
  * Model (app.purchase_requests — uuid PK + doc_ref unique):
  *   依頼番号 PRQ-FFFF-NNNNN は DB が INSERT 時に払い出す（自社法人 × 会計年度）。
@@ -22,7 +22,7 @@ export type PurchaseRequestStatus =
   | "ORDERED"
   | "CANCELLED";
 
-/** 一覧 (PU01) の1行。 */
+/** 一覧 (PR11) の1行。 */
 export interface PurchaseRequestRow {
   /** id の姿（`CKK~PRQ-2026-00001`）。 */
   requestNumber: string;
@@ -62,7 +62,7 @@ export interface PurchaseRequestHistoryView {
   notes: string | null;
 }
 
-/** 詳細 (PU21) view model。 */
+/** 詳細 (PR13) view model。 */
 export interface PurchaseRequestView {
   /** DB uuid — 内部参照用。 */
   id: string;

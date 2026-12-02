@@ -119,7 +119,7 @@ The Raspberry Pi restarts. **You can unplug the keyboard now.**
 After restarting, the TV shows a 12-character link code.
 **From here it is exactly the same as a shared tablet.**
 
-On a PC, open **Devices (SY09)** and go to the "Displays" tab.
+On a PC, open **Devices (KD11)** and go to the "Displays" tab.
 
 1. Press "Add a display".
 2. Enter a name people on the floor will use (for example `Line A entrance`).
@@ -168,7 +168,7 @@ scale are set per screen, and disabling one leaves the other running.
 screen, or while you wait for a Pi to arrive.
 
 1. Open `https://ckk-kiosk.kai-lab.net/display` in a browser
-2. Register the link code it shows, from Devices (SY09) → Displays
+2. Register the link code it shows, from Devices (KD11) → Displays
 3. Press `F11` for full screen and it looks the same as a TV
 
 ### Two screens from one PC
@@ -206,7 +206,7 @@ Without the numbers, both windows share one registration and show the same thing
 ## Changing things later
 
 **You never need to touch the Raspberry Pi.** Use the "Displays" tab of
-**Devices (SY09)** on a PC.
+**Devices (KD11)** on a PC.
 
 | What you want | How |
 |---|---|
@@ -232,10 +232,10 @@ network returns. You do not have to do anything.
 
 **Q. It went back to the link code screen**
 A. That display has been revoked or unlinked. Check its state in the Displays
-tab of Devices (SY09). To use it again, register it with the code shown.
+tab of Devices (KD11). To use it again, register it with the code shown.
 
 **Q. It says 「この画面は一時停止されています。」 (This screen has been paused)**
-A. It was paused in Devices (SY09). It cannot be re-registered from this screen.
+A. It was paused in Devices (KD11). It cannot be re-registered from this screen.
 Open the display in the Displays tab of Devices and press "Resume".
 
 **Q. The power went off. Do I have to set it up again?**

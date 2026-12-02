@@ -74,34 +74,36 @@ The old `.kai-lab.net` addresses for `dock` / `monitor` / `chat` still work for 
 | `https://app.ckk-tool.co.jp/admin-manual` | Admin manual (this page — login required) |
 | `https://app.ckk-tool.co.jp/portal` | Partner portal (**for outside business partners**; they sign in with a portal account, not an employee login) |
 
-## System settings screens (`/settings`)
+## Settings and administration screens
 
-Every app in the System category lives under `/settings` in the business app.
-Append the path to `https://app.ckk-tool.co.jp` for production or
-`https://app-dev.ckk-tool.co.jp` for staging. Opening `/settings` on its own takes
-you to the System section of the home screen.
+Settings and administration apps are placed by category: Organization under `/org`,
+Configuration under `/config`, Integrations under `/integration`, Shared devices
+under `/kiosk`, and Administration under `/settings`. Append the path to
+`https://app.ckk-tool.co.jp` for production or `https://app-dev.ckk-tool.co.jp` for
+staging. Opening `/settings` on its own takes you to the Administration section of
+the home screen.
 
 | Path | Operation code | App |
 | --- | --- | --- |
-| `/settings/users` | SY01 | Users |
-| `/settings/trial-pricing-engine` | SY02 | Price estimate engine |
-| `/settings/product-items` | SY03 | Product items |
-| `/settings/product-types` | SY04 | Product types |
-| `/settings/apps` | SY05 | Apps |
-| `/settings/files` | SY06 | Files |
-| `/settings/activity` | SY07 | Activity log |
-| `/settings/kiosk-cards` | SY08 | QR cards |
-| `/settings/kiosk-devices` | SY09 | Devices |
-| `/settings/kiosk` | SY0A | Shared device settings |
-| `/settings/links` | SY0B | Links |
-| `/settings/order-intake` | SY0C | Order intake |
-| `/settings/login-history` | SY0D | Login history |
-| `/settings/ai-provider` | SY0E | AI provider |
-| `/settings/notification-email` | SY0F | Notification email |
-| `/settings/privileged-access` | SY0G | Privileged access |
-| `/settings/portal` | SY0H | Partner portal |
-| `/settings/api-clients` | SY0I | API clients |
-| `/settings/accounting` | SY0J | Accounting export |
+| `/settings/users` | ZU11 | Users |
+| `/config/trial-pricing-engine` | CP11 | Price estimate settings |
+| `/master/product-items` | MP31 | Product fields |
+| `/master/product-types` | MP34 | Product types |
+| `/settings/apps` | ZA11 | Apps |
+| `/settings/files` | ZF11 | Files |
+| `/settings/activity` | ZL11 | Activity log |
+| `/kiosk/cards` | KC11 | QR cards |
+| `/kiosk/devices` | KD11 | Devices |
+| `/kiosk/settings` | KD14 | Shared device settings |
+| `/settings/links` | ZK11 | Links |
+| `/integration/order-intake` | XO11 | Order intake |
+| `/settings/login-history` | ZL14 | Login history |
+| `/integration/ai-provider` | XI11 | AI provider |
+| `/config/notification-email` | CN11 | Notification email |
+| `/settings/privileged-access` | ZU21 | Privileged access |
+| `/integration/portal` | XP11 | Partner portal |
+| `/integration/api-clients` | XA11 | API clients |
+| `/integration/accounting` | XC11 | Accounting export |
 
 For which permission each app needs, see the "Roles and permissions" page.
 

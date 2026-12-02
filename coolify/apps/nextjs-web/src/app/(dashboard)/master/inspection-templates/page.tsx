@@ -9,7 +9,7 @@ import { fetchInspectionTemplateGroupOptions } from "./data";
 
 export const dynamic = "force-dynamic";
 
-/** 検査表テンプレート 一覧 (MS09) — code ごとに最新バージョンのみ表示。 */
+/** 検査表テンプレート 一覧 (MQ11) — code ごとに最新バージョンのみ表示。 */
 export default async function MasterInspectionTemplatesPage() {
   const denied = await requireAppRead("master-inspection-templates");
   if (denied) return denied;

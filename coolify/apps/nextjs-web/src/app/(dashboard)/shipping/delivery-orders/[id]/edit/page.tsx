@@ -9,7 +9,7 @@ import { fetchDeliveryOrder } from "../../data";
 export const dynamic = "force-dynamic";
 
 /**
- * 出荷書 編集 (SH21 → edit)。
+ * 出荷書 編集 (DO13 → edit)。
  *
  * 編集できるのは下書きのみ — それ以外は詳細へリダイレクト
  * （サーバーアクション側でも同じガードを行う）。

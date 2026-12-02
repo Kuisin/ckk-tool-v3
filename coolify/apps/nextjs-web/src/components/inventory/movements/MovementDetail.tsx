@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * MovementDetail — 入出庫伝票 詳細 (PD27)。
+ * MovementDetail — 入出庫伝票 詳細 (IM13)。
  *
  * SummaryGrid + 明細（= inventory_transactions の取引行）。読み取り専用の
  * 確定記録なので編集・削除アクションもライフサイクル（ProcedurePanel）も

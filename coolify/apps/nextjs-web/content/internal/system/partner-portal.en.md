@@ -30,7 +30,7 @@ Progress says how far the order has come, not which machine ran it, when, or who
 
 ## Creating an account
 
-Go to **System → Partner portal** (operation code `SY0H`).
+Go to **System → Partner portal** (operation code `XP11`).
 
 1. Press "New" and enter the business partner, contact name and e-mail address
 2. Decide whether branch documents are included
@@ -42,7 +42,7 @@ Go to **System → Partner portal** (operation code `SY0H`).
 
 A new account **sees nothing**. It can only sign in once you activate it.
 
-> **Activating needs approval** (privileged access, `SY0G`). Giving an outsider a
+> **Activating needs approval** (privileged access, `ZU21`). Giving an outsider a
 > standing login is a decision another person signs off on.
 > **Deactivating needs no approval** — waiting for a signature when you want
 > access stopped would defeat the point. Deactivating also ends any session that
@@ -53,7 +53,7 @@ From creating an account to the contact starting to use it, as a diagram:
 ```mermaid
 flowchart TD
   c["Create the account"] --> i["Created only<br/>sees nothing"]
-  i -->|"Activate"| ap["Another person approves<br/>(privileged access, SY0G)"]
+  i -->|"Activate"| ap["Another person approves<br/>(privileged access, ZU21)"]
   ap --> a["Active<br/>can sign in"]
   a --> g["Issue the guide PDF and hand it over"]
   a -.->|"Deactivate (no approval)"| off["Inactive<br/>open sessions end too"]
@@ -61,7 +61,7 @@ flowchart TD
 
 ## Handing over the sign-in guide
 
-Once the account is active, issue the **guide PDF from Partner portal (`SY0H`)**
+Once the account is active, issue the **guide PDF from Partner portal (`XP11`)**
 and give it to the contact. One sheet carries the QR code, the steps, what they
 can see and who to contact — enough to get started without any other document.
 
@@ -119,11 +119,11 @@ For a verified link the code goes **only to the address bound to that link**. If
 whoever opens it types a different address, nothing is sent there. That is what
 makes a forwarded link worthless to anyone but the intended reader.
 
-Link-only **needs approval** (Privileged access `SY0G`).
+Link-only **needs approval** (Privileged access `ZU21`).
 
 Both **must have an expiry** (30 days by default, 180 maximum). **Every** issued
 link can be revoked from "Document links" (「書類リンク」, the latest 100) below
-the SY0H list — including links not bound to an account (those issued from
+the XP11 list — including links not bound to an account (those issued from
 "Portal sharing" with only a recipient address, and those from the quote email).
 They can also be revoked from the document's "Portal sharing" tab and from
 "Issued links" on an account's detail screen.
@@ -139,7 +139,7 @@ company. An administrator grants it individually.
 
 - **Every view by an external person is recorded** (kept 400 days) and shown per
   account under **System → Partner portal**
-- Sign-in successes and failures appear in **Login history** (`SY0D`); filter
+- Sign-in successes and failures appear in **Login history** (`ZL14`); filter
   "App" by **Partner portal**
 - Internal actions (creating, activating, deactivating, minting and revoking
   links) appear in the activity log. **Verification codes, backup codes and link
@@ -153,7 +153,7 @@ The screen shows the same wording in every case, so that nobody outside can tell
 whether an address is registered. Two places to check from inside:
 
 1. Whether the account is *Active* under **System → Partner portal**
-2. The row and reason for that moment in **Login history** (`SY0D`)
+2. The row and reason for that moment in **Login history** (`ZL14`)
 
 If mail could not be sent at all, the monitoring alert `portal_otp_mail_failed`
 fires.

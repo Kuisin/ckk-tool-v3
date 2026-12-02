@@ -3,7 +3,7 @@ title: "Forms — User Manual"
 description: "Build your own survey or request/report sheets, then collect, summarise and export the answers."
 screenshots: [forms-detail-01, forms-list-01, forms-responses-01]
 ---
-Build your own survey or request/report sheets and collect the answers. The operation code is `CM02`.
+Build your own survey or request/report sheets and collect the answers. The operation code is `GF11`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 
@@ -93,12 +93,12 @@ The status becomes **"Published"**. A form with no fields cannot be published.
    - **View** … can see the answers. With "Narrow which responses are shown", you can show only the answers that match a condition.
    - **Edit** … can change the form's fields and settings.
    - **Manage** … can also change the sharing settings.
-6. For request-report forms, people ticked with **"Notify when completed"** receive a notice when a request is completed. The notice also appears under "Completed requests" in their [Pending list](/manual/en/operations/general/my-tasks/user) (CM01).
+6. For request-report forms, people ticked with **"Notify when completed"** receive a notice when a request is completed. The notice also appears under "Completed requests" in their [Pending list](/manual/en/operations/general/my-tasks/user) (GT11).
 7. Press **"Save"**.
 
 ## Answering a form (the respondent's screen) [#respond]
 
-Open the share URL, or open the form from "Unanswered forms" in the [Pending list](/manual/en/operations/general/my-tasks/user) (CM01).
+Open the share URL, or open the form from "Unanswered forms" in the [Pending list](/manual/en/operations/general/my-tasks/user) (GT11).
 
 1. Answer the questions.
 2. To stop partway, press **"Save as draft"**. You can continue the draft later.

@@ -5,7 +5,7 @@
  *
  * 1 段 = 名称 + 承認グループ + モード（いずれか 1 名 / 全員）。上下で並べ替え、
  * 段番号は常に 1..N に振り直す。保存するまでサーバーには触らない
- * （SY03/SY04 の SettingsReorderableList は都度保存だが、こちらは段どうしが
+ * （MP31/MP34 の SettingsReorderableList は都度保存だが、こちらは段どうしが
  * 順序で意味を持つのでまとめて保存する）。
  *
  * 変更が効くのは次の承認依頼から — 進行中の書類は依頼時点のスナップショットの
@@ -45,7 +45,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { saveApprovalFlow } from "@/app/(dashboard)/master/approval-settings/actions";
+import { saveApprovalFlow } from "@/app/(dashboard)/config/approval-settings/actions";
 import { GhostButton } from "@/components/ui/buttons";
 import { HelpLabel } from "@/components/ui/HelpLabel";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -68,7 +68,7 @@ import {
   type FlowApprover,
 } from "./ApproverPermissionBadge";
 
-const BASE_PATH = "/master/approval-settings";
+const BASE_PATH = "/config/approval-settings";
 
 export interface FlowEditorStep {
   /** React key（保存時には使わない）。 */
@@ -128,7 +128,7 @@ export function ApprovalFlowEditor({
   /** 適用モード設定（ApplyModeControl）— 対応 target のみ既定フローの下に出す。 */
   applyModeSection?: React.ReactNode;
   /**
-   * 保存の差し替え。既定は書類共通フロー（MS0B）の保存。フォームは
+   * 保存の差し替え。既定は書類共通フロー（CA11）の保存。フォームは
    * **フォームごと**にフローを持つので、その保存を渡して同じ編集画面を使う。
    */
   onSave?: (
@@ -145,7 +145,7 @@ export function ApprovalFlowEditor({
   afterSaveHref?: string;
   /**
    * キャンセルの差し替え。**埋め込みでは必ず渡すこと** — 既定は承認設定
-   * （MS0B）への画面遷移なので、フォームのタブの中でそのまま押すと
+   * （CA11）への画面遷移なので、フォームのタブの中でそのまま押すと
    * マスタ画面へ飛ばされる。
    */
   onCancel?: () => void;
@@ -248,7 +248,7 @@ export function ApprovalFlowEditor({
       }));
       const result = onSave
         ? await onSave(payload)
-        : // 書類共通フロー（MS0B）は個人宛を持たない。allowIndividual が false
+        : // 書類共通フロー（CA11）は個人宛を持たない。allowIndividual が false
           // なので validateFlowSteps がグループ未選択を弾いており、ここでは
           // 必ずグループが入っている。
           await saveApprovalFlow(

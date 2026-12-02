@@ -3,7 +3,7 @@ title: "検査表テンプレート — 操作マニュアル"
 description: "検査で何を測るかをあらかじめ決めておく「検査表のひな形」を作るアプリです。現場はこのひな形にそって検査を記録します。"
 screenshots: [master-inspection-template-list-01, master-inspection-template-new-01, master-inspection-template-detail-01, master-inspection-template-items-01, master-inspection-template-item-modal-01, master-inspection-template-versions-01, master-inspection-template-image-01, master-inspection-template-sheet-01, master-inspection-template-groups-01, master-inspection-template-transfer-01]
 ---
-検査で **何を測るか** をあらかじめ決めておく、検査表の **ひな形** を作るアプリです。操作コードは `MS09` です。
+検査で **何を測るか** をあらかじめ決めておく、検査表の **ひな形** を作るアプリです。操作コードは `MQ11` です。
 
 [指示書](/manual/ja/operations/production/work-order/user)の**検査工程ごと**にひな形を付けておくと、現場ではこのひな形にそって検査の記録を入力します。
 
@@ -31,7 +31,7 @@ screenshots: [master-inspection-template-list-01, master-inspection-template-new
 
 - このアプリを使うには **マスタの権限** が必要です。
 - ひな形を検査の工程に結びつけたいときは、先に[工程マスタ](/manual/ja/operations/masters/process-step/user)に検査の工程が登録されている必要があります。
-- 検査の結果を決まった人だけに検収させたいときは、先に[承認設定](/manual/ja/operations/masters/approval-setting/user)で承認グループを作っておくと選びやすくなります（人を直接選ぶこともできます）。
+- 検査の結果を決まった人だけに検収させたいときは、先に[承認設定](/manual/ja/operations/configuration/approval-setting/user)で承認グループを作っておくと選びやすくなります（人を直接選ぶこともできます）。
 
 ## 画面の見かた
 
@@ -89,7 +89,7 @@ screenshots: [master-inspection-template-list-01, master-inspection-template-new
 
 現場が記録した検査の結果を、だれが検収できるかを決めます。
 
-- 「**グループ**」を選ぶと、[承認設定](/manual/ja/operations/masters/approval-setting/user)の承認グループから選べます。
+- 「**グループ**」を選ぶと、[承認設定](/manual/ja/operations/configuration/approval-setting/user)の承認グループから選べます。
 - 「**カスタム**」を選ぶと、この検査表だけの承認者を名前で検索して追加できます（何人でも選べます）。
 - 何も選ばなければ「**未設定（誰でも検収可）**」になります。
 

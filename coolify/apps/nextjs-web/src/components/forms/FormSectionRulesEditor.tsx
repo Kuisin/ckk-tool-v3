@@ -2,7 +2,7 @@
 
 /**
  * FormSectionRulesEditor — 1 セクションの分岐ルール（回答による遷移先の
- * 上書き）。ApprovalFlowRulesSection.tsx（条件付き承認フロー、MS0B）の条件
+ * 上書き）。ApprovalFlowRulesSection.tsx（条件付き承認フロー、CA11）の条件
  * 行 UI を手本にしているが、こちらはモーダルではなくインライン ——
  * ビルダー全体が「公開するまで未保存」の状態なので、ルールごとに別保存する
  * 意味が無い。

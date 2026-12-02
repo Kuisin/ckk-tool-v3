@@ -1,9 +1,9 @@
 "use server";
 
 /**
- * Server Actions — 移動タイプ (ST09).
+ * Server Actions — 移動タイプ (IM21).
  *
- * 手動入出庫 (ST06) が選ぶ番号つきの型。番号 + { ja, en } 名称 + 向き +
+ * 手動入出庫 (IM12) が選ぶ番号つきの型。番号 + { ja, en } 名称 + 向き +
  * 出庫元/入庫先の要否 + 表示順のみの小さなマスタ。詳細ページを持たず、
  * 一覧のモーダルで作成・編集する。
  *
@@ -66,7 +66,7 @@ export type MovementTypeInput = z.infer<
 
 function revalidate() {
   revalidatePath(BASE_PATH);
-  // 手動入出庫 (ST06) の Select はこの一覧から選択肢を作るので、有効/無効・
+  // 手動入出庫 (IM12) の Select はこの一覧から選択肢を作るので、有効/無効・
   // 名称の変更も併せて反映する。
   revalidatePath("/inventory/goods-movement");
 }

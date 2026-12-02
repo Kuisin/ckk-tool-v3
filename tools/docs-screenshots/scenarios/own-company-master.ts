@@ -1,5 +1,5 @@
 /**
- * 自社法人マスタ（MS0I）— 2 社目を画面で作り、拠点を付け、会計年度の開始月が
+ * 自社法人マスタ（OC11）— 2 社目を画面で作り、拠点を付け、会計年度の開始月が
  * 「採番したら閉じる」ことを確かめる。
  *
  * 始まり: デモシード直後（自社法人は CKK の 1 社だけ。CKK はもう書類番号を発行している）。
@@ -41,9 +41,9 @@ export const ownCompanyMaster: Scenario = {
   user: "admin",
   steps: [
     {
-      caption: "自社法人マスタ（MS0I）を開く — シード直後は既定の CKK 1 社だけ",
+      caption: "自社法人マスタ（OC11）を開く — シード直後は既定の CKK 1 社だけ",
       run: async (s) => {
-        await s.goto("/master/own-companies");
+        await s.goto("/org/own-companies");
         await s.see("シー・ケィ・ケー株式会社");
         await s.checkVisible("CKK に「既定」の印が付いている", "既定", { exact: true });
         const companies = s.sql("select string_agg(code, ',' order by id) from app.own_companies");
@@ -54,7 +54,7 @@ export const ownCompanyMaster: Scenario = {
       caption: "2 社目 TSP を作る — 法人コードに「~」は使えず、登録番号は T + 13 桁でないと保存できない",
       run: async (s) => {
         const p = s.page;
-        await s.goto("/master/own-companies/new");
+        await s.goto("/org/own-companies/new");
         await s.fill(p.getByRole("textbox", { name: "法人コード" }), "T~SP");
         await s.fill(p.getByRole("textbox", { name: "名称（日本語）" }), TSP_NAME);
         await s.fill(p.getByRole("textbox", { name: "適格請求書発行事業者登録番号" }), "T12345");
@@ -102,7 +102,7 @@ export const ownCompanyMaster: Scenario = {
       run: async (s) => {
         const p = s.page;
         const id = s.sql("select id from app.own_companies where code = 'TSP'");
-        await s.goto(`/master/own-companies/${id}/edit`);
+        await s.goto(`/org/own-companies/${id}/edit`);
         const code = p.getByRole("textbox", { name: "法人コード" });
         await code.waitFor({ state: "visible" });
         s.check("法人コードの欄は入力できない", await code.isDisabled(), `disabled=${await code.isDisabled()} value=${await code.inputValue()}`);
@@ -130,7 +130,7 @@ export const ownCompanyMaster: Scenario = {
       run: async (s) => {
         const p = s.page;
         const plantId = s.sql("select id from app.plants where code = 'F02'");
-        await s.goto(`/master/plants/${plantId}/edit`);
+        await s.goto(`/org/plants/${plantId}/edit`);
         await s.pick(p.getByRole("combobox", { name: /^自社法人/ }), /^TSP /);
         await s.shot("拠点の自社法人に TSP を選ぶ");
         await s.click(p.getByRole("button", { name: "保存", exact: true }));
@@ -142,11 +142,11 @@ export const ownCompanyMaster: Scenario = {
         s.check("DB でも F02 は TSP に属している", owner === "TSP", owner);
 
         const id = s.sql("select id from app.own_companies where code = 'TSP'");
-        await s.goto(`/master/own-companies/${id}`);
+        await s.goto(`/org/own-companies/${id}`);
         await s.click(p.getByRole("tab", { name: "拠点" }));
         await s.checkVisible("TSP の「拠点」タブに第二工場が並ぶ", "第二工場");
         await s.shot("TSP の拠点タブ");
-        await s.goto("/master/own-companies");
+        await s.goto("/org/own-companies");
         const tspRow = p.getByRole("row", { name: /TSP/ });
         const cells = await tspRow.getByRole("cell").allInnerTexts();
         s.check("一覧の TSP の拠点数が 1", cells[3]?.trim() === "1", cells.join(" | "));
@@ -159,7 +159,7 @@ export const ownCompanyMaster: Scenario = {
         const id = s.sql("select id from app.own_companies where code = 'CKK'");
         const issued = s.sql(`select count(*) from app.document_sequences where own_company_id = ${id}`);
         s.check("CKK には採番の記録（document_sequences）がある", Number(issued) > 0, `${issued} 行`);
-        await s.goto(`/master/own-companies/${id}/edit`);
+        await s.goto(`/org/own-companies/${id}/edit`);
         const month = p.getByRole("textbox", { name: "会計年度の開始月" });
         await month.waitFor({ state: "visible" });
         s.check("CKK の開始月の欄は入力できない", await month.isDisabled(), `disabled=${await month.isDisabled()} value=${await month.inputValue()}`);
@@ -216,7 +216,7 @@ export const ownCompanyMaster: Scenario = {
         );
         s.check("document_sequences に TSP の行が出来た", seqRow === `PURCHASE_REQUEST:${expectedFy}:1`, seqRow);
 
-        await s.goto(`/master/own-companies/${tsp}/edit`);
+        await s.goto(`/org/own-companies/${tsp}/edit`);
         const month = p.getByRole("textbox", { name: "会計年度の開始月" });
         await month.waitFor({ state: "visible" });
         s.check("採番したあとは TSP の開始月も入力できない", await month.isDisabled(), `disabled=${await month.isDisabled()}`);

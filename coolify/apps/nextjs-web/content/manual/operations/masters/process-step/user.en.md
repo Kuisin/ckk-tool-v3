@@ -3,7 +3,7 @@ title: "Process Step Master — User Manual"
 description: "An app for registering the kinds of work done in the factory, such as 「切断」 (cutting), 「円筒加工」 (cylinder machining) and 「製作検査」 (production inspection). Work orders are built by lining up the steps registered here."
 screenshots: [master-process-step-list-01, master-process-step-new-01, master-process-step-deps-01, master-process-step-detail-01, master-process-step-dependencies-01, master-process-step-locations-01]
 ---
-This app is for registering the **kinds of work** done in the factory, such as 「切断」 (cutting), 「円筒加工」 (cylinder machining) and 「製作検査」 (production inspection). The operation code is `MS08`.
+This app is for registering the **kinds of work** done in the factory, such as 「切断」 (cutting), 「円筒加工」 (cylinder machining) and 「製作検査」 (production inspection). The operation code is `MR11`.
 
 The steps on a [指示書 (work order)](/manual/en/operations/production/work-order/user) are chosen from the ones registered here and lined up in order. Work that is not registered here cannot be chosen on a work order.
 

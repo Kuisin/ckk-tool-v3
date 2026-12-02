@@ -3,7 +3,7 @@ title: "材料类别 — 操作手册"
 description: "用于登记材料类别的台账。登记是哪家制造商的、什么样的材料之后，就可以在产品、材料和价格试算中选择。"
 screenshots: [master-material-type-list-01, master-material-type-new-01, master-material-type-detail-01, master-material-type-prices-01]
 ---
-这是用于登记材料类别的台账。操作码是 `MS05`。
+这是用于登记材料类别的台账。操作码是 `MM21`。
 
 在这里登记「是哪家制造商的、什么样的材料」。**如果没有登记材料类别，[产品](/manual/zh/operations/masters/product/user)和[材料](/manual/zh/operations/masters/material/user)都无法指定材料。** 而且[价格试算](/manual/zh/operations/sales/trial-estimate/user)的材料费也算不出来。
 
@@ -27,7 +27,7 @@ screenshots: [master-material-type-list-01, master-material-type-new-01, master-
 
 使用本应用需要 **主数据权限**。画面打不开时，请咨询管理员。
 
-要登记材料类别，必须先在[编号构成](/manual/zh/operations/masters/material-numbering/user)中登记好 **制造商、制造商牌号、形状**。想选的制造商没有出现时，请先在那里登记。
+要登记材料类别，必须先在[材料编号构成](/manual/zh/operations/masters/material-numbering/user)中登记好 **制造商、制造商牌号、形状**。想选的制造商没有出现时，请先在那里登记。
 
 ## 材料类别代码的构成
 

@@ -26,7 +26,7 @@ export interface MasterReference {
 /** 参照される側のマスタ（Prisma モデル名で識別）。 */
 export type MasterTarget =
   // 製品と素材は 1 つの品目マスタ（app.items）になったので**参照先も 1 つ**。
-  // 画面は 2 つ（MS04 / MS06）のままだが、「この行を誰が指しているか」という
+  // 画面は 2 つ（MP11 / MM11）のままだが、「この行を誰が指しているか」という
   // 問いは 1 つしかない — 種別で分けると、製品の削除で素材側の参照を見落とす
   // 形の間違いを作れてしまう（どちらも同じ id 空間なので型では止まらない）。
   | "Item"
@@ -210,7 +210,7 @@ export const MASTER_REFERENCES: Record<
     // CASCADE — 工程の許可作業場所リンクが黙って消える
     ref("ProcessStepWorkLocation", "workLocationId"),
   ],
-  // 機種（作業場所マスタ MS0D の中）。
+  // 機種（作業場所マスタ OL11 の中）。
   MachineModel: [
     // SET NULL — 機械の機種が黙って外れ、「この機種用」の並びが崩れる。
     ref("WorkLocation", "machineModelId"),

@@ -4,7 +4,7 @@
 // migrates the old global 係数 (補正値・LDチャージ 等) into named inputs.
 //
 // **Every `name`/`label`/`expression` here is a starting value for an
-// admin-editable field** — 各基準は SY02 の編集ページで `name` と
+// admin-editable field** — 各基準は CP11 の編集ページで `name` と
 // `expression`（JS 風の式）を管理者が書き換えられる（criterionSchema）。
 // カスタム入力の `label` も同様（customInputDefSchema）。DB に入るデータと
 // 同じ扱いで翻訳の対象外（_specs/i18n-glossary.md §1）——
@@ -141,7 +141,7 @@ export const BASE_CRITERIA: Criterion[] = [
     id: "shapeOutPerPiece",
     name: "形状出し（1本按分）",
     description:
-      "形状出しの合計を按分本数（SY02 の固定値）で割った 1 本あたりの額。段取りの費用を 1 本ずつに薄めて最低単価に含めます。",
+      "形状出しの合計を按分本数（CP11 の固定値）で割った 1 本あたりの額。段取りの費用を 1 本ずつに薄めて最低単価に含めます。",
     role: "component",
     order: 100,
     enabled: true,

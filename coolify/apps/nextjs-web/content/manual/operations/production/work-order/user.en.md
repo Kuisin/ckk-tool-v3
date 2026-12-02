@@ -3,7 +3,7 @@ title: "Work Order — User Manual"
 description: "An app for making the document that decides which product to make, how many, and in what order at the factory, and for recording everything from approval to the end of the work."
 screenshots: [work-order-list-01, work-order-new-01, work-order-wip-candidates-01, work-order-detail-01, work-order-approval-01, work-order-steps-01, work-order-step-quantity-01, work-order-step-records-01, work-order-step-due-date-01, work-order-abort-01]
 ---
-This app is for making the document (**指示書**, work order) that decides which product to make, how many, and in what order at the factory, and for recording everything from approval to the end of the work. The operation code is `PD02`.
+This app is for making the document (**指示書**, work order) that decides which product to make, how many, and in what order at the factory, and for recording everything from approval to the end of the work. The operation code is `WO11`.
 
 > ⚠️ For now this app works **only in the test environment**. The screens and the steps may change before it can be used for real work.
 
@@ -31,9 +31,9 @@ This app is for making the document (**指示書**, work order) that decides whi
 
 ## Before you start
 
-- You need a **order line** first. Order lines are made from the import screen of [order acceptance](/manual/en/operations/sales/order-acceptance/user), and you can check them on the order line screen (operation code `SA05`).
+- You need a **order line** first. Order lines are made from the import screen of [order acceptance](/manual/en/operations/sales/order-acceptance/user), and you can check them on the order line screen (operation code `SO21`).
 - When you run 「**在庫照合**」 (Check stock) on the order line screen, the stock you already have is set aside for that order. You make the missing amount with this app.
-- People who approve must be registered in an [approval group](/manual/en/operations/masters/approval-setting/user) in advance.
+- People who approve must be registered in an [approval group](/manual/en/operations/configuration/approval-setting/user) in advance.
 
 ## How to read the screen
 
@@ -41,7 +41,7 @@ When you open the app, you see a list of the work orders made so far.
 
 ![Work order list](../../../assets/screenshots/work-order-list-01.en.png)
 
-- **指示書番号** (work order number) … a number such as `WOR-2026-00001`, in the same format as other documents (quotes, order acceptances, …), counted from 1 per issuing company and per fiscal year (see [Document number rules](/manual/en/start#doc-number)). The lot number (a serial number such as `#9001`) is assigned separately and shown on the detail screen. People who handle documents of two or more [own companies](/manual/en/operations/masters/own-company/user) see a small badge with the issuing company's code (for example `TSP`) next to the number ([Issuing company badge](/manual/en/operations/masters/own-company/user#company-badge)).
+- **指示書番号** (work order number) … a number such as `WOR-2026-00001`, in the same format as other documents (quotes, order acceptances, …), counted from 1 per issuing company and per fiscal year (see [Document number rules](/manual/en/start#doc-number)). The lot number (a serial number such as `#9001`) is assigned separately and shown on the detail screen. People who handle documents of two or more [own companies](/manual/en/operations/organization/own-company/user) see a small badge with the issuing company's code (for example `TSP`) next to the number ([Issuing company badge](/manual/en/operations/organization/own-company/user#company-badge)).
 - **注文明細番号** (order line number) … the number of the order line the work order was made from. A work order not linked to an order line shows 「**在庫向け**」 (for stock).
 - **製品** (product) … the product to be made.
 - **種別** (type) … 「**在庫分**」 (from stock — using stock you already have), 「**製造分**」 (to make — making new pieces) or 「**再研磨**」 (regrind — regrinding tools received from the customer).
@@ -90,7 +90,7 @@ flowchart TD
 
 When you save, a 「**下書き**」 (draft) work order is created and its detail screen opens.
 
-> 💡 You can also make only part of an order line first (splitting). The remaining pieces stay listed under 「未手配」 (not yet arranged) on the 未処理指示書 (pending work orders) screen (operation code `PD05`), so you can make them later with another work order.
+> 💡 You can also make only part of an order line first (splitting). The remaining pieces stay listed under 「未手配」 (not yet arranged) on the 未処理指示書 (pending work orders) screen (operation code `WO21`), so you can make them later with another work order.
 
 If there is not enough material, you see a note such as 「**素材在庫が 30 不足しています**」 (material stock is short by 30). This is only a warning, so you can still save. If nothing is due to arrive, you see 「**入荷予定がありません。素材発注を検討してください**」 (nothing is due to arrive — please consider ordering material).
 
@@ -171,11 +171,11 @@ A regrind work order is for tools the customer has used (our own or another make
 
 ## Getting approval
 
-Work cannot start on a work order until it is approved. **How many approval stages it goes through** is decided in the [approval settings](/manual/en/operations/masters/approval-setting/user), and the number of stages can differ depending on what is in the document. The card on the screen shows which stage it is currently on.
+Work cannot start on a work order until it is approved. **How many approval stages it goes through** is decided in the [approval settings](/manual/en/operations/configuration/approval-setting/user), and the number of stages can differ depending on what is in the document. The card on the screen shows which stage it is currently on.
 
 > ⚠️ **Work plans must be complete before you can request approval.** Every in-house step needs at least one work plan with a planned date plus whatever that step requires (assignee, work location, and so on — see "Work plans and work actuals" below). If they are not complete, the 「**承認依頼**」 button is disabled and you see a note such as 「**作業計画が揃っていません: ◯◯（作業場所 なし）**」 (work plans are incomplete: ◯◯ (missing work location)) listing which steps are missing what. Outsourced steps and cancelled steps are not counted.
 
-> ⚠️ If the work order approval flow in [approval settings](/manual/en/operations/masters/approval-setting/user) has no steps at all, the approval request is refused with「**指示書の承認フローが未設定です（承認設定 MS0B で設定してください）**」(The approval flow for work orders is not configured). Ask an administrator to set up the steps. If 「**承認を使う**」 (use approval) is switched off for work orders in the approval settings, pressing 「承認依頼」 (request approval) makes the work order 「**承認済**」 (approved) right away (the message 「承認なしで承認済にしました」 appears; see [Turning approval off for a document type](/manual/en/operations/masters/approval-setting/user#approval-policy)).
+> ⚠️ If the work order approval flow in [approval settings](/manual/en/operations/configuration/approval-setting/user) has no steps at all, the approval request is refused with「**指示書の承認フローが未設定です（承認設定 CA11 で設定してください）**」(The approval flow for work orders is not configured). Ask an administrator to set up the steps. If 「**承認を使う**」 (use approval) is switched off for work orders in the approval settings, pressing 「承認依頼」 (request approval) makes the work order 「**承認済**」 (approved) right away (the message 「承認なしで承認済にしました」 appears; see [Turning approval off for a document type](/manual/en/operations/configuration/approval-setting/user#approval-policy)).
 
 1. On the work order screen, press 「**承認依頼**」 (Request approval) on the card at the very top.
 2. The status changes to 「**承認依頼中**」 (pending approval). From this point, the original order line can no longer be edited.
@@ -189,7 +189,7 @@ Work cannot start on a work order until it is approved. **How many approval stag
 - A work order that was sent back returns to 「下書き」 (draft) and the reason appears in red on the screen. After fixing it, you can send it out again with 「**再承認依頼**」 (Request approval again).
 - Records of approvals and send-backs stay under 「手続き状況」 (procedure status). Ones approved by a stand-in are marked 「（代理: 原承認者）」 (stand-in for the original approver).
 
-You can also approve from the list in [Pending list](/manual/en/operations/general/my-tasks/user) (`CM01`).
+You can also approve from the list in [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`).
 
 When a 「製造分」 (to make) work order is approved, the material it will use is **set aside (reserved)** for that work order.
 
@@ -290,7 +290,7 @@ You can set a deadline for each step: by when it should be finished (the **step 
 
 ![Step due date field on the step screen](../../../assets/screenshots/work-order-step-due-date-01.png)
 
-- When the step due date has passed and the step is not completed (or cancelled), it is shown **in red** on the step card, the flow chart, the [Work location board](/manual/en/operations/production/work-location-board/user) (`PD09`) and the shared shop-floor device. On the due date itself it is not red yet.
+- When the step due date has passed and the step is not completed (or cancelled), it is shown **in red** on the step card, the flow chart, the [Step board](/manual/en/operations/production/work-location-board/user) (`WL11`) and the shared shop-floor device. On the due date itself it is not red yet.
 - It can be changed while the step is not started or in progress. Completed and cancelled steps, and steps of a work order that is pending approval, cannot be changed.
 - The change is recorded on the 「履歴」 (History) tab.
 
@@ -331,7 +331,7 @@ After creating a branch, you can still change the **branch quantity** (only whil
 
 ### Changing a branch may also need approval
 
-If you add, change, or delete a branch on an approved or in-progress work order, and the [approval settings](/manual/en/operations/masters/approval-setting/user) have a 「工程フロー変更」 (step flow change) stage, the change takes effect **only after it goes through approval**. Depending on the settings, it works in one of two ways.
+If you add, change, or delete a branch on an approved or in-progress work order, and the [approval settings](/manual/en/operations/configuration/approval-setting/user) have a 「工程フロー変更」 (step flow change) stage, the change takes effect **only after it goes through approval**. Depending on the settings, it works in one of two ways.
 
 - **事前承認** (approval first) … the change is held, and is applied to the steps only after approval is done. While it is held, a card appears at the top of the work order screen (people who can approve see approve / send-back buttons).
 - **事後承認** (approval afterwards) … the change is applied to the steps right away, and the approval happens afterwards. If it is sent back later, the steps are not put back automatically, so a red notice appears on the screen. Check the steps, fix them by hand if needed, and press 「**確認済みにする**」 (Mark as checked).
@@ -360,7 +360,7 @@ When all the steps are finished, the work order automatically becomes 「**完�
 - The material that was set aside is taken out of stock as material used.
 - **A regrind work order does not add to our own stock.** Of the tools held as the customer's property, the pieces entered as 「返却（再研磨不可）」 (returned as-is) leave the customer-owned stock at this point; the reground pieces are returned to the customer with a [delivery order](/manual/en/operations/shipping/delivery-order/user).
 
-You can check stock in [inventory management](/manual/en/operations/inventory/inventory-management/user) (ST01). Pieces still being made are shown on the 「**工程内**」 (in process) tab of the same app, and WIP placed in stock on the 「**仕掛品**」 (WIP) tab.
+You can check stock in [inventory management](/manual/en/operations/inventory/inventory-management/user) (IS11). Pieces still being made are shown on the 「**工程内**」 (in process) tab of the same app, and WIP placed in stock on the 「**仕掛品**」 (WIP) tab.
 
 The stock movement at completion is kept as one slip under [stock movements](/manual/en/operations/inventory/inventory-movements/user) (reason 「指示書完了」 — work order completed). **For a work order made from semi-finished items, the semi-finished items used are taken out of stock at this point.**
 
@@ -388,7 +388,7 @@ Only a **work order in progress for manufacture** can be closed out. Before work
 
 ![Work order close-out screen](../../../assets/screenshots/work-order-abort-01.png)
 
-If the [approval settings](/manual/en/operations/masters/approval-setting/user) have no steps for "**Work order close-out**", or 「**承認を使う**」 (use approval) is switched off for it, the work order is closed out right away (if 「承認を使う」 is switched on but there are no steps, a message says the approval flow is not configured and it cannot be closed out). Otherwise it becomes an approval request and "**Close-out pending approval**" appears at the top of the screen. The work order stays in progress until approved.
+If the [approval settings](/manual/en/operations/configuration/approval-setting/user) have no steps for "**Work order close-out**", or 「**承認を使う**」 (use approval) is switched off for it, the work order is closed out right away (if 「承認を使う」 is switched on but there are no steps, a message says the approval flow is not configured and it cannot be closed out). Otherwise it becomes an approval request and "**Close-out pending approval**" appears at the top of the screen. The work order stays in progress until approved.
 
 When a work order is closed out:
 
@@ -513,7 +513,7 @@ Pinning and unpinning are also available on the 図面 (drawing) tab of the work
 
 ### Storage location [#field-storage-location]
 
-Where the finished products are kept. Choose from the [storage location](/manual/en/operations/masters/storage-location/user) master. If it is not decided yet, it can stay empty.
+Where the finished products are kept. Choose from the [storage location](/manual/en/operations/organization/storage-location/user) master. If it is not decided yet, it can stay empty.
 
 ### Allow short/over delivery [#field-allow-quantity-variance]
 

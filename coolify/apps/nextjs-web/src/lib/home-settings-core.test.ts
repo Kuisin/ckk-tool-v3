@@ -23,7 +23,7 @@ const APPS: AppEntry[] = [
   app("quotes", "販売"),
   app("trial-estimates", "販売"),
   app("work-orders", "生産"),
-  app("docs", "ドキュメント"),
+  app("docs", "ヘルプ"),
 ];
 
 const VALID = APPS.map((a) => a.key);

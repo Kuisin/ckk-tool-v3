@@ -27,7 +27,7 @@ KEEP_ALIVE = os.environ.get("OLLAMA_KEEP_ALIVE", "10m")
 # ★ 上の env は「何も指定されなかったときの既定」であって、固定値ではない。
 #   モデルの接続先はリクエストごとにヘッダ **X-AI-Config**（base64url の JSON）で
 #   受け取り、ollama / OpenAI 互換 / Anthropic / Google Gemini を切り替えられる。
-#   設定の正は nextjs-web 側（app.system_settings の ai_provider.*、画面は SY0E）で、
+#   設定の正は nextjs-web 側（app.system_settings の ai_provider.*、画面は XI11）で、
 #   このサービスは DB を持たない。ヘッダが無ければ下の env どおり = 従来の挙動。
 #   OCR（RapidOCR）は**常にローカル**。差し替わるのは vision 転写と JSON 構造化だけ。
 #   実装は「Model backend」節、疎通確認は POST /probe。
@@ -130,7 +130,7 @@ SCHEMAS = {
         notes=STR,
     ),
     # 購買側の 1 枚目 — 仕入先が出してきた見積書 / 注文請書 / 発注書控え。
-    # 素材発注書 (PU02) の下書きを作るために読む。向きは order-request の
+    # 素材発注書 (PO11) の下書きを作るために読む。向きは order-request の
     # ちょうど裏返しで、supplier_name は**相手（払う先）**。
     "purchase-order": OBJ(
         supplier_name=STR, supplier_contact=STR,
@@ -142,7 +142,7 @@ SCHEMAS = {
                       unit_price=NUM, amount=NUM, expected_date=STR, notes=STR)),
         subtotal=NUM, tax_amount=NUM, total_amount=NUM, notes=STR,
     ),
-    # 購買側の 2 枚目 — 素材が実際に届いたときの納品書。素材入荷 (PU03) の
+    # 購買側の 2 枚目 — 素材が実際に届いたときの納品書。素材入荷 (PO21) の
     # 行を作るために読む。金額欄は見ない（入荷は「何が何本届いたか」だけ）。
     "material-delivery": OBJ(
         supplier_name=STR, delivery_number=STR, delivery_date=STR, po_number=STR,
@@ -445,7 +445,7 @@ def _resolve_ai(raw: str | None) -> AIConfig:
         raise AIError("not_configured", f"unknown provider '{p}'")
     base = (cfg.get("baseUrl") or "").strip().rstrip("/")
     # 接続先は http(s) の URL だけ。管理者しか設定できないが、ここが緩いと
-    # SY0E から任意のホスト:ポートへ POST できる口になる（SSRF）。
+    # XI11 から任意のホスト:ポートへ POST できる口になる（SSRF）。
     if base and not re.match(r"^https?://[^\s/]+", base):
         raise AIError("not_configured", f"baseUrl must be an http(s) URL: {base!r}")
     vision = (cfg.get("visionModel") or "").strip()
@@ -1008,7 +1008,7 @@ _PROBE_PNG_B64 = (
 )
 
 
-# 接続テスト（SY0E の「接続テスト」ボタン）。**アプリからではなく po-extract
+# 接続テスト（XI11 の「接続テスト」ボタン）。**アプリからではなく po-extract
 # から**叩くのが要点 — 実際に外へ出るのはこのコンテナなので、nextjs-web から
 # プロバイダに届いても意味がない（届くのに抽出は失敗する、が起こり得る）。
 #

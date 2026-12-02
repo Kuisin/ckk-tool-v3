@@ -1,5 +1,5 @@
 /**
- * data.ts — 設計図 (PD06) のサーバーサイド取得・マッピング。
+ * data.ts — 設計図 (WD21) のサーバーサイド取得・マッピング。
  *
  * 版は **(製品 × 受注元)** ごとの系列で育ち、1 版 = design_versions の 1 行
  * （ファイル 0 枚の版もある — 仕様だけの版）。系列の束ね方は
@@ -88,10 +88,10 @@ function toProductDesignFile(f: DesignFileRow): ProductDesignFile {
 }
 
 /**
- * 製品の設計図ファイル（製品マスタ MS24 の「設計図」タブ）。
+ * 製品の設計図ファイル（製品マスタ MP13 の「設計図」タブ）。
  *
  * 製品マスタは**確定済みの版だけ**を出す — そこは「いま何を作るか」を見る
- * 画面で、描きかけの図面が並ぶと取り違える。下書きは設計図 (PD26) で見る。
+ * 画面で、描きかけの図面が並ぶと取り違える。下書きは設計図 (WD23) で見る。
  * `itemId` は items.id。
  */
 export async function fetchDesignFilesForItem(
@@ -201,7 +201,7 @@ function latestConfirmedIds(
   return new Set([...best.values()].map((b) => b.id));
 }
 
-/** 製品の全版（設計図 PD26）。系列ごとに並べるのは画面側（groupVersionsBySeries）。 */
+/** 製品の全版（設計図 WD23）。系列ごとに並べるのは画面側（groupVersionsBySeries）。 */
 export async function fetchDesignVersionsForItem(
   itemId: number,
 ): Promise<DesignVersionView[]> {
@@ -308,7 +308,7 @@ export async function fetchDesignFileById(
 }
 
 /**
- * 一覧 (PD06) — 1 行 = 1 系列（製品 × 受注元）。
+ * 一覧 (WD21) — 1 行 = 1 系列（製品 × 受注元）。
  *
  * 版を 1 行ずつ並べない理由は model.ts の `DesignFileSeriesRow` に書いた。
  * ファイルの無い版（仕様だけの版）も系列を作る。上限に当たったぶんは黙って
@@ -387,7 +387,7 @@ export async function fetchDesignFileSeries(): Promise<{
   return { rows, truncated };
 }
 
-/** 詳細 (PD26) のヘッダに出す製品（品目 items.id）。未存在は null。 */
+/** 詳細 (WD23) のヘッダに出す製品（品目 items.id）。未存在は null。 */
 export async function fetchDesignFileItem(
   itemId: number,
 ): Promise<{ id: number; label: string } | null> {
@@ -423,7 +423,7 @@ export async function fetchCustomerOptions(): Promise<
  * `?request=DSG-…` の参照解決。
  *
  * クエリ文字列をそのままフォームへ渡さず、**実在を確かめてから**製品・受注元
- * ごとラベル付きで渡す（設計依頼 SA06 の new/page.tsx と同じ約束）。存在しない
+ * ごとラベル付きで渡す（設計依頼 WD11 の new/page.tsx と同じ約束）。存在しない
  * 番号で製品を固定できてしまうと、そのまま登録して依頼と食い違う版ができる。
  */
 export async function fetchDesignRequestContext(

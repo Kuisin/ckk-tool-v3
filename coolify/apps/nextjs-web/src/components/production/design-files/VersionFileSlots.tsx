@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * VersionFileSlots — 版に載せるファイルの枠（PD16 と版の詳細の「ファイルを追加」）。
+ * VersionFileSlots — 版に載せるファイルの枠（WD22 と版の詳細の「ファイルを追加」）。
  *
  *   2D 原図   0..1（図脳 SXF / DXF / DWG …）— .sfc を選ぶと表題欄を読む
  *   3D 原図   0..1（STEP / IGES / CIM3D …）

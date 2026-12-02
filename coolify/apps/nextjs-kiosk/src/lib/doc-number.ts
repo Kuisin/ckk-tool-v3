@@ -50,10 +50,10 @@ const DOC_PREFIXES = [
   "PO", // 素材発注書
   "PRQ", // 購買依頼
   "DSG", // 設計依頼書
-  "MOV", // 入出庫伝票（PD07）
-  "STK", // 棚卸（PD08）
+  "MOV", // 入出庫伝票（IM11）
+  "STK", // 棚卸（IC11）
   "ACC", // 会計文書
-  "OUT", // 外注依頼（PU04）
+  "OUT", // 外注依頼（PS11）
 ] as const;
 
 export type DocPrefix = (typeof DOC_PREFIXES)[number];

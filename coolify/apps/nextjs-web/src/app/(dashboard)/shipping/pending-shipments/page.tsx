@@ -5,7 +5,7 @@ import { fetchOpenDeliveryOrders, fetchUnshippedOrderLines } from "./data";
 export const dynamic = "force-dynamic";
 
 /**
- * 未処理出荷書 (SH03) — 完成分が出荷書に載っていない注文明細（未手配）と、
+ * 未処理出荷書 (DO21) — 完成分が出荷書に載っていない注文明細（未手配）と、
  * まだ出ていない出荷書（出荷準備中）の作業キュー。
  */
 export default async function ShippingPendingShipmentsPage() {

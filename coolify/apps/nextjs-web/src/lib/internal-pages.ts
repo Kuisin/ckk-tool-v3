@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * internal-pages.ts — 社内文書 (CM03) の読み取り。書き込みは
+ * internal-pages.ts — 社内文書 (GD11) の読み取り。書き込みは
  * app/(dashboard)/general/documents/actions.ts。
  *
  * 可視性は 2 段:
@@ -25,7 +25,7 @@ export const PAGE_OWNER_TYPE = "internal_pages";
  * 公開申請が「どの版を出したか」を approval_requests.notes に残す形（`rev:12`）。
  *
  * 承認は申請時点の版に対して下りるので、承認後に公開するのは latest ではなく
- * この版。CM01 の一覧には備考としてそのまま出るので、人が読めて機械でも
+ * この版。GT11 の一覧には備考としてそのまま出るので、人が読めて機械でも
  * 読み戻せる短い形にしてある。読み戻せない（旧データ・空）ときは null。
  */
 export function publishRevisionNote(revision: number): string {

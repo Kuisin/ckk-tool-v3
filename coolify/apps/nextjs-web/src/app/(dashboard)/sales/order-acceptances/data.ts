@@ -1,5 +1,5 @@
 /**
- * data.ts — 注文請書 intake (SA04) のサーバーサイド取得・マッピング。
+ * data.ts — 注文請書 intake (SO11) のサーバーサイド取得・マッピング。
  *
  * 注文請書の番号（ORD-FFFF-NNNNN）は DB が払い出し、行は参照 doc_ref で引く。
  * DTO の number は id の姿（CKK~ORD-2026-00001 — URL と Server Action の引数）。
@@ -163,7 +163,7 @@ export async function fetchOrderAcceptance(
   });
 
   // 製品が決まっていない行は、読み取った品名から候補を出す（1 クエリでまとめて）。
-  // 顧客が決まっていれば、その顧客の品番表（MS04 の「顧客品番」）を先に当てる。
+  // 顧客が決まっていれば、その顧客の品番表（MP11 の「顧客品番」）を先に当てる。
   // 突合（lib/intake / lib/product-match / app.match_aliases）が返す id は
   // 品目統合 第 3 段から **items.id** なので、画面が扱う id と同じ空間 —
   // 以前ここに置いていた旧 id からの読み替えは要らなくなった。
@@ -178,7 +178,7 @@ export async function fetchOrderAcceptance(
 
   const items: OrderAcceptanceItemView[] = r.items.map((it) => ({
     id: it.id,
-    // 確定済みの行は注文明細番号（枝番）を持つ — 明細表から SA25 へリンクする。
+    // 確定済みの行は注文明細番号（枝番）を持つ — 明細表から SO23 へリンクする。
     // id の姿（CKK~ORD-…-NN）。未確定の行は null。
     lineNumber: orderLineIdOf(it),
     workOrders: it.workOrderLinks.map((l) => ({

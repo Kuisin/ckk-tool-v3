@@ -39,8 +39,12 @@ All tokens are derived from Mantine's theme object. Reference semantic tokens in
 | 出荷 | `orange` |
 | 請求 | `pink` |
 | マスタ | `gray` |
-| ドキュメント | `cyan` |
-| システム | `dark` |
+| 組織 | `grape` |
+| 業務設定 | `yellow` |
+| 連携 | `lime` |
+| 共有端末 | `green` |
+| システム管理 | `dark` |
+| ヘルプ | `cyan` |
 
 **Unread notification accent** — `blue.5` left border (3px) on unread items.
 
@@ -283,96 +287,20 @@ Stack (gap="sm", w="100%")
 
 ## 6. Operation Codes
 
-Operation codes provide keyboard-shortcut navigation. Format: `{CAT}{MODE}{IDX}` (4 characters).
+Operation codes provide keyboard-shortcut navigation and name a screen in manuals.
+**Format: 2 letters + 2 digits** — category, family, app number, screen
+(`SO12` = 販売 / 注文 / 注文請書 / 新規).
 
 | Part | Position | Values |
 |------|----------|--------|
-| CAT | 1–2 | `CM` `SA` `PU` `PD` `SH` `BL` `MS` `DC` `SY` |
-| MODE | 3 | `0`=list `1`=new `2`=detail |
-| IDX | 4 | `1`–`9`, `A`–`Z` |
+| Category | 1 | `G` `S` `P` `W` `I` `D` `B` `M` `O` `C` `X` `K` `Z` `H` |
+| Family | 2 | a letter for the thing the apps work on (`SO` = 注文) |
+| App | 3 | `1`–`9` inside the family |
+| Screen | 4 | `1`=list `2`=new `3`=detail `4`–`9`=other screens of the app |
 
-**Full table** — 実装の正は `coolify/apps/nextjs-web/src/lib/app-list.ts`
-（コードの組み立ては `src/lib/operation-codes.ts`）。`design-preview/` 配下は
-デザイン確認用の複製なので、参照しないこと。
-
-| Category | IDX | Base label | list | new | detail |
-|----------|-----|-----------|------|-----|--------|
-| 共通 | — | ダッシュボード | CM00 | — | — |
-| 一般 | 1 | 未処理一覧 | CM01 | — | — |
-| 販売 | 1 | 価格試算 | SA01 | SA11 | SA21 |
-| 販売 | 2 | 価格表 | SA02 | SA12 | SA22 |
-| 販売 | 3 | 見積書 | SA03 | SA13 | SA23 |
-| 販売 | 4 | 注文請書 | SA04 | SA14 | SA24 |
-| 販売 | 5 | 注文明細 | SA05 | — | SA25 |
-| 販売 | 6 | 設計依頼書 | SA06 | SA16 | SA26 |
-| 購買 | 1 | 購買依頼 | PU01 | PU11 | PU21 |
-| 購買 | 2 | 素材発注書 | PU02 | PU12 | PU22 |
-| 購買 | 3 | 素材入荷 | PU03 | PU13 | PU23 |
-| 購買 | 4 | 外注依頼 | PU04 | PU14 | PU24 |
-| 生産 | 2 | 指示書 | PD02 | PD12 | PD22 |
-| 在庫 | 1 | 在庫管理 | ST01 | — | — |
-| 生産 | 5 | 未処理指示書 | PD05 | — | — |
-| 生産 | 6 | 設計図 | PD06 | PD16 | PD26 |
-| 生産 | 9 | 作業場所一覧 | PD09 | — | — |
-| 在庫 | 4 | 入出庫伝票 | ST04 | — | ST24 |
-| 在庫 | 5 | 棚卸 | ST05 | ST15 | ST25 |
-| 出荷 | 1 | 出荷書 | SH01 | SH11 | SH21 |
-| 出荷 | 2 | 納品書 | SH02 | SH12 | SH22 |
-| 出荷 | 3 | 未処理出荷書 | SH03 | — | — |
-| 請求 | 1 | 請求書 | BL01 | BL11 | BL21 |
-| 請求 | 2 | 締日処理 | BL02 | BL12 | BL22 |
-| マスタ | 1 | 取引先 | MS01 | MS11 | MS21 |
-| マスタ | 4 | 製品 | MS04 | MS14 | MS24 |
-| マスタ | 5 | 材種 | MS05 | MS15 | MS25 |
-| マスタ | 6 | 素材 | MS06 | MS16 | MS26 |
-| マスタ | 7 | 採番構成 | MS07 | — | — |
-| マスタ | 8 | 工程マスタ | MS08 | MS18 | MS28 |
-| マスタ | 9 | 検査表テンプレート | MS09 | MS19 | MS29 |
-| マスタ | A | 不良種類 | MS0A | MS1A | MS2A |
-| マスタ | B | 承認設定 | MS0B | MS1B | MS2B |
-| マスタ | C | 拠点 | MS0C | MS1C | MS2C |
-| マスタ | D | 作業場所 | MS0D | — | — |
-| マスタ | E | 保管場所 | MS0E | — | — |
-| マスタ | G | 料金マスタ | MS0G | MS1G | — |
-| マスタ | H | 再研磨品目 | MS0H | MS1H | — |
-| マスタ | I | 自社法人 | MS0I | MS1I | MS2I |
-| ドキュメント | 1 | マニュアル | DC01 | — | — |
-| ドキュメント | 2 | 管理マニュアル | DC02 | — | — |
-| システム | 1 | ユーザー管理 | SY01 | — | — |
-| システム | 2 | 価格試算計算 | SY02 | — | — |
-| システム | 3 | 製品項目 | SY03 | — | — |
-| システム | 4 | 製品種別 | SY04 | — | — |
-| システム | 5 | アプリ管理 | SY05 | — | — |
-| システム | 6 | ファイル管理 | SY06 | — | — |
-| システム | 7 | 操作履歴 | SY07 | — | — |
-| システム | 8 | QRカード管理 | SY08 | — | — |
-| システム | 9 | 端末管理 | SY09 | — | — |
-| システム | A | 共有端末設定 | SY0A | — | — |
-| システム | B | リンク管理 | SY0B | — | — |
-| システム | C | 注文書取込 | SY0C | — | — |
-| システム | D | ログイン履歴 | SY0D | — | — |
-| システム | E | AI プロバイダ | SY0E | — | — |
-| システム | G | 特権アクセス | SY0G | — | — |
-| システム | F | 通知メール | SY0F | — | — |
-| システム | H | 取引先ポータル | SY0H | — | — |
-| システム | I | API クライアント | SY0I | — | — |
-| システム | J | 会計連携 | SY0J | — | — |
-
-> `CM00`（ダッシュボード）は**アプリ一覧（`lib/app-list.ts`）には登録されて
-> いない** — ホーム自体だから。ランチャーに出るアプリの正は常に
-> `lib/app-list.ts`。
->
-> `PD03` / `PD13` / `PD23` は**欠番**。旧 承認管理 は 一般カテゴリの
-> 未処理一覧（`CM01`, `/general/tasks` — 自分の作業予定 + 承認依頼中の
-> 横断一覧）へ移設した。旧 `/production/approvals` はリダイレクト。
->
-> `PD01` / `PD11` / `PD21` は**欠番**。旧 注文請書 は注文請書の明細に統合され、
-> 注文明細（`SA05`）として販売カテゴリへ移った。注文明細は新規・編集画面を
-> 持たない（作成は注文請書の明細エディタ）ため `SA15` も欠番で、一覧 `SA05` と
-> 詳細 `SA25` だけを登録する。
->
-> `PD04` / `PD07` / `PD08` も**欠番**（在庫カテゴリ `ST*` へ移設した旧画面）。
-> そのため 作業場所一覧 は `PD09`（一覧だけ — 作る画面は無い）。
+**The rules and the full table are in `_specs/operation-code.md`** — not repeated here.
+Codes are written once, in `coolify/apps/nextjs-web/src/lib/app-list.ts`;
+`src/lib/operation-codes.ts` derives the new/detail codes from it.
 
 `OperationCodeJump` component (`src/components/layout/OperationCodeJump.tsx`) renders as a compact TextInput in the header center. Pressing Enter or clicking a result navigates to that screen.
 
@@ -429,7 +357,7 @@ Stack (gap="xl", p="md", maw={1200})
 | 価格表 | `IconCurrencyYen` |
 | 見積書 | `IconFileText` |
 | 注文請書 | `IconClipboardCheck` |
-| 設計依頼書 | `IconRuler2` |
+| 設計依頼 | `IconRuler2` |
 | 価格試算 | `IconCalculator` |
 | 素材入荷 | `IconPackageImport` |
 | 外注依頼 | `IconTruckDelivery` |
@@ -437,7 +365,7 @@ Stack (gap="xl", p="md", maw={1200})
 | 指示書 | `IconSettings2` |
 | 未処理指示書 | `IconProgress` |
 | 設計図 | `IconFileVector` |
-| 作業場所一覧 | `IconMapPin` |
+| 工程一覧 | `IconMapPin` |
 | 入出庫伝票 | `IconArrowsExchange` |
 | 棚卸 | `IconClipboardList` |
 | 未処理一覧 | `IconClipboardList` |
@@ -457,18 +385,18 @@ Stack (gap="xl", p="md", maw={1200})
 | 不良種類 | `IconAlertTriangle` |
 | 承認設定 | `IconUsersGroup` |
 | 拠点 | `IconBuildingWarehouse` |
-| 料金マスタ | `IconCoin` |
+| 料金項目 | `IconCoin` |
 | 再研磨品目 | `IconTool` |
 | 自社法人 | `IconBuildingBank` |
-| ユーザー管理 | `IconUserCog` |
-| 価格試算計算 | `IconMathFunction` |
+| ユーザー | `IconUserCog` |
+| 価格試算設定 | `IconMathFunction` |
 | 製品項目 | `IconListDetails` |
 | 製品種別 | `IconCategory` |
-| アプリ管理 | `IconLayoutGrid` |
-| ファイル管理 | `IconFolder` |
+| アプリ | `IconLayoutGrid` |
+| ファイル | `IconFolder` |
 | 操作履歴 | `IconHistory` |
-| QRカード管理 | `IconQrcode` |
-| 端末管理 | `IconDeviceTablet` |
+| QRカード | `IconQrcode` |
+| 端末 | `IconDeviceTablet` |
 | 注文書取込 | `IconFileImport` |
 | ログイン履歴 | `IconShieldLock` |
 | AI プロバイダ | `IconRobot` |
@@ -649,7 +577,7 @@ Stack (gap="md")
 <FormActions loading={isPending} onCancel={back} />                 // <form> 送信（type="submit"）
 ```
 
-`FormShell` は自動でこれを使う。`FormShell` を使わない画面（価格試算 SA11 /
+`FormShell` は自動でこれを使う。`FormShell` を使わない画面（価格試算 SP12 /
 受注請書ドラフト / 材種の既定単価 / 共有端末設定 など）も同じ 1 行を置くこと。
 ボタン構成そのものが違うときだけ `children` を渡して差し替える。
 
@@ -858,12 +786,12 @@ new Intl.NumberFormat('ja-JP', { style: 'currency', currency: currency ?? 'JPY' 
 価格表 / 価格試算 / **設計依頼書** = **コメント**。既存の 備考（`notes`）は平文のまま
 別物として残り、PDF 印字も従来どおり（メモ・コメントは社内限定で PDF に出ない）。
 
-**設計図 (PD06) は 2 種類のメモを持つ。** 製品画面の各系列（製品 × 受注元）の節に
+**設計図 (WD21) は 2 種類のメモを持つ。** 製品画面の各系列（製品 × 受注元）の節に
 **系列メモ**（`ownerType="design_series"`、`ownerId` = `<品目 id>:<受注元 id | generic>`
 — `lib/design-files-core.ts` `designSeriesOwnerId`）。版をまたいで残したいこと用で、
 版ごとの変更点は版の notes が持つ。
 
-**設計図 (PD06) だけ owner が書類ではなく「版」**（`design_files` の 1 行）で、
+**設計図 (WD21) だけ owner が書類ではなく「版」**（`design_files` の 1 行）で、
 `ownerId` は表示番号ではなく **版の uuid**。版には業務キーが無いため。画面では
 版の行の「メモ」ボタンからモーダルで開く（タブではない）。**編集可否とは独立に
 開ける** — 指示書で使用中の版でも、その版について書き残すことはできてよい
@@ -979,13 +907,13 @@ Paper (withBorder, p="md", radius="md")
   作るエディタ（`ShareGrantsPanel` / `ApprovalFlowEditor`）は、それだけで
   「キャンセル＝サーバの値へ戻す」になる。復元処理を書かない。
 - 埋め込むエディタが既定で画面遷移するキャンセルを持つ場合は、**必ず
-  `onCancel` を渡して差し替える**（`ApprovalFlowEditor` の既定は承認設定 MS0B
+  `onCancel` を渡して差し替える**（`ApprovalFlowEditor` の既定は承認設定 CA11
   への遷移で、そのままだと別画面へ飛ばされる）。
 - モバイルでは見出しと編集ボタンを縦に積み、ボタンを全幅にする（§20.2）。
 - **閲覧へ戻るのは新しい値が届いてから。** `close` は `router.refresh()` と
   閉じる操作を 1 つの遷移（`startTransition`）に入れるので、サーバーが描き直した
   `view` が届くまで編集側が出たままになり、両方が一緒に切り替わる。以前は先に
-  閉じていたため、保存の直後に一瞬だけ古い値が出ていた（SY0J 会計連携）。
+  閉じていたため、保存の直後に一瞬だけ古い値が出ていた（XC11 会計連携）。
   編集側で `router.refresh()` を呼んでいても害は無い。
 
 搭載画面: フォーム詳細の 承認 / 共有 タブ、回答詳細の 回答 タブ。
@@ -1154,7 +1082,7 @@ Paper (withBorder, p="md", radius="md")
 | 再研磨 REGRIND | `orange` |
 
 指示書の **種別バッジ**（`WORK_ORDER_TYPE_COLOR`, `lib/enum-labels.ts`）も同じ表の隣で決める:
-製造分 `violet` / 在庫分 `teal` / 再研磨 `orange`。一覧（PD02）・未処理指示書（PD05）・
+製造分 `violet` / 在庫分 `teal` / 再研磨 `orange`。一覧（WO11）・未処理指示書（WO21）・
 詳細の 3 か所が同じ表を読む（以前はコンポーネントごとの三項演算子で、種別を足すと
 片方だけ色が付かなかった）。
 
@@ -1240,7 +1168,7 @@ unallocated 工程分岐数 (良品+工程分岐 for terminal steps) — `branch
 良品が完成数へ素通しされることが判るようにする。
 
 **工程フロー変更の承認（§6）** — 承認済み・進行中の指示書で分岐を足す/直す/
-消すと、承認設定（MS0B）の「工程フロー変更」フローに段が 1 つでもあれば
+消すと、承認設定（CA11）の「工程フロー変更」フローに段が 1 つでもあれば
 **工程を触らずに保留**され（`work_order_flow_changes`）、最終承認で初めて適用
 される。1 段も無ければ保留せず即適用（**未設定 = 素通し**）。保留中は指示書
 詳細の最上部に `FlowChangeCard`（§10.9 ActionCard。承認できる人は green +
@@ -1326,7 +1254,7 @@ Paper (withBorder, p="md", radius="md")
 ├── Title order={5} mb="md" "承認状況"
 ├── Stepper (active={stepIndex}, size="sm", orientation={isMobile ? "vertical" : "horizontal"})
 │   └── Stepper.Step × N — 段数・名称・グループは依頼時のスナップショット
-│       （approval_requests.flow_snapshot）由来。承認設定 MS0B が決める
+│       （approval_requests.flow_snapshot）由来。承認設定 CA11 が決める
 ├── [if REJECTED] Alert color="red" — 差し戻し理由
 └── approval_records list
     └── Group — approver name + acted_at + action badge + comment
@@ -1383,7 +1311,7 @@ Paper (withBorder, p="md", radius="md")
 - 承認を持つ書類の「承認」段は `approvalStage(approval, { approvedAt, fmtDate })`
   で作る。文言（進行中は「2/3 部門承認」、それ以外はグループ名）は
   `lib/approval-flow.ts` の `approvalStepDescription` が唯一の定義 — 段数は
-  承認設定 (MS0B) が書類種別ごとに決めるので固定文言にできない。
+  承認設定 (CA11) が書類種別ごとに決めるので固定文言にできない。
 - 差し戻し・却下・期限切れは**段を増やさず色で示す**（§9 の REJECTED = red /
   EXPIRED = orange）。`color` は**状態に依らず効く** — 済んだ段にも印を付けられる
   （発行済みだが期限切れ、など）。
@@ -1500,7 +1428,7 @@ All master data entities follow the standard list + detail + form pattern (§8).
 
 ### 13.1 Business Partners (取引先)
 
-顧客 / 最終需要家 / 仕入先・外注先 は **1 つの取引先マスタ**（`MS01`,
+顧客 / 最終需要家 / 仕入先・外注先 は **1 つの取引先マスタ**（`MB11`,
 `/master/business-partners`）に統合されている。1 法人 = `business_partners` 1 行で、
 使い道は `bp_role_assignments` の **ロール付与**（CUSTOMER / END_USER / VENDOR）で
 決まる。旧 `MS02` 最終需要家 / `MS03` 外注企業 は廃止（欠番、旧パスは 308 リダイレクト）。
@@ -1589,16 +1517,16 @@ Row click navigates to detail page.
 | SalesOrder | 注文明細番号 / 顧客 / 製品 / 数量 / 金額 / 納期 / 状態 |
 | WorkOrder | 指示書番号 / 注文明細番号 / 種別 / 予定数量 / 承認状態 / 状態 / 更新日 |
 | DeliveryOrder | 出荷書番号 / 注文明細番号 / 種別 / 状態 / 出荷日 |
-| ProductStock（在庫管理 ST01 製品タブ） | 製品 / 拠点 / 保管場所 / ロット / 在庫数 / 利用可能 / 使える仕掛品 / 更新日 |
-| WipStock（在庫管理 ST01 仕掛品タブ — **材種 / 径 / 長 → 加工状態 でまとめる**） | 加工状態 / 仕上がり寸法 / 数量 / 予約 / 利用可能 / 拠点・保管場所 / ロット / 目標製品 / 発生工程 / 経過日数 |
-| InProcess（在庫管理 ST01 工程内タブ — 製品でまとめる） | 指示書番号 / 工程 / 仕掛数 |
-| UnplannedOrderLine (PD05 未手配) | 注文明細番号 / 顧客 / 製品 / 受注数 / 手配済 / 未手配 / 在庫引当 / 納期 / 状態 |
-| UnshippedOrderLine (SH03 未手配) | 注文明細番号 / 顧客 / 製品 / 完了ロット / 完成数 / 出荷手配済 / 未手配 / 納期 / 状態 |
+| ProductStock（在庫台帳 IS11 製品タブ） | 製品 / 拠点 / 保管場所 / ロット / 在庫数 / 利用可能 / 使える仕掛品 / 更新日 |
+| WipStock（在庫台帳 IS11 仕掛品タブ — **材種 / 径 / 長 → 加工状態 でまとめる**） | 加工状態 / 仕上がり寸法 / 数量 / 予約 / 利用可能 / 拠点・保管場所 / ロット / 目標製品 / 発生工程 / 経過日数 |
+| InProcess（在庫台帳 IS11 工程内タブ — 製品でまとめる） | 指示書番号 / 工程 / 仕掛数 |
+| UnplannedOrderLine (WO21 未手配) | 注文明細番号 / 顧客 / 製品 / 受注数 / 手配済 / 未手配 / 在庫引当 / 納期 / 状態 |
+| UnshippedOrderLine (DO21 未手配) | 注文明細番号 / 顧客 / 製品 / 完了ロット / 完成数 / 出荷手配済 / 未手配 / 納期 / 状態 |
 | DeliveryNote | 納品番号 / 出荷書番号 / 納品先 / 方法 / 状態 / 納品日 |
 | Invoice | 請求番号 / 顧客 / 請求期間 / 合計金額 / 状態（承認依頼中バッジ込み） / 発行日 |
 | BillingClosing | 顧客 / 締日 / 実行区分（定期/手動） / 合計金額 / 状態 / 処理日 |
 | DesignRequest | 依頼番号 / 区分 / 製品 / 担当者 / 希望納期 / 状態 / 更新日 |
-| DesignFile（設計図 PD06 — **1 行 = 1 系列**） | 製品 / 受注元 / 最新版（番号 + 状態。下書きなら確定済みの版を併記）/ 役割 / 出どころ / 更新日 |
+| DesignFile（設計図 WD21 — **1 行 = 1 系列**） | 製品 / 受注元 / 最新版（番号 + 状態。下書きなら確定済みの版を併記）/ 役割 / 出どころ / 更新日 |
 | MaterialPurchaseOrder | 発注番号 / 仕入先 / 入荷先拠点 / 合計金額 / 状態 / 発注日 |
 | MaterialReceipt | 素材 / 仕入先 / 入荷拠点 / 数量 / 入荷日 |
 | OutsourceOrder | 外注先 / 工程 / 依頼日 / 入荷予定日 / 入荷日 / 状態 |
@@ -1613,7 +1541,7 @@ Row click navigates to detail page.
 | DefectType | コード / 名称 / 状態 |
 | ApprovalGroup | 名称 / 種別 / メンバー数 / 状態 |
 
-**在庫管理 (ST01) の仕掛品タブ** — 在庫に置いた仕掛品（仕掛ブランク × 加工状態）は
+**在庫台帳 (IS11) の仕掛品タブ** — 在庫に置いた仕掛品（仕掛ブランク × 加工状態）は
 `DataTable` ではなく **見出し行つきの表**（`components/inventory/wip/WipStockList.tsx`）。
 同じ仕掛ブランクがどこまで加工された状態で何本あるかを上から読むための並びで、
 更新日順のフラットな表にすると同じブランクが散らばる。並びは
@@ -1634,7 +1562,7 @@ Row click navigates to detail page.
 - モバイルは仕掛ブランクの見出し + 区切り線のカード列（§8.1）。
 - 「工程内」タブ（旧「仕掛品」タブ）は進行中の指示書に乗っている本数で、在庫ではない。
 
-**指示書ビルダー (PD12) の「使える仕掛品」** — 工程リストの節の下、工程の一覧の上に
+**指示書ビルダー (WO12) の「使える仕掛品」** — 工程リストの節の下、工程の一覧の上に
 置く（`components/production/work-orders/WipDrawPanel.tsx`。突合の相手は工程の並び
 なので、工程が決まってから出す）。
 

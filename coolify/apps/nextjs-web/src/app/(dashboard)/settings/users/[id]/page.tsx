@@ -24,7 +24,7 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * ユーザー管理（SY01）— ユーザー詳細（ロール割当・実効権限・所属拠点）。
+ * ユーザー（ZU11）— ユーザー詳細（ロール割当・実効権限・所属拠点）。
  * 入口（閲覧）は user_admin（app-list の requiredPermission）。利用停止 / 復帰 /
  * 所属拠点 / ロール割当の変更は方式 B の変更依頼（user_admin）を通る。
  */
@@ -62,7 +62,7 @@ export default async function UserDetailPage({
   ]);
   if (!user) notFound();
 
-  // ログイン履歴と登録端末は個人データ。SY0D ログイン履歴の入口と同じく
+  // ログイン履歴と登録端末は個人データ。ZL14 ログイン履歴の入口と同じく
   // personal_data:READ を持つ人にだけ読み込んで渡す（system:ADMIN は decide() が
   // 通す）。持たない人には行そのものを渡さず、画面は案内文に差し替える。
   // ここは表示だけなので特権操作の時計は動かさない（useElevation は呼ばない）。

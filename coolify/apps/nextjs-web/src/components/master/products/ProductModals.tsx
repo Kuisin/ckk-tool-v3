@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * ProductModals.tsx — 製品の削除 / 有効・無効切替 / 複製ポップアップ (MS04).
+ * ProductModals.tsx — 製品の削除 / 有効・無効切替 / 複製ポップアップ (MP11).
  *
  * Ported from design-preview (designs/master/products/_modals) and wired to
  * the Server Actions. 複製は新コードを自動採番して作成する。
  *
- * **設計図の差し替えモーダルはここには作らない。** 差し替えは設計依頼 (SA06)
+ * **設計図の差し替えモーダルはここには作らない。** 差し替えは設計依頼 (WD11)
  * の「完了」経由だけ — 版採番と、依頼側・製品側 両方の is_latest クリアは
  * completeDesign の 1 トランザクションが唯一の管理者で、マスタ側に第 2 の
  * 書き込み口を作ると is_latest が 2 行立つ。図面が変わった理由も追えなくなる。

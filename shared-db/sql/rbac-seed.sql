@@ -16,7 +16,7 @@ INSERT INTO app.permissions (code, display_name, description) VALUES
   ('order_acceptance','{"ja":"注文請書・注文明細","en":"Order acceptance"}', '{"ja":"","en":""}'),
   ('design_request',  '{"ja":"設計依頼","en":"Design request"}',      '{"ja":"依頼の起票・承認・進捗。図面そのものは design_file","en":""}'),
   ('design_file',     '{"ja":"設計図","en":"Drawing"}',
-   '{"ja":"図面の版の登録・メモ編集・削除（設計図 PD06）。設計依頼 (design_request) とは別コード","en":""}'),
+   '{"ja":"図面の版の登録・メモ編集・削除（設計図 WD21）。設計依頼 (design_request) とは別コード","en":""}'),
   ('material_receipt','{"ja":"素材入荷","en":"Material receipt"}',    '{"ja":"","en":""}'),
   ('outsource_order', '{"ja":"外注依頼","en":"Outsource order"}',     '{"ja":"","en":""}'),
   ('purchase_order',  '{"ja":"素材発注・購買依頼","en":"Purchasing"}','{"ja":"","en":""}'),
@@ -31,7 +31,7 @@ INSERT INTO app.permissions (code, display_name, description) VALUES
   ('system',          '{"ja":"システム管理","en":"System admin"}',    '{"ja":"アプリ設定・ファイル管理・操作履歴","en":""}'),
   ('kiosk',           '{"ja":"共有端末管理","en":"Shared device admin"}',     '{"ja":"QRカード・共有端末の管理","en":""}'),
   ('admin_manual',   '{"ja":"管理マニュアル","en":"Internal docs"}','{"ja":"端末セットアップ等の社内向け手順書（公開マニュアルとは別権限）","en":""}'),
-  -- 一般カテゴリ（CM02/CM03）。migration 20260903090000 で足したが、この seed が
+  -- 一般カテゴリ（GF11/GD11）。migration 20260903090000 で足したが、この seed が
   -- 追随していなかった。新規 DB をこの seed だけで作るときに欠ける。
   ('form',           '{"ja":"フォーム","en":"Forms"}',
    '{"ja":"フォームの作成・編集と全回答の閲覧。誰が回答できるかはフォームごとの共有設定が決める","en":""}'),
@@ -77,11 +77,11 @@ WHERE r.rolename = 'admin'
 ON CONFLICT DO NOTHING;
 
 -- **書類の**承認は権限アクションでは管理しない — APPROVE グラントは全ロールから
--- 全廃。承認できる人は承認設定（MS0B）の承認グループ所属だけが決め、RBAC 側の
+-- 全廃。承認できる人は承認設定（CA11）の承認グループ所属だけが決め、RBAC 側の
 -- 要件はその書類の READ / UPDATE（lib/authz.ts checkApprovalDocAccess）。
 --
 -- **例外は特権操作の 5 コードだけ**（migration 20260919090000）。あれは書類では
--- ないので MS0B に段を組めず、承認者を表現する場所が RBAC しかない。ここで
+-- ないので CA11 に段を組めず、承認者を表現する場所が RBAC しかない。ここで
 -- まとめて消すと privileged_approver が空のロールになり、申請が誰にも決裁でき
 -- なくなる（この seed を後から流し直したときに沈黙で壊れる形）。
 DELETE FROM app.role_permission_relation

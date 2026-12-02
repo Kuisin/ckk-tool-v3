@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ItemPicker — 在庫・所要量 (ST03) の品目 1 つを選ぶ入力。
+ * ItemPicker — 在庫・所要量 (IS21) の品目 1 つを選ぶ入力。
  *
  * `SearchSelect`（コード/名称/キーワードで検索、最近使用つき）の薄いラッパー。
  * ラベルは `actions.ts` `searchItemOptions()` が「コード 名称（種別）」の形に

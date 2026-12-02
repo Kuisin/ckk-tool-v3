@@ -86,7 +86,7 @@ export type SalesRepAssignmentInput = z.infer<
   ReturnType<typeof salesRepAssignmentInput>
 >;
 
-/** 会計連携の科目コード — 形は SY0J / MS0F と共通（accounting-export-core.ts）。空欄 = 既定に従う。 */
+/** 会計連携の科目コード — 形は XC11 / CT11 と共通（accounting-export-core.ts）。空欄 = 既定に従う。 */
 const accountCodePattern = ACCOUNT_CODE_PATTERN;
 
 export function customerAttrsInput(tr: Tr) {
@@ -119,7 +119,7 @@ export function customerAttrsInput(tr: Tr) {
       varianceApprovalOutside: z.boolean(),
       // ── 会計連携（仕訳 CSV）─────────────────────────────────────────────
       // 仕訳の借方は常に売掛金で、その**補助科目が得意先**というのが会計ソフト側の
-      // 普通の構成。空欄 = 科目は SY0J の既定 / 補助科目は空欄のまま出す。
+      // 普通の構成。空欄 = 科目は XC11 の既定 / 補助科目は空欄のまま出す。
       // **customerCode で代用しない** — 社内の顧客コードと会計側の補助科目コードは
       // 別の番号体系で、流用すると違う補助科目へ計上された仕訳ができる。
       receivableAccountCode: z
@@ -247,7 +247,7 @@ export const BP_ROLES = ["CUSTOMER", "END_USER", "VENDOR"] as const;
 export type BpRoleValue = (typeof BP_ROLES)[number];
 
 /**
- * 取引先（MS01）の入力 — 法人基本情報 + 付与ロール + ロール別属性。
+ * 取引先（MB11）の入力 — 法人基本情報 + 付与ロール + ロール別属性。
  *
  * ロールは 0 件でも作れる（まず BP を登録し、後からロールを付ける運用）。
  * 属性は対応ロールが選ばれているときだけ必須。

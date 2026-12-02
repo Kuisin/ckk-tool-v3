@@ -12,7 +12,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-/** 不良種類 一覧 (MS0A). */
+/** 不良種類 一覧 (MQ21). */
 export default async function MasterDefectTypesPage() {
   const denied = await requireAppRead("master-defect-types");
   if (denied) return denied;
