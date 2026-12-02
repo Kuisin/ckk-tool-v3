@@ -328,7 +328,11 @@ export function MaterialReceiptIntake({
             <Stack gap="sm">
               {lines.map((line, index) => (
                 <Paper
-                  bg={line.include ? undefined : "var(--mantine-color-gray-0)"}
+                  bg={
+                    line.include
+                      ? undefined
+                      : "var(--mantine-color-default-hover)"
+                  }
                   key={`${line.materialCode ?? line.materialText ?? "line"}-${index}`}
                   p="sm"
                   radius="sm"

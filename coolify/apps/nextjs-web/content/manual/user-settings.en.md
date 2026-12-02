@@ -66,6 +66,7 @@ This screen also opens read-only. Press 「**編集**」(edit) at the top right 
 - **Time zone** — which region's clock dates and times are shown in; set it when working from an overseas site or on a trip. Each option shows the **current time** in that zone, so you can see the offset at a glance.
 - **Text size** — five steps: Smallest / Small / Default / Large / Largest. The middle one is the size you have today; changing it scales text **and** spacing across the whole app. Each option is drawn at the size it stands for, so you can see what you are picking.
 - **Bold text** — makes body text one step heavier. Headings and emphasis, already bold, stay as they are.
+- **Color scheme** — choose **Light** (the bright screens you had until now), **Dark**, or **Use system setting**. With "Use system setting" the screens switch automatically when you switch your computer or phone between light and dark. Your choice applies to **the whole screen right away**. **Print views and documents (PDF) are always light.**
 
 Your choices appear immediately in the **Preview** below, so you can check them before saving. **Text size and bold text are applied to the whole screen right away** — whether it reads well depends on lists and buttons too, not on a small sample.  Once saved they apply **everywhere a date or time appears** — lists, detail pages, history.
 
@@ -74,6 +75,8 @@ Your choices appear immediately in the **Preview** below, so you can check them 
 > 💡 **Changing the time zone does not change the recorded timestamps.** It only changes which region's clock you read them by.
 
 > 💡 **Leave the page without saving and the text size returns to what it was**, so you can try a size before committing to it.
+
+> 💡 **The color scheme is saved to your account**, so it follows you when you sign in on another computer.
 
 ### Changing the language switches every screen
 

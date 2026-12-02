@@ -651,7 +651,9 @@ export function DataTable<T>({
               return (
                 <Table.Tr
                   bg={
-                    selected.has(id) ? "var(--mantine-color-blue-0)" : undefined
+                    selected.has(id)
+                      ? "var(--mantine-color-blue-light)"
+                      : undefined
                   }
                   className={onRowClick ? "cursor-pointer" : undefined}
                   key={id}

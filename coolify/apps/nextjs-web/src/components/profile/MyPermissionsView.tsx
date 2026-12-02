@@ -230,7 +230,7 @@ export function MyPermissionsView({ view }: { view: View }) {
               </Text>
             </Group>
             {group === "privileged" && (
-              <Paper bg="var(--mantine-color-gray-0)" p="xs" radius="sm">
+              <Paper bg="var(--mantine-color-default-hover)" p="xs" radius="sm">
                 <Text size="xs">
                   {tr("profile.myPermissionsView.evenIfYouHoldThePermission")}
                   <b>{tr("profile.myPermissionsView.itCannotBeRunAsIt")}</b>。

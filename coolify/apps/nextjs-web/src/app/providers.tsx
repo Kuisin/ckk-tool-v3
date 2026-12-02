@@ -17,11 +17,13 @@ import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import { QueryClientProvider } from "@tanstack/react-query";
 import "dayjs/locale/ja";
+import { usePathname } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import type { ReactNode } from "react";
 import { PullToRefresh } from "@/components/layout/PullToRefresh";
 import { ToastHygiene } from "@/components/layout/ToastHygiene";
+import { isPrintPath } from "@/lib/color-scheme-core";
 import { getQueryClient } from "@/lib/query-client";
 import ja from "../../messages/ja.json";
 import { theme } from "./theme";
@@ -51,10 +53,17 @@ export function Providers({ children }: { children: ReactNode }) {
   // クライアントが自分で取りに行く読み取り（検索欄など）のキャッシュ。
   // 何を載せてよいかは lib/query-client.ts の冒頭。
   const queryClient = getQueryClient();
+  // 印刷用の画面（URL が /print で終わる）は利用者の配色に関わらずライト —
+  // 紙に暗い背景を刷らない（lib/color-scheme-core.ts）。
+  const forceLight = isPrintPath(usePathname());
   return (
     <NextIntlClientProvider locale="ja" messages={ja} timeZone="Asia/Tokyo">
       <QueryClientProvider client={queryClient}>
-        <MantineProvider defaultColorScheme="light" theme={theme}>
+        <MantineProvider
+          defaultColorScheme="light"
+          forceColorScheme={forceLight ? "light" : undefined}
+          theme={theme}
+        >
           <DatesProvider settings={{ locale: "ja", firstDayOfWeek: 0 }}>
             <ModalsProvider>
               <Notifications position="top-right" />

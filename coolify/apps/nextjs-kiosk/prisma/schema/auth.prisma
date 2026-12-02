@@ -258,6 +258,10 @@ model User {
   // ここの選択は届かない）。"system" は Noto Sans JP を強制せず OS 既定の
   // 書体（Windows なら游ゴシック UI / Meiryo 系、Mac なら Hiragino）へ委ねる。
   fontFamily String @default("noto") @map("font_family") @db.VarChar(8)
+  // 配色（"light" | "dark" | "auto"。既定 "light" = 従来どおり）。"auto" は
+  // OS / ブラウザの設定（prefers-color-scheme）に従う。Web だけの設定で、
+  // PDF・印刷用の画面には効かない（紙は常に明るい配色 — lib/color-scheme-core.ts）。
+  colorScheme String @default("light") @map("color_scheme") @db.VarChar(8)
 
   // Employees link to the shared directory by AD objectGUID (stable across
   // username/attribute changes). Null for SYSTEM / GUEST users.

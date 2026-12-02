@@ -367,7 +367,7 @@ export function ReviewView({
                         // タップでツールチップに出る）。
                         width: isMobile ? 40 : 130,
                         flexShrink: 0,
-                        background: "var(--mantine-color-gray-0)",
+                        background: "var(--mantine-color-default-hover)",
                         cursor: b ? "help" : "default",
                       }}
                     >
@@ -419,7 +419,7 @@ export function ReviewView({
                 {composeLine === no && (
                   <Box
                     p="sm"
-                    style={{ background: "var(--mantine-color-blue-0)" }}
+                    style={{ background: "var(--mantine-color-blue-light)" }}
                   >
                     <Stack gap="xs">
                       <Textarea

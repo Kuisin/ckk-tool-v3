@@ -182,7 +182,7 @@ export function DesignFileThumb({
           <AspectRatio ratio={4 / 3} style={{ height }}>
             {!inView ? (
               // まだ見えていない（別タブ・画面外）。枠だけ確保して待つ。
-              <Center bg="var(--mantine-color-gray-0)">
+              <Center bg="var(--mantine-color-default-hover)">
                 <Loader size="sm" />
               </Center>
             ) : kind === "image" ? (
@@ -213,7 +213,7 @@ export function DesignFileThumb({
                 />
               </Box>
             ) : (
-              <Center bg="var(--mantine-color-gray-0)">
+              <Center bg="var(--mantine-color-default-hover)">
                 <Stack align="center" gap={4}>
                   {kind === "pdf" ? (
                     <IconFileTypePdf size={28} />

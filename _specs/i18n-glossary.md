@@ -750,6 +750,9 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 文字の大きさ / 文字を太くする | Text size / Bold text | 文字大小 / 加粗文字 | 表示設定（本人のみ・Web だけ） |
 | 最小 / 小 / 標準 / 大 / 最大 | Smallest / Small / Default / Large / Largest | 最小 / 小 / 标准 / 大 / 最大 | 文字の大きさの 5 段。真ん中が従来の大きさ |
 | プレビュー | Preview | 预览 | 保存前の見え方（表示設定） |
+| 配色 | Color scheme | 配色 | 表示設定（本人のみ・Web だけ）。印刷用の画面と PDF は常にライト |
+| ライト / ダーク | Light / Dark | 浅色 / 深色 | 配色の選択肢 |
+| 端末の設定に合わせる（配色） | Use system setting | 跟随系统设置 | OS の prefers-color-scheme に従う（DB の値は `auto`） |
 | まとめて送る | Digest | 合并发送 | 通知メール（SY0F） |
 | 送る間隔 / 猶予（分） | Send interval / Grace period (min) | 发送间隔 / 宽限（分钟） | 通知メール（SY0F） |
 | 1通の件数 / 最大件数 | Items per email / Max items | 每封件数 / 最多件数 | 通知メール（SY0F） |

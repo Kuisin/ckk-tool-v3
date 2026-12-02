@@ -11,8 +11,8 @@ import { useIsMobile } from "@/hooks/useViewport";
 import { collapseUnchanged, diffBodies } from "@/lib/line-anchor";
 
 const COLORS: Record<string, string> = {
-  add: "var(--mantine-color-green-0)",
-  del: "var(--mantine-color-red-0)",
+  add: "var(--mantine-color-green-light)",
+  del: "var(--mantine-color-red-light)",
   same: "transparent",
 };
 
@@ -85,7 +85,7 @@ export function RevisionDiff({
                 key={`skip-${i}`}
                 px="sm"
                 py={4}
-                style={{ background: "var(--mantine-color-gray-0)" }}
+                style={{ background: "var(--mantine-color-default-hover)" }}
               >
                 <Text c="dimmed" size="xs">
                   … {row.skipped} 行省略 …

@@ -17,6 +17,11 @@
  *     書き換えずに済む。
  */
 
+import {
+  type ColorSchemePref,
+  DEFAULT_COLOR_SCHEME,
+  normalizeColorScheme,
+} from "./color-scheme-core";
 import { type Locale, normalizeLocale } from "./i18n";
 
 /** 日付の並び。値はそのまま表示パターンを表す（DB の CHECK と同じ集合）。 */
@@ -99,6 +104,11 @@ export interface DisplayPreferences {
   boldText: boolean;
   /** アプリの書体（既定 "noto"）。PDF には効かない。 */
   fontFamily: FontFamilyPref;
+  /**
+   * 配色（"light" | "dark" | "auto" = OS の設定に従う。既定 "light"）。
+   * 印刷用の画面と PDF には効かない（lib/color-scheme-core.ts）。
+   */
+  colorScheme: ColorSchemePref;
 }
 
 /**
@@ -113,6 +123,7 @@ export const DEFAULT_PREFERENCES: DisplayPreferences = {
   textScale: "md",
   boldText: false,
   fontFamily: "noto",
+  colorScheme: DEFAULT_COLOR_SCHEME,
 };
 
 /**
@@ -184,6 +195,7 @@ export function normalizePreferences(raw: {
   textScale?: string | null;
   boldText?: boolean | null;
   fontFamily?: string | null;
+  colorScheme?: string | null;
 }): DisplayPreferences {
   return {
     locale: normalizeLocale(raw.locale),
@@ -195,6 +207,7 @@ export function normalizePreferences(raw: {
     textScale: normalizeTextScale(raw.textScale),
     boldText: raw.boldText === true,
     fontFamily: normalizeFontFamily(raw.fontFamily),
+    colorScheme: normalizeColorScheme(raw.colorScheme),
   };
 }
 
@@ -251,4 +264,4 @@ export function dateFormatExample(format: DateFormat): string {
   }
 }
 
-export type { Locale };
+export type { ColorSchemePref, Locale };
