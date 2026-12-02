@@ -1,9 +1,4 @@
 {
   "title": "組織",
-  "pages": [
-    "own-company",
-    "plant",
-    "work-location",
-    "storage-location"
-  ]
+  "pages": ["own-company", "plant", "work-location", "storage-location"]
 }

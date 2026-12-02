@@ -1,8 +1,4 @@
 {
   "title": "Configuration",
-  "pages": [
-    "approval-setting",
-    "tax-category",
-    "notification-email"
-  ]
+  "pages": ["approval-setting", "tax-category", "notification-email"]
 }

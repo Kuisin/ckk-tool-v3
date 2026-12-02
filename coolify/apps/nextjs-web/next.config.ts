@@ -368,7 +368,8 @@ const nextConfig: NextConfig = {
       {
         source:
           "/manual/:lang(ja|en|zh)/operations/masters/approval-group/:path*",
-        destination: "/manual/:lang/operations/configuration/approval-setting/:path*",
+        destination:
+          "/manual/:lang/operations/configuration/approval-setting/:path*",
         permanent: true,
       },
 
