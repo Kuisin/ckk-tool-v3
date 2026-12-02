@@ -14,7 +14,7 @@ description: "由人手动记录库存入库・出库・调拨的唯一入口。
 - 只需输入品目・数量，当场即可生成一张[入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)（IM11）。
 - 为方便连续登记多条，上一次选择的「移动类型」「出库源」「入库目的地」会保留到下一次输入。
 
-**想由人手直接纠正库存数量时，请务必使用本应用。** [在庫管理](/manual/zh/operations/inventory/inventory-management/user)（IS11）的「移动」只是变更存放位置的专用入口，真正的入库・出库只能在这里记录。
+**想由人手直接纠正库存数量时，请务必使用本应用。** [在庫](/manual/zh/operations/inventory/inventory-management/user)（IS11）的「移动」只是变更存放位置的专用入口，真正的入库・出库只能在这里记录。
 
 ## 术语（本页出现的词语）
 
@@ -53,7 +53,7 @@ description: "由人手动记录库存入库・出库・调拨的唯一入口。
 4. 在「**ロット番号**」（批次号）中输入指示書的编号。**不输入就无法区分是哪一批次的寄存品。**
 5. 在「**数量**」（数量）中输入差额，然后按下「**登録**」（登记）。
 
-**本公司库存不会变动。** 选择所有者后登记的部分会作为寄存品记录，仅在[在庫一覧](/manual/zh/operations/inventory/stock-overview/user)（IS14）中切换「**所有者**」（所有者）筛选时才能看到。
+**本公司库存不会变动。** 选择所有者后登记的部分会作为寄存品记录，仅在[保管場所別在庫](/manual/zh/operations/inventory/stock-overview/user)（IS14）中切换「**所有者**」（所有者）筛选时才能看到。
 
 > 刀具因涂层等原因**外协期间，该客户不会出现在「所有者」的选项中**。本应用只能移动手头的库存，请先从外协取回后再修正。
 
@@ -63,7 +63,7 @@ description: "由人手动记录库存入库・出库・调拨的唯一入口。
 A. 该移动类型的设置为不需要出库源和入库目的地中的任何一个。请在[移動タイプ](/manual/zh/operations/inventory/movement-types/user)（IM21）中确认或修改。
 
 **Q. 我要登记时，出现了「数量不足」的提示。**
-A. 表示出库源该品目的库存不足以移动您想要的数量。请在[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（IS11）或[在庫一覧](/manual/zh/operations/inventory/stock-overview/user)（IS14）中确认实际的库存数量。
+A. 表示出库源该品目的库存不足以移动您想要的数量。请在[在庫](/manual/zh/operations/inventory/inventory-management/user)（IS11）或[保管場所別在庫](/manual/zh/operations/inventory/stock-overview/user)（IS14）中确认实际的库存数量。
 
 **Q. 我想修改已登记的内容。**
 A. 本应用没有修改操作。如登记有误，请登记一次反方向的操作来还原。

@@ -380,10 +380,10 @@ description: "価格試算から入金・会計連携まで、業務をプロセ
 | 8 | 預け在庫を動かす | システム | （自動） | 事由＝外注。[指示書](/manual/ja/operations/production/work-order/user)（`WO11`）の外注工程に依頼日を入れると外注支給、入荷日を入れると外注戻り |
 | 9 | 預り品を入庫する | システム | （自動） | 事由＝再研磨。製品受入（再研磨）工程の完了で顧客の工具が預り品として入る。自社在庫は増えない |
 | 10 | 入出庫伝票を起こす | システム | （自動） | 1〜9 のどれでも、動いた 1 回ごとに[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（`IM11`）が 1 枚できる。新規作成・編集・キャンセルは無い |
-| 11 | 在庫を確かめる | 生産管理 | [在庫一覧](/manual/ja/operations/inventory/stock-overview/user)（`IS14`） | 場所から見るなら `IS14`、品目・仕掛品・予約・ATP は[在庫管理](/manual/ja/operations/inventory/inventory-management/user)（`IS11`）、動いた記録は[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（`IM11`） |
+| 11 | 在庫を確かめる | 生産管理 | [保管場所別在庫](/manual/ja/operations/inventory/stock-overview/user)（`IS14`） | 場所から見るなら `IS14`、品目・仕掛品・予約・ATP は[在庫](/manual/ja/operations/inventory/inventory-management/user)（`IS11`）、動いた記録は[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（`IM11`） |
 | 12 | 足りるか見る | 生産管理 | [在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（`IS21`） | 見通しが不足 → 13 / 足りる → 次へ |
 | 13 | 購買依頼へ回す | 生産管理 | [購買依頼](/manual/ja/operations/purchasing/purchase-request/user)（`PR11`） | 以降は[購買](#purchasing)の流れ |
-| 14 | 在庫を移動する | 生産管理 | [在庫管理](/manual/ja/operations/inventory/inventory-management/user)（`IS11`） | 直したいこと＝置き場所。予約されていない分だけ。棚・保管場所・拠点をまたいで移せる |
+| 14 | 在庫を移動する | 生産管理 | [在庫](/manual/ja/operations/inventory/inventory-management/user)（`IS11`） | 直したいこと＝置き場所。予約されていない分だけ。棚・保管場所・拠点をまたいで移せる |
 | 15 | 移動タイプを整える | 管理者 | [移動タイプ](/manual/ja/operations/inventory/movement-types/user)（`IM21`） | 直したいこと＝入出庫。選択肢が足りているなら省略。向きが出庫・移動なら出庫元要、入庫・移動なら入庫先要を外せない |
 | 16 | 手動で入出庫する | 生産管理 | [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（`IM12`） | 出庫元の在庫が不足 → 17 / 足りる → 18 |
 | 17 | 登録できない | 生産管理 | [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（`IM12`） | 数量か出庫元を直して登録し直す |

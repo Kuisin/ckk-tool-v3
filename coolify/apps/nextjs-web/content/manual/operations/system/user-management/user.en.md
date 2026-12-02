@@ -1,5 +1,5 @@
 ---
-title: "User Management — Operation Manual"
+title: "Users — Operation Manual"
 description: "An app for seeing the list of people who use the system, checking what each person is allowed to do, and changing their roles and assigned sites."
 screenshots: [settings-users-list-01, settings-users-detail-01, settings-users-roles-01, settings-users-plants-01, settings-users-permissions-01]
 ---
@@ -31,13 +31,13 @@ You cannot add a person or change a name or email here (those are brought in fro
 
 ## How to open it
 
-Press **ユーザー管理** (User Management) inside 「システム」 (System) on the home screen. Or type `ZU11` into the search box at the top of the screen.
+Press **ユーザー** (Users) inside 「システム」 (System) on the home screen. Or type `ZU11` into the search box at the top of the screen.
 
 ## How to read the screen
 
 When you open the app, the list of registered people is shown.
 
-![User Management list screen](../../../assets/screenshots/settings-users-list-01.png)
+![Users list screen](../../../assets/screenshots/settings-users-list-01.png)
 
 - **ユーザー名** (Username) … the ID used to log in.
 - **表示名** (Display name) … the name shown on the screen.

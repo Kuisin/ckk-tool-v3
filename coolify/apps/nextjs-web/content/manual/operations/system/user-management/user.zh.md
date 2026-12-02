@@ -1,5 +1,5 @@
 ---
-title: "用户管理 — 操作手册"
+title: "用户 — 操作手册"
 description: "用于查看系统使用者的一览、确认每个人可以做哪些事情，并变更其角色与所属据点的应用。"
 screenshots: [settings-users-list-01, settings-users-detail-01, settings-users-roles-01, settings-users-plants-01, settings-users-permissions-01]
 ---
@@ -31,13 +31,13 @@ screenshots: [settings-users-list-01, settings-users-detail-01, settings-users-r
 
 ## 打开方式
 
-点击主页「システム」（系统）中的 **ユーザー管理**（用户管理）。或者在画面上方的搜索框中输入 `ZU11`。
+点击主页「システム」（系统）中的 **ユーザー**（用户）。或者在画面上方的搜索框中输入 `ZU11`。
 
 ## 画面的看法
 
 打开应用后，会显示已登记人员的一览。
 
-![用户管理的列表画面](../../../assets/screenshots/settings-users-list-01.png)
+![用户的列表画面](../../../assets/screenshots/settings-users-list-01.png)
 
 - **ユーザー名**（用户名）… 登录时使用的 ID。
 - **表示名**（显示名）… 画面上显示的姓名。

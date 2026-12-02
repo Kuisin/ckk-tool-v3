@@ -191,7 +191,7 @@ flowchart TD
 - [指示書](/manual/ja/operations/production/work-order/user) — 製造を進める画面
 - [出荷書](/manual/ja/operations/shipping/delivery-order/user) — 出荷する画面
 - [設計依頼書](/manual/ja/operations/sales/design-request/user) — 図面の作成を頼む画面
-- [在庫管理](/manual/ja/operations/inventory/inventory-management/user) — 在庫と引き当ての状況
+- [在庫](/manual/ja/operations/inventory/inventory-management/user) — 在庫と引き当ての状況
 
 <!-- permissions:start -->
 ## 必要な権限

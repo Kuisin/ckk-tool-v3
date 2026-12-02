@@ -1,5 +1,5 @@
 ---
-title: "User Management — User Manual"
+title: "Users — User Manual"
 description: "Operation code ZU11. Lists every user registered in the system, shows each user's role assignments, effective permissions and assigned sites, and lets you change roles and assigned sites."
 ---
 Operation code **ZU11**. Lists every user registered in the system, shows each user's role assignments, effective permissions and assigned sites, and lets you change **role assignments** and **assigned sites**.
@@ -32,7 +32,7 @@ flowchart TD
 
 ## Opening it
 
-- Home (System) → **ユーザー管理 (User Management)**, or type `ZU11` in the search box.
+- Home (System) → **ユーザー (Users)**, or type `ZU11` in the search box.
 
 ## List and search
 
@@ -88,4 +88,4 @@ Only when you open the detail of the local initial administrator `admin` (create
 - **Permissions look wrong** — check "Effective permissions" on the detail page. The grant rows from every role are **folded to one row per permission code** (`groupPermissionsByCode`; when several roles grant the same code, the widest scope is shown). Actual access is the union of all grant rows (`decide()`). For the row-by-row breakdown, read the `app.user_permission_summary` / `user_permissions` views. If someone has a "site" / "region"-scoped permission but sees no data, also check that their "Assigned sites" is not empty.
 - **I want to change someone else's language or date display** — not possible from this screen. Language, date/time format and time zone are personal settings that **only the user themselves** can change, from **Display Settings** in the avatar menu (web) or the kiosk launcher (tablet). The language setting is shared between the web app and the kiosk.
 - To see who changed what and when, use the [Activity Log](/admin-manual/en/system/activity-log).
-- For app visibility ON/OFF, see [App Management](/admin-manual/en/system/app-management).
+- For app visibility ON/OFF, see [Apps](/admin-manual/en/system/app-management).

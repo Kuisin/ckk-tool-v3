@@ -27,7 +27,7 @@ You can also check on this screen which tablets are running right now and who is
 
 ## Before you start
 
-- To open this app you need the **Shared device admin** (共有端末管理) permission. If you cannot open it, please ask your system administrator.
+- To open this app you need the **Shared device admin** (共有端末) permission. If you cannot open it, please ask your system administrator.
 - Even with the permission, **creating a slot, linking, activating, re-enabling, unlinking, revoking, key reset, and showing or regenerating PINs and setting codes** cannot be done straight away. First request them in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`) and have someone else approve. At the very top of the screen, two bands — 「共有端末の秘密」 (Shared device secrets) and 「端末アクセスの付与」 (Device access) — show which operations you can use on this screen right now under an approval.
 - This app is not yet published in the production environment (it is currently available in the test environment). If it does not appear on the home screen, please ask your system administrator.
 - Preparing the tablet itself (installing the dedicated app, connecting it to the network) cannot be done from this screen. Please see your company's internal procedure document.
@@ -35,7 +35,7 @@ You can also check on this screen which tablets are running right now and who is
 
 ## How to open it
 
-On the home screen, press **端末管理** (Device Management) under 「システム」 (System). Or type `KD11` into the search box at the top of the screen.
+On the home screen, press **端末** (Device Management) under 「システム」 (System). Or type `KD11` into the search box at the top of the screen.
 
 ## Reading the screen
 

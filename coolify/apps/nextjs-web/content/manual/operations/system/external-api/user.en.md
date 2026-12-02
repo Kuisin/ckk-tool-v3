@@ -5,7 +5,7 @@ screenshots: [api-clients-list-01, api-clients-edit-01]
 ---
 This app creates and manages **API clients** — the credentials external systems use to **read business data automatically** through `/api/v1`. Its operation code is `XA11`.
 
-This app only creates an **identity**. **What that client can read** is decided by assigning roles in [User Management](/manual/en/operations/system/user-management/user) (`ZU11`). Creating an identity and deciding what it can read are kept as separate operations, so each can be checked independently.
+This app only creates an **identity**. **What that client can read** is decided by assigning roles in [Users](/manual/en/operations/system/user-management/user) (`ZU11`). Creating an identity and deciding what it can read are kept as separate operations, so each can be checked independently.
 
 > ⚠️ This feature is currently available **only in the verification environment (dev)**. Bringing it to production (main) needs a separate change.
 
@@ -24,7 +24,7 @@ This app only creates an **identity**. **What that client can read** is decided 
 - **API client** … the identity an external system uses to connect to this system. It is an account for a machine (an external system), not a person.
 - **Token** … the key (a string of characters) a client presents when connecting. The value itself is the credential.
 - **Allowed IP range** … the range of source IP addresses that connections from that client are accepted from. Leave it empty for no restriction.
-- **Role** … the assignment that decides what business data a client can read. It is assigned the same way as for an employee, in User Management (`ZU11`).
+- **Role** … the assignment that decides what business data a client can read. It is assigned the same way as for an employee, in Users (`ZU11`).
 
 ## Before you start
 
@@ -143,9 +143,9 @@ Revoking needs no approval — anyone can do it immediately. A revoked token can
 
 ## Assigning roles
 
-What a client can actually read is decided not in this app, but in [User Management](/manual/en/operations/system/user-management/user) (`ZU11`).
+What a client can actually read is decided not in this app, but in [Users](/manual/en/operations/system/user-management/user) (`ZU11`).
 
-1. Open User Management and find the user behind the client (the one with the same name shown in the "Name" column of the client list).
+1. Open Users and find the user behind the client (the one with the same name shown in the "Name" column of the client list).
 2. Assign roles the same way you would for an employee.
 
 A client with no roles assigned can read no business data at all, even if it is activated and has a token.
@@ -165,7 +165,7 @@ A. It cannot be shown again. Revoke that token and issue a new one.
 A. The cap is two active tokens per client. Revoke an unused old token first, then issue a new one.
 
 **Q. I activated the client and issued a token, but the external system still cannot read anything.**
-A. Check whether roles are assigned. A client marked 「ロール未割当」 (No roles) can read nothing, even with a valid identity. Assign roles in [User Management](/manual/en/operations/system/user-management/user). If you set an allowed IP range, also check that the connecting IP falls inside it.
+A. Check whether roles are assigned. A client marked 「ロール未割当」 (No roles) can read nothing, even with a valid identity. Assign roles in [Users](/manual/en/operations/system/user-management/user). If you set an allowed IP range, also check that the connecting IP falls inside it.
 
 **Q. I want to change the allowed IP range later.**
 A. You can change it from 「**編集**」 (Edit) in the list. To widen the range on an enabled client, first 「無効化」 (Disable) it, make the change, then get approval and 「有効化」 (Enable) it again (see "Changing the allowed IP ranges and expiry date" above).

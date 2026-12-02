@@ -21,7 +21,7 @@ You can also check the login rules for the tablets here (for example, how many h
 
 ## Before you start
 
-- You need the **Shared device admin** (共有端末管理) permission to use this app. If you cannot open it, please ask your system administrator.
+- You need the **Shared device admin** (共有端末) permission to use this app. If you cannot open it, please ask your system administrator.
 - This app is not yet published in the production environment (it is currently available in the test environment). If it does not appear on the home screen, please ask your system administrator.
 - The tablets themselves are registered in [Device Management](/manual/en/operations/system/kiosk-device/user), and the cards used to log in are made in [QR Card Management](/manual/en/operations/system/kiosk-card/user).
 
@@ -109,7 +109,7 @@ Note that turning it on **does not show it to people without permission**. If so
 ## Questions and problems
 
 **Q. An app does not appear on the tablet.**
-A. Please check two things. First, whether the switch on this screen is on. Second, whether that person has permission to use that app (you can check in [User Management](/manual/en/operations/system/user-management/user)). The app appears only when both are true.
+A. Please check two things. First, whether the switch on this screen is on. Second, whether that person has permission to use that app (you can check in [Users](/manual/en/operations/system/user-management/user)). The app appears only when both are true.
 
 **Q. I moved a switch, but nothing changed on the tablet.**
 A. You may not have pressed 「**保存**」 (Save). While it has not been pressed, the 「保存」 button stays in a pressable state. Please open this screen again and check.

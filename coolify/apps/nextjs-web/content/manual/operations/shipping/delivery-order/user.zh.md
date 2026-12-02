@@ -239,7 +239,7 @@ flowchart TD
 
 1. 出现**橙色提示**（「在庫が足りないまま出荷しました（品目 …: 不足 N）」——在库存不足的情况下出货了）。
    在自己关掉之前不会消失。
-2. 该品目的库存变为**负数**。在[库存一览](/manual/zh/operations/inventory/stock-overview/user)里以红色数字显示。
+2. 该品目的库存变为**负数**。在[按存放位置库存](/manual/zh/operations/inventory/stock-overview/user)里以红色数字显示。
 
 负数表示「台账与实物对不上」。修正方法有 2 种。
 

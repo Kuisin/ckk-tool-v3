@@ -240,7 +240,7 @@ Two things then happen.
 
 1. An **orange notice** appears (「在庫が足りないまま出荷しました（品目 …: 不足 N）」 — shipped while stock was short).
    It stays until you close it yourself.
-2. The stock of that item goes **negative**. In [Stock overview](/manual/en/operations/inventory/stock-overview/user) it is shown as a red number.
+2. The stock of that item goes **negative**. In [Stock by location](/manual/en/operations/inventory/stock-overview/user) it is shown as a red number.
 
 A negative number is a sign that the ledger and the actual goods do not match. There are two ways to fix it.
 

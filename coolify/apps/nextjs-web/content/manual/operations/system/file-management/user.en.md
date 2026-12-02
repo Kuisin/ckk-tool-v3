@@ -1,5 +1,5 @@
 ---
-title: "File Management — User Manual"
+title: "Files — User Manual"
 description: "An app that lets you open and look at the files kept in the system, just like folders on your computer."
 screenshots: [settings-files-grants-01]
 ---
@@ -43,7 +43,7 @@ flowchart TD
 
 ## How to open it
 
-On the home screen, under 「システム」 (System), press **ファイル管理** (File Management). Or type `ZF11` into the search box at the top of the screen.
+On the home screen, under 「システム」 (System), press **ファイル** (Files). Or type `ZF11` into the search box at the top of the screen.
 
 ## Reading the screen
 

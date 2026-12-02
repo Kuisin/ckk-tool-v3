@@ -81,7 +81,7 @@ Click a row in the list and the screen for that single record opens.
 
 At the very top, one sentence says who did what. Below it you will see the date/time, operation, target, record, user, and related page.
 
-- Click the name under 「**ユーザー**」 (User) and that person's details open in [ユーザー管理](/manual/en/operations/system/user-management/user) (User Management).
+- Click the name under 「**ユーザー**」 (User) and that person's details open in [ユーザー](/manual/en/operations/system/user-management/user) (Users).
 - When a document name appears under 「**関連ページ**」 (Related page), you can move to that document's screen.
 - A button also appears at the top right of the screen: 「**〈app name〉を開く**」 (Open 〈app name〉). Press it and the document that was changed opens directly. If the document cannot be narrowed down to a single one, the button reads 「**〈app name〉で表示**」 (Show in 〈app name〉) instead, and it opens that app's list already filtered.
 
@@ -143,8 +143,8 @@ A. You cannot tell from this screen. Sign-in records live in [Login History](/ma
 **Q. 「ユーザー」 says 「システム」. Who did it?**
 A. It was not a person — the system did it automatically. Overnight automatic processing and data imports are examples of this.
 
-**Q. What are the records where 「対象」 says 「アプリ管理」 (App Management)?**
-A. They are records of apps being switched on or off for display in [アプリ管理](/manual/en/operations/system/app-management/user) (App Management).
+**Q. What are the records where 「対象」 says 「アプリ」 (Apps)?**
+A. They are records of apps being switched on or off for display in [アプリ](/manual/en/operations/system/app-management/user) (Apps).
 
 **Q. The 「〈app name〉を開く」 button does not appear at the top right.**
 A. If the record cannot be narrowed down to a single document, the button does not appear. Note down the number shown under 「レコード」 and look for it on that app's screen.

@@ -134,7 +134,7 @@ Stock moves automatically within this flow. Besides that there are three ways to
 - Trace what moved … [Stock movement](/manual/en/operations/inventory/inventory-movements/user) (`IM11`)
 
 What has been sent out to a subcontractor is counted separately, as held by that subcontractor (it is not part of our own stock).
-See the quantity per holder in [Stock overview](/manual/en/operations/inventory/stock-overview/user) (`IS14`).
+See the quantity per holder in [Stock by location](/manual/en/operations/inventory/stock-overview/user) (`IS14`).
 
 ## Related pages
 

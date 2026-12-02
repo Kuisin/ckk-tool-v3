@@ -23,7 +23,7 @@ You need **system administration permission** to open this app. If you cannot op
 
 ## How to open it
 
-Press **リンク管理** (Link Management) inside 「システム」 (System) on the home screen. Or type `ZK11` into the search box at the top of the screen.
+Press **リンク** (Link Management) inside 「システム」 (System) on the home screen. Or type `ZK11` into the search box at the top of the screen.
 
 ## How to read the screen
 

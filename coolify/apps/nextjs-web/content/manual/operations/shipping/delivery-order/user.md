@@ -240,7 +240,7 @@ flowchart TD
 
 1. **オレンジの注意**が出ます（「在庫が足りないまま出荷しました（品目 …:
    不足 N）」）。自分で閉じるまで消えません。
-2. その品目の在庫が**マイナス**になります。[在庫一覧](/manual/ja/operations/inventory/stock-overview/user)では赤い数字で出ます。
+2. その品目の在庫が**マイナス**になります。[保管場所別在庫](/manual/ja/operations/inventory/stock-overview/user)では赤い数字で出ます。
 
 マイナスは「台帳と現物が合っていない」という印です。直しかたは 2 つ。
 

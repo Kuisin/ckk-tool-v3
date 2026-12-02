@@ -54,5 +54,5 @@ The list is paged (10 / 20 / 50 / 100 rows, 20 by default) over the full total. 
 - **I only want one document's history** — the quickest way is the "History" tab on that document's detail page. On this screen, search by its document number.
 - **Older entries are missing** — set a period with the start/end dates, or page forward.
 - **No login or PDF-download records** — logins are kept in [Login history](/manual/en/operations/system/login-history/user) (ZL14). Document PDF output is not recorded (apart from the View / Export exceptions above).
-- **What is the "App Management" target?** — records of app visibility ON/OFF toggles made in [App Management](/admin-manual/en/system/app-management).
-- For users and permissions, see [User Management](/admin-manual/en/system/user-management).
+- **What is the "Apps" target?** — records of app visibility ON/OFF toggles made in [Apps](/admin-manual/en/system/app-management).
+- For users and permissions, see [Users](/admin-manual/en/system/user-management).

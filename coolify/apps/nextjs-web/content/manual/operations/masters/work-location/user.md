@@ -153,7 +153,7 @@ flowchart TD
 
 指示書の工程の「**作業計画**」と「**作業実績**」で、行ごとに「**作業場所（任意）**」を選べます。選んだ作業場所は一覧に表示され、現場の共有端末の画面でも確認できます。
 
-現場の共有端末（タブレット）から工程を開始・再開すると、その端末に設定された **既定の作業場所** が実績に自動で記録されます（[端末管理](/manual/ja/operations/system/kiosk-device/user#field-default-work-location) で設定）。作業場所の QR を読み取って上書きすることもできます。
+現場の共有端末（タブレット）から工程を開始・再開すると、その端末に設定された **既定の作業場所** が実績に自動で記録されます（[端末](/manual/ja/operations/system/kiosk-device/user#field-default-work-location) で設定）。作業場所の QR を読み取って上書きすることもできます。
 
 また、[工程マスタ](/manual/ja/operations/masters/process-step/user#field-allowed-locations) では「この工程で使える作業場所」を種別や場所で制限できます。
 

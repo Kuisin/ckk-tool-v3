@@ -21,9 +21,9 @@ screenshots: [kiosk-settings-01, kiosk-settings-apps-01, kiosk-settings-policy-0
 
 ## 开始之前
 
-- 使用本应用需要 **「共用终端管理」**（共有端末管理）权限。如果打不开，请咨询系统管理员。
+- 使用本应用需要 **「共用终端」**（共有端末）权限。如果打不开，请咨询系统管理员。
 - 本应用在正式环境中尚未公开（目前可在测试环境中使用）。主页上没有显示时，请咨询系统管理员。
-- 平板本身的登记请在[终端管理](/manual/zh/operations/system/kiosk-device/user)进行，登录用的卡片请在[QR卡管理](/manual/zh/operations/system/kiosk-card/user)制作。
+- 平板本身的登记请在[终端](/manual/zh/operations/system/kiosk-device/user)进行，登录用的卡片请在[QR卡管理](/manual/zh/operations/system/kiosk-card/user)制作。
 
 ## 打开方式
 
@@ -109,7 +109,7 @@ flowchart TD
 ## 常见问题・遇到困难时
 
 **Q. 平板上不出现应用。**
-A. 请确认两点。第一，这个画面上的开关是否已打开。第二，这个人是否拥有使用该应用的权限（可以在[用户管理](/manual/zh/operations/system/user-management/user)中确认）。两者都满足，应用才会显示。
+A. 请确认两点。第一，这个画面上的开关是否已打开。第二，这个人是否拥有使用该应用的权限（可以在[用户](/manual/zh/operations/system/user-management/user)中确认）。两者都满足，应用才会显示。
 
 **Q. 拨动了开关，但平板没有变化。**
 A. 有可能是没有点击「**保存**」（保存）。在没有点击之前，「保存」按钮会一直保持可点击的状态。请重新打开这个画面确认。

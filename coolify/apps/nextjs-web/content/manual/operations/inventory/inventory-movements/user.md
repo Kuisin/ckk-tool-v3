@@ -31,7 +31,7 @@ description: "在庫が動いた 1 回ごとの記録を伝票として確認で
 | 指示書打ち切り | 進行中の[指示書](/manual/ja/operations/production/work-order/user)を「打ち切り」にして、途中まで加工した品物が仕掛品として在庫に戻ったとき |
 | 出荷 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)で発送したとき |
 | 素材入荷 | [素材入荷](/manual/ja/operations/purchasing/material-receipt/user)（PO21）で入荷を登録したとき |
-| 在庫移動 | [在庫管理](/manual/ja/operations/inventory/inventory-management/user)（IS11）の「移動」で置き場所を変えたとき |
+| 在庫移動 | [在庫](/manual/ja/operations/inventory/inventory-management/user)（IS11）の「移動」で置き場所を変えたとき |
 | 引当予約 | 注文明細の「在庫照合」、または指示書の承認で在庫が取り置きされたとき |
 | 予約解除 | 取り置きが外れたとき |
 | 棚卸調整 | [棚卸](/manual/ja/operations/inventory/stock-takes/user)（IC11）を確定して、数のずれを直したとき（ずれが無かった棚卸では伝票は起きません） |
@@ -40,7 +40,7 @@ description: "在庫が動いた 1 回ごとの記録を伝票として確認で
 | 外注戻り | 外注から品物が戻ったとき（預け在庫が減る） |
 | 返品 | 出荷したあとに顧客から返品があったとき（在庫が戻る。出荷書・請求は動きません） |
 | 再研磨受入 | [指示書](/manual/ja/operations/production/work-order/user)の「製品受入（再研磨）」を完了し、お客様から預かった工具が**預り品**として入ったとき（自社の在庫には入りません） |
-| 仕掛品の分類 | [在庫管理](/manual/ja/operations/inventory/inventory-management/user)（IS11）の仕掛品タブで「分類する」を行ったとき。品物は動かず、品目と加工状態の名乗りだけが変わります |
+| 仕掛品の分類 | [在庫](/manual/ja/operations/inventory/inventory-management/user)（IS11）の仕掛品タブで「分類する」を行ったとき。品物は動かず、品目と加工状態の名乗りだけが変わります |
 | 不明（移行前） | 在庫の仕組みを作り直す前からあった、事由が分からない古い記録です |
 
 ## 画面の見かた

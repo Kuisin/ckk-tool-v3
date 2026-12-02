@@ -1,5 +1,5 @@
 ---
-title: "在庫一覧 — 操作マニュアル"
+title: "保管場所別在庫 — 操作マニュアル"
 description: "どの場所（拠点・保管場所・棚）に何がどれだけあるかを、製品・素材まとめて 1 本の表で見るアプリです。"
 ---
 どの場所に何がどれだけあるかを、**製品・素材まとめて 1 本の表**で見るアプリです。操作コードは `IS14` です。
@@ -15,7 +15,7 @@ description: "どの場所（拠点・保管場所・棚）に何がどれだけ
 - 在庫ゼロの行を隠して、実際にあるものだけに絞れます。
 - 品目名・品目コードで探すこともできます。
 
-このアプリは**「どの場所に何があるか」を場所の側から見る画面**です。「この品目は足りているか」を品目の側から見たいときは、[在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（IS21）を使います。詳しく在庫を動かしたり、製品・仕掛品・ロケーションを分けて見たいときは、[在庫管理](/manual/ja/operations/inventory/inventory-management/user)（IS11）を使います。この 3 つは同じ在庫を見ていますが、それぞれ見る向きが違う別のアプリです。
+このアプリは**「どの場所に何があるか」を場所の側から見る画面**です。「この品目は足りているか」を品目の側から見たいときは、[在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（IS21）を使います。詳しく在庫を動かしたり、製品・仕掛品・ロケーションを分けて見たいときは、[在庫](/manual/ja/operations/inventory/inventory-management/user)（IS11）を使います。この 3 つは同じ在庫を見ていますが、それぞれ見る向きが違う別のアプリです。
 
 ## 用語（このページで出てくる言葉）
 
@@ -47,7 +47,7 @@ description: "どの場所（拠点・保管場所・棚）に何がどれだけ
 
 一覧の下に、表示している行数・品目数・拠点数の要約が出ます。件数が多すぎて表示を **1000 行で切っている** ときは、その旨がオレンジ色で知らされます。絞り込みを増やして件数を減らしてください。
 
-このアプリには詳細画面も新規作成画面もありません。**見るための一覧だけ**のアプリです。在庫を動かしたいときは[在庫管理](/manual/ja/operations/inventory/inventory-management/user)（IS11）または[手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）を使ってください。
+このアプリには詳細画面も新規作成画面もありません。**見るための一覧だけ**のアプリです。在庫を動かしたいときは[在庫](/manual/ja/operations/inventory/inventory-management/user)（IS11）または[手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）を使ってください。
 
 このアプリを使うには、在庫の権限が必要です。
 
@@ -63,9 +63,9 @@ A. 絞り込み（拠点・保管場所・品目種別・検索）を増やし�
 A. 台帳にある数より多く出荷するとこうなります。出荷そのものは記録されていて、足りなかった分は[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（IM11）に「在庫不足のまま出庫」として残ります。[棚卸](/manual/ja/operations/inventory/stock-takes/user)（IC11）で数え直すか、入れ忘れていた入庫を[手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）で記録すると 0 以上に戻ります。
 
 **Q. ここから在庫を移動したいのですが。**
-A. このアプリからは移動できません。[在庫管理](/manual/ja/operations/inventory/inventory-management/user)（IS11）の該当する行、または[手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）を使ってください。
+A. このアプリからは移動できません。[在庫](/manual/ja/operations/inventory/inventory-management/user)（IS11）の該当する行、または[手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）を使ってください。
 
-**Q. 同じ在庫が[在庫管理](/manual/ja/operations/inventory/inventory-management/user)（IS11）にも出ています。どちらが正しいのですか。**
+**Q. 同じ在庫が[在庫](/manual/ja/operations/inventory/inventory-management/user)（IS11）にも出ています。どちらが正しいのですか。**
 A. どちらも正しく、同じ在庫を別の向きから見ているだけです。場所を横断してざっと数えたいときはこのアプリ、製品・素材・仕掛品を分けて詳しく見たいときは IS11 を使ってください。
 
 <!-- permissions:start -->

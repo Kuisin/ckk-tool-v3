@@ -189,7 +189,7 @@ desc: 在庫が動いた 1 回ごとに伝票が 1 枚、事由と元書類つ�
 [role_prod: 在庫を確かめる] <block_neutral>
 label: 在庫確認;
 props: APP_ST02;
-desc: 場所から見るなら在庫一覧、品目・仕掛品・予約は在庫（IS11）、動いた記録は入出庫伝票（IM11）で見る。;
+desc: 場所から見るなら保管場所別在庫、品目・仕掛品・予約は在庫（IS11）、動いた記録は入出庫伝票（IM11）で見る。;
 [role_prod: 足りるか見る] <block_neutral>
 label: 所要量;
 props: APP_ST03;

@@ -55,7 +55,7 @@ system ckk "CKK 业务管理系统" "销售・采购・生产・库存・出货�
         component sales "销售" "价格试算・价格表・报价单・订单确认书・订单明细・设计委托" "SA"
         component pur "采购" "采购申请・材料采购单・材料到货・外协委托单" "PU"
         component prod "生产" "工单・工序流程・图纸・作业场所" "PD"
-        component inv "库存" "库存管理・出入库单・盘点・在制品" "ST"
+        component inv "库存" "库存・出入库单・盘点・在制品" "ST"
         component ship "出货・请款" "出货单・送货单・请款单・结算处理・会计对接" "SH・BL"
         component mst "主数据・通用・系统" "业务伙伴・产品・工序・审批设置 / 未处理列表・表单・内部文档 / SY 各画面" "MS・CM・SY"
       }

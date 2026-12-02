@@ -1,5 +1,5 @@
 ---
-title: "App Management — User Manual"
+title: "Apps — User Manual"
 description: "Operation code ZA11. Turns each app's visibility ON/OFF per environment (dev = staging / main = production). A single…"
 ---
 Operation code **ZA11**. Turns each app's visibility ON/OFF per environment (**dev** = staging / **main** = production). A single switch publishes or hides an app.
@@ -14,7 +14,7 @@ Operation code **ZA11**. Turns each app's visibility ON/OFF per environment (**d
 
 ## Opening it
 
-- Home (System) → **アプリ管理 (App Management)**, or type `ZA11` in the search box.
+- Home (System) → **アプリ (Apps)**, or type `ZA11` in the search box.
 
 ## How the environments work
 
@@ -62,11 +62,11 @@ Above the list are **this screen's environment**, the **number of apps published
 
 ## Change records
 
-Every ON/OFF operation is written to the audit log. In the [Activity Log](/admin-manual/en/system/activity-log) (target "アプリ管理 / App Management") you can see who toggled which app, in which environment, and when.
+Every ON/OFF operation is written to the audit log. In the [Activity Log](/admin-manual/en/system/activity-log) (target "アプリ / Apps") you can see who toggled which app, in which environment, and when.
 
 ## FAQ
 
 - **Release a new app to production** — once it is verified on dev, turn its **main (production)** switch ON **on the production screen**.
 - **Temporarily hide an app for maintenance** — switch it OFF in the relevant environment. Data is kept; switch it back ON to resume.
 - **Add an app to the list** — the list is generated from the app registry built into the system; adding one requires a development change.
-- Per-user permissions can be reviewed in [User Management](/admin-manual/en/system/user-management).
+- Per-user permissions can be reviewed in [Users](/admin-manual/en/system/user-management).

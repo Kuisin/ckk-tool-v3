@@ -55,7 +55,7 @@ system ckk "CKK 業務管理システム" "販売・購買・生産・在庫・�
         component sales "販売" "価格試算・価格表・見積書・注文請書・注文明細・設計依頼" "SA"
         component pur "購買" "購買依頼・素材発注書・素材入荷・外注依頼" "PU"
         component prod "生産" "指示書・工程ワークフロー・設計図・作業場所" "PD"
-        component inv "在庫" "在庫管理・入出庫伝票・棚卸・仕掛品" "ST"
+        component inv "在庫" "在庫・入出庫伝票・棚卸・仕掛品" "ST"
         component ship "出荷・請求" "出荷書・納品書・請求書・締日処理・会計連携" "SH・BL"
         component mst "マスタ・一般・システム" "取引先・製品・工程・承認設定 / 未処理一覧・フォーム・社内文書 / SY 各画面" "MS・CM・SY"
       }

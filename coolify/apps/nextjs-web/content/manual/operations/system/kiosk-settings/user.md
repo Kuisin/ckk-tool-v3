@@ -21,9 +21,9 @@ screenshots: [kiosk-settings-01, kiosk-settings-apps-01, kiosk-settings-policy-0
 
 ## はじめる前に
 
-- このアプリを使うには **「共有端末管理」の権限** が必要です。開けない場合は、システム管理者にご相談ください。
+- このアプリを使うには **「共有端末」の権限** が必要です。開けない場合は、システム管理者にご相談ください。
 - このアプリは、本番の環境ではまだ公開していません（いまはテスト環境で使えます）。ホーム画面に出ないときは、システム管理者にご相談ください。
-- タブレット本体の登録は[端末管理](/manual/ja/operations/system/kiosk-device/user)、ログイン用のカードは[QRカード](/manual/ja/operations/system/kiosk-card/user)で行います。
+- タブレット本体の登録は[端末](/manual/ja/operations/system/kiosk-device/user)、ログイン用のカードは[QRカード](/manual/ja/operations/system/kiosk-card/user)で行います。
 
 ## 開き方
 
@@ -109,7 +109,7 @@ flowchart TD
 ## よくある質問・困ったとき
 
 **Q. タブレットにアプリが出てきません。**
-A. 2 つ確認してください。ひとつは、この画面のスイッチが入っているかどうかです。もうひとつは、その方がそのアプリを使う権限を持っているかどうかです（[ユーザー管理](/manual/ja/operations/system/user-management/user)で確認できます）。両方そろって初めて表示されます。
+A. 2 つ確認してください。ひとつは、この画面のスイッチが入っているかどうかです。もうひとつは、その方がそのアプリを使う権限を持っているかどうかです（[ユーザー](/manual/ja/operations/system/user-management/user)で確認できます）。両方そろって初めて表示されます。
 
 **Q. スイッチを動かしたのに、タブレットが変わりません。**
 A. 「**保存**」を押していない可能性があります。押していない間は「保存」ボタンが押せる状態のままになります。もう一度この画面を開いて確認してください。

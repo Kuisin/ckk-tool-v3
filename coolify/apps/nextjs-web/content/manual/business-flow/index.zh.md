@@ -380,10 +380,10 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 | 8 | 变动寄存库存 | 系统 | （自动） | 事由＝外协。在[工单](/manual/zh/operations/production/work-order/user)（`WO11`）的外协工序输入委托日即外协发出，输入到货日即外协返回 |
 | 9 | 客户寄存品入库 | 系统 | （自动） | 事由＝再研磨。完成产品接收（再研磨）工序后，客户的刀具作为客户寄存品入库。本公司库存不增加 |
 | 10 | 生成出入库单 | 系统 | （自动） | 无论 1〜9 中的哪一种，每变动一次生成一张[出入库单](/manual/zh/operations/inventory/inventory-movements/user)（`IM11`）。没有新建、编辑和取消 |
-| 11 | 确认库存 | 生产管理 | [库存一览](/manual/zh/operations/inventory/stock-overview/user)（`IS14`） | 按场所看 `IS14`；品目、在制品、预留和 ATP 看[库存管理](/manual/zh/operations/inventory/inventory-management/user)（`IS11`）；变动记录看[出入库单](/manual/zh/operations/inventory/inventory-movements/user)（`IM11`） |
+| 11 | 确认库存 | 生产管理 | [按存放位置库存](/manual/zh/operations/inventory/stock-overview/user)（`IS14`） | 按场所看 `IS14`；品目、在制品、预留和 ATP 看[库存](/manual/zh/operations/inventory/inventory-management/user)（`IS11`）；变动记录看[出入库单](/manual/zh/operations/inventory/inventory-movements/user)（`IM11`） |
 | 12 | 查看是否够用 | 生产管理 | [库存・所要量](/manual/zh/operations/inventory/stock-requirements/user)（`IS21`） | 预测不足 → 13 / 足够 → 下一步 |
 | 13 | 转交采购申请 | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PR11`） | 之后按[采购](#purchasing)流程进行 |
-| 14 | 库存调拨 | 生产管理 | [库存管理](/manual/zh/operations/inventory/inventory-management/user)（`IS11`） | 要修正的＝存放位置。只能移动未预留部分，可跨货架、存放位置和据点 |
+| 14 | 库存调拨 | 生产管理 | [库存](/manual/zh/operations/inventory/inventory-management/user)（`IS11`） | 要修正的＝存放位置。只能移动未预留部分，可跨货架、存放位置和据点 |
 | 15 | 维护移动类型 | 管理员 | [移动类型](/manual/zh/operations/inventory/movement-types/user)（`IM21`） | 要修正的＝出入库。选项已够用则省略。方向为出库・调拨时必须要求出库方，入库・调拨时必须要求入库方 |
 | 16 | 手动出入库 | 生产管理 | [手动出入库](/manual/zh/operations/inventory/goods-movement/user)（`IM12`） | 出库方库存不足 → 17 / 足够 → 18 |
 | 17 | 无法登记 | 生产管理 | [手动出入库](/manual/zh/operations/inventory/goods-movement/user)（`IM12`） | 修改数量或出库方后重新登记 |

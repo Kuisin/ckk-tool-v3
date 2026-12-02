@@ -1,5 +1,5 @@
 ---
-title: "库存管理 — 操作手册"
+title: "库存 — 操作手册"
 description: "查看产品、材料、在制品在哪些地方各有多少库存的应用。变更存放位置时也在这里记录。"
 screenshots: [inventory-products-01, inventory-product-detail-01, inventory-materials-01, inventory-material-detail-01, inventory-wip-stock-01, inventory-wip-classify-01, inventory-wip-01, inventory-transfer-01, inventory-locations-01, inventory-transactions-01]
 ---
@@ -29,7 +29,7 @@ screenshots: [inventory-products-01, inventory-product-detail-01, inventory-mate
 
 > 💡 库存数量无法在此直接修改。数量会随日常业务 **自动变动**。此画面能手动进行的操作只有「**在庫移動**」（库存调拨，变更存放位置）。想纠正误差时，请用[棚卸](/manual/zh/operations/inventory/stock-takes/user)（IC11）重新盘点。
 
-> 💡 想从「场所」（据点・货架）的角度以一览表查看「哪里有什么」时，使用[在庫一覧](/manual/zh/operations/inventory/stock-overview/user)（IS14）；想从「品目」的角度按时间顺序查看「这个品目是否够用」时，使用[在庫・所要量](/manual/zh/operations/inventory/stock-requirements/user)（IS21）。这些应用看起来会与本应用重叠，但各自查看的方向不同。
+> 💡 想从「场所」（据点・货架）的角度以一览表查看「哪里有什么」时，使用[保管場所別在庫](/manual/zh/operations/inventory/stock-overview/user)（IS14）；想从「品目」的角度按时间顺序查看「这个品目是否够用」时，使用[在庫・所要量](/manual/zh/operations/inventory/stock-requirements/user)（IS21）。这些应用看起来会与本应用重叠，但各自查看的方向不同。
 
 ## 术语（本页出现的词语）
 
@@ -70,7 +70,7 @@ flowchart TD
 
 ## 产品标签的查看方式
 
-![库存管理的产品标签](../../../assets/screenshots/inventory-products-01.png)
+![库存的产品标签](../../../assets/screenshots/inventory-products-01.png)
 
 - **製品**（产品）… 产品名称和产品编号。
 - **拠点**（据点）… 位于哪个据点。
@@ -99,7 +99,7 @@ flowchart TD
 
 ## 材料标签的查看方式
 
-![库存管理的材料标签](../../../assets/screenshots/inventory-materials-01.png)
+![库存的材料标签](../../../assets/screenshots/inventory-materials-01.png)
 
 - **素材**（材料）… 材料编号和名称。
 - **拠点**（据点）… 位于哪个据点。
@@ -133,7 +133,7 @@ flowchart TD
 
 查看 **加工到一半后入库的物品** 的画面。在制品按「在制坯料」（材料类别・直径・长度相同的一组物品）汇总，再按 **加工到哪一步（加工状态）** 分开排列。
 
-![库存管理的在制品标签页](../../../assets/screenshots/inventory-wip-stock-01.png)
+![库存的在制品标签页](../../../assets/screenshots/inventory-wip-stock-01.png)
 
 - 灰色的标题行是 **材料类别・直径 × 长度**（在制坯料），右侧显示合计数量。
 - 「**加工状態**」（加工状态）… 已完成的「改变形状的工序」，按完成顺序排列，如「切断 › センタレス › 段加工」。什么都没完成的显示「**未加工**」。已命名的加工状态，会在上方显示该名称。
@@ -179,7 +179,7 @@ flowchart TD
 
 按工单和工序排列，展示目前正在制作中的数量的画面。
 
-![库存管理的工序内标签](../../../assets/screenshots/inventory-wip-01.png)
+![库存的工序内标签](../../../assets/screenshots/inventory-wip-01.png)
 
 - 按产品汇总，会显示「計 51」（合计 51）之类的合计数。
 - 下方并列显示「**指示書番号**」（工单编号）「**工程**」（工序）「**仕掛数**」（在制数）。
@@ -227,7 +227,7 @@ flowchart TD
 
 以「场所」形式查看「哪里有什么」的画面。
 
-![库存管理的位置标签](../../../assets/screenshots/inventory-locations-01.png)
+![库存的位置标签](../../../assets/screenshots/inventory-locations-01.png)
 
 - 在上方选择「**拠点**」（据点）后，会并列显示该据点的 **存放位置卡片**（名称和编号）。
 - 卡片中并列着 **货架格子**，显示其中的物品和数量。空货架显示为「**空き**」（空）。
@@ -241,7 +241,7 @@ flowchart TD
 
 ## 输入项目
 
-库存管理基本上是**用于查看的画面**，只有在把库存移到别处时才需要输入。
+库存基本上是**用于查看的画面**，只有在把库存移到别处时才需要输入。
 
 | 项目 | 必填 | 填什么 |
 |------|------|--------|
@@ -295,14 +295,14 @@ A. 该材料没有已下单的材料订购单。未下单的情况下不会显�
 **Q. 位置标签中什么都没显示。**
 A. 该据点尚未登记存放位置，或没有库存。存放位置的登记请咨询管理员。
 
-**Q. 本应用与[在庫一覧](/manual/zh/operations/inventory/stock-overview/user)（IS14）有什么区别？**
-A. 两者查看的是同样的库存，只是方向不同。本应用按物品种类（产品・材料・在制品・工序内・位置）分开查看，库存一览则以一张一览表按「哪里有什么」来查看。想跨场所快速清点时，请使用库存一览。
+**Q. 本应用与[保管場所別在庫](/manual/zh/operations/inventory/stock-overview/user)（IS14）有什么区别？**
+A. 两者查看的是同样的库存，只是方向不同。本应用按物品种类（产品・材料・在制品・工序内・位置）分开查看，按存放位置库存则以一张一览表按「哪里有什么」来查看。想跨场所快速清点时，请使用按存放位置库存。
 
 ## 库存的其他应用
 
 本画面用于查看「现在什么东西在哪里」。重新计数、手动移动、追溯移动记录都是别的应用。
 
-- [在庫一覧](/manual/zh/operations/inventory/stock-overview/user)（`IS14`）… 从据点・存放位置・货架的角度查看的一览表。寄存在外协的部分也在这里查看。
+- [保管場所別在庫](/manual/zh/operations/inventory/stock-overview/user)（`IS14`）… 从据点・存放位置・货架的角度查看的一览表。寄存在外协的部分也在这里查看。
 - [在庫・所要量](/manual/zh/operations/inventory/stock-requirements/user)（`IS21`）… 按时间顺序查看单个品目「即将增加・减少」的数量。
 - [入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)（`IM11`）… 库存变动的记录。可以追溯何时・什么・移动了多少。
 - [棚卸](/manual/zh/operations/inventory/stock-takes/user)（`IC11`）… 重新盘点并与账面数对齐。
@@ -311,9 +311,9 @@ A. 两者查看的是同样的库存，只是方向不同。本应用按物品�
 
 > 💡 **库存一旦变动，就一定会生成一张[入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)。** 本画面的「移动」也是一样，每次移动都会留下记录。
 
-> ⚠️ **寄存在外协的部分不计入本画面的数量。** 不在手头的东西不算作自己的库存。寄存的部分请从[在庫一覧](/manual/zh/operations/inventory/stock-overview/user)的「寄存方」中确认。
+> ⚠️ **寄存在外协的部分不计入本画面的数量。** 不在手头的东西不算作自己的库存。寄存的部分请从[保管場所別在庫](/manual/zh/operations/inventory/stock-overview/user)的「寄存方」中确认。
 
-> ⚠️ **从客户处接收的刀具（寄存品）也不计入本画面的数量。** 只是为再研磨而代为保管，并非自己的东西，因此不算作库存。请从[在庫一覧](/manual/zh/operations/inventory/stock-overview/user)的「所有者」中确认。
+> ⚠️ **从客户处接收的刀具（寄存品）也不计入本画面的数量。** 只是为再研磨而代为保管，并非自己的东西，因此不算作库存。请从[保管場所別在庫](/manual/zh/operations/inventory/stock-overview/user)的「所有者」中确认。
 
 <!-- permissions:start -->
 ## 所需权限

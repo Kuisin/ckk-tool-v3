@@ -14,7 +14,7 @@ description: "品目 1 つを選び、拠点ごとに「これまでどう動い
 - 「この先、足りなくなる日があるか」を先回りして確認できます。
 - 足りなくなる行は赤く強調され、見落としを防ぎます。
 
-このアプリは**「この品目は足りるか」を品目の側から見る画面**です。「どの場所に何があるか」を場所の側から見たいときは、[在庫一覧](/manual/ja/operations/inventory/stock-overview/user)（IS14）を使います。この 2 つは同じ在庫を見ていますが、それぞれ見る向きが違う別のアプリで、互いにリンクはしていません。
+このアプリは**「この品目は足りるか」を品目の側から見る画面**です。「どの場所に何があるか」を場所の側から見たいときは、[保管場所別在庫](/manual/ja/operations/inventory/stock-overview/user)（IS14）を使います。この 2 つは同じ在庫を見ていますが、それぞれ見る向きが違う別のアプリで、互いにリンクはしていません。
 
 ## 用語（このページで出てくる言葉）
 
@@ -69,7 +69,7 @@ A. 一部出荷済みの注文明細でも、まだ出荷していない分は**
 A. その日までに手持ち・入荷見込みの合計が、予約・使用見込みを下回るという意味です。素材なら追加の発注、製品なら指示書の見直しを検討してください。
 
 **Q. 実績の行が 300 件で切れています。**
-A. もっと古い記録は表示されません。詳しい履歴が必要なときは、[在庫管理](/manual/ja/operations/inventory/inventory-management/user)（IS11）の「取引履歴」タブや[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（IM11）の一覧を使ってください。
+A. もっと古い記録は表示されません。詳しい履歴が必要なときは、[在庫](/manual/ja/operations/inventory/inventory-management/user)（IS11）の「取引履歴」タブや[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（IM11）の一覧を使ってください。
 
 <!-- permissions:start -->
 ## 必要な権限

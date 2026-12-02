@@ -191,7 +191,7 @@ flowchart TD
 - [工单](/manual/zh/operations/production/work-order/user) — 推进生产的画面
 - [出货单](/manual/zh/operations/shipping/delivery-order/user) — 出货的画面
 - [设计委托单](/manual/zh/operations/sales/design-request/user) — 委托制作图纸的画面
-- [库存管理](/manual/zh/operations/inventory/inventory-management/user) — 库存与预留的状况
+- [库存](/manual/zh/operations/inventory/inventory-management/user) — 库存与预留的状况
 
 <!-- permissions:start -->
 ## 所需权限

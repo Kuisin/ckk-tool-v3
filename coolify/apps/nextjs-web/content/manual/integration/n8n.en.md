@@ -8,7 +8,7 @@ Step-by-step for building the architecture from the [integration overview](/manu
 
 | Item | Where |
 | --- | --- |
-| An API client (with roles, enabled, token issued) | [API Clients](/manual/en/operations/system/external-api/user) (`XA11`) and User Management (`ZU11`) |
+| An API client (with roles, enabled, token issued) | [API Clients](/manual/en/operations/system/external-api/user) (`XA11`) and Users (`ZU11`) |
 | An n8n **Header Auth credential** (`Authorization: Bearer <token>`) | n8n Credentials |
 | The signing secret (`whsec_…`) | Shown once when you register the webhook |
 

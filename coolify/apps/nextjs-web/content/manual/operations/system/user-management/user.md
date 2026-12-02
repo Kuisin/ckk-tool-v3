@@ -1,5 +1,5 @@
 ---
-title: "ユーザー管理 — 操作マニュアル"
+title: "ユーザー — 操作マニュアル"
 description: "システムを使う人の一覧と、その人が何をできるかを確認し、ロールと所属拠点を変えるアプリです。"
 screenshots: [settings-users-list-01, settings-users-detail-01, settings-users-roles-01, settings-users-plants-01, settings-users-permissions-01]
 ---
@@ -31,13 +31,13 @@ screenshots: [settings-users-list-01, settings-users-detail-01, settings-users-r
 
 ## 開き方
 
-ホーム画面の「システム」の中にある **ユーザー管理** を押します。または、画面上の検索欄に `ZU11` と入れます。
+ホーム画面の「システム」の中にある **ユーザー** を押します。または、画面上の検索欄に `ZU11` と入れます。
 
 ## 画面の見かた
 
 アプリを開くと、登録されている人の一覧が表示されます。
 
-![ユーザー管理の一覧画面](../../../assets/screenshots/settings-users-list-01.png)
+![ユーザーの一覧画面](../../../assets/screenshots/settings-users-list-01.png)
 
 - **ユーザー名** … ログインに使う ID です。
 - **表示名** … 画面に出る氏名です。

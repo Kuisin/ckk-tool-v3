@@ -153,7 +153,7 @@ flowchart TD
 
 在工单工序的「**作業計画**」（作业计划）和「**作業実績**」（作业实绩）中，可以为每一行选择「**作業場所（任意）**」（作业场所，可选）。所选的作业场所会显示在列表中，在现场共享终端的界面上也能确认。
 
-从现场共享终端（平板）开始・恢复工序时，该终端设置的**默认作业场所**会自动记录到实绩中（在[终端管理](/manual/zh/operations/system/kiosk-device/user#field-default-work-location)中设置）。也可以扫描作业场所的二维码进行覆盖。
+从现场共享终端（平板）开始・恢复工序时，该终端设置的**默认作业场所**会自动记录到实绩中（在[终端](/manual/zh/operations/system/kiosk-device/user#field-default-work-location)中设置）。也可以扫描作业场所的二维码进行覆盖。
 
 另外，[工序主数据](/manual/zh/operations/masters/process-step/user#field-allowed-locations)可以按类型或场所限制「该工序可使用的作业场所」。
 

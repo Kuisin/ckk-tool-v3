@@ -200,7 +200,7 @@ A. The card's validity period has ended. Extend the end date with 「**有効期
 A. That operation can only be done during an approved period. Request it with 「**特権アクセスを申請する**」 (Request privileged access) in the band at the top of the screen, and wait for approval. Only 「一時停止」 (Suspend) and 「再開」 (Resume) can be done without approval.
 
 **Q. The person I want to assign the card to does not appear in the list of choices.**
-A. That person is either not registered in the system, or is currently in an unusable state. Check their status in [User Management](/manual/en/operations/system/user-management/user).
+A. That person is either not registered in the system, or is currently in an unusable state. Check their status in [Users](/manual/en/operations/system/user-management/user).
 
 **Q. I want to move a card to a different person.**
 A. You cannot change who a card is assigned to. Set the current card to 「**取り消し**」 (Revoke) and assign a new card to that person.
@@ -210,7 +210,7 @@ A. You cannot change who a card is assigned to. Set the current card to 「**取
 Most operations in this app **cannot be done just by holding the permission**. You request them in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`), and can do them only during the period someone else approved.
 
 - Needs approval … issuing / assigning / printing / revoking cards, resetting / unlocking PINs, changing the validity period, changing the concurrent login limit
-- No approval needed … suspend / resume (done with the Update permission of 「共有端末管理」 (Shared device admin))
+- No approval needed … suspend / resume (done with the Update permission of 「共有端末」 (Shared device admin))
 
 The approved time starts counting **from your first operation, not from the moment of approval**.
 

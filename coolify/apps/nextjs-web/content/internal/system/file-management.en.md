@@ -1,5 +1,5 @@
 ---
-title: "File Management — User Manual"
+title: "Files — User Manual"
 description: "Operation code ZF11. Browse the files kept in file storage (SeaweedFS) — uploads and system-generated document PDFs —…"
 ---
 Operation code **ZF11**. Browse the files kept in file storage (SeaweedFS) — uploads and system-generated document PDFs — in a **Finder-style folder browser** to view, download, delete, and upload them.
@@ -16,7 +16,7 @@ Operation code **ZF11**. Browse the files kept in file storage (SeaweedFS) — u
 
 ## Opening it
 
-- Home (System) → **ファイル管理 (File Management)**, or type `ZF11` in the search box.
+- Home (System) → **ファイル (Files)**, or type `ZF11` in the search box.
 
 ## Reading the screen
 

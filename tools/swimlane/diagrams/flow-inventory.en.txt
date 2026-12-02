@@ -189,7 +189,7 @@ desc: Every time stock moves, one stock movement slip is kept with its cause and
 [role_prod: Check stock] <block_neutral>
 label: Check;
 props: APP_ST02;
-desc: Look by place in Stock overview; items, WIP and reservations in Stock (IS11); what moved in Stock movement (IM11).;
+desc: Look by place in Stock by location; items, WIP and reservations in Stock (IS11); what moved in Stock movement (IM11).;
 [role_prod: Check coverage] <block_neutral>
 label: Coverage;
 props: APP_ST03;

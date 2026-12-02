@@ -107,7 +107,7 @@ On the 「**履歴**」 (History) tab, press 「**取り消し**」 (Revoke) on 
 
 These work differently. Instead of reserving time, you submit **the change itself**.
 
-1. Open the person in **User Management** (`ZU11`).
+1. Open the person in **Users** (`ZU11`).
 2. Fill in the suspension, restoration, site change, or role change as usual.
 3. Add a reason and press **Request approval** (for suspension and restoration, 「**停止の承認を依頼**」 / 「**復帰の承認を依頼**」). Nothing changes yet.
 4. The approver presses 「**承認**」 (Approve) on the 「**承認する**」 tab, then 「**承認して適用**」 (Approve and apply) on the 「**変更を承認**」 (Approve the change) screen. At this point **the change is applied**.
