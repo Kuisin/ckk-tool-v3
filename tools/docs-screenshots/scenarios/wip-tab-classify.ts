@@ -33,8 +33,10 @@ export const wipTabClassify: Scenario = {
       run: async (s) => {
         const p = s.page;
         await s.goto("/inventory");
-        await s.see("在庫管理");
-        const tabs = (await p.getByRole("tab").allInnerTexts()).map((t) => t.trim());
+        await s.see("在庫台帳");
+        // 上の段（品目別在庫 / 保管場所別在庫）はアプリの切り替えで、この画面のタブではない。
+        const APP_TABS = ["品目別在庫", "保管場所別在庫"];
+        const tabs = (await p.getByRole("tab").allInnerTexts()).map((t) => t.trim()).filter((t) => !APP_TABS.includes(t));
         s.check("タブが 製品 / 素材 / 仕掛品 / 工程内 / ロケーション の順に並ぶ", tabs.join(",") === "製品,素材,仕掛品,工程内,ロケーション", tabs);
         await s.click(p.getByRole("tab", { name: "仕掛品" }));
         await p.locator("tr[data-wip-row]").first().waitFor();

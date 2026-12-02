@@ -56,7 +56,7 @@ export const wipAbortApproval: Scenario = {
         await s.pick(p.getByRole("combobox", { name: /承認グループ/ }).first(), /第一承認グループ（デモ）/);
         await s.shot("打ち切りの承認フロー（1 段を足したところ）");
         await s.click(p.getByRole("button", { name: "保存", exact: true }));
-        await s.waitForUrl(/\/master\/approval-settings(\?|$)/);
+        await s.waitForUrl(/\/config\/approval-settings(\?|$)/);
         const flow = s.sql(
           `select string_agg(f.step_no||':'||(g.name->>'ja')||':'||f.mode, ',' order by f.step_no)
              from app.approval_flow_steps f join app.approval_groups g on g.id = f.group_id where f.target_type = 'work_order_aborts'`,

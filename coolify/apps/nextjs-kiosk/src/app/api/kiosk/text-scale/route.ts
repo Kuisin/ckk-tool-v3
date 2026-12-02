@@ -26,6 +26,9 @@ export async function PUT(req: Request) {
   await prisma.user.update({
     where: { id: session.userId },
     data: { textScale: parsed.data.textScale },
+    // 共有端末の DB ロールは users の password_hash を読めない（grants.sql）。
+    // 既定の「全列を返す」だと RETURNING で落ちるので、返す列を絞る。
+    select: { id: true },
   });
   return NextResponse.json({ ok: true, textScale: parsed.data.textScale });
 }
