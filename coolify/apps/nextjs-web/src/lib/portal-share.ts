@@ -8,7 +8,7 @@
  *   3. 書類が社外に見せてよい状態（isPortalVisibleStatus — 下書きに出しても
  *      リンクは開けない）
  *
- * 発行・失効そのものの判定は SY0H の Server Action（settings/portal/actions.ts）
+ * 発行・失効そのものの判定は XP11 の Server Action（integration/portal/actions.ts）
  * が持つ。ここは画面に出すかどうかを決めるだけで、**承認は peek しかしない**
  * （画面を開いただけで特権アクセスの持ち時間を動かさない）。
  */

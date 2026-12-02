@@ -2,7 +2,7 @@
 title: "税区分 — 操作マニュアル"
 description: "消費税の区分（標準 10% / 軽減 8% / 非課税）と、その税率をいつから使うかを決めておくアプリです。"
 ---
-消費税の **区分** と **税率** を登録しておくアプリです。操作コードは `MS0F` です。
+消費税の **区分** と **税率** を登録しておくアプリです。操作コードは `CT11` です。
 
 ここで決めた区分を[製品](/manual/ja/operations/masters/product/user)・[取引先](/manual/ja/operations/masters/business-partner/user)・[料金マスタ](/manual/ja/operations/masters/charge-item/user)が参照し、[見積書](/manual/ja/operations/sales/quote/user)・[納品書](/manual/ja/operations/shipping/delivery-note/user)・[請求書](/manual/ja/operations/billing/invoice/user)の消費税がここから決まります。
 
@@ -90,7 +90,7 @@ flowchart TD
 
 - 「**消費税コード**」「**売上高 科目コード**」「**仮受消費税 科目コード**」の 3 つです。
 - 半角の英数字で 16 文字までです。
-- 空欄なら、[会計連携](/manual/ja/operations/system/accounting/user)（`SY0J`）で決めた既定のコードが使われます。会計ソフトの設定がその区分だけ違うときに入れます。
+- 空欄なら、[会計連携](/manual/ja/operations/system/accounting/user)（`XC11`）で決めた既定のコードが使われます。会計ソフトの設定がその区分だけ違うときに入れます。
 
 ## 消せないとき
 

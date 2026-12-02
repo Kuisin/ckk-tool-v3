@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PlantTable.tsx — 拠点 一覧 (MS0C, design.md §8.1 / §13.6 / §14).
+ * PlantTable.tsx — 拠点 一覧 (OS11, design.md §8.1 / §13.6 / §14).
  *
  * 列: コード / 名称（ja） / 国 / 状態 / 更新日。app.plants を Prisma で
  * 取得したサーバーデータを表示する。
@@ -23,7 +23,7 @@ import { useState, useTransition } from "react";
 import {
   deletePlants,
   setPlantsActive,
-} from "@/app/(dashboard)/master/plants/actions";
+} from "@/app/(dashboard)/org/plants/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import { SecondaryButton } from "@/components/ui/buttons";
@@ -42,7 +42,7 @@ import {
   TogglePlantActiveModal,
 } from "./PlantModals";
 
-const BASE_PATH = "/master/plants";
+const BASE_PATH = "/org/plants";
 
 export interface PlantRow {
   id: number;

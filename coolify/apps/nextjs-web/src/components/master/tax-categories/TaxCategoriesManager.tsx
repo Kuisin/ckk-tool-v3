@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * TaxCategoriesManager.tsx — 税区分マスタ (MS0F) 単一管理画面。
+ * TaxCategoriesManager.tsx — 税区分マスタ (CT11) 単一管理画面。
  *
  * 税区分（課税 / 軽減税率 / 非課税 …）ごとのカードに、率の履歴をテーブルで出し、
- * すべてモーダルで追加・編集・削除する（MS0D 作業場所と同型）。
+ * すべてモーダルで追加・編集・削除する（OL11 作業場所と同型）。
  *
  * 率の履歴は**終了日を持たない** — 終わりは「次に始まる行の前日」なので、区間へ
  * 組み直すのは model.ts の `ratePeriods`（純ロジック・試験あり）。ここは描画だけ。
@@ -49,7 +49,7 @@ import {
   type TaxRateInput,
   updateTaxCategory,
   updateTaxRate,
-} from "@/app/(dashboard)/master/tax-categories/actions";
+} from "@/app/(dashboard)/config/tax-categories/actions";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/buttons";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -80,7 +80,7 @@ export interface TaxCategoryRow {
   sortOrder: number;
   isActive: boolean;
   notes: string;
-  // 会計連携（仕訳 CSV）の科目コード。空文字 = 未設定 = SY0J の既定に従う。
+  // 会計連携（仕訳 CSV）の科目コード。空文字 = 未設定 = XC11 の既定に従う。
   taxCode: string;
   salesAccountCode: string;
   taxAccountCode: string;

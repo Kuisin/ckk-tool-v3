@@ -2,7 +2,7 @@
 title: "AI provider — Operation Manual"
 description: "The setting that decides where the AI used for reading order documents and similar tasks connects to. By default it runs on the in-house GPU."
 ---
-The setting that decides **where the AI connects to** for reading order documents and for suggesting keywords for master data. The operation code is `SY0E`.
+The setting that decides **where the AI connects to** for reading order documents and for suggesting keywords for master data. The operation code is `XI11`.
 
 > ⚠️ For now this app can be used **in the test environment only**. Screens and steps may change before it becomes available in production.
 

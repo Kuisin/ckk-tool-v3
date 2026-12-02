@@ -3,7 +3,7 @@ title: "素材入荷 — 操作マニュアル"
 description: "素材が届いたことを記録するアプリです。記録すると、その拠点の在庫がその分だけ増えます。"
 screenshots: [material-receipt-list-01, material-receipt-new-01, material-receipt-detail-01, material-receipt-detail-02]
 ---
-素材が届いたことを記録する **素材入荷** のアプリです。操作コードは `PU03` です。
+素材が届いたことを記録する **素材入荷** のアプリです。操作コードは `PO21` です。
 
 > ⚠️ このアプリはまだ準備中のため、本番の画面には出ていないことがあります。見当たらないときは、社内の担当者にご確認ください。
 

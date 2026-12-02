@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PurchaseOrderNew — 素材発注書 新規作成 (PU12) の入れ物。
+ * PurchaseOrderNew — 素材発注書 新規作成 (PO12) の入れ物。
  *
  * 「AI で読み取る」パネル（任意）とフォームを縦に並べるだけの薄い層。
  * 読み取り結果を反映するとフォームを **key ごと作り直す** — @mantine/form の

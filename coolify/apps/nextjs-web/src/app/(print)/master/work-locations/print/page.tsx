@@ -21,13 +21,13 @@ export function generateMetadata() {
 }
 
 /**
- * 作業場所 QR ラベル印刷シート（MS0D, /master/work-locations/print?ids=...）。
+ * 作業場所 QR ラベル印刷シート（OL11, /org/work-locations/print?ids=...）。
  *
  * 機械・エリアに貼るラベル。QR は統一形式 `CKK:LOC:<作業場所コード>`
  * （lib/qr-payload.ts）— キオスクの工程実行画面で読むと、その作業実績の
  * 作業場所を上書きできる。
  *
- * ★ 原寸の担保はカード印刷（SY08）と同じ — `@page` を **長さ**で書いた
+ * ★ 原寸の担保はカード印刷（KC11）と同じ — `@page` を **長さ**で書いた
  *   絶対ページボックスにする（キーワード指定は "scalable" で縮む）。
  *   ブラウザ印刷が主経路（lib/kiosk-card-sheet.ts の解説を参照）。
  *

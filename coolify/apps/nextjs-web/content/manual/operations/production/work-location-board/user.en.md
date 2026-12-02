@@ -3,7 +3,7 @@ title: "Work Location Board — User Manual"
 description: "An app for checking, for a chosen day, which steps are waiting at which work location (machine), across all work locations at once."
 screenshots: [work-location-board-01]
 ---
-This app lets you check, for a chosen day, **which steps are waiting at which work location (machine)**, across all work locations at once. The operation code is `PD09`.
+This app lets you check, for a chosen day, **which steps are waiting at which work location (machine)**, across all work locations at once. The operation code is `WL11`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 
@@ -29,7 +29,7 @@ This app lets you check, for a chosen day, **which steps are waiting at which wo
 
 ## How to open it
 
-Press **作業場所一覧** (Work location board) under 「生産」 (Production) on the home screen, or type `PD09` in the search box at the top of the screen. You need the work order permission to view it.
+Press **作業場所一覧** (Work location board) under 「生産」 (Production) on the home screen, or type `WL11` in the search box at the top of the screen. You need the work order permission to view it.
 
 ## How to read the screen
 

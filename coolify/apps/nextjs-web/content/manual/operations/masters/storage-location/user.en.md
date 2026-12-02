@@ -3,7 +3,7 @@ title: "Storage Location — User Manual"
 description: "An app for registering warehouses and storage areas where things are kept, such as material warehouse A, and the shelves inside them. Stock is managed in these units."
 screenshots: [master-storage-location-01, master-storage-location-new-01, master-storage-location-manage-01, master-storage-location-shelf-01, master-storage-location-map-01]
 ---
-This app is for registering **warehouses and storage areas where things are kept**, such as 資材倉庫A (material warehouse A), and the **shelves** inside them. The operation code is `MS0E`.
+This app is for registering **warehouses and storage areas where things are kept**, such as 資材倉庫A (material warehouse A), and the **shelves** inside them. The operation code is `OL21`.
 
 Stock is kept separately down to "which shelf in which storage location it is on". In the stock transfer of [inventory management (在庫管理)](/manual/en/operations/inventory/inventory-management/user), you can move things between the places registered here.
 
@@ -112,7 +112,7 @@ A site's management screen has a section called 「**フロアマップ配置**�
 - The storage locations you have placed are lined up as tags below the drawing. Press the 「×」 on a tag and it comes off the drawing.
 - When there are two or more floors, you can switch floors with the tabs at the top. You can also show another floor's drawing faintly on top with 「**重ね表示**」 (Overlay).
 
-When there is no drawing yet, 「**この拠点にはフロアマップがありません。拠点マスタ (MS0C) の「フロアマップ」タブでフロアと図面を登録してください。**」 (this site has no floor map; please register a floor and a drawing on the "floor maps" tab of the site master (MS0C)) is shown.
+When there is no drawing yet, 「**この拠点にはフロアマップがありません。拠点マスタ (OS11) の「フロアマップ」タブでフロアと図面を登録してください。**」 (this site has no floor map; please register a floor and a drawing on the "floor maps" tab of the site master (OS11)) is shown.
 
 ## Input fields
 

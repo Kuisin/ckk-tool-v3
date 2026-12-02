@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 出荷書 (app.delivery_orders, SH01).
+ * Server Actions — 出荷書 (app.delivery_orders, DO11).
  *
  * 作成はヘッダと明細を nested create で一括作成する。出荷書番号
  * DOR-FFFF-NNNNN は DB が INSERT のときに払い出す（法人 × 会計年度の連番）ので、
@@ -744,7 +744,7 @@ async function validateLineProducts(
  * その決裁は確定のときに求める。ここで止めると、決裁に出す下書きすら作れない。
  *
  * 残数を消費する出荷書の範囲は LINE_CONSUMING_DELIVERY_ORDER_WHERE（DISPATCH の
- * 下書き・確定・出荷済 — SH03 の未手配数と同じ条件）。
+ * 下書き・確定・出荷済 — DO21 の未手配数と同じ条件）。
  */
 async function validateVariance(
   customerBpId: string | null,
@@ -1495,7 +1495,7 @@ function isoDateOrNull(value: Date | null | undefined): string | null {
  *   3. 承認が要る & まだ承認前     → 依頼を作って PENDING で止める
  *   4. 承認が要る & 承認済み       → null（決裁を通ったので確定へ）
  *
- * ★ **承認設定 (MS0B) に段が 1 つも無ければ素通し**（工程フロー変更と同じ規約）。
+ * ★ **承認設定 (CA11) に段が 1 つも無ければ素通し**（工程フロー変更と同じ規約）。
  *   段を組んでいない環境で出荷が止まると、過不足を許した瞬間に現場が詰まる。
  *   「決裁を挟む」と決めたのに段を組み忘れている状態は、出荷を止めるより
  *   通してしまうほうが害が小さい — 監査行には過不足の中身が残る。
@@ -2124,7 +2124,7 @@ export async function shipDeliveryOrder(
 
 /** 確認ダイアログに出す 1 行（不足している品目）。 */
 export interface DeliveryStockShortage {
-  /** 在庫・所要量 (ST03) へ飛ぶための品目 id。 */
+  /** 在庫・所要量 (IS21) へ飛ぶための品目 id。 */
   itemId: number;
   /** 品目コード（PRD-… / 素材コード）。 */
   item: string;

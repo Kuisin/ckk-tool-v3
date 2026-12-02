@@ -98,7 +98,7 @@ border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD02>
-label: PD02;
+label: WO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -183,7 +183,7 @@ elseif (外协) than #blue
   [role_prod: 交给外协厂商] <block_apply>
   label: 委托日;
   props: APP_PD02,MV;
-  desc: 在工序的“外协日程”中输入委托日后，该数量成为外协厂商的寄存库存（外协发出的出入库单）。列表在外协委托（PU04）中查看。;
+  desc: 在工序的“外协日程”中输入委托日后，该数量成为外协厂商的寄存库存（外协发出的出入库单）。列表在外协委托（PS11）中查看。;
   [role_supplier: 加工后送回] <block_neutral>
   label: 外协加工;
   desc: 由外协厂商进行无心磨、涂层等加工。;

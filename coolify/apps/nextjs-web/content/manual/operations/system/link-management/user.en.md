@@ -2,7 +2,7 @@
 title: "Link Management — Operation Manual"
 description: "An app for reviewing external links posted in memos/comments and blocking access to unsafe sites."
 ---
-An app for reviewing **external links** posted in the body of memos and comments, and **blocking** access to unsafe sites. The operation code is `SY0B`.
+An app for reviewing **external links** posted in the body of memos and comments, and **blocking** access to unsafe sites. The operation code is `ZK11`.
 
 ## What you can do with this app
 
@@ -23,7 +23,7 @@ You need **system administration permission** to open this app. If you cannot op
 
 ## How to open it
 
-Press **リンク管理** (Link Management) inside 「システム」 (System) on the home screen. Or type `SY0B` into the search box at the top of the screen.
+Press **リンク管理** (Link Management) inside 「システム」 (System) on the home screen. Or type `ZK11` into the search box at the top of the screen.
 
 ## How to read the screen
 

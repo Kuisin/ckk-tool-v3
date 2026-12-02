@@ -3,9 +3,9 @@ title: "API Clients — User Manual"
 description: "An app for issuing and managing the credentials (API clients) external systems use to read business data automatically."
 screenshots: [api-clients-list-01, api-clients-edit-01]
 ---
-This app creates and manages **API clients** — the credentials external systems use to **read business data automatically** through `/api/v1`. Its operation code is `SY0I`.
+This app creates and manages **API clients** — the credentials external systems use to **read business data automatically** through `/api/v1`. Its operation code is `XA11`.
 
-This app only creates an **identity**. **What that client can read** is decided by assigning roles in [User Management](/manual/en/operations/system/user-management/user) (`SY01`). Creating an identity and deciding what it can read are kept as separate operations, so each can be checked independently.
+This app only creates an **identity**. **What that client can read** is decided by assigning roles in [User Management](/manual/en/operations/system/user-management/user) (`ZU11`). Creating an identity and deciding what it can read are kept as separate operations, so each can be checked independently.
 
 > ⚠️ This feature is currently available **only in the verification environment (dev)**. Bringing it to production (main) needs a separate change.
 
@@ -24,12 +24,12 @@ This app only creates an **identity**. **What that client can read** is decided 
 - **API client** … the identity an external system uses to connect to this system. It is an account for a machine (an external system), not a person.
 - **Token** … the key (a string of characters) a client presents when connecting. The value itself is the credential.
 - **Allowed IP range** … the range of source IP addresses that connections from that client are accepted from. Leave it empty for no restriction.
-- **Role** … the assignment that decides what business data a client can read. It is assigned the same way as for an employee, in User Management (`SY01`).
+- **Role** … the assignment that decides what business data a client can read. It is assigned the same way as for an employee, in User Management (`ZU11`).
 
 ## Before you start
 
 - You need the **external API client management** permission (`api_client`) to use this app. If you cannot open it, please ask your system administrator.
-- **Activating** a client and **issuing a token** each need their own approval in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`SY0G`). Holding the permission alone is not enough to press these buttons.
+- **Activating** a client and **issuing a token** each need their own approval in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`). Holding the permission alone is not enough to press these buttons.
 - A client that has just been created can read nothing. **Activation, a token, and an assigned role** all have to be in place before an external system can read business data through it.
 
 As a diagram:
@@ -43,7 +43,7 @@ flowchart TD
 
 ## How to open it
 
-Press **API クライアント** (API Clients) inside 「システム」 (System) on the home screen. Or type `SY0I` into the search box at the top of the screen.
+Press **API クライアント** (API Clients) inside 「システム」 (System) on the home screen. Or type `XA11` into the search box at the top of the screen.
 
 ## Reading the screen
 
@@ -85,7 +85,7 @@ To widen them, do it in this order:
 
 1. Press 「**無効化**」 (Disable) in the list (no approval needed).
 2. Change the allowed IP ranges or expiry with 「**編集**」 (Edit) and save.
-3. Get approval for 「**API クライアントの有効化**」 (Activate API client) in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`SY0G`), then press 「**有効化**」 (Enable).
+3. Get approval for 「**API クライアントの有効化**」 (Activate API client) in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`), then press 「**有効化**」 (Enable).
 
 ## Revoking a client
 
@@ -103,7 +103,7 @@ Revoking needs no approval. A revoked client's status becomes 「**失効済み*
 
 While a client stays "disabled", an external system cannot connect through it even if it has a token.
 
-1. First request 「**API クライアントの有効化**」 (Activate an API client) in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`SY0G`) and get it approved.
+1. First request 「**API クライアントの有効化**」 (Activate an API client) in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`) and get it approved.
 2. In the list, press 「**有効化**」 (Enable) on the client you want.
 
 Until approval is granted, the 「有効化」 (Enable) button cannot be pressed — it stays grayed out. Once approved, the moment you first press it within the approved period, the client becomes usable for the granted duration (see the [Privileged Access](/manual/en/operations/system/privileged-access/user) page for details).
@@ -123,7 +123,7 @@ flowchart TD
 
 A token is the key a client presents when it actually connects.
 
-1. First request 「**API トークンの発行**」 (Issue an API token) in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`SY0G`) and get it approved.
+1. First request 「**API トークンの発行**」 (Issue an API token) in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`) and get it approved.
 2. In the list, press 「**トークンを発行**」 (Issue token) on the client you want.
 
 Until approval is granted, the 「トークンを発行」 (Issue token) button cannot be pressed.
@@ -143,7 +143,7 @@ Revoking needs no approval — anyone can do it immediately. A revoked token can
 
 ## Assigning roles
 
-What a client can actually read is decided not in this app, but in [User Management](/manual/en/operations/system/user-management/user) (`SY01`).
+What a client can actually read is decided not in this app, but in [User Management](/manual/en/operations/system/user-management/user) (`ZU11`).
 
 1. Open User Management and find the user behind the client (the one with the same name shown in the "Name" column of the client list).
 2. Assign roles the same way you would for an employee.
@@ -153,7 +153,7 @@ A client with no roles assigned can read no business data at all, even if it is 
 ## Frequently asked questions
 
 **Q. I cannot press the "Activate" or "Issue token" button.**
-A. That operation has not been approved yet. Request 「API クライアントの有効化」 (Activate an API client) or 「API トークンの発行」 (Issue an API token) respectively in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`SY0G`).
+A. That operation has not been approved yet. Request 「API クライアントの有効化」 (Activate an API client) or 「API トークンの発行」 (Issue an API token) respectively in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`).
 
 **Q. The moment I pressed it, I got "この操作には承認が必要です" (This operation requires approval).**
 A. Even if the screen looked approved when you opened it, the system checks again right before running the operation. In the time between, the approval may have expired, or the approval period itself — if you had never used it — may have ended. Check the status under "My requests" in [Privileged Access](/manual/en/operations/system/privileged-access/user).
@@ -180,7 +180,7 @@ The lower half of the screen, "**Outbound webhooks**", manages the endpoints tha
 - **Rotate signing secret**: the old secret stops working immediately.
 - **Disable / Enable / Delete**. An endpoint whose deliveries are abandoned 5 times in a row is disabled automatically.
 
-Adding an endpoint, changing its URL, rotating its secret and enabling it can be done only during a period approved in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`SY0G`) as "**Manage outbound webhooks**". Disabling, deleting, test sends and redelivery need no approval.
+Adding an endpoint, changing its URL, rotating its secret and enabling it can be done only during a period approved in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`) as "**Manage outbound webhooks**". Disabling, deleting, test sends and redelivery need no approval.
 
 > 💡 Endpoint URLs must be https, or http to internal hosts (Docker service names, private IPs, `.loc`).
 
@@ -198,7 +198,7 @@ Viewing only needs *View*. Where a screen offers adding, changing or deleting, e
 
 ### Operations that need approval
 
-Holding the permission is not enough for the operations below. You **request them in Privileged Access (SY0G) and may act only for the window someone else approves**.
+Holding the permission is not enough for the operations below. You **request them in Privileged Access (ZU21) and may act only for the window someone else approves**.
 
 | Operation | Permission | What it unlocks |
 | --- | --- | --- |

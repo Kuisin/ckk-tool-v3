@@ -1,5 +1,5 @@
 /**
- * model.ts — 締日処理 (BL02) view-model types + pure helpers.
+ * model.ts — 締日処理 (BC11) view-model types + pure helpers.
  *
  * Model (app.billing_closings — uuid PK):
  *   顧客 × 締日 = 1 行。**実行区分（kind）が 2 つある**:
@@ -7,7 +7,7 @@
  *                 まだ締めていない顧客すべて**の未請求出荷（SHIPPED × DISPATCH）
  *                 を集計して PENDING 行を作り、続けて請求書（DRAFT）まで作る
  *                 （締日ごとに 1 顧客 1 行・冪等 — 部分 unique index）。
- *     MANUAL    … 手動請求（BL11, createManualInvoice）が納品書を選んで作る
+ *     MANUAL    … 手動請求（BI12, createManualInvoice）が納品書を選んで作る
  *                 臨時の 1 行。同じ顧客・同じ日に何度でも作れる。
  *   「請求書を生成」(processClosing) は締日前で自動生成できなかった行や
  *   失敗した行を後から拾うために残っている。

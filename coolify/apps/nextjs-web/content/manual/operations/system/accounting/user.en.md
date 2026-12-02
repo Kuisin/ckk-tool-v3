@@ -2,7 +2,7 @@
 title: "Accounting export — user guide"
 description: "Sets the shape of the journal CSV exported from invoices: column layout, character encoding and default account codes."
 ---
-This app decides the **shape of the journal CSV** exported from invoices. Its operation code is `SY0J`.
+This app decides the **shape of the journal CSV** exported from invoices. Its operation code is `XC11`.
 
 The column layout and character encoding the accounting software (TKC FX4 Cloud) accepts differ from company to company and from one accounting office to another. Because it is held here as a setting, **if the import format changes you only have to fix this screen**.
 
@@ -27,12 +27,12 @@ The column layout and character encoding the accounting software (TKC FX4 Cloud)
 
 - The actual values of the account, sub-account and tax codes **are decided by the accounting team (the tax accountant's office)**. Do not guess — ask.
 - **Per-row codes live on the masters.** This screen holds the shape and the defaults used when a master is blank.
-  - Tax code, sales account, tax suspense account … [Tax categories](/manual/en/operations/masters/tax-category/user) (`MS0F`)
-  - Accounts receivable account and sub-account … the customer section of [Business partners](/manual/en/operations/masters/business-partner/user) (`MS01`)
+  - Tax code, sales account, tax suspense account … [Tax categories](/manual/en/operations/masters/tax-category/user) (`CT11`)
+  - Accounts receivable account and sub-account … the customer section of [Business partners](/manual/en/operations/masters/business-partner/user) (`MB11`)
 
 ## Opening it
 
-On the home screen, under "**System**", press **Accounting export**. Or type `SY0J` into the search box at the top of the screen.
+On the home screen, under "**System**", press **Accounting export**. Or type `XC11` into the search box at the top of the screen.
 
 ## Reading the screen
 
@@ -89,13 +89,13 @@ flowchart TD
   q2 -->|"No"| c["The field is<br/>written empty"]
 ```
 
-The sub-account code has no default — it differs per business partner, so enter it on [Business partners](/manual/en/operations/masters/business-partner/user) (`MS01`).
+The sub-account code has no default — it differs per business partner, so enter it on [Business partners](/manual/en/operations/masters/business-partner/user) (`MB11`).
 
 ### Sales account code by order type
 
 Use this when you want to **book sales to a different account per order type**. For example, to book **regrind** sales to a different account from product sales, enter an account code in the "Regrind" field.
 
-- Only the order types you fill in are used **before** the sales account of the [tax category](/manual/en/operations/masters/tax-category/user) (`MS0F`) and the default account above.
+- Only the order types you fill in are used **before** the sales account of the [tax category](/manual/en/operations/masters/tax-category/user) (`CT11`) and the default account above.
 - Blank order types are decided as before: tax category, then the default. If every field is blank, nothing in the export changes.
 - When one invoice mixes products and regrind, **the sales row is split per account** (the tax row stays one row per tax rate).
 - Extra charge rows such as shipping have no order type, so they go to the usual account.
@@ -113,7 +113,7 @@ A. Compare the import format sheet against the **column layout**, **character en
 A. Neither the master (tax category, business partner) nor the defaults on this screen have a code. Fill in one of them.
 
 **Q. It refuses to export, saying the account codes are ambiguous.**
-A. Two or more tax categories share that rate and carry different account codes, so which account to post to is undecided — it is **deliberately not exported**. On [Tax categories](/manual/en/operations/masters/tax-category/user) (`MS0F`), give the categories on that rate the same codes.
+A. Two or more tax categories share that rate and carry different account codes, so which account to post to is undecided — it is **deliberately not exported**. On [Tax categories](/manual/en/operations/masters/tax-category/user) (`CT11`), give the categories on that rate the same codes.
 
 **Q. If I change the settings, do invoices exported earlier change too?**
 A. Files already downloaded do not change. Exporting the same invoice again **uses the new settings for the shape (column order, encoding and so on)**, but **the contents — account codes, tax codes, amounts — stay as they were at the first export** (they are frozen when posted). To re-export with new codes, choose "**反対仕訳を作成**" (Create reversal — a reason is required) on the invoice screen, then export again.

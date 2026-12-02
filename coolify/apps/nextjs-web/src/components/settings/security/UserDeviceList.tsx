@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * UserDeviceList — その人が Web で使った端末の台帳（SY01 ユーザー詳細）。
+ * UserDeviceList — その人が Web で使った端末の台帳（ZU11 ユーザー詳細）。
  *
  * **端末を同定するものではない**。同じキッティングの社給 PC は同じシグネチャに
  * なりうるし、ブラウザや GPU ドライバの更新で別物になる。「この人がいつも
@@ -43,7 +43,7 @@ export function UserDeviceList({ devices }: { devices: UserDeviceRow[] }) {
             <Text fw={600} size="sm">
               {d.label ?? tr("settings.security.unknownDevice")}
             </Text>
-            {/* シグネチャ・UA・IP は埋め込み先（SY01）では落としてある
+            {/* シグネチャ・UA・IP は埋め込み先（ZU11）では落としてある
                 （toEmbeddedUserDeviceRow）。値があるときだけ出す。 */}
             {d.fingerprint && (
               <Text c="dimmed" ff="mono" size="xs" truncate>

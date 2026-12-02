@@ -3,7 +3,7 @@ title: "材種 — 操作マニュアル"
 description: "材料の種類を登録しておく台帳です。どのメーカーの、どんな材料かを登録すると、製品や素材、価格試算で選べるようになります。"
 screenshots: [master-material-type-list-01, master-material-type-new-01, master-material-type-detail-01, master-material-type-prices-01]
 ---
-材料の種類を登録しておく台帳です。操作コードは `MS05` です。
+材料の種類を登録しておく台帳です。操作コードは `MM21` です。
 
 「どのメーカーの、どんな材料か」をここに登録します。**材種が登録されていないと、[製品](/manual/ja/operations/masters/product/user)にも[素材](/manual/ja/operations/masters/material/user)にも材料を指定できません。** また[価格試算](/manual/ja/operations/sales/trial-estimate/user)の材料代も計算できません。
 

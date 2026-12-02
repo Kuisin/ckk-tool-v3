@@ -2,7 +2,7 @@
 title: "Privileged Access — User Guide"
 description: "Request, get approval for, and time-box heavy operations such as revealing device PINs or issuing QR cards."
 ---
-Some operations are heavy: revealing a device PIN, issuing a QR card, opening the details of a login record. This app (`SY0G`) is where you **request** them, someone else **approves** them, and you then have a **limited window** in which to act.
+Some operations are heavy: revealing a device PIN, issuing a QR card, opening the details of a login record. This app (`ZU21`) is where you **request** them, someone else **approves** them, and you then have a **limited window** in which to act.
 
 Holding the permission no longer means you can perform the operation. It means you may ask.
 
@@ -46,7 +46,7 @@ Each request shows its current state as a badge.
 
 ## Requesting
 
-1. Open **Privileged Access** (`SY0G`) and press 「**申請する**」 (Request) at the top right. People with nothing they can request do not see this button.
+1. Open **Privileged Access** (`ZU21`) and press 「**申請する**」 (Request) at the top right. People with nothing they can request do not see this button.
 2. Under 「**対象**」 (Target), choose what to request in 「**権限**」 (Permission).
 3. Under 「**操作**」 (Operations), tick the operations you want. You can choose more than one. Leave out what you will not use — the approver reads each one.
 4. Write 「**申請理由**」 (Reason for the request). Make it clear why this is needed now.
@@ -87,7 +87,7 @@ sequenceDiagram
 
 Approvers see the 「**承認する**」 (Approve) tab. Your own requests never appear there — the requester and the approver must be different people.
 
-A **notification is sent** to everyone who can decide the request. Requests waiting for your decision also appear on the "Privileged access" tab of [Pending list](/manual/en/operations/general/my-tasks/user) (`CM01`), so nothing is lost if a notification is missed (the decision is still made here).
+A **notification is sent** to everyone who can decide the request. Requests waiting for your decision also appear on the "Privileged access" tab of [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`), so nothing is lost if a notification is missed (the decision is still made here).
 
 When you decide, the outcome (approved / sent back / revoked) is **notified to the requester**.
 
@@ -107,7 +107,7 @@ On the 「**履歴**」 (History) tab, press 「**取り消し**」 (Revoke) on 
 
 These work differently. Instead of reserving time, you submit **the change itself**.
 
-1. Open the person in **User Management** (`SY01`).
+1. Open the person in **User Management** (`ZU11`).
 2. Fill in the suspension, restoration, site change, or role change as usual.
 3. Add a reason and press **Request approval** (for suspension and restoration, 「**停止の承認を依頼**」 / 「**復帰の承認を依頼**」). Nothing changes yet.
 4. The approver presses 「**承認**」 (Approve) on the 「**承認する**」 tab, then 「**承認して適用**」 (Approve and apply) on the 「**変更を承認**」 (Approve the change) screen. At this point **the change is applied**.

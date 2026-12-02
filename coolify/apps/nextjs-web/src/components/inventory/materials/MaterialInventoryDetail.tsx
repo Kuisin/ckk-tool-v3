@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * MaterialInventoryDetail — 素材在庫 詳細 (PD25, design.md §8.2)。
+ * MaterialInventoryDetail — 素材在庫 詳細 (IS11, design.md §8.2)。
  *
  * SummaryGrid（素材 / 拠点 / 在庫数 / 予約数 / 利用可能 / 次回入荷 /
  * 保管場所）+ ATP タイムライン（現時点 → 入荷予定日ごとの累積 available、

@@ -3,7 +3,7 @@ title: "Material Purchase Order — User Manual"
 description: "An app for ordering material from a supplier. You order it after approval, and record it right up to the point where it arrives and goes into stock."
 screenshots: [purchase-order-list-01, purchase-order-new-01, purchase-order-detail-02, purchase-order-detail-01, purchase-order-complete-01, purchase-order-attachments-01]
 ---
-This app is for making a **素材発注書** (material purchase order), which is how you order material from a supplier. The operation code is `PU02`.
+This app is for making a **素材発注書** (material purchase order), which is how you order material from a supplier. The operation code is `PO11`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 
@@ -116,9 +116,9 @@ Reading alone saves nothing. When you save, the document you read is attached au
 
 ![Draft material purchase order](../../../assets/screenshots/purchase-order-detail-02.png)
 
-The status changes to 「**承認依頼中**」 (pending approval), and the request reaches the person who approves it. The same request also appears on the [pending list](/manual/en/operations/general/my-tasks/user) (`CM01`) screen.
+The status changes to 「**承認依頼中**」 (pending approval), and the request reaches the person who approves it. The same request also appears on the [pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) screen.
 
-> ⚠️ The approval steps are decided in [approval settings](/manual/en/operations/masters/approval-setting/user) (`MS0B`). If the material purchase order approval flow has no steps, you cannot request approval (a message such as "the approval flow is not configured" is shown). Ask an administrator to set up the approval settings.
+> ⚠️ The approval steps are decided in [approval settings](/manual/en/operations/masters/approval-setting/user) (`CA11`). If the material purchase order approval flow has no steps, you cannot request approval (a message such as "the approval flow is not configured" is shown). Ask an administrator to set up the approval settings.
 
 > 💡 If "use approval" is turned off for material purchase orders in the approval settings, pressing 「**承認依頼**」 (Request approval) makes the order 「**承認済**」 (approved) straight away (the message 「**承認なしで承認済にしました**」 (approved without approval) is shown). You can then place the order.
 
@@ -149,7 +149,7 @@ The status becomes 「**発注済**」 (ordered). From this moment, the material
 | **分割入荷** (Partial receipt) | Only part has arrived | Receives just the quantity that arrived this time, per line item. Once every line reaches its ordered quantity, the order becomes received automatically |
 | **未入荷のまま完了** (Close without receiving) | The rest will not come (e.g. the supplier is out of stock) | Marks the order received without receiving anything. A reason is required |
 
-> ⚠️ Do not register arrivals of ordered material with 「新規作成」 (New) or 「納品書から登録」 (From a delivery note) in [material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PU03`). Receipts registered there are **not linked to the purchase order**, so the order's remaining quantity does not go down, and pressing 「入荷完了」 (Receiving complete) later **puts the same material into stock a second time**. The material receipt screen is only for material bought without a purchase order (direct purchases).
+> ⚠️ Do not register arrivals of ordered material with 「新規作成」 (New) or 「納品書から登録」 (From a delivery note) in [material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PO21`). Receipts registered there are **not linked to the purchase order**, so the order's remaining quantity does not go down, and pressing 「入荷完了」 (Receiving complete) later **puts the same material into stock a second time**. The material receipt screen is only for material bought without a purchase order (direct purchases).
 
 ### When everything has arrived (receiving complete)
 
@@ -290,7 +290,7 @@ A. Press 「**分割入荷**」 (Partial receipt) on this purchase order and rec
 A. Press 「**未入荷のまま完了**」 (Close without receiving), write the reason, and close the order. The unreceived quantity does not go into stock and drops out of the expected receipts. Pressing 「入荷完了」 (Receiving complete) instead would put the missing quantity into stock.
 
 **Q. I see a message that the approval flow is not configured and cannot request approval.**
-A. The material purchase order approval flow has no steps. Ask an administrator to create the steps in [approval settings](/manual/en/operations/masters/approval-setting/user) (`MS0B`).
+A. The material purchase order approval flow has no steps. Ask an administrator to create the steps in [approval settings](/manual/en/operations/masters/approval-setting/user) (`CA11`).
 
 **Q. I see 「未入荷の明細がありません」 (There are no line items still to arrive).**
 A. All the quantity is already treated as arrived. There is nothing left to do on this purchase order.

@@ -3,11 +3,11 @@ import "server-only";
 /**
  * kiosk-events.ts — 共有端末（nextjs-kiosk）宛の合図。server-only.
  *
- * display-events.ts の端末版。管理画面（SY09）はこちら、端末の WebSocket は
+ * display-events.ts の端末版。管理画面（KD11）はこちら、端末の WebSocket は
  * nextjs-kiosk と**別プロセス**に居るので、取り消し・無効化・リンク解除を
  * した瞬間に相手のソケットを切るには境界を越えて合図を渡す必要がある。
  * 渡さないと、端末側の WS は生き続けて 30 秒ごとに last_activity_at を刻み、
- * 止めたはずの端末が SY09 で「オンライン」のまま残る。
+ * 止めたはずの端末が KD11 で「オンライン」のまま残る。
  *
  * 経路は display-events.ts と同じ pg_notify（両者が既に繋いでいる 1 つの DB）。
  * **ペイロードは合図であって中身ではない** — 誰の何が変わったかだけを載せ、

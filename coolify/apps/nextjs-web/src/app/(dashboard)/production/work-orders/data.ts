@@ -461,9 +461,9 @@ function workOrderRowInScope(
 }
 
 /**
- * 指示書一覧 (PD02)。
+ * 指示書一覧 (WO11)。
  *
- * `extraWhere` は未処理指示書 (PD05) の「進行中」タブが未完了だけを引くための
+ * `extraWhere` は未処理指示書 (WO21) の「進行中」タブが未完了だけを引くための
  * 追加条件。スコープ条件と AND で合成する（キー衝突を避けるため spread しない）。
  */
 export async function fetchWorkOrders(

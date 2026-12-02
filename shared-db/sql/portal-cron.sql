@@ -14,7 +14,7 @@
 --
 -- ■ 期間を切ることは設計の一部
 -- portal_access_logs は社外の個人が「いつ何を見たか」と送信元 IP を持つ。
--- 「SY0H を権限で閉じる」「metabase_ro から剥がす（sql/grants.sql）」
+-- 「XP11 を権限で閉じる」「metabase_ro から剥がす（sql/grants.sql）」
 -- 「ここで期間を切る」の 3 点セットで初めて成立する（login_attempts と同じ）。
 
 CREATE EXTENSION IF NOT EXISTS pg_cron;
@@ -29,7 +29,7 @@ SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'portal_access_log_r
 -- ─── 生きた資格情報の残骸（短命）──────────────────────────────────────────
 --
 -- OTP チャレンジは 10 分で切れる。1 時間残すのは、直後の問い合わせ
--- （「コードが通らない」）を SY0H で追えるようにするため。アプリ側も発行時に
+-- （「コードが通らない」）を XP11 で追えるようにするため。アプリ側も発行時に
 -- 期限切れ行を deleteMany するので、これは取りこぼしの受け皿。
 SELECT cron.schedule('portal_challenge_cleanup', '*/15 * * * *', $job$
   DELETE FROM app.portal_login_challenges

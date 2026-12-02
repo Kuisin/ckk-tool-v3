@@ -174,12 +174,12 @@ mb -> db "分析ビュー（読み取り専用）"
 | Samba AD / Authentik | 社員の ID（AD → 社員名簿の同期）と SSO | `vpn-ldap` から VPN 越し。IdP は**別サーバー** | SSO が通らない。SSO は社内 LAN / VPN からしか完了しない（ネットワークの性質で、不具合ではない） |
 | Cloudflare | 公開ドメインのトンネル（`app.ckk-tool.co.jp` ほか）と DNS（証明書の DNS-01） | `cloudflared` が外へ張るトンネル。受け口のポートは開けていない | 社外からは見えない。LAN からは `nginx-proxy` 経由で使える |
 | さくらのメールサーバー | 通知メールの送信（`no-reply@`）と、注文書メールの受信（`order-intake@`）。メールボックスの作成も | 送信は `mailrelay` → さくら（SMTP 認証）。受信は `intake-gateway` が IMAP で巡回。作成は admintools がコントロールパネルを操作 | 送信はリレーが再送する。受信は溜まるだけで、復旧後に取り込まれる |
-| 外部 AI プロバイダ | 注文書・納品書の読み取りと、AI 補助（キーワード候補）の**モデル** | `po-extract` から HTTPS。**SY0E で設定したときだけ**。既定はローカルの ollama | 設定していなければ無関係。設定していれば読み取りが失敗し、人が入力する |
+| 外部 AI プロバイダ | 注文書・納品書の読み取りと、AI 補助（キーワード候補）の**モデル** | `po-extract` から HTTPS。**XI11 で設定したときだけ**。既定はローカルの ollama | 設定していなければ無関係。設定していれば読み取りが失敗し、人が入力する |
 | プッシュ配信サービス | ブラウザへのプッシュ通知 | nextjs-web が Web Push（VAPID）で送る | アプリ内とメールの通知は届く |
 | 為替レート API | 通貨マスタの換算レート（100 円基準） | `fx-rates` が日次で取得 | 前回のレートのまま（分析用の換算なので業務は止まらない） |
 | King of Time | 勤怠データ（Metabase の労務ダッシュボード） | `kot-import` が取得 | ダッシュボードが古くなるだけ |
-| TKC FX4クラウド | 会計 | **直接は繋がない。** SY0J の仕訳 CSV を人が取り込む | — |
-| n8n ほか外部連携 | 業務データを使う外部の自動化 | `/api/v1`（読み取り API）と外向き Webhook（SY0I） | 外部側の処理が遅れるだけ。Webhook は再送される |
+| TKC FX4クラウド | 会計 | **直接は繋がない。** XC11 の仕訳 CSV を人が取り込む | — |
+| n8n ほか外部連携 | 業務データを使う外部の自動化 | `/api/v1`（読み取り API）と外向き Webhook（XA11） | 外部側の処理が遅れるだけ。Webhook は再送される |
 | GitHub | ソースコードと、デプロイの起点 | push / マージで Coolify が自動ビルド（SSH デプロイキー） | 新しい版が出ないだけ。動いている版はそのまま |
 
 ## 2. コンテナ
@@ -191,7 +191,7 @@ mb -> db "分析ビュー（読み取り専用）"
 | コンテナ | 役割 | 環境 |
 |---|---|---|
 | `nextjs-web` | 本体。全カテゴリの画面、Server Action（書き込み）、`/api/*`（PDF・SSE・取込・外部 API）、通知、定期処理（取込ポーラー・通知メール・締日オートラン・Webhook 配送）、マニュアル（`/manual`・`/admin-manual`）、取引先ポータル（`/portal`） | dev / main |
-| `nextjs-kiosk` | 共有端末。QR カード + PIN のログイン、工程実行・指示書スキャン・指示書一覧。**書き込みを自分で持つ**（本体の内部 API を呼ばない）。端末の在席を WebSocket で配る（本体の SY09 が見る）。管理ディスプレイ（`/display`）の配信もここ | dev / main |
+| `nextjs-kiosk` | 共有端末。QR カード + PIN のログイン、工程実行・指示書スキャン・指示書一覧。**書き込みを自分で持つ**（本体の内部 API を呼ばない）。端末の在席を WebSocket で配る（本体の KD11 が見る）。管理ディスプレイ（`/display`）の配信もここ | dev / main |
 | `po-extract` | 書類の読み取り（3 段: OCR → Vision → LLM）と、紙なしの AI 補助 `/generate`。内部専用 | dev / main |
 | `ckk-db` | PostgreSQL 17。業務データ・権限ビュー・監査ログ・書類番号の採番（トリガー）・全文検索（PGroonga）・DB 側の定期処理（pg_cron） | dev / main |
 | `seaweedfs` / `gotenberg` | ファイル本体（S3 API）/ PDF 生成（HTML → PDF） | dev / main |
@@ -267,15 +267,15 @@ adm -> adt
 
 | カテゴリ | アプリ（操作コード） | 主に使うコンテナ・外部 |
 |---|---|---|
-| 一般 | 未処理一覧 CM01・フォーム CM02・社内文書 CM03 | nextjs-web・ckk-db |
-| 販売 | 価格試算 SA01・価格表 SA02・見積書 SA03・注文請書 SA04・注文明細 SA05・設計依頼書 SA06 | + gotenberg（PDF）・po-extract / intake-gateway（注文書の取込） |
-| 購買 | 購買依頼 PU01・素材発注書 PU02・素材入荷 PU03・外注依頼 PU04 | + po-extract（見積書・納品書の読み取り） |
-| 生産 | 指示書 PD02・未処理指示書 PD05・設計図 PD06・作業場所一覧 PD09 | + nextjs-kiosk（工程実行）・seaweedfs（図面） |
-| 在庫 | 在庫管理 ST01・入出庫伝票 ST04・棚卸 ST05・手動入出庫 ST06 | nextjs-web・nextjs-kiosk |
-| 出荷 | 出荷書 SH01・納品書 SH02・未処理出荷書 SH03 | + gotenberg |
-| 請求 | 請求書 BL01・締日処理 BL02 | + gotenberg・TKC FX4クラウド（仕訳 CSV） |
-| マスタ | 取引先・製品・材種・素材・工程・検査表・承認設定・拠点・作業場所・保管場所・税区分・料金・再研磨品目・自社法人（MS01〜MS0I） | + fx-rates（通貨） |
-| ドキュメント | マニュアル DC01・管理マニュアル DC02 | + manual-videos（動画） |
-| システム | ユーザー・権限・アプリ・ファイル・操作履歴・QR カード・端末・注文書取込・ログイン履歴・AI プロバイダ・通知メール・特権アクセス・取引先ポータル・外部 API・会計連携（SY01〜SY0J） | + vpn-ldap（AD）・mailrelay・外部 AI・プッシュ配信 |
+| 一般 | 未処理一覧 GT11・フォーム GF11・社内文書 GD11 | nextjs-web・ckk-db |
+| 販売 | 価格試算 SP11・価格表 SP21・見積書 SQ11・注文請書 SO11・注文明細 SO21・設計依頼書 WD11 | + gotenberg（PDF）・po-extract / intake-gateway（注文書の取込） |
+| 購買 | 購買依頼 PR11・素材発注書 PO11・素材入荷 PO21・外注依頼 PS11 | + po-extract（見積書・納品書の読み取り） |
+| 生産 | 指示書 WO11・未処理指示書 WO21・設計図 WD21・作業場所一覧 WL11 | + nextjs-kiosk（工程実行）・seaweedfs（図面） |
+| 在庫 | 在庫管理 IS11・入出庫伝票 IM11・棚卸 IC11・手動入出庫 IM12 | nextjs-web・nextjs-kiosk |
+| 出荷 | 出荷書 DO11・納品書 DN11・未処理出荷書 DO21 | + gotenberg |
+| 請求 | 請求書 BI11・締日処理 BC11 | + gotenberg・TKC FX4クラウド（仕訳 CSV） |
+| マスタ | 取引先・製品・材種・素材・工程・検査表・承認設定・拠点・作業場所・保管場所・税区分・料金・再研磨品目・自社法人（MB11〜OC11） | + fx-rates（通貨） |
+| ドキュメント | マニュアル HM11・管理マニュアル HM21 | + manual-videos（動画） |
+| システム | ユーザー・権限・アプリ・ファイル・操作履歴・QR カード・端末・注文書取込・ログイン履歴・AI プロバイダ・通知メール・特権アクセス・取引先ポータル・外部 API・会計連携（ZU11〜XC11） | + vpn-ldap（AD）・mailrelay・外部 AI・プッシュ配信 |
 | 共有端末 | 工程実行・指示書スキャン・指示書一覧 | nextjs-kiosk・ckk-db |
 | 分析 | Metabase のダッシュボード・社内 AI チャット | Metabase・open-webui・kot-import |

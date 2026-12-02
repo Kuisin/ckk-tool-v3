@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LoginHistoryView — ログイン履歴（SY0D）の一覧。
+ * LoginHistoryView — ログイン履歴（ZL14）の一覧。
  *
  * 絞り込みは URL search params に持ち、**サーバー側**で効かせる
  * （認証イベントは 1 日で数千行になりうるので、全件を持ってきてクライアントで
@@ -82,7 +82,7 @@ export function LoginHistoryView({
   // これらはサーバー側の絞り込み（page.tsx が searchParams を読んで
   // listLoginAttempts に渡す）を動かすパラメータ — "server" モードで
   // router.replace しないと URL だけ変わって RSC が再取得されず、
-  // フィルタを変えても表示が動かない（SY07 と同じ穴が実際にここにもあった）。
+  // フィルタを変えても表示が動かない（ZL11 と同じ穴が実際にここにもあった）。
   const [days, setDays] = useUrlSelectState("days", "server");
   const [outcome, setOutcome] = useUrlSelectState("outcome", "server");
   const [app, setApp] = useUrlSelectState("app", "server");

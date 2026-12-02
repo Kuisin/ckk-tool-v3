@@ -8,7 +8,7 @@ import { orderLineKeyFromParam } from "@/lib/doc-param";
 import { listMemos } from "@/lib/document-memos";
 import { formatDocPageTitle } from "@/lib/page-title";
 import { getServerLocale } from "@/lib/user-preferences";
-import { fetchDesignRequestsForOrderLine } from "../../design-requests/data";
+import { fetchDesignRequestsForOrderLine } from "../../../production/design-requests/data";
 import { fetchOrderLine } from "../data";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +29,7 @@ export async function generateMetadata({
   };
 }
 
-/** 注文明細 詳細 (SA25). URL id = 法人コード付きの番号（CKK~ORD-2026-00001-01）。 */
+/** 注文明細 詳細 (SO23). URL id = 法人コード付きの番号（CKK~ORD-2026-00001-01）。 */
 export default async function ProductionOrderLinesDetailPage({
   params,
   searchParams,

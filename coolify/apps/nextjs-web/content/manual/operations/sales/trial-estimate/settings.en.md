@@ -3,7 +3,7 @@ title: "価格試算計算 (Price estimate engine) — Settings Manual"
 description: "The app where an administrator decides how the Price estimate app calculates unit prices."
 screenshots: [trial-pricing-hub-01, trial-pricing-criteria-01, trial-pricing-tool-types-01, trial-pricing-material-policy-01, trial-pricing-custom-inputs-01, trial-pricing-lookups-01]
 ---
-This is the app where an administrator decides **how unit prices are calculated** in the [価格試算](/manual/en/operations/sales/trial-estimate/user) (Price estimate) app. Its operation code is `SY02`.
+This is the app where an administrator decides **how unit prices are calculated** in the [価格試算](/manual/en/operations/sales/trial-estimate/user) (Price estimate) app. Its operation code is `CP11`.
 
 This screen changes the way prices are worked out, so **only staff who know your company's rules** should touch it.
 
@@ -33,7 +33,7 @@ This screen changes the way prices are worked out, so **only staff who know your
 
 ## How to open it
 
-Press **価格試算計算** in the システム (System) group on the home screen. Or type `SY02` into the search box at the top of the screen.
+Press **価格試算計算** in the システム (System) group on the home screen. Or type `CP11` into the search box at the top of the screen.
 
 ## Changing settings does not change past price estimates
 

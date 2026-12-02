@@ -143,7 +143,7 @@ export const ICON_MAP: Record<string, AppIcon> = {
   IconDeviceTv,
   IconFileImport,
   IconShieldLock,
-  // 一般カテゴリ: フォーム (CM02) / 社内文書 (CM03)
+  // 一般カテゴリ: フォーム (GF11) / 社内文書 (GD11)
   IconForms,
   IconFileDescription,
 };
@@ -158,8 +158,12 @@ export const CATEGORY_SECTION_ICONS: Record<AppCategory, AppIcon> = {
   出荷: IconTruck,
   請求: IconFileInvoice,
   マスタ: IconBuilding,
-  ドキュメント: IconBook2,
-  システム: IconAdjustments,
+  組織: IconBuildingBank,
+  業務設定: IconAdjustments,
+  連携: IconPlugConnected,
+  共有端末: IconDeviceTablet,
+  システム管理: IconShieldLock,
+  ヘルプ: IconBook2,
 };
 
 export function resolveAppIcon(name: string): AppIcon {

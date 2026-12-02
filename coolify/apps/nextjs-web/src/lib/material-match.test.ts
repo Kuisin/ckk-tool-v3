@@ -77,7 +77,7 @@ describe("matchMaterial — 名称", () => {
     expect(matchMaterial(null, "超硬丸棒 8.3x330", POOL).matched?.id).toBe("2");
   });
 
-  it("キーワードでも当たる（マスタ MS06 の別名・学習した表記）", () => {
+  it("キーワードでも当たる（マスタ MM11 の別名・学習した表記）", () => {
     expect(matchMaterial(null, "OHロッド", POOL).matched?.id).toBe("3");
   });
 

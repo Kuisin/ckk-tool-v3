@@ -3,7 +3,7 @@ title: "Inventory Management — User Manual"
 description: "See how much product, material, and work in progress you have and where it is. Recording a change of storage location is also done here."
 screenshots: [inventory-products-01, inventory-product-detail-01, inventory-materials-01, inventory-material-detail-01, inventory-wip-stock-01, inventory-wip-classify-01, inventory-wip-01, inventory-transfer-01, inventory-locations-01, inventory-transactions-01]
 ---
-This app shows **where and how much** product and material you have. Recording a change of storage location is also done here. The operation code is `ST01`.
+This app shows **where and how much** product and material you have. Recording a change of storage location is also done here. The operation code is `IS11`.
 
 > ⚠️ This app is currently available **only in the test environment**. The screens and the steps may change before it becomes available for real work.
 
@@ -27,9 +27,9 @@ The screen has 5 tabs.
 - **工程内** (In process) … the quantity currently in progress (not yet stock).
 - **ロケーション** (Location) … a view of "what is where", going site → storage location → shelf.
 
-> 💡 You cannot correct the stock quantity directly here. The quantity **moves automatically** along with everyday operations. The only manual operation on this screen is「**在庫移動**」(stock transfer — changing the storage location). To correct a discrepancy, recount with [Stock Take](/manual/en/operations/inventory/stock-takes/user) (ST05).
+> 💡 You cannot correct the stock quantity directly here. The quantity **moves automatically** along with everyday operations. The only manual operation on this screen is「**在庫移動**」(stock transfer — changing the storage location). To correct a discrepancy, recount with [Stock Take](/manual/en/operations/inventory/stock-takes/user) (IC11).
 
-> 💡 To see "what is where" as a list by location (site/shelf), use [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (ST02). To see "is there enough of this item" over time from the item's side, use [Stock Requirements](/manual/en/operations/inventory/stock-requirements/user) (ST03). These can look like they overlap with this app, but each looks at stock from a different direction.
+> 💡 To see "what is where" as a list by location (site/shelf), use [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (IS14). To see "is there enough of this item" over time from the item's side, use [Stock Requirements](/manual/en/operations/inventory/stock-requirements/user) (IS21). These can look like they overlap with this app, but each looks at stock from a different direction.
 
 ## Terms used on this page
 
@@ -47,10 +47,10 @@ The screen has 5 tabs.
 
 ## Where stock increases and decreases
 
-Stock does not move from this screen — it moves automatically along with everyday operations. Every movement is recorded as exactly one [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (ST04) slip.
+Stock does not move from this screen — it moves automatically along with everyday operations. Every movement is recorded as exactly one [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (IM11) slip.
 
 - **Product comes in** … when all the process steps on a [work order](/manual/en/operations/production/work-order/user) are complete, the good units go into stock with a lot number. Units sorted as "semi-finished" go into stock as **WIP**, split by processing state.
-- **Material comes in** … registering a receipt in [Material Receipt](/manual/en/operations/purchasing/material-receipt/user) (PU03) increases stock at the receiving site.
+- **Material comes in** … registering a receipt in [Material Receipt](/manual/en/operations/purchasing/material-receipt/user) (PO21) increases stock at the receiving site.
 - **It gets reserved** … running「**在庫照合**」(stock check) on an order line, or approving a "to manufacture" work order, reserves the quantity (product or material) needed for that order/work order.
 - **Material decreases** … when all the process steps on that work order are complete, the reserved material is deducted as used.
 - **WIP gets used** … for a work order started from WIP in stock, approving it reserves that WIP, and completing all its process steps deducts it.
@@ -126,7 +126,7 @@ Below are 2 tabs:
   - **利用可能 (Available)** … the quantity usable after that day passes (the running total of arrivals so far).
   - **参照 (Reference)** … the purchase order number it came from.
 
-  A day whose 「利用可能」turns **red (negative)** means there is a shortfall at that point — what has been reserved exceeds on-hand stock plus expected arrivals. Treat it as a signal to consider ordering. To look into "when will this material run short" in more depth, [Stock Requirements](/manual/en/operations/inventory/stock-requirements/user) (ST03) shows the same kind of table including past history.
+  A day whose 「利用可能」turns **red (negative)** means there is a shortfall at that point — what has been reserved exceeds on-hand stock plus expected arrivals. Treat it as a signal to consider ordering. To look into "when will this material run short" in more depth, [Stock Requirements](/manual/en/operations/inventory/stock-requirements/user) (IS21) shows the same kind of table including past history.
 - **取引履歴 (Transaction history)** … the record of stock movements (see "Transaction history" below).
 
 ## The WIP tab
@@ -171,7 +171,7 @@ A heading 「**未分類**」(unclassified) may appear at the top. These are sem
 
 ![Screen for classifying unclassified WIP](../../../assets/screenshots/inventory-wip-classify-01.png)
 
-> 💡 Classifying **does not change the quantity**. Two lines — the issue from the unclassified stock and the receipt into the classified stock — are recorded on one [inventory movement](/manual/en/operations/inventory/inventory-movements/user) (ST04). The storage location and lot stay the same.
+> 💡 Classifying **does not change the quantity**. Two lines — the issue from the unclassified stock and the receipt into the classified stock — are recorded on one [inventory movement](/manual/en/operations/inventory/inventory-movements/user) (IM11). The storage location and lot stay the same.
 
 > ⚠️ Reserved quantity cannot be classified. Only 「未分類」 rows can be classified; WIP that has been classified once cannot be moved to a different processing state.
 
@@ -190,7 +190,7 @@ A screen listing how much is currently in progress, by work order and by process
 
 ## Transaction history
 
-Both the product and the material detail screens have a "取引履歴" (transaction history) tab, listing the record of stock movements (date/time, type, quantity, movement number, reference, notes). Press the 「**伝票番号**」 (Movement no.) to open that movement's [inventory movement](/manual/en/operations/inventory/inventory-movements/user) (ST04). Old records without a slip show 「—」.
+Both the product and the material detail screens have a "取引履歴" (transaction history) tab, listing the record of stock movements (date/time, type, quantity, movement number, reference, notes). Press the 「**伝票番号**」 (Movement no.) to open that movement's [inventory movement](/manual/en/operations/inventory/inventory-movements/user) (IM11). Old records without a slip show 「—」.
 
 ![Transaction history tab](../../../assets/screenshots/inventory-transactions-01.png)
 
@@ -202,7 +202,7 @@ There are 5 「**種別**」(types):
 - **予約解除 (Release)** … when the hold was released.
 - **棚卸調整 (Adjustment)** … when a stock take corrected the quantity.
 
-A stock transfer leaves 2 rows: an "out" at the source and an "in" at the destination. Both rows go on the same single [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (ST04) slip. You cannot jump from this table to the slip, so look for it in the Stock Movement list.
+A stock transfer leaves 2 rows: an "out" at the source and an "in" at the destination. Both rows go on the same single [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (IM11) slip. You cannot jump from this table to the slip, so look for it in the Stock Movement list.
 
 ## Changing the storage location (stock transfer)
 
@@ -221,7 +221,7 @@ Use this operation to record it when you move goods to a different shelf or a di
 
 > ⚠️ Reserved quantity cannot be transferred. The maximum you can enter is the「利用可能」(available) quantity. Product quantity cannot be entered in fractions.
 
-This operation never happens automatically — like [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (ST06), it is one of the few operations a person chooses to do on the spot (stock transfer is a dedicated entry point that skips choosing a movement type).
+This operation never happens automatically — like [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (IM12), it is one of the few operations a person chooses to do on the spot (stock transfer is a dedicated entry point that skips choosing a movement type).
 
 ## The Location tab
 
@@ -269,7 +269,7 @@ A field for recording the reason for the transfer, etc. The transfer is recorded
 ## Frequently asked questions / troubleshooting
 
 **Q. I want to correct a stock quantity by hand.**
-A. The only thing this screen can do is "stock transfer" (changing the storage location). If the count is off, recount and adjust with [Stock Take](/manual/en/operations/inventory/stock-takes/user) (ST05).
+A. The only thing this screen can do is "stock transfer" (changing the storage location). If the count is off, recount and adjust with [Stock Take](/manual/en/operations/inventory/stock-takes/user) (IC11).
 
 **Q. "利用可能" (Available) shows 0 even though "在庫数" (on hand) has a value.**
 A. That portion is being held (reserved) for another order. Open the "予約" (Reservations) tab to see which order it is held for.
@@ -295,19 +295,19 @@ A. There is no ordered material purchase order for that material. If nothing has
 **Q. Nothing shows on the Location tab.**
 A. Either that site has no storage locations registered yet, or it has no stock. Ask an administrator to register storage locations.
 
-**Q. What is the difference between this app and [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (ST02)?**
+**Q. What is the difference between this app and [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (IS14)?**
 A. Both look at the same stock, just from different directions. This app splits the view by kind of thing (product / material / WIP / in process / location); Stock Overview shows "what is where" as a single flat list. Use Stock Overview when you want a quick count across locations.
 
 ## Other inventory apps
 
 This screen is for seeing "what is where right now". Recounting, moving stock by hand, and tracing what moved are separate apps.
 
-- [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (`ST02`) — a list viewed from the site / storage location / shelf side. Stock held by an outsourcer also shows here.
-- [Stock Requirements](/manual/en/operations/inventory/stock-requirements/user) (`ST03`) — a single item's "what's coming in, what's going out" laid out over time.
-- [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (`ST04`) — the record of every stock movement: when, what, and how many.
-- [Stocktaking](/manual/en/operations/inventory/stock-takes/user) (`ST05`) — recount and reconcile with the book quantity.
-- [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (`ST06`) — move stock in, out, or between locations by hand.
-- [Movement Type](/manual/en/operations/inventory/movement-types/user) (`ST09`) — manage the categories chosen in manual stock movement.
+- [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (`IS14`) — a list viewed from the site / storage location / shelf side. Stock held by an outsourcer also shows here.
+- [Stock Requirements](/manual/en/operations/inventory/stock-requirements/user) (`IS21`) — a single item's "what's coming in, what's going out" laid out over time.
+- [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (`IM11`) — the record of every stock movement: when, what, and how many.
+- [Stocktaking](/manual/en/operations/inventory/stock-takes/user) (`IC11`) — recount and reconcile with the book quantity.
+- [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (`IM12`) — move stock in, out, or between locations by hand.
+- [Movement Type](/manual/en/operations/inventory/movement-types/user) (`IM21`) — manage the categories chosen in manual stock movement.
 
 > 💡 **Every stock movement creates a [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) slip.** This screen's "Move" action is the same — every move leaves a record.
 

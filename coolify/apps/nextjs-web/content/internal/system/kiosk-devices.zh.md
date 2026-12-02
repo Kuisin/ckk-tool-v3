@@ -1,12 +1,12 @@
 ---
 title: "终端管理 — 操作手册"
-description: "操作代码 SY09。用于注册和管理据点现场的共享平板（kiosk 终端）：链接、启用、楼层平面图布置以及使用记录的查看。"
+description: "操作代码 KD11。用于注册和管理据点现场的共享平板（kiosk 终端）：链接、启用、楼层平面图布置以及使用记录的查看。"
 ---
-操作代码 **SY09**。用于注册和管理据点现场的共享平板（kiosk 终端）：链接、启用、楼层平面图布置以及使用记录的查看。
+操作代码 **KD11**。用于注册和管理据点现场的共享平板（kiosk 终端）：链接、启用、楼层平面图布置以及使用记录的查看。
 
 > 此应用目前仅在**开发环境（dev）**中开放。正式发布前，界面和操作步骤可能会有所调整。
 
-> 本应用的入口权限代码为 **`kiosk`**。列表、详情、名称等的编辑以及平面图图钉的放置只需 `kiosk`。以下操作属于特权操作，需要在[特权访问](/manual/zh/operations/system/privileged-access/user)（SY0G）中申请，只有在其他人批准的期间内才能执行（系统管理员可直接执行）。
+> 本应用的入口权限代码为 **`kiosk`**。列表、详情、名称等的编辑以及平面图图钉的放置只需 `kiosk`。以下操作属于特权操作，需要在[特权访问](/manual/zh/operations/system/privileged-access/user)（ZU21）中申请，只有在其他人批准的期间内才能执行（系统管理员可直接执行）。
 >
 > - **`kiosk_device`** … 创建档案、链接、启用、**重新启用**、解除链接、作废（以及管理显示屏的链接 / 启用，和解除链接 / 撤销 / 删除）。**停用无需批准**（属于减少访问的操作，直接放行 —— 以便立即停掉可疑终端；但仍需要 `kiosk_device` 的 UPDATE）。删除待链接的档案也无需批准（`kiosk` 的 DELETE）
 > - **`kiosk_secret`** … 显示退出 PIN、PIN 历史、终端保存的 PIN、终端设置代码；重新生成设置代码；重置终端密钥
@@ -55,7 +55,7 @@ flowchart TD
 
 ```mermaid
 sequenceDiagram
-  participant A as 管理员（SY09）
+  participant A as 管理员（KD11）
   participant S as 服务器
   participant T as 平板
   A->>S: 创建终端档案（待关联）

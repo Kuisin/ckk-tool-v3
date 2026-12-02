@@ -27,7 +27,7 @@ import {
   type ProbeResult,
   testAiProviderConnection,
   updateAiProviderSettings,
-} from "@/app/(dashboard)/settings/ai-provider/actions";
+} from "@/app/(dashboard)/integration/ai-provider/actions";
 import { GhostButton, SecondaryButton } from "@/components/ui/buttons";
 import { EditablePanel } from "@/components/ui/EditablePanel";
 import { FieldValue } from "@/components/ui/FieldValue";
@@ -467,7 +467,7 @@ function AiProviderView({ initial }: Props) {
 }
 
 /**
- * AI プロバイダ設定（SY0E）。既定は閲覧、編集は「編集」ボタンから
+ * AI プロバイダ設定（XI11）。既定は閲覧、編集は「編集」ボタンから
  * （design.md §10.10）。
  */
 export function AiProviderForm({ initial }: Props) {

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * SY0I の一覧 + 作成・有効化 / 無効化・トークンの発行と失効。
+ * XA11 の一覧 + 作成・有効化 / 無効化・トークンの発行と失効。
  *
  * 一覧が閲覧の形で、編集（説明・許可 IP 範囲・有効期限）と失効はそれぞれ
  * モーダルから始める。失効は取り消せないので赤い確認を挟む。
@@ -36,7 +36,7 @@ import {
   revokeApiTokenAction,
   setApiClientActiveAction,
   updateApiClientAction,
-} from "@/app/(dashboard)/settings/api-clients/actions";
+} from "@/app/(dashboard)/integration/api-clients/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { ConfirmModal } from "@/components/ui/modals";
 import type { ActionResult } from "@/lib/server-action";
@@ -275,7 +275,7 @@ export function ApiClientsTable({
               </Table.Td>
               <Table.Td>
                 {c.roles.length === 0 ? (
-                  // ロールが無い = 何も読めない。SY01 で付けるまでは身元だけ。
+                  // ロールが無い = 何も読めない。ZU11 で付けるまでは身元だけ。
                   <Tooltip label={tr("apiClients.noRolesHint")}>
                     <Badge color="orange" variant="light">
                       {tr("apiClients.noRoles")}

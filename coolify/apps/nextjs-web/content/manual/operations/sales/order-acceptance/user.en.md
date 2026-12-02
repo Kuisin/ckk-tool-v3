@@ -3,7 +3,7 @@ title: "Order Acceptance — User Manual"
 description: "An app that reads the order form sent by the customer, lets you check it, and takes you through to making the order lines."
 screenshots: [order-acceptance-list-01, order-acceptance-new-01, order-acceptance-detail-01, order-acceptance-detail-03, order-acceptance-detail-02, order-acceptance-deploy-01]
 ---
-The computer reads the order form sent by the customer (a PDF or a scanned image) by itself. You then check the contents, and go on to make the **注文明細 (order lines)**. The operation code is `SA04`.
+The computer reads the order form sent by the customer (a PDF or a scanned image) by itself. You then check the contents, and go on to make the **注文明細 (order lines)**. The operation code is `SO11`.
 
 > ⚠️ This app is still in trial release. The screens and the steps may change later.
 

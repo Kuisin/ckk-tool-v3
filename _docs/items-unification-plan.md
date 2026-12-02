@@ -7,7 +7,7 @@
 
 | | 状態 |
 |---|---|
-| 入出庫伝票（ST04）+ 棚卸（ST05） | 済（#888） |
+| 入出庫伝票（IM11）+ 棚卸（IC11） | 済（#888） |
 | 在庫を独立カテゴリ ST へ / `/inventory/*` へ移設 | #891 |
 | `app.items`（第 1 段 = 鏡を作る） | #892 |
 | 在庫の統合（第 2 段 A）+ 在庫アプリ 4 本 | #893 |
@@ -144,7 +144,7 @@ is_active / sort_order / notes
 列: 品目（種別バッジ）/ コード / 拠点 / 保管場所・棚 / ロット / 手持ち / 予約 /
 利用可能 / 単位 / 更新日。絞り込み: 拠点・保管場所・品目種別・コード検索。
 
-> **在庫管理（ST01）の 製品/素材 タブと中身が重なる。** 利用者の指示で別アプリに
+> **在庫管理（IS11）の 製品/素材 タブと中身が重なる。** 利用者の指示で別アプリに
 > する。重複を残す判断なので、どちらかを直すときは両方を見ること。
 
 ### D. 品目別 在庫推移・所要量（MD04 相当）
@@ -220,7 +220,7 @@ B から始めるのは小さいから。C を最後にするのは金額に直�
 |---|---|---|
 | ~~`resolveWorkOrderTarget` / `work-order-alloc-core` / `WorkflowBuilder` の製品ピッカー~~ | **済**（下記「指示書の製品ピッカー 3 点」） | — |
 | 価格表の自然キー `(customer_bp_id, product_id)` | 「価格表の識別は作成後不変」という約束がある | 鍵の差し替えとして独立に判断する。第 3 段のついでにやらない |
-| ~~突合（`lib/intake.ts` / `product-match.ts` / `material-match.ts`）~~ | **済**（下記「突合と CM02 の移行」） | — |
+| ~~突合（`lib/intake.ts` / `product-match.ts` / `material-match.ts`）~~ | **済**（下記「突合と GF11 の移行」） | — |
 | ~~帳票の `code` 欄（見積書・納品書）~~ | **済**（下記「帳票の `code` 欄」） | — |
 | ~~`/api/v1` の id~~ | **済**（下記「`/api/v1` の id」） | — |
 
@@ -242,7 +242,7 @@ state の名前を **`itemId`** に改めた（列名が同じままだと、次
   `OrderLineRef` / `InspectionTemplateOption`
 
 ★ **途中で live なバグが 1 件見つかった。** `listProductRoutes(productId)` は
-中で `itemIdForLegacyProduct` を通していたのに、製品マスタ (MS04) が第 3 段で
+中で `itemIdForLegacyProduct` を通していたのに、製品マスタ (MP11) が第 3 段で
 URL を items.id へ移したあと**品目 id をそのまま渡していた**。連番同士なので
 エラーにはならず、**別の製品の工程リストを引いていた**。引数を `itemId` に
 変えて変換を落とした（呼び出し側は全部 items.id を持っている）。
@@ -277,7 +277,7 @@ create / update / copy の 3 か所で `legacyProductIdForItem` を 1 回だけ�
 の `DESCRIPTION`）の両方に置いた。連携先が読むのは後者なので、片方だけに
 書かない。
 
-### 突合と CM02 の移行（済 — migration `20261101090000_items_stage3_matching_forms`）
+### 突合と GF11 の移行（済 — migration `20261101090000_items_stage3_matching_forms`）
 
 列ではなく**値として旧 id を貯めていた** 2 か所。どちらも FK が無いので、旧表を
 落としても DB は何も言わず、連番同士なので**黙って別のレコードを指す**。
@@ -294,7 +294,7 @@ create / update / copy の 3 か所で `legacyProductIdForItem` を 1 回だけ�
     `business_partners | products` のままで `materials` を弾き、
     `saveAliasLearnings` の try/catch が握り潰していた。CHECK もここで張り替え、
     `match-alias-target-guard.test.ts` が型と SQL の食い違いを見張る。
-- `app.form_responses.answers`（CM02 の `lookup` = product / material）…
+- `app.form_responses.answers`（GF11 の `lookup` = product / material）…
   `(form_id, version)` → `form_versions.schema` を辿って lookup 項目を特定し、
   トップレベルとサブテーブルの列の両方を書き換えた。**引けない値は `id` を空に
   する**（`label` は選んだ時点のスナップショットなので残す）。旧 id を置いたままに

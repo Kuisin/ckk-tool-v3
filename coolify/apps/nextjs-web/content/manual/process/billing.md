@@ -27,12 +27,12 @@ process-billing
 
 | 段階 | 何をするか | 担当 | 使うアプリ |
 |------|-----------|------|-----------|
-| 1. 締める | 指定日までに締日が来た顧客の出荷分をまとめ、請求書（下書き）を作る | 経理 | [締日処理](/manual/ja/operations/billing/billing-closing/user)（`BL02`） |
-| 2. 内容を確認する | 明細と金額を確認する | 経理 | [請求書](/manual/ja/operations/billing/invoice/user)（`BL01`） |
-| 3. 発行する | PDF を発行する（追加費用があれば先に承認） | 経理 | [請求書](/manual/ja/operations/billing/invoice/user)（`BL01`） |
-| 4. 送付する | 顧客へ送り、送付した記録を付ける | 経理 | [請求書](/manual/ja/operations/billing/invoice/user)（`BL01`） |
-| 5. 入金を記録する | 入金があったら支払済にする（入金の承認フローがあれば承認を経る） | 経理 | [請求書](/manual/ja/operations/billing/invoice/user)（`BL01`） |
-| 6. 会計へ渡す | 請求書ごとに会計ソフト向けの仕訳 CSV を書き出す | 経理 | [請求書](/manual/ja/operations/billing/invoice/user)（`BL01`） |
+| 1. 締める | 指定日までに締日が来た顧客の出荷分をまとめ、請求書（下書き）を作る | 経理 | [締日処理](/manual/ja/operations/billing/billing-closing/user)（`BC11`） |
+| 2. 内容を確認する | 明細と金額を確認する | 経理 | [請求書](/manual/ja/operations/billing/invoice/user)（`BI11`） |
+| 3. 発行する | PDF を発行する（追加費用があれば先に承認） | 経理 | [請求書](/manual/ja/operations/billing/invoice/user)（`BI11`） |
+| 4. 送付する | 顧客へ送り、送付した記録を付ける | 経理 | [請求書](/manual/ja/operations/billing/invoice/user)（`BI11`） |
+| 5. 入金を記録する | 入金があったら支払済にする（入金の承認フローがあれば承認を経る） | 経理 | [請求書](/manual/ja/operations/billing/invoice/user)（`BI11`） |
+| 6. 会計へ渡す | 請求書ごとに会計ソフト向けの仕訳 CSV を書き出す | 経理 | [請求書](/manual/ja/operations/billing/invoice/user)（`BI11`） |
 
 ## それぞれの段階でおきること
 
@@ -62,7 +62,7 @@ process-billing
 
 発行済みの請求書は、**請求書ごとに**会計ソフト（TKC FX4クラウド）向けの仕訳 CSV として書き出せる（列の並び・文字コード・既定の科目コードは[会計連携](/manual/ja/operations/system/accounting/user)で決める）（請求書の「…」→「会計連携CSV」。締日処理の画面からは書き出さない）。初めて書き出した時点で会計文書が転記されて中身が固定され、その請求書を作った締日処理は「処理済」から「**エクスポート済**」になる。2 回目以降のダウンロードは同じ CSV を返す。下書きの請求書は書き出せない。誤りを直すときは「反対仕訳を作成」（理由が必須）で打ち消してから、もう一度書き出す。
 
-売上高の科目は、ふつうは税区分（無ければ既定）の科目になる。**再研磨の売上を製品の売上と別の科目で計上したいとき**は、[会計連携](/manual/ja/operations/system/accounting/user)（`SY0J`）の「注文種別ごとの売上高 科目コード」に再研磨の科目を入れておく。1 枚の請求書に製品と再研磨が混ざっていると、売上の行が科目ごとに分かれて書き出される。
+売上高の科目は、ふつうは税区分（無ければ既定）の科目になる。**再研磨の売上を製品の売上と別の科目で計上したいとき**は、[会計連携](/manual/ja/operations/system/accounting/user)（`XC11`）の「注文種別ごとの売上高 科目コード」に再研磨の科目を入れておく。1 枚の請求書に製品と再研磨が混ざっていると、売上の行が科目ごとに分かれて書き出される。
 
 ![請求書の操作メニュー。会計連携CSVが赤枠で強調されている](../assets/screenshots/flow-invoice-csv-01.png)
 

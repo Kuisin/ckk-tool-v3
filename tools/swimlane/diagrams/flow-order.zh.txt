@@ -89,28 +89,28 @@ icon: #circle-x;
 /prop/
 
 <APP_SA04>
-label: SA04;
+label: SO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA05>
-label: SA05;
+label: SO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SY0C>
-label: SY0C;
+label: XO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_CM01>
-label: CM01;
+label: GT11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;

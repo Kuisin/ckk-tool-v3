@@ -236,9 +236,9 @@ export const numberingOtherDocs: Scenario = {
         const m = sequenceMatchesTable(s, "ACCOUNTING_DOC", "accounting_documents", "CKK");
         s.check("連番の行（ACCOUNTING_DOC × CKK）と会計文書の表が一致する", m.ok, m.actual);
 
-        // 会計連携（SY0J）はシステム権限の画面なので、管理者で開く。
-        await s.switchUser("admin", "/settings/accounting/documents");
-        await s.checkVisible("会計連携の文書履歴（SY0J）に並ぶ", expected, { wait: 8000 });
+        // 会計連携（XC11）はシステム権限の画面なので、管理者で開く。
+        await s.switchUser("admin", "/integration/accounting/documents");
+        await s.checkVisible("会計連携の文書履歴（XC11）に並ぶ", expected, { wait: 8000 });
       },
     },
     {

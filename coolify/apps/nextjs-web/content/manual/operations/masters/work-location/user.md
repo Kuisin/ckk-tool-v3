@@ -3,7 +3,7 @@ title: "作業場所 — 操作マニュアル"
 description: "「NC旋盤 1号機」のような、実際に作業する機械や区画を登録しておくアプリです。指示書の作業計画で選べるようになります。"
 screenshots: [master-work-location-01, master-work-location-models-01, master-work-location-model-new-01, master-work-location-group-new-01, master-work-location-add-01, master-work-location-types-01, master-work-location-qr-01, master-work-location-qr-print-01]
 ---
-「NC旋盤 1号機」のような、実際に **作業する機械や区画** を登録しておくアプリです。操作コードは `MS0D` です。
+「NC旋盤 1号機」のような、実際に **作業する機械や区画** を登録しておくアプリです。操作コードは `OL11` です。
 
 ここで登録した場所は、[指示書](/manual/ja/operations/production/work-order/user)の工程の作業計画で「どこで作業するか」として選べるようになります。
 

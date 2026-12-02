@@ -3,7 +3,7 @@ title: "Monthly Billing Close — User Manual"
 description: "Once a month, gather everything sent to each customer and prepare the basis for their invoice."
 screenshots: [billing-closing-list-01, billing-closing-run-01, billing-closing-detail-01, billing-closing-generate-01, billing-closing-processed-01]
 ---
-Once a month, this app gathers "everything sent that month" for each customer and prepares the basis for their [invoice](/manual/en/operations/billing/invoice/user). The operation code is `BL02`.
+Once a month, this app gathers "everything sent that month" for each customer and prepares the basis for their [invoice](/manual/en/operations/billing/invoice/user). The operation code is `BC11`.
 
 > ⚠️ This app is still being prepared. Screens and steps may change before it is fully released.
 

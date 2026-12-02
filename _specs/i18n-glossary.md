@@ -155,74 +155,74 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | code | ja | en | zh |
 |---|---|---|---|
 | — | ダッシュボード / ホーム | Dashboard / Home | 仪表板 / 首页 |
-| CM01 | 未処理一覧 | Pending list | 未处理列表 |
-| CM02 | フォーム | Forms | 表单 |
-| CM03 | 社内文書 | Internal documents | 内部文档 |
-| SA01 | 価格試算 | Price estimate | 价格试算 |
-| SA02 | 価格表 | Price list | 价格表 |
-| SA03 | 見積書 | Quote | 报价单 |
-| SA04 | 注文請書 | Order acceptance | 订单确认书 |
-| SA05 | 注文明細 | Order line | 订单明细 |
-| SA06 | 設計依頼書 | Design request | 设计委托单 |
-| PU01 | 購買依頼 | Purchase request | 采购申请 |
-| PU02 | 素材発注書 | Material purchase order | 材料采购单 |
-| PU03 | 素材入荷 | Material receipt | 材料到货 |
-| PU04 | 外注依頼 | Outsource order | 外协委托单 |
-| PD02 | 指示書 | Work order | 工单 |
-| ST01 | 在庫管理 | Inventory | 库存管理 |
-| ST02 | 在庫一覧 | Stock overview | 库存一览 |
-| ST03 | 在庫・所要量 | Stock requirements | 库存・所要量 |
-| PD05 | 未処理指示書 | Pending work orders | 未处理工单 |
-| PD06 | 設計図 | Drawing | 图纸 |
-| PD09 | 作業場所一覧 | Work location board | 作业场所一览 |
-| ST04 | 入出庫伝票 | Stock movement | 出入库单 |
+| GT11 | 未処理一覧 | Pending list | 未处理列表 |
+| GF11 | フォーム | Forms | 表单 |
+| GD11 | 社内文書 | Internal documents | 内部文档 |
+| SP11 | 価格試算 | Price estimate | 价格试算 |
+| SP21 | 価格表 | Price list | 价格表 |
+| SQ11 | 見積書 | Quote | 报价单 |
+| SO11 | 注文請書 | Order acceptance | 订单确认书 |
+| SO21 | 注文明細 | Order line | 订单明细 |
+| WD11 | 設計依頼書 | Design request | 设计委托单 |
+| PR11 | 購買依頼 | Purchase request | 采购申请 |
+| PO11 | 素材発注書 | Material purchase order | 材料采购单 |
+| PO21 | 素材入荷 | Material receipt | 材料到货 |
+| PS11 | 外注依頼 | Outsource order | 外协委托单 |
+| WO11 | 指示書 | Work order | 工单 |
+| IS11 | 在庫管理 | Inventory | 库存管理 |
+| IS14 | 在庫一覧 | Stock overview | 库存一览 |
+| IS21 | 在庫・所要量 | Stock requirements | 库存・所要量 |
+| WO21 | 未処理指示書 | Pending work orders | 未处理工单 |
+| WD21 | 設計図 | Drawing | 图纸 |
+| WL11 | 作業場所一覧 | Work location board | 作业场所一览 |
+| IM11 | 入出庫伝票 | Stock movement | 出入库单 |
 | 預け在庫 | Stock held by a partner | 寄存库存 |
 | 預け先 | Held by | 寄存方 |
-| ST05 | 棚卸 | Stocktaking | 盘点 |
-| ST06 | 手動入出庫 | Manual stock movement | 手动出入库 |
-| ST09 | 移動タイプ | Movement type | 移动类型 |
-| SH01 | 出荷書 | Delivery order | 出货单 |
-| SH02 | 納品書 | Delivery note | 送货单 |
-| SH03 | 未処理出荷書 | Pending shipments | 未处理出货 |
-| BL01 | 請求書 | Invoice | 请款单 |
-| BL02 | 締日処理 | Billing closing | 结算处理 |
-| MS01 | 取引先 | Business partners | 业务伙伴 |
-| MS04 | 製品 | Products | 产品 |
-| MS05 | 材種 | Material types | 材料类别 |
-| MS06 | 素材 | Materials | 材料 |
-| MS07 | 採番構成 | Code numbering | 编号构成 |
-| MS08 | 工程マスタ | Process steps | 工序主数据 |
-| MS09 | 検査表テンプレート | Inspection templates | 检查表模板 |
-| MS0A | 不良種類 | Defect types | 不良类别 |
-| MS0B | 承認設定 | Approval settings | 审批设置 |
-| MS0C | 拠点 | Sites | 据点 |
-| MS0D | 作業場所 | Work locations | 作业场所 |
-| MS0E | 保管場所 | Storage locations | 存放位置 |
-| MS0F | 税区分 | Tax categories | 税种 |
-| MS0G | 料金マスタ | Charge items | 费用项目 |
-| MS0H | 再研磨品目 | Regrind items | 再研磨服务 |
-| MS0I | 自社法人 | Own companies | 本公司法人 |
-| DC01 | マニュアル | Manual | 操作手册 |
-| DC02 | 管理マニュアル | Admin manual | 管理手册 |
-| SY01 | ユーザー管理 | Users | 用户管理 |
-| SY02 | 価格試算計算 | Price estimate engine | 价格试算计算 |
-| SY03 | 製品項目 | Product items | 产品项目 |
-| SY04 | 製品種別 | Product types | 产品类别 |
-| SY05 | アプリ管理 | Apps | 应用管理 |
-| SY06 | ファイル管理 | Files | 文件管理 |
-| SY07 | 操作履歴 | Activity log | 操作历史 |
-| SY08 | QRカード管理 | QR cards | 二维码卡管理 |
-| SY09 | 端末管理 | Devices | 终端管理 |
-| SY0A | 共有端末設定 | Shared device settings | 共用终端设置 |
-| SY0B | リンク管理 | Links | 链接管理 |
-| SY0C | 注文書取込 | Order intake | 订单导入 |
-| SY0D | ログイン履歴 | Login history | 登录历史 |
-| SY0E | AI プロバイダ | AI provider | AI 服务商 |
-| SY0F | 通知メール | Notification email | 通知邮件 |
-| SY0G | 特権アクセス | Privileged access | 特权访问 |
-| SY0H | 取引先ポータル | Partner portal | 客户门户 |
-| SY0I | 外部 API | External API | 外部 API |
-| SY0J | 会計連携 | Accounting export | 会计对接 |
+| IC11 | 棚卸 | Stocktaking | 盘点 |
+| IM12 | 手動入出庫 | Manual stock movement | 手动出入库 |
+| IM21 | 移動タイプ | Movement type | 移动类型 |
+| DO11 | 出荷書 | Delivery order | 出货单 |
+| DN11 | 納品書 | Delivery note | 送货单 |
+| DO21 | 未処理出荷書 | Pending shipments | 未处理出货 |
+| BI11 | 請求書 | Invoice | 请款单 |
+| BC11 | 締日処理 | Billing closing | 结算处理 |
+| MB11 | 取引先 | Business partners | 业务伙伴 |
+| MP11 | 製品 | Products | 产品 |
+| MM21 | 材種 | Material types | 材料类别 |
+| MM11 | 素材 | Materials | 材料 |
+| MM31 | 採番構成 | Code numbering | 编号构成 |
+| MR11 | 工程マスタ | Process steps | 工序主数据 |
+| MQ11 | 検査表テンプレート | Inspection templates | 检查表模板 |
+| MQ21 | 不良種類 | Defect types | 不良类别 |
+| CA11 | 承認設定 | Approval settings | 审批设置 |
+| OS11 | 拠点 | Sites | 据点 |
+| OL11 | 作業場所 | Work locations | 作业场所 |
+| OL21 | 保管場所 | Storage locations | 存放位置 |
+| CT11 | 税区分 | Tax categories | 税种 |
+| MC11 | 料金マスタ | Charge items | 费用项目 |
+| MP21 | 再研磨品目 | Regrind items | 再研磨服务 |
+| OC11 | 自社法人 | Own companies | 本公司法人 |
+| HM11 | マニュアル | Manual | 操作手册 |
+| HM21 | 管理マニュアル | Admin manual | 管理手册 |
+| ZU11 | ユーザー管理 | Users | 用户管理 |
+| CP11 | 価格試算計算 | Price estimate engine | 价格试算计算 |
+| MP31 | 製品項目 | Product items | 产品项目 |
+| MP34 | 製品種別 | Product types | 产品类别 |
+| ZA11 | アプリ管理 | Apps | 应用管理 |
+| ZF11 | ファイル管理 | Files | 文件管理 |
+| ZL11 | 操作履歴 | Activity log | 操作历史 |
+| KC11 | QRカード管理 | QR cards | 二维码卡管理 |
+| KD11 | 端末管理 | Devices | 终端管理 |
+| KD14 | 共有端末設定 | Shared device settings | 共用终端设置 |
+| ZK11 | リンク管理 | Links | 链接管理 |
+| XO11 | 注文書取込 | Order intake | 订单导入 |
+| ZL14 | ログイン履歴 | Login history | 登录历史 |
+| XI11 | AI プロバイダ | AI provider | AI 服务商 |
+| CN11 | 通知メール | Notification email | 通知邮件 |
+| ZU21 | 特権アクセス | Privileged access | 特权访问 |
+| XP11 | 取引先ポータル | Partner portal | 客户门户 |
+| XA11 | 外部 API | External API | 外部 API |
+| XC11 | 会計連携 | Accounting export | 会计对接 |
 
 ### 3.3 書類・番号
 
@@ -273,7 +273,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 請求先 | Bill-to | 请款对象 |
 | 納品先・出荷先 | Ship-to | 送货对象 |
 | 担当者（取引先側） | Contact | 联系人 |
-| 取引先ポータル | Partner portal | 客户门户 | 社外の人が自社宛の書類を見る面（SY0H / `/portal`） |
+| 取引先ポータル | Partner portal | 客户门户 | 社外の人が自社宛の書類を見る面（XP11 / `/portal`） |
 | ポータルアカウント | Portal account | 门户账号 | app.portal_accounts。**社員（app.users）とは別の主体** |
 | 確認コード | Verification code | 验证码 | メール OTP。「認証コード」と混ぜない |
 | バックアップコード | Backup code | 备用码 | メールが受け取れないときの使い捨てコード |
@@ -288,7 +288,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 発行元（書類の） | Issuer | 开具方 |
 | 発行会社（作成フォームの欄 / 一覧・詳細の法人コードのバッジ） | Issuing company | 开具公司 |
 | 取込口（注文書の入口 — 取込フォルダ・メール・外部連携） | Intake channel | 导入渠道 |
-| 取込口の自社法人（注文書取込 SY0C の設定） | Own company of the intake channel | 导入渠道的本公司法人 |
+| 取込口の自社法人（注文書取込 XO11 の設定） | Own company of the intake channel | 导入渠道的本公司法人 |
 | 法人コード（自社法人を見分ける短い文字。書類の URL に入る） | Company code | 法人编号 |
 | 適格請求書発行事業者登録番号 | Invoice registration number | 合格请款单发行事业者登记号 |
 | 社印 | Company seal | 公司印章 |
@@ -328,7 +328,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 本 / 個 / セット | pcs / pcs / set | 支 / 个 / 套 |
 | 仕様 | Specification | 规格 |
 | 図面 / 設計書 | Drawing / Design document | 图纸 / 设计文件 |
-| 設計図（= 図面。PD06 のアプリ名） | Drawing | 图纸 |
+| 設計図（= 図面。WD21 のアプリ名） | Drawing | 图纸 |
 | 版 / 最新版 | Version / Latest version | 版本 / 最新版本 |
 | 2D 原図 / 3D 原図 / プレビュー用 / 参考資料 | 2D drawing / 3D model / Preview / Reference | 2D 图纸 / 3D 模型 / 预览 / 参考资料 | 設計図の版に載せるファイルの役割（旧「図面データ」は 2D 原図） |
 | 設計図の版 | Drawing version | 图纸版本 | 承認の対象・監査の表名 |
@@ -346,13 +346,13 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 加工プログラム | Machining program | 加工程序 |
 | プログラム番号 | Program number | 程序编号 |
 | 機械（= 作業場所。機種を 0..1 持つ） | Machine | 机器 |
-| 機種（同じ型の機械をまとめる名前。加工プログラムの対象） | Machine model | 机型 | 作業場所マスタ（MS0D）の「機種」タブ |
+| 機種（同じ型の機械をまとめる名前。加工プログラムの対象） | Machine model | 机型 | 作業場所マスタ（OL11）の「機種」タブ |
 | この機種用（工程実行画面の印） | For this machine model | 本机型用 | 計画・実績の機械と同じ機種のプログラム |
 | 機種を問わない | Any machine model | 不限机型 | 機種が空のプログラム |
 | プログラムの版 / 新しい版を作る | Version / Create new version | 版本 / 创建新版本 | 加工プログラムの版（v1, v2 …）。図面の版とは別 |
 | 使用済み / 未使用（加工プログラムの版） | Used / Not used | 已使用 / 未使用 | 工程の開始で記録された版が使用済み |
 | 廃止（加工プログラム） | Retired / Retire | 已废止 / 废止 | 新しい工程に出さない。版と記録は残る |
-| 加工プログラムの変更（承認の対象） | Machining program change | 加工程序变更 | 承認設定（MS0B）の書類種別 |
+| 加工プログラムの変更（承認の対象） | Machining program change | 加工程序变更 | 承認設定（CA11）の書類種別 |
 | キーワード | Keywords | 关键词 |
 | 他社製品 | External product | 他社产品 | 他社が作った工具。再研磨専用の品目（製造・本番の明細では使えない） |
 | メーカー名（他社製品） | Maker | 制造商 | 自由記入。BP にはしない |
@@ -433,10 +433,10 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 工程順 / 工程フロー | Step order / Workflow | 工序顺序 / 工序流程 | |
 | 工程リスト | Step list | 工序清单 | 製品工程ルート（product_process_routes）の画面語 |
 | 工程納期 | Step due date | 工序交期 | 工程ごとの締切（work_order_steps.due_date）。指示書の「予定納期」とは別 |
-| 持ち越し | Carried over | 顺延 | 前日以前の計画で、まだ終わっていない工程（作業場所一覧 PD09） |
-| 作業中（作業場所一覧の印 — その場所で実績を記録した進行中の工程） | In progress here | 作业中 | 作業場所一覧 PD09。工程の状態「進行中」とは別の印 |
-| 作業場所なし（作業場所一覧の枠） | No work location | 无作业场所 | 作業計画に作業場所が入っていない工程をまとめる枠（PD09） |
-| 使える指示書種別 | Work order types | 可用的工单类别 | 工程マスタ (MS08) の設定 — この工程を載せてよい指示書種別。開始工程（製品出し（在庫）/ 製品受入（再研磨））だけは固定で選べない |
+| 持ち越し | Carried over | 顺延 | 前日以前の計画で、まだ終わっていない工程（作業場所一覧 WL11） |
+| 作業中（作業場所一覧の印 — その場所で実績を記録した進行中の工程） | In progress here | 作业中 | 作業場所一覧 WL11。工程の状態「進行中」とは別の印 |
+| 作業場所なし（作業場所一覧の枠） | No work location | 无作业场所 | 作業計画に作業場所が入っていない工程をまとめる枠（WL11） |
+| 使える指示書種別 | Work order types | 可用的工单类别 | 工程マスタ (MR11) の設定 — この工程を載せてよい指示書種別。開始工程（製品出し（在庫）/ 製品受入（再研磨））だけは固定で選べない |
 | 準備工程 / 製造工程 | Preparation step / Manufacturing step | 准备工序 / 制造工序 | 工程リストの 2 種別（§7）。準備 = 〇〇出し・受渡し + 材料準備 |
 | 準備工程リスト / 製造工程リスト | Preparation step list / Manufacturing step list | 准备工序清单 / 制造工序清单 | 前者は共通、後者は 製品 × 受注元 |
 | 予定納期 | Planned delivery | 预定交期 | 指示書の工程ワークフロー見出し。割当明細の納期のうち最も早いもの |
@@ -529,7 +529,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 在庫移動 | Stock transfer | 库存调拨 |
 | 保管場所 / 棚 | Storage location / Shelf | 存放位置 / 货架 |
 | 未手配 / 手配済 | Not planned / Planned | 未安排 / 已安排 |
-| 手動（入出庫伝票の事由 — ST06 手動入出庫で作った伝票） | Manual | 手动 |
+| 手動（入出庫伝票の事由 — IM12 手動入出庫で作った伝票） | Manual | 手动 |
 | 外注支給（入出庫伝票の事由 — 外注へ出して預け在庫が増える） | Issued to subcontractor | 外协发出 |
 | 外注戻り（入出庫伝票の事由 — 外注から戻って預け在庫が減る） | Returned from subcontractor | 外协返回 |
 | 返品（入出庫伝票の事由 — 出荷後に顧客から戻る） | Sales return | 销售退货 |
@@ -586,7 +586,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 承認者 / 承認記録 | Approver / Approval record | 审批人 / 审批记录 | |
 | 理由 | Reason | 理由 | |
 | 独自値 | Custom value | 自定义值 | 前の書類から引き継いでいない値（価格試算に無い基準単価・価格表どおりでない単価など） |
-| 独自値の追加承認 | Custom value approval | 自定义值追加审批 | MS0B のタブ。独自値があるときだけ通常のフローの後ろに足す段 |
+| 独自値の追加承認 | Custom value approval | 自定义值追加审批 | CA11 のタブ。独自値があるときだけ通常のフローの後ろに足す段 |
 | 手続き状況 | Progress | 办理状态 | ProcedurePanel の見出し |
 | 前の書類から / 次の書類へ | From / To | 来源单据 / 后续单据 | |
 
@@ -753,9 +753,9 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 配色 | Color scheme | 配色 | 表示設定（本人のみ・Web だけ）。印刷用の画面と PDF は常にライト |
 | ライト / ダーク | Light / Dark | 浅色 / 深色 | 配色の選択肢 |
 | 端末の設定に合わせる（配色） | Use system setting | 跟随系统设置 | OS の prefers-color-scheme に従う（DB の値は `auto`） |
-| まとめて送る | Digest | 合并发送 | 通知メール（SY0F） |
-| 送る間隔 / 猶予（分） | Send interval / Grace period (min) | 发送间隔 / 宽限（分钟） | 通知メール（SY0F） |
-| 1通の件数 / 最大件数 | Items per email / Max items | 每封件数 / 最多件数 | 通知メール（SY0F） |
+| まとめて送る | Digest | 合并发送 | 通知メール（CN11） |
+| 送る間隔 / 猶予（分） | Send interval / Grace period (min) | 发送间隔 / 宽限（分钟） | 通知メール（CN11） |
+| 1通の件数 / 最大件数 | Items per email / Max items | 每封件数 / 最多件数 | 通知メール（CN11） |
 | 元に戻す | Reset to default | 恢复默认 | |
 | 動画 | Video | 视频 | マニュアルに載せる業務の通し操作の録画（ManualVideo） |
 | 手順（動画の区切り） | Steps | 步骤 | 動画の章 = 通し操作の 1 手順。字幕と同じ文。「チャプター」とは言わない |
@@ -789,7 +789,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 
 書式そのものは `INTL_LOCALES` と表示設定が決める（§2.9）。ここは語だけ。
 
-### 3.20 価格試算・加工の専門語（SA01 / SY02）
+### 3.20 価格試算・加工の専門語（SP11 / CP11）
 
 | ja | en | zh |
 |---|---|---|
@@ -818,7 +818,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 仕上げ / 粗 | Finish / Rough | 精加工 / 粗加工 |
 | 検査成績書 | Inspection certificate | 检查成绩书 |
 
-### 3.21 外部 API（SY0I）
+### 3.21 外部 API（XA11）
 
 | ja | en | zh |
 |---|---|---|
@@ -833,7 +833,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 未使用 | Never used | 未使用 |
 | このトークンは二度と表示されません | This token will not be shown again | 此令牌不会再次显示 |
 
-### 3.22 外向き Webhook（SY0I）
+### 3.22 外向き Webhook（XA11）
 
 | ja | en | zh |
 |---|---|---|
@@ -856,7 +856,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | # | 決定 | 効く先 |
 |---|---|---|
 | 1 | 「注文請書」「注文明細」は**この語のまま**使う（改称しない） | UI・マニュアル・仕様。`_specs/design.md` §17.1 の「未確認」注記は削除済み |
-| 2 | 「試算」→ **「価格試算」**（SY02 は「価格試算計算」） | `app-list.ts` / 画面ラベル / マニュアル。`estimates` テーブル・`EST-` は変えない |
+| 2 | 「試算」→ **「価格試算」**（CP11 は「価格試算計算」） | `app-list.ts` / 画面ラベル / マニュアル。`estimates` テーブル・`EST-` は変えない |
 | 3 | 拠点の en は **Site**（zh は据点）。Plant / 工厂 は使わない | 全画面。`plants` テーブル名は変えない |
 | 4 | 請求書の zh は **请款单**（发票 は税務証憑なので使わない） | 帳票・画面 |
 | 5 | 材種の zh は **材料类别** | 画面 |
@@ -867,18 +867,18 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | 10 | **見積書・納品書・請求書は受取先の言語で出す**（未設定なら既定言語 ja）。閲覧者の設定では変わらない | PDF テンプレート / 取引先マスタに言語設定が要る |
 | 11 | **DB の多言語データは可変キー JSON + モーダル編集**（§2.10）。言語ごとの入力欄を並べない。**実装済み**（2026-08-30）— `components/ui/shells.tsx` の `LocalizedTextInput`（ja 欄 + 「多言語」ボタン → `LOCALES` を見て組み立てるモーダル）。適用済み: 製品 / 素材 / 材種 / 工程マスタ / 検査表テンプレート / 不良種類 / 承認グループ / 拠点（住所も） / 取引先（住所も）。未適用（従来どおり言語ごとの入力欄）: 作業場所・保管場所・承認フロー（ステップ名・条件ルール名）・地域・キオスク端末名 — 各々 `@mantine/form` を使わない独自の簡易編集 UI のため後日対応 | 全マスタ画面 / `_specs/tables.md` の `{ ja, en }` 規約 |
 | 12 | マスタ名称など**ハードコードでない語は本書の対象外** | §1 |
-| 13 | 「キオスク」は **共有端末 / Shared device / 共用终端**（en は §2.2 の sentence case により `device` は小文字） | SY0A・画面文言（`nextjs-kiosk` のパス名は変えない） |
-| 14 | **設計図（PD06）と設計依頼書（SA06）は別のもの**。設計図＝図面そのものの台帳、設計依頼書＝「作ってほしい」という起票。en はどちらの ja 語（図面 / 設計図）も **Drawing** で、Blueprint は使わない（同じ物に英語が 2 語できるため） | `app-list.ts` / 権限ラベル / マニュアル |
+| 13 | 「キオスク」は **共有端末 / Shared device / 共用终端**（en は §2.2 の sentence case により `device` は小文字） | KD14・画面文言（`nextjs-kiosk` のパス名は変えない） |
+| 14 | **設計図（WD21）と設計依頼書（WD11）は別のもの**。設計図＝図面そのものの台帳、設計依頼書＝「作ってほしい」という起票。en はどちらの ja 語（図面 / 設計図）も **Drawing** で、Blueprint は使わない（同じ物に英語が 2 語できるため） | `app-list.ts` / 権限ラベル / マニュアル |
 | 15 | **決定 2（試算 → 価格試算）が効くのは「もの」を指す名詞だけ。** 動詞や複合語の中まで機械的に置き換えない — 2026-08-30 の一括置換が実際に `複製して再価格試算`・`単価を価格試算する` を作った（`再試算`・`試算する` の中の 2 文字まで置換された）。動詞側は素直な日本語にする: **複製して作り直す**（メニュー / 名前の接尾は `（作り直し）`）、**単価を算出する**（スイムレーン図）。en / zh は壊れていないので触らない（`Duplicate and re-estimate` / `复制并重新试算` のまま） | `messages/ja.json` / マニュアル 3 言語 / `tools/swimlane/diagrams/` |
-| 16 | **CM01 は「未処理一覧 / Pending list / 未处理列表」**（旧「承認・予定」）。並ぶのは承認だけではない — 作業予定・未回答のフォーム・文書のコメント・特権アクセスの決裁待ちも同じ画面に出るので、「自分がまだ処理していないもの」という 1 語にした。`未処理` は PD05 未処理指示書 / SH03 未処理出荷書 と同じ語（en `Pending` / zh `未处理`）| `app-list.ts` / `operation-codes.ts` / `messages/*.json` / マニュアル 3 言語 |
-| 17 | **税区分はマスタ（MS0F 税区分 / Tax categories / 税种）に一本化**し、製品と顧客の双方がそれを参照する。**顧客の課税区分が優先**で、顧客が未設定（null）のときだけ製品の区分が効く — その状態を画面では「**製品に従う / Follow the product / 按产品**」と呼ぶ。enum `TAX_TYPE` は `tax_categories.code` の値としてだけ残す（訳語 課税 / 非課税 / 軽減税率 は §3.4 のまま変えない）。率は DB 行で適用開始日を持ち、**引くときの基準日は注文日** | `app-list.ts` / 製品・取引先マスタ / 請求書・見積書の税表示 |
+| 16 | **GT11 は「未処理一覧 / Pending list / 未处理列表」**（旧「承認・予定」）。並ぶのは承認だけではない — 作業予定・未回答のフォーム・文書のコメント・特権アクセスの決裁待ちも同じ画面に出るので、「自分がまだ処理していないもの」という 1 語にした。`未処理` は WO21 未処理指示書 / DO21 未処理出荷書 と同じ語（en `Pending` / zh `未处理`）| `app-list.ts` / `operation-codes.ts` / `messages/*.json` / マニュアル 3 言語 |
+| 17 | **税区分はマスタ（CT11 税区分 / Tax categories / 税种）に一本化**し、製品と顧客の双方がそれを参照する。**顧客の課税区分が優先**で、顧客が未設定（null）のときだけ製品の区分が効く — その状態を画面では「**製品に従う / Follow the product / 按产品**」と呼ぶ。enum `TAX_TYPE` は `tax_categories.code` の値としてだけ残す（訳語 課税 / 非課税 / 軽減税率 は §3.4 のまま変えない）。率は DB 行で適用開始日を持ち、**引くときの基準日は注文日** | `app-list.ts` / 製品・取引先マスタ / 請求書・見積書の税表示 |
 
 | 18 | **入出庫伝票 = Stock movement / 出入库单**、**棚卸 = Stocktaking / 盘点**。既にある 在庫移動（Stock transfer / 库存调拨）と 棚卸調整（Adjustment / 盘点调整）とは**別の語**として扱う — 前者は「保管場所・拠点の間で動かす操作」、入出庫伝票は「在庫が動いた出来事の記録そのもの」で、en で Stock transfer を使い回すと 2 つが同じものに見える | `app-list.ts` / PD07・PD08 の画面 / `enum.INVENTORY_MOVEMENT_CAUSE_LABEL` |
-| 20 | **製品と素材は 1 つのマスタ（品目 / Item / 品目）に統合した**（`app.items`、2026-09-20）。画面の語としては **製品・素材も残る** — MS04 製品 / MS06 素材 は「品目のうち製品だけ / 素材だけ」を編集する入口で、利用者にとっては従来どおりの 2 つのマスタに見える。**品目**を使うのは両方が混ざる場所だけ（在庫・入出庫伝票・棚卸・手動入出庫・照合エラー）。zh は **品目** をそのまま使う（物料 は当てない — 素材だけを指すと読めてしまうため） | `app-list.ts` / 在庫まわりの全画面 / `inventoryNote.*` |
-| 19 | **会計ソフトは TKC FX4クラウド**（旧 弥生会計 Next）。ただし**画面には製品名を出さない** — ボタンも履歴も列も「会計連携CSV / Accounting CSV / 会计对接 CSV」「会計連携日時」で統一し、製品名は仕様書とマニュアル本文にだけ書く。理由は 2 つ: 会計ソフトが替わるたびに 3 言語の文言と DB 列名を直す作業が再発すること、および zh に「FX4クラウド」の定訳が無く、弥生のときは「弥生会计」という造語を当てていたこと。仕訳の勘定科目は**マスタの列**（`tax_categories` / `bp_customer_attrs`）から引き、空なら `system_settings` の `accounting.*` の既定に落ちる。列レイアウトと文字コードは SY0J で可変 | `app-list.ts` / `messages/*.json` / `lib/accounting-export-core.ts` / MS0F・MS01 / マニュアル 3 言語 |
-| 21 | **再研磨の値段は「再研磨品目」（MS0H / Regrind items / 再研磨服务）が持つ** — 研ぎ直しという**役務**そのものを 1 つの品目にして、そこに値段を付ける。注文明細は品目を 2 つ指し、売り物は再研磨品目、**研ぎ直す工具 / Tool to regrind / 要研磨的刀具**は別の欄。工具（他社製品を含む製品）は**売り物にならない**ので値段も価格表も持たない。ただし**再研磨品目の価格表は任意で「対象工具」を持てる**（顧客 × 役務 × 工具。解決は 工具一致 → 工具なし → 標準価格）— 値段の持ち主はあくまで役務で、工具は条件にすぎない。zh を「再研磨品目」にしないのは、この行が表すのは品物ではなく役務だから |
-| 22 | **製品の仕様（材種・直径・全長・製品種別と製品項目）は設計図の版が持つ**（`app.design_versions`、2026-09-25）。製品マスタ（MS04）では直せず、確定した版の値を読むだけ。版の状態は書類と同じ **下書き / 承認依頼中 / 確定 / 差し戻し**（新語を作らない）で、承認は承認設定（MS0B）の「**設計図の版 / Drawing version / 图纸版本**」に段を組んだときだけ通る。ファイルの役割「図面データ」は **2D 原図 / 2D drawing / 2D 图纸** に改め、**3D 原図 / 3D model / 3D 模型** を足した。図面の表題欄の記載は **図面情報 / Title block / 图纸标题栏** — 材種（マスタの値）と図面の「材質」（書かれた文字）は別の語として扱う | `messages/*.json` の `production.designVersion.*` / `enum.DESIGN_FILE_ROLE_LABEL` / 設計図・製品のマニュアル 3 言語 |
-| 23 | **書類の発行元は「自社法人」（MS0I / Own companies / 本公司法人）が持つ**（2026-11-26）。CKK と TSP のように同じグループの別法人が書類を出すため。**拠点が 1 つの法人に属し、書類の法人は拠点から決まる** — 書類ごとに法人を選ばせない。拠点の分からない書類は**既定の法人 / Default company / 默认法人**。zh を「自社」の字面（自社法人）にせず 本公司法人 にしているのは、自社 は中国語で通じないため。発行元 = Issuer / 开具方 | `lib/own-company-core.ts` / 見積書・納品書・請求書の PDF |
+| 20 | **製品と素材は 1 つのマスタ（品目 / Item / 品目）に統合した**（`app.items`、2026-09-20）。画面の語としては **製品・素材も残る** — MP11 製品 / MM11 素材 は「品目のうち製品だけ / 素材だけ」を編集する入口で、利用者にとっては従来どおりの 2 つのマスタに見える。**品目**を使うのは両方が混ざる場所だけ（在庫・入出庫伝票・棚卸・手動入出庫・照合エラー）。zh は **品目** をそのまま使う（物料 は当てない — 素材だけを指すと読めてしまうため） | `app-list.ts` / 在庫まわりの全画面 / `inventoryNote.*` |
+| 19 | **会計ソフトは TKC FX4クラウド**（旧 弥生会計 Next）。ただし**画面には製品名を出さない** — ボタンも履歴も列も「会計連携CSV / Accounting CSV / 会计对接 CSV」「会計連携日時」で統一し、製品名は仕様書とマニュアル本文にだけ書く。理由は 2 つ: 会計ソフトが替わるたびに 3 言語の文言と DB 列名を直す作業が再発すること、および zh に「FX4クラウド」の定訳が無く、弥生のときは「弥生会计」という造語を当てていたこと。仕訳の勘定科目は**マスタの列**（`tax_categories` / `bp_customer_attrs`）から引き、空なら `system_settings` の `accounting.*` の既定に落ちる。列レイアウトと文字コードは XC11 で可変 | `app-list.ts` / `messages/*.json` / `lib/accounting-export-core.ts` / CT11・MB11 / マニュアル 3 言語 |
+| 21 | **再研磨の値段は「再研磨品目」（MP21 / Regrind items / 再研磨服务）が持つ** — 研ぎ直しという**役務**そのものを 1 つの品目にして、そこに値段を付ける。注文明細は品目を 2 つ指し、売り物は再研磨品目、**研ぎ直す工具 / Tool to regrind / 要研磨的刀具**は別の欄。工具（他社製品を含む製品）は**売り物にならない**ので値段も価格表も持たない。ただし**再研磨品目の価格表は任意で「対象工具」を持てる**（顧客 × 役務 × 工具。解決は 工具一致 → 工具なし → 標準価格）— 値段の持ち主はあくまで役務で、工具は条件にすぎない。zh を「再研磨品目」にしないのは、この行が表すのは品物ではなく役務だから |
+| 22 | **製品の仕様（材種・直径・全長・製品種別と製品項目）は設計図の版が持つ**（`app.design_versions`、2026-09-25）。製品マスタ（MP11）では直せず、確定した版の値を読むだけ。版の状態は書類と同じ **下書き / 承認依頼中 / 確定 / 差し戻し**（新語を作らない）で、承認は承認設定（CA11）の「**設計図の版 / Drawing version / 图纸版本**」に段を組んだときだけ通る。ファイルの役割「図面データ」は **2D 原図 / 2D drawing / 2D 图纸** に改め、**3D 原図 / 3D model / 3D 模型** を足した。図面の表題欄の記載は **図面情報 / Title block / 图纸标题栏** — 材種（マスタの値）と図面の「材質」（書かれた文字）は別の語として扱う | `messages/*.json` の `production.designVersion.*` / `enum.DESIGN_FILE_ROLE_LABEL` / 設計図・製品のマニュアル 3 言語 |
+| 23 | **書類の発行元は「自社法人」（OC11 / Own companies / 本公司法人）が持つ**（2026-11-26）。CKK と TSP のように同じグループの別法人が書類を出すため。**拠点が 1 つの法人に属し、書類の法人は拠点から決まる** — 書類ごとに法人を選ばせない。拠点の分からない書類は**既定の法人 / Default company / 默认法人**。zh を「自社」の字面（自社法人）にせず 本公司法人 にしているのは、自社 は中国語で通じないため。発行元 = Issuer / 开具方 | `lib/own-company-core.ts` / 見積書・納品書・請求書の PDF |
 | 24 | **拠点を持たない書類（見積書・価格試算・価格表）は作成フォームの「発行会社 / Issuing company / 开具公司」で法人を決める**（2026-11-25、決定 23 の補足）。拠点から法人が決まらない書類だけの欄で、初期値は作成者の所属拠点の法人が 1 つならそれ、そうでなければ既定の法人。**所属拠点が 2 つ以上の法人にまたがる人にだけ出す**。作成後は変えられない。「発行元 / Issuer」は帳票に刷る側の語、「発行会社」は入力欄の語 — 同じ自社法人を指すが場面で使い分ける | `components/ui/IssuingCompanySelect.tsx` / `lib/doc-company-core.ts` |
 
 
@@ -894,5 +894,5 @@ zh は `取消` / `已取消` で字面が近い。§3.16 は暫定で**書類�
 1. **ja の統一を先に入れる**（決定 2・6・7・8・9・13）— 多言語化と混ぜると差分が読めない。`StatusBadge.tsx` / `enum-labels.ts` / `app-list.ts` の 3 ファイルでほぼ済む。
 2. 1 箇所で効くものからカタログ化 — `StatusBadge.tsx` / `enum-labels.ts` / `app-list.ts` / `audit.ts`。
 3. 画面はカテゴリ単位で移す（販売 → 購買 → 生産 …）。未移行の画面は日本語直書きのまま動く。
-4. ~~決定 11 の実装~~ — 済（`LocalizedTextInput` + 13 マスタ: 9 マスタ + 作業場所・保管場所・承認フロー（既定フロー / 条件付きルール / CM02 フォームの個別フロー）・地域・キオスク端末名）。残るのは `work_location.types`（`system_settings` の JSON リストで DB の `Json` 列ではないため同じ部品に載せられない）だけ。`_specs/tables.md` の `{ ja, en }` 規約説明を可変キーに触れるよう更新することも未着手。
-5. ~~決定 10 の実装~~ — 済（見積書・納品書・請求書の PDF、`business_partners.document_locale` + `lib/pdf-labels.ts`）。残るのは `lib/enum-labels.ts` の ja 専用ドロップダウン（税区分・単位・国など）— 123 箇所の呼び出し元を書き換える規模の作業で、他画面同様「触ったときに直す」の対象として意図的に先送り。ログイン履歴（SY0D）の Web/共有端末 フィルタは next-intl 化 済（`loginHistory` 名前空間）。
+4. ~~決定 11 の実装~~ — 済（`LocalizedTextInput` + 13 マスタ: 9 マスタ + 作業場所・保管場所・承認フロー（既定フロー / 条件付きルール / GF11 フォームの個別フロー）・地域・キオスク端末名）。残るのは `work_location.types`（`system_settings` の JSON リストで DB の `Json` 列ではないため同じ部品に載せられない）だけ。`_specs/tables.md` の `{ ja, en }` 規約説明を可変キーに触れるよう更新することも未着手。
+5. ~~決定 10 の実装~~ — 済（見積書・納品書・請求書の PDF、`business_partners.document_locale` + `lib/pdf-labels.ts`）。残るのは `lib/enum-labels.ts` の ja 専用ドロップダウン（税区分・単位・国など）— 123 箇所の呼び出し元を書き換える規模の作業で、他画面同様「触ったときに直す」の対象として意図的に先送り。ログイン履歴（ZL14）の Web/共有端末 フィルタは next-intl 化 済（`loginHistory` 名前空間）。

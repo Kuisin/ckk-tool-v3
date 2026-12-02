@@ -9,7 +9,7 @@ import { fetchDesignFileItem, fetchDesignVersionsForItem } from "../data";
 export const dynamic = "force-dynamic";
 
 /**
- * 設計図 詳細 (PD26) — 1 製品の全系列（受注元ごと）の版。
+ * 設計図 詳細 (WD23) — 1 製品の全系列（受注元ごと）の版。
  *
  * URL id は製品の **品目 id（items.id）**。系列は (製品 × 受注元) だが、
  * 受注元ごとに URL を割ると「この製品の図面」を見るのに何回も行き来する

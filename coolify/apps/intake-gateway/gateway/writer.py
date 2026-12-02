@@ -11,7 +11,7 @@ nextjs-web の `saveToIntakeFolder`（lib/intake-folder.ts）と同じことを 
 
 2. 名前が一意であること
    形は TS 側の systematicFileName に合わせて
-   `{yyyyMMdd-HHmmss}_{rand6}_{元名}` にする（SY0C の一覧で見た目が揃う）。
+   `{yyyyMMdd-HHmmss}_{rand6}_{元名}` にする（XO11 の一覧で見た目が揃う）。
    書式が将来ずれても実害は無い — ポーラーが見るのは拡張子と `ORD-` の有無だけ。
 
 3. 「採番済みの続き」に見える名前を作らないこと

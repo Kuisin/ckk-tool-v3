@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * KioskDevicesTable — 端末管理（SY09, /settings/kiosk-devices）の一覧。
+ * KioskDevicesTable — 端末管理（KD11, /kiosk/devices）の一覧。
  *
  * プロファイル先行の登録フロー:
  *   1. 管理者がここで端末プロファイルを作成（PENDING = オープン/リンク待ち）。
@@ -44,7 +44,7 @@ import {
   revokeDevice,
   unlinkDevice,
   updateDevice,
-} from "@/app/(dashboard)/settings/kiosk-devices/actions";
+} from "@/app/(dashboard)/kiosk/devices/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { OwnershipBadge } from "@/components/settings/security/ownership";
 import { CreateButton, SecondaryButton } from "@/components/ui/buttons";
@@ -650,7 +650,7 @@ export function KioskDevicesTable({
       action={
         <Group gap="xs" wrap="nowrap">
           <SecondaryButton
-            href="/settings/kiosk-devices/map"
+            href="/kiosk/devices/map"
             leftSection={<IconMap2 size={14} />}
             style={{ flexShrink: 0 }}
           >
@@ -711,7 +711,7 @@ export function KioskDevicesTable({
         emptyIcon={<IconDeviceTablet size={28} />}
         emptyMessage={tr("settings.kiosk.thereAreNoSharedDevices")}
         getRowId={(r) => r.id}
-        onRowClick={(r) => router.push(`/settings/kiosk-devices/${r.id}`)}
+        onRowClick={(r) => router.push(`/kiosk/devices/${r.id}`)}
         renderCard={(r) => {
           const online = resolveOnline(r, presence, live);
           const userName = resolveCurrentUserName(r, presence, live);

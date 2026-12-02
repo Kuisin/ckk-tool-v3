@@ -3,7 +3,7 @@ title: "Partner Portal — Operation Manual"
 description: "Settings for managing the entrance through which business partners view the documents addressed to them. You issue accounts and decide the sharing scope."
 screenshots: [portal-list-01, portal-detail-01, portal-share-01]
 ---
-Manage the entrance through which a business partner's contact person can **view the documents addressed to their own company by themselves**. The operation code is `SY0H`.
+Manage the entrance through which a business partner's contact person can **view the documents addressed to their own company by themselves**. The operation code is `XP11`.
 
 > ⚠️ For now this app is available **in the test environment only**. Screens and steps may change before it becomes available in production.
 
@@ -52,7 +52,7 @@ Press the contact person's name to open their detail screen. There you can check
 
 The business partner, contact name and email address are all required. When the account is created, one sharing scope for the chosen business partner is added automatically.
 
-> ⚠️ **Creating the account alone shows nothing.** The person can log in only after you press 「有効にする」 (Enable). **Enabling requires approval through [Privileged access](/manual/en/operations/system/privileged-access/user) (SY0G).**
+> ⚠️ **Creating the account alone shows nothing.** The person can log in only after you press 「有効にする」 (Enable). **Enabling requires approval through [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21).**
 
 As a diagram, this is what it takes before the other party can see documents. **Both** enabling and a sharing scope are needed.
 
@@ -110,7 +110,7 @@ The 「**ポータル共有**」 (Portal sharing) tab appears only when all thre
 - The document is in a state that may be shown outside the company — a quote is 「**発行済**」 (Issued) (not expired), an order acceptance is 「**承認済**」 (Approved), 「**確定**」 (Confirmed) or 「**アーカイブ**」 (Archived), a delivery note is 「**発行済**」 (Issued) or 「**納品済**」 (Delivered), and an invoice is 「**発行済**」 (Issued), 「**送付済**」 (Sent) or 「**支払済**」 (Paid). It does not appear for drafts and the like.
 
 1. On the document's detail screen, open the 「**ポータル共有**」 (Portal sharing) tab.
-2. Choose 「**本人確認あり（推奨）**」 (With identity check (recommended)) or 「**リンクのみ**」 (Link-only). 「リンクのみ」 can be chosen only while you have privileged-access (SY0G) approval.
+2. Choose 「**本人確認あり（推奨）**」 (With identity check (recommended)) or 「**リンクのみ**」 (Link-only). 「リンクのみ」 can be chosen only while you have privileged-access (ZU21) approval.
 3. For a verified link, enter the 「**送信先メールアドレス**」 (Recipient email address). The verification code goes only to this address.
 4. Enter the 「**有効期間（日）**」 (Valid period (days)).
 5. Press 「**リンクを発行**」 (Issue a link).
@@ -124,7 +124,7 @@ Issued links are listed under 「**発行済みのリンク**」 (Issued links) 
 
 You can 「**失効**」 (Revoke) a link from any of these places:
 
-- 「**書類リンク**」 (Document links) below the SY0H list (every link appears here, including those not tied to an account)
+- 「**書類リンク**」 (Document links) below the XP11 list (every link appears here, including those not tied to an account)
 - 「**発行済みのリンク**」 (Issued links) on the 「**ポータル共有**」 (Portal sharing) tab of the document's detail screen
 - 「**発行済みのリンク**」 (Issued links) on a portal account's detail screen (only links tied to that person)
 
@@ -171,7 +171,7 @@ Viewing only needs *View*. Where a screen offers adding, changing or deleting, e
 
 ### Operations that need approval
 
-Holding the permission is not enough for the operations below. You **request them in Privileged Access (SY0G) and may act only for the window someone else approves**.
+Holding the permission is not enough for the operations below. You **request them in Privileged Access (ZU21) and may act only for the window someone else approves**.
 
 | Operation | Permission | What it unlocks |
 | --- | --- | --- |

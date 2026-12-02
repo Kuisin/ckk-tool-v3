@@ -800,7 +800,7 @@ export async function approveInspectionRecord(
   // 検査承認 — 工程実行と同じ work_order:UPDATE を RBAC の門番として使う
   // （承認アクション（APPROVE）は使わない — こちらの検査承認は工程実行の
   //   一部として扱う）。実ゲートは検査表テンプレートの承認グループ
-  //   （承認設定 MS0B の approval_groups）— 設定されていれば、そのグループの
+  //   （承認設定 CA11 の approval_groups）— 設定されていれば、そのグループの
   //   実効メンバー（本人 or 期間内の代理）だけが承認できる。未設定の
   //   テンプレートは従来どおり誰でも承認できる。
   const denied = await deniedStepPermission("UPDATE", workOrderNumber);

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * InspectionTemplateImagePanel — 検査表テンプレートの参考画像 (MS29).
+ * InspectionTemplateImagePanel — 検査表テンプレートの参考画像 (MQ13).
  *
  * 測定位置の図解・現物写真など、テンプレート 1 件につき 1 枚。設定すると
  * 空欄シート・記入済みシートの PDF にも印刷される

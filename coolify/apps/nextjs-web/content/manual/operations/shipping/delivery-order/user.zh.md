@@ -3,7 +3,7 @@ title: "出货单 — 操作手册"
 description: "把做好的产品发给客户时，用来记录发了什么、发了多少的单据。"
 screenshots: [delivery-order-list-01, delivery-order-new-01, delivery-order-detail-01, delivery-order-menu-01, delivery-order-confirm-01, delivery-order-delivery-notes-01, delivery-order-charges-01]
 ---
-把做好的产品发给客户时，用来记录 **发了什么、发了多少** 的 **出货单**（出荷書）。操作代码是 `SH01`。
+把做好的产品发给客户时，用来记录 **发了什么、发了多少** 的 **出货单**（出荷書）。操作代码是 `DO11`。
 
 > ⚠️ 本应用还在准备中。正式启用之前，界面和步骤可能会有变化。
 
@@ -215,7 +215,7 @@ flowchart TD
 画面上有 3 项内容。
 
 - 不足的**品目・批次・不足数量**一览
-- 每行的「**在庫を見る**」（查看库存）… 在另一个标签页打开[库存・所要量](/manual/zh/operations/inventory/stock-requirements/user)（ST03），可以确认该品目之后是否有入库预定。
+- 每行的「**在庫を見る**」（查看库存）… 在另一个标签页打开[库存・所要量](/manual/zh/operations/inventory/stock-requirements/user)（IS21），可以确认该品目之后是否有入库预定。
 - 「**このまま出荷する**」（照样出货）和「**キャンセル**」（取消）
 
 点「キャンセル」（取消）则**什么都不会发生**（出货单仍是已确定状态）。

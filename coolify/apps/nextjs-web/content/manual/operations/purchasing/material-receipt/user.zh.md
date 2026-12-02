@@ -3,7 +3,7 @@ title: "材料到货 — 操作手册"
 description: "用来记录材料已经送到的应用。登记之后，该据点的库存会相应增加。"
 screenshots: [material-receipt-list-01, material-receipt-new-01, material-receipt-detail-01, material-receipt-detail-02]
 ---
-这是用来记录材料已经送到的 **素材入荷**（材料到货）应用。操作码是 `PU03`。
+这是用来记录材料已经送到的 **素材入荷**（材料到货）应用。操作码是 `PO21`。
 
 > ⚠️ 本应用仍在准备中，正式环境上可能还看不到。找不到时请咨询公司内的负责人。
 

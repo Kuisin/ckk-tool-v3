@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DeliveryNoteTable — 納品書 一覧 (SH02, design.md §8.1 / §14).
+ * DeliveryNoteTable — 納品書 一覧 (DN11, design.md §8.1 / §14).
  *
  * Columns: 納品番号 / 出荷書番号 / 納品先 / 方法 / 状態 / 納品日。
  * フィルタ: 検索（番号・納品先）+ 方法 + 状態。行クリック → 詳細。

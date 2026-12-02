@@ -34,7 +34,7 @@ export async function generateMetadata({
   };
 }
 
-/** 注文請書 詳細 (SA24). URL id = 法人コード付きの番号（CKK~ORD-2026-00001）。 */
+/** 注文請書 詳細 (SO13). URL id = 法人コード付きの番号（CKK~ORD-2026-00001）。 */
 export default async function OrderLineAcceptancesDetailPage({
   params,
   searchParams,

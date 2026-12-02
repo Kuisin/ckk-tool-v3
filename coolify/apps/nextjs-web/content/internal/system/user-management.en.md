@@ -1,12 +1,12 @@
 ---
 title: "User Management — User Manual"
-description: "Operation code SY01. Lists every user registered in the system, shows each user's role assignments, effective permissions and assigned sites, and lets you change roles and assigned sites."
+description: "Operation code ZU11. Lists every user registered in the system, shows each user's role assignments, effective permissions and assigned sites, and lets you change roles and assigned sites."
 ---
-Operation code **SY01**. Lists every user registered in the system, shows each user's role assignments, effective permissions and assigned sites, and lets you change **role assignments** and **assigned sites**.
+Operation code **ZU11**. Lists every user registered in the system, shows each user's role assignments, effective permissions and assigned sites, and lets you change **role assignments** and **assigned sites**.
 
 > The entry (viewing) permission is **`user_admin`** (READ), not `system:READ`. Users cannot be created or deleted here, and names and e-mail addresses cannot be edited (they come in through AD sync).
 >
-> Changing **role assignments** and **assigned sites**, and **suspending / restoring** a user, are privileged operations that need the permission code **`user_admin`** (UPDATE). They go through a "change request" (method B): only system administrators (`system:ADMIN`) pass straight through and apply the change directly. Everyone else writes a reason and submits a request, and **another person's approval applies the change** ([Privileged access](/manual/en/operations/system/privileged-access/user), SY0G). Either way it is recorded in the audit log.
+> Changing **role assignments** and **assigned sites**, and **suspending / restoring** a user, are privileged operations that need the permission code **`user_admin`** (UPDATE). They go through a "change request" (method B): only system administrators (`system:ADMIN`) pass straight through and apply the change directly. Everyone else writes a reason and submits a request, and **another person's approval applies the change** ([Privileged access](/manual/en/operations/system/privileged-access/user), ZU21). Either way it is recorded in the audit log.
 
 How a change gets applied, as a diagram:
 
@@ -15,7 +15,7 @@ flowchart TD
   e["Edit role assignments /<br/>assigned sites /<br/>suspend / restore"] --> q{"System administrator<br/>(system:ADMIN)?"}
   q -->|"Yes"| a["Applied directly"]
   q -->|"No"| r["Write a reason and submit<br/>(change request)"]
-  r --> d["Another person approves (SY0G)"]
+  r --> d["Another person approves (ZU21)"]
   d --> a2["The approval applies the change"]
   a --> l["Recorded in the audit log"]
   a2 --> l
@@ -32,7 +32,7 @@ flowchart TD
 
 ## Opening it
 
-- Home (System) → **ユーザー管理 (User Management)**, or type `SY01` in the search box.
+- Home (System) → **ユーザー管理 (User Management)**, or type `ZU11` in the search box.
 
 ## List and search
 
@@ -60,7 +60,7 @@ The detail page has the following blocks (top to bottom).
 - **登録端末（Web）** (Registered devices, web) — `user_devices` (the device ledger upserted on successful logins). Label, login count, last seen, ownership badge (signature, UA and last IP are dropped by `toEmbeddedUserDeviceRow`). It is a hint for "is this their usual device", not device identification.
 - **利用停止** (Suspend) — temporary (a scheduled release time is required) or indefinite. Administrators may leave the reason empty; everyone else must give one and it becomes a change request. It runs after a confirmation modal. **You cannot suspend yourself or the last administrator** (`canSuspend` — `lib/user-suspension-core.ts`).
 
-> **Login history and registered devices are loaded only for viewers holding `personal_data:READ`** (the same gate as SY0D's entry; `system:ADMIN` passes as usual). Other viewers get no rows — a notice and a link to SY0D are shown instead. IP, device signature and UA are never shown here, even with the permission; they are visible only in SY0D's detail drawer (privileged operation `personal_data.login_history_detail`). Rendering does not start an elevation clock (`useElevation` is not called).
+> **Login history and registered devices are loaded only for viewers holding `personal_data:READ`** (the same gate as ZL14's entry; `system:ADMIN` passes as usual). Other viewers get no rows — a notice and a link to ZL14 are shown instead. IP, device signature and UA are never shown here, even with the permission; they are visible only in ZL14's detail drawer (privileged operation `personal_data.login_history_detail`). Rendering does not start an elevation clock (`useElevation` is not called).
 
 ### Initial administrator (`admin`)
 
@@ -84,7 +84,7 @@ Only when you open the detail of the local initial administrator `admin` (create
 - **I want to add or edit a user** — not possible on this screen. User records are managed by synchronization with the company directory (AD). Ask a system administrator.
 - **I want to change roles** — "Role assignments" → "編集" (Edit) on the detail page. It needs `user_admin` (UPDATE); anyone other than a system administrator writes a reason and submits a request, and the change is applied on approval. **You cannot change your own roles** (it would defeat the point of having a different person request and approve).
 - **admin cannot be removed from the last administrator** — by design. A database with no administrator cannot be recovered from this screen either (changing roles needs `user_admin`, and `user_admin` is not given to any business role), leaving psql as the only way. Create another administrator first.
-- **I saved the roles but the permissions did not change** — changes by anyone other than a system administrator are not applied until they are approved. Check SY0G for a pending request.
+- **I saved the roles but the permissions did not change** — changes by anyone other than a system administrator are not applied until they are approved. Check ZU21 for a pending request.
 - **Permissions look wrong** — check "Effective permissions" on the detail page. The grant rows from every role are **folded to one row per permission code** (`groupPermissionsByCode`; when several roles grant the same code, the widest scope is shown). Actual access is the union of all grant rows (`decide()`). For the row-by-row breakdown, read the `app.user_permission_summary` / `user_permissions` views. If someone has a "site" / "region"-scoped permission but sees no data, also check that their "Assigned sites" is not empty.
 - **I want to change someone else's language or date display** — not possible from this screen. Language, date/time format and time zone are personal settings that **only the user themselves** can change, from **Display Settings** in the avatar menu (web) or the kiosk launcher (tablet). The language setting is shared between the web app and the kiosk.
 - To see who changed what and when, use the [Activity Log](/admin-manual/en/system/activity-log).

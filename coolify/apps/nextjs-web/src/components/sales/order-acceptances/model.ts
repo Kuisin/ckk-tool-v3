@@ -1,5 +1,5 @@
 /**
- * model.ts — 注文請書 intake (SA04) の client-safe view model と表示定数。
+ * model.ts — 注文請書 intake (SO11) の client-safe view model と表示定数。
  *
  * ライフサイクル: IMPORT（取込・抽出中/失敗）→ DRAFT（抽出済・編集可）→
  * REQUESTED（承認依頼）→ APPROVED → COMPLETED（確定済）→ ARCHIVED。
@@ -137,7 +137,7 @@ export interface OrderAcceptanceItemView {
   /** 担当拠点（この明細を処理する拠点。任意。id は Select 向けに文字列化）。 */
   assignedPlantId: string | null;
   assignedPlantName: string | null;
-  /** 出荷作業場所（作業場所マスタ MS0D。任意。id は Select 向けに文字列化）。 */
+  /** 出荷作業場所（作業場所マスタ OL11。任意。id は Select 向けに文字列化）。 */
   shippingWorkLocationId: string | null;
   shippingWorkLocationName: string | null;
 }

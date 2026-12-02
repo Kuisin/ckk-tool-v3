@@ -131,7 +131,7 @@ export interface PriceListEntry {
   toolName: string | null;
   /**
    * 品目の標準価格（定価）。**この画面では読むだけ** — 持ち主は品目マスタ
-   * （再研磨品目 MS0H）で、直すのはあちら。ここに出すのは「当たる価格表が
+   * （再研磨品目 MP21）で、直すのはあちら。ここに出すのは「当たる価格表が
    * 無いときいくらで売れるのか」が、価格表の画面から見えないと分からない
    * ため。標準価格を読む品目は今のところ再研磨だけなので、製品は null。
    */
@@ -139,7 +139,7 @@ export interface PriceListEntry {
   currency: string;
   isActive: boolean;
   /**
-   * 独自値の追加承認の状態（承認設定 MS0B）。PENDING / REJECTED の間は価格の
+   * 独自値の追加承認の状態（承認設定 CA11）。PENDING / REJECTED の間は価格の
    * 解決に使われない（lib/custom-value-approval-core.ts priceEntryUsable）。
    */
   approvalStatus?: PriceListApprovalStatus;

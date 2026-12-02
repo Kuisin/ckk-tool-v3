@@ -3,7 +3,7 @@ title: "Delivery Note — User Manual"
 description: "Review the delivery note that is created automatically when a delivery order is confirmed, turn it into a PDF, and print it."
 screenshots: [delivery-note-list-01, delivery-note-detail-noprice-01, delivery-note-detail-01, delivery-note-pdf-01]
 ---
-This app is for reviewing the **delivery note** (納品書) that goes together with the products you ship (it is created automatically when a delivery order is confirmed, and is **already issued** at that moment). The operation code is `SH02`.
+This app is for reviewing the **delivery note** (納品書) that goes together with the products you ship (it is created automatically when a delivery order is confirmed, and is **already issued** at that moment). The operation code is `DN11`.
 
 > ⚠️ This app is still being prepared. Screens and steps may change before it is fully released.
 

@@ -2,7 +2,7 @@
 title: "Order Document Intake — Operation Manual"
 description: "An app for dropping received order-document PDFs/scans into the intake folder in bulk and checking what is waiting, failed, or processed."
 ---
-An app for dropping received **order documents (PDFs / scanned images)** into the intake folder in bulk. The operation code is `SY0C`.
+An app for dropping received **order documents (PDFs / scanned images)** into the intake folder in bulk. The operation code is `XO11`.
 
 > This app works in **both the test environment (dev) and production (main)** — the production intake folder was set up on 2026-08-30.
 >
@@ -28,7 +28,7 @@ You need **system administration permission** to open this app. If you cannot op
 
 ## How to open it
 
-Press **注文書取込** (Order Document Intake) inside 「システム」 (System) on the home screen. Or type `SY0C` into the search box at the top of the screen.
+Press **注文書取込** (Order Document Intake) inside 「システム」 (System) on the home screen. Or type `XO11` into the search box at the top of the screen.
 
 ## How to read the screen
 

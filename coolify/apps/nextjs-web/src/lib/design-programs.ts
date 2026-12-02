@@ -2,12 +2,12 @@
  * design-programs.ts — 加工プログラム（設計図の版ごと）の読み書き。server-only.
  *
  * - 図面の版 (design_versions) に N 本。1 本が N 工程（工程マスタ）を受け持ち、
- *   0..N 機種（machine_models — 作業場所 MS0D の中のマスタ）を対象にする。
+ *   0..N 機種（machine_models — 作業場所 OL11 の中のマスタ）を対象にする。
  * - DB の 1 行 = プログラムの 1 版（program_key で同一性、revision で版番号）。
  * - **工程を開始したときに出ていた版を記録する**（work_order_step_programs —
  *   recordStepProgramsTx）。記録のある版は使用済みで、その場では書き換えない。
  * - 変更はすべて申請（design_program_changes）を通す。規則は
- *   lib/design-program-changes-core.ts、承認は承認設定（MS0B）の
+ *   lib/design-program-changes-core.ts、承認は承認設定（CA11）の
  *   「加工プログラムの変更」— 段が無ければ申請と同時に当たる。
  * - 図面の版の確定とは独立（確定後も足し・直しができる）。
  * - 工程実行画面が「この工程で使うプログラム」を引く口もここ

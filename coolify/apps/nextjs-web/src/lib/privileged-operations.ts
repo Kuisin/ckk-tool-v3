@@ -79,7 +79,7 @@ export interface PrivilegedOperation {
  *                  承認を待たせるほうが危ない）
  */
 export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
-  // ── kiosk_secret（SY09 端末管理の「秘密」側）─────────────────────────────
+  // ── kiosk_secret（KD11 端末管理の「秘密」側）─────────────────────────────
   {
     key: "kiosk_secret.reveal_unlock_pin",
     code: "kiosk_secret",
@@ -153,7 +153,7 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
     appKey: "kiosk-devices",
   },
 
-  // ── kiosk_device（SY09 端末管理の「アクセス」側）─────────────────────────
+  // ── kiosk_device（KD11 端末管理の「アクセス」側）─────────────────────────
   {
     key: "kiosk_device.create_profile",
     code: "kiosk_device",
@@ -227,7 +227,7 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
     appKey: "kiosk-devices",
   },
 
-  // ── kiosk_device（SY09 端末管理の「ディスプレイ」タブ）──────────────────
+  // ── kiosk_device（KD11 端末管理の「ディスプレイ」タブ）──────────────────
   // 一覧・名称変更・表示内容の切替は素の `kiosk` で足りる。ここに入れているのは
   // 「画面を 1 枚増やす／取り上げる」— どちらも業務データが出る場所そのものを
   // 変える操作なので、もう 1 人の目を通す。
@@ -256,7 +256,7 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
     appKey: "kiosk-devices",
   },
 
-  // ── kiosk_card（SY08 QRカード管理）───────────────────────────────────────
+  // ── kiosk_card（KC11 QRカード管理）───────────────────────────────────────
   {
     key: "kiosk_card.issue",
     code: "kiosk_card",
@@ -354,7 +354,7 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
     appKey: "kiosk-cards",
   },
 
-  // ── personal_data（SY0D ログイン履歴 / SY07 操作履歴）────────────────────
+  // ── personal_data（ZL14 ログイン履歴 / ZL11 操作履歴）────────────────────
   {
     key: "personal_data.login_history_detail",
     code: "personal_data",
@@ -392,7 +392,7 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
     appKey: "activity-log",
   },
 
-  // ── portal_admin（SY0H 取引先ポータル）─────────────────────────────────────
+  // ── portal_admin（XP11 取引先ポータル）─────────────────────────────────────
   //
   // ゲートするのは「社外の人がアクセスできるようになる」操作だけ。
   // 一覧の閲覧・表示名の編集・**無効化**・リンクの失効・VERIFY リンクの発行は
@@ -435,14 +435,14 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
     appKey: "portal-admin",
   },
 
-  // ── api_client（SY0I API クライアント）───────────────────────────────────
+  // ── api_client（XA11 API クライアント）───────────────────────────────────
   //
   // 承認が要るのは**アクセスを増やす 2 つだけ**。作成（無効・トークン無しなので
   // 何も通らない）・説明の変更・無効化・トークンの失効・許可 IP を狭める操作は
   // 素の api_client で足りる（アクセスを減らす操作を承認待ちにしない、という
   // portal_admin と同じ約束）。
   //
-  // ロールの割り当ては**ここに無い** — SY01 ユーザー管理の変更依頼（方式 B・
+  // ロールの割り当ては**ここに無い** — ZU11 ユーザー管理の変更依頼（方式 B・
   // user_admin）が持つ。身元を作る人と権限を与える人を分けるため。
   {
     key: "api_client.issue_token",

@@ -46,7 +46,7 @@ export interface MaterialMatchable {
   /** メーカー型式（仕入先の書類にはこちらが印字されることがある）。 */
   manufacturerModel?: string | null;
   /**
-   * キーワード（items.match_names — マスタ MS06 の「キーワード」欄）+
+   * キーワード（items.match_names — マスタ MM11 の「キーワード」欄）+
    * 学習した表記（app.match_aliases）。呼び出し側が合わせて渡す。
    */
   keywords?: readonly string[] | null;

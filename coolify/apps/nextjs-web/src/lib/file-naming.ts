@@ -56,7 +56,7 @@ export function systematicFileName(original: string, label?: string): string {
  * 保存キー `avatars/{userId}-{large|small}-{epoch ms}.{ext}`。
  *
  * 誰の・どちらのサイズ・いつのものかがキーだけで分かる形にしている
- * （SY06 のファイル一覧で人が読んで判別できる）。timestamp はミリ秒 —
+ * （ZF11 のファイル一覧で人が読んで判別できる）。timestamp はミリ秒 —
  * 同一ユーザーが同じ秒に差し替えても衝突しない。
  */
 export function avatarStorageKey(

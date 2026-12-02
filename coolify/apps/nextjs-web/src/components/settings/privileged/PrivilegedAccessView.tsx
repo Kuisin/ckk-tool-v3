@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PrivilegedAccessView — 特権アクセス（SY0G）の本体。
+ * PrivilegedAccessView — 特権アクセス（ZU21）の本体。
  *
  * タブは「自分の申請 / 承認する / 履歴」。承認するタブは決裁できる人にだけ出す
  * （空のタブを置くと、権限が無いのか申請が無いのか読めない）。

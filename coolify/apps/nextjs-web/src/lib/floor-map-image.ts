@@ -1,11 +1,11 @@
 import "server-only";
 
 /**
- * フロアマップの図面画像の保存（SY09 端末管理 / 拠点マスタ 共通）。
+ * フロアマップの図面画像の保存（KD11 端末管理 / 拠点マスタ 共通）。
  *
  * **Server Action ではなく Route Handler（/api/floor-maps/[mapId]/image）から
  * 呼ぶ**こと。Server Action のリクエストボディは既定 1MB 上限で、図面（〜10MB）
- * は自分のコードに届く前に 413 で落ちる — プロフィール写真・添付・SY06
+ * は自分のコードに届く前に 413 で落ちる — プロフィール写真・添付・ZF11
  * アップロードと同じ理由・同じ方式に揃えている。
  *
  * 保存先は SeaweedFS `kiosk/floor-maps/{系統的リネーム}` + files 行

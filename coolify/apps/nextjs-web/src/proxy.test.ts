@@ -147,7 +147,7 @@ describe("proxy matcher — 取引先ポータル（社外向け）", () => {
     }
   });
 
-  it("設定画面（SY0H）はポータルではなく内部ページなので守られる", () => {
-    expect(guarded("/settings/portal")).toBe(true);
+  it("設定画面（XP11）はポータルではなく内部ページなので守られる", () => {
+    expect(guarded("/integration/portal")).toBe(true);
   });
 });

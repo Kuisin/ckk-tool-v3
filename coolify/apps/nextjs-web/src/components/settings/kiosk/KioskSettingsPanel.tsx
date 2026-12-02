@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * KioskSettingsPanel — 共有端末設定（SY0A）のクライアント本体。
+ * KioskSettingsPanel — 共有端末設定（KD14）のクライアント本体。
  *
  * v1: キオスクランチャーに載せるアプリの表示 on/off（`kiosk.apps`）を Switch で
  * 編集し、まとめて保存する。加えて現在の認証ポリシー（セッション/PIN/端末
@@ -23,7 +23,7 @@ import { notifications } from "@mantine/notifications";
 import { IconInfoCircle } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { updateKioskAppFlags } from "@/app/(dashboard)/settings/kiosk/actions";
+import { updateKioskAppFlags } from "@/app/(dashboard)/kiosk/settings/actions";
 import { EditablePanel } from "@/components/ui/EditablePanel";
 import { FormActions } from "@/components/ui/shells";
 import type { KioskAppCatalogEntry } from "@/lib/kiosk-settings";

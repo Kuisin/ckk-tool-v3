@@ -79,7 +79,7 @@ const ALLOWED: Record<string, string> = {
     "status で引いて一覧にするだけ（表示は docDisplayId で番号へ戻す）",
   "app/(dashboard)/inventory/movements/data.ts":
     "伝票を読んで一覧にするだけ（表示は docDisplayId で番号へ戻す）",
-  "app/(dashboard)/settings/portal/actions.ts":
+  "app/(dashboard)/integration/portal/actions.ts":
     "BP_SCOPE の付与だけを作る（書類を指さない）。リンクは lib/portal-links.ts が作る",
   "app/(dashboard)/production/work-orders/actions.ts":
     "指示書はロット番号（通し連番）で指す — 法人をまたいで重ならない",

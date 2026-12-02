@@ -163,7 +163,7 @@ export const shots: Shot[] = [
     docPage: "operations/sales/quote/user",
     path: "/sales/quotes",
   },
-  // ── 販売: 価格試算（SA01）──────────────────────────────────────────────────────
+  // ── 販売: 価格試算（SP11）──────────────────────────────────────────────────────
   {
     id: "trial-estimate-list-01",
     docPage: "operations/sales/trial-estimate/user",
@@ -199,7 +199,7 @@ export const shots: Shot[] = [
       await page.getByText("価格表で使用済み").first().waitFor();
     },
   },
-  // ── 販売: 価格表（SA02）────────────────────────────────────────────────────
+  // ── 販売: 価格表（SP21）────────────────────────────────────────────────────
   {
     id: "price-list-list-01",
     docPage: "operations/sales/price-list/user",
@@ -232,7 +232,7 @@ export const shots: Shot[] = [
       await page.getByText("注文種別: 本番").first().waitFor();
     },
   },
-  // ── 販売: 見積書（SA03）────────────────────────────────────────────────────
+  // ── 販売: 見積書（SQ11）────────────────────────────────────────────────────
   {
     id: "quote-detail-01",
     docPage: "operations/sales/quote/user",
@@ -274,7 +274,7 @@ export const shots: Shot[] = [
       await page.getByRole("tab", { name: "PDF" }).waitFor();
     },
   },
-  // ── 販売: 注文請書（SA04）──────────────────────────────────────────────────
+  // ── 販売: 注文請書（SO11）──────────────────────────────────────────────────
   {
     id: "order-acceptance-list-01",
     docPage: "operations/sales/order-acceptance/user",
@@ -300,11 +300,11 @@ export const shots: Shot[] = [
       await page.getByRole("button", { name: "確定" }).first().waitFor();
     },
   },
-  // ── 販売: 設計依頼書（SA06）────────────────────────────────────────────────
+  // ── 販売: 設計依頼書（WD11）────────────────────────────────────────────────
   {
     id: "design-request-list-01",
     docPage: "operations/sales/design-request/user",
-    path: "/sales/design-requests",
+    path: "/production/design-requests",
     steps: async (page) => {
       await page.getByText(anyDocNumber("DSG")).first().waitFor();
     },
@@ -312,7 +312,7 @@ export const shots: Shot[] = [
   {
     id: "design-request-new-01",
     docPage: "operations/sales/design-request/user",
-    path: "/sales/design-requests/new",
+    path: "/production/design-requests/new",
     steps: async (page) => {
       await page.getByText("トリガー").first().waitFor();
     },
@@ -320,7 +320,7 @@ export const shots: Shot[] = [
   {
     id: "design-request-files-01",
     docPage: "operations/sales/design-request/user",
-    path: "/sales/design-requests/DSG-202607-00002?tab=files",
+    path: "/production/design-requests/DSG-202607-00002?tab=files",
     steps: async (page) => {
       await page.getByText("設計図面_PRD-202607-0001_v2.pdf").first().waitFor();
     },
@@ -415,7 +415,7 @@ export const shots: Shot[] = [
     // 未着手の設計依頼（「着手」ボタンが出ている）
     id: "design-request-detail-01",
     docPage: "operations/sales/design-request/user",
-    path: "/sales/design-requests/DSG-202607-00003",
+    path: "/production/design-requests/DSG-202607-00003",
     steps: async (page) => {
       await page.getByRole("button", { name: "着手" }).first().waitFor();
     },
@@ -426,7 +426,7 @@ export const shots: Shot[] = [
     // （設計図に版が 1 件以上ないと完了できない。design-request-detail-03 参照）。
     id: "design-request-detail-02",
     docPage: "operations/sales/design-request/user",
-    path: "/sales/design-requests/DSG-202607-00006",
+    path: "/production/design-requests/DSG-202607-00006",
     steps: async (page) => {
       await page.getByRole("button", { name: "操作メニュー" }).first().click();
       await page.getByRole("menuitem", { name: "完了" }).first().waitFor();
@@ -436,13 +436,13 @@ export const shots: Shot[] = [
     // 進行中だが成果物が未登録 — 「図面を登録してください」の案内が出る状態。
     id: "design-request-detail-03",
     docPage: "operations/sales/design-request/user",
-    path: "/sales/design-requests/DSG-202607-00001",
+    path: "/production/design-requests/DSG-202607-00001",
     steps: async (page) => {
       await page.getByText("図面を登録してください").first().waitFor();
     },
     highlight: [{ role: "link", name: "設計図に登録" }],
   },
-  // ── 生産: 設計図（PD06）────────────────────────────────────────────────────
+  // ── 生産: 設計図（WD21）────────────────────────────────────────────────────
   {
     // 一覧 — 1 行 = 1 系列。汎用とデモ商事の 2 系列が並ぶ。
     id: "design-file-list-01",
@@ -516,7 +516,7 @@ export const shots: Shot[] = [
       await page.getByText("2D 原図").first().waitFor();
     },
   },
-  // ── 購買: 購買依頼（PU01）──────────────────────────────────────────────────
+  // ── 購買: 購買依頼（PR11）──────────────────────────────────────────────────
   {
     id: "purchase-request-list-01",
     docPage: "operations/purchasing/purchase-request/user",
@@ -533,7 +533,7 @@ export const shots: Shot[] = [
       await page.getByText("発注書へ変換").first().waitFor();
     },
   },
-  // ── 購買: 素材発注書（PU02）────────────────────────────────────────────────
+  // ── 購買: 素材発注書（PO11）────────────────────────────────────────────────
   {
     id: "purchase-order-list-01",
     docPage: "operations/purchasing/purchase-order/user",
@@ -550,7 +550,7 @@ export const shots: Shot[] = [
       await page.getByText("入荷完了").first().waitFor();
     },
   },
-  // ── 購買: 素材入荷（PU03）──────────────────────────────────────────────────
+  // ── 購買: 素材入荷（PO21）──────────────────────────────────────────────────
   {
     id: "material-receipt-list-01",
     docPage: "operations/purchasing/material-receipt/user",
@@ -570,7 +570,7 @@ export const shots: Shot[] = [
         .waitFor();
     },
   },
-  // ── 購買: 外注依頼（PU04）──────────────────────────────────────────────────
+  // ── 購買: 外注依頼（PS11）──────────────────────────────────────────────────
   {
     id: "outsource-order-list-01",
     docPage: "operations/purchasing/outsource-order/user",
@@ -696,7 +696,7 @@ export const shots: Shot[] = [
       await page.getByText("外注日程").first().waitFor();
     },
   },
-  // ── 生産: 指示書（PD02）────────────────────────────────────────────────────
+  // ── 生産: 指示書（WO11）────────────────────────────────────────────────────
   {
     id: "work-order-list-01",
     docPage: "operations/production/work-order/user",
@@ -732,7 +732,7 @@ export const shots: Shot[] = [
   {
     id: "approval-list-01",
     docPage: "operations/production/approval/user",
-    // 旧 承認管理 (PD03 /production/approvals) は 未処理一覧 (CM01) へ移設され、
+    // 旧 承認管理 (PD03 /production/approvals) は 未処理一覧 (GT11) へ移設され、
     // 旧パスは 308 リダイレクト。リダイレクト先を直に撮る（旧パスのままだと
     // 「9002」が無い画面で 60 秒待って落ちる）。
     path: "/general/tasks?tab=approvals",
@@ -898,7 +898,7 @@ export const shots: Shot[] = [
       await page.getByText("9001").filter({ visible: true }).first().waitFor();
     },
   },
-  // ── 出荷: 出荷書（SH01）────────────────────────────────────────────────────
+  // ── 出荷: 出荷書（DO11）────────────────────────────────────────────────────
   {
     id: "delivery-order-list-01",
     docPage: "operations/shipping/delivery-order/user",
@@ -922,7 +922,7 @@ export const shots: Shot[] = [
         .waitFor();
     },
   },
-  // ── 出荷: 納品書（SH02）────────────────────────────────────────────────────
+  // ── 出荷: 納品書（DN11）────────────────────────────────────────────────────
   {
     id: "delivery-note-list-01",
     docPage: "operations/shipping/delivery-note/user",
@@ -939,7 +939,7 @@ export const shots: Shot[] = [
       await page.getByText("納品方法").first().waitFor();
     },
   },
-  // ── 請求: 請求書（BL01）────────────────────────────────────────────────────
+  // ── 請求: 請求書（BI11）────────────────────────────────────────────────────
   {
     id: "invoice-list-01",
     docPage: "operations/billing/invoice/user",
@@ -956,7 +956,7 @@ export const shots: Shot[] = [
       await page.getByText("支払期限").first().waitFor();
     },
   },
-  // ── 請求: 締日処理（BL02）──────────────────────────────────────────────────
+  // ── 請求: 締日処理（BC11）──────────────────────────────────────────────────
   {
     id: "billing-closing-list-01",
     docPage: "operations/billing/billing-closing/user",
@@ -1077,11 +1077,11 @@ export const shots: Shot[] = [
       await page.getByText(anyDocNumber("INV")).first().waitFor();
     },
   },
-  // 製品項目・製品種別（SY03/SY04）は system 権限 — 管理者で撮影
+  // 製品項目・製品種別（MP31/MP34）は system 権限 — 管理者で撮影
   {
     id: "product-items-01",
     docPage: "operations/system/product-type/settings",
-    path: "/settings/product-items",
+    path: "/master/product-items",
     user: "admin",
     steps: async (page) => {
       await page.getByText("表面処理").first().waitFor();
@@ -1090,7 +1090,7 @@ export const shots: Shot[] = [
   {
     id: "product-item-edit-01",
     docPage: "operations/system/product-type/settings",
-    path: "/settings/product-items/surfaceTreatment",
+    path: "/master/product-items/surfaceTreatment",
     user: "admin",
     steps: async (page) => {
       await page.getByText("選択肢").first().waitFor();
@@ -1099,7 +1099,7 @@ export const shots: Shot[] = [
   {
     id: "product-type-edit-01",
     docPage: "operations/system/product-type/settings",
-    path: "/settings/product-types/standard",
+    path: "/master/product-types/standard",
     user: "admin",
     steps: async (page) => {
       await page.getByText("割り当て項目").first().waitFor();
@@ -1118,7 +1118,7 @@ export const shots: Shot[] = [
       await page.getByText("追加項目").first().waitFor();
     },
   },
-  // ── マスタ: 取引先（MS01）──────────────────────────────────────────────────
+  // ── マスタ: 取引先（MB11）──────────────────────────────────────────────────
   // 顧客・最終需要家・外注企業を統合した 1 台帳（ロールで使い分ける）。
   {
     id: "master-bp-list-01",
@@ -1136,7 +1136,7 @@ export const shots: Shot[] = [
       await page.getByText("大阪支店").first().waitFor();
     },
   },
-  // ── マスタ: 製品（MS04）────────────────────────────────────────────────────
+  // ── マスタ: 製品（MP11）────────────────────────────────────────────────────
   {
     id: "master-product-list-01",
     docPage: "operations/masters/product/user",
@@ -1153,7 +1153,7 @@ export const shots: Shot[] = [
       await page.getByText("標準工程").first().waitFor();
     },
   },
-  // ── マスタ: 材種（MS05）────────────────────────────────────────────────────
+  // ── マスタ: 材種（MM21）────────────────────────────────────────────────────
   {
     id: "master-material-type-list-01",
     docPage: "operations/masters/material-type/user",
@@ -1162,7 +1162,7 @@ export const shots: Shot[] = [
       await page.getByText("A02A0001").first().waitFor();
     },
   },
-  // ── マスタ: 素材（MS06）────────────────────────────────────────────────────
+  // ── マスタ: 素材（MM11）────────────────────────────────────────────────────
   {
     id: "master-material-list-01",
     docPage: "operations/masters/material/user",
@@ -1190,7 +1190,7 @@ export const shots: Shot[] = [
         .waitFor();
     },
   },
-  // ── マスタ: 工程マスタ（MS08）──────────────────────────────────────────────
+  // ── マスタ: 工程マスタ（MR11）──────────────────────────────────────────────
   {
     id: "master-process-step-list-01",
     docPage: "operations/masters/process-step/user",
@@ -1199,7 +1199,7 @@ export const shots: Shot[] = [
       await page.getByText("センタレス").first().waitFor();
     },
   },
-  // ── マスタ: 検査表テンプレート（MS09）──────────────────────────────────────
+  // ── マスタ: 検査表テンプレート（MQ11）──────────────────────────────────────
   {
     id: "master-inspection-template-list-01",
     docPage: "operations/masters/inspection-template/user",
@@ -1216,8 +1216,8 @@ export const shots: Shot[] = [
       await page.getByText("検査項目").first().waitFor();
     },
   },
-  // ── マスタ: 不良種類（MS0A）────────────────────────────────────────────────
-  // ── マスタ: 再研磨品目（MS0H）────────────────────────────────────────────
+  // ── マスタ: 不良種類（MQ21）────────────────────────────────────────────────
+  // ── マスタ: 再研磨品目（MP21）────────────────────────────────────────────
   // **値段の表そのもの**を見せる 1 枚。条件（工具の種類 × 加工箇所 × 刃数 ×
   // サイズ帯）が並んで 1 行 1 金額になる、という読み方が画像で伝わるのが要点。
   {
@@ -1237,11 +1237,11 @@ export const shots: Shot[] = [
       await page.getByText("キズ").first().waitFor();
     },
   },
-  // ── マスタ: 承認設定（MS0B）────────────────────────────────────────────────
+  // ── マスタ: 承認設定（CA11）────────────────────────────────────────────────
   {
     id: "master-approval-setting-flow-01",
     docPage: "operations/masters/approval-setting/user",
-    path: "/master/approval-settings",
+    path: "/config/approval-settings",
     steps: async (page) => {
       await page.getByText("注文請書").first().waitFor();
     },
@@ -1250,7 +1250,7 @@ export const shots: Shot[] = [
     // 一覧は既定タブがフローになったので、グループのタブを直に開く
     id: "master-approval-setting-list-01",
     docPage: "operations/masters/approval-setting/user",
-    path: "/master/approval-settings?tab=groups",
+    path: "/config/approval-settings?tab=groups",
     steps: async (page) => {
       // 同じ文字列がモバイル用の非表示ブロックにも居るので、可視のものを待つ
       // （first() だと隠れている方を掴んでタイムアウトする）。
@@ -1261,11 +1261,11 @@ export const shots: Shot[] = [
         .waitFor();
     },
   },
-  // ── マスタ: 拠点（MS0C）────────────────────────────────────────────────────
+  // ── マスタ: 拠点（OS11）────────────────────────────────────────────────────
   {
     id: "master-plant-list-01",
     docPage: "operations/masters/plant/user",
-    path: "/master/plants",
+    path: "/org/plants",
     steps: async (page) => {
       await page.getByText("第二工場").first().waitFor();
     },
@@ -1273,12 +1273,12 @@ export const shots: Shot[] = [
   {
     id: "master-plant-regions-01",
     docPage: "operations/masters/plant/user",
-    path: "/master/plants/regions",
+    path: "/org/plants/regions",
     steps: async (page) => {
       await page.getByText("関東").first().waitFor();
     },
   },
-  // ── マスタ: 採番構成（MS07）────────────────────────────────────────────────
+  // ── マスタ: 採番構成（MM31）────────────────────────────────────────────────
   {
     id: "master-material-numbering-01",
     docPage: "operations/masters/material-numbering/user",
@@ -1538,11 +1538,11 @@ export const shots: Shot[] = [
      * 固定サンプル時刻なので、mask/clip 無しで決定的に撮れる。
      */
   },
-  // ── 設定: 価格試算計算（SY02, 管理者）──────────────────────────────────────────
+  // ── 設定: 価格試算計算（CP11, 管理者）──────────────────────────────────────────
   {
     id: "trial-pricing-hub-01",
     docPage: "operations/sales/trial-estimate/settings",
-    path: "/settings/trial-pricing-engine",
+    path: "/config/trial-pricing-engine",
     user: "admin",
     steps: async (page) => {
       await page.getByText("計算基準").first().waitFor();
@@ -1551,7 +1551,7 @@ export const shots: Shot[] = [
   {
     id: "trial-pricing-criteria-01",
     docPage: "operations/sales/trial-estimate/settings",
-    path: "/settings/trial-pricing-engine/criteria/material",
+    path: "/config/trial-pricing-engine/criteria/material",
     user: "admin",
     steps: async (page) => {
       await page.getByText("材料原価").first().waitFor();
@@ -1560,36 +1560,36 @@ export const shots: Shot[] = [
   {
     id: "trial-pricing-tool-types-01",
     docPage: "operations/sales/trial-estimate/settings",
-    path: "/settings/trial-pricing-engine/tool-types/ROUND_BAR",
+    path: "/config/trial-pricing-engine/tool-types/ROUND_BAR",
     user: "admin",
     steps: async (page) => {
       await page.getByText("適用する計算基準").first().waitFor();
     },
   },
-  // ── 設定: 製品種別（SY04, 管理者）──────────────────────────────────────────
+  // ── 設定: 製品種別（MP34, 管理者）──────────────────────────────────────────
   {
     id: "product-types-01",
     docPage: "operations/system/product-type/settings",
-    path: "/settings/product-types",
+    path: "/master/product-types",
     user: "admin",
     steps: async (page) => {
       await page.getByText("製品種別").first().waitFor();
     },
   },
-  // ── マスタ: 作業場所（MS0D）────────────────────────────────────────────────
+  // ── マスタ: 作業場所（OL11）────────────────────────────────────────────────
   {
     id: "master-work-location-01",
     docPage: "operations/masters/work-location/user",
-    path: "/master/work-locations",
+    path: "/org/work-locations",
     steps: async (page) => {
       await page.getByText("切削エリア").first().waitFor();
     },
   },
-  // ── マスタ: 保管場所（MS0E）────────────────────────────────────────────────
+  // ── マスタ: 保管場所（OL21）────────────────────────────────────────────────
   {
     id: "master-storage-location-01",
     docPage: "operations/masters/storage-location/user",
-    path: "/master/storage-locations",
+    path: "/org/storage-locations",
     steps: async (page) => {
       await page.getByText("資材倉庫A").first().waitFor();
     },
@@ -1597,7 +1597,7 @@ export const shots: Shot[] = [
   {
     id: "master-storage-location-manage-01",
     docPage: "operations/masters/storage-location/user",
-    path: "/master/storage-locations",
+    path: "/org/storage-locations",
     steps: async (page) => {
       await page.getByText("本社工場").first().click();
       await page.getByText("保管場所を追加").first().waitFor();
@@ -1741,7 +1741,7 @@ export const shots: Shot[] = [
   {
     id: "master-approval-setting-new-01",
     docPage: "operations/masters/approval-setting/user",
-    path: "/master/approval-settings/new",
+    path: "/config/approval-settings/new",
     steps: async (page) => {
       await page.getByText("基本情報").first().waitFor();
     },
@@ -1749,7 +1749,7 @@ export const shots: Shot[] = [
   {
     id: "master-approval-setting-members-01",
     docPage: "operations/masters/approval-setting/user",
-    path: "/master/approval-settings?tab=groups",
+    path: "/config/approval-settings?tab=groups",
     steps: async (page) => {
       // 一覧の行（セル）を押す。文字だけで探すと、隠れている「承認フロー」タブの
       // 段の説明（同じグループ名を含む）に先に当たり、見えないので押せない。
@@ -1764,7 +1764,7 @@ export const shots: Shot[] = [
   {
     id: "master-approval-setting-member-add-01",
     docPage: "operations/masters/approval-setting/user",
-    path: "/master/approval-settings?tab=groups",
+    path: "/config/approval-settings?tab=groups",
     steps: async (page) => {
       // 一覧の行（セル）を押す。文字だけで探すと、隠れている「承認フロー」タブの
       // 段の説明（同じグループ名を含む）に先に当たり、見えないので押せない。
@@ -1780,7 +1780,7 @@ export const shots: Shot[] = [
   {
     id: "master-approval-setting-delegate-add-01",
     docPage: "operations/masters/approval-setting/user",
-    path: "/master/approval-settings?tab=groups",
+    path: "/config/approval-settings?tab=groups",
     steps: async (page) => {
       // 一覧の行（セル）を押す。文字だけで探すと、隠れている「承認フロー」タブの
       // 段の説明（同じグループ名を含む）に先に当たり、見えないので押せない。
@@ -1796,7 +1796,7 @@ export const shots: Shot[] = [
   {
     id: "master-plant-new-01",
     docPage: "operations/masters/plant/user",
-    path: "/master/plants/new",
+    path: "/org/plants/new",
     steps: async (page) => {
       await page.getByText("連絡先・住所").first().waitFor();
     },
@@ -1804,7 +1804,7 @@ export const shots: Shot[] = [
   {
     id: "master-plant-detail-01",
     docPage: "operations/masters/plant/user",
-    path: "/master/plants",
+    path: "/org/plants",
     steps: async (page) => {
       await page.getByText("第二工場").first().click();
       await page.getByText("よみがな").first().waitFor();
@@ -1814,7 +1814,7 @@ export const shots: Shot[] = [
     // フロアマップ未登録の空状態（シードには画像を入れていない）
     id: "master-plant-floor-maps-01",
     docPage: "operations/masters/plant/user",
-    path: "/master/plants",
+    path: "/org/plants",
     steps: async (page) => {
       await page.getByText("第二工場").first().click();
       await page.getByRole("tab", { name: "フロアマップ" }).first().click();
@@ -1825,7 +1825,7 @@ export const shots: Shot[] = [
     // 「機種」タブ — 機種ごとの機械・プログラムの数（加工プログラムは機種に当てる）
     id: "master-work-location-models-01",
     docPage: "operations/masters/work-location/user",
-    path: "/master/work-locations",
+    path: "/org/work-locations",
     steps: async (page) => {
       await page.getByRole("tab", { name: "機種" }).first().click();
       await page.getByText("NC旋盤 A型").first().waitFor();
@@ -1834,7 +1834,7 @@ export const shots: Shot[] = [
   {
     id: "master-work-location-model-new-01",
     docPage: "operations/masters/work-location/user",
-    path: "/master/work-locations",
+    path: "/org/work-locations",
     steps: async (page) => {
       await page.getByRole("tab", { name: "機種" }).first().click();
       await page.getByRole("button", { name: "機種を追加" }).first().click();
@@ -1844,7 +1844,7 @@ export const shots: Shot[] = [
   {
     id: "master-work-location-group-new-01",
     docPage: "operations/masters/work-location/user",
-    path: "/master/work-locations",
+    path: "/org/work-locations",
     steps: async (page) => {
       await page.getByRole("button", { name: "グループ追加" }).first().click();
       await page.getByText("グループの追加").first().waitFor();
@@ -1853,7 +1853,7 @@ export const shots: Shot[] = [
   {
     id: "master-work-location-add-01",
     docPage: "operations/masters/work-location/user",
-    path: "/master/work-locations",
+    path: "/org/work-locations",
     steps: async (page) => {
       await page.getByRole("button", { name: "場所を追加" }).first().click();
       await page.getByText("キャパシティ").first().waitFor();
@@ -1862,7 +1862,7 @@ export const shots: Shot[] = [
   {
     id: "master-work-location-types-01",
     docPage: "operations/masters/work-location/user",
-    path: "/master/work-locations",
+    path: "/org/work-locations",
     steps: async (page) => {
       await page.getByRole("button", { name: "種別管理" }).first().click();
       await page.getByText("組み込み").first().waitFor();
@@ -1872,7 +1872,7 @@ export const shots: Shot[] = [
     // QR ラベル印刷 — グループの「QR印刷」ボタン（行の QR アイコンでも 1 枚ずつ刷れる）
     id: "master-work-location-qr-01",
     docPage: "operations/masters/work-location/user",
-    path: "/master/work-locations",
+    path: "/org/work-locations",
     steps: async (page) => {
       await page.getByText("切削エリア").first().waitFor();
     },
@@ -1883,7 +1883,7 @@ export const shots: Shot[] = [
     // ids は撮影 DB では masters-demo-seed の投入順で 1..5 に固定される。
     id: "master-work-location-qr-print-01",
     docPage: "operations/masters/work-location/user",
-    path: "/master/work-locations/print?ids=1,2,3,4,5",
+    path: "/org/work-locations/print?ids=1,2,3,4,5",
     steps: async (page) => {
       await page.getByText("NC旋盤 1号機").first().waitFor();
     },
@@ -1892,7 +1892,7 @@ export const shots: Shot[] = [
   {
     id: "master-storage-location-new-01",
     docPage: "operations/masters/storage-location/user",
-    path: "/master/storage-locations",
+    path: "/org/storage-locations",
     steps: async (page) => {
       await page.getByRole("button", { name: "新規作成" }).first().click();
       await page.getByText("保管場所の追加").first().waitFor();
@@ -1901,7 +1901,7 @@ export const shots: Shot[] = [
   {
     id: "master-storage-location-shelf-01",
     docPage: "operations/masters/storage-location/user",
-    path: "/master/storage-locations",
+    path: "/org/storage-locations",
     steps: async (page) => {
       await page.getByText("本社工場").first().click();
       await page.getByRole("button", { name: "棚を追加" }).first().click();
@@ -1912,13 +1912,13 @@ export const shots: Shot[] = [
     // フロアマップ未登録のため「地図なし」の案内が出る状態
     id: "master-storage-location-map-01",
     docPage: "operations/masters/storage-location/user",
-    path: "/master/storage-locations",
+    path: "/org/storage-locations",
     steps: async (page) => {
       await page.getByText("本社工場").first().click();
       await page.getByText("フロアマップ配置").first().waitFor();
     },
   },
-  // ── システム: ユーザー管理（SY01, 管理者）──────────────────────────────────
+  // ── システム: ユーザー管理（ZU11, 管理者）──────────────────────────────────
   {
     id: "settings-users-list-01",
     docPage: "operations/system/user-management/user",
@@ -1938,7 +1938,7 @@ export const shots: Shot[] = [
       await page.getByText("実効権限").first().waitFor();
     },
   },
-  // ── システム: アプリ管理（SY05, 管理者）────────────────────────────────────
+  // ── システム: アプリ管理（ZA11, 管理者）────────────────────────────────────
   {
     id: "settings-apps-01",
     docPage: "operations/system/app-management/user",
@@ -1948,7 +1948,7 @@ export const shots: Shot[] = [
       await page.getByText("価格試算").first().waitFor();
     },
   },
-  // ── システム: ファイル管理（SY06, 管理者）──────────────────────────────────
+  // ── システム: ファイル管理（ZF11, 管理者）──────────────────────────────────
   {
     id: "settings-files-grants-01",
     docPage: "operations/system/file-management/user",
@@ -1960,7 +1960,7 @@ export const shots: Shot[] = [
       await page.getByText("フォルダ権限").first().waitFor();
     },
   },
-  // ── システム: 操作履歴（SY07, 管理者）──────────────────────────────────────
+  // ── システム: 操作履歴（ZL11, 管理者）──────────────────────────────────────
   {
     id: "settings-activity-01",
     docPage: "operations/system/activity-log/user",
@@ -1982,31 +1982,31 @@ export const shots: Shot[] = [
       await page.getByText("変更内容").first().waitFor();
     },
   },
-  // ── システム: QRカード管理（SY08, 管理者）──────────────────────────────────
+  // ── システム: QRカード管理（KC11, 管理者）──────────────────────────────────
   {
     id: "kiosk-cards-01",
     docPage: "operations/system/kiosk-card/user",
-    path: "/settings/kiosk-cards",
+    path: "/kiosk/cards",
     user: "admin",
     steps: async (page) => {
       await page.getByText("カード").first().waitFor();
     },
   },
-  // ── システム: 端末管理（SY09, 管理者）──────────────────────────────────────
+  // ── システム: 端末管理（KD11, 管理者）──────────────────────────────────────
   {
     id: "kiosk-devices-01",
     docPage: "operations/system/kiosk-device/user",
-    path: "/settings/kiosk-devices",
+    path: "/kiosk/devices",
     user: "admin",
     steps: async (page) => {
       await page.getByText("端末").first().waitFor();
     },
   },
-  // ── システム: キオスク設定（SY0A, 管理者）──────────────────────────────────
+  // ── システム: キオスク設定（KD14, 管理者）──────────────────────────────────
   {
     id: "kiosk-settings-01",
     docPage: "operations/system/kiosk-settings/user",
-    path: "/settings/kiosk",
+    path: "/kiosk/settings",
     user: "admin",
     steps: async (page) => {
       await page.getByText("認証ポリシー").first().waitFor();
@@ -2077,7 +2077,7 @@ export const shots: Shot[] = [
   {
     id: "kiosk-cards-issue-01",
     docPage: "operations/system/kiosk-card/user",
-    path: "/settings/kiosk-cards",
+    path: "/kiosk/cards",
     user: "admin",
     steps: async (page) => {
       await page.getByRole("button", { name: "カードを発行" }).first().click();
@@ -2087,7 +2087,7 @@ export const shots: Shot[] = [
   {
     id: "kiosk-cards-detail-01",
     docPage: "operations/system/kiosk-card/user",
-    path: "/settings/kiosk-cards/7A2B3C4D5E6F7G8H",
+    path: "/kiosk/cards/7A2B3C4D5E6F7G8H",
     user: "admin",
     steps: async (page) => {
       await page.getByText("最近のログイン").first().waitFor();
@@ -2096,7 +2096,7 @@ export const shots: Shot[] = [
   {
     id: "kiosk-devices-create-01",
     docPage: "operations/system/kiosk-device/user",
-    path: "/settings/kiosk-devices",
+    path: "/kiosk/devices",
     user: "admin",
     steps: async (page) => {
       await page
@@ -2110,7 +2110,7 @@ export const shots: Shot[] = [
     // PIN・設定コードは伏せたまま撮る（「表示」は押さない）
     id: "kiosk-devices-detail-01",
     docPage: "operations/system/kiosk-device/user",
-    path: "/settings/kiosk-devices/de000000-0000-4000-8000-000000000101",
+    path: "/kiosk/devices/de000000-0000-4000-8000-000000000101",
     user: "admin",
     steps: async (page) => {
       await page.getByText("PIN・設定コード").first().waitFor();
@@ -2119,7 +2119,7 @@ export const shots: Shot[] = [
   {
     id: "kiosk-settings-apps-01",
     docPage: "operations/system/kiosk-settings/user",
-    path: "/settings/kiosk",
+    path: "/kiosk/settings",
     user: "admin",
     steps: async (page) => {
       await page.getByText("ランチャーに表示するアプリ").first().waitFor();
@@ -2128,14 +2128,14 @@ export const shots: Shot[] = [
   {
     id: "kiosk-settings-policy-01",
     docPage: "operations/system/kiosk-settings/user",
-    path: "/settings/kiosk",
+    path: "/kiosk/settings",
     user: "admin",
     steps: async (page) => {
       await page.getByText("認証ポリシー").first().waitFor();
     },
   },
   // NOTE: カード割当モーダル（旧 kiosk-cards-assign-01）は撮影を見送り。
-  // 管理者コンテキストで /settings/kiosk-cards に遷移できず別画面が写るため
+  // 管理者コンテキストで /kiosk/cards に遷移できず別画面が写るため
   // （原因未特定 — _docs/manual-plan.md の宿題に記載）。
   // ── キオスク（現場タブレット）: 作業者が見る画面 ──────────────────────────
   {
@@ -2230,7 +2230,7 @@ export const shots: Shot[] = [
   {
     id: "kiosk-devices-link-01",
     docPage: "operations/system/kiosk-device/user",
-    path: "/settings/kiosk-devices",
+    path: "/kiosk/devices",
     user: "admin",
     steps: async (page) => {
       // リンク待ち端末の行メニューから「端末をリンク」モーダルを開く
@@ -2247,7 +2247,7 @@ export const shots: Shot[] = [
     // 端末の編集モーダル — 既定の作業場所（端末の拠点の作業場所で絞り込み）
     id: "kiosk-devices-edit-01",
     docPage: "operations/system/kiosk-device/user",
-    path: "/settings/kiosk-devices",
+    path: "/kiosk/devices",
     user: "admin",
     steps: async (page) => {
       // 撮影用端末（既定の作業場所 = NC旋盤 1号機 が入っている行）を開く
@@ -2276,7 +2276,7 @@ export const shots: Shot[] = [
   {
     id: "trial-pricing-material-policy-01",
     docPage: "operations/sales/trial-estimate/settings",
-    path: "/settings/trial-pricing-engine/material-policy",
+    path: "/config/trial-pricing-engine/material-policy",
     user: "admin",
     steps: async (page) => {
       await page.getByText("算出方法").first().waitFor();
@@ -2285,7 +2285,7 @@ export const shots: Shot[] = [
   {
     id: "trial-pricing-custom-inputs-01",
     docPage: "operations/sales/trial-estimate/settings",
-    path: "/settings/trial-pricing-engine/custom-inputs",
+    path: "/config/trial-pricing-engine/custom-inputs",
     user: "admin",
     steps: async (page) => {
       await page.getByText("キー").first().waitFor();
@@ -2294,7 +2294,7 @@ export const shots: Shot[] = [
   {
     id: "trial-pricing-lookups-01",
     docPage: "operations/sales/trial-estimate/settings",
-    path: "/settings/trial-pricing-engine/lookups/centerless",
+    path: "/config/trial-pricing-engine/lookups/centerless",
     user: "admin",
     steps: async (page) => {
       await page.getByText("キー列").first().waitFor();
@@ -2504,7 +2504,7 @@ export const shots: Shot[] = [
     // 未着手の設計依頼 — 着手ボタンを強調
     id: "flow-design-request-01",
     docPage: "process/sales",
-    path: "/sales/design-requests/DSG-202607-00003",
+    path: "/production/design-requests/DSG-202607-00003",
     steps: async (page) => {
       await page.getByRole("button", { name: "着手" }).first().waitFor();
     },
@@ -2660,12 +2660,12 @@ export const shots: Shot[] = [
   // ─── Metabase（分析ダッシュボード）── scripts/metabase-demo-shots.sh が
   // 完全に別のローカル使い捨て Metabase + DB に対して撮影する（external: true
   // で通常の docs:shots / docs:verify から除外）。path は本番の実 URL（記録用）。
-  // ── 2026-11 追加: 自社法人（MS0I）/ 作業場所一覧（PD09）/ 共有端末の指示書一覧 /
+  // ── 2026-11 追加: 自社法人（OC11）/ 作業場所一覧（WL11）/ 共有端末の指示書一覧 /
   //    工程納期 / 仕掛品 ──────────────────────────────────────────────────────
   {
     id: "master-own-company-list-01",
     docPage: "operations/masters/own-company/user",
-    path: "/master/own-companies",
+    path: "/org/own-companies",
     steps: async (page) => {
       // 既定の法人（migration が入れる 1 社）。DB のデータなのでロケールに依らない。
       await page.getByText("シー・ケィ・ケー株式会社").first().waitFor();
@@ -2674,7 +2674,7 @@ export const shots: Shot[] = [
   {
     id: "master-own-company-new-01",
     docPage: "operations/masters/own-company/user",
-    path: "/master/own-companies/new",
+    path: "/org/own-companies/new",
     steps: async (page) => {
       await page
         .getByText(text(currentLocale(), "master.ownCompanies.bank"))
@@ -2685,7 +2685,7 @@ export const shots: Shot[] = [
   {
     id: "master-own-company-detail-01",
     docPage: "operations/masters/own-company/user",
-    path: "/master/own-companies",
+    path: "/org/own-companies",
     steps: async (page) => {
       await page.getByText("シー・ケィ・ケー株式会社").first().click();
       await page
@@ -2699,7 +2699,7 @@ export const shots: Shot[] = [
     id: "master-own-company-seal-01",
     docPage: "operations/masters/own-company/user",
     user: "admin",
-    path: "/master/own-companies",
+    path: "/org/own-companies",
     steps: async (page) => {
       await page.getByText("シー・ケィ・ケー株式会社").first().click();
       await page
@@ -2721,7 +2721,7 @@ export const shots: Shot[] = [
     id: "master-own-company-logo-01",
     docPage: "operations/masters/own-company/user",
     user: "admin",
-    path: "/master/own-companies",
+    path: "/org/own-companies",
     steps: async (page) => {
       await page.getByText("シー・ケィ・ケー株式会社").first().click();
       await page
@@ -2877,7 +2877,7 @@ export const shots: Shot[] = [
     // 承認済み（未着手）の設計依頼の帳票
     id: "design-request-pdf-01",
     docPage: "operations/sales/design-request/user",
-    path: "/sales/design-requests/DSG-202607-00003?tab=pdf",
+    path: "/production/design-requests/DSG-202607-00003?tab=pdf",
     // フッターに「出力: <今の時刻>」が刷られる — 撮るたびに変わるので消す
     pdfMaskBottom: 0.056,
     steps: async (page) => {
@@ -2891,7 +2891,7 @@ export const shots: Shot[] = [
     path: "/master/inspection-templates/9102",
     pdf: "/api/pdf/inspection-sheet?templateId=9102",
   },
-  // ── マスタ: 検査表テンプレート（MS09）の追加分 ──────────────────────────────
+  // ── マスタ: 検査表テンプレート（MQ11）の追加分 ──────────────────────────────
   {
     // テンプレート情報タブの「参考画像」の欄（付け替えは master:UPDATE の人だけ）
     id: "master-inspection-template-image-01",
@@ -2974,7 +2974,7 @@ export const shots: Shot[] = [
       await page.getByText("NC旋盤 1号機").first().waitFor();
     },
   },
-  // ── 一般: 未処理一覧（CM01）────────────────────────────────────────────────
+  // ── 一般: 未処理一覧（GT11）────────────────────────────────────────────────
   {
     // 承認できる人（demo1）で開く — 承認依頼中のタブに書類が並ぶ
     id: "my-tasks-01",
@@ -2988,7 +2988,7 @@ export const shots: Shot[] = [
       await page.getByText(anyDocNumber("WOR")).filter({ visible: true }).first().waitFor();
     },
   },
-  // ── 販売: 注文明細（SA05）──────────────────────────────────────────────────
+  // ── 販売: 注文明細（SO21）──────────────────────────────────────────────────
   {
     id: "order-line-list-01",
     docPage: "operations/sales/order-line/user",
@@ -3032,7 +3032,7 @@ export const shots: Shot[] = [
       await page.getByText("最終検査・出荷前確認").first().waitFor();
     },
   },
-  // ── 一般: フォーム（CM02）/ 社内文書（CM03）— general-demo-seed ──────────
+  // ── 一般: フォーム（GF11）/ 社内文書（GD11）— general-demo-seed ──────────
   {
     id: "forms-list-01",
     docPage: "operations/general/forms/user",
@@ -3099,7 +3099,7 @@ export const shots: Shot[] = [
       await page.getByText("緩衝材を詰める").first().waitFor();
     },
   },
-  // ── 出荷: 出荷書の追加料金 / マスタ: 料金マスタ（MS0G）─────────────────────
+  // ── 出荷: 出荷書の追加料金 / マスタ: 料金マスタ（MC11）─────────────────────
   {
     // 下書きの出荷書の概要タブ — 追加料金（送料 1 行）
     id: "delivery-order-charges-01",
@@ -3121,10 +3121,10 @@ export const shots: Shot[] = [
   // ── 開発中の機能（env: "dev" — APP_ENV=dev の 2 本目のアプリで撮る）─────────
   // データは shared-db/sql/dev-features-demo-seed.sql。本番に出たら env を外す。
   {
-    // SY0H 取引先ポータル — アカウント一覧 + 書類リンク
+    // XP11 取引先ポータル — アカウント一覧 + 書類リンク
     id: "portal-list-01",
     docPage: "operations/system/portal/user",
-    path: "/settings/portal",
+    path: "/integration/portal",
     user: "admin",
     env: "dev",
     steps: async (page) => {
@@ -3133,10 +3133,10 @@ export const shots: Shot[] = [
     },
   },
   {
-    // SY0H アカウント詳細 — 共有範囲・発行済みのリンク・閲覧記録
+    // XP11 アカウント詳細 — 共有範囲・発行済みのリンク・閲覧記録
     id: "portal-detail-01",
     docPage: "operations/system/portal/user",
-    path: "/settings/portal/c9a00000-0000-4000-8000-000000000001",
+    path: "/integration/portal/c9a00000-0000-4000-8000-000000000001",
     user: "admin",
     env: "dev",
     steps: async (page) => {
@@ -3157,10 +3157,10 @@ export const shots: Shot[] = [
     },
   },
   {
-    // SY0I API クライアント — 一覧（クライアント・トークン）
+    // XA11 API クライアント — 一覧（クライアント・トークン）
     id: "api-clients-list-01",
     docPage: "operations/system/external-api/user",
-    path: "/settings/api-clients",
+    path: "/integration/api-clients",
     user: "admin",
     env: "dev",
     steps: async (page) => {
@@ -3169,10 +3169,10 @@ export const shots: Shot[] = [
     },
   },
   {
-    // SY0I 編集モーダル（説明・許可 IP 範囲・有効期限）
+    // XA11 編集モーダル（説明・許可 IP 範囲・有効期限）
     id: "api-clients-edit-01",
     docPage: "operations/system/external-api/user",
-    path: "/settings/api-clients",
+    path: "/integration/api-clients",
     user: "admin",
     env: "dev",
     steps: async (page) => {
@@ -3182,10 +3182,10 @@ export const shots: Shot[] = [
     },
   },
   {
-    // SY09 端末管理 — 「ディスプレイ」タブ
+    // KD11 端末管理 — 「ディスプレイ」タブ
     id: "kiosk-devices-displays-01",
     docPage: "operations/system/kiosk-device/user",
-    path: "/settings/kiosk-devices",
+    path: "/kiosk/devices",
     user: "admin",
     env: "dev",
     steps: async (page) => {
@@ -3194,10 +3194,10 @@ export const shots: Shot[] = [
     },
   },
   {
-    // SY09 ディスプレイの詳細 — 表示内容 / 設定 / 履歴
+    // KD11 ディスプレイの詳細 — 表示内容 / 設定 / 履歴
     id: "kiosk-display-detail-01",
     docPage: "operations/system/kiosk-device/user",
-    path: "/settings/kiosk-devices/displays/c9a00000-0000-4000-8000-000000000201",
+    path: "/kiosk/devices/displays/c9a00000-0000-4000-8000-000000000201",
     user: "admin",
     env: "dev",
     steps: async (page) => {
@@ -3205,7 +3205,7 @@ export const shots: Shot[] = [
       await page.getByRole("tab", { name: "表示内容" }).first().waitFor();
     },
   },
-  // ── SY0D ログイン履歴: 1 人に絞る（SY01 ユーザー詳細の「すべて見る」から）──
+  // ── ZL14 ログイン履歴: 1 人に絞る（ZU11 ユーザー詳細の「すべて見る」から）──
   {
     id: "login-history-user-01",
     docPage: "operations/system/login-history/user",
@@ -3213,7 +3213,7 @@ export const shots: Shot[] = [
     user: "admin",
     steps: async (page) => {
       await page.getByText("demo3", { exact: true }).first().click();
-      await page.getByRole("link", { name: "ログイン履歴（SY0D）ですべて見る" }).click();
+      await page.getByRole("link", { name: "ログイン履歴（ZL14）ですべて見る" }).click();
       await page.waitForURL(/\/settings\/login-history\?/);
       // 絞り込み欄に選んだ人の名前が出て、シードの 4 件が並ぶまで待つ
       await page.getByText("198.51.100.7").first().waitFor();

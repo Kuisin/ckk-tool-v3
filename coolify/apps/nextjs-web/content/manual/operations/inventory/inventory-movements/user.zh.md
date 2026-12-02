@@ -2,7 +2,7 @@
 title: "出入库单 — 操作手册"
 description: "以单据形式查看库存每一次变动的记录。单据由业务处理自动生成，无法在本画面手动新建。"
 ---
-以单据形式查看库存 **每一次变动的记录** 的应用。操作码是 `ST04`。
+以单据形式查看库存 **每一次变动的记录** 的应用。操作码是 `IM11`。
 
 > ⚠️ 本应用目前 **仅在测试环境** 中可用。在正式投入使用之前，画面和操作步骤可能会有变化。
 
@@ -14,7 +14,7 @@ description: "以单据形式查看库存每一次变动的记录。单据由业
 - 可按事由（由什么引起）・据点缩小范围查找。
 - 可从单据追溯到引发它的原始文档（工单・出货单・材料到货・盘点等）。
 
-**本应用没有「新建」功能。** 单据是由引发库存变动的业务处理自动生成的，不是由人在此手动生成的（这是有意为之的设计）。人工手动移动库存的唯一入口是[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（ST06），在那里进行的移动也会作为单据记录在此处。
+**本应用没有「新建」功能。** 单据是由引发库存变动的业务处理自动生成的，不是由人在此手动生成的（这是有意为之的设计）。人工手动移动库存的唯一入口是[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12），在那里进行的移动也会作为单据记录在此处。
 
 ## 术语（本页出现的词语）
 
@@ -30,17 +30,17 @@ description: "以单据形式查看库存每一次变动的记录。单据由业
 | 指示書完了（工单完成） | [工单](/manual/zh/operations/production/work-order/user)的全部工序完成，良品（・半成品）入库 |
 | 指示書打ち切り（工单中止） | 对进行中的[工单](/manual/zh/operations/production/work-order/user)执行「打ち切り」（中止），加工到一半的物品作为在制品退回库存时 |
 | 出荷（出货） | 通过[出货单](/manual/zh/operations/shipping/delivery-order/user)发货 |
-| 素材入荷（材料到货） | 在[材料到货](/manual/zh/operations/purchasing/material-receipt/user)（PU03）登记到货 |
-| 在庫移動（库存调拨） | 在[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（ST01）中通过「移动」变更存放位置 |
+| 素材入荷（材料到货） | 在[材料到货](/manual/zh/operations/purchasing/material-receipt/user)（PO21）登记到货 |
+| 在庫移動（库存调拨） | 在[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（IS11）中通过「移动」变更存放位置 |
 | 引当予約（预留） | 订单明细的「库存核对」，或工单获得批准而预留库存 |
 | 予約解除（解除预留） | 占用被解除 |
-| 棚卸調整（盘点调整） | 确定[棚卸](/manual/zh/operations/inventory/stock-takes/user)（ST05）并纠正数量偏差时（没有偏差的盘点不会生成单据） |
-| 手動（手动） | 在[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（ST06）中由人工手动记录出入库 |
+| 棚卸調整（盘点调整） | 确定[棚卸](/manual/zh/operations/inventory/stock-takes/user)（IC11）并纠正数量偏差时（没有偏差的盘点不会生成单据） |
+| 手動（手动） | 在[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）中由人工手动记录出入库 |
 | 外注支給（外协发出） | 将工序的物品交给外协厂商时（寄存库存增加） |
 | 外注戻り（外协返回） | 物品从外协厂商返回时（寄存库存减少） |
 | 返品（销售退货） | 出货后客户退货时（库存返回；出货单与请款不会变动） |
 | 再研磨受入（再研磨接收） | 完成[工单](/manual/zh/operations/production/work-order/user)的「製品受入（再研磨）」，从客户接收的刀具作为**客户寄存品**入库时（不会进入本公司库存） |
-| 仕掛品の分類（在制品分类） | 在[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（ST01）的在制品标签中执行「分類する」（分类）时。实物不移动，只改变登记的品目和加工状态 |
+| 仕掛品の分類（在制品分类） | 在[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（IS11）的在制品标签中执行「分類する」（分类）时。实物不移动，只改变登记的品目和加工状态 |
 | 不明（移行前）（未知・迁移前） | 库存系统重建之前遗留的旧记录，事由不明 |
 
 ## 画面的查看方式
@@ -70,19 +70,19 @@ description: "以单据形式查看库存每一次变动的记录。单据由业
 - **ロット番号**（批次号）… 产品情况下的批次号。
 - **保管場所・棚**（存放位置・货架）… 该明细的存放位置和货架。
 - **数量**（数量）… 变动的数量。
-- **備考**（备注）… 该明细的补充说明。显示「**在庫不足のまま出庫**」（库存不足仍出库）的行，表示出货数量超过了台账上的数量（[出货单](/manual/zh/operations/shipping/delivery-order/user)在库存不足时也不会被阻止）。该品目的库存已变为负数，请通过[棚卸](/manual/zh/operations/inventory/stock-takes/user)（ST05）或[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（ST06）恢复。
+- **備考**（备注）… 该明细的补充说明。显示「**在庫不足のまま出庫**」（库存不足仍出库）的行，表示出货数量超过了台账上的数量（[出货单](/manual/zh/operations/shipping/delivery-order/user)在库存不足时也不会被阻止）。该品目的库存已变为负数，请通过[棚卸](/manual/zh/operations/inventory/stock-takes/user)（IC11）或[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）恢复。
 
-**本画面没有编辑・取消操作。** 单据是已确定的记录，之后无法修改内容。若有错误，请修正原始业务（工单・出货单等），或通过[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（ST06）或[棚卸](/manual/zh/operations/inventory/stock-takes/user)（ST05）调整为正确状态。
+**本画面没有编辑・取消操作。** 单据是已确定的记录，之后无法修改内容。若有错误，请修正原始业务（工单・出货单等），或通过[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）或[棚卸](/manual/zh/operations/inventory/stock-takes/user)（IC11）调整为正确状态。
 
 使用本应用需要库存权限。
 
 ## 常见问题・遇到困难时
 
 **Q. 我想新建一张单据，但没有相应的按钮。**
-A. 本应用没有「新建」功能。想手动移动库存时，请使用[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（ST06）。在那里进行的移动会以「事由：手动」的单据出现在此一览中。
+A. 本应用没有「新建」功能。想手动移动库存时，请使用[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）。在那里进行的移动会以「事由：手动」的单据出现在此一览中。
 
 **Q. 我做了盘点，却没有出现单据。**
-A. 若盘点的数量与账面数量一致（没有偏差），确定[棚卸](/manual/zh/operations/inventory/stock-takes/user)（ST05）也不会生成单据 —— 这表示没有需要纠正的地方。
+A. 若盘点的数量与账面数量一致（没有偏差），确定[棚卸](/manual/zh/operations/inventory/stock-takes/user)（IC11）也不会生成单据 —— 这表示没有需要纠正的地方。
 
 **Q. 我想修改单据的内容。**
 A. 无法在本画面修改。请修正原始业务，或生成一张新的单据（手动出入库或盘点）将其调整为正确状态。

@@ -49,7 +49,7 @@ screenshots:
 
 ### 操作（だれが・なにを）
 
-1. [価格試算](/manual/ja/operations/sales/trial-estimate/user)（`SA01`）で製品の材料・寸法・加工の条件を入力し、保存する。
+1. [価格試算](/manual/ja/operations/sales/trial-estimate/user)（`SP11`）で製品の材料・寸法・加工の条件を入力し、保存する。
 
 ![材料構成を入力した価格試算の新規画面。保存ボタンが赤枠で強調されている](../assets/screenshots/flow-trial-estimate-save-01.png)
 
@@ -67,7 +67,7 @@ screenshots:
 
 ### 操作（だれが・なにを）
 
-1. [価格表](/manual/ja/operations/sales/price-list/user)（`SA02`）で顧客と製品を選び、確定済みの価格試算を単価のもとに選ぶ（手入力もできる）。
+1. [価格表](/manual/ja/operations/sales/price-list/user)（`SP21`）で顧客と製品を選び、確定済みの価格試算を単価のもとに選ぶ（手入力もできる）。
 2. 注文種別（本番・テスト・サンプル・その他）ごとの価格と数量の段階を決めて、保存する。
 
 ![価格表の新規画面。保存ボタンが赤枠で強調されている](../assets/screenshots/flow-price-list-01.png)
@@ -82,7 +82,7 @@ screenshots:
 
 ### 操作（だれが・なにを）
 
-1. [見積書](/manual/ja/operations/sales/quote/user)（`SA03`）で顧客・製品・数量を入力する。
+1. [見積書](/manual/ja/operations/sales/quote/user)（`SQ11`）で顧客・製品・数量を入力する。
 
 ![見積書の新規画面。価格表から自動計算された単価の表示が赤枠で強調されている](../assets/screenshots/flow-quote-01.png)
 
@@ -104,10 +104,10 @@ screenshots:
 
 ### 操作（だれが・なにを）
 
-1. 社内営業（または社内営業補助）が[設計依頼書](/manual/ja/operations/sales/design-request/user)（`SA06`）を起票する。見積書・注文明細・製品マスタの「…」メニューから開くと、参照元が入った状態で始められる。**製品と担当者は必須**である。
+1. 社内営業（または社内営業補助）が[設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`）を起票する。見積書・注文明細・製品マスタの「…」メニューから開くと、参照元が入った状態で始められる。**製品と担当者は必須**である。
 2. 内容が固まったら「承認依頼」を押す。承認されると**未着手**（承認済み・着手待ち）になる。
 3. 指名された製造の担当者が「着手」を押す。
-4. 図面ができたら、依頼の画面の「設計図に登録」から[設計図](/manual/ja/operations/production/design-file/user)（`PD06`）に版として登録し、依頼へ戻って「完了」を押す。**成果物が 1 件も無いと完了できない。**
+4. 図面ができたら、依頼の画面の「設計図に登録」から[設計図](/manual/ja/operations/production/design-file/user)（`WD21`）に版として登録し、依頼へ戻って「完了」を押す。**成果物が 1 件も無いと完了できない。**
 
 ![未着手の設計依頼。着手ボタンが赤枠で強調されている](../assets/screenshots/flow-design-request-01.png)
 
@@ -125,7 +125,7 @@ screenshots:
 
 ### 操作（だれが・なにを）
 
-1. 顧客から届いた注文書（FAX・PDF）を[注文請書](/manual/ja/operations/sales/order-acceptance/user)（`SA04`）に取り込み、読み取り結果を確認・修正する。配送方法（通常配送・ユーザー直送）とエンドユーザー（最終需要家）も、明細ごとにここで決める。**ユーザー直送の行でエンドユーザーが未指定のままだと、承認依頼も確定もできない**。顧客が自前の納品書（バーコード印字など）を用意する取引なら「顧客提供の納品書」を付けておく（出荷準備の担当者への目印。下書きのうちだけ変えられる）。
+1. 顧客から届いた注文書（FAX・PDF）を[注文請書](/manual/ja/operations/sales/order-acceptance/user)（`SO11`）に取り込み、読み取り結果を確認・修正する。配送方法（通常配送・ユーザー直送）とエンドユーザー（最終需要家）も、明細ごとにここで決める。**ユーザー直送の行でエンドユーザーが未指定のままだと、承認依頼も確定もできない**。顧客が自前の納品書（バーコード印字など）を用意する取引なら「顧客提供の納品書」を付けておく（出荷準備の担当者への目印。下書きのうちだけ変えられる）。
 2. 内容が確定したら承認を依頼する。承認者は内容を確認して「承認」する。
 
 ![承認依頼中の注文請書。承認の操作が赤枠で強調されている](../assets/screenshots/flow-order-acceptance-01.png)
@@ -153,7 +153,7 @@ screenshots:
 
 ### 操作（だれが・なにを）
 
-1. 注文明細から[指示書](/manual/ja/operations/production/work-order/user)（`PD02`）を作る。在庫から出す分と新しく作る分を分け、製造分は工程を順番に並べる（前回の指示書のコピーもできる）。
+1. 注文明細から[指示書](/manual/ja/operations/production/work-order/user)（`WO11`）を作る。在庫から出す分と新しく作る分を分け、製造分は工程を順番に並べる（前回の指示書のコピーもできる）。
 2. 保存し、承認を依頼する。
 
 ![注文明細から作る指示書の新規画面。保存ボタンが赤枠で強調されている](../assets/screenshots/flow-work-order-new-01.png)
@@ -167,7 +167,7 @@ screenshots:
 
 ### 操作（だれが・なにを）
 
-1. 承認者が[未処理一覧](/manual/ja/operations/general/my-tasks/user)（`CM01`）または指示書の画面で内容を確認し、「承認」する。問題があれば「差し戻し」を選ぶ。
+1. 承認者が[未処理一覧](/manual/ja/operations/general/my-tasks/user)（`GT11`）または指示書の画面で内容を確認し、「承認」する。問題があれば「差し戻し」を選ぶ。
 
 ![承認依頼中の指示書。承認ボタンが赤枠で強調されている](../assets/screenshots/flow-approval-01.png)
 
@@ -205,7 +205,7 @@ screenshots:
 
 ### 操作（だれが・なにを）
 
-1. [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`SH01`）で注文請書を選ぶと、出荷できる注文明細が入る。完成したロットから出荷する数を決めて保存する。複数の注文請書を 1 つの出荷書に載せられるのは、**同一顧客・同一出荷先・同一配送方法**のときだけである（ユーザー直送は、さらに同一エンドユーザー）。
+1. [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`DO11`）で注文請書を選ぶと、出荷できる注文明細が入る。完成したロットから出荷する数を決めて保存する。複数の注文請書を 1 つの出荷書に載せられるのは、**同一顧客・同一出荷先・同一配送方法**のときだけである（ユーザー直送は、さらに同一エンドユーザー）。
 
 ![出荷書の新規画面。注文請書の選択欄が赤枠で強調されている](../assets/screenshots/flow-delivery-order-01.png)
 
@@ -223,7 +223,7 @@ screenshots:
 
 ### 操作（だれが・なにを）
 
-1. [納品書](/manual/ja/operations/shipping/delivery-note/user)（`SH02`）は**作らない** — 前段で出荷書を「確定」した時点で自動でできている。出荷書の「納品書」タブか納品書アプリの一覧から開き、届け先と価格記載を確かめる。**できた時点で発行済**なので納品書側で直す操作は無い — 間違いがあれば正しい注文請書・出荷書から作り直す。
+1. [納品書](/manual/ja/operations/shipping/delivery-note/user)（`DN11`）は**作らない** — 前段で出荷書を「確定」した時点で自動でできている。出荷書の「納品書」タブか納品書アプリの一覧から開き、届け先と価格記載を確かめる。**できた時点で発行済**なので納品書側で直す操作は無い — 間違いがあれば正しい注文請書・出荷書から作り直す。
 
 ![確定した出荷書の納品書タブ。自動でできた 2 通が並んでいる](../assets/screenshots/flow-delivery-note-01.png)
 
@@ -240,7 +240,7 @@ screenshots:
 
 ### 操作（だれが・なにを）
 
-1. [締日処理](/manual/ja/operations/billing/billing-closing/user)（`BL02`）で日付（既定は今日）を選び、「締日処理を実行」する。その日までに締日が来た顧客の分がまとめて締まる。
+1. [締日処理](/manual/ja/operations/billing/billing-closing/user)（`BC11`）で日付（既定は今日）を選び、「締日処理を実行」する。その日までに締日が来た顧客の分がまとめて締まる。
 
 ![締日処理の一覧画面。締日処理を実行ボタンが赤枠で強調されている](../assets/screenshots/flow-billing-closing-01.png)
 
@@ -248,7 +248,7 @@ screenshots:
 
 ![締日処理の詳細画面。請求書を生成ボタンが赤枠で強調されている](../assets/screenshots/flow-invoice-generate-01.png)
 
-3. [請求書](/manual/ja/operations/billing/invoice/user)（`BL01`）を発行して顧客へ送り、「送付済」にする。入金を確認したら「支払済」にする。
+3. [請求書](/manual/ja/operations/billing/invoice/user)（`BI11`）を発行して顧客へ送り、「送付済」にする。入金を確認したら「支払済」にする。
 
 ![請求書の操作メニュー。送付済みにするが赤枠で強調されている](../assets/screenshots/flow-invoice-send-01.png)
 

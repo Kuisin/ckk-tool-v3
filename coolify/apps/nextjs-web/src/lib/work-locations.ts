@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * work-locations.ts — 作業場所マスタ (MS0D) の server ヘルパ。
+ * work-locations.ts — 作業場所マスタ (OL11) の server ヘルパ。
  *
  * 場所の**種別**（machine / area …）は管理者定義 — `app.system_settings` の
  * `work_location.types`（lib/app-config.ts の generic KV）に保持し、スキーマ
@@ -112,7 +112,7 @@ export async function fetchMachineModelOptions(
 }
 
 /**
- * 拠点付きの作業場所 Select 用（SY09 端末の既定作業場所など）。
+ * 拠点付きの作業場所 Select 用（KD11 端末の既定作業場所など）。
  * plantId はグループの拠点（null = 拠点指定なし — どの拠点でも選択可）。
  */
 export async function fetchWorkLocationOptionsWithPlant(): Promise<

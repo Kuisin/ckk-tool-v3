@@ -24,12 +24,12 @@ sequenceDiagram
 
 ## Registering
 
-1. Open [API Clients](/manual/en/operations/system/external-api/user) (`SY0I`) and press "New" in the "**Outbound webhooks**" section below.
+1. Open [API Clients](/manual/en/operations/system/external-api/user) (`XA11`) and press "New" in the "**Outbound webhooks**" section below.
 2. Choose a name, the API client, the endpoint URL and the events you want, then save.
 3. **The signing secret (`whsec_…`) is shown exactly once.** Copy it now — it cannot be shown again (if you lose it, use "Rotate signing secret").
 4. Press "**Send test**" to check connectivity (one `webhook.ping` is sent).
 
-Adding an endpoint, changing its URL, rotating its secret and enabling it need approval through [Privileged Access](/manual/en/operations/system/privileged-access/user) (`SY0G`), because they open a path for data to leave. Disabling, deleting, test sends and redelivering failures need no approval.
+Adding an endpoint, changing its URL, rotating its secret and enabling it need approval through [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`), because they open a path for data to leave. Disabling, deleting, test sends and redelivering failures need no approval.
 
 ### Endpoint URL rules
 

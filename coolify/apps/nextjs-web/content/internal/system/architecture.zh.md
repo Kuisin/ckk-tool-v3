@@ -174,12 +174,12 @@ mb -> db "分析视图（只读）"
 | Samba AD / Authentik | 员工身份（AD → 员工名册同步）与单点登录 | 由 `vpn-ldap` 经 VPN 连接。IdP 位于**另一台服务器** | 单点登录失败。单点登录只能在公司 LAN / VPN 内完成（这是网络的性质，不是故障） |
 | Cloudflare | 公开域名（`app.ckk-tool.co.jp` 等）的隧道和 DNS（证书的 DNS-01） | `cloudflared` 向外建立隧道，没有开放入站端口 | 公司外部无法访问。LAN 内仍可经 `nginx-proxy` 使用 |
 | Sakura 邮件服务器 | 发送通知邮件（`no-reply@`）、接收订单邮件（`order-intake@`）以及创建邮箱 | 发送：`mailrelay` → Sakura（SMTP 认证）。接收：`intake-gateway` 通过 IMAP 轮询。创建：admintools 操作控制面板 | 发送由中继重发。接收的邮件会堆积，恢复后再导入 |
-| 外部 AI 服务商 | 订单・送货单识别和 AI 辅助（关键词候选）所用的**模型** | 由 `po-extract` 通过 HTTPS 调用，**仅在 SY0E 中设置时**。默认使用本地 ollama | 未设置则无影响。已设置时识别失败，由人工录入 |
+| 外部 AI 服务商 | 订单・送货单识别和 AI 辅助（关键词候选）所用的**模型** | 由 `po-extract` 通过 HTTPS 调用，**仅在 XI11 中设置时**。默认使用本地 ollama | 未设置则无影响。已设置时识别失败，由人工录入 |
 | 推送服务 | 浏览器推送通知 | nextjs-web 通过 Web Push（VAPID）发送 | 应用内通知和邮件通知仍会送达 |
 | 汇率 API | 币种主数据的换算汇率（以 100 日元为基准） | `fx-rates` 每日获取 | 沿用上次的汇率（仅用于分析换算，业务不受影响） |
 | King of Time | 考勤数据（Metabase 的劳务仪表板） | 由 `kot-import` 获取 | 仪表板数据变旧 |
-| TKC FX4クラウド | 会计 | **不直接连接。** 由人导入 SY0J 生成的记账凭证 CSV | — |
-| n8n 等外部对接 | 使用业务数据的外部自动化 | `/api/v1`（只读 API）和出站 Webhook（SY0I） | 仅外部处理延迟。Webhook 会重发 |
+| TKC FX4クラウド | 会计 | **不直接连接。** 由人导入 XC11 生成的记账凭证 CSV | — |
+| n8n 等外部对接 | 使用业务数据的外部自动化 | `/api/v1`（只读 API）和出站 Webhook（XA11） | 仅外部处理延迟。Webhook 会重发 |
 | GitHub | 源代码与部署的起点 | push / 合并后由 Coolify 自动构建（SSH 部署密钥） | 不会发布新版本，运行中的版本保持不变 |
 
 ## 2. 容器
@@ -191,7 +191,7 @@ mb -> db "分析视图（只读）"
 | 容器 | 职责 | 环境 |
 |---|---|---|
 | `nextjs-web` | 主应用。所有类别的画面、Server Action（写入）、`/api/*`（PDF・SSE・导入・外部 API）、通知、定时处理（导入轮询・通知邮件・结算自动运行・Webhook 发送）、手册（`/manual`・`/admin-manual`）、客户门户（`/portal`） | dev / main |
-| `nextjs-kiosk` | 共用终端。二维码卡 + PIN 登录、工序执行・工单扫描・工单列表。**自己持有写入路径**（不调用主应用的内部 API）。通过 WebSocket 发布终端在线状态（由主应用的 SY09 查看）。管理显示屏（`/display`）也由这里提供 | dev / main |
+| `nextjs-kiosk` | 共用终端。二维码卡 + PIN 登录、工序执行・工单扫描・工单列表。**自己持有写入路径**（不调用主应用的内部 API）。通过 WebSocket 发布终端在线状态（由主应用的 KD11 查看）。管理显示屏（`/display`）也由这里提供 | dev / main |
 | `po-extract` | 单据识别（三阶段：OCR → 视觉 → LLM）以及无纸化 AI 辅助 `/generate`。仅内部 | dev / main |
 | `ckk-db` | PostgreSQL 17。业务数据・权限视图・审计日志・单据编号（触发器）・全文检索（PGroonga）・数据库端定时处理（pg_cron） | dev / main |
 | `seaweedfs` / `gotenberg` | 文件存储（S3 API）/ PDF 生成（HTML → PDF） | dev / main |
@@ -267,15 +267,15 @@ adm -> adt
 
 | 类别 | 应用（操作代码） | 主要使用的容器・外部服务 |
 |---|---|---|
-| 通用 | 未处理列表 CM01・表单 CM02・内部文档 CM03 | nextjs-web・ckk-db |
-| 销售 | 价格试算 SA01・价格表 SA02・报价单 SA03・订单确认书 SA04・订单明细 SA05・设计委托单 SA06 | + gotenberg（PDF）・po-extract / intake-gateway（订单导入） |
-| 采购 | 采购申请 PU01・材料采购单 PU02・材料到货 PU03・外协委托单 PU04 | + po-extract（识别报价单・送货单） |
-| 生产 | 工单 PD02・未处理工单 PD05・图纸 PD06・作业场所一览 PD09 | + nextjs-kiosk（工序执行）・seaweedfs（图纸） |
-| 库存 | 库存管理 ST01・出入库单 ST04・盘点 ST05・手动出入库 ST06 | nextjs-web・nextjs-kiosk |
-| 出货 | 出货单 SH01・送货单 SH02・未处理出货 SH03 | + gotenberg |
-| 请款 | 请款单 BL01・结算处理 BL02 | + gotenberg・TKC FX4クラウド（记账凭证 CSV） |
-| 主数据 | 业务伙伴・产品・材料类别・材料・工序・检查表・审批设置・据点・作业场所・存放位置・税种・费用项目・再研磨服务・本公司法人（MS01〜MS0I） | + fx-rates（币种） |
-| 文档 | 操作手册 DC01・管理手册 DC02 | + manual-videos（视频） |
-| 系统 | 用户・权限・应用・文件・操作历史・二维码卡・终端・订单导入・登录历史・AI 服务商・通知邮件・特权访问・客户门户・外部 API・会计对接（SY01〜SY0J） | + vpn-ldap（AD）・mailrelay・外部 AI・推送服务 |
+| 通用 | 未处理列表 GT11・表单 GF11・内部文档 GD11 | nextjs-web・ckk-db |
+| 销售 | 价格试算 SP11・价格表 SP21・报价单 SQ11・订单确认书 SO11・订单明细 SO21・设计委托单 WD11 | + gotenberg（PDF）・po-extract / intake-gateway（订单导入） |
+| 采购 | 采购申请 PR11・材料采购单 PO11・材料到货 PO21・外协委托单 PS11 | + po-extract（识别报价单・送货单） |
+| 生产 | 工单 WO11・未处理工单 WO21・图纸 WD21・作业场所一览 WL11 | + nextjs-kiosk（工序执行）・seaweedfs（图纸） |
+| 库存 | 库存管理 IS11・出入库单 IM11・盘点 IC11・手动出入库 IM12 | nextjs-web・nextjs-kiosk |
+| 出货 | 出货单 DO11・送货单 DN11・未处理出货 DO21 | + gotenberg |
+| 请款 | 请款单 BI11・结算处理 BC11 | + gotenberg・TKC FX4クラウド（记账凭证 CSV） |
+| 主数据 | 业务伙伴・产品・材料类别・材料・工序・检查表・审批设置・据点・作业场所・存放位置・税种・费用项目・再研磨服务・本公司法人（MB11〜OC11） | + fx-rates（币种） |
+| 文档 | 操作手册 HM11・管理手册 HM21 | + manual-videos（视频） |
+| 系统 | 用户・权限・应用・文件・操作历史・二维码卡・终端・订单导入・登录历史・AI 服务商・通知邮件・特权访问・客户门户・外部 API・会计对接（ZU11〜XC11） | + vpn-ldap（AD）・mailrelay・外部 AI・推送服务 |
 | 共用终端 | 工序执行・工单扫描・工单列表 | nextjs-kiosk・ckk-db |
 | 分析 | Metabase 仪表板・内部 AI 聊天 | Metabase・open-webui・kot-import |

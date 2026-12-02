@@ -34,7 +34,7 @@ export async function register() {
 
   // 通知メールのダイジェスト（見逃した未読だけをまとめて 1 通）。
   // **刻みは固定で、送信間隔そのものではない** — 実際に送るかどうかは
-  // 毎回 SY0F の設定（間隔・猶予）を読んで決めるので、設定を変えても
+  // 毎回 CN11 の設定（間隔・猶予）を読んで決めるので、設定を変えても
   // 再起動が要らない。既定 5 分刻み（NOTIFICATION_DIGEST_TICK_MS）。
   const { runNotificationDigest } = await import("./lib/notification-digest");
   const digestTick = intervalMs("NOTIFICATION_DIGEST_TICK_MS", 5 * 60_000);

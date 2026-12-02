@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * ファイル管理 (SY06) — フォルダ権限（file_folder_grants）の管理アクション。
+ * ファイル管理 (ZF11) — フォルダ権限（file_folder_grants）の管理アクション。
  * 権限付与・剥奪は system:ADMIN のみ。付与対象ユーザーの選択肢もここで返す。
  */
 

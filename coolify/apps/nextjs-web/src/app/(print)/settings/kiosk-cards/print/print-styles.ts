@@ -127,7 +127,7 @@ export function kioskCardPrintStyles(dims: {
     .kiosk-print-user { font-size: 13pt; font-weight: 700; overflow-wrap: anywhere; }
     /* 未割当カード: 割当後に氏名を手書きする記名線 */
     .kiosk-print-user-line { display: block; height: 9mm; border-bottom: 0.35mm solid #333333; }
-    /* カード識別 No.（SY08 一覧の表示末尾と一致 — 整理・照合用） */
+    /* カード識別 No.（KC11 一覧の表示末尾と一致 — 整理・照合用） */
     .kiosk-print-shortcode {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 10pt;

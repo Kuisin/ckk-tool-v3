@@ -34,13 +34,13 @@ process-sales
 
 | 段階 | 何をするか | 担当 | 使うアプリ |
 |------|-----------|------|-----------|
-| 1. 単価を計算する | 材料費や加工費から、その製品の見積単価を計算する | 社内営業 | [価格試算](/manual/ja/operations/sales/trial-estimate/user)（`SA01`） |
-| 2. 顧客ごとの価格を決める | 顧客と製品の組み合わせで価格表を作る。数量が多いほど安くする設定もここで決める | 社内営業 | [価格表](/manual/ja/operations/sales/price-list/user)（`SA02`） |
-| 3. 見積書を出す | 価格表の単価で見積書を作り、PDF を顧客へ提出する | 社内営業 | [見積書](/manual/ja/operations/sales/quote/user)（`SA03`） |
-| 4. 注文を受ける | 顧客から届いた注文書を取り込み、内容を確認して承認を得る | 社内営業補助 | [注文請書](/manual/ja/operations/sales/order-acceptance/user)（`SA04`） |
-| 5. 受注を確定する | 承認された注文請書を確定し、明細ごとに注文明細を作る | 社内営業補助 | 注文明細（`SA05`） |
-| 6. 製造を指示する | 在庫分と製造分に分けて指示書を作る | 社内営業補助 | [指示書](/manual/ja/operations/production/work-order/user)（`PD02`） |
-| （並行）設計図が無いとき | 設計依頼書を起票し、承認を経て製造が図面を作る | 社内営業 / 社内営業補助 → 製造 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`SA06`） |
+| 1. 単価を計算する | 材料費や加工費から、その製品の見積単価を計算する | 社内営業 | [価格試算](/manual/ja/operations/sales/trial-estimate/user)（`SP11`） |
+| 2. 顧客ごとの価格を決める | 顧客と製品の組み合わせで価格表を作る。数量が多いほど安くする設定もここで決める | 社内営業 | [価格表](/manual/ja/operations/sales/price-list/user)（`SP21`） |
+| 3. 見積書を出す | 価格表の単価で見積書を作り、PDF を顧客へ提出する | 社内営業 | [見積書](/manual/ja/operations/sales/quote/user)（`SQ11`） |
+| 4. 注文を受ける | 顧客から届いた注文書を取り込み、内容を確認して承認を得る | 社内営業補助 | [注文請書](/manual/ja/operations/sales/order-acceptance/user)（`SO11`） |
+| 5. 受注を確定する | 承認された注文請書を確定し、明細ごとに注文明細を作る | 社内営業補助 | 注文明細（`SO21`） |
+| 6. 製造を指示する | 在庫分と製造分に分けて指示書を作る | 社内営業補助 | [指示書](/manual/ja/operations/production/work-order/user)（`WO11`） |
+| （並行）設計図が無いとき | 設計依頼書を起票し、承認を経て製造が図面を作る | 社内営業 / 社内営業補助 → 製造 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） |
 
 ## それぞれの段階でおきること
 
@@ -54,7 +54,7 @@ process-sales
 
 顧客と製品の組み合わせで 1 つの価格表を作る。注文種別（本番・テスト・サンプル・その他）ごとに価格を分けて持て、数量の範囲ごとに単価を変えられる。価格表は発行会社（[自社法人](/manual/ja/operations/masters/own-company/user)）ごとに別々に持つ（操作手順 … [標準フロー §2](/manual/ja/process/default-flow#stage-2)）。
 
-研ぎ直し（再研磨）の役務は価格試算を使わず、[再研磨品目](/manual/ja/operations/masters/regrind-item/user)（`MS0H`）に標準価格を持つ。顧客ごとに値段を変えるときだけ価格表を作り、どの工具を研ぐかで値段を分けることもできる。当たる価格表が無い再研磨品目は標準価格になる。
+研ぎ直し（再研磨）の役務は価格試算を使わず、[再研磨品目](/manual/ja/operations/masters/regrind-item/user)（`MP21`）に標準価格を持つ。顧客ごとに値段を変えるときだけ価格表を作り、どの工具を研ぐかで値段を分けることもできる。当たる価格表が無い再研磨品目は標準価格になる。
 
 基準単価を手で入れた・価格試算と違う単価にした・段階の単価を上書きした価格表は、[承認設定](/manual/ja/operations/masters/approval-setting/user#custom-value-approval)に「独自値の追加承認」の段があれば承認を通る。**承認依頼中・差し戻しの間は、その価格表は見積書・注文請書の単価に使われない。** 段が無ければそのまま使える。
 
@@ -114,7 +114,7 @@ flowchart TD
 
 その製品 × 受注元の系列にすでに版があれば**改訂**、無ければ**新規**が自動で決まり（手で切り替えることもできる）、改訂では変更理由が要る。
 
-**図面そのものは[設計図](/manual/ja/operations/production/design-file/user)（PD06）が持つ。** 依頼は「作ってほしい」という起票で、できた図面は設計図に版として登録する（プレビュー用・図面データ・参考資料をまとめて 1 版）。版は「製品 × 受注元」ごとに数える。依頼はその成果物が 1 件以上登録されてはじめて完了できる。
+**図面そのものは[設計図](/manual/ja/operations/production/design-file/user)（WD21）が持つ。** 依頼は「作ってほしい」という起票で、できた図面は設計図に版として登録する（プレビュー用・図面データ・参考資料をまとめて 1 版）。版は「製品 × 受注元」ごとに数える。依頼はその成果物が 1 件以上登録されてはじめて完了できる。
 
 ![未着手の設計依頼。着手ボタンが赤枠で強調されている](../assets/screenshots/flow-design-request-01.png)
 

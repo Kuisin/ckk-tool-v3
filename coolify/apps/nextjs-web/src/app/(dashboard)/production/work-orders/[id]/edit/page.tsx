@@ -18,7 +18,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-/** 指示書 編集 (PD22 → edit). DRAFT のみ — それ以外は詳細へ戻す。 */
+/** 指示書 編集 (WO13 → edit). DRAFT のみ — それ以外は詳細へ戻す。 */
 export default async function ProductionWorkOrdersEditPage({
   params,
   searchParams,

@@ -51,11 +51,11 @@ The same *View* shows different amounts depending on scope. Limited to a plant, 
 
 ## Permissions do not decide who may approve
 
-Who may approve a document is decided by **承認設定 (MS0B)**, not by permissions. How it works and how to set it up is covered in [Approval settings](operations/masters/approval-setting/user).
+Who may approve a document is decided by **承認設定 (CA11)**, not by permissions. How it works and how to set it up is covered in [Approval settings](operations/masters/approval-setting/user).
 
 ## Privileged operations — permission alone is not enough
 
-Revealing a device PIN, issuing a QR card, opening the details of a login record: holding the permission **does not let you do these**. You request them in Privileged Access (`SY0G`) with a reason, and may act only for the window someone else approves.
+Revealing a device PIN, issuing a QR card, opening the details of a login record: holding the permission **does not let you do these**. You request them in Privileged Access (`ZU21`) with a reason, and may act only for the window someone else approves.
 
 The clock starts when you **first perform the operation**, not when it is approved. See [Privileged Access](operations/system/privileged-access/user).
 
@@ -92,7 +92,7 @@ Permissions fall into four kinds. To see which you hold, open [My permissions](/
 | Delivery note | `delivery_note` | Work with delivery notes. |
 | Invoice | `invoice` | Work with invoices. |
 | Billing closing | `billing_closing` | Run billing closings and export for accounting. |
-| Approvals | `approve` | Open the 承認依頼中 tab of the pending list; it shows only requests whose step is yours. Whether you may actually approve is decided by 承認設定 (MS0B), not by this permission. |
+| Approvals | `approve` | Open the 承認依頼中 tab of the pending list; it shows only requests whose step is yours. Whether you may actually approve is decided by 承認設定 (CA11), not by this permission. |
 | Forms | `form` | Create and edit forms and read every response. Who may respond is set per form. |
 | Internal documents | `internal_page` | Use the internal-documents app. Visibility of each document is set per document. |
 

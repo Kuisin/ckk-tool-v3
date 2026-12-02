@@ -69,7 +69,7 @@ model KioskDevice {
   plantId Int? @map("plant_id")
   // 既定の作業場所（任意 — 端末の拠点の作業場所グループに属すること）。
   // キオスクの工程 開始/再開 時に実績（work_order_step_actuals）へ複写される。
-  // 端末設定画面（設定コード認証）と SY09 の両方から変更できる。
+  // 端末設定画面（設定コード認証）と KD11 の両方から変更できる。
   defaultWorkLocationId Int? @map("default_work_location_id")
   // 作業場所の制限を有効化（端末設定画面のトグル）。ON のとき、工程マスタに
   // 許可作業場所がある工程は、この端末の既定作業場所が許可に含まれる場合のみ
@@ -84,12 +84,12 @@ model KioskDevice {
 
   // ログイン前画面（/login, /setup, /device-error, /device-settings）の表示言語。
   // ログイン前はユーザーセッションが無く users.locale を引けないため、共有端末
-  // 自体にこの列を持たせる。未設定 = 既定言語（ja）。SY09 の編集モーダルと
+  // 自体にこの列を持たせる。未設定 = 既定言語（ja）。KD11 の編集モーダルと
   // 端末設定画面（設定コード認証）の両方から変更できる（work_location と同じ
   // 2 入口の約束）。
   locale String?
 
-  // 端末設定画面（ヘッダー5タップ）の解錠コード。SY09 の編集モーダルで管理者が
+  // 端末設定画面（ヘッダー5タップ）の解錠コード。KD11 の編集モーダルで管理者が
   // 確認・再生成し、フロア担当者に伝える運用。平文保持は仕様（低感度の便宜
   // ゲート — 5回失敗/15分ロックで総当たりは不可。認証はデバイストークンが担う）。
   // dbgenerated の文字列は **PostgreSQL が正規化した後の既定値式** と字面まで
@@ -173,7 +173,7 @@ model KioskDevice {
   @@schema("app")
 }
 
-// ─── 端末位置ログ（GPS。端末が 5 分ごとに報告 — SY09 は最新 1 件を表示） ───
+// ─── 端末位置ログ（GPS。端末が 5 分ごとに報告 — KD11 は最新 1 件を表示） ───
 // 保持期間は pg_cron の kiosk_location_retention で 90 日（kiosk-cron.sql）。
 
 model KioskDeviceLocation {
@@ -275,7 +275,7 @@ model KioskSession {
 //   LOGIN/LOGOUT   — kiosk の createSession/destroySession/getSession（暗黙失効）、
 //                    nextjs-web の unlinkDevice/revokeDevice（管理者失効）、
 //                    pg_cron の stale セッション掃除
-// SY09 の「利用履歴」モーダルが表示する。
+// KD11 の「利用履歴」モーダルが表示する。
 
 enum KioskDeviceLogType {
   ONLINE
@@ -306,7 +306,7 @@ model KioskDeviceLog {
 
 // ─── リンクリクエスト（タブレット側が生成する QR/コード） ─────────────────────
 //
-// タブレットの /setup が発行（10分期限）。管理者が SY09 でコードを入力 or
+// タブレットの /setup が発行（10分期限）。管理者が KD11 でコードを入力 or
 // QR をスキャンし、**オープン（PENDING）なプロファイルにのみ**リンクできる。
 // リンク成立で device_id が入り、タブレットのポーリングがそれを検知する。
 
@@ -345,7 +345,7 @@ model KioskLinkRequest {
 // 「その値のまま止まっているオフライン端末」だけで、DB を読める相手は現行値も
 // 読める）。刈り取りは同じ pg_cron ジョブが行う。
 //
-// 参照は SY09 端末詳細（kiosk 権限 = 管理者のみ）。表示は監査ログに残る。
+// 参照は KD11 端末詳細（kiosk 権限 = 管理者のみ）。表示は監査ログに残る。
 
 model KioskUnlockPin {
   id        BigInt   @id @default(autoincrement())

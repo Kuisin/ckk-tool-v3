@@ -12,11 +12,11 @@
  *
  * 種別ごとに「待たせない（即時 1 通）」を選べる余地は残してある。既定は空
  * （＝全部ダイジェスト）で、待たせたくない種別が出てきたら管理者が
- * 通知メール設定（SY0F）で足す。
+ * 通知メール設定（CN11）で足す。
  *
  * DB も server-only も参照しないので単体テストできる。読み書きは
  * `notification-email-settings.ts`、掃き出しは `notification-digest.ts`、
- * 画面は `/settings/notification-email`。
+ * 画面は `/config/notification-email`。
  */
 
 import { z } from "zod";

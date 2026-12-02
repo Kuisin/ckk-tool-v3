@@ -34,13 +34,13 @@ process-sales
 
 | 阶段 | 做什么 | 负责人 | 使用的应用 |
 |------|--------|--------|------------|
-| 1. 计算单价 | 根据材料费、加工费计算该产品的报价单价 | 内部销售 | [价格试算](/manual/zh/operations/sales/trial-estimate/user)（`SA01`） |
-| 2. 按客户确定价格 | 按客户与产品的组合制作价格表。数量越多越便宜的设定也在这里确定 | 内部销售 | [价格表](/manual/zh/operations/sales/price-list/user)（`SA02`） |
-| 3. 出具报价单 | 按价格表的单价制作报价单，将 PDF 提交给客户 | 内部销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SA03`） |
-| 4. 接收订单 | 导入客户发来的订单文件，确认内容并获得审批 | 内部销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SA04`） |
-| 5. 确定接单 | 确定已批准的订单确认书，按明细生成订单明细 | 内部销售助理 | 订单明细（`SA05`） |
-| 6. 下达制造指示 | 分为库存分与制造分制作工单 | 内部销售助理 | [工单](/manual/zh/operations/production/work-order/user)（`PD02`） |
-| （并行）没有图纸时 | 起草设计委托单，经审批后由制造制作图纸 | 内部销售 / 内部销售助理 → 制造 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`SA06`） |
+| 1. 计算单价 | 根据材料费、加工费计算该产品的报价单价 | 内部销售 | [价格试算](/manual/zh/operations/sales/trial-estimate/user)（`SP11`） |
+| 2. 按客户确定价格 | 按客户与产品的组合制作价格表。数量越多越便宜的设定也在这里确定 | 内部销售 | [价格表](/manual/zh/operations/sales/price-list/user)（`SP21`） |
+| 3. 出具报价单 | 按价格表的单价制作报价单，将 PDF 提交给客户 | 内部销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） |
+| 4. 接收订单 | 导入客户发来的订单文件，确认内容并获得审批 | 内部销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） |
+| 5. 确定接单 | 确定已批准的订单确认书，按明细生成订单明细 | 内部销售助理 | 订单明细（`SO21`） |
+| 6. 下达制造指示 | 分为库存分与制造分制作工单 | 内部销售助理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） |
+| （并行）没有图纸时 | 起草设计委托单，经审批后由制造制作图纸 | 内部销售 / 内部销售助理 → 制造 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） |
 
 ## 各阶段发生的事
 
@@ -54,7 +54,7 @@ process-sales
 
 按客户与产品的组合制作 1 张价格表。可以按订单类别（正式・测试・样品・其他）分别设定价格，也可以按数量区间改变单价。价格表按发行公司（[本公司法人](/manual/zh/operations/masters/own-company/user)）分别持有（操作步骤……[标准流程 §2](/manual/zh/process/default-flow#stage-2)）。
 
-重磨（再研磨）服务不使用价格试算，而是在[再研磨品目](/manual/zh/operations/masters/regrind-item/user)（`MS0H`）中持有标准价格。只有需要按客户改变价格时才制作价格表，也可以按重磨哪种刀具分别定价。没有匹配价格表的再研磨品目使用标准价格。
+重磨（再研磨）服务不使用价格试算，而是在[再研磨品目](/manual/zh/operations/masters/regrind-item/user)（`MP21`）中持有标准价格。只有需要按客户改变价格时才制作价格表，也可以按重磨哪种刀具分别定价。没有匹配价格表的再研磨品目使用标准价格。
 
 手动填写基准单价、单价与价格试算不同、或覆盖了数量档单价的价格表，若[审批设置](/manual/zh/operations/masters/approval-setting/user#custom-value-approval)中设有「独自値の追加承認」（自定义值追加审批）的级别，就要经过审批。**审批中・被退回期间，该价格表不会用于报价单・订单确认书的单价。** 若没有这些级别，则可直接使用。
 
@@ -114,7 +114,7 @@ flowchart TD
 
 该产品 × 订货客户的系列中已有版本时会自动判定为**修订**，没有则判定为**新规**（新增）（也可以手动切换），修订时需要填写变更理由。
 
-**图纸本身由[图纸](/manual/zh/operations/production/design-file/user)（PD06）负责。** 委托是「请做这个」的起草，做好的图纸会作为版本登记到图纸中（预览用・图纸数据・参考资料汇总为 1 个版本）。版本按「产品 × 订货客户」分别计数。委托要等成果物登记 1 件以上后才能完成。
+**图纸本身由[图纸](/manual/zh/operations/production/design-file/user)（WD21）负责。** 委托是「请做这个」的起草，做好的图纸会作为版本登记到图纸中（预览用・图纸数据・参考资料汇总为 1 个版本）。版本按「产品 × 订货客户」分别计数。委托要等成果物登记 1 件以上后才能完成。
 
 ![尚未开工的设计委托。开工按钮以红框强调](../assets/screenshots/flow-design-request-01.png)
 

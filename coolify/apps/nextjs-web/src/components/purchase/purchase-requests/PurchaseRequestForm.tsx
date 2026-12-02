@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PurchaseRequestForm — 購買依頼 新規作成 / 編集 (PU01, design.md §8.3)。
+ * PurchaseRequestForm — 購買依頼 新規作成 / 編集 (PR11, design.md §8.3)。
  *
  * ヘッダ（依頼理由 / 備考）+ 明細 1..N 行（素材 SearchSelect / 入荷先拠点
  * Select / 数量 + 単位 / 希望納期 / 備考）。単価・金額は持たない
@@ -85,7 +85,7 @@ const emptyItem = (): ItemForm => ({
   materialLabel: "",
   plantId: null,
   quantity: 1,
-  // 単位は素材を選んだときに素材マスタから入る（PU02 / PU03 と同じ）。
+  // 単位は素材を選んだときに素材マスタから入る（PO11 / PO21 と同じ）。
   unit: "",
   desiredAt: null,
   notes: "",
@@ -139,7 +139,7 @@ export function PurchaseRequestForm({
   });
 
   /**
-   * 素材を選んだらその単位を素材マスタから引いて固定する（PU02 と同じ）。
+   * 素材を選んだらその単位を素材マスタから引いて固定する（PO11 と同じ）。
    * 依頼の単位がマスタと違うと「発注書へ変換」した発注書が保存できない
    * （発注側は単位の不一致を拒む）ので、単位は依頼の時点で閉じる。
    * 行ごとに世代を数え、選び直しが重なったら最後の選択だけを採用する。

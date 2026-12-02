@@ -5,7 +5,7 @@
  *
  * `app.match_aliases.target_type` には baseline 以来 CHECK
  * （`match_aliases_target_type_check`）が張ってあり、許す値を列挙している。
- * 購買側の取込 (PU02/PU03) を足したとき TS 側の union にだけ `"materials"` を
+ * 購買側の取込 (PO11/PO21) を足したとき TS 側の union にだけ `"materials"` を
  * 足して CHECK を広げ忘れた。その結果:
  *
  *   1. 素材の学習は毎回 CHECK 違反で INSERT が落ちる

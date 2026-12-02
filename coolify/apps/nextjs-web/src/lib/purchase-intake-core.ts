@@ -49,7 +49,7 @@ export interface PurchaseExtractedItem {
   notes: string | null;
 }
 
-/** 仕入先の見積書 / 注文請書 / 発注書控え。素材発注書 (PU02) の下書きになる。 */
+/** 仕入先の見積書 / 注文請書 / 発注書控え。素材発注書 (PO11) の下書きになる。 */
 export interface NormalizedMaterialOrder {
   supplierName: string | null;
   supplierContact: string | null;
@@ -68,7 +68,7 @@ export interface NormalizedMaterialOrder {
   notes: string | null;
 }
 
-/** 素材の納品書。素材入荷 (PU03) の行になる。 */
+/** 素材の納品書。素材入荷 (PO21) の行になる。 */
 export interface NormalizedMaterialDelivery {
   supplierName: string | null;
   deliveryNumber: string | null;
@@ -229,14 +229,14 @@ export interface SupplierMatch {
   supplierCandidates: BpMatchCandidate[];
 }
 
-/** 素材発注書 (PU02) の下書き（抽出 + 突合）。 */
+/** 素材発注書 (PO11) の下書き（抽出 + 突合）。 */
 export interface MaterialOrderDraft
   extends Omit<NormalizedMaterialOrder, "items">,
     SupplierMatch {
   lines: PurchaseIntakeLine[];
 }
 
-/** 素材入荷 (PU03) の下書き（抽出 + 突合）。 */
+/** 素材入荷 (PO21) の下書き（抽出 + 突合）。 */
 export interface MaterialDeliveryDraft
   extends Omit<NormalizedMaterialDelivery, "items">,
     SupplierMatch {

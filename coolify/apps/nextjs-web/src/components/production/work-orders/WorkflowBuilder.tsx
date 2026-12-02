@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * WorkflowBuilder — 指示書 新規作成 / 編集 (PD12 / PD22, design.md §8.3)。
+ * WorkflowBuilder — 指示書 新規作成 / 編集 (WO12 / WO13, design.md §8.3)。
  *
  * 注文明細の割当・種別・予定数量・使用素材・保管場所・検査表の基本情報と、
  * 工程構成エディタ（ProcessListEditor — 工程選択 + 実施場所、必須随伴工程の

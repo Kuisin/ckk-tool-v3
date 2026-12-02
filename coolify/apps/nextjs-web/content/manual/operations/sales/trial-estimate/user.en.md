@@ -3,7 +3,7 @@ title: "Price Estimate — User Manual"
 description: "Enter the material and the machining conditions, and this app works out for you how much to sell one piece of that product for."
 screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-02, trial-estimate-detail-01, trial-estimate-detail-02, trial-estimate-detail-03]
 ---
-Enter the material cost and the machining conditions, and this app works out for you **how much to sell one piece** of that product for. The operation code is `SA01`.
+Enter the material cost and the machining conditions, and this app works out for you **how much to sell one piece** of that product for. The operation code is `SP11`.
 
 > This app belongs to … [Sales flow](/manual/en/process/sales)
 
@@ -45,7 +45,7 @@ When you open the app, you see a list of the estimates made so far.
 - **代表見積単価 (representative estimated unit price)** … the selling price per piece of that estimate. On a row with the orange「原価試算」(cost estimate) badge, the「原価合計」(total cost) is shown instead of a selling price (see "Estimating cost only" below).
 - Type an estimate number, a name, or a customer name in the search box at the top to narrow down the list. You can also narrow it down with「状態」(status) and「工具種」(tool type) on the right.
 - Click a row to open the detail screen for that estimate.
-- Press「**設定**」(settings) at the top right to open the [Price estimate engine](/manual/en/operations/sales/trial-estimate/settings) (SY02), which decides how the price is calculated. This button is shown only to people with the system administration permission.
+- Press「**設定**」(settings) at the top right to open the [Price estimate engine](/manual/en/operations/sales/trial-estimate/settings) (CP11), which decides how the price is calculated. This button is shown only to people with the system administration permission.
 
 ## Making an estimate
 
@@ -96,14 +96,14 @@ Open the「**素材価格推移**」(material price history) tab to see, as a gr
 
 An estimate typed in by hand gets an orange「**カスタム**」(custom) badge.
 
-> ⚠️ If a yellow「**既定価格**」(default price) badge appears on the reference unit price, there are no purchase records for that material yet. The calculation uses the default price registered on the [material type](/manual/en/operations/masters/material-type/user) for that material type × diameter × surface finish. If that combination has no default price either, the 「既定材料単価」(default material unit price) in the [Price estimate engine](/manual/en/operations/sales/trial-estimate/settings) (SY02) is used.
+> ⚠️ If a yellow「**既定価格**」(default price) badge appears on the reference unit price, there are no purchase records for that material yet. The calculation uses the default price registered on the [material type](/manual/en/operations/masters/material-type/user) for that material type × diameter × surface finish. If that combination has no default price either, the 「既定材料単価」(default material unit price) in the [Price estimate engine](/manual/en/operations/sales/trial-estimate/settings) (CP11) is used.
 
 How the reference unit price is decided, as a diagram:
 
 ```mermaid
 flowchart TD
   q{"Are there purchase records<br/>for that material?"} -->|"Yes"| hist["Filled in automatically<br/>from past purchases"]
-  q -->|"No"| def["Material type default price<br/>(if none, SY02 default material unit price)<br/>「既定価格」badge"]
+  q -->|"No"| def["Material type default price<br/>(if none, CP11 default material unit price)<br/>「既定価格」badge"]
   hist -.->|"Retype with「単価を編集」"| cust["Price typed in by hand<br/>「カスタム」badge"]
   def -.->|"Retype with「単価を編集」"| cust
 ```
@@ -221,7 +221,7 @@ The stock surface condition. **Black bar is cheaper but may require a centreless
 
 ### Reference price (¥/1000mm) [#field-reference-price]
 
-The price derived **automatically from purchase history** for that material type, diameter and surface. Where there is no history, the material type's default price (material type × diameter × surface finish) is used, and if that is not set either, the 「既定材料単価」(default material unit price) in SY02. The screen shows which history it came from.
+The price derived **automatically from purchase history** for that material type, diameter and surface. Where there is no history, the material type's default price (material type × diameter × surface finish) is used, and if that is not set either, the 「既定材料単価」(default material unit price) in CP11. The screen shows which history it came from.
 
 ### Material price (manual, ¥/pc) [#field-manual-material-price]
 
@@ -281,7 +281,7 @@ A. That estimate is already confirmed, or already used in a price list. You do n
 A. An estimate used in a price list (status 「価格表登録済」) cannot be changed, including its product link. To calculate for a different product, make a new one with「複製して作り直す」(copy and re-estimate).
 
 **Q. The reference unit price shows「既定価格」(default price). The amount looks different from the real one.**
-A. There are no purchase records for that material yet, so the material type's default price is used (or, if that is not set, the 「既定材料単価」(default material unit price) in SY02). If you know the real price, enter it with「**単価を編集**」(edit unit price).
+A. There are no purchase records for that material yet, so the material type's default price is used (or, if that is not set, the 「既定材料単価」(default material unit price) in CP11). If you know the real price, enter it with「**単価を編集**」(edit unit price).
 
 **Q. I chose 円筒 (cylinder) and the reference unit price field disappeared.**
 A. For 円筒 (cylinder), the rule is that you enter the material price yourself in「**素材価格（手入力 ¥/本）**」(material price, entered by hand, ¥ per piece). You can still look at the purchase records for reference on the「素材価格推移」(material price history) tab.

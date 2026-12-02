@@ -2,7 +2,7 @@
 title: "税种 — 操作手册"
 description: "登记消费税的税种（标准 10% / 减免 8% / 免税）以及各税率从哪天开始适用。"
 ---
-登记消费税的**税种**和**税率**的应用。操作代码为 `MS0F`。
+登记消费税的**税种**和**税率**的应用。操作代码为 `CT11`。
 
 [产品](/manual/zh/operations/masters/product/user)、[业务伙伴](/manual/zh/operations/masters/business-partner/user)和[费用项目](/manual/zh/operations/masters/charge-item/user)都引用这里的税种，[报价单](/manual/zh/operations/sales/quote/user)、[送货单](/manual/zh/operations/shipping/delivery-note/user)、[请款单](/manual/zh/operations/billing/invoice/user)的消费税由此决定。
 
@@ -89,7 +89,7 @@ flowchart TD
 
 - 共有「**消費税コード**」（税代码）、「**売上高 科目コード**」（销售收入 科目代码）、「**仮受消費税 科目コード**」（暂收消费税 科目代码）三项。
 - 使用半角字母数字，最多 16 个字符。
-- 留空时使用[会计对接](/manual/zh/operations/system/accounting/user)（`SY0J`）中设定的默认代码。仅在会计软件对该税种的设定不同时填写。
+- 留空时使用[会计对接](/manual/zh/operations/system/accounting/user)（`XC11`）中设定的默认代码。仅在会计软件对该税种的设定不同时填写。
 
 ## 无法删除时
 

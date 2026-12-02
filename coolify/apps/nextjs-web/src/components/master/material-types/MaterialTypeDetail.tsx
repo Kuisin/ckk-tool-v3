@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * MaterialTypeDetail.tsx — 材種 詳細 (MS25, design.md §8.2).
+ * MaterialTypeDetail.tsx — 材種 詳細 (MM23, design.md §8.2).
  *
  * Ported from design-preview (designs/master/material-types/detail.tsx) and
  * backed by server data. 関連タブはこの材種に紐づく素材の一覧。
@@ -60,7 +60,7 @@ export interface MaterialTypeDetailData {
   createdAt: string;
   updatedAt: string;
   materials: {
-    /** 素材の品目 id（items.id）— 素材マスタ MS26 の URL id と同じ空間。 */
+    /** 素材の品目 id（items.id）— 素材マスタ MM13 の URL id と同じ空間。 */
     id: number;
     code: string;
     name: string;

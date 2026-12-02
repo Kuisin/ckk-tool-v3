@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * StorageLocationsPanel — 保管場所アプリ (MS0E) の拠点別管理パネル。
+ * StorageLocationsPanel — 保管場所アプリ (OL21) の拠点別管理パネル。
  *
  * 選択中拠点の保管場所（拠点内の倉庫・置場）と棚をこの場で CRUD し、
  * フロアマップへのピン配置（StorageLocationMapPanel — 閲覧＋ピンのみ。
- * フロア自体の管理は拠点マスタ MS0C）も行う。
+ * フロア自体の管理は拠点マスタ OS11）も行う。
  * 在庫が参照する場所・棚はサーバー側で削除拒否（無効化を案内）。
  */
 
@@ -37,7 +37,7 @@ import {
   deleteStorageShelf,
   type StorageShelfInput,
   updateStorageShelf,
-} from "@/app/(dashboard)/master/storage-locations/actions";
+} from "@/app/(dashboard)/org/storage-locations/actions";
 import type { PlantFloorMapRef } from "@/components/master/plants/FloorMapsPanel";
 import {
   CancelButton,

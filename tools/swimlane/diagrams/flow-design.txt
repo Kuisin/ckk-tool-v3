@@ -1,4 +1,4 @@
-// 業務フロー §3 設計 — 設計依頼書 (SA06) から設計図 (PD06) の版の確定、指示書での使用まで。
+// 業務フロー §3 設計 — 設計依頼書 (WD11) から設計図 (WD21) の版の確定、指示書での使用まで。
 // en / zh は同じ構造。文言を直すときは 3 本とも直すこと。
 
 /title/
@@ -97,42 +97,42 @@ icon: #circle-x;
 /prop/
 
 <APP_SA03>
-label: SA03;
+label: SQ11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA05>
-label: SA05;
+label: SO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA06>
-label: SA06;
+label: WD11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_CM01>
-label: CM01;
+label: GT11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD06>
-label: PD06;
+label: WD21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD02>
-label: PD02;
+label: WO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -197,7 +197,7 @@ desc: 依頼番号（DSG-）が付き「下書き」になる。担当者に通�
 [role_sales: 承認を依頼する] <block_apply>
 label: 承認依頼;
 props: APP_SA06;
-desc: 「承認依頼中」になり、承認設定（MS0B）の 1 段目の承認者に通知が届く。「承認を使う」が切ってあれば依頼と同時に「未着手」。;
+desc: 「承認依頼中」になり、承認設定（CA11）の 1 段目の承認者に通知が届く。「承認を使う」が切ってあれば依頼と同時に「未着手」。;
 if (承認判断) is (差し戻し) than #red
   [role_appr: 依頼を差し戻す] <block_reject>
   label: 差し戻し;

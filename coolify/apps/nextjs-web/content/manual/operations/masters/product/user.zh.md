@@ -3,7 +3,7 @@ title: "产品 — 操作手册"
 description: "用于登记本公司生产的产品的台账。在这里登记的产品，会成为价格试算和报价单中「製品」（产品）栏的选项。"
 screenshots: [master-product-list-01, master-product-new-01, master-product-detail-01, master-product-routes-01, master-product-route-new-01]
 ---
-这是用于登记本公司生产的产品的台账。操作码是 `MS04`。
+这是用于登记本公司生产的产品的台账。操作码是 `MP11`。
 
 **如果没有登记产品，就无法制作[价格试算](/manual/zh/operations/sales/trial-estimate/user)、[价格表](/manual/zh/operations/sales/price-list/user)和[报价单](/manual/zh/operations/sales/quote/user)。** 有新产品的业务时，请先在本画面登记。
 
@@ -119,7 +119,7 @@ flowchart TD
 
 ## 查看设计图纸
 
-「关联」标签页会显示该产品的图纸。**这里只能查看**，登记、编辑和删除请在[图纸](/manual/zh/operations/production/design-file/user)（PD06）中进行。写入口保持唯一，版本编号的规则才不会因界面而异。可从右上角的「**設計図で管理**」（在图纸中管理）跳转过去。
+「关联」标签页会显示该产品的图纸。**这里只能查看**，登记、编辑和删除请在[图纸](/manual/zh/operations/production/design-file/user)（WD21）中进行。写入口保持唯一，版本编号的规则才不会因界面而异。可从右上角的「**設計図で管理**」（在图纸中管理）跳转过去。
 
 **版本按「产品 × 接单方」计数。** 同一产品会为每个客户分别演进图纸，因此 A 公司的 v3 和 B 公司的 v1 会并列在同一产品下。没有接单方的系列是 **通用** 系列，供没有专用图纸的客户工单使用。每个系列都有标题，最上方是最新版本的缩略图（点击可放大，3D 模型可直接旋转）。
 

@@ -118,7 +118,7 @@ export function TrialEstimateDetail({
   pricingOptions?: TrialPricingOptions;
   /** 工具種の選択肢（管理者定義。未指定は組み込み 3 種）. */
   toolTypeOptions?: { value: string; label: string }[];
-  /** 数量スケール（SY02）。見積単価から数量ごとの単価の見込みを出す。 */
+  /** 数量スケール（CP11）。見積単価から数量ごとの単価の見込みを出す。 */
   scalePreset: ScalePresetRow[];
   /** 原価合計・粗利を見せるか（権限 estimate_cost — lib/estimate-cost.ts）。 */
   canViewCost?: boolean;

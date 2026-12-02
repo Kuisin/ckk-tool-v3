@@ -8,7 +8,7 @@
  * 見るもの:
  *   - 下書き・承認依頼中・承認済みの間は未採番、確定で採番される
  *   - 2 明細は連続した別々の基数になる（SEQUENCE がちょうど 2 つ進む）
- *   - 注文明細の詳細（SA25）・指示書の詳細・指示書ストリップ・共有端末に同じ番号が出る
+ *   - 注文明細の詳細（SO23）・指示書の詳細・指示書ストリップ・共有端末に同じ番号が出る
  *   - 一度振った基数は DB が変えさせない
  *   - 明細の一部だけの指示書（分割）は分割番号を持ち、A{基数}{分割番号}-001 から
  *     割当数量ぶん（A2000001-001 〜 -050）。番号は割当の作成時に DB が振って凍結し、
@@ -123,7 +123,7 @@ export const markingNumber: Scenario = {
       },
     },
     {
-      caption: "注文明細の詳細（SA25）— 1 本ずつの範囲と明細ごとの番号が両方出る",
+      caption: "注文明細の詳細（SO23）— 1 本ずつの範囲と明細ごとの番号が両方出る",
       run: async (s) => {
         const [b1, b2] = ctx.bases;
         await s.goto(ctx.lineUrls[0] ?? "");
@@ -199,20 +199,20 @@ export const markingNumber: Scenario = {
         await s.see("印字番号");
         await s.checkVisible("#9001（50 本・分割 1）: A2000001-001 〜 A2000001-050", "A2000001-001 〜 A2000001-050");
 
-        // 注文明細の詳細（SA25）: 分割ごとの範囲と指示書が並ぶ。
+        // 注文明細の詳細（SO23）: 分割ごとの範囲と指示書が並ぶ。
         const lineRef = s.sql("select line_ref from app.order_lines where id = 'e0000000-0000-4000-8000-000000000001'");
         await s.goto(`/sales/order-lines/${encodeURIComponent(lineRef.replace("/", "~"))}`);
         await s.see("印字番号");
-        await s.checkVisible("SA25: 明細全体 A200000-001 〜 A200000-150", "A200000-001 〜 A200000-150");
-        await s.checkVisible("SA25: 「分けて作った指示書」の見出し", "分けて作った指示書（分割ごとの番号）");
+        await s.checkVisible("SO23: 明細全体 A200000-001 〜 A200000-150", "A200000-001 〜 A200000-150");
+        await s.checkVisible("SO23: 「分けて作った指示書」の見出し", "分けて作った指示書（分割ごとの番号）");
         for (const [split, range] of [
           [1, "A2000001-001 〜 A2000001-050"],
           [2, "A2000002-001 〜 A2000002-010"],
           [3, "A2000003-001 〜 A2000003-050"],
         ] as const) {
-          await s.checkVisible(`SA25: 分割 ${split} の範囲 ${range}`, range);
+          await s.checkVisible(`SO23: 分割 ${split} の範囲 ${range}`, range);
         }
-        await s.checkVisible("SA25: 分割ごとに指示書番号と割当数量（例: …（10 本））", /^WOR-\S+（10 本）$/);
+        await s.checkVisible("SO23: 分割ごとに指示書番号と割当数量（例: …（10 本））", /^WOR-\S+（10 本）$/);
         await s.shot("注文明細（受注 150 本）— 分割ごとの印字番号と指示書");
 
         // 共有端末: 指示書 #9001（分割 1）を開く。

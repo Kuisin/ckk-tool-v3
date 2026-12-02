@@ -2,7 +2,7 @@
 title: "Pending Delivery Orders — User Manual"
 description: "A work queue that shows, on one screen, the order lines whose finished products are not yet on a delivery order and the delivery orders that have not…"
 ---
-This is the **未処理出荷書** (pending delivery orders) app, where you check together "orders that are finished but do not have a delivery order yet" and "delivery orders that were made but have not gone out yet". The operation code is `SH03`.
+This is the **未処理出荷書** (pending delivery orders) app, where you check together "orders that are finished but do not have a delivery order yet" and "delivery orders that were made but have not gone out yet". The operation code is `DO21`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 
@@ -24,7 +24,7 @@ This is the **未処理出荷書** (pending delivery orders) app, where you chec
 
 ## How to open it
 
-Press **未処理出荷書** (Pending Delivery Orders) inside 「出荷」 (Shipping) on the home screen. Or type `SH03` into the search box at the top of the screen. You need delivery order permission to view it.
+Press **未処理出荷書** (Pending Delivery Orders) inside 「出荷」 (Shipping) on the home screen. Or type `DO21` into the search box at the top of the screen. You need delivery order permission to view it.
 
 ## How to read the screen
 
@@ -55,7 +55,7 @@ Delivery orders that have not shipped yet (draft, confirmed) are listed. Click a
 - **種別** (type) … whether it is 「発送」 (dispatch) or 「在庫保管」 (stock storage).
 - **数量合計 / 状態** (total quantity / status) … the total number of pieces on the delivery order, and its status (draft, confirmed).
 
-Shipped delivery orders do not appear on this screen. Check them in the [delivery order](/manual/en/operations/shipping/delivery-order/user) list (`SH01`).
+Shipped delivery orders do not appear on this screen. Check them in the [delivery order](/manual/en/operations/shipping/delivery-order/user) list (`DO11`).
 
 ## Making a delivery order from an unarranged order
 
@@ -78,7 +78,7 @@ A. The finished quantity is the work orders' actual output. If defects reduced t
 A. That is the correct behaviour. Quantities on draft delivery orders also count as arranged, so the same finished pieces are never arranged twice.
 
 **Q. Where can I see shipped delivery orders?**
-A. This screen is a work queue, so shipped delivery orders are not shown. Check them in the delivery order list (`SH01`).
+A. This screen is a work queue, so shipped delivery orders are not shown. Check them in the delivery order list (`DO11`).
 
 **Q. The unarranged tab says 「出荷書待ちの注文明細はありません」 (there are no order lines waiting for a delivery order).**
 A. It means there is no order line that needs a delivery order right now. Lines appear here once a work order is completed and finished pieces exist.

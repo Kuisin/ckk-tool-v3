@@ -3,7 +3,7 @@
  *
  * 端末 Cookie（kiosk_device）で認証し、位置ログ専用テーブル
  * app.kiosk_device_locations に 1 行追記する（履歴保持 — 保持期間は
- * pg_cron の kiosk_location_retention で 90 日）。SY09 は最新 1 件を表示。
+ * pg_cron の kiosk_location_retention で 90 日）。KD11 は最新 1 件を表示。
  */
 
 import { NextResponse } from "next/server";

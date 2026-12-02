@@ -3,7 +3,7 @@ title: "本公司法人 — 操作手册"
 description: "用于登记开具单据的本公司（法人）的应用。报价单・送货单・请款单的开具方，以及单据编号的计数方式，都按这里登记的法人分别决定。"
 screenshots: [master-own-company-list-01, master-own-company-new-01, master-own-company-detail-01, master-own-company-seal-01, master-own-company-logo-01]
 ---
-这是用于登记 **开具单据的本公司（法人）** 的应用。操作代码是 `MS0I`。
+这是用于登记 **开具单据的本公司（法人）** 的应用。操作代码是 `OC11`。
 
 当同一集团内有 2 家以上的公司开具单据时（例如 CKK 和 TSP）使用。报价单・送货单・请款单的 **开具方**，以及 **单据编号的计数方式**，都按这里登记的法人分别决定。如果只有 1 家公司，保持最初已登记的 1 家即可，不需要做任何操作。
 

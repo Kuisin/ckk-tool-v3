@@ -37,7 +37,7 @@ export async function generateMetadata({
   };
 }
 
-/** 請求書 詳細 (BL21). URL id = 法人コード + 番号（`CKK~INV-2026-00001`）。 */
+/** 請求書 詳細 (BI13). URL id = 法人コード + 番号（`CKK~INV-2026-00001`）。 */
 export default async function BillingInvoicesDetailPage({
   params,
   searchParams,

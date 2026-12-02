@@ -86,42 +86,42 @@ icon: #circle-x;
 /prop/
 
 <APP_ST01>
-label: ST01;
+label: IS11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST02>
-label: ST02;
+label: IS14;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST03>
-label: ST03;
+label: IS21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST05>
-label: ST05;
+label: IC11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST06>
-label: ST06;
+label: IM12;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST09>
-label: ST09;
+label: IM21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -146,7 +146,7 @@ text-color: #065f46;
 if (事由) is (素材入荷) than #blue
   [role_system: 素材を入庫する] <block_system>
   label: 素材入荷;
-  desc: 素材入荷（PU03）や素材発注書の入荷登録で、入荷先拠点の素材在庫が増える。;
+  desc: 素材入荷（PO21）や素材発注書の入荷登録で、入荷先拠点の素材在庫が増える。;
 elseif (引当) than #blue
   [role_system: 在庫を予約する] <block_system>
   label: 引当予約;
@@ -189,7 +189,7 @@ desc: 在庫が動いた 1 回ごとに伝票が 1 枚、事由と元書類つ�
 [role_prod: 在庫を確かめる] <block_neutral>
 label: 在庫確認;
 props: APP_ST02;
-desc: 場所から見るなら在庫一覧、品目・仕掛品・予約は在庫管理（ST01）、動いた記録は入出庫伝票（ST04）で見る。;
+desc: 場所から見るなら在庫一覧、品目・仕掛品・予約は在庫管理（IS11）、動いた記録は入出庫伝票（IM11）で見る。;
 [role_prod: 足りるか見る] <block_neutral>
 label: 所要量;
 props: APP_ST03;

@@ -18,7 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   fetchKioskPresence,
   mintKioskWsToken,
-} from "@/app/(dashboard)/settings/kiosk-devices/actions";
+} from "@/app/(dashboard)/kiosk/devices/actions";
 
 export interface KioskPresenceUser {
   userId: string;

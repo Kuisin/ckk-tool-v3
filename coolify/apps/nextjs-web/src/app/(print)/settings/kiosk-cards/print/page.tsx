@@ -22,7 +22,7 @@ export function generateMetadata() {
 }
 
 /**
- * QRカード印刷シート（SY08, /settings/kiosk-cards/print?ids=...）。
+ * QRカード印刷シート（KC11, /kiosk/cards/print?ids=...）。
  *
  * (print) ルートグループ配下 — ダッシュボードシェル（ヘッダー/フッター）無しで
  * 印刷用のカード面のみを描画する。QR ペイロードは統一形式
@@ -130,7 +130,7 @@ export default async function KioskCardsPrintPage({
                         // 未割当: 割当後に手書きするための記名線のみ
                         <span className="kiosk-print-user-line" />
                       )}
-                      {/* カード識別 No.（SY08 一覧のマスク表示末尾と一致） */}
+                      {/* カード識別 No.（KC11 一覧のマスク表示末尾と一致） */}
                       <span className="kiosk-print-shortcode">
                         No. {formatCode(card.id).slice(-9)}
                       </span>

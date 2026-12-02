@@ -27,12 +27,12 @@ process-billing
 
 | 阶段 | 做什么 | 负责人 | 使用的应用 |
 |------|--------|--------|------------|
-| 1. 结算 | 汇总到指定日期为止已到结算日的客户的出货部分，并做出请款单（草稿） | 财务 | [结算处理](/manual/zh/operations/billing/billing-closing/user)（`BL02`） |
-| 2. 确认内容 | 确认明细与金额 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BL01`） |
-| 3. 发行 | 发行 PDF（有追加费用时先审批） | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BL01`） |
-| 4. 寄送 | 发给客户，记录已寄送 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BL01`） |
-| 5. 记录收款 | 收到款项后设为已付款（设有收款审批流程时经过审批） | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BL01`） |
-| 6. 交给会计 | 按每张请款单导出会计软件用的记账凭证 CSV | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BL01`） |
+| 1. 结算 | 汇总到指定日期为止已到结算日的客户的出货部分，并做出请款单（草稿） | 财务 | [结算处理](/manual/zh/operations/billing/billing-closing/user)（`BC11`） |
+| 2. 确认内容 | 确认明细与金额 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） |
+| 3. 发行 | 发行 PDF（有追加费用时先审批） | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） |
+| 4. 寄送 | 发给客户，记录已寄送 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） |
+| 5. 记录收款 | 收到款项后设为已付款（设有收款审批流程时经过审批） | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） |
+| 6. 交给会计 | 按每张请款单导出会计软件用的记账凭证 CSV | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） |
 
 ## 各阶段发生的事
 
@@ -62,7 +62,7 @@ process-billing
 
 已发行的请款单可以**按每张请款单**导出为会计软件（TKC FX4 Cloud）用的记账凭证 CSV（列的顺序・字符编码・默认科目代码在[会计对接](/manual/zh/operations/system/accounting/user)中设置）（请款单的「…」→「会計連携CSV」（会计对接 CSV）；不在结算处理画面导出）。首次导出时会过账一份会计文书并固定其内容，做出该请款单的结算处理从「処理済」（已处理）变为「**エクスポート済**」（已导出）。第 2 次以后下载返回同一份 CSV。草稿请款单不能导出。要更正错误时，先用「反対仕訳を作成」（创建冲销分录，必须填写理由）冲销，再重新导出。
 
-销售收入的科目通常使用税种（没有时为默认）的科目。**想把再研磨的销售与产品的销售记入不同科目时**，请在[会计对接](/manual/zh/operations/system/accounting/user)（`SY0J`）的「按订单类别的销售收入科目代码」中填入再研磨的科目。1 张请款单中同时有产品和再研磨时，销售行会按科目分开导出。
+销售收入的科目通常使用税种（没有时为默认）的科目。**想把再研磨的销售与产品的销售记入不同科目时**，请在[会计对接](/manual/zh/operations/system/accounting/user)（`XC11`）的「按订单类别的销售收入科目代码」中填入再研磨的科目。1 张请款单中同时有产品和再研磨时，销售行会按科目分开导出。
 
 ![请款单操作菜单。会计对接 CSV 以红框强调](../assets/screenshots/flow-invoice-csv-01.png)
 

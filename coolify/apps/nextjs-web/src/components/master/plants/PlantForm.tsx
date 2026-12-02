@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PlantForm.tsx — 拠点 新規作成 / 編集フォーム (MS1C / MS2C edit).
+ * PlantForm.tsx — 拠点 新規作成 / 編集フォーム (OS12 / OS13 edit).
  *
  * 拠点コードは手入力（unique）。識別子のため編集時は変更不可（disabled）。
  * 名称・住所は { ja, en } ペア入力（LocalizedTextInput）。
@@ -24,7 +24,7 @@ import { z } from "zod";
 import {
   createPlant,
   updatePlant,
-} from "@/app/(dashboard)/master/plants/actions";
+} from "@/app/(dashboard)/org/plants/actions";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import { HelpLabel } from "@/components/ui/HelpLabel";
 import {
@@ -37,7 +37,7 @@ import { countryOptions } from "@/lib/enum-labels";
 import { fieldHelp, fieldHelpTip } from "@/lib/field-help";
 import { zodResolver } from "@/lib/form";
 
-const BASE_PATH = "/master/plants";
+const BASE_PATH = "/org/plants";
 
 interface FormValues {
   code: string;

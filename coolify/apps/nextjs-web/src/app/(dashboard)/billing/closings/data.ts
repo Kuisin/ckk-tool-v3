@@ -1,5 +1,5 @@
 /**
- * data.ts — 締日処理 (BL02) のサーバーサイド取得・請求対象出荷の収集。
+ * data.ts — 締日処理 (BC11) のサーバーサイド取得・請求対象出荷の収集。
  *
  * 請求対象 = SHIPPED × DISPATCH の出荷書のうち「未請求」のもの。
  * 未請求判定は invoice_items の由来（delivery_order_id）に
@@ -89,7 +89,7 @@ export async function fetchClosings(): Promise<BillingClosing[]> {
 const SHIPMENT_INCLUDE = {
   // 顧客はヘッダが権威。単価は明細行が参照する注文明細ごとに異なり得る。
   customerBp: { include: { customerAttrs: true } },
-  // 発行元の自社法人（MS0I）を決める材料 — 出荷元拠点 → 明細の担当拠点。
+  // 発行元の自社法人（OC11）を決める材料 — 出荷元拠点 → 明細の担当拠点。
   // 請求書は法人ごとに分けて作る（lib/invoice-generation.ts prepareInvoices）。
   fromPlant: { select: { ownCompanyId: true } },
   items: {
@@ -170,7 +170,7 @@ export async function resolveBillingPeriodStart(
         customerBpId,
         closingDate: { lt: closingDate },
         status: { in: ["PROCESSED", "EXPORTED"] },
-        // 手動請求（BL11）は「臨時」なので期間の境目を動かさない。含めると
+        // 手動請求（BI12）は「臨時」なので期間の境目を動かさない。含めると
         // 手動で一部だけ請求した日が次の定期締めの開始日になり、その前に
         // 出荷した未請求分がどの締めにも拾われなくなる。
         kind: "SCHEDULED",
@@ -426,7 +426,7 @@ export async function collectClosingCandidatesUpTo(
   return candidates;
 }
 
-// ── 手動請求（BL11）用: 顧客の未請求出荷を締日窓に依らず全件 ──────────────────
+// ── 手動請求（BI12）用: 顧客の未請求出荷を締日窓に依らず全件 ──────────────────
 
 /** 締日窓を無視して、その顧客の未請求出荷を全件返す（手動請求の選択肢）。 */
 export async function fetchUninvoicedShipmentsForCustomer(

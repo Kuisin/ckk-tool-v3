@@ -27,12 +27,12 @@ process-shipping
 
 | 阶段 | 做什么 | 负责人 | 使用的应用 |
 |------|--------|--------|------------|
-| （入口）确认待出货 | 确认已完成但尚未放到出货单上的订单明细 | 出货负责人 | [未处理出货](/manual/zh/operations/shipping/pending-shipment/user)（`SH03`） |
-| 1. 制作出货单 | 选择订单确认书，确定要出的明细与批次 | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`SH01`） |
-| 2. 确定 | 确定内容。**送货单会在这里自动生成**（如有需要审批的数量差异，先通过审批） | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`SH01`） |
-| 3. 出货 | 实际发出。发货会减少库存，库存保管会作为保管库存入库 | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`SH01`） |
-| 4. 确认送货单 | 确认自动生成的送货单内容（收货地・是否记载价格）。生成的那一刻就已发行，没有修改的操作 | 出货负责人 | [送货单](/manual/zh/operations/shipping/delivery-note/user)（`SH02`） |
-| 5. 交货 | 打印 PDF 随货附上，送达后设为已交货 | 出货负责人 | [送货单](/manual/zh/operations/shipping/delivery-note/user)（`SH02`） |
+| （入口）确认待出货 | 确认已完成但尚未放到出货单上的订单明细 | 出货负责人 | [未处理出货](/manual/zh/operations/shipping/pending-shipment/user)（`DO21`） |
+| 1. 制作出货单 | 选择订单确认书，确定要出的明细与批次 | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） |
+| 2. 确定 | 确定内容。**送货单会在这里自动生成**（如有需要审批的数量差异，先通过审批） | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） |
+| 3. 出货 | 实际发出。发货会减少库存，库存保管会作为保管库存入库 | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） |
+| 4. 确认送货单 | 确认自动生成的送货单内容（收货地・是否记载价格）。生成的那一刻就已发行，没有修改的操作 | 出货负责人 | [送货单](/manual/zh/operations/shipping/delivery-note/user)（`DN11`） |
+| 5. 交货 | 打印 PDF 随货附上，送达后设为已交货 | 出货负责人 | [送货单](/manual/zh/operations/shipping/delivery-note/user)（`DN11`） |
 
 ## 各阶段发生的事
 

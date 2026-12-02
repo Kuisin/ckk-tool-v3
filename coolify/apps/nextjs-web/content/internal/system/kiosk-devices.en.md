@@ -1,12 +1,12 @@
 ---
 title: "Kiosk Device Management — User Manual"
-description: "Operation code SY09. Registers and manages the shared plant-floor tablets (kiosk devices): linking, activation, floor…"
+description: "Operation code KD11. Registers and manages the shared plant-floor tablets (kiosk devices): linking, activation, floor…"
 ---
-Operation code **SY09**. Registers and manages the shared plant-floor tablets (kiosk devices): linking, activation, floor-map placement, and usage history.
+Operation code **KD11**. Registers and manages the shared plant-floor tablets (kiosk devices): linking, activation, floor-map placement, and usage history.
 
 > This app is currently available **in the development (dev) environment only**. Screens and steps may change before the production release.
 
-> The entry permission for this app is the code **`kiosk`**. Listing, details, editing names etc. and placing floor-map pins need only `kiosk`. The following are privileged operations: request them in [Privileged access](/manual/en/operations/system/privileged-access/user) (SY0G) and you can perform them only during the period another person approves (system administrators pass straight through).
+> The entry permission for this app is the code **`kiosk`**. Listing, details, editing names etc. and placing floor-map pins need only `kiosk`. The following are privileged operations: request them in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21) and you can perform them only during the period another person approves (system administrators pass straight through).
 >
 > - **`kiosk_device`** — creating a profile, linking, activating, **re-enabling**, unlinking, revoking (also linking / activating management displays, and unlinking / revoking / deleting them). **Disabling needs no approval** (it reduces access, so it passes straight through — a suspicious device can be stopped at once; `kiosk_device` UPDATE is still required). **Deleting** an awaiting-link profile also needs no approval (`kiosk` DELETE)
 > - **`kiosk_secret`** — revealing the exit PIN, the PIN history, the PIN a device holds and the device settings code; regenerating the settings code; resetting the device key
@@ -55,7 +55,7 @@ The exchange between the admin screen, the server and the tablet, as a diagram:
 
 ```mermaid
 sequenceDiagram
-  participant A as Administrator (SY09)
+  participant A as Administrator (KD11)
   participant S as Server
   participant T as Tablet
   A->>S: Create device profile (Awaiting link)

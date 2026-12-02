@@ -3,9 +3,9 @@ title: "API 客户端 — 操作手册"
 description: "用于发行和管理外部系统自动读取业务数据所用凭据（API 客户端）的应用。"
 screenshots: [api-clients-list-01, api-clients-edit-01]
 ---
-这是一个用来创建和管理 **API 客户端** 的应用 —— 外部系统通过 `/api/v1` **自动读取业务数据** 所需的凭据。操作代码是 `SY0I`。
+这是一个用来创建和管理 **API 客户端** 的应用 —— 外部系统通过 `/api/v1` **自动读取业务数据** 所需的凭据。操作代码是 `XA11`。
 
-本应用只能创建「身份」。该客户端 **能读取什么**，由在[用户管理](/manual/zh/operations/system/user-management/user)（`SY01`）中分配角色来决定。创建身份和决定可读范围是两个分开的操作，可以分别确认。
+本应用只能创建「身份」。该客户端 **能读取什么**，由在[用户管理](/manual/zh/operations/system/user-management/user)（`ZU11`）中分配角色来决定。创建身份和决定可读范围是两个分开的操作，可以分别确认。
 
 > ⚠️ 该功能目前 **仅在检验环境（dev）中** 可用。要投入正式环境（main），还需要另外的处理。
 
@@ -24,12 +24,12 @@ screenshots: [api-clients-list-01, api-clients-edit-01]
 - **API 客户端** … 外部系统连接到本系统所用的身份。不是给人用的账号，而是给机器（外部系统）用的账号。
 - **令牌** … 客户端连接时出示的密钥（一串字符）。这个值本身就是凭据。
 - **允许 IP 范围** … 允许该客户端连接的来源 IP 地址范围。留空则不限制。
-- **角色** … 决定客户端能读取多大范围业务数据的分配。分配方式与给员工分配角色相同，在用户管理（`SY01`）中进行。
+- **角色** … 决定客户端能读取多大范围业务数据的分配。分配方式与给员工分配角色相同，在用户管理（`ZU11`）中进行。
 
 ## 开始之前
 
 - 使用本应用需要 **外部 API 客户端管理** 权限（`api_client`）。如果打不开，请咨询系统管理员。
-- **启用** 客户端和 **签发令牌** 分别都需要在[特权访问](/manual/zh/operations/system/privileged-access/user)（`SY0G`）中获得批准。仅拥有权限并不能按下这两个按钮。
+- **启用** 客户端和 **签发令牌** 分别都需要在[特权访问](/manual/zh/operations/system/privileged-access/user)（`ZU21`）中获得批准。仅拥有权限并不能按下这两个按钮。
 - 刚创建好的客户端什么也读不到。**启用、签发令牌、分配角色** 这三者都齐备后，外部系统才能通过它读取业务数据。
 
 用图表示如下。
@@ -43,7 +43,7 @@ flowchart TD
 
 ## 如何打开
 
-在主页的「システム」（系统）中点击 **API クライアント**（API 客户端）。或者在画面上方的搜索框中输入 `SY0I`。
+在主页的「システム」（系统）中点击 **API クライアント**（API 客户端）。或者在画面上方的搜索框中输入 `XA11`。
 
 ## 画面的看法
 
@@ -85,7 +85,7 @@ flowchart TD
 
 1. 在列表中按「**無効化**」（停用）（无需批准）。
 2. 通过「**編集**」修改允许的 IP 范围或有效期限并保存。
-3. 在[特权访问](/manual/zh/operations/system/privileged-access/user)（`SY0G`）中获得「**API クライアントの有効化**」（启用 API 客户端）的批准后，按「**有効化**」（启用）。
+3. 在[特权访问](/manual/zh/operations/system/privileged-access/user)（`ZU21`）中获得「**API クライアントの有効化**」（启用 API 客户端）的批准后，按「**有効化**」（启用）。
 
 ## 撤销客户端
 
@@ -103,7 +103,7 @@ flowchart TD
 
 客户端只要还处于「停用」状态，即使已经有令牌，外部系统也无法通过它连接。
 
-1. 先在[特权访问](/manual/zh/operations/system/privileged-access/user)（`SY0G`）中申请「**API クライアントの有効化**」（启用 API 客户端）并获得批准。
+1. 先在[特权访问](/manual/zh/operations/system/privileged-access/user)（`ZU21`）中申请「**API クライアントの有効化**」（启用 API 客户端）并获得批准。
 2. 在列表中点击目标客户端的「**有効化**」（启用）。
 
 在获得批准之前，「有効化」（启用）按钮无法点击（呈灰色）。获批后，在批准的有效期内第一次点击的瞬间，客户端便会在给定的时长内可用（详见[特权访问](/manual/zh/operations/system/privileged-access/user)页面）。
@@ -123,7 +123,7 @@ flowchart TD
 
 令牌是客户端实际连接时出示的密钥。
 
-1. 先在[特权访问](/manual/zh/operations/system/privileged-access/user)（`SY0G`）中申请「**API トークンの発行**」（签发 API 令牌）并获得批准。
+1. 先在[特权访问](/manual/zh/operations/system/privileged-access/user)（`ZU21`）中申请「**API トークンの発行**」（签发 API 令牌）并获得批准。
 2. 在列表中点击目标客户端的「**トークンを発行**」（签发令牌）。
 
 在获得批准之前，「トークンを発行」（签发令牌）按钮无法点击。
@@ -143,7 +143,7 @@ flowchart TD
 
 ## 分配角色
 
-客户端实际能读取什么，不在本应用中决定，而是在[用户管理](/manual/zh/operations/system/user-management/user)（`SY01`）中决定。
+客户端实际能读取什么，不在本应用中决定，而是在[用户管理](/manual/zh/operations/system/user-management/user)（`ZU11`）中决定。
 
 1. 打开用户管理，找到该客户端背后的用户（与客户端列表「名称」栏中显示的名称相同的那个用户）。
 2. 用给员工分配角色相同的方式分配角色。
@@ -153,7 +153,7 @@ flowchart TD
 ## 常见问题
 
 **问：「启用」「签发令牌」按钮点不了。**
-答：该操作尚未获得批准。请分别在[特权访问](/manual/zh/operations/system/privileged-access/user)（`SY0G`）中申请「API クライアントの有効化」（启用 API 客户端）或「API トークンの発行」（签发 API 令牌）。
+答：该操作尚未获得批准。请分别在[特权访问](/manual/zh/operations/system/privileged-access/user)（`ZU21`）中申请「API クライアントの有効化」（启用 API 客户端）或「API トークンの発行」（签发 API 令牌）。
 
 **问：点击的瞬间出现了「この操作には承認が必要です」（此操作需要批准）。**
 答：即使打开画面时看起来已获批准，系统在真正执行前还会再检查一次。在这段时间内，批准可能已经过期，或者（如果从未使用过）批准的有效期本身已经结束。请在[特权访问](/manual/zh/operations/system/privileged-access/user)的「自分の申請」（我的申请）中确认状态。
@@ -180,7 +180,7 @@ flowchart TD
 - **重新签发签名密钥**：旧密钥立即失效。
 - **停用 / 启用 / 删除**。连续 5 次被放弃发送的接收地址会被自动停用。
 
-添加接收地址、更改 URL、重新签发签名密钥和启用，只能在通过 [特权访问](/manual/zh/operations/system/privileged-access/user)（`SY0G`）获得“**管理出站 Webhook**”批准的期间内进行。停用、删除、测试发送和重发无需批准。
+添加接收地址、更改 URL、重新签发签名密钥和启用，只能在通过 [特权访问](/manual/zh/operations/system/privileged-access/user)（`ZU21`）获得“**管理出站 Webhook**”批准的期间内进行。停用、删除、测试发送和重发无需批准。
 
 > 💡 接收地址 URL 只能是 https，或内部主机（Docker 服务名、私有 IP、`.loc`）的 http。
 
@@ -198,7 +198,7 @@ flowchart TD
 
 ### 需要批准的操作
 
-下列操作仅有权限还不够。需**在特权访问（SY0G）中提出申请，并只在他人批准的时间段内执行**。
+下列操作仅有权限还不够。需**在特权访问（ZU21）中提出申请，并只在他人批准的时间段内执行**。
 
 | 操作 | 所需权限 | 可以做什么 |
 | --- | --- | --- |

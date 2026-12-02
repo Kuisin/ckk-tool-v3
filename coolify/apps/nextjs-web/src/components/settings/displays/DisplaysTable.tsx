@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DisplaysTable — ディスプレイ一覧（SY09「ディスプレイ」タブ）。
+ * DisplaysTable — ディスプレイ一覧（KD11「ディスプレイ」タブ）。
  *
  * **共有端末タブと同じ作りにする。** 隣り合うタブなのに、片方は共通の
  * DataTable、もう片方は手書きの行（固定幅の Group を並べたもの）だった。
@@ -46,7 +46,7 @@ import {
   activateDisplay,
   createDisplayDevice,
   linkDisplayToProfile,
-} from "@/app/(dashboard)/settings/kiosk-devices/displays/actions";
+} from "@/app/(dashboard)/kiosk/devices/displays/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { CreateButton } from "@/components/ui/buttons";
 import {
@@ -406,7 +406,7 @@ export function DisplaysTable({ rows, plantOptions }: Props) {
           }
           getRowId={(r) => r.id}
           onRowClick={(r) =>
-            router.push(`/settings/kiosk-devices/displays/${r.id}`)
+            router.push(`/kiosk/devices/displays/${r.id}`)
           }
           renderCard={(r) => (
             <Stack gap={3} style={{ minWidth: 0 }}>

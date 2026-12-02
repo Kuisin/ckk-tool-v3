@@ -25,7 +25,7 @@ export default async function LauncherPage() {
     getKioskAppFlags(),
   ]);
   const m = getMessages(session.locale);
-  // 権限（user_permissions）に加えて SY0A の表示フラグでも絞る
+  // 権限（user_permissions）に加えて KD14 の表示フラグでも絞る
   const apps = visibleApps(codes)
     .filter((app) => isKioskAppEnabled(appFlags, app.key))
     .map((app) => ({

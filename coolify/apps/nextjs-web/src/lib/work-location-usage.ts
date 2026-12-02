@@ -1,7 +1,7 @@
 /**
  * work-location-usage.ts — 作業場所の使用状況を人が読む形にする。
  *
- * 削除の Server Action（場所・グループ）と、作業場所マスタ (MS0D) の削除確認の
+ * 削除の Server Action（場所・グループ）と、作業場所マスタ (OL11) の削除確認の
  * 事前表示が**同じ数え方・同じ文言**を使うための唯一の定義。数える関連は
  * lib/master-refs の `MASTER_REFERENCES.WorkLocation` で、ここはその 1 本ずつに
  * 文言を 1 つ対応させる — total > 0 なのに文言が空（= 削除が素通りする）、

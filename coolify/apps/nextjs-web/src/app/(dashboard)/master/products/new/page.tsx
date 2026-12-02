@@ -6,7 +6,7 @@ import { loadTaxCategoryOptions } from "@/lib/tax-categories";
 
 export const dynamic = "force-dynamic";
 
-/** 製品 新規作成 (MS14). 仕様（材種・寸法・製品項目）は設計図 (PD06) で入れる。 */
+/** 製品 新規作成 (MP12). 仕様（材種・寸法・製品項目）は設計図 (WD21) で入れる。 */
 export default async function MasterProductsNewPage() {
   const denied = await requireAppRead("master-products");
   if (denied) return denied;

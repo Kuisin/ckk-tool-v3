@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PendingWorkOrderBoard — 未処理指示書 (PD05, design.md §8.1 / §14).
+ * PendingWorkOrderBoard — 未処理指示書 (WO21, design.md §8.1 / §14).
  *
  * タブ 2 枚:
  *   未手配   — 指示書がまだ足りていない確定済み注文明細。行クリックで注文明細
@@ -9,7 +9,7 @@
  *   進行中   — 完了・キャンセルでない指示書。行クリックで指示書詳細。
  *
  * どちらのタブも「まだ処理が終わっていない書類」だけを出す作業キューなので、
- * 完了したものは PD02（指示書一覧）で見る。
+ * 完了したものは WO11（指示書一覧）で見る。
  */
 
 import { Badge, Group, Select, Stack, Text, TextInput } from "@mantine/core";

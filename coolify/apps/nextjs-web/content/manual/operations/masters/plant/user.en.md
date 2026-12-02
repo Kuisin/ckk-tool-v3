@@ -3,7 +3,7 @@ title: "Site — User Manual"
 description: "An app for registering the site (plant or business location) itself. Stock and shipping are managed for each site registered here."
 screenshots: [master-plant-list-01, master-plant-new-01, master-plant-detail-01, master-plant-floor-maps-01, master-plant-regions-01]
 ---
-This app is for registering **the site (plant or business location) itself**. The operation code is `MS0C`.
+This app is for registering **the site (plant or business location) itself**. The operation code is `OS11`.
 
 Product and material stock are kept separately for each site in [Inventory Management](/manual/en/operations/inventory/inventory-management/user), and the delivery place for incoming materials is also chosen from the sites registered here.
 

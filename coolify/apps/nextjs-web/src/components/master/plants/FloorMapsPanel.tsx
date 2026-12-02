@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * FloorMapsPanel — 拠点フロアマップ管理（端末管理 SY09 と共用の図面）。
+ * FloorMapsPanel — 拠点フロアマップ管理（端末管理 KD11 と共用の図面）。
  *
  * フロアの追加・名称変更・図面アップロード・削除と、「重ね表示」（他フロアの
  * 図面を低不透明度で重ねた位置合わせ）を提供する。フロア（図面）管理は
- * 拠点マスタ (MS0C) の「フロアマップ」タブ専用 — 保管場所アプリ (MS0E) は
+ * 拠点マスタ (OS11) の「フロアマップ」タブ専用 — 保管場所アプリ (OL21) は
  * 図面を変更せず、閲覧＋ピン配置のみの StorageLocationMapPanel を使う。
  */
 
@@ -34,7 +34,7 @@ import {
   createFloorMap,
   deleteFloorMap,
   renameFloorMap,
-} from "@/app/(dashboard)/settings/kiosk-devices/actions";
+} from "@/app/(dashboard)/kiosk/devices/actions";
 import { AppTabs } from "@/components/ui/AppTabs";
 import {
   CancelButton,
@@ -45,7 +45,7 @@ import { FloorMapCanvas } from "@/components/ui/FloorMapCanvas";
 import { openConfirm } from "@/components/ui/modals";
 import { uploadFloorMapImage } from "@/lib/floor-map-client";
 
-/** 拠点のフロアマップ（端末管理 SY09 と共用の図面）。 */
+/** 拠点のフロアマップ（端末管理 KD11 と共用の図面）。 */
 export interface PlantFloorMapRef {
   id: string;
   name: string;

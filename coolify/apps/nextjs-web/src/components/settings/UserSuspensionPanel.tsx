@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * UserSuspensionPanel — ユーザーの利用停止（一時 / 恒久）と復帰。SY01 詳細。
+ * UserSuspensionPanel — ユーザーの利用停止（一時 / 恒久）と復帰。ZU11 詳細。
  *
  * 出し分け・押せるかは `user-suspension-core` の純関数に従う（Server Action と
  * 同じ関数）。停止できない理由はボタンを消さずに**文言で**出す — 押せない理由が

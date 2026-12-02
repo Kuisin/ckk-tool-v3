@@ -1,5 +1,5 @@
 /**
- * model.ts — 設計依頼書 (SA06) view-model types + pure helpers.
+ * model.ts — 設計依頼書 (WD11) view-model types + pure helpers.
  *
  * Model (app.design_requests — uuid PK):
  *   依頼番号 DSG-FFFF-NNNNN は DB が払い出す（自社法人 × 会計年度の連番）。
@@ -18,7 +18,7 @@
  * 値を**保存**したもの。導出しないのは、区分が承認ルートを決めるから
  * （lib 側 detectDesignKind と design.prisma のコメントを参照）。
  *
- * **図面そのもの（design_files）の型はここに無い** — 設計図 (PD06) が持つ
+ * **図面そのもの（design_files）の型はここに無い** — 設計図 (WD21) が持つ
  * （`components/production/design-files/model.ts`）。依頼は「作ってほしい」と
  * いう起票で、図面はその成果物。依頼を経ずに取り込んだ版もあるので、図面の型が
  * 依頼の型に従属していると表現できない。
@@ -114,7 +114,7 @@ export interface DesignRequestLink {
 }
 
 /**
- * ファイルタブの1行。設計図 (PD06) が所有する型を借りるだけ — 依頼側で
+ * ファイルタブの1行。設計図 (WD21) が所有する型を借りるだけ — 依頼側で
  * 役割を定義し直すと、同じ enum が 2 箇所にできて必ずずれる。
  */
 export interface DesignRequestFile {
@@ -232,7 +232,7 @@ export function canStart(r: StatusOnly) {
  *
  * **これだけでは完了できない** — この依頼を成果物とする版
  * (design_files.design_request_id) が 1 件以上必要で、それはサーバー側
- * (completeDesign) が検証する。版の登録は 設計図 (PD06) の仕事なので、
+ * (completeDesign) が検証する。版の登録は 設計図 (WD21) の仕事なので、
  * 画面はここが true でも成果物が無ければ登録画面へ誘導する。
  */
 export function canComplete(r: StatusOnly) {
@@ -251,7 +251,7 @@ export function isCancellable(r: StatusOnly) {
 
 /**
  * **作業ファイル**（document_attachments — メモ・下書き）を添付・削除できるか。
- * 承認前と完了後は不可。成果物の版は 設計図 (PD06) が持つので、これとは別。
+ * 承認前と完了後は不可。成果物の版は 設計図 (WD21) が持つので、これとは別。
  * （旧実装は「完了以外は可」だったが、それだと下書き・キャンセル済みにも
  * 入れられてしまう。サーバー側 /api/attachments でも同じ条件で弾く。）
  *

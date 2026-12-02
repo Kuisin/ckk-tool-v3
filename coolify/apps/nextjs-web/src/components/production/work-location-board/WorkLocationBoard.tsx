@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * WorkLocationBoard — 作業場所一覧 (PD09)。
+ * WorkLocationBoard — 作業場所一覧 (WL11)。
  *
  * 選んだ日（既定 = 今日・JST）に、作業場所ごとに何の工程が待っているかを
  * 並べる。共有端末の /work-location が 1 か所の機械の前で出すものを、事務所から

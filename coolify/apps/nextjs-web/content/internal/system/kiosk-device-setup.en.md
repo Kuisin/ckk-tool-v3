@@ -2,7 +2,7 @@
 title: "Kiosk Device Setup"
 description: "Distribution and enrollment manual for the shared plant-floor tablets (kiosk devices). For administrators. QR cards a…"
 ---
-Distribution and enrollment manual for the shared plant-floor tablets (kiosk devices). For administrators. QR cards are issued in QR Card Management (SY08); devices are managed in Device Management (SY09).
+Distribution and enrollment manual for the shared plant-floor tablets (kiosk devices). For administrators. QR cards are issued in QR Card Management (KC11); devices are managed in Device Management (KD11).
 
 ## The dedicated app (APK)
 
@@ -34,16 +34,16 @@ Configure a freshly factory-reset tablet as a dedicated kiosk device — no cabl
 
 > The QR is bound to the APK checksum and updates automatically with every release. If you print it, always use the latest QR from this page after a release.
 
-## Linking and activating the device (SY09)
+## Linking and activating the device (KD11)
 
 Once the app starts, register the device with the system.
 
-1. Create a device profile in Device Management (SY09)
+1. Create a device profile in Device Management (KD11)
 2. The tablet shows a link code (QR), valid for 10 minutes
-3. Scan or type that code in SY09 to link it to the profile
+3. Scan or type that code in KD11 to link it to the profile
 4. **Activate** the linked device — QR-card login is now available on the tablet
 
-> Creating the profile, linking and activating (and unlinking during recovery) are privileged operations (`kiosk_device`). They can be done only during a period approved in [Privileged access](/manual/en/operations/system/privileged-access/user) (SY0G). Request it before going on site.
+> Creating the profile, linking and activating (and unlinking during recovery) are privileged operations (`kiosk_device`). They can be done only during a period approved in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21). Request it before going on site.
 
 ## Installing on an unlocked tablet (for testing)
 
@@ -79,7 +79,7 @@ The kiosk runs full-screen with the OS status bar hidden, so the app header alwa
 Even while kiosk-locked, an administrator can temporarily lift the lock to open Android Settings:
 
 1. **Tap the top-right corner 5 times within 3 seconds** (the maintenance dialog opens)
-2. Enter the **admin PIN** and tap **設定を開く** (Open Settings) — the PIN is **shared by all devices and auto-rotates daily at 4:00**; check it on the device detail page in Device Management (SY09) under "PIN・設定コード" (revealing is audit-logged)
+2. Enter the **admin PIN** and tap **設定を開く** (Open Settings) — the PIN is **shared by all devices and auto-rotates daily at 4:00**; check it on the device detail page in Device Management (KD11) under "PIN・設定コード" (revealing is audit-logged)
 3. Android Settings opens — **change the Wi-Fi**
 4. Return to the app (back button etc.) and it **re-locks automatically**
 
@@ -87,7 +87,7 @@ Even while kiosk-locked, an administrator can temporarily lift the lock to open 
 
 ## Recovering a device the PIN no longer opens
 
-On a device that has lost Wi-Fi, the procedure above can stop working. **The device keeps the PIN locally and cannot receive a new one while offline**, so the current PIN shown in SY09 will not open it. Work down this list — each step costs more than the one above it.
+On a device that has lost Wi-Fi, the procedure above can stop working. **The device keeps the PIN locally and cannot receive a new one while offline**, so the current PIN shown in KD11 will not open it. Work down this list — each step costs more than the one above it.
 
 The order to try things in, as a diagram:
 
@@ -105,7 +105,7 @@ flowchart TD
 
 ### 1. Look up the PIN that device is holding
 
-SY09 → device detail → "PIN・設定コード" → 「**この端末が保持している PIN**」 → 表示 (Show). It shows the number **last handed to that device**. Enter that.
+KD11 → device detail → "PIN・設定コード" → 「**この端末が保持している PIN**」 → 表示 (Show). It shows the number **last handed to that device**. Enter that.
 
 If 「**最終同期**」 reads 「**未同期**」 (never synced), the device has never received a number. The server has none for it — it is still on the PIN **built into the APK**. Check `KIOSK_UNLOCK_PIN` in `~/.gradle/gradle.properties` on the build Mac (`246810` if unset).
 
@@ -142,7 +142,7 @@ Look for `<string name="unlock_pin">`. `not debuggable` / `unknown package` mean
 
 ### 3. Force a factory reset (last resort)
 
-> ⚠️ **This is the last resort. Do not rush it.** A reset cannot be undone, and with re-provisioning (QR + unlink/re-link in SY09) it is half a day of work. **Always try 1 and 2 first** — swapping the cable or trying three PINs fixes this more often than not.
+> ⚠️ **This is the last resort. Do not rush it.** A reset cannot be undone, and with re-provisioning (QR + unlink/re-link in KD11) it is half a day of work. **Always try 1 and 2 first** — swapping the cable or trying three PINs fixes this more often than not.
 
 #### When a reset is justified
 
@@ -160,7 +160,7 @@ Reset **only when all of these hold**:
 | `adb devices` shows nothing | **Suspect a charge-only cable.** Swap it |
 | Device is still online, or can be | Recreate the old SSID so it auto-joins. Once online the PIN updates itself |
 | Google account status unknown | **Check first.** See FRP below |
-| You just don't know the PIN | Use 「この端末が保持している PIN」 / 「履歴」 in SY09 |
+| You just don't know the PIN | Use 「この端末が保持している PIN」 / 「履歴」 in KD11 |
 
 #### Check before you commit
 
@@ -206,11 +206,11 @@ You lose only the device token, the attestation key, and the PIN cached on the d
 
 The screen shows a 12-character link code and a QR. It **expires after 10 minutes** — reload the page to issue a new one.
 
-**3. Reopen the profile in SY09.** Open the device in Device Management (SY09) and press 「**リンク解除**」 (Unlink). It returns to PENDING (open) and **keeps its name, plant and floor-map pin** (creating a new profile instead would mean placing the pin again — always unlink). Only PENDING profiles can be linked.
+**3. Reopen the profile in KD11.** Open the device in Device Management (KD11) and press 「**リンク解除**」 (Unlink). It returns to PENDING (open) and **keeps its name, plant and floor-map pin** (creating a new profile instead would mean placing the pin again — always unlink). Only PENDING profiles can be linked.
 
-**4. Link and activate.** In SY09 enter the tablet's link code (or scan its QR) → LINKED → press 「**有効化**」 (Activate) → ACTIVE. The tablet detects this by polling, issues its own device token and enters the kiosk screen.
+**4. Link and activate.** In KD11 enter the tablet's link code (or scan its QR) → LINKED → press 「**有効化**」 (Activate) → ACTIVE. The tablet detects this by polling, issues its own device token and enters the kiosk screen.
 
-**5. Verify.** On the SY09 device detail page:
+**5. Verify.** On the KD11 device detail page:
 
 - 「**最終同期**」 is populated — this device is now receiving PINs (if it stays 未同期, you will end up here again)
 - 「**この端末が保持している PIN**」 matches the current PIN
@@ -223,7 +223,7 @@ If the QR scan screen shows 「**カメラを起動できません。カメラ�
 
 ### First, get the app up to date
 
-**An old app causes this.** On the SY09 device detail page, if 「プロファイル取得」 is blank and 「鍵フィンガープリント」 reads 未束縛, that device is running an app **older than v0.6.0**.
+**An old app causes this.** On the KD11 device detail page, if 「プロファイル取得」 is blank and 「鍵フィンガープリント」 reads 未束縛, that device is running an app **older than v0.6.0**.
 
 The app auto-updates (checks roughly hourly, applies at night), so first check whether **the published APK itself is stale**. If the published build is old, factory-resetting and re-registering the device just installs the same old app again.
 

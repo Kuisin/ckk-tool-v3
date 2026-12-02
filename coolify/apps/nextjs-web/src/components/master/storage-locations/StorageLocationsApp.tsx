@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * StorageLocationsApp — 保管場所 (MS0E, design.md §8.1).
+ * StorageLocationsApp — 保管場所 (OL21, design.md §8.1).
  *
  * 全拠点横断の保管場所一覧 + 拠点 Select。拠点を選ぶと（Select または行
  * クリック）、その拠点の管理パネル（StorageLocationsPanel — 追加/編集/棚/

@@ -3,7 +3,7 @@ title: "外协委托 — 操作手册"
 description: "用一个列表确认委托给外部公司的加工现在在哪里、预计什么时候送回的应用。"
 screenshots: [outsource-order-list-01, outsource-order-list-02, outsource-order-work-order-01, outsource-order-step-01]
 ---
-这是用一个列表确认委托给外部公司的加工的 **外注依頼**（外协委托）应用。操作码是 `PU04`。
+这是用一个列表确认委托给外部公司的加工的 **外注依頼**（外协委托）应用。操作码是 `PS11`。
 
 > ⚠️ 本应用仍在准备中，正式环境上可能还看不到。找不到时请咨询公司内的负责人。
 

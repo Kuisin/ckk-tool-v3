@@ -5,7 +5,7 @@
  *
  * 絞り込み・ページング・並べ替えは**サーバー側**（`queryAuditEntries`）で
  * 行う — 以前は最新 300 件をクライアントへ持ってきて絞っていたので、
- * 300 件より古い履歴には絞り込みようがなかった（SY0D ログイン履歴と同じ
+ * 300 件より古い履歴には絞り込みようがなかった（ZL14 ログイン履歴と同じ
  * 理由で直した）。フィルタは URL search params に "server" モードで保持し、
  * 変えるたびにこの RSC 経由のページ（`app/(dashboard)/settings/activity/
  * page.tsx`）を再取得する。
@@ -45,7 +45,7 @@ export function ActivityLog({ entries, total, actors }: Props) {
   const [, startTransition] = useTransition();
 
   // すべて "server" モード — URL を書き換えるたびにこの一覧の RSC を
-  // 再取得する（SY0D と同じ理由。以前はここが client モードのままで、
+  // 再取得する（ZL14 と同じ理由。以前はここが client モードのままで、
   // フィルタを変えても表示が動かないという同じ穴があった）。
   const [search, setSearch] = useUrlStringState("q", "", "server");
   const [action, setAction] = useUrlSelectState("action", "server");

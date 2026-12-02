@@ -3,13 +3,13 @@
 // トリガ: 見積時（§1 並行）or 受注時（§3 並行）。番号 DSG-FFFF-NNNNN は
 // DB が作成時に払い出す（doc_number — Prisma では requestNumber）。
 //
-// 承認フローを持つ（購買依頼 PU01 と同型の row-workflow）。
-// approval_flows.target_type = 'design_requests' で MS0B から段構成を組み、
+// 承認フローを持つ（購買依頼 PR11 と同型の row-workflow）。
+// approval_flows.target_type = 'design_requests' で CA11 から段構成を組み、
 // 承認が通ってはじめて担当者が着手できる。
 //
 // 依頼区分（新規 / 改訂）は「その製品に design_files の行があるか」で自動判定
 // するが、**導出値ではなく保存する**。区分は承認ルートを決めるので
-// （MS0B の条件）、flow_snapshot と同じ理由で依頼時点の値を固定する必要がある。
+// （CA11 の条件）、flow_snapshot と同じ理由で依頼時点の値を固定する必要がある。
 // 導出のままだと、別の依頼が先に完了した瞬間に「新規」が「改訂」へ変わり、
 // 承認済みのルートと食い違う。
 
@@ -172,7 +172,7 @@ enum DesignFileRole {
 }
 
 // 設計図の版の状態。書類と同じ「下書き → (承認) → 確定」。
-// 承認の段は承認設定 (MS0B, target_type = 'design_versions') が決め、
+// 承認の段は承認設定 (CA11, target_type = 'design_versions') が決め、
 // **段が 1 つも無ければ承認を通らずに確定する**（出荷書・工程フロー変更と同じ規約）。
 // 確定前（下書き・差し戻し）だけが編集でき、確定した版は動かない。
 // ⚠️ メンバの並びは DB の enum 順と一致させること。
@@ -220,13 +220,13 @@ model DesignVersion {
   materialTypeId  Int?                @map("material_type_id")
   diameterMm      Decimal?            @map("diameter_mm") @db.Decimal(8, 3)
   lengthMm        Decimal?            @map("length_mm") @db.Decimal(10, 3)
-  /// 製品項目 (SY03) の値。key → 文字列の平らな JSON + 予約キー _product_type。
+  /// 製品項目 (MP31) の値。key → 文字列の平らな JSON + 予約キー _product_type。
   spec            Json?
   /// 図面の表題欄に書かれていること（品名・材質・表面処理・刃数・ネジレ・工具番号・
   /// 図面番号・作成年月日・刻印）。key → 文字列の平らな JSON。キーの集合は
   /// lib/design-files-core.ts TITLE_BLOCK_FIELDS が唯一の定義元。図脳 SXF (.sfc)
-  /// を読むとここが埋まる（lib/sxf-core.ts）。製品項目 (SY03) は管理者が決める
-  /// 属性で、こちらは図面そのものの記載 — 片方に寄せると、SY03 に項目が無い
+  /// を読むとここが埋まる（lib/sxf-core.ts）。製品項目 (MP31) は管理者が決める
+  /// 属性で、こちらは図面そのものの記載 — 片方に寄せると、MP31 に項目が無い
   /// 環境で図面から読んだ値の行き場が無くなる。
   titleBlock      Json?               @map("title_block")
   /// 図面から読み取った値（lib/design-extract-core.ts）。{ source, values, overridden }。
@@ -333,7 +333,7 @@ model DesignFile {
 // N 工程を受け持つ**（荒・仕上げを 1 本で回す機械がある）ので、工程は子表
 // design_program_steps で持つ。
 //
-// **機械のマスタは作らない — 作業場所 (work_locations, MS0D) が機械そのもの。**
+// **機械のマスタは作らない — 作業場所 (work_locations, OL11) が機械そのもの。**
 // work_location_id は「この機械向けに書いたプログラム」の印で、工程実行画面では
 // 計画・実績の作業場所と一致するプログラムが先頭に並ぶ（並べ方は
 // lib/design-programs-core.ts が唯一の定義元 — 共有端末と双子）。

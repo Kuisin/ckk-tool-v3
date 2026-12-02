@@ -27,12 +27,12 @@ The full list of each step's branches and the app to use is in [Business Flow](/
 
 | Stage | What happens | Role | App used |
 |-------|--------------|------|----------|
-| (Entry) Check what is waiting to ship | Check the order lines that are finished but not yet on a delivery order | Shipping | [Pending shipments](/manual/en/operations/shipping/pending-shipment/user) (`SH03`) |
-| 1. Make the delivery order | Choose the order acceptance, and decide the lines and lots to send | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`SH01`) |
-| 2. Confirm | Confirm the content. **The delivery note is made automatically here** (if a quantity variance needs approval, get it approved first) | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`SH01`) |
-| 3. Ship | Actually send it out. Dispatch reduces stock; stock storage adds it to stored stock | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`SH01`) |
-| 4. Check the delivery note | Check the content of the automatically-made delivery note (destination, whether prices are shown). It is issued the moment it is created, and there is no action to correct it | Shipping | [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`SH02`) |
-| 5. Deliver | Print the PDF and enclose it, and set it to delivered once it arrives | Shipping | [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`SH02`) |
+| (Entry) Check what is waiting to ship | Check the order lines that are finished but not yet on a delivery order | Shipping | [Pending shipments](/manual/en/operations/shipping/pending-shipment/user) (`DO21`) |
+| 1. Make the delivery order | Choose the order acceptance, and decide the lines and lots to send | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) |
+| 2. Confirm | Confirm the content. **The delivery note is made automatically here** (if a quantity variance needs approval, get it approved first) | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) |
+| 3. Ship | Actually send it out. Dispatch reduces stock; stock storage adds it to stored stock | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) |
+| 4. Check the delivery note | Check the content of the automatically-made delivery note (destination, whether prices are shown). It is issued the moment it is created, and there is no action to correct it | Shipping | [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`DN11`) |
+| 5. Deliver | Print the PDF and enclose it, and set it to delivered once it arrives | Shipping | [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`DN11`) |
 
 ## What happens at each stage
 

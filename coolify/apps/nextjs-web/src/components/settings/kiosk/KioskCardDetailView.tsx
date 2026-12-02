@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * KioskCardDetailView — QRカード詳細（SY08, /settings/kiosk-cards/[id]）。
+ * KioskCardDetailView — QRカード詳細（KC11, /kiosk/cards/[id]）。
  *
  * サマリ（割当・状態・PIN・有効期間）+ 操作（割当・印刷・停止/再開・
  * PIN 管理・取り消し）+ 有効期間の編集（テンポラリカード — 期間外は
@@ -40,7 +40,7 @@ import {
   unlockPin,
   updateCardSessionLimit,
   updateCardValidity,
-} from "@/app/(dashboard)/settings/kiosk-cards/actions";
+} from "@/app/(dashboard)/kiosk/cards/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import {
   DangerButton,
@@ -249,7 +249,7 @@ export function KioskCardDetailView({
     <Stack gap="md">
       <PageHeader
         actions={
-          <SecondaryButton href="/settings/kiosk-cards">
+          <SecondaryButton href="/kiosk/cards">
             {tr("common.backToTheList")}
           </SecondaryButton>
         }

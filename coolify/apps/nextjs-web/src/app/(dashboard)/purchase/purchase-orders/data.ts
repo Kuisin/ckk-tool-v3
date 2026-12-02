@@ -1,5 +1,5 @@
 /**
- * data.ts — 素材発注書 (PU02) のサーバーサイド取得・マッピング。
+ * data.ts — 素材発注書 (PO11) のサーバーサイド取得・マッピング。
  *
  * URL id = 法人コード付きの発注番号（`CKK~PO-2026-00001`）。DTO の poNumber も
  * この id の姿で持つ（表示は docNo / <DocNumber> で番号だけ）。
@@ -61,7 +61,7 @@ function purchaseOrderScope(
   }) as Prisma.MaterialPurchaseOrderWhereInput;
 }
 
-/** 一覧 (PU02) — 新しい発注番号から順に。 */
+/** 一覧 (PO11) — 新しい発注番号から順に。 */
 export async function fetchPurchaseOrders(): Promise<PurchaseOrderRow[]> {
   const authz = await checkPermission("purchase_order", "READ");
   if (!authz.ok) return [];
@@ -86,7 +86,7 @@ export async function fetchPurchaseOrders(): Promise<PurchaseOrderRow[]> {
   }));
 }
 
-/** 詳細 (PU22) view model。id = `CKK~PO-…`（法人コード付き）。未存在は null。 */
+/** 詳細 (PO13) view model。id = `CKK~PO-…`（法人コード付き）。未存在は null。 */
 export async function fetchPurchaseOrder(
   poNumber: string,
   tr: Tr,

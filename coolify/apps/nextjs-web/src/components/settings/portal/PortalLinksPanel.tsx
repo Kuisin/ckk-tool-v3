@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * SY0H 一覧の「書類リンク」— 発行済みの書類リンクを**アカウントを問わず**並べる。
+ * XP11 一覧の「書類リンク」— 発行済みの書類リンクを**アカウントを問わず**並べる。
  *
  * アカウント詳細の一覧は `portal_account_id` で引くので、アカウントに紐づかない
  * リンク（書類詳細の「ポータル共有」で宛先アドレスだけを指定したもの、見積書の
@@ -16,7 +16,7 @@ import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import { useTranslations } from "next-intl";
 import { useTransition } from "react";
-import { revokeLink } from "@/app/(dashboard)/settings/portal/actions";
+import { revokeLink } from "@/app/(dashboard)/integration/portal/actions";
 import { DangerButton } from "@/components/ui/buttons";
 import { docNo } from "@/lib/doc-number";
 import {

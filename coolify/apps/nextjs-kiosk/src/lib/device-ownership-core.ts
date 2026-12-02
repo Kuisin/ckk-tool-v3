@@ -16,7 +16,7 @@
  *   NONE           証拠が無い。「私用**かもしれない**」以上のことは言えない。
  *
  * ■ 判定はアクセス制御に使わない
- * SY0D（ログイン履歴）と SY09（端末管理）の表示、および将来のアラート条件
+ * ZL14（ログイン履歴）と KD11（端末管理）の表示、および将来のアラート条件
  * のみ。ここを認可に使うと、偽装可能な値で権限が動くことになる。
  *
  * ■ 本当に「社給資産 #1234 である」を証明する道
@@ -106,7 +106,7 @@ export function classifyDeviceOwnership(
       return verdict("COMPANY_MANAGED", "wrapper:managed", "PROVEN");
     }
     if (linked) {
-      // 管理下ではないが、管理者が SY09 で明示的に登録した端末の鍵である
+      // 管理下ではないが、管理者が KD11 で明示的に登録した端末の鍵である
       return verdict("COMPANY_MANAGED", "wrapper:enrolled", "PROVEN");
     }
   }
@@ -134,7 +134,7 @@ export function classifyDeviceOwnership(
 }
 
 /**
- * ラッパープロファイルの危険サイン。SY09 の警告バナー用。
+ * ラッパープロファイルの危険サイン。KD11 の警告バナー用。
  * 「これがあると社用と判定しない」ではなく、「社用でも注意して見る」印。
  */
 export function wrapperRiskFlags(

@@ -48,7 +48,7 @@ export default async function DisplayPage({
 
   // 盤面自身の表示言語。登録済み（有効・停止・失効いずれも行が実在する）なら
   // その値、未登録（NO_COOKIE/NOT_FOUND/EXPIRED）は既定（ja）——見る人でログイン
-  // するわけではないので、端末自体の設定を使う（SY09 の編集モーダル）。
+  // するわけではないので、端末自体の設定を使う（KD11 の編集モーダル）。
   const locale = normalizeLocale(auth.ok ? auth.display.locale : auth.locale);
 
   // `?screen=` が無い窓だけ、自分で番号を取りに行く（2 枚目以降は開き直す）。

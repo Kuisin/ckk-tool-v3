@@ -1,13 +1,13 @@
 /**
- * data.ts — 未処理指示書 (PD05) のサーバーサイド取得。
+ * data.ts — 未処理指示書 (WO21) のサーバーサイド取得。
  *
  * 2 つのキューを返す:
  *   1. 未手配   — 確定済み注文明細のうち、指示書の予定数量が受注数量に
  *                 届いていないもの（＝ここから指示書を起こす）。
- *   2. 進行中   — COMPLETED / CANCELLED でない指示書（PD02 の部分集合）。
+ *   2. 進行中   — COMPLETED / CANCELLED でない指示書（WO11 の部分集合）。
  *
- * どちらも既存アプリの取得経路を再利用する — 未手配は注文明細 (SA05) の
- * スコープ断片、進行中は指示書 (PD02) の fetchWorkOrders。この画面だけが
+ * どちらも既存アプリの取得経路を再利用する — 未手配は注文明細 (SO21) の
+ * スコープ断片、進行中は指示書 (WO11) の fetchWorkOrders。この画面だけが
  * 別の可視範囲を持つことがないようにするため。
  */
 
@@ -78,7 +78,7 @@ export async function fetchUnplannedOrderLines(): Promise<
     where: {
       AND: [
         {
-          // 未確定（枝番なし）は公開番号を持たない — SA04 の明細エディタの領分。
+          // 未確定（枝番なし）は公開番号を持たない — SO11 の明細エディタの領分。
           branch: { not: null },
           status: { in: [...OPEN_ORDER_LINE_STATUSES] },
         },

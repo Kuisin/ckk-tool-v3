@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * IntakeCompanyPanel — 取込口の自社法人（SY0C）。
+ * IntakeCompanyPanel — 取込口の自社法人（XO11）。
  *
  * 取込で作る注文請書は、作成時にこの法人を持つ（発行元は作成後に変えられない）。
  * いまの取込口は環境ごとに 1 つ（取込フォルダ。メールと外部連携もそこへ置く）
@@ -15,7 +15,7 @@ import { notifications } from "@mantine/notifications";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { updateIntakeCompany } from "@/app/(dashboard)/settings/order-intake/actions";
+import { updateIntakeCompany } from "@/app/(dashboard)/integration/order-intake/actions";
 import { EditablePanel } from "@/components/ui/EditablePanel";
 import { FieldValue } from "@/components/ui/FieldValue";
 import { FormActions } from "@/components/ui/shells";

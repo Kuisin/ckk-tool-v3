@@ -5,7 +5,7 @@ import { listPages } from "@/lib/internal-pages";
 
 export const dynamic = "force-dynamic";
 
-/** 社内文書 一覧 (CM03) — 自分が作った / 共有された文書だけを出す。 */
+/** 社内文書 一覧 (GD11) — 自分が作った / 共有された文書だけを出す。 */
 export default async function DocumentsPage() {
   const denied = await requireAppRead("internal-pages");
   if (denied) return denied;

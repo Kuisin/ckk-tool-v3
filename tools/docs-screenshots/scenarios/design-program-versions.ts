@@ -181,11 +181,11 @@ export const designProgramVersions: Scenario = {
           SELECT 'design_program_changes', 1, '{"ja": "第一承認", "en": "First approval"}'::jsonb, g.id, 'ANY'
             FROM app.approval_groups g WHERE g.name->>'ja' = '第一承認グループ（デモ）';
         `);
-        await s.goto("/master/approval-settings");
+        await s.goto("/config/approval-settings");
         await s.see("加工プログラムの変更");
         const main = (await p.locator("main").innerText()).replace(/\s+/g, " ");
         const section = main.slice(main.lastIndexOf("加工プログラムの変更"));
-        s.check("承認設定（MS0B）に「加工プログラムの変更」があり、第一承認グループの 1 段が出る", section.includes("第一承認グループ（デモ）"), section.slice(0, 200));
+        s.check("承認設定（CA11）に「加工プログラムの変更」があり、第一承認グループの 1 段が出る", section.includes("第一承認グループ（デモ）"), section.slice(0, 200));
         await s.shot("承認設定 — 加工プログラムの変更");
 
         await s.goto(`/production/design-files/versions/${VERSION}`);

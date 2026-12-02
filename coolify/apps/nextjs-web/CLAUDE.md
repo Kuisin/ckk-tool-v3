@@ -149,7 +149,7 @@ consumed as TS source via `transpilePackages`).
   食い違う。`next/dynamic` + `ssr:false` で読み込み、React Flow の帰属表示は
   `proOptions={{ hideAttribution: true }}` で隠す（MIT の範囲内。ただし作者は
   有償 Pro を求めている）。キオスクには入れない（フロー図が無い）。
-- **一般カテゴリ（CM02 フォーム / CM03 社内文書）** — `react-markdown` + `remark-gfm`
+- **一般カテゴリ（GF11 フォーム / GD11 社内文書）** — `react-markdown` + `remark-gfm`
   (MIT)、`diff`（jsdiff, BSD-3）、`@dnd-kit/core` + `@dnd-kit/sortable` +
   `@dnd-kit/utilities` (MIT)。いずれも完全固定。
   - `react-markdown` + `remark-gfm` … 社内文書の描画
@@ -243,9 +243,9 @@ extracts the popup's initial state, dropping `en` when it's just the auto-fill
 duplicate of `ja` (so a record nobody translated doesn't look pre-translated).
 Migrated: products / materials / material types / process steps / inspection
 templates / defect types / approval groups / plants / business partners /
-work locations / storage locations / approval-flow step names (both MS0B's
-default flow + conditional rules, and CM02 forms' per-form flow) / regions /
-kiosk device names (SY09) — the last four didn't use `@mantine/form`, so
+work locations / storage locations / approval-flow step names (both CA11's
+default flow + conditional rules, and GF11 forms' per-form flow) / regions /
+kiosk device names (KD11) — the last four didn't use `@mantine/form`, so
 `LocalizedTextInput`'s `jaProps`/`translationsProps` take raw `{value,
 onChange}` there instead of `form.getInputProps(...)`; placed inside a
 horizontal `Group` (desktop row layouts), it needs a `<Box flex={1} miw={0}>`
@@ -283,8 +283,8 @@ inside the Server Action / route handler, not only in the UI.
 - **Generic settings store**: everything configurable persists to the ONE table
   `app.system_settings` (key→JSON) via `lib/app-config.ts`
   (`readConfigNamespace`/`writeConfigValues`) — **no schema change per setting**.
-  Each app has a typed adapter: `lib/system-settings.ts` (価格試算/SY02),
-  `lib/product-settings.ts` (製品項目/種別 SY03/SY04). Namespaces are
+  Each app has a typed adapter: `lib/system-settings.ts` (価格試算/CP11),
+  `lib/product-settings.ts` (製品項目/種別 MP31/MP34). Namespaces are
   `"<ns>.<field>"`.
 - **App on/off**: `feature_flags` table via `lib/app-flags.ts`. On `main`, an app
   shows only with an explicit `app:<key>:main` = true row

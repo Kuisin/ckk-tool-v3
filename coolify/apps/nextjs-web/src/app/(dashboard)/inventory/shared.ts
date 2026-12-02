@@ -1,5 +1,5 @@
 /**
- * shared.ts — 在庫 (PD04/PD05) 共通のサーバーサイド取得ヘルパ。
+ * shared.ts — 在庫 (IS11/IS11) 共通のサーバーサイド取得ヘルパ。
  *
  * 取引履歴（inventory_transactions）の参照を表示用ラベルへ解決する:
  * - work_order (uuid)   → 指示書番号 #N
@@ -26,7 +26,7 @@ export async function fetchInventoryTransactions(
   const rows = await prisma.inventoryTransaction.findMany({
     where: { inventoryType, inventoryId },
     orderBy: { createdAt: "desc" },
-    // 入出庫伝票（ST04）へのリンク用 — 在庫・所要量 (ST03) と同じ。
+    // 入出庫伝票（IM11）へのリンク用 — 在庫・所要量 (IS21) と同じ。
     include: { movement: { select: { docRef: true } } },
   });
 

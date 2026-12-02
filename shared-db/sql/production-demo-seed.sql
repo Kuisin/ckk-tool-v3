@@ -1,4 +1,4 @@
--- production-demo-seed.sql — 生産アプリ（PD02 指示書 / CM01 未処理一覧 / PD04 在庫管理）
+-- production-demo-seed.sql — 生産アプリ（WO11 指示書 / GT11 未処理一覧 / PD04 在庫管理）
 -- のマニュアル撮影用デモデータ。
 --
 -- tools/docs-screenshots のローカル一時 DB に流す（orchestrate.ts SEED_FILES_POST —
@@ -27,14 +27,14 @@ BEGIN;
 
 -- ── 撮影用フラグ ────────────────────────────────────────────────────────────
 -- 撮影は APP_ENV=main。これらは main 未公開のため撮影 DB に限り有効化。
--- 旧 承認管理 (PD03, key `approvals`) は 未処理一覧 (CM01, key `my-tasks`) へ
+-- 旧 承認管理 (PD03, key `approvals`) は 未処理一覧 (GT11, key `my-tasks`) へ
 -- 移設済み。旧キーのままだと画面が「この機能は現在利用できません」になり、
 -- approval-list-01 が 60 秒待って落ちる。
 INSERT INTO app.feature_flags (key, is_enabled, description, updated_at) VALUES
   ('app:work-orders:main', true, '指示書（マニュアル撮影用）', now()),
   ('app:my-tasks:main',    true, '未処理一覧（マニュアル撮影用）', now()),
   ('app:inventory:main',   true, '在庫管理（マニュアル撮影用）', now()),
-  -- 自社法人 (MS0I) と 作業場所一覧 (PD09) — main での公開は未定。撮影 DB に限り有効化。
+  -- 自社法人 (OC11) と 作業場所一覧 (WL11) — main での公開は未定。撮影 DB に限り有効化。
   ('app:master-own-companies:main', true, '自社法人（マニュアル撮影用）', now()),
   ('app:work-location-board:main',  true, '作業場所一覧（マニュアル撮影用）', now())
 ON CONFLICT (key) DO UPDATE
@@ -79,7 +79,7 @@ INSERT INTO app.order_lines (id, acceptance_id, branch,
 VALUES
   -- 受注 150 本。**出荷実績の合計より多くしてあること**（下の shipping seed が
   -- 3 回に分けて 100 本出荷している）。50 本にしていた頃は 受注 50 に対して
-  -- 出荷 100 という行になり、(a) 未処理出荷書 SH03 から消え、(b) 指示書の
+  -- 出荷 100 という行になり、(a) 未処理出荷書 DO21 から消え、(b) 指示書の
   -- 「次のステップ: 出荷書の作成」が出るのに出荷書フォームは「受注数量まで
   -- 出荷済みです」と断る、という食い違いをデモデータ自身が作っていた。
   -- 割当（work_order_order_lines）の合計 110 本も受注数以下に収まる。
@@ -331,7 +331,7 @@ VALUES
    'PENDING'::app."STEP_STATUS", NULL, NULL, NULL, NULL, NULL, NULL, NULL,
    NULL, NULL, NULL, NULL, NULL),
 
-  -- #9002: 全工程 PENDING（センタレスは外注依頼済み・入荷待ち — PU04 の未入荷例）
+  -- #9002: 全工程 PENDING（センタレスは外注依頼済み・入荷待ち — PS11 の未入荷例）
   ('dc012000-0000-4000-8000-000000000001'::uuid, 'dc000000-0000-4000-8000-000000009002'::uuid,
    (SELECT id FROM app.process_step_catalog WHERE code = 'MATERIAL_ISSUE'), 1,
    'INTERNAL'::app."STEP_EXECUTION", (SELECT id FROM app.plants WHERE code = 'F01'),
@@ -790,7 +790,7 @@ ON CONFLICT (id) DO NOTHING;
 
 -- ── 工程納期（工程ごとの期限）────────────────────────────────────────────────
 -- 指示書 #9001 の段加工と段加工検査に入れておく。無いと、工程カード・フロー図・
--- 作業場所一覧 (PD09)・共有端末のどこにも納期の印が出ず、画面で確かめられない。
+-- 作業場所一覧 (WL11)・共有端末のどこにも納期の印が出ず、画面で確かめられない。
 -- デモの日付（2026-07）に合わせた固定値なので、いまは「期限超過」の赤い印になる。
 UPDATE app.work_order_steps SET due_date = '2026-07-25'
  WHERE id = 'dc011000-0000-4000-8000-000000000004'::uuid AND due_date IS NULL;

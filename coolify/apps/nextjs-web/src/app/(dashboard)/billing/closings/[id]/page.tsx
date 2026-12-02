@@ -15,7 +15,7 @@ export async function generateMetadata() {
   };
 }
 
-/** 締日処理 詳細 (BL22). URL id = billing_closings.id (uuid). */
+/** 締日処理 詳細 (BC13). URL id = billing_closings.id (uuid). */
 export default async function BillingClosingsDetailPage({
   params,
 }: {

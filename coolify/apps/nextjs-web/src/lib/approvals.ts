@@ -1,7 +1,7 @@
 /**
  * approvals.ts — N 段承認エンジン。server-only.
  *
- * 承認フローは書類種別ごとに 1 本（approval_flow_steps、承認設定 MS0B で編集）。
+ * 承認フローは書類種別ごとに 1 本（approval_flow_steps、承認設定 CA11 で編集）。
  * 依頼を出した時点で全段を approval_requests.flow_snapshot にコピーするので、
  * 進行中の書類はあとからフロー定義を編集されても当時の段数のまま進む。
  *
@@ -255,7 +255,7 @@ export async function getApprovalApplyMode(
 /**
  * 依頼を出す前の判断: 承認を通す / 承認なしで進める / 依頼できない。
  *
- * 承認設定（MS0B）の種別ごとのスイッチ（system_settings `approval_policy.<種別>`）
+ * 承認設定（CA11）の種別ごとのスイッチ（system_settings `approval_policy.<種別>`）
  * と段の数から決める。規則は lib/approval-policy-core.ts が唯一の定義
  * （スイッチが無い種別は従来どおり — 段なしで依頼を拒む種別と素通しする種別がある）。
  *
@@ -1391,7 +1391,7 @@ export async function startApprovalFlow(input: {
   notes?: string;
   /**
    * 書類が独自値（前の書類から引き継いでいない値）を持っているか。true なら
-   * 承認設定（MS0B）の「独自値の追加承認」の段を通常の段の後ろに足す。
+   * 承認設定（CA11）の「独自値の追加承認」の段を通常の段の後ろに足す。
    * 判定は書類ごと（lib/approval-targets.ts CUSTOM_VALUE_TARGETS）。
    */
   customValues?: boolean;

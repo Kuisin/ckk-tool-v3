@@ -3,7 +3,7 @@ title: "作业场所 — 操作手册"
 description: "用于登记「NC车床1号机」这类实际进行作业的机器或区域的应用。登记后可以在工单的作业计划中选择。"
 screenshots: [master-work-location-01, master-work-location-models-01, master-work-location-model-new-01, master-work-location-group-new-01, master-work-location-add-01, master-work-location-types-01, master-work-location-qr-01, master-work-location-qr-print-01]
 ---
-这是用于登记「NC旋盤 1号機」（NC车床1号机）这类实际 **进行作业的机器或区域** 的应用。操作代码是 `MS0D`。
+这是用于登记「NC旋盤 1号機」（NC车床1号机）这类实际 **进行作业的机器或区域** 的应用。操作代码是 `OL11`。
 
 这里登记的场所，可以在[工单](/manual/zh/operations/production/work-order/user)工序的作业计划中，作为「在哪里作业」来选择。
 

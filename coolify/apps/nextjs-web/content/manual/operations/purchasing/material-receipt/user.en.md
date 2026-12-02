@@ -3,7 +3,7 @@ title: "Material Receipt — User Manual"
 description: "An app for recording that material has arrived. Once you record it, the stock at that site goes up by the same amount."
 screenshots: [material-receipt-list-01, material-receipt-new-01, material-receipt-detail-01, material-receipt-detail-02]
 ---
-This is the **素材入荷** (material receipt) app, where you record that material has arrived. The operation code is `PU03`.
+This is the **素材入荷** (material receipt) app, where you record that material has arrived. The operation code is `PO21`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 

@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * PendingShipmentBoard — 未処理出荷書 (SH03, design.md §8.1 / §14).
+ * PendingShipmentBoard — 未処理出荷書 (DO21, design.md §8.1 / §14).
  *
  * タブ 2 枚:
  *   未手配     — 完成分が出荷書に載っていない注文明細。行クリックで注文明細
  *                詳細、右端のボタンでその明細を選んだ状態の出荷書作成へ直行。
  *   出荷準備中 — まだ SHIPPED になっていない出荷書。行クリックで出荷書詳細。
  *
- * 出荷済みの出荷書は SH01（出荷書一覧）で見る — ここは作業キューに徹する。
+ * 出荷済みの出荷書は DO11（出荷書一覧）で見る — ここは作業キューに徹する。
  */
 
 import { Badge, Group, Select, Stack, Text, TextInput } from "@mantine/core";

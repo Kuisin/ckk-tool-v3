@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * OrderIntakeFolderPanel — 注文書取込（SY0C）のクライアント本体。
+ * OrderIntakeFolderPanel — 注文書取込（XO11）のクライアント本体。
  *
  * やることは 3 つだけ:
  *   1. 複数ファイルを取込フォルダへ投入（1 件ずつ POST /api/intake/folder）
@@ -11,7 +11,7 @@
  * 投入は「置くだけ」— 採番も抽出もサーバーのポーラーがやる。だから投入直後の
  * 画面は「取込待ち・未採番」に並ぶだけで、番号はまだ付かない。採番されると
  * ファイル名に番号が焼き込まれる（lib/intake.ts）ので、この画面はそれを読んで
- * 注文請書（SA04）へリンクする — ファイル名の羅列で終わらせない。
+ * 注文請書（SO11）へリンクする — ファイル名の羅列で終わらせない。
  * 取込待ちがある間は 30 秒ごとに自動更新する。
  */
 
@@ -45,8 +45,8 @@ import { useEffect, useState, useTransition } from "react";
 import {
   retryFailedIntakeFile,
   scanIntakeFolderNow,
-} from "@/app/(dashboard)/settings/order-intake/actions";
-import type { IntakeDocRef } from "@/app/(dashboard)/settings/order-intake/data";
+} from "@/app/(dashboard)/integration/order-intake/actions";
+import type { IntakeDocRef } from "@/app/(dashboard)/integration/order-intake/data";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import {
   GhostButton,

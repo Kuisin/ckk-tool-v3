@@ -34,13 +34,13 @@ For a product with no drawing, a **design request** is raised **in parallel** wi
 
 | Stage | What happens | Role | App used |
 |-------|--------------|------|----------|
-| 1. Calculate the unit price | Calculate a quoted unit price for the product from material and machining costs | Sales | [Price estimate](/manual/en/operations/sales/trial-estimate/user) (`SA01`) |
-| 2. Set the price per customer | Build a price list for a customer × product combination. This is also where you set larger orders to be cheaper | Sales | [Price list](/manual/en/operations/sales/price-list/user) (`SA02`) |
-| 3. Send out a quote | Make a quote at the price list's unit price, and give the PDF to the customer | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SA03`) |
-| 4. Receive the order | Import the order document from the customer, check the content, and get approval | Sales support | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SA04`) |
-| 5. Confirm the order | Confirm the approved order acceptance and make an order line per line item | Sales support | Order lines (`SA05`) |
-| 6. Instruct manufacturing | Split into the stock portion and the manufactured portion and make a work order | Sales support | [Work order](/manual/en/operations/production/work-order/user) (`PD02`) |
-| (In parallel) No drawing yet | Raise a design request, and once approved, production makes the drawing | Sales / sales support → production | [Design request](/manual/en/operations/sales/design-request/user) (`SA06`) |
+| 1. Calculate the unit price | Calculate a quoted unit price for the product from material and machining costs | Sales | [Price estimate](/manual/en/operations/sales/trial-estimate/user) (`SP11`) |
+| 2. Set the price per customer | Build a price list for a customer × product combination. This is also where you set larger orders to be cheaper | Sales | [Price list](/manual/en/operations/sales/price-list/user) (`SP21`) |
+| 3. Send out a quote | Make a quote at the price list's unit price, and give the PDF to the customer | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) |
+| 4. Receive the order | Import the order document from the customer, check the content, and get approval | Sales support | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) |
+| 5. Confirm the order | Confirm the approved order acceptance and make an order line per line item | Sales support | Order lines (`SO21`) |
+| 6. Instruct manufacturing | Split into the stock portion and the manufactured portion and make a work order | Sales support | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) |
+| (In parallel) No drawing yet | Raise a design request, and once approved, production makes the drawing | Sales / sales support → production | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) |
 
 ## What happens at each stage
 
@@ -54,7 +54,7 @@ A calculated price estimate is saved as「下書き」(draft); once the content 
 
 One price list is built for a customer × product combination. It can hold a separate price per order type (production, test, sample, other), and the unit price can change by quantity range. Price lists are kept separately per issuing company ([own company](/manual/en/operations/masters/own-company/user)) (steps … [Standard flow §2](/manual/en/process/default-flow#stage-2)).
 
-A regrind (re-sharpening) service does not use a price estimate; its standard price is held on the [regrind item](/manual/en/operations/masters/regrind-item/user) (`MS0H`). Make a price list only when the price differs by customer — it can also differ by which tool is reground. A regrind item with no matching price list uses its standard price.
+A regrind (re-sharpening) service does not use a price estimate; its standard price is held on the [regrind item](/manual/en/operations/masters/regrind-item/user) (`MP21`). Make a price list only when the price differs by customer — it can also differ by which tool is reground. A regrind item with no matching price list uses its standard price.
 
 A price list whose base unit price was entered by hand, differs from the price estimate, or has an overridden tier price goes through approval when [Approval settings](/manual/en/operations/masters/approval-setting/user#custom-value-approval) has steps for「独自値の追加承認」(additional approval for custom values). **While that approval is pending or sent back, the price list is not used for unit prices on quotes or order acceptances.** With no such steps it can be used straight away.
 
@@ -114,7 +114,7 @@ For a product with no drawing, a design request is raised at the quote stage, on
 
 Whether it is automatically a **revision** or a **new** one is decided by whether that product × ordering customer series already has a version (it can also be switched by hand); a revision requires a reason for the change.
 
-**The drawing itself belongs to [Drawing](/manual/en/operations/production/design-file/user) (PD06).** The request is a "please make this" — the finished drawing is registered to Drawing as a version (a preview, the drawing data, and reference material bundled together into one version). Versions are counted per "product × ordering customer". A request cannot be completed until at least one deliverable has been registered.
+**The drawing itself belongs to [Drawing](/manual/en/operations/production/design-file/user) (WD21).** The request is a "please make this" — the finished drawing is registered to Drawing as a version (a preview, the drawing data, and reference material bundled together into one version). Versions are counted per "product × ordering customer". A request cannot be completed until at least one deliverable has been registered.
 
 ![A design request that has not been started. The start button is highlighted with a red box](../assets/screenshots/flow-design-request-01.png)
 

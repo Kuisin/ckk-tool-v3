@@ -3,7 +3,7 @@ title: "编号构成 — 操作手册"
 description: "用于登记组成材料类别代码和材料代码的「部件」的画面。开始使用新的制造商或新的形状时，在这里添加。"
 screenshots: [master-material-numbering-01, master-material-numbering-grades-01, master-material-numbering-add-01, master-material-numbering-diameters-01]
 ---
-这是用于登记组成[材料类别](/manual/zh/operations/masters/material-type/user)代码和[材料](/manual/zh/operations/masters/material/user)代码的「部件」的画面。操作码是 `MS07`。
+这是用于登记组成[材料类别](/manual/zh/operations/masters/material-type/user)代码和[材料](/manual/zh/operations/masters/material/user)代码的「部件」的画面。操作码是 `MM31`。
 
 登记材料类别或材料时，「メーカー」（制造商）、「形状」（形状）等都是 **从选项中选择** 的。准备这些选项本身的，就是本画面。**例如开始使用新制造商的材料时，请先在这里添加。**
 

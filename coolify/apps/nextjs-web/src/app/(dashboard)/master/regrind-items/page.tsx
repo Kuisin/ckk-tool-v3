@@ -14,7 +14,7 @@ import { getServerLocale } from "@/lib/user-preferences";
 
 export const dynamic = "force-dynamic";
 
-/** 再研磨品目 一覧 (MS0H). */
+/** 再研磨品目 一覧 (MP21). */
 export default async function MasterRegrindItemsPage() {
   const denied = await requireAppRead("master-regrind-items");
   if (denied) return denied;

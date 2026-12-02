@@ -1,5 +1,5 @@
 /**
- * model.ts — 注文明細 (SA05) view-model types + pure helpers.
+ * model.ts — 注文明細 (SO21) view-model types + pure helpers.
  *
  * Model (app.order_lines — 注文請書キー + 枝番):
  *   注文明細 = 注文請書の明細行そのもの。注文請書 1 行 = 注文明細 1 行で固定

@@ -1,7 +1,7 @@
 /**
- * data.ts — 在庫・所要量 (ST03) のサーバーサイド取得。
+ * data.ts — 在庫・所要量 (IS21) のサーバーサイド取得。
  *
- * ST03 は「品目 1 つ × 拠点 1 つ」の画面。app.item_inventory（統合在庫）で
+ * IS21 は「品目 1 つ × 拠点 1 つ」の画面。app.item_inventory（統合在庫）で
  * バケットを引き、そのバケット id で app.inventory_transactions（過去）と
  * app.inventory_reservations（未来の需要 — 素材）を引く。素材・製品どちらでも
  * 分岐しないのは item_inventory がすでに統合されているため。
@@ -113,7 +113,7 @@ function earliestDeliveryDate(
 }
 
 /**
- * 在庫・所要量 (ST03) 本体。item/plant が不正・権限外なら null。
+ * 在庫・所要量 (IS21) 本体。item/plant が不正・権限外なら null。
  *
  * `permission: inventory:READ` が前提。plant は行スコープ（拠点）で検査する
  * — 権限外の拠点を URL で直打ちしても中身は返さない（movements/data.ts と同じ

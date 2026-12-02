@@ -7,7 +7,7 @@ The API for external systems to **read** business data. Endpoints, parameters an
 ## Basics
 
 - Base URL: `https://<host>/api/v1` (verification environment: `https://app-dev.ckk-tool.co.jp/api/v1`).
-- Authentication: `Authorization: Bearer <token>`. Tokens are issued in [API Clients](/manual/en/operations/system/external-api/user) (`SY0I`).
+- Authentication: `Authorization: Bearer <token>`. Tokens are issued in [API Clients](/manual/en/operations/system/external-api/user) (`XA11`).
 - Connectivity check: `GET /api/v1/me` returns the caller's name and **effective permission codes**, so you can diagnose a 403 yourself.
 - The machine-readable spec is also at `GET /api/v1/openapi.json` (authenticated, OpenAPI 3.1).
 

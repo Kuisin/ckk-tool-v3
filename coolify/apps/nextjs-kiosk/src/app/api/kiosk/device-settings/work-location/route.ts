@@ -7,7 +7,7 @@
  * チケットを発行して返す**（ローテーション — reset は従来どおり消費のみ）。
  *
  * 既定作業場所は、この端末で工程を開始/再開したときの作業実績
- * （work_order_step_actuals.work_location_id）に自動記録される。SY09 の
+ * （work_order_step_actuals.work_location_id）に自動記録される。KD11 の
  * 編集モーダルからも変更できる（同じ列を書く）。
  */
 

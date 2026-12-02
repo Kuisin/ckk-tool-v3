@@ -86,42 +86,42 @@ icon: #circle-x;
 /prop/
 
 <APP_ST01>
-label: ST01;
+label: IS11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST02>
-label: ST02;
+label: IS14;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST03>
-label: ST03;
+label: IS21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST05>
-label: ST05;
+label: IC11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST06>
-label: ST06;
+label: IM12;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST09>
-label: ST09;
+label: IM21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -146,7 +146,7 @@ text-color: #065f46;
 if (Cause) is (Receipt) than #blue
   [role_system: Receive material] <block_system>
   label: Receipt;
-  desc: Registering a material receipt (PU03) or a receipt against a material purchase order adds material stock at the receiving site.;
+  desc: Registering a material receipt (PO21) or a receipt against a material purchase order adds material stock at the receiving site.;
 elseif (Allocation) than #blue
   [role_system: Reserve stock] <block_system>
   label: Reserve;
@@ -189,7 +189,7 @@ desc: Every time stock moves, one stock movement slip is kept with its cause and
 [role_prod: Check stock] <block_neutral>
 label: Check;
 props: APP_ST02;
-desc: Look by place in Stock overview; items, WIP and reservations in Inventory (ST01); what moved in Stock movement (ST04).;
+desc: Look by place in Stock overview; items, WIP and reservations in Inventory (IS11); what moved in Stock movement (IM11).;
 [role_prod: Check coverage] <block_neutral>
 label: Coverage;
 props: APP_ST03;

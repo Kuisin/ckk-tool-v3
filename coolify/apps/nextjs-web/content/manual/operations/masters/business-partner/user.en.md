@@ -3,7 +3,7 @@ title: "Business Partner — User Manual"
 description: "One ledger for all the companies you do business with. You register the company first, then give it 「ロール」 (roles) — customer, end user, supplier/outsourcing partner — and it becomes a choice on the matching documents."
 screenshots: [master-bp-list-01, master-bp-new-01, master-bp-roles-01, master-bp-new-customer-01, master-bp-new-vendor-01, master-bp-vendor-list-01, master-bp-detail-01, master-bp-vendor-detail-01, master-bp-branches-01, master-bp-branch-new-01, master-bp-deactivate-01]
 ---
-This is **one ledger for all the companies you do business with**. The operation code is `MS01`.
+This is **one ledger for all the companies you do business with**. The operation code is `MB11`.
 
 It used to be three separate apps — 顧客 (Customer), 最終需要家 (End User) and 外注企業 (Supplier). They are now merged into this single **取引先** (Business Partner) app. You no longer have to register the same company in three places.
 

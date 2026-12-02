@@ -711,7 +711,7 @@ export function ComponentCatalog() {
 
       {/* ── 13. OperationCodeJump ───────────────────────────────────────── */}
       <DemoSection
-        description="操作コード入力（design.md §6）。⌘/ でフォーカス、Enter で該当画面へ実遷移します（例: PD02 → 指示書）。"
+        description="操作コード入力（design.md §6）。⌘/ でフォーカス、Enter で該当画面へ実遷移します（例: WO11 → 指示書）。"
         name="OperationCodeJump"
         source="components/layout/OperationCodeJump.tsx"
       >

@@ -2,7 +2,7 @@
 title: "入出庫伝票 — 操作マニュアル"
 description: "在庫が動いた 1 回ごとの記録を伝票として確認できるアプリです。伝票は業務の処理が自動で起こすもので、この画面から新しく作ることはできません。"
 ---
-在庫が動いた **1 回ごとの記録** を伝票として確認するアプリです。操作コードは `ST04` です。
+在庫が動いた **1 回ごとの記録** を伝票として確認するアプリです。操作コードは `IM11` です。
 
 > ⚠️ このアプリは今のところ **テスト用の環境だけ** で使えます。本番で使えるようになるまでに、画面や手順が変わることがあります。
 
@@ -14,7 +14,7 @@ description: "在庫が動いた 1 回ごとの記録を伝票として確認で
 - 事由（何が起こしたか）・拠点で絞り込んで探せます。
 - 伝票から、その元になった書類（指示書・出荷書・素材入荷・棚卸など）へ辿れます。
 
-**このアプリに「新規作成」はありません。** 伝票は在庫を動かした業務の処理が自動で起こすもので、人が手でここから起こすものではないためです（意図的な仕様です）。人が手で在庫を動かす唯一の入口は [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（ST06）で、そこで起こした移動もここに伝票として記録されます。
+**このアプリに「新規作成」はありません。** 伝票は在庫を動かした業務の処理が自動で起こすもので、人が手でここから起こすものではないためです（意図的な仕様です）。人が手で在庫を動かす唯一の入口は [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）で、そこで起こした移動もここに伝票として記録されます。
 
 ## 用語（このページで出てくる言葉）
 
@@ -30,17 +30,17 @@ description: "在庫が動いた 1 回ごとの記録を伝票として確認で
 | 指示書完了 | [指示書](/manual/ja/operations/production/work-order/user)の全工程が完了し、良品（・半製品）が在庫に入ったとき |
 | 指示書打ち切り | 進行中の[指示書](/manual/ja/operations/production/work-order/user)を「打ち切り」にして、途中まで加工した品物が仕掛品として在庫に戻ったとき |
 | 出荷 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)で発送したとき |
-| 素材入荷 | [素材入荷](/manual/ja/operations/purchasing/material-receipt/user)（PU03）で入荷を登録したとき |
-| 在庫移動 | [在庫管理](/manual/ja/operations/inventory/inventory-management/user)（ST01）の「移動」で置き場所を変えたとき |
+| 素材入荷 | [素材入荷](/manual/ja/operations/purchasing/material-receipt/user)（PO21）で入荷を登録したとき |
+| 在庫移動 | [在庫管理](/manual/ja/operations/inventory/inventory-management/user)（IS11）の「移動」で置き場所を変えたとき |
 | 引当予約 | 注文明細の「在庫照合」、または指示書の承認で在庫が取り置きされたとき |
 | 予約解除 | 取り置きが外れたとき |
-| 棚卸調整 | [棚卸](/manual/ja/operations/inventory/stock-takes/user)（ST05）を確定して、数のずれを直したとき（ずれが無かった棚卸では伝票は起きません） |
-| 手動 | [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（ST06）で、人が手で入出庫を記録したとき |
+| 棚卸調整 | [棚卸](/manual/ja/operations/inventory/stock-takes/user)（IC11）を確定して、数のずれを直したとき（ずれが無かった棚卸では伝票は起きません） |
+| 手動 | [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）で、人が手で入出庫を記録したとき |
 | 外注支給 | 工程の外注に品物を預けたとき（預け在庫が増える） |
 | 外注戻り | 外注から品物が戻ったとき（預け在庫が減る） |
 | 返品 | 出荷したあとに顧客から返品があったとき（在庫が戻る。出荷書・請求は動きません） |
 | 再研磨受入 | [指示書](/manual/ja/operations/production/work-order/user)の「製品受入（再研磨）」を完了し、お客様から預かった工具が**預り品**として入ったとき（自社の在庫には入りません） |
-| 仕掛品の分類 | [在庫管理](/manual/ja/operations/inventory/inventory-management/user)（ST01）の仕掛品タブで「分類する」を行ったとき。品物は動かず、品目と加工状態の名乗りだけが変わります |
+| 仕掛品の分類 | [在庫管理](/manual/ja/operations/inventory/inventory-management/user)（IS11）の仕掛品タブで「分類する」を行ったとき。品物は動かず、品目と加工状態の名乗りだけが変わります |
 | 不明（移行前） | 在庫の仕組みを作り直す前からあった、事由が分からない古い記録です |
 
 ## 画面の見かた
@@ -71,19 +71,19 @@ description: "在庫が動いた 1 回ごとの記録を伝票として確認で
 - **保管場所・棚** … その明細の保管場所と棚です。
 - **数量** … 動いた数です。
 - **備考** … その明細への補足です。「**在庫不足のまま出庫**」と出ている行は、
-  台帳に無い分まで出荷したものです（[出荷書](/manual/ja/operations/shipping/delivery-order/user)は在庫が足りなくても止まりません）。その品目の在庫はマイナスになっているので、[棚卸](/manual/ja/operations/inventory/stock-takes/user)（ST05）か[手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（ST06）で戻します。
+  台帳に無い分まで出荷したものです（[出荷書](/manual/ja/operations/shipping/delivery-order/user)は在庫が足りなくても止まりません）。その品目の在庫はマイナスになっているので、[棚卸](/manual/ja/operations/inventory/stock-takes/user)（IC11）か[手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）で戻します。
 
-**この画面には編集・キャンセルの操作がありません。** 伝票は確定した記録で、あとから内容を直すことはできません。間違いがあった場合は、もとになった業務（指示書・出荷書など）を直すか、[手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（ST06）または[棚卸](/manual/ja/operations/inventory/stock-takes/user)（ST05）で正しい状態へ調整してください。
+**この画面には編集・キャンセルの操作がありません。** 伝票は確定した記録で、あとから内容を直すことはできません。間違いがあった場合は、もとになった業務（指示書・出荷書など）を直すか、[手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）または[棚卸](/manual/ja/operations/inventory/stock-takes/user)（IC11）で正しい状態へ調整してください。
 
 このアプリを使うには、在庫の権限が必要です。
 
 ## よくある質問・困ったとき
 
 **Q. 伝票を新しく作りたいのですが、ボタンがありません。**
-A. このアプリには新規作成がありません。人が手で在庫を動かしたいときは [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（ST06）を使ってください。そこで起こした移動が、この一覧に「事由: 手動」の伝票として現れます。
+A. このアプリには新規作成がありません。人が手で在庫を動かしたいときは [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）を使ってください。そこで起こした移動が、この一覧に「事由: 手動」の伝票として現れます。
 
 **Q. 棚卸をしたのに伝票が出てきません。**
-A. 数えた数と帳簿の数が一致していた（差異が無かった）ときは、[棚卸](/manual/ja/operations/inventory/stock-takes/user)（ST05）を確定しても伝票は作られません。ずれが無かった、という意味です。
+A. 数えた数と帳簿の数が一致していた（差異が無かった）ときは、[棚卸](/manual/ja/operations/inventory/stock-takes/user)（IC11）を確定しても伝票は作られません。ずれが無かった、という意味です。
 
 **Q. 伝票の内容を直したいのですが。**
 A. この画面から直すことはできません。もとになった業務を直すか、正しい状態へ調整する新しい伝票（手動入出庫や棚卸）を起こしてください。

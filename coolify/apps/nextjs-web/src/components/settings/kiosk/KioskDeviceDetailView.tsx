@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * KioskDeviceDetailView — 端末詳細（SY09, /settings/kiosk-devices/[id]）。
+ * KioskDeviceDetailView — 端末詳細（KD11, /kiosk/devices/[id]）。
  *
  * サマリ（状態・拠点・場所・リンク/有効化・アテスト鍵）+ ライブのオンライン/
  * 利用者表示（useKioskPresence — 一覧と同じ解決規則）+ 最近の利用者
@@ -40,7 +40,7 @@ import {
   revealDeviceUnlockPin,
   revealKioskPin,
   type UnlockPinHistoryRow,
-} from "@/app/(dashboard)/settings/kiosk-devices/actions";
+} from "@/app/(dashboard)/kiosk/devices/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { LoginAttemptList } from "@/components/settings/security/LoginAttemptList";
 import { OwnershipBadge } from "@/components/settings/security/ownership";
@@ -81,7 +81,7 @@ export function KioskDeviceDetailView({
   /**
    * いま走っている操作。`isPending` は useTransition ひとつ分の状態なので、
    * これだけでボタンを光らせると**押していないボタンまで一緒に loading になる**
-   * （SY09 で実際にそうなっていた）。押されたものだけを光らせるための識別子。
+   * （KD11 で実際にそうなっていた）。押されたものだけを光らせるための識別子。
    */
   const [busy, setBusy] = useState<
     "unlock" | "settings" | "history" | "held" | "regen" | null
@@ -232,7 +232,7 @@ export function KioskDeviceDetailView({
     <Stack gap="md">
       <PageHeader
         actions={
-          <SecondaryButton href="/settings/kiosk-devices">
+          <SecondaryButton href="/kiosk/devices">
             {tr("common.backToTheList")}
           </SecondaryButton>
         }

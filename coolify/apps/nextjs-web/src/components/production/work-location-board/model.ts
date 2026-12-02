@@ -1,6 +1,6 @@
 import type { BoardGroup } from "@/lib/work-location-board-core";
 
-/** 作業場所一覧 (PD09) — サーバー → クライアント。 */
+/** 作業場所一覧 (WL11) — サーバー → クライアント。 */
 export interface BoardData {
   /** 表示している日（YYYY-MM-DD・JST）。 */
   date: string;

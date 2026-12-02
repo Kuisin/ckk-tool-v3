@@ -651,7 +651,7 @@ export function LocalizedTextInput({
    * `onChange: (e) => setNameJa(e.currentTarget.value)` と書くこと。
    * `onChange: setNameJa` と書くと **state にイベントそのものが入り**、
    * 入力欄が `[object Object]` になったうえ、保存時に Server Action の
-   * 直列化が落ちる（関数を含むオブジェクトは渡せない）。実際に MS0D
+   * 直列化が落ちる（関数を含むオブジェクトは渡せない）。実際に OL11
    * 作業場所と地域で起きたので、`GetInputPropsReturnType`（`onChange: any`）
    * をそのまま使わず**ここだけ型を締めて**コンパイルで止める。
    * `getInputProps` の戻り値は `any` なので従来どおり渡せる。

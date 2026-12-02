@@ -1,5 +1,5 @@
 /**
- * data.ts — 素材在庫 (PD05) のサーバーサイド取得・マッピング。
+ * data.ts — 素材在庫 (IS11) のサーバーサイド取得・マッピング。
  *
  * - 一覧: item_inventory + 次回入荷（ORDERED 発注明細の直近 expected_at。
  *   lib/atp.ts materialAtp の nextReceiptDate と同じ規則を品目単位で一括算出 —

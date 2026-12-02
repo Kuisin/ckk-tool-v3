@@ -2,7 +2,7 @@
 title: "库存一览 — 操作手册"
 description: "以一张表把产品和材料放在一起，查看每个场所（据点・存放位置・货架）有什么、有多少的应用。"
 ---
-以**产品和材料放在同一张表**中，查看每个场所有什么、有多少的应用。操作码是 `ST02`。
+以**产品和材料放在同一张表**中，查看每个场所有什么、有多少的应用。操作码是 `IS14`。
 
 > ⚠️ 本应用目前 **仅在测试环境** 中可用。在正式投入使用之前，画面和操作步骤可能会有变化。
 
@@ -15,7 +15,7 @@ description: "以一张表把产品和材料放在一起，查看每个场所（
 - 可以隐藏库存为零的行，只看实际存在的部分。
 - 也可以按品目名・品目编号查找。
 
-本应用是**从「场所」的角度查看「哪里有什么」的画面**。想从「品目」的角度查看「这个品目是否够用」时，请使用[在庫・所要量](/manual/zh/operations/inventory/stock-requirements/user)（ST03）。想详细移动库存，或分开查看产品・在制品・位置时，请使用[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（ST01）。这三个应用查看的是同样的库存，只是方向不同。
+本应用是**从「场所」的角度查看「哪里有什么」的画面**。想从「品目」的角度查看「这个品目是否够用」时，请使用[在庫・所要量](/manual/zh/operations/inventory/stock-requirements/user)（IS21）。想详细移动库存，或分开查看产品・在制品・位置时，请使用[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（IS11）。这三个应用查看的是同样的库存，只是方向不同。
 
 ## 术语（本页出现的词语）
 
@@ -47,7 +47,7 @@ description: "以一张表把产品和材料放在一起，查看每个场所（
 
 一览下方会显示所展示的行数・品目数・据点数的摘要。当行数过多、**在 1000 行处被截断** 时，会以橙色提示，此时请增加筛选条件以减少行数。
 
-本应用没有详情画面，也没有新建画面 —— 是**纯粹用于查看的一览**。想移动库存时，请使用[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（ST01）或[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（ST06）。
+本应用没有详情画面，也没有新建画面 —— 是**纯粹用于查看的一览**。想移动库存时，请使用[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（IS11）或[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）。
 
 使用本应用需要库存权限。
 
@@ -60,13 +60,13 @@ A. 若「在庫ゼロを隠す」（隐藏零库存）为开启状态，库存�
 A. 请增加筛选条件（据点・存放位置・品目类别・搜索）以减少行数。此一览没有分页，设计上始终依靠筛选来减少行数。
 
 **Q. 库存数变成了红色的负数。**
-A. 出货数量超过台账上的数量时会变成这样。出货本身已被记录，不足的部分会在[入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)（ST04）中以「在庫不足のまま出庫」（库存不足仍出库）保留。通过[棚卸](/manual/zh/operations/inventory/stock-takes/user)（ST05）重新清点，或用[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（ST06）补记漏掉的入库，即可恢复到 0 以上。
+A. 出货数量超过台账上的数量时会变成这样。出货本身已被记录，不足的部分会在[入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)（IM11）中以「在庫不足のまま出庫」（库存不足仍出库）保留。通过[棚卸](/manual/zh/operations/inventory/stock-takes/user)（IC11）重新清点，或用[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）补记漏掉的入库，即可恢复到 0 以上。
 
 **Q. 我想从这里移动库存。**
-A. 本应用无法移动库存。请使用[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（ST01）中对应的行，或[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（ST06）。
+A. 本应用无法移动库存。请使用[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（IS11）中对应的行，或[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）。
 
-**Q. 同样的库存也出现在[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（ST01）中，哪个才是对的？**
-A. 两者都是对的，只是从不同方向查看同一份库存。想跨场所快速清点时使用本应用，想分别详细查看产品・材料・在制品时使用 ST01。
+**Q. 同样的库存也出现在[在庫管理](/manual/zh/operations/inventory/inventory-management/user)（IS11）中，哪个才是对的？**
+A. 两者都是对的，只是从不同方向查看同一份库存。想跨场所快速清点时使用本应用，想分别详细查看产品・材料・在制品时使用 IS11。
 
 <!-- permissions:start -->
 ## 所需权限

@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * OwnCompanyDetail.tsx — 自社法人 詳細 (MS2I, design.md §8.2).
+ * OwnCompanyDetail.tsx — 自社法人 詳細 (OC13, design.md §8.2).
  *
  * サマリーに連絡先・登録番号。タブは 概要（書類にどう刷られるか + 備考）/
- * 拠点（この法人に属する拠点。付け替えは拠点マスタ MS0C）/ 振込先 / 社印 / ロゴ。
+ * 拠点（この法人に属する拠点。付け替えは拠点マスタ OS11）/ 振込先 / 社印 / ロゴ。
  */
 
 import {
@@ -43,7 +43,7 @@ import {
   ToggleOwnCompanyActiveModal,
 } from "./OwnCompanyModals";
 
-const BASE_PATH = "/master/own-companies";
+const BASE_PATH = "/org/own-companies";
 
 export interface OwnCompanyDetailData {
   id: number;
@@ -408,7 +408,7 @@ export function OwnCompanyDetail({ record }: { record: OwnCompanyDetailData }) {
                   <DocNumber>{p.code}</DocNumber>
                   <Anchor
                     component={Link}
-                    href={`/master/plants/${p.id}`}
+                    href={`/org/plants/${p.id}`}
                     size="sm"
                   >
                     {p.name}

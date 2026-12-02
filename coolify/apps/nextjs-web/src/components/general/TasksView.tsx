@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * TasksView — 未処理一覧 (CM01, /general/tasks)。
+ * TasksView — 未処理一覧 (GT11, /general/tasks)。
  *
  * 個人の「やること」ビュー。タブは 7 枚（作業予定 / 承認依頼中 / 特権アクセス /
  * 未回答のフォーム / 回答済みのフォーム / 完了した申請 / 文書のコメント）で、

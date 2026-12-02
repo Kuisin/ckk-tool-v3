@@ -8,7 +8,7 @@
  * - 新規登録は 拠点（必須）+ 保管場所（任意・拠点に紐づく）を選び、その場で
  *   対象バケットを取り込む（snapshotStockTakeLines）。0 件なら作成ごと失敗させる
  *   （数える対象が無い棚卸を残さない）。
- * - 提出（submitStockTake）は承認設定 (MS0B) の「棚卸」フローの段数で分岐する:
+ * - 提出（submitStockTake）は承認設定 (CA11) の「棚卸」フローの段数で分岐する:
  *   1 段以上あれば承認依頼、**0 段なら即確定**（他の書類と同じ「段が無ければ
  *   素通し」の規約 — work_order_flow_changes / order_acceptance_cancel と同じ）。
  * - 確定（差異ぶんの入出庫伝票 ADJUST を起こす）は lib/stock-take.ts
@@ -263,7 +263,7 @@ export async function saveStockTakeCounts(
 // ── 提出（承認依頼 or 段が無ければ即確定） ───────────────────────────────────
 
 /**
- * 記入を確定して提出する。承認設定 (MS0B) の「棚卸」フローに 1 段以上あれば
+ * 記入を確定して提出する。承認設定 (CA11) の「棚卸」フローに 1 段以上あれば
  * 承認依頼へ、0 段なら**このまま確定**（差異ぶんの調整を即座に計上する）。
  */
 export async function submitStockTake(
@@ -558,7 +558,7 @@ export async function cancelStockTake(
       if (flipped.count === 0) {
         guardError(tr("production.stockTakes.actions.stateChanged"));
       }
-      // 承認依頼中だった場合は保留中の依頼行を取り下げる（PD03/CM01 に残さない）。
+      // 承認依頼中だった場合は保留中の依頼行を取り下げる（PD03/GT11 に残さない）。
       if (prior.approvalStatus === "PENDING") {
         await tx.approvalRequest.deleteMany({
           where: {

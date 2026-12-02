@@ -1,13 +1,13 @@
 "use server";
 
 /**
- * Server Actions — 製品マスタ (MS04).
+ * Server Actions — 製品マスタ (MP11).
  *
  * 製品コードは PRD-YYYYMM-NNNN の自動採番（lib/numbering.ts →
  * app.numbering_sequences）。
  *
  * **仕様（材種・直径・全長・製品項目）はここでは扱わない** — 設計図の版
- * (design_versions) が持つ（PD06 で入れて、確定した版の値が製品の仕様になる）。
+ * (design_versions) が持つ（WD21 で入れて、確定した版の値が製品の仕様になる）。
  * items の requires_* / spec 列は移行のため残っているだけで、アプリは書かない。
  *
  * ## 品目統合 第 3 段 — 本体は app.items（旧 products は落とした）

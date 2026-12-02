@@ -1,5 +1,5 @@
 /**
- * login-history-filter-core.ts — ログイン履歴（SY0D）の URL クエリ → 絞り込み値。
+ * login-history-filter-core.ts — ログイン履歴（ZL14）の URL クエリ → 絞り込み値。
  *
  * クエリ文字列は誰でも書き換えられる。許可した値以外を Prisma の enum 条件に
  * そのまま流すと PrismaClientValidationError で画面ごと 500 になるので、
@@ -79,7 +79,7 @@ export function parseLoginUserId(
 }
 
 /**
- * SY0D をあるユーザーに絞って開く URL（SY01 ユーザー詳細からの導線）。
+ * ZL14 をあるユーザーに絞って開く URL（ZU11 ユーザー詳細からの導線）。
  * days を渡すと期間も合わせる（埋め込み表示は直近 30 日なので、
  * 「続きを見る」で期間が縮まないように）。
  */

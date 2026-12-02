@@ -78,25 +78,25 @@ description: "业务系统、共用终端、管理工具、数据库浏览器、
 
 | 路径 | 操作代码 | 应用 |
 | --- | --- | --- |
-| `/settings/users` | SY01 | 用户管理 |
-| `/settings/trial-pricing-engine` | SY02 | 价格试算计算 |
-| `/settings/product-items` | SY03 | 产品项目 |
-| `/settings/product-types` | SY04 | 产品类别 |
-| `/settings/apps` | SY05 | 应用管理 |
-| `/settings/files` | SY06 | 文件管理 |
-| `/settings/activity` | SY07 | 操作历史 |
-| `/settings/kiosk-cards` | SY08 | 二维码卡管理 |
-| `/settings/kiosk-devices` | SY09 | 终端管理 |
-| `/settings/kiosk` | SY0A | 共用终端设置 |
-| `/settings/links` | SY0B | 链接管理 |
-| `/settings/order-intake` | SY0C | 订单导入 |
-| `/settings/login-history` | SY0D | 登录历史 |
-| `/settings/ai-provider` | SY0E | AI 服务商 |
-| `/settings/notification-email` | SY0F | 通知邮件 |
-| `/settings/privileged-access` | SY0G | 特权访问 |
-| `/settings/portal` | SY0H | 客户门户 |
-| `/settings/api-clients` | SY0I | API 客户端 |
-| `/settings/accounting` | SY0J | 会计对接 |
+| `/settings/users` | ZU11 | 用户管理 |
+| `/config/trial-pricing-engine` | CP11 | 价格试算计算 |
+| `/master/product-items` | MP31 | 产品项目 |
+| `/master/product-types` | MP34 | 产品类别 |
+| `/settings/apps` | ZA11 | 应用管理 |
+| `/settings/files` | ZF11 | 文件管理 |
+| `/settings/activity` | ZL11 | 操作历史 |
+| `/kiosk/cards` | KC11 | 二维码卡管理 |
+| `/kiosk/devices` | KD11 | 终端管理 |
+| `/kiosk/settings` | KD14 | 共用终端设置 |
+| `/settings/links` | ZK11 | 链接管理 |
+| `/integration/order-intake` | XO11 | 订单导入 |
+| `/settings/login-history` | ZL14 | 登录历史 |
+| `/integration/ai-provider` | XI11 | AI 服务商 |
+| `/config/notification-email` | CN11 | 通知邮件 |
+| `/settings/privileged-access` | ZU21 | 特权访问 |
+| `/integration/portal` | XP11 | 客户门户 |
+| `/integration/api-clients` | XA11 | API 客户端 |
+| `/integration/accounting` | XC11 | 会计对接 |
 
 各应用需要哪些权限，请参阅「角色与权限」页面。
 

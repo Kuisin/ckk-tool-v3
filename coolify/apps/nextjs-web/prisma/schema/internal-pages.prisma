@@ -1,6 +1,6 @@
-// 社内文書（CM03, /general/documents）— 利用者が書く Markdown 文書。
+// 社内文書（GD11, /general/documents）— 利用者が書く Markdown 文書。
 //
-// DC02「管理マニュアル」（content/internal/** のビルド時 MDX、開発者が書く）とは
+// HM21「管理マニュアル」（content/internal/** のビルド時 MDX、開発者が書く）とは
 // 別物で、こちらは実行時に利用者が書き換える。
 //
 // 版管理は線形で、保存のたびに不変のリビジョンを積む。「復元」も過去の内容で
@@ -25,7 +25,7 @@ model InternalPage {
   folder String?
 
   status InternalPageStatus @default(DRAFT)
-  // 公開に承認を要求するか。段数と承認者は承認設定 (MS0B) が持つ。
+  // 公開に承認を要求するか。段数と承認者は承認設定 (CA11) が持つ。
   approvalRequired Boolean @default(false) @map("approval_required")
   // いま公開されているリビジョン番号。null = 未公開（下書きだけ）。
   publishedRevision Int? @map("published_revision")

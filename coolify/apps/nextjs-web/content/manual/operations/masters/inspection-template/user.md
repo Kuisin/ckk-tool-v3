@@ -3,7 +3,7 @@ title: "検査表テンプレート — 操作マニュアル"
 description: "検査で何を測るかをあらかじめ決めておく「検査表のひな形」を作るアプリです。現場はこのひな形にそって検査を記録します。"
 screenshots: [master-inspection-template-list-01, master-inspection-template-new-01, master-inspection-template-detail-01, master-inspection-template-items-01, master-inspection-template-item-modal-01, master-inspection-template-versions-01, master-inspection-template-image-01, master-inspection-template-sheet-01, master-inspection-template-groups-01, master-inspection-template-transfer-01]
 ---
-検査で **何を測るか** をあらかじめ決めておく、検査表の **ひな形** を作るアプリです。操作コードは `MS09` です。
+検査で **何を測るか** をあらかじめ決めておく、検査表の **ひな形** を作るアプリです。操作コードは `MQ11` です。
 
 [指示書](/manual/ja/operations/production/work-order/user)の**検査工程ごと**にひな形を付けておくと、現場ではこのひな形にそって検査の記録を入力します。
 

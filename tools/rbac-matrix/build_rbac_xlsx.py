@@ -225,7 +225,7 @@ def main() -> None:
         ("  スコープの解決は packages/authz-core の decide()。ALL 行が 1 本でもあれば無制限。", False),
         ("", False),
         ("重要: 承認は権限アクションでは管理しません（旧 A=承認 グラントは全廃）。", True),
-        ("誰が承認できるかは『承認設定』（MS0B）の承認グループ所属だけで決まり、", False),
+        ("誰が承認できるかは『承認設定』（CA11）の承認グループ所属だけで決まり、", False),
         ("権限側の要件はその書類の閲覧（R）または更新（U）を持っていることだけです。", False),
         ("", False),
         ("重要: このブックは『何ができるか』であって『何が見えるか』ではありません。", True),
@@ -235,8 +235,8 @@ def main() -> None:
         ("本番投入手順:", True),
         ("  1. shared-db/sql/rbac-seed.sql → roles-seed.sql を本番 DB に適用（冪等）", False),
         ("  2. 実ユーザー（SSO 初回ログインで app.users に作成される）へ user_role_relation で割当", False),
-        ("     割当画面: SY01 ユーザー管理 /settings/users", False),
-        ("  3. 承認者は承認グループ（MS0B 承認設定）へメンバー追加 — 承認の可否はこれだけで決まる", False),
+        ("     割当画面: ZU11 ユーザー管理 /settings/users", False),
+        ("  3. 承認者は承認グループ（CA11 承認設定）へメンバー追加 — 承認の可否はこれだけで決まる", False),
         ("  ※ dev_* / demo* ユーザーは検証専用 — 本番 DB には投入しないこと", False),
     ]
     for i, (text, bold) in enumerate(lines, start=1):

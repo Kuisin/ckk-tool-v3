@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * ItemDefsListPanel — 製品項目（SY03）の項目定義一覧。
+ * ItemDefsListPanel — 製品項目（MP31）の項目定義一覧。
  *
  * 一覧は SettingsReorderableList（有効切替・並び替え・削除・追加）。
- * 各項目の編集は行クリックで /settings/product-items/[key] へ。
+ * 各項目の編集は行クリックで /master/product-items/[key] へ。
  */
 
 import { Badge, Group, Text } from "@mantine/core";
@@ -17,7 +17,7 @@ import {
   productFieldTypeLabel,
 } from "@/lib/product-types";
 
-const BASE = "/settings/product-items";
+const BASE = "/master/product-items";
 
 export function ItemDefsListPanel({ initial }: { initial: ProductItemDef[] }) {
   const tr = useTranslations();

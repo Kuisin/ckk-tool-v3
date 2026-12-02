@@ -115,7 +115,7 @@ export function AttachmentsPanel({
   title?: string;
   /**
    * ファイル選択の拡張子を絞らない（設計依頼の作業ファイル — CAD / 3D モデルなど。
-   * 設計図 PD06 の版の登録と同じく何でも受ける）。
+   * 設計図 WD21 の版の登録と同じく何でも受ける）。
    */
   acceptAnyFile?: boolean;
 }) {

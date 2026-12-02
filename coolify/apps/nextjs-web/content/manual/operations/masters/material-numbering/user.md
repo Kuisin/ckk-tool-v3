@@ -3,7 +3,7 @@ title: "採番構成 — 操作マニュアル"
 description: "材種コードと素材コードを組み立てるための「部品」を登録しておく画面です。新しいメーカーや形状を使うようになったときに足します。"
 screenshots: [master-material-numbering-01, master-material-numbering-grades-01, master-material-numbering-add-01, master-material-numbering-diameters-01]
 ---
-[材種](/manual/ja/operations/masters/material-type/user)コードと[素材](/manual/ja/operations/masters/material/user)コードを組み立てるための「部品」を登録しておく画面です。操作コードは `MS07` です。
+[材種](/manual/ja/operations/masters/material-type/user)コードと[素材](/manual/ja/operations/masters/material/user)コードを組み立てるための「部品」を登録しておく画面です。操作コードは `MM31` です。
 
 材種や素材を登録するとき、「メーカー」「形状」などを **選択肢から選びます**。その選択肢そのものを用意するのがこの画面です。**新しいメーカーの材料を使い始めたときなどに、まずここに足します。**
 

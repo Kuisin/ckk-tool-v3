@@ -3,7 +3,7 @@
 /**
  * InspectionTemplateModals.tsx — 検査表テンプレートの削除 / 有効・無効切替 /
  * 新バージョン作成と、検査項目のインライン追加・編集・削除ポップアップ
- * (MS09, design.md §13.4)。
+ * (MQ11, design.md §13.4)。
  *
  * 検査項目は入力種別（真偽/数値/単一選択/複数選択）ごとに合格基準・目標値の
  * 入力欄を切り替える。抜取検査（全数/割合/本数）は種別共通。
@@ -249,7 +249,7 @@ export function CreateVersionModal({
 
 /**
  * 検査承認グループの変更（ロック中でも可 — 測定定義に触れないため）。
- * 承認設定 MS0B の approval_groups から選ぶ。未設定 = 誰でも検収できる。
+ * 承認設定 CA11 の approval_groups から選ぶ。未設定 = 誰でも検収できる。
  */
 export function SetApproversModal({
   opened,

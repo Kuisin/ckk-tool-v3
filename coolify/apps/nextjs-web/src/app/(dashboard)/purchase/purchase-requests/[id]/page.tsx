@@ -28,7 +28,7 @@ export async function generateMetadata({
   };
 }
 
-/** 購買依頼 詳細 (PU21). URL id = 法人コード付きの依頼番号（CKK~PRQ-2026-00001）. */
+/** 購買依頼 詳細 (PR13). URL id = 法人コード付きの依頼番号（CKK~PRQ-2026-00001）. */
 export default async function PurchasePurchaseRequestsDetailPage({
   params,
   searchParams,

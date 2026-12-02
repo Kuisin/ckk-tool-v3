@@ -7,7 +7,7 @@ import { fetchWorkLocationBoard } from "./data";
 export const dynamic = "force-dynamic";
 
 /**
- * 作業場所一覧 (PD09) — 選んだ日（既定 = 今日・JST）に、作業場所ごとに
+ * 作業場所一覧 (WL11) — 選んだ日（既定 = 今日・JST）に、作業場所ごとに
  * 何の工程が待っているか。共有端末の /work-location を全作業場所ぶん並べたもの。
  */
 export default async function WorkLocationBoardPage({

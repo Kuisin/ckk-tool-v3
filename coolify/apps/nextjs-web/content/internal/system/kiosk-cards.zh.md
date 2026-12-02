@@ -1,10 +1,10 @@
 ---
 title: "QR卡管理 — 操作手册"
-description: "操作代码 SY08。用于签发和管理登录据点现场共享平板（kiosk 终端）所用的 QR 卡片。"
+description: "操作代码 KC11。用于签发和管理登录据点现场共享平板（kiosk 终端）所用的 QR 卡片。"
 ---
-操作代码 **SY08**。用于签发和管理登录据点现场共享平板（kiosk 终端）所用的 **QR 卡片**。
+操作代码 **KC11**。用于签发和管理登录据点现场共享平板（kiosk 终端）所用的 **QR 卡片**。
 
-> 本应用的入口权限代码为 **`kiosk_card`**（不是 `kiosk`）。列表、详情只需 `kiosk_card` 即可查看。**暂停 / 恢复无需批准，但检查的不是 `kiosk_card`，而是 `kiosk`（共用终端管理）的 UPDATE**（`transitionCard`）。**发行、分配给用户、撤销、重置 / 解锁 PIN、变更有效期、变更同时登录上限、打印卡片**属于特权操作（`kiosk_card.*`），需要在[特权访问](/manual/zh/operations/system/privileged-access/user)（SY0G）中申请，只有在其他人批准的期间内才能执行（系统管理员可直接执行）。所有操作都会记录到审计日志中。
+> 本应用的入口权限代码为 **`kiosk_card`**（不是 `kiosk`）。列表、详情只需 `kiosk_card` 即可查看。**暂停 / 恢复无需批准，但检查的不是 `kiosk_card`，而是 `kiosk`（共用终端管理）的 UPDATE**（`transitionCard`）。**发行、分配给用户、撤销、重置 / 解锁 PIN、变更有效期、变更同时登录上限、打印卡片**属于特权操作（`kiosk_card.*`），需要在[特权访问](/manual/zh/operations/system/privileged-access/user)（ZU21）中申请，只有在其他人批准的期间内才能执行（系统管理员可直接执行）。所有操作都会记录到审计日志中。
 
 ## 此应用可以做什么
 

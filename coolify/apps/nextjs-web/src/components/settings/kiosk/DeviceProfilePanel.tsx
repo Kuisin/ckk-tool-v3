@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DeviceProfilePanel — SY09 端末詳細の「端末情報」。
+ * DeviceProfilePanel — KD11 端末詳細の「端末情報」。
  *
  * 所有区分（社用 / 私用）とその**判定根拠**、署名検証済みの端末プロファイル、
  * 最後に観測した IP/UA とリンク時のスナップショットを並べる。

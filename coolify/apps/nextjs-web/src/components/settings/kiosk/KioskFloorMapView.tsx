@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * KioskFloorMapView — フロアマップ（SY09, /settings/kiosk-devices/map）。
+ * KioskFloorMapView — フロアマップ（KD11, /kiosk/devices/map）。
  *
  * 拠点 → フロア（タブ）→ マップ上に端末ピン（mapX/mapY %座標）を表示する。
  * ピンの色はオンライン状態（useKioskPresence ライブ / initialOnline フォールバック）。
@@ -59,7 +59,7 @@ import {
   placeDevice,
   renameFloorMap,
   unplaceDevice,
-} from "@/app/(dashboard)/settings/kiosk-devices/actions";
+} from "@/app/(dashboard)/kiosk/devices/actions";
 import { AppTabs } from "@/components/ui/AppTabs";
 import { GhostButton, SecondaryButton } from "@/components/ui/buttons";
 import { ConfirmModal, ModalShell } from "@/components/ui/modals";
@@ -81,7 +81,7 @@ import { useKioskPresence } from "./useKioskPresence";
 
 const clampPct = (n: number) => Math.min(100, Math.max(0, n));
 
-const DEVICE_DETAIL_PATH = "/settings/kiosk-devices";
+const DEVICE_DETAIL_PATH = "/kiosk/devices";
 
 export function KioskFloorMapView({
   devices,
@@ -92,7 +92,7 @@ export function KioskFloorMapView({
   devices: KioskDeviceRow[];
   floorMaps: KioskFloorMapRow[];
   plantOptions: KioskPlantOption[];
-  /** 保管場所ピン（読み取り専用レイヤ — 配置は保管場所マスタ MS0E）。 */
+  /** 保管場所ピン（読み取り専用レイヤ — 配置は保管場所マスタ OL21）。 */
   storagePins: StorageLocationPin[];
 }) {
   const tr = useTranslations();
@@ -489,7 +489,7 @@ export function KioskFloorMapView({
       <PageHeader
         actions={
           <SecondaryButton
-            href="/settings/kiosk-devices"
+            href="/kiosk/devices"
             leftSection={<IconArrowLeft size={14} />}
           >
             {tr("settings.kiosk.toTheDeviceList")}
@@ -664,7 +664,7 @@ export function KioskFloorMapView({
                     }}
                   />
                 )}
-                {/* 保管場所レイヤ（読み取り専用 — 配置は保管場所マスタ MS0E） */}
+                {/* 保管場所レイヤ（読み取り専用 — 配置は保管場所マスタ OL21） */}
                 {activeMap &&
                   storagePins
                     .filter((p) => p.floorMapId === activeMap.id)

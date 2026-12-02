@@ -3,7 +3,7 @@ title: "在庫管理 — 操作マニュアル"
 description: "製品・素材・仕掛品が、どこに何本あるかを確認できるアプリです。置き場所を変えたときの記録もここで行います。"
 screenshots: [inventory-products-01, inventory-product-detail-01, inventory-materials-01, inventory-material-detail-01, inventory-wip-stock-01, inventory-wip-classify-01, inventory-wip-01, inventory-transfer-01, inventory-locations-01, inventory-transactions-01]
 ---
-製品・素材・作りかけの品物が **どこに何本あるか** を確認するアプリです。置き場所を変えたときの記録もここで行います。操作コードは `ST01` です。
+製品・素材・作りかけの品物が **どこに何本あるか** を確認するアプリです。置き場所を変えたときの記録もここで行います。操作コードは `IS11` です。
 
 > ⚠️ このアプリは今のところ **テスト用の環境だけ** で使えます。本番で使えるようになるまでに、画面や手順が変わることがあります。
 
@@ -27,9 +27,9 @@ screenshots: [inventory-products-01, inventory-product-detail-01, inventory-mate
 - **工程内** … いま作っている途中の本数です（まだ在庫ではありません）。
 - **ロケーション** … 拠点 → 保管場所 → 棚 の順に「どこに何があるか」を見る画面です。
 
-> 💡 在庫の数はここで直接は直せません。数は毎日の業務にあわせて **自動で動きます**。この画面から手で行える操作は「**在庫移動**」（置き場所を変える）だけです。ずれを直したいときは[棚卸](/manual/ja/operations/inventory/stock-takes/user)（ST05）で数え直します。
+> 💡 在庫の数はここで直接は直せません。数は毎日の業務にあわせて **自動で動きます**。この画面から手で行える操作は「**在庫移動**」（置き場所を変える）だけです。ずれを直したいときは[棚卸](/manual/ja/operations/inventory/stock-takes/user)（IC11）で数え直します。
 
-> 💡 「どこに何があるか」を場所（拠点・棚）の側から一覧で見たいときは [在庫一覧](/manual/ja/operations/inventory/stock-overview/user)（ST02）、「この品目は足りるか」を品目の側から時系列で見たいときは [在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（ST03）を使います。このアプリと重なって見える場面がありますが、それぞれ見る向きが違う別のアプリです。
+> 💡 「どこに何があるか」を場所（拠点・棚）の側から一覧で見たいときは [在庫一覧](/manual/ja/operations/inventory/stock-overview/user)（IS14）、「この品目は足りるか」を品目の側から時系列で見たいときは [在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（IS21）を使います。このアプリと重なって見える場面がありますが、それぞれ見る向きが違う別のアプリです。
 
 ## 用語（このページで出てくる言葉）
 
@@ -47,10 +47,10 @@ screenshots: [inventory-products-01, inventory-product-detail-01, inventory-mate
 
 ## 在庫はどこから増えたり減ったりするのか
 
-在庫はこの画面ではなく、ふだんの業務の操作にあわせて自動で動きます。動いた記録は必ず 1 枚の[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（ST04）になって残ります。
+在庫はこの画面ではなく、ふだんの業務の操作にあわせて自動で動きます。動いた記録は必ず 1 枚の[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（IM11）になって残ります。
 
 - **製品が入る** … [指示書](/manual/ja/operations/production/work-order/user)のすべての工程が完了すると、良品がロット番号付きで在庫に入ります。「半製品」に振り分けた分は、加工状態ごとに分かれて **仕掛品** として在庫に入ります。
-- **素材が入る** … [素材入荷](/manual/ja/operations/purchasing/material-receipt/user)（PU03）で入荷を登録すると、入荷先の拠点の在庫が増えます。
+- **素材が入る** … [素材入荷](/manual/ja/operations/purchasing/material-receipt/user)（PO21）で入荷を登録すると、入荷先の拠点の在庫が増えます。
 - **取り置きされる** … 注文明細の画面で「**在庫照合**」を実行する、または「製造分」の指示書が承認されると、使う分（製品・素材）がその注文・指示書のために予約されます。
 - **素材が減る** … その指示書のすべての工程が完了すると、取り置きしていた素材が使った分として減ります。
 - **仕掛品が使われる** … 在庫の仕掛品から始めた指示書は、承認されるとその仕掛品が取り置きされ、すべての工程が完了するとその仕掛品が減ります。
@@ -126,7 +126,7 @@ flowchart TD
   - **利用可能** … その日を過ぎたあとに使える数です（それまでの入荷を足した数です）。
   - **参照** … もとになった発注書の番号です。
 
-  「利用可能」が **赤い数字（マイナス）** になっている日は、その時点では足りないという意味です。取り置きされた分が、手元の在庫と入荷予定を上回っています。発注を検討する目印になります。「この素材はいつ足りなくなるか」をもっと詳しく調べたいときは、[在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（ST03）で同じ考え方の表を過去の履歴も含めて見られます。
+  「利用可能」が **赤い数字（マイナス）** になっている日は、その時点では足りないという意味です。取り置きされた分が、手元の在庫と入荷予定を上回っています。発注を検討する目印になります。「この素材はいつ足りなくなるか」をもっと詳しく調べたいときは、[在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（IS21）で同じ考え方の表を過去の履歴も含めて見られます。
 - **取引履歴** … 素材が動いた記録です（下の「取引履歴」を参照）。
 
 ## 仕掛品タブの見かた
@@ -171,7 +171,7 @@ flowchart TD
 
 ![未分類の仕掛品を分類する画面](../../../assets/screenshots/inventory-wip-classify-01.png)
 
-> 💡 分類しても **本数は変わりません**。未分類から出して分類先へ入れる、という 2 行が 1 枚の[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（ST04）に残ります。置き場所・ロットもそのままです。
+> 💡 分類しても **本数は変わりません**。未分類から出して分類先へ入れる、という 2 行が 1 枚の[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（IM11）に残ります。置き場所・ロットもそのままです。
 
 > ⚠️ 予約されている分は分類できません。分類できるのは「未分類」の行だけで、いちど分類した仕掛品を別の加工状態へ付け替えることはできません。
 
@@ -190,7 +190,7 @@ flowchart TD
 
 ## 取引履歴
 
-製品・素材どちらの詳細画面にも「取引履歴」タブがあり、在庫が動いた記録（日時・種別・数量・伝票番号・参照・備考）が並びます。「**伝票番号**」を押すと、その動きの[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（ST04）が開きます。伝票の無い古い記録では「—」と出ます。
+製品・素材どちらの詳細画面にも「取引履歴」タブがあり、在庫が動いた記録（日時・種別・数量・伝票番号・参照・備考）が並びます。「**伝票番号**」を押すと、その動きの[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（IM11）が開きます。伝票の無い古い記録では「—」と出ます。
 
 ![取引履歴タブ](../../../assets/screenshots/inventory-transactions-01.png)
 
@@ -202,7 +202,7 @@ flowchart TD
 - **予約解除** … 取り置きが外れたとき
 - **棚卸調整** … 棚卸しなどで数を合わせたとき
 
-在庫移動をすると、移動元の「出庫」と移動先の「入庫」の 2 行が残ります。2 行は同じ 1 枚の[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（ST04）に入ります。この表から伝票へは移れないので、伝票は入出庫伝票の一覧で探します。
+在庫移動をすると、移動元の「出庫」と移動先の「入庫」の 2 行が残ります。2 行は同じ 1 枚の[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（IM11）に入ります。この表から伝票へは移れないので、伝票は入出庫伝票の一覧で探します。
 
 ## 置き場所を変える（在庫移動）
 
@@ -221,7 +221,7 @@ flowchart TD
 
 > ⚠️ 予約されている分は移動できません。入れられる本数の上限は「利用可能」の本数です。製品は小数では入れられません。
 
-この操作は自動では起きません — [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（ST06）と同じく、人がその場で選んで行う数少ない操作の 1 つです（在庫移動は移動タイプを選ばずに済む専用の入口です）。
+この操作は自動では起きません — [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（IM12）と同じく、人がその場で選んで行う数少ない操作の 1 つです（在庫移動は移動タイプを選ばずに済む専用の入口です）。
 
 ## ロケーションタブの見かた
 
@@ -269,7 +269,7 @@ flowchart TD
 ## よくある質問・困ったとき
 
 **Q. 在庫の数を手で直したいのですが。**
-A. この画面からできるのは「在庫移動」（置き場所を変えること）だけです。数がずれている場合は[棚卸](/manual/ja/operations/inventory/stock-takes/user)（ST05）で数え直して調整します。
+A. この画面からできるのは「在庫移動」（置き場所を変えること）だけです。数がずれている場合は[棚卸](/manual/ja/operations/inventory/stock-takes/user)（IC11）で数え直して調整します。
 
 **Q.「利用可能」が 0 なのに「在庫数」があります。**
 A. その分はほかの注文のために取り置き（予約）されています。「予約」タブを開くと、どの注文に取り置きされているかを確認できます。
@@ -295,19 +295,19 @@ A. その素材について、発注済みの素材発注書がありません�
 **Q. ロケーションタブに何も出ません。**
 A. その拠点にまだ保管場所が登録されていないか、在庫がありません。保管場所の登録は管理者に相談してください。
 
-**Q. このアプリと[在庫一覧](/manual/ja/operations/inventory/stock-overview/user)（ST02）は何が違うのですか。**
+**Q. このアプリと[在庫一覧](/manual/ja/operations/inventory/stock-overview/user)（IS14）は何が違うのですか。**
 A. どちらも同じ在庫を見ていますが、向きが違います。このアプリは「製品・素材・仕掛品・工程内・ロケーション」というモノの種類で分けて見る画面、在庫一覧は「どの場所に何があるか」を一覧表 1 本で見る画面です。場所を横断してざっと数えたいときは在庫一覧を使ってください。
 
 ## 在庫のほかのアプリ
 
 この画面は「いま何がどこにあるか」を見るためのものです。数え直したり、手で動かしたり、動いた記録を追うのは別のアプリです。
 
-- [在庫一覧](/manual/ja/operations/inventory/stock-overview/user)（`ST02`）… 拠点・保管場所・棚の側から見る一覧です。外注へ預けている分もここで見ます。
-- [在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（`ST03`）… 品目 1 つの「これから増えるぶん・減るぶん」を時間の順に見ます。
-- [入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（`ST04`）… 在庫が動いた記録です。いつ・何が・何本動いたかを追えます。
-- [棚卸](/manual/ja/operations/inventory/stock-takes/user)（`ST05`）… 数え直して帳簿と合わせます。
-- [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（`ST06`）… 人の手で入れる・出す・移します。
-- [移動タイプ](/manual/ja/operations/inventory/movement-types/user)（`ST09`）… 手動入出庫で選ぶ区分を管理します。
+- [在庫一覧](/manual/ja/operations/inventory/stock-overview/user)（`IS14`）… 拠点・保管場所・棚の側から見る一覧です。外注へ預けている分もここで見ます。
+- [在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（`IS21`）… 品目 1 つの「これから増えるぶん・減るぶん」を時間の順に見ます。
+- [入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（`IM11`）… 在庫が動いた記録です。いつ・何が・何本動いたかを追えます。
+- [棚卸](/manual/ja/operations/inventory/stock-takes/user)（`IC11`）… 数え直して帳簿と合わせます。
+- [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（`IM12`）… 人の手で入れる・出す・移します。
+- [移動タイプ](/manual/ja/operations/inventory/movement-types/user)（`IM21`）… 手動入出庫で選ぶ区分を管理します。
 
 > 💡 **在庫が動くと、必ず[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)が 1 枚できます。** この画面の「移動」も同じで、動かすたびに記録が残ります。
 

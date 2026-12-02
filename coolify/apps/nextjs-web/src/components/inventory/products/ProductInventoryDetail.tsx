@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ProductInventoryDetail — 製品在庫 詳細 (PD24, design.md §8.2)。
+ * ProductInventoryDetail — 製品在庫 詳細 (IS11, design.md §8.2)。
  *
  * SummaryGrid（製品 / 拠点 / ロット / 区分 / 在庫数 / 予約数 / 利用可能 /
  * 保管場所 / 半製品の発生工程）+ Tabs: 予約（引当予約の一覧）/ 取引履歴。

@@ -15,7 +15,7 @@
 
 BEGIN;
 
--- ── 取引先ポータル（SY0H）────────────────────────────────────────────────────
+-- ── 取引先ポータル（XP11）────────────────────────────────────────────────────
 -- アカウント 2 件（有効 1 / 無効 1）。email_ref は本来 HMAC（pepper 付き）だが、
 -- 撮影では照合しないので固定の 64 桁を入れる（画面には出ない）。
 INSERT INTO app.portal_accounts (id, bp_id, email, email_ref, display_name, locale,
@@ -84,7 +84,7 @@ VALUES
    'DOWNLOAD', '203.0.113.24', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/138.0', '2026-07-28T10:20:00+09')
 ON CONFLICT (id) DO NOTHING;
 
--- ── API クライアント（SY0I）──────────────────────────────────────────────────
+-- ── API クライアント（XA11）──────────────────────────────────────────────────
 -- クライアント 1 件 = backing user 1 人（group SYSTEM・username は api:<slug>。
 -- lib/api-clients-admin.ts createApiClient と同じ形）。有効 1 / 無効 1。
 INSERT INTO app.users (id, "group", username, display_name, is_active, created_at, updated_at)
@@ -121,14 +121,14 @@ VALUES
    (SELECT id FROM app.users WHERE username = 'demo1'), '2026-07-16T10:00:00+09')
 ON CONFLICT (id) DO NOTHING;
 
--- 何を読めるかはロールが決める（SY01 で割り当てる）。連携側には閲覧だけ。
+-- 何を読めるかはロールが決める（ZU11 で割り当てる）。連携側には閲覧だけ。
 INSERT INTO app.user_role_relation (user_id, role_id, is_active, assigned_at, assigned_by)
 SELECT 'c9a00000-0000-4000-8000-000000000101'::uuid, r.id, true, '2026-07-16T09:30:00+09',
        (SELECT id FROM app.users WHERE username = 'demo1')
 FROM app.roles r WHERE r.rolename = 'viewer'
 ON CONFLICT (user_id, role_id) DO NOTHING;
 
--- ── ディスプレイ（SY09「ディスプレイ」タブ）──────────────────────────────────
+-- ── ディスプレイ（KD11「ディスプレイ」タブ）──────────────────────────────────
 -- 有効 1（生産状況・F01。last_seen_at は固定の過去 = 常にオフライン表示）
 -- + リンク待ち 1（作った直後の形）。
 INSERT INTO app.display_devices (id, name, location, plant_id, content_type, content_config,
@@ -152,8 +152,8 @@ VALUES
    '2026-07-27T15:00:00+09', '2026-07-27T15:00:00+09')
 ON CONFLICT (id) DO NOTHING;
 
--- ── ログイン履歴（SY0D のユーザー絞り込み）────────────────────────────────────
--- SY0D は main 未公開なので、撮影（APP_ENV=main）では「この機能は現在利用できません」
+-- ── ログイン履歴（ZL14 のユーザー絞り込み）────────────────────────────────────
+-- ZL14 は main 未公開なので、撮影（APP_ENV=main）では「この機能は現在利用できません」
 -- になる。撮影 DB に限り開ける（system-demo-seed のフラグと同じ扱い）。
 INSERT INTO app.feature_flags (key, is_enabled, description, updated_at) VALUES
   ('app:login-history:main', true, 'ログイン履歴（マニュアル撮影用）', now())
@@ -187,7 +187,7 @@ ON CONFLICT (id) DO NOTHING;
 -- いくつかのシード（demo-users / dev-role-users / screenshot-user / 取引先の
 -- レガシー import / 自社法人・拠点・品目など）と migration は行を now() で入れる
 -- （dev の実 DB にも流すものなので、そちらは変えない）。そのままだと一覧の
--- 「更新日」やユーザー詳細（SY01）の作成・更新日時が**撮った日**になり、
+-- 「更新日」やユーザー詳細（ZU11）の作成・更新日時が**撮った日**になり、
 -- docs:verify が日をまたぐと落ちる。この 1 本の使い捨て DB で今流した行
 -- （＝直近 1 時間に作られた / 更新された行）の created_at / updated_at /
 -- assigned_at だけを固定の日時に寄せる。

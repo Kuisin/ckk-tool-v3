@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * ProductForm.tsx — 製品 新規作成 / 編集フォーム (MS14 / MS24).
+ * ProductForm.tsx — 製品 新規作成 / 編集フォーム (MP12 / MP13).
  *
  * 製品コードは保存時に自動採番（PRD-YYYYMM-NNNN）。
  *
  * ここで入れるのは**売り物としての製品**（名称・単位・税区分・キーワード）だけ。
  * 仕様（材種・直径・全長・製品種別と製品項目）は設計図の版が持ち、設計図
- * (PD06) で入れる — 改訂ごと・受注元ごとに図面と一緒に育つため。
+ * (WD21) で入れる — 改訂ごと・受注元ごとに図面と一緒に育つため。
  */
 
 import {
@@ -80,7 +80,7 @@ export function ProductForm({
   taxCategoryOptions,
 }: {
   initial?: ProductFormInitial;
-  /** 税区分マスタ (MS0F) の選択肢。先頭の「既定に従う」は画面側で足す。 */
+  /** 税区分マスタ (CT11) の選択肢。先頭の「既定に従う」は画面側で足す。 */
   taxCategoryOptions: { value: string; label: string }[];
 }) {
   const tr = useTranslations();

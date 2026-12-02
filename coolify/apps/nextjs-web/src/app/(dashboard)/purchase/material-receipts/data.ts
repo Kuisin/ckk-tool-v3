@@ -1,5 +1,5 @@
 /**
- * data.ts — 素材入荷 (PU03) のサーバーサイド取得・マッピング。
+ * data.ts — 素材入荷 (PO21) のサーバーサイド取得・マッピング。
  *
  * URL id = uuid。発注明細（purchaseOrderItem → purchaseOrder）を辿って
  * 発注番号を解決する（null = 直接調達）。
@@ -68,7 +68,7 @@ function mapReceipt(r: ReceiptRow): MaterialReceiptView {
   };
 }
 
-/** 一覧 (PU03) — 入荷日の新しい順。スコープ（監査 M3）: 入荷先拠点 OR OWN。 */
+/** 一覧 (PO21) — 入荷日の新しい順。スコープ（監査 M3）: 入荷先拠点 OR OWN。 */
 export async function fetchMaterialReceipts(): Promise<MaterialReceiptView[]> {
   const authz = await checkPermission("material_receipt", "READ");
   if (!authz.ok) return [];

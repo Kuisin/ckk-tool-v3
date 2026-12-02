@@ -1,5 +1,5 @@
 /**
- * 自社法人のロゴ画像 API（MS0I）。PDF の見出しに刷るロゴ。
+ * 自社法人のロゴ画像 API（OC11）。PDF の見出しに刷るロゴ。
  *
  *   GET    /api/master/own-companies/{id}/logo  → 画像（詳細画面のプレビュー）
  *   POST   /api/master/own-companies/{id}/logo  → 差し替え（multipart: file）

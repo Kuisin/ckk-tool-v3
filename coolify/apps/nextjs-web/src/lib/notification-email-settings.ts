@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * notification-email-settings.ts — 通知メール設定の読み書き（SY0F）。
+ * notification-email-settings.ts — 通知メール設定の読み書き（CN11）。
  *
  * 汎用の設定表（`app.system_settings`）へ `notification_email.*` として置く
  * ので、項目を足しても DB の変更は要らない（lib/app-config.ts の規約）。

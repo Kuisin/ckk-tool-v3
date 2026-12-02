@@ -192,7 +192,7 @@ function describeChange(
 }
 
 /**
- * 「誰が・何を・どうした」の 1 文（SY07 一覧の内容列・モバイルカード・
+ * 「誰が・何を・どうした」の 1 文（ZL11 一覧の内容列・モバイルカード・
  * 詳細ページのリード用）。**履歴タブ（1 記録の中の複数行）には使わない** —
  * 同じ記録の行を並べると「田中 が 見積書 QOT-… の」を毎行繰り返すことになる
  * ため、あちらは `describeChange` の短い変更点のまま。
@@ -425,7 +425,7 @@ export interface ActivityEntry extends AuditEntry {
   summary: string;
 }
 
-/** 操作履歴 詳細（SY07 詳細ページ用）— 一覧行 + 生データ・ユーザー id。 */
+/** 操作履歴 詳細（ZL11 詳細ページ用）— 一覧行 + 生データ・ユーザー id。 */
 export interface ActivityDetailEntry extends ActivityEntry {
   /** 操作ユーザー id（システム操作・不明時は null — ユーザー詳細リンク用）。 */
   userId: string | null;
@@ -553,7 +553,7 @@ async function buildAuditWhere(
 }
 
 /**
- * 全体の操作履歴（SY07 一覧）— 絞り込み・ページングをサーバー側で行う。
+ * 全体の操作履歴（ZL11 一覧）— 絞り込み・ページングをサーバー側で行う。
  * 失敗時は空ページ（画面を壊さない）。
  */
 export async function queryAuditEntries(query: AuditQuery): Promise<AuditPage> {
@@ -626,8 +626,8 @@ export async function queryAuditEntries(query: AuditQuery): Promise<AuditPage> {
 /**
  * 絞り込みバーの「操作者」選択肢。全ユーザーの一覧（`audit_logs` の
  * `DISTINCT user_id` ではない）— こちらは小さいテーブルの全走査で済み、
- * 監査ログの経過で選択肢が増減しない。SY07 に到達できる人は既に
- * `activity-log` の READ とこの昇格を持っており、SY01 でも同じ一覧が
+ * 監査ログの経過で選択肢が増減しない。ZL11 に到達できる人は既に
+ * `activity-log` の READ とこの昇格を持っており、ZU11 でも同じ一覧が
  * 見えるので、ここで追加の露出は生まれない。
  */
 export async function listAuditActors(): Promise<

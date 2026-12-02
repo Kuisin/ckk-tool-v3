@@ -61,7 +61,7 @@
 >   （引当・ATP・出荷のロット選択・所要量。「未分類」の仕掛品は製品の品目のまま
 >   なので品目で絞るだけでは混ざる）。棚卸と在庫台帳は仕掛品も読む（実物が棚に
 >   ある）。絞り忘れは `lib/inventory-custody-scope.test.ts` の 3 つめの軸が止める
->   **読み出し（PR 4/7）**: 在庫管理 (ST01) の「仕掛品」タブが、加工状態を持つ行を
+>   **読み出し（PR 4/7）**: 在庫管理 (IS11) の「仕掛品」タブが、加工状態を持つ行を
 >   材種 / 径 / 長 → 加工状態 でまとめて見せる（行スコープは製品・素材と同じ保管拠点）。
 >   製品タブは仕掛品を出さなくなり、代わりに製品ごとの「使える仕掛品 n 本」
 >   （`matchWip` の ちょうど + 長い + 太い — `lib/wip-stock-core.ts` `usableWipSummary`）を
@@ -141,7 +141,7 @@
 >   ぶれてはいけないもの）/ VARIABLE = 使うたびに人が入れる（送料のように実費が都度違う
 >   もの）。判定の唯一の定義元は nextjs-web の `lib/charge-core.ts`（画面の入力欄の活性と
 >   サーバーの保存が同じ関数を見る）。税区分は項目自身が持つ（送料は課税・印紙代は非課税）。
->   管理は MS0G。
+>   管理は MC11。
 > - `production.prisma` / `shipping.prisma`: `work_order_charges` / `delivery_order_charges`
 >   — 追加料金の行。**2 つに分かれているのは意味が違うから**（作業計画と実績と同じ）:
 >   指示書側が**予定**（生産側が「このロットは送料が要る」と先に書く）、出荷書側が**確定**で
@@ -162,8 +162,8 @@
 >   (2) 納品書・請求書への印字（自社の品名は必ず残し、相手の表記は括弧で添える。請求書は
 >   摘要を**発行時に焼き込む**ので、あとで品番を直しても発行済みは動かない）/
 >   (3) 画面での検索（製品一覧・製品ピッカー）。`aliases` は旧品番などの**突合専用**で
->   印字しない。支店は親会社の登録を引き継ぐ。管理は MS04 の「顧客品番」タブ。
-> - `display.prisma`: 管理ディスプレイ（下記 Display 節。管理は SY09 の中）
+>   印字しない。支店は親会社の登録を引き継ぐ。管理は MP11 の「顧客品番」タブ。
+> - `display.prisma`: 管理ディスプレイ（下記 Display 節。管理は KD11 の中）
 > - `kiosk.prisma`: `kiosk_cards` / `kiosk_device_locations` / `kiosk_device_logs` / `kiosk_devices` / `kiosk_floor_maps` / `kiosk_link_requests` / `kiosk_sessions` /
 >   `kiosk_unlock_pins` — メンテナンス退出 PIN の履歴。現行値は
 >   `system_settings['kiosk.unlock_pin']` の 1 行で pg_cron が毎日 4:00 に**上書き**
@@ -376,7 +376,7 @@ View user_permissions {
 // (code, action) が何行も並ぶ。「結局この人は何を持っているか」を横に読むための
 // ビューで、全ユーザーを LEFT JOIN で出す（ロール未割当も 1 行）。
 //   roles            有効なロール割当の rolename（users.is_active は見ない —
-//                    利用停止中でも割当は読めてよい。SY01 の割当タブと同じ）
+//                    利用停止中でも割当は読めてよい。ZU11 の割当タブと同じ）
 //   permission_codes 実効権限のコード（重複なし・昇順）
 //   grants           'code:ACTION@SCOPE[対象コード]' の配列（'*' は省く）
 //   permissions      { code: { ACTION: [ { scope, scope_values } … ] } }
@@ -406,7 +406,7 @@ View user_permission_summary {
 // ===========================
 
 // 地域（拠点のグループ）。SCOPE.REGION の実体。scope_values は code を参照。
-// 管理 UI は拠点マスタ配下 /master/plants/regions（専用アプリ・opcode なし）。
+// 管理 UI は拠点マスタ配下 /org/plants/regions（専用アプリ・opcode なし）。
 Table regions {
   id              serial [pk]
   code            varchar [unique, not null]
@@ -507,7 +507,7 @@ Table tax_categories {
   // ── 会計連携（仕訳 CSV）— 空 = system_settings の accounting.* の既定に従う ──
   // 会計ソフト（TKC FX4クラウド）は科目**名**ではなく科目**コード**で仕訳を受ける。
   // コードは経理（税務事務所）が決める環境ごとの値なので、マイグレーションには
-  // 焼かず画面（MS0F / SY0J）から入れる。
+  // 焼かず画面（CT11 / XC11）から入れる。
   tax_code            varchar                 // 消費税コード
   sales_account_code  varchar                 // 売上高（貸方・売上行）
   tax_account_code    varchar                 // 仮受消費税（貸方・消費税行）
@@ -615,7 +615,7 @@ Ref: material_types.(manufacturer_code, grade_code) > material_manufacturer_grad
 
 // 材種の既定材料単価マトリクス: (材種 × 直径 × 黒皮/研磨) → 単価。全長には依存しない
 // 固定長基準で ¥/1000mm。採番表 Excel「素材(通常)」由来（価格 × 1000 / 全長 で正規化）。
-// 仕入実績が無いとき価格試算（estimates / SA01）の材料原価フォールバックに使う。
+// 仕入実績が無いとき価格試算（estimates / SP11）の材料原価フォールバックに使う。
 Table material_type_prices {
   id                  serial [pk]
   material_type_id    int [not null, ref: > material_types.id]
@@ -729,7 +729,7 @@ Table materials {
 // 穴では落ちない** — 生きている価格表の穴は設定の誤りで、黙って定価に落とすと
 // 気づけない。いま標準価格を読むのは再研磨の品目だけ（lib/standard-price.ts）。
 //
-// 管理画面は MS04 製品 / MS06 素材 / **MS0H 再研磨品目**。
+// 管理画面は MP11 製品 / MM11 素材 / **MP21 再研磨品目**。
 
 Table products {
   id              varchar [pk]            // 製品コード
@@ -767,7 +767,7 @@ Table products {
 ### Logic
 ```
 // ===========================
-// 価格試算（§1 / SA01 価格試算）EST-YYYYMM-NNNNN
+// 価格試算（§1 / SP11 価格試算）EST-YYYYMM-NNNNN
 // ===========================
 
 // 工具種（丸棒/円筒/OH付）別の原価計算スナップショット。文書番号
@@ -1076,7 +1076,7 @@ Table order_lines {
   ship_to_bp_id   uuid [ref: > business_partners.id]  // 出荷先（null = 顧客へ）
   delivery_method DELIVERY_METHOD [not null, default: 'NORMAL']  // 通常配送 / ユーザー直送
   assigned_plant_id int [ref: > plants.id]            // 担当拠点（この明細を処理する拠点）
-  shipping_work_location_id int [ref: > work_locations.id]  // 出荷作業場所（作業場所マスタ MS0D）
+  shipping_work_location_id int [ref: > work_locations.id]  // 出荷作業場所（作業場所マスタ OL11）
 
   // 実行（旧 sales_orders 由来）
   status          ORDER_LINE_STATUS [not null, default: 'DRAFT']
@@ -1135,7 +1135,7 @@ Table work_orders {
   type            WORK_ORDER_TYPE [not null]
   planned_quantity int [not null]           // ≥ Σ割当（不良予備分の上乗せは自由）
   material_id     varchar [ref: > materials.id]
-  storage_location_id int [ref: > storage_locations.id]  // 完成品の保管場所（MS0E）
+  storage_location_id int [ref: > storage_locations.id]  // 完成品の保管場所（OL21）
   // 不足 / 超過分もそのまま納品してよいロットか（§8 過不足納品）。既定 false =
   // 受注数量ちょうどでしか出荷できない（従来の挙動）。**どこまでずれてよいかは
   // ここでは決めない** — 幅と承認の要否は顧客（bp_customer_attrs）が持つ。
@@ -1427,7 +1427,7 @@ Table approval_group_members {
 // target_type は approval_requests.target_type と同じ値（= テーブル名）。
 // 新しい enum を作らないのは既存の多態規約（audit と同じ）に合わせるため。
 // 値の範囲は DB 側の CHECK 制約と TS 側の APPROVAL_TARGET_TYPES で守る。
-// 管理 UI: 承認設定（MS0B, /master/approval-settings）。
+// 管理 UI: 承認設定（CA11, /config/approval-settings）。
 
 Table approval_flows {
   target_type     varchar [pk]  // work_orders / order_acceptances /
@@ -1768,7 +1768,7 @@ Enum INVENTORY_MOVEMENT_CAUSE {
   STOCK_RESERVATION
   RESERVATION_RELEASE
   ADJUSTMENT
-  MANUAL            // 手動入出庫（ST06）。業務としての型は movement_type_id
+  MANUAL            // 手動入出庫（IM12）。業務としての型は movement_type_id
   OUTSOURCE_ISSUE   // 外注へ出した（預け在庫が増える）
   OUTSOURCE_RETURN  // 外注から戻った（預け在庫が減る）
   SALES_RETURN      // 出荷後の返品（在庫が戻る）
@@ -1976,7 +1976,7 @@ Table delivery_orders {
   //   この 1 列がその宣言で、true のときだけ注文明細が SHIPPED まで進む。
   closes_order_lines boolean [not null, default: false]
   // 承認は過不足のときだけ動く。target_type = 'delivery_orders' で
-  // approval_requests に載る（承認設定 MS0B で段を組む）。**段が 1 つも
+  // approval_requests に載る（承認設定 CA11 で段を組む）。**段が 1 つも
   // 無ければ素通し** — work_order_flow_changes と同じ規約。
   approval_status DELIVERY_ORDER_APPROVAL_STATUS [not null, default: 'NONE']
   requested_at    timestamp
@@ -2150,7 +2150,7 @@ Table invoice_items {
   invoice_id      uuid [not null, ref: > invoices.id]
   delivery_order_id uuid [ref: > delivery_orders.id]
   delivery_note_id  uuid [ref: > delivery_notes.id]
-  // **手動で足した追加費用**の由来（料金マスタ MS0G）。出荷書由来の追加料金
+  // **手動で足した追加費用**の由来（料金マスタ MC11）。出荷書由来の追加料金
   // （送料等）にも入るが、それは delivery_order_id が伴う。
   // delivery_order_id が無く charge_item_id が入っている行だけが「発行前
   // 承認が要る、人が足した費用」（§9）。下書きのうちだけ足す/消せる。
@@ -2201,7 +2201,7 @@ Table invoice_tax_summaries {
 // 実行区分（kind, §9）。SCHEDULED = 締日処理（指定日までに到来したものを
 // 一括実行）が作る、顧客×締日で冪等な行 — 部分 unique index が
 // **SCHEDULED だけ**に効くので、1 顧客 1 締日 1 行のまま。MANUAL = 手動請求
-// (BL11) が締日を待たずに作る臨時の行 — 同じ顧客・同じ日に何度でも作れる。
+// (BI12) が締日を待たずに作る臨時の行 — 同じ顧客・同じ日に何度でも作れる。
 Table billing_closings {
   id              uuid [pk]
   customer_bp_id  uuid [not null, ref: > business_partners.id]
@@ -2227,7 +2227,7 @@ Enum CLOSING_STATUS {
 
 Enum CLOSING_KIND {
   SCHEDULED       // 締日処理（定期実行）
-  MANUAL          // 手動請求（BL11・締日を待たない臨時請求）
+  MANUAL          // 手動請求（BI12・締日を待たない臨時請求）
 }
 
 // ===========================
@@ -2304,7 +2304,7 @@ Enum DESIGN_FILE_ROLE {
 // 汎用 → 最後に確定した版」の順で 1 つ選ぶ（lib/design-files-core.ts
 // pickSpecVersion / lib/design-spec.ts resolveItemSpec が唯一の定義元）。
 //
-// 状態は書類と同じ **下書き → (承認) → 確定**。承認の段は承認設定 (MS0B,
+// 状態は書類と同じ **下書き → (承認) → 確定**。承認の段は承認設定 (CA11,
 // target_type = 'design_versions') が決め、**段が無ければ承認を通らずに確定**
 // する。確定前（下書き・差し戻し）だけ仕様とファイルを直せる。系列ごとに
 // 確定前の版は 1 つだけ（部分 unique index design_versions_open_per_series_key）。
@@ -2325,7 +2325,7 @@ Table design_versions {
   material_type_id  int [ref: > material_types.id]             // Restrict
   diameter_mm       numeric(8,3)
   length_mm         numeric(10,3)
-  spec              json      // 製品項目 (SY03) の値 + 予約キー _product_type
+  spec              json      // 製品項目 (MP31) の値 + 予約キー _product_type
   title_block       json      // 図面情報（品名・図面番号・工具番号・材質・表面処理・
                               // 刃数・ネジレ・刻印・作成年月日。キーは TITLE_BLOCK_FIELDS）
   requested_at      timestamp
@@ -2384,7 +2384,7 @@ Enum DESIGN_STATUS {
 
 // 製品の「最新図面」はここが正 — products 側に design_file_id 列は無い。
 // 版採番と両側の is_latest クリアは lib/design-files.ts の createVersionInTx が
-// 唯一の管理者（設計図 PD06 の登録口 1 本だけが通る）。系列が (製品 × 受注元) の
+// 唯一の管理者（設計図 WD21 の登録口 1 本だけが通る）。系列が (製品 × 受注元) の
 // 組で無数に増えるため採番表は使えず、系列ごとの advisory lock で直列化する。
 //
 // **同じ version の行が複数あってよい。** 1 回の登録で上げたファイルはすべて
@@ -2410,7 +2410,7 @@ Enum DESIGN_STATUS {
 // **is_latest は確定した版のファイルにだけ立つ** — 下書きの図面を指示書が拾わない。
 // 加工プログラム（設計図の版ごと）。1 本が N 工程（工程マスタ）を受け持つので、
 // 工程は子表 design_program_steps に持つ。**対象は機種**（machine_models —
-// 作業場所マスタ MS0D の中のマスタ）で 0..N（design_program_machine_models、
+// 作業場所マスタ OL11 の中のマスタ）で 0..N（design_program_machine_models、
 // 0 = 機種を問わない）。機械（work_locations）は機種を 0..1 持つ。以前の
 // work_location_id（機械 1 台）は使わない（列は残置・後で DROP）。
 // 番号だけ控えて本体は機械側、もあるので file_id は任意。
@@ -2421,7 +2421,7 @@ Enum DESIGN_STATUS {
 // （Web・共有端末の両方の開始処理）。記録のある版は使用済みで、その場では
 // 書き換えない — 新しい版を作る。開始済みの工程は記録した版を出し続ける。
 // 変更（追加 / 直す / 新しい版 / 削除 / 廃止）は design_program_changes の
-// 申請で、承認設定（MS0B）の「加工プログラムの変更」の最終承認で当たる
+// 申請で、承認設定（CA11）の「加工プログラムの変更」の最終承認で当たる
 // （段が無ければ申請と同時）。当てる時点で前提（現行版か・未使用か）を
 // 確かめ直し、崩れていれば FAILED。規則は lib/design-program-changes-core.ts。
 // **図面の版の確定とは独立**（確定後も変更できる）。版を消すと消える
@@ -2533,7 +2533,7 @@ Table design_files {
 }
 
 // ===========================
-// 価格試算（SA01）— 実体は Logic §1 の estimates テーブル
+// 価格試算（SP11）— 実体は Logic §1 の estimates テーブル
 // ===========================
 //
 // 工具種（丸棒/円筒/OH付）別の価格試算。原価チェーン（材料原価+段加工+首下+加工
@@ -2550,7 +2550,7 @@ Table design_files {
 // JSON 内に保持）。任意の product_id で製品にリンクし（1製品に複数価格試算可）、
 // 確定後は価格表（顧客×製品）作成時の基準単価ソースとして選択できる。
 
-// 工具種は管理者定義（system_settings trial_pricing.tool_types — SY02 工具種管理
+// 工具種は管理者定義（system_settings trial_pricing.tool_types — CP11 工具種管理
 // で追加/削除。未使用の工具種のみ削除可）。estimates.tool_type は varchar で保持。
 // 組み込み 3 種（削除不可）: ROUND_BAR（丸棒） / CYLINDER（円筒） / OH（OH付）。
 // 旧 TRIAL_TOOL_TYPE enum は varchar へ移行済み。
@@ -2558,7 +2558,7 @@ Table design_files {
 // 汎用アプリ設定ストア（1テーブルで任意のコード設定を保持）。key は名前空間
 // 付き `<namespace>.<field>`。アクセスは lib/app-config.ts（generic）+ アプリ別
 // 型付きアダプタ（例: lib/system-settings.ts = 価格試算）。システム設定アプリ
-// （SY01, /settings → アプリ設定）から編集する。
+// （ZU11, /settings → アプリ設定）から編集する。
 // 価格試算キー: trial_pricing.material_price_basis / .lookback_months /
 //   .machining_rate_per_10min / .spare_shape_count / .correction_factor /
 //   .ld_charge_per_10min / .custom_script_enabled(bool) /
@@ -2798,13 +2798,13 @@ Table bp_contacts {
 > **エクスポートを 409 で拒否する** — 違う科目へ計上された仕訳を後から直すより、
 > 出さないほうが安い。
 >
-> 列の並び・文字コード・既定コードは `system_settings` の `accounting.*`（SY0J）。
+> 列の並び・文字コード・既定コードは `system_settings` の `accounting.*`（XC11）。
 > 会計ソフトの製品名は**画面にも DB の列名にも出さない**（i18n-glossary §4 決定 19）。
 >
 > **転記した会計文書は不変・訂正は反対仕訳**（`accounting_documents` /
 > `accounting_document_lines`。SAP FI の BKPF/BSEG を参照した設計）。以前は
 > エクスポートのたびに上の解決順で仕訳行をその場で計算していたため、発行後に
-> マスタ（税区分・取引先の科目コード・SY0J 設定）を直してから再出力すると、
+> マスタ（税区分・取引先の科目コード・XC11 設定）を直してから再出力すると、
 > 同じ請求書番号のまま中身が変わる CSV が出てしまっていた。いまは**最初の
 > エクスポートで 1 回だけ**行を計算して DB に固定し（`invoices` とは別の採番
 > `ACC-YYYYMM-NNNNN`）、以後の再ダウンロードは固定した行をそのまま描き直す
@@ -2929,7 +2929,7 @@ Table numbering_sequences {
 //     トランザクションの中で動くので、保存が巻き戻れば番号も戻る（欠番なし）。
 //     法人の行を FOR SHARE で掴み、開始月の変更と順序を付ける。
 //   - 1 行でもある法人は開始月を変えられない（トリガー own_companies_fiscal_month_lock）。
-//     変えると同じ日付の書類が別の年度に入り得る。画面 MS0I も同じ条件で欄を閉じる。
+//     変えると同じ日付の書類が別の年度に入り得る。画面 OC11 も同じ条件で欄を閉じる。
 Table document_sequences {
   key             text [not null]   // 書類種別（QUOTE / INVOICE …）
   own_company_id  int  [not null, ref: > own_companies.id]
@@ -3045,7 +3045,7 @@ Table ad_sync_logs {
 //   **登録の流れはキオスク端末と同じ**（profile-first）: 管理者がプロファイルを
 //   作り（PENDING）→ 画面が出すリンクコードで結び（LINKED）→ 有効化する
 //   （ACTIVE）→ 画面が自分でトークンを受け取る。端末とディスプレイで手順を
-//   変えないのは、覚えることを増やさないため。管理は SY09 端末管理の
+//   変えないのは、覚えることを増やさないため。管理は KD11 端末管理の
 //   「ディスプレイ」タブで、スキャナもコード形式（12桁）も共有する。
 //
 //   違うのは **遷移ログを持たない**点だけ（kiosk_device_logs 相当は作らない）。
@@ -3117,7 +3117,7 @@ Enum DISPLAY_CONTENT_TYPE {
 }
 
 // kiosk_link_requests と同型・同寿命（12桁・10分）。ディスプレイが自分で作って
-// 画面に出し、管理者が SY09 で読み取ってオープンなプロファイルへ結ぶ。
+// 画面に出し、管理者が KD11 で読み取ってオープンなプロファイルへ結ぶ。
 // device_id が入った時点が「リンク成立」で、その有無が唯一の印。
 // コードは生の秘密なので grants.sql で metabase_ro から表ごと落とす。
 Table display_link_requests {
@@ -3181,7 +3181,7 @@ Table webhook_deliveries {
 //     未知・偽造カードは HMAC の相関キー（card_ref）だけ残す
 //   - ユーザー名も実在ユーザーに解決できたときだけ生値（DB の CHECK でも強制）
 //
-// 個人データを含むので 3 点セットで守る: SY0D は system 権限 /
+// 個人データを含むので 3 点セットで守る: ZL14 は system 権限 /
 // metabase_ro からテーブルごと剥奪（grants.sql）/ pg_cron で保持期間を切る
 // （security-cron.sql — 成功 180 日・失敗 400 日）。
 Table login_attempts {
@@ -3277,7 +3277,7 @@ Enum LOGIN_OUTCOME { SUCCESS, FAILURE }
 //   素通しは監査行に bypass:"admin" として残り、承認を経た実行と区別できる。
 //
 // 個人データを含むので login_attempts と同じ 3 点セットで守る:
-//   SY0G は権限で閉じる / metabase_ro から剥奪（grants.sql）/ 400 日で刈る。
+//   ZU21 は権限で閉じる / metabase_ro から剥奪（grants.sql）/ 400 日で刈る。
 
 Table privileged_access_requests {
   id               uuid [pk]

@@ -1,5 +1,5 @@
 /**
- * model.ts — 納品書 (SH02) view-model types + pure helpers.
+ * model.ts — 納品書 (DN11) view-model types + pure helpers.
  *
  * Model (app.delivery_notes):
  *   納品書番号 DRN-FFFF-NNNNN は DB が払い出す（法人 × 会計年度の連番）。

@@ -4,7 +4,7 @@
  * ApprovalRequestTable — 承認管理 一覧 (PD03, design.md §8.1/§14)。
  *
  * PENDING の承認依頼を対象種別横断で表示: 種別 / 対象番号（mono、対象詳細へ
- * リンク）/ 段階（「2/3 部門承認」— 段数は承認設定 MS0B が書類種別ごとに
+ * リンク）/ 段階（「2/3 部門承認」— 段数は承認設定 CA11 が書類種別ごとに
  * 決める）/ 依頼者 / 依頼日時 / 備考。
  * 行クリックで対象書類の詳細（＝承認操作ができる画面）へ遷移する。
  *
@@ -121,7 +121,7 @@ export function ApprovalRequestTable({
   embedded = false,
 }: {
   rows: ApprovalRequestRow[];
-  /** 未処理一覧 (CM01) のセクションとして埋め込む（見出しは親が出す）。 */
+  /** 未処理一覧 (GT11) のセクションとして埋め込む（見出しは親が出す）。 */
   embedded?: boolean;
 }) {
   const tr = useTranslations();

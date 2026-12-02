@@ -926,7 +926,7 @@ export async function rollbackStepExecution(
     };
   }
   // 製品受入（再研磨）は完了時に預り品を入庫している — 巻き戻して再完了すると
-  // 二重に載る。訂正は手動入出庫（ST06）で預り品バケットを直す。
+  // 二重に載る。訂正は手動入出庫（IM12）で預り品バケットを直す。
   if (stepRow.regrindReceiptMovementId != null) {
     return {
       ok: false,

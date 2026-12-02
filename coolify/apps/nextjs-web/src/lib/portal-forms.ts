@@ -1,5 +1,5 @@
 /**
- * portal-forms.ts — 社外へ出すフォーム回答（CM02）。server-only.
+ * portal-forms.ts — 社外へ出すフォーム回答（GF11）。server-only.
  *
  * ■ v1 は**読むだけ**
  * 社外の人に回答させるのは別の話。form_responses.submitted_by が users.id への

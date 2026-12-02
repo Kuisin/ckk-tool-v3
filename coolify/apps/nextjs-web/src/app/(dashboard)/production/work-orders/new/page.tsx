@@ -18,7 +18,7 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * 指示書 新規作成 (PD12).
+ * 指示書 新規作成 (WO12).
  *
  * `?orderLine={uuid}` で注文明細をプリセレクトできる（注文明細詳細からの起動用）。
  */

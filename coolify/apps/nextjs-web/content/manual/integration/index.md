@@ -36,6 +36,6 @@ flowchart TD
 
 ## 始める順番
 
-1. [API クライアント](/manual/ja/operations/system/external-api/user)（`SY0I`）で、n8n 用のクライアントを作り、ロールを付けて、トークンを発行する。
+1. [API クライアント](/manual/ja/operations/system/external-api/user)（`XA11`）で、n8n 用のクライアントを作り、ロールを付けて、トークンを発行する。
 2. 同じ画面の「外向き Webhook」に、n8n の Webhook URL を登録する。
 3. [n8n と組む](/manual/ja/integration/n8n) の手順で受け取り側を作る。

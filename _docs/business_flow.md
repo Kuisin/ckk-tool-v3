@@ -1798,7 +1798,7 @@ props: SHIPPING;
 desc: 月次締日に自動実行。対象発送レコードを集計して請求データを生成。;
 [role_system: 会計ソフトへ連携（仕訳 CSV エクスポート）] <block_system>
 label: 会計連携;
-desc: 生成した請求データを会計ソフト（TKC FX4クラウド）へ仕訳 CSV でエクスポート。lib/accounting-export-core.ts が生成し、列の並びと文字コードは SY0J 会計連携が持つ。;
+desc: 生成した請求データを会計ソフト（TKC FX4クラウド）へ仕訳 CSV でエクスポート。lib/accounting-export-core.ts が生成し、列の並びと文字コードは XC11 会計連携が持つ。;
 [role_system: 請求書 PDF を自動生成・採番] <block_system>
 label: 請求書生成;
 props: INVOICE;

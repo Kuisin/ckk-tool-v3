@@ -3,7 +3,7 @@ title: "Activity Log — User Manual"
 description: "An app that lets you look up, across the whole system, who changed which data, when, and how."
 screenshots: [settings-activity-01, settings-activity-filter-01, settings-activity-detail-01, settings-activity-diff-01]
 ---
-This app lets you look up, across the whole system, **who changed which data, when, and how**. The operation code is `SY07`.
+This app lets you look up, across the whole system, **who changed which data, when, and how**. The operation code is `ZL11`.
 
 It is a view-only app. You cannot correct or erase any record from this screen.
 
@@ -24,13 +24,13 @@ It is a view-only app. You cannot correct or erase any record from this screen.
 ## Before you start
 
 - You need the **Personal data access** (`personal_data`) permission to open this app. If it will not open, please ask your system administrator.
-- Holding the permission is not enough to open the list (the cross-document search) or the details of one record. Request "**Cross-document activity search**" and "**Activity log detail**" in [Privileged access](/manual/en/operations/system/privileged-access/user) (`SY0G`); you can use them only during the period another person approves. After approval, your time starts counting down **from the first time you open this screen**.
+- Holding the permission is not enough to open the list (the cross-document search) or the details of one record. Request "**Cross-document activity search**" and "**Activity log detail**" in [Privileged access](/manual/en/operations/system/privileged-access/user) (`ZU21`); you can use them only during the period another person approves. After approval, your time starts counting down **from the first time you open this screen**.
 - The 「**履歴**」 (History) tab on each document's own screen does not need this approval.
 - If you only want the history of one particular document, the **「履歴」 (History) tab on that document's own screen** will find it faster. The contents are the same.
 
 ## How to open it
 
-On the home screen, under 「システム」 (System), press **操作履歴** (Activity Log). Or type `SY07` into the search box at the top of the screen.
+On the home screen, under 「システム」 (System), press **操作履歴** (Activity Log). Or type `ZL11` into the search box at the top of the screen.
 
 ## What is recorded and what is not
 
@@ -138,7 +138,7 @@ A. The quickest way is to open that quote's screen and look at the 「**履歴**
 A. Set a period with 「**開始日**」 (Start date) and 「**終了日**」 (End date), or move to later pages below the table. Also check that you have not set too many conditions.
 
 **Q. I want to know who logged in.**
-A. You cannot tell from this screen. Sign-in records live in [Login History](/manual/en/operations/system/login-history/user) (`SY0D`).
+A. You cannot tell from this screen. Sign-in records live in [Login History](/manual/en/operations/system/login-history/user) (`ZL14`).
 
 **Q. 「ユーザー」 says 「システム」. Who did it?**
 A. It was not a person — the system did it automatically. Overnight automatic processing and data imports are examples of this.
@@ -163,7 +163,7 @@ Viewing only needs *View*. Where a screen offers adding, changing or deleting, e
 
 ### Operations that need approval
 
-Holding the permission is not enough for the operations below. You **request them in Privileged Access (SY0G) and may act only for the window someone else approves**.
+Holding the permission is not enough for the operations below. You **request them in Privileged Access (ZU21) and may act only for the window someone else approves**.
 
 | Operation | Permission | What it unlocks |
 | --- | --- | --- |

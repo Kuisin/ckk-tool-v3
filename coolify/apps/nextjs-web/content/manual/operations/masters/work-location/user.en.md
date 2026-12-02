@@ -3,7 +3,7 @@ title: "Work Location — User Manual"
 description: "An app for registering the machines and areas where work is really done, such as NC lathe no. 1. They become selectable in the work plan of a work order."
 screenshots: [master-work-location-01, master-work-location-models-01, master-work-location-model-new-01, master-work-location-group-new-01, master-work-location-add-01, master-work-location-types-01, master-work-location-qr-01, master-work-location-qr-print-01]
 ---
-This app is for registering the **machines and areas where work is really done**, such as NC旋盤 1号機 (NC lathe no. 1). The operation code is `MS0D`.
+This app is for registering the **machines and areas where work is really done**, such as NC旋盤 1号機 (NC lathe no. 1). The operation code is `OL11`.
 
 The places registered here become selectable as "where the work is done" in the work plan of a step on a [指示書 (work order)](/manual/en/operations/production/work-order/user).
 

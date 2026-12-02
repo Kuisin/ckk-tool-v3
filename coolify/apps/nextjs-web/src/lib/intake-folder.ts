@@ -11,7 +11,7 @@ import "server-only";
  *   - `retryFailedIntake()` — failed/ の 1 件を待ちへ戻す
  *
  * これまでフォルダを触るにはサーバーへ SSH する必要があり、まとめて取り込むにも
- * 「今どこで詰まっているか」を見るにも手が無かった。SY0C はここだけを使う。
+ * 「今どこで詰まっているか」を見るにも手が無かった。XO11 はここだけを使う。
  *
  * **投入は取込そのものではない** — ファイルを置くだけで、採番・抽出は既存の
  * ポーラー（instrumentation.ts → scanIntakeFolder）が行う。つまり画面からの
@@ -23,8 +23,8 @@ import "server-only";
  * エラーメッセージは呼び出し側の `locale`（next-intl・`lib/messages.ts` の
  * `label()` 経由）で組み立てる。**`locale` は省略可（既定 ja）** —
  * `/api/intake/inbound`（外部システムからの投入。ログインもロケールの概念も
- * 無い）は渡さず、SY0C の画面から呼ぶ `/api/intake/folder` と
- * `settings/order-intake/actions.ts` だけが実際のログイン中ユーザーの
+ * 無い）は渡さず、XO11 の画面から呼ぶ `/api/intake/folder` と
+ * `integration/order-intake/actions.ts` だけが実際のログイン中ユーザーの
  * locale を渡す。
  */
 

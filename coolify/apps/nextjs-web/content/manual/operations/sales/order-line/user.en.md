@@ -3,7 +3,7 @@ title: "Order Lines — User Guide"
 description: "Track each confirmed order line across all order acceptances, reserve stock, and follow production and shipping progress."
 screenshots: [order-line-list-01, order-line-detail-01]
 ---
-When an order acceptance is confirmed, each of its detail rows becomes an **order line**. This app lists those order lines across all order acceptances so you can follow **how far stock reservation, production and shipping have progressed**. The operation code is `SA05`.
+When an order acceptance is confirmed, each of its detail rows becomes an **order line**. This app lists those order lines across all order acceptances so you can follow **how far stock reservation, production and shipping have progressed**. The operation code is `SO21`.
 
 > ⚠️ This app is still in preview. Screens and steps may change.
 

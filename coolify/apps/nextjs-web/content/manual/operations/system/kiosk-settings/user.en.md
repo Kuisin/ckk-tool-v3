@@ -3,7 +3,7 @@ title: "Kiosk Settings — User Manual"
 description: "The app where you decide which apps appear on the shared tablets in the factory."
 screenshots: [kiosk-settings-01, kiosk-settings-apps-01, kiosk-settings-policy-01]
 ---
-This is the app where you decide which apps appear on the **shared tablets** placed in the factory. Its operation code is `SY0A`.
+This is the app where you decide which apps appear on the **shared tablets** placed in the factory. Its operation code is `KD14`.
 
 You can also check the login rules for the tablets here (for example, how many hours until a person is logged out automatically).
 
@@ -27,7 +27,7 @@ You can also check the login rules for the tablets here (for example, how many h
 
 ## How to open it
 
-On the home screen, under 「システム」 (System), press **共有端末設定** (Shared Device Settings). Or type `SY0A` into the search box at the top of the screen.
+On the home screen, under 「システム」 (System), press **共有端末設定** (Shared Device Settings). Or type `KD14` into the search box at the top of the screen.
 
 ## How to read the screen
 

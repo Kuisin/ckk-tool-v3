@@ -1,5 +1,5 @@
 /**
- * 作業場所一覧 (PD09) のデータ取得。
+ * 作業場所一覧 (WL11) のデータ取得。
  *
  * 共有端末の /work-location（nextjs-kiosk lib/steps.ts listStepsAtLocation）と
  * 同じ問い — 「この作業場所で、この日に何が待っているか」— を、全部の作業場所に
@@ -14,7 +14,7 @@
  *   (C) 今日を見ているときだけ: その場所で実績を記録した進行中の工程。
  *       一時停止は実績行を閉じるので endedAt では絞らない（キオスクと同じ）。
  *
- * 行スコープは指示書一覧 (PD02) と同じ workOrderScopeWhere。
+ * 行スコープは指示書一覧 (WO11) と同じ workOrderScopeWhere。
  */
 
 import { getLocale } from "next-intl/server";

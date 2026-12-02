@@ -1,8 +1,8 @@
 ---
 title: "File Management — User Manual"
-description: "Operation code SY06. Browse the files kept in file storage (SeaweedFS) — uploads and system-generated document PDFs —…"
+description: "Operation code ZF11. Browse the files kept in file storage (SeaweedFS) — uploads and system-generated document PDFs —…"
 ---
-Operation code **SY06**. Browse the files kept in file storage (SeaweedFS) — uploads and system-generated document PDFs — in a **Finder-style folder browser** to view, download, delete, and upload them.
+Operation code **ZF11**. Browse the files kept in file storage (SeaweedFS) — uploads and system-generated document PDFs — in a **Finder-style folder browser** to view, download, delete, and upload them.
 
 > No special permission is needed to open this app (login only). **What you can see differs per user**, though: system administrators (`system:ADMIN`) see every file; everyone else sees only the folders allowed by **folder grants** (individual) and the generated files matching their **business-app read permissions** (e.g. read permission on `quote` shows quote PDFs). Deletion cannot be undone, so operate with care.
 
@@ -16,7 +16,7 @@ Operation code **SY06**. Browse the files kept in file storage (SeaweedFS) — u
 
 ## Opening it
 
-- Home (System) → **ファイル管理 (File Management)**, or type `SY06` in the search box.
+- Home (System) → **ファイル管理 (File Management)**, or type `ZF11` in the search box.
 
 ## Reading the screen
 

@@ -30,12 +30,12 @@ process-purchasing
 
 | 段階 | 何をするか | 担当 | 使うアプリ |
 |------|-----------|------|-----------|
-| 1. 必要な素材を挙げる | ほしい素材・数量・希望納期と、必要な理由を書く | 生産管理・現場 | [購買依頼](/manual/ja/operations/purchasing/purchase-request/user)（`PU01`） |
-| 2. 依頼を承認する | 本当に必要かを見て、承認または差し戻す | 承認者 | [購買依頼](/manual/ja/operations/purchasing/purchase-request/user)（`PU01`） |
-| 3. 発注書を作る | 仕入先・単価・入荷予定日を決める | 購買担当 | [素材発注書](/manual/ja/operations/purchasing/purchase-order/user)（`PU02`） |
-| 4〜5. 承認して発注する | 金額と条件を見て承認し、仕入先へ発注する | 承認者 → 購買担当 | [素材発注書](/manual/ja/operations/purchasing/purchase-order/user)（`PU02`） |
-| 6. 受け取りを記録する | 発注した素材は発注書で「入荷完了」「分割入荷」を押す。発注書を通さない素材だけ素材入荷で記録する | 受入担当 | [素材発注書](/manual/ja/operations/purchasing/purchase-order/user)（`PU02`）／直接調達は [素材入荷](/manual/ja/operations/purchasing/material-receipt/user)（`PU03`） |
-| （並行）外注に出す | 加工の一部を外の会社へ出す | 生産管理 | [外注依頼](/manual/ja/operations/purchasing/outsource-order/user)（`PU04`） |
+| 1. 必要な素材を挙げる | ほしい素材・数量・希望納期と、必要な理由を書く | 生産管理・現場 | [購買依頼](/manual/ja/operations/purchasing/purchase-request/user)（`PR11`） |
+| 2. 依頼を承認する | 本当に必要かを見て、承認または差し戻す | 承認者 | [購買依頼](/manual/ja/operations/purchasing/purchase-request/user)（`PR11`） |
+| 3. 発注書を作る | 仕入先・単価・入荷予定日を決める | 購買担当 | [素材発注書](/manual/ja/operations/purchasing/purchase-order/user)（`PO11`） |
+| 4〜5. 承認して発注する | 金額と条件を見て承認し、仕入先へ発注する | 承認者 → 購買担当 | [素材発注書](/manual/ja/operations/purchasing/purchase-order/user)（`PO11`） |
+| 6. 受け取りを記録する | 発注した素材は発注書で「入荷完了」「分割入荷」を押す。発注書を通さない素材だけ素材入荷で記録する | 受入担当 | [素材発注書](/manual/ja/operations/purchasing/purchase-order/user)（`PO11`）／直接調達は [素材入荷](/manual/ja/operations/purchasing/material-receipt/user)（`PO21`） |
+| （並行）外注に出す | 加工の一部を外の会社へ出す | 生産管理 | [外注依頼](/manual/ja/operations/purchasing/outsource-order/user)（`PS11`） |
 
 ## それぞれの段階でおきること
 
@@ -69,7 +69,7 @@ process-purchasing
 
 **分割入荷の分岐** — 全部届いたら「**入荷完了**」で残りをまとめて入荷する。一部だけ届いたら「**分割入荷**」で届いた分だけを入荷する（発注数を超える入荷はできない）。すべての明細が発注数に達すると、発注書は自動で「入荷完了」になる。残りが届かないと決まったら「**未入荷のまま完了**」で、理由を書いて入荷せずに締め切る。
 
-> ⚠️ 発注した素材の入荷を[素材入荷](/manual/ja/operations/purchasing/material-receipt/user)（`PU03`）の「新規作成」や「納品書から登録」で記録してはいけない。そちらの入荷は発注書に結び付かないため発注書の残り数量が減らず、あとで「入荷完了」を押すと同じ素材がもう一度在庫に入る。素材入荷の画面は、発注書を通さずに買った素材（直接調達）専用である。同じ素材に発注済み・未入荷の発注書があると、登録の前に確認が出る。
+> ⚠️ 発注した素材の入荷を[素材入荷](/manual/ja/operations/purchasing/material-receipt/user)（`PO21`）の「新規作成」や「納品書から登録」で記録してはいけない。そちらの入荷は発注書に結び付かないため発注書の残り数量が減らず、あとで「入荷完了」を押すと同じ素材がもう一度在庫に入る。素材入荷の画面は、発注書を通さずに買った素材（直接調達）専用である。同じ素材に発注済み・未入荷の発注書があると、登録の前に確認が出る。
 
 下の画面は直接調達の入荷を記録する素材入荷の画面である。
 
@@ -94,7 +94,7 @@ process-purchasing
 依頼理由が「必要だから」だけになっていないかを確認する。どの製品のどの工程で、いつまでに要るのかが書いてあると判断できる。
 
 **承認依頼が出せない**
-購買依頼・素材発注書の「承認を使う」がオンなのに承認フローに段が 1 つも無いと、承認依頼は出せない。管理者が[承認設定](/manual/ja/operations/masters/approval-setting/user)（`MS0B`）で段を作る（承認を通さない運用なら「承認を使う」をオフにすると、承認依頼の操作でそのまま「承認済」になる）。
+購買依頼・素材発注書の「承認を使う」がオンなのに承認フローに段が 1 つも無いと、承認依頼は出せない。管理者が[承認設定](/manual/ja/operations/masters/approval-setting/user)（`CA11`）で段を作る（承認を通さない運用なら「承認を使う」をオフにすると、承認依頼の操作でそのまま「承認済」になる）。
 
 **在庫が増えない**
 入荷の記録が済んでいない可能性がある。発注した素材は素材発注書の「入荷完了」「分割入荷」で、発注書を通さない素材は素材入荷で、届いた数と受け取った拠点を記録する。

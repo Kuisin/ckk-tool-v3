@@ -156,7 +156,7 @@ const DOC_ROUTES: Record<
     label: "購買依頼", // i18n-ignore
     permissionCode: "purchase_order",
   },
-  "sales/design-requests": {
+  "production/design-requests": {
     kind: "design-request",
     prefix: "DSG",
     table: "design_requests",

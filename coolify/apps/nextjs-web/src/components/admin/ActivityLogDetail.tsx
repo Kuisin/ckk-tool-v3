@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * ActivityLogDetail — 操作履歴 (SY07) 詳細。
+ * ActivityLogDetail — 操作履歴 (ZL11) 詳細。
  *
  * リードに「誰が・何を・どうした」の 1 文（entry.summary）を出し、
  * その下の SummaryGrid で日時・操作・対象・レコード・ユーザーを個別に見せる。
  * 変更点は列名と値の表（AuditChangeTable）で、生データ（before/after JSON）は
  * その中の折りたたみで見られる。関連ドキュメント/アプリへのジャンプは
- * lib/audit-links、ユーザーはユーザー管理 (SY01) の詳細ページへリンクする。
+ * lib/audit-links、ユーザーはユーザー管理 (ZU11) の詳細ページへリンクする。
  */
 
 import { Anchor, Badge, Group, Paper, Stack, Text } from "@mantine/core";

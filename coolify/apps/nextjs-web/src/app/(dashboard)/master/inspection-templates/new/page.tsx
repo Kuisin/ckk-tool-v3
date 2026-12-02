@@ -7,7 +7,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-/** 検査表テンプレート 新規作成 (MS19). */
+/** 検査表テンプレート 新規作成 (MQ12). */
 export default async function MasterInspectionTemplatesNewPage() {
   const denied = await requireAppRead("master-inspection-templates");
   if (denied) return denied;

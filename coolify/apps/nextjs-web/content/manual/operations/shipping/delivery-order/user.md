@@ -3,7 +3,7 @@ title: "出荷書 — 操作マニュアル"
 description: "できあがった製品をお客様へ送るときに、何をいくつ送ったかを記録する書類です。"
 screenshots: [delivery-order-list-01, delivery-order-new-01, delivery-order-detail-01, delivery-order-menu-01, delivery-order-confirm-01, delivery-order-delivery-notes-01, delivery-order-charges-01]
 ---
-できあがった製品をお客様へ送るときに、**何をいくつ送ったか** を記録する **出荷書** を作るアプリです。操作コードは `SH01` です。
+できあがった製品をお客様へ送るときに、**何をいくつ送ったか** を記録する **出荷書** を作るアプリです。操作コードは `DO11` です。
 
 > ⚠️ このアプリはまだ準備中です。正式に使えるようになるまでに、画面や手順が変わることがあります。
 
@@ -216,7 +216,7 @@ flowchart TD
 出る内容は 3 つです。
 
 - 足りない**品目・ロット・不足数**の一覧
-- 行ごとの「**在庫を見る**」… [在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（ST03）が別のタブで開きます。その品目がこれから入る予定かどうかを確かめられます。
+- 行ごとの「**在庫を見る**」… [在庫・所要量](/manual/ja/operations/inventory/stock-requirements/user)（IS21）が別のタブで開きます。その品目がこれから入る予定かどうかを確かめられます。
 - 「**このまま出荷する**」と「**キャンセル**」
 
 「キャンセル」を押せば**何も起きません**（出荷書は確定のままです）。

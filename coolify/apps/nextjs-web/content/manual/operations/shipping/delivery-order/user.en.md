@@ -3,7 +3,7 @@ title: "Delivery Order — User Manual"
 description: "A document that records what products you sent, and how many, when you ship finished products to a customer."
 screenshots: [delivery-order-list-01, delivery-order-new-01, delivery-order-detail-01, delivery-order-menu-01, delivery-order-confirm-01, delivery-order-delivery-notes-01, delivery-order-charges-01]
 ---
-This app creates a **delivery order** (出荷書) — a document that records **what you sent and how many** when finished products go out to a customer. The operation code is `SH01`.
+This app creates a **delivery order** (出荷書) — a document that records **what you sent and how many** when finished products go out to a customer. The operation code is `DO11`.
 
 > ⚠️ This app is still being prepared. Screens and steps may change before it is fully released.
 
@@ -216,7 +216,7 @@ When you press Ship, the stock is counted first. If there is enough, the shipmen
 It shows three things.
 
 - A list of the **items, lots and shortage quantities** that are short
-- 「**在庫を見る**」 (View stock) on each row … opens [Stock requirements](/manual/en/operations/inventory/stock-requirements/user) (ST03) in another tab, where you can check whether that item is due to come in.
+- 「**在庫を見る**」 (View stock) on each row … opens [Stock requirements](/manual/en/operations/inventory/stock-requirements/user) (IS21) in another tab, where you can check whether that item is due to come in.
 - 「**このまま出荷する**」 (Ship anyway) and 「**キャンセル**」 (Cancel)
 
 Pressing 「キャンセル」 (Cancel) **changes nothing** (the delivery order stays confirmed).

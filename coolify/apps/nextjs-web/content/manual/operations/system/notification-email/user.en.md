@@ -2,7 +2,7 @@
 title: "Notification Email — Operation Manual"
 description: "Settings for how notifications are bundled when they are sent by email. Only the notifications you missed can be gathered into a single email."
 ---
-Settings that decide **how notifications are bundled when they are sent by email**. The operation code is `SY0F`.
+Settings that decide **how notifications are bundled when they are sent by email**. The operation code is `CN11`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company. Even while it is not shown, notification emails are still bundled using the initial settings described below.
 

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * AccountingDocumentsTable — 会計文書履歴（SY0J 配下の簡易な一覧）。
+ * AccountingDocumentsTable — 会計文書履歴（XC11 配下の簡易な一覧）。
  *
  * SAP の FB03（文書表示）に相当する最低限 — 転記・反対仕訳した会計文書を
  * 横断で見られるようにするだけで、専用の詳細ページは持たない。行をクリック

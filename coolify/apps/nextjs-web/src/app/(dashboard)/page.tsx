@@ -5,7 +5,7 @@ import { getCurrentProfile } from "@/lib/profile";
 
 export const dynamic = "force-dynamic";
 
-/** ダッシュボード (CM00) — app navigation home. ログイン中の実ユーザーを表示。 */
+/** ダッシュボード (GH11) — app navigation home. ログイン中の実ユーザーを表示。 */
 export default async function DashboardPage() {
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;

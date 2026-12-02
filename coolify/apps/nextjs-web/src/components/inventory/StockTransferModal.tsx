@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * StockTransferModal — 在庫移動（在庫管理 PD04）。
+ * StockTransferModal — 在庫移動（在庫管理 IS11）。
  *
  * 移動元（在庫行）から 移動先 = 拠点 → 保管場所 → 棚 を選んで数量を移す。
  * 予約分は動かせない（最大 = 利用可能数）。サーバー側 transferStock が
@@ -40,7 +40,7 @@ export interface TransferPlantOption {
     mapY: number | null;
     shelves: { id: number; code: string; name: string | null }[];
   }[];
-  /** 拠点のフロアマップ（端末管理 SY09 と共用。ロケーションビュー用）。 */
+  /** 拠点のフロアマップ（端末管理 KD11 と共用。ロケーションビュー用）。 */
   floorMaps: { id: string; name: string; hasImage: boolean }[];
 }
 

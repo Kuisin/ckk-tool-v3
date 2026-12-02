@@ -5,7 +5,7 @@
  *   変更時は両方を揃えること。形式: `<exp epoch ms>.<hmac-sha256 base64url>`。
  *
  * 共有シークレット KIOSK_WS_SECRET の HMAC 署名付き・短命（60s）トークン。
- * 管理 UI（SY09 端末管理）がこのトークンで
+ * 管理 UI（KD11 端末管理）がこのトークンで
  * `wss://<kiosk-host>/api/kiosk/ws?token=…` に接続し、snapshot / device_status
  * メッセージを受信する。
  */

@@ -2,7 +2,7 @@
  * ai-provider-core.ts — AI プロバイダ設定の型・既定・検証・ワイヤ形式。
  *
  * 純粋（DB も server-only も参照しない）なので単体テストできる。DB 読み書きは
- * `ai-provider.ts`、画面は `/settings/ai-provider`（SY0E）。
+ * `ai-provider.ts`、画面は `/integration/ai-provider`（XI11）。
  *
  * 1 つの設定が **抽出（紙 → JSON）と補助タスク（キーワード生成など）の両方**に
  * 効く。OCR は常にローカルのままで、差し替わるのは vision 転写と JSON 構造化。

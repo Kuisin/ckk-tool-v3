@@ -2,7 +2,7 @@
 title: "移动类型 — 操作手册"
 description: "手动出入库中选择的「移动种类」主数据。只有在此登记的种类才会出现在手动出入库的选项中。"
 ---
-[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（ST06）中所选**「移动种类」的主数据**。操作码是 `ST09`。
+[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）中所选**「移动种类」的主数据**。操作码是 `IM21`。
 
 > ⚠️ 本应用目前 **仅在测试环境** 中可用。在正式投入使用之前，画面和操作步骤可能会有变化。
 
@@ -14,7 +14,7 @@ description: "手动出入库中选择的「移动种类」主数据。只有在
 - 按类型分别决定方向（入库 / 出库 / 移动），以及出库源・入库目的地哪个是必填项。
 - 不再使用的类型可以停用（无法删除 —— 参见下方「为什么无法删除」）。
 
-在此登记的内容会直接成为[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（ST06）中「移动类型」的选项。在此修改后，那边的选项会立即随之变化。
+在此登记的内容会直接成为[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）中「移动类型」的选项。在此修改后，那边的选项会立即随之变化。
 
 ## 术语（本页出现的词语）
 

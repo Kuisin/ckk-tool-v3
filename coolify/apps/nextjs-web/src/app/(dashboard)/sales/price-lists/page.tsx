@@ -5,7 +5,7 @@ import { fetchPriceEntries, fetchPriceListItemOptions } from "./data";
 
 export const dynamic = "force-dynamic";
 
-/** 価格表 一覧 (SA02). */
+/** 価格表 一覧 (SP21). */
 export default async function PriceListsPage() {
   const denied = await requireAppRead("price-lists");
   if (denied) return denied;

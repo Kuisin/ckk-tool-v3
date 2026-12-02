@@ -82,7 +82,7 @@ SELECT
   e.reference_unit_price, e.reference_date, e.registered_at,
   e.created_at, e.updated_at,
   -- 結果スナップショット（estimates.result）から。cost_total は計算基準の「原価」の
-  -- 印（SY02）を付けた基準の和で、印を入れる前に保存した価格試算は NULL のまま
+  -- 印（CP11）を付けた基準の和で、印を入れる前に保存した価格試算は NULL のまま
   -- （推測で埋めない）。列は末尾に足すこと — CREATE OR REPLACE は途中に挿せない。
   -- 原価試算（kind = COST）は見積単価・粗利を出さない（画面と同じ規則）。
   CASE WHEN e.kind = 'PRICE'
@@ -103,7 +103,7 @@ LEFT JOIN app.material_types mt      ON mt.id = e.material_type_id
 LEFT JOIN app.users su               ON su.id = e.sales_rep_id
 LEFT JOIN app.users cu               ON cu.id = e.created_by;
 
--- 価格試算の計算基準ごとの値（縦持ち: 1 行 = 1 価格試算 × 1 基準）。基準は SY02 で
+-- 価格試算の計算基準ごとの値（縦持ち: 1 行 = 1 価格試算 × 1 基準）。基準は CP11 で
 -- 管理者が増減するので列にはできない。名前・役割・原価の印は**計算した時点**の
 -- もので、あとで基準を直しても保存済みの行は動かない。見積単価（final）は含まない
 -- — それは v_estimates.estimate_unit_price。印を入れる前に保存した価格試算は
@@ -1150,7 +1150,7 @@ FROM app.users u;
 -- 利用者ごとの実効権限（1 行 = 1 人）。元は app.user_permission_summary
 -- （マイグレーション 20261002090000）。配列は Metabase で読みにくいので
 -- カンマ区切りの文字列に落とし、JSON（permissions）は出さない — 詳しく見るのは
--- SY01 の仕事で、ここは「誰が何を持っているか」を横に並べて眺めるためのもの。
+-- ZU11 の仕事で、ここは「誰が何を持っているか」を横に並べて眺めるためのもの。
 CREATE OR REPLACE VIEW analytics.v_user_permissions WITH (security_invoker = true) AS
 SELECT
   s.user_id, s.username, s.display_name, s.is_active,
@@ -1216,7 +1216,7 @@ FROM analytics.v_invoices i
 CROSS JOIN (VALUES ('JPY'), ('USD')) AS d(display_currency);
 
 -- =====================================================================
--- フォーム (CM02) — 利用者が項目を組むので、列は固定できない
+-- フォーム (GF11) — 利用者が項目を組むので、列は固定できない
 -- =====================================================================
 --
 -- 普通の業務表と違い、フォームは**項目そのものが利用者定義**なので「1 列 = 1 項目」の

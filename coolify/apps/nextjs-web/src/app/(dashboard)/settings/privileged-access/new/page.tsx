@@ -5,7 +5,7 @@ import { ELEVATION_CODES } from "@/lib/privileged-operations";
 
 export const dynamic = "force-dynamic";
 
-/** 特権アクセスの申請（SY0G）。選べるのは自分が申請できる権限コードだけ。 */
+/** 特権アクセスの申請（ZU21）。選べるのは自分が申請できる権限コードだけ。 */
 export default async function NewPrivilegedAccessPage() {
   const denied = await requireAppRead("privileged-access");
   if (denied) return denied;

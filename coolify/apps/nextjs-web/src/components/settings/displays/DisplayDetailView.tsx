@@ -42,7 +42,7 @@ import {
   setDisplayEnabled,
   unlinkDisplay,
   updateDisplay,
-} from "@/app/(dashboard)/settings/kiosk-devices/displays/actions";
+} from "@/app/(dashboard)/kiosk/devices/displays/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { AppTabs } from "@/components/ui/AppTabs";
 import { EditablePanel } from "@/components/ui/EditablePanel";
@@ -236,7 +236,7 @@ export function DisplayDetailView({
         run(
           () => deleteDisplay(display.id),
           tr("common.deleted"),
-          () => router.push("/settings/kiosk-devices"),
+          () => router.push("/kiosk/devices"),
         ),
     });
 
@@ -295,7 +295,7 @@ export function DisplayDetailView({
             }))}
             onChange={(id) => {
               if (id !== display.id) {
-                router.push(`/settings/kiosk-devices/displays/${id}`);
+                router.push(`/kiosk/devices/displays/${id}`);
               }
             }}
             size="sm"

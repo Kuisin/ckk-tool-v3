@@ -3,7 +3,7 @@ title: "Design Request — User Manual"
 description: "An app for asking the design department to make a drawing, and for keeping each version of the finished drawing file."
 screenshots: [design-request-list-01, design-request-new-01, design-request-detail-01, design-request-detail-02, design-request-detail-03, design-request-files-01, design-request-pdf-01]
 ---
-An app for asking the design department to make a drawing, and for **keeping each version** of the finished drawing file. The operation code is `SA06`.
+An app for asking the design department to make a drawing, and for **keeping each version** of the finished drawing file. The operation code is `WD11`.
 
 > ⚠️ This app is still in trial release. The screens and the steps may change later.
 
@@ -50,7 +50,7 @@ sequenceDiagram
   participant R as Requester
   participant A as Approver
   participant D as Assignee
-  participant F as Drawing (PD06)
+  participant F as Drawing (WD21)
   R->>A: Request approval (notified)
   A->>D: Approve (notified to start)
   D->>R: Start (notified)
@@ -190,7 +190,7 @@ You can only attach files **between approval and completion** (未着手 and 進
 
 ## Registering the drawing and completing
 
-**The finished drawing is registered in [Drawing](/manual/en/operations/production/design-file/user) (PD06).** A design request is the *asking*; the drawing itself belongs to Drawing. Keeping one place to write is what keeps version numbering consistent across screens.
+**The finished drawing is registered in [Drawing](/manual/en/operations/production/design-file/user) (WD21).** A design request is the *asking*; the drawing itself belongs to Drawing. Keeping one place to write is what keeps version numbering consistent across screens.
 
 1. Press「**設計図に登録**」(register in Drawing) on the「**図面を登録してください**」(please register the drawing) card at the top of the request. The form opens with **the product and ordering customer fixed to this request**.
 2. Choose the files by role — 2D master drawing, 3D master drawing, preview, reference material (all optional).
@@ -313,7 +313,7 @@ You can save the request and request approval with it empty, but then nobody can
 ## Questions and problems
 
 **Q. It says「設計依頼書の承認フローが未設定です」(no approval flow is set for design requests) and I cannot request approval.**
-A. Approval settings has no steps for 設計依頼書 yet. Ask an administrator to add them in Approval settings (MS0B). If requests should not go through approval, the administrator switches「承認を使う」(use approval) off.
+A. Approval settings has no steps for 設計依頼書 yet. Ask an administrator to add them in Approval settings (CA11). If requests should not go through approval, the administrator switches「承認を使う」(use approval) off.
 
 **Q. It says「この依頼の図面が設計図に登録されていません。先に設計図で版を登録してください」(no drawing has been registered for this request — register a version in Drawing first) and I cannot complete it.**
 A. No version made from this request exists in [Drawing](/manual/en/operations/production/design-file/user) yet. Working files uploaded on the「**ファイル**」(files) tab do not count. Register a version with「**設計図に登録**」(register in Drawing) on the request screen, then press「完了」(complete) again (a draft version is enough to complete).

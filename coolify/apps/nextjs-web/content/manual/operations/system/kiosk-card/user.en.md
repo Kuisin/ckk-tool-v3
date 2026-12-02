@@ -3,7 +3,7 @@ title: "QR Card Management — User Manual"
 description: "An app for issuing the QR cards that employees use to log in to the shared tablets on the factory floor, and for handing those cards out."
 screenshots: [kiosk-cards-01, kiosk-cards-issue-01, kiosk-cards-detail-01]
 ---
-This app issues the **QR cards** that employees use to log in to the **shared tablets** placed on the factory floor, and helps you hand those cards out. The operation code is `SY08`.
+This app issues the **QR cards** that employees use to log in to the **shared tablets** placed on the factory floor, and helps you hand those cards out. The operation code is `KC11`.
 
 An employee holds the card up to the tablet and enters a PIN that they chose themselves to log in.
 
@@ -26,13 +26,13 @@ An employee holds the card up to the tablet and enters a PIN that they chose the
 ## Before you start
 
 - To open this app you need the **Shared device card issuance** (QRカードの発行・PIN) permission. If you cannot open it, please ask your system administrator.
-- Even with the permission, **issuing, assigning, printing and revoking cards, resetting or unlocking PINs, and changing the validity period or the concurrent login limit** cannot be done straight away. First request them in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`SY0G`) and have someone else approve (see "About operations that need approval" below).
+- Even with the permission, **issuing, assigning, printing and revoking cards, resetting or unlocking PINs, and changing the validity period or the concurrent login limit** cannot be done straight away. First request them in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`) and have someone else approve (see "About operations that need approval" below).
 - You can only give a card to someone who is **registered in this system and in an active state**. People who are not registered yet cannot be assigned a card.
 - The tablet side also has to be prepared (registered in [Device Management](/manual/en/operations/system/kiosk-device/user)).
 
 ## How to open it
 
-On the home screen, under 「システム」 (System), press **QRカード管理** (QR Card Management). Or type `SY08` into the search box at the top of the screen.
+On the home screen, under 「システム」 (System), press **QRカード管理** (QR Card Management). Or type `KC11` into the search box at the top of the screen.
 
 ## Reading the screen
 
@@ -196,7 +196,7 @@ A. That person already has another card. Only one card per person is allowed, so
 **Q. A card shows 「期限切れ」 (Expired) and the employee cannot log in.**
 A. The card's validity period has ended. Extend the end date with 「**有効期間を編集**」 (Edit validity period) on the detail screen, or switch to a new card.
 
-**Q. I get the message 「この操作には承認が必要です（…）。特権アクセス（SY0G）から申請してください」 ("This operation needs approval (…). Please request it from Privileged Access (SY0G)").**
+**Q. I get the message 「この操作には承認が必要です（…）。特権アクセス（ZU21）から申請してください」 ("This operation needs approval (…). Please request it from Privileged Access (ZU21)").**
 A. That operation can only be done during an approved period. Request it with 「**特権アクセスを申請する**」 (Request privileged access) in the band at the top of the screen, and wait for approval. Only 「一時停止」 (Suspend) and 「再開」 (Resume) can be done without approval.
 
 **Q. The person I want to assign the card to does not appear in the list of choices.**
@@ -207,7 +207,7 @@ A. You cannot change who a card is assigned to. Set the current card to 「**取
 
 ## About operations that need approval
 
-Most operations in this app **cannot be done just by holding the permission**. You request them in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`SY0G`), and can do them only during the period someone else approved.
+Most operations in this app **cannot be done just by holding the permission**. You request them in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`), and can do them only during the period someone else approved.
 
 - Needs approval … issuing / assigning / printing / revoking cards, resetting / unlocking PINs, changing the validity period, changing the concurrent login limit
 - No approval needed … suspend / resume (done with the Update permission of 「共有端末管理」 (Shared device admin))
@@ -228,7 +228,7 @@ Viewing only needs *View*. Where a screen offers adding, changing or deleting, e
 
 ### Operations that need approval
 
-Holding the permission is not enough for the operations below. You **request them in Privileged Access (SY0G) and may act only for the window someone else approves**.
+Holding the permission is not enough for the operations below. You **request them in Privileged Access (ZU21) and may act only for the window someone else approves**.
 
 | Operation | Permission | What it unlocks |
 | --- | --- | --- |

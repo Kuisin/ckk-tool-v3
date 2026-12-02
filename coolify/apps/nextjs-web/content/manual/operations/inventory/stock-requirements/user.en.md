@@ -2,7 +2,7 @@
 title: "Stock Requirements — User Manual"
 description: "Pick one item, and see \"what happened before\" and \"will there be enough\" in one timeline, per site."
 ---
-Pick one item and see, per site, **what happened before** and **whether there will be enough** in one timeline. The operation code is `ST03`.
+Pick one item and see, per site, **what happened before** and **whether there will be enough** in one timeline. The operation code is `IS21`.
 
 > ⚠️ This app is currently available **only in the test environment**. The screens and the steps may change before it becomes available for real work.
 
@@ -14,7 +14,7 @@ Pick one item and see, per site, **what happened before** and **whether there wi
 - Look ahead to check "is there a day coming when this will run short".
 - A shortfall row is highlighted red so it isn't missed.
 
-This app is **a view of "is there enough of this item" from the item's side**. To see "what is where" from the location's side, use [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (ST02). Both look at the same stock, just from different directions, and they do not link to each other.
+This app is **a view of "is there enough of this item" from the item's side**. To see "what is where" from the location's side, use [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (IS14). Both look at the same stock, just from different directions, and they do not link to each other.
 
 ## Terms used on this page
 
@@ -39,10 +39,10 @@ The summary at the top shows the item (with a type badge), site, 「**手持ち*
 
 Below it is a single chronological table. Its columns are 「**日付**」(date), 「**区分**」(kind), 「**参照**」(reference), 「**数量**」(quantity) and 「**残高**」(balance). The 「区分」 badge tells you what kind of row it is.
 
-- **実績 (Actual)** … the actual record of stock movements. One row is added for every in/out/reserve/release/adjustment. From a row, you can go to the [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (ST04) slip it came from (a record with no slip number has a reason shown in its place).
+- **実績 (Actual)** … the actual record of stock movements. One row is added for every in/out/reserve/release/adjustment. From a row, you can go to the [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (IM11) slip it came from (a record with no slip number has a reason shown in its place).
 - **いま (Now)** … the current stock row. Above it are actual records; below it are projections.
 - **供給予定 / 需要予定 (Planned supply / Planned demand)** … the arrivals and completions (planned supply) and the shipments and usage (planned demand) expected from here on. Rows with no date yet show 「**未定**」(undecided). What shows depends on the item's type.
-  - **For a material** … lines from an ordered but not-yet-received [Material Purchase Order](/manual/en/operations/purchasing/purchase-order/user) (PU02) (with an expected date) show as an arrival (increase); the still-unused reserved quantity of a work order shows as usage (decrease, dated by the earliest delivery date among that work order's allocated order lines).
+  - **For a material** … lines from an ordered but not-yet-received [Material Purchase Order](/manual/en/operations/purchasing/purchase-order/user) (PO11) (with an expected date) show as an arrival (increase); the still-unused reserved quantity of a work order shows as usage (decrease, dated by the earliest delivery date among that work order's allocated order lines).
   - **For a product** … the planned quantity of an approved or in-progress [work order](/manual/en/operations/production/work-order/user) shows as completion (increase); the ordered quantity of a confirmed / in-production / partially-shipped [order line](/manual/en/operations/sales/order-line/user) shows as shipment (decrease). From a row, you can go to the source work order or order line.
   - **For a WIP blank** … only on-hand and actual rows show. **No expected increases or decreases show** (when and what WIP will be used for cannot be predicted ahead of time).
 
@@ -69,7 +69,7 @@ A. Even for an order line already partially shipped, the unshipped portion shows
 A. It means that, by that date, on-hand plus expected arrivals will fall short of what's reserved or planned for use. For a material, consider ordering more; for a product, consider reviewing the work order.
 
 **Q. The actual rows are cut off at 300.**
-A. Older records are not shown. If you need more detailed history, use the "取引履歴" (transaction history) tab in [Inventory Management](/manual/en/operations/inventory/inventory-management/user) (ST01) or the [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (ST04) list.
+A. Older records are not shown. If you need more detailed history, use the "取引履歴" (transaction history) tab in [Inventory Management](/manual/en/operations/inventory/inventory-management/user) (IS11) or the [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (IM11) list.
 
 <!-- permissions:start -->
 ## Permissions required

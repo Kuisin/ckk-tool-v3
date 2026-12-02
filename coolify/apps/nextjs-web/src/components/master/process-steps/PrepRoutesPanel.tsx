@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PrepRoutesPanel — 準備工程リスト（共通）の一覧ページ（工程マスタ MS08 配下）。
+ * PrepRoutesPanel — 準備工程リスト（共通）の一覧ページ（工程マスタ MR11 配下）。
  * 中身は CommonRoutesPanel（準備 / 再研磨 で共用）。
  */
 

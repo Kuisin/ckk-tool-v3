@@ -1,4 +1,4 @@
--- shipping-billing-demo-seed.sql — 出荷・請求アプリ（SH01/SH02/BL01/BL02）のマニュアル撮影用デモデータ。
+-- shipping-billing-demo-seed.sql — 出荷・請求アプリ（DO11/DN11/BI11/BC11）のマニュアル撮影用デモデータ。
 --
 -- tools/docs-screenshots のローカル一時 DB に流す（orchestrate.ts SEED_FILES_POST）。
 -- 実行順: sales → masters → purchase → production → 本ファイル（最後）。
@@ -87,7 +87,7 @@ ON CONFLICT (id) DO NOTHING;
 --
 -- ★ **合計は必ず注文明細の受注数量以下にすること。** -01 は受注 150 本
 --   （production-demo-seed）なので 100 本出荷 + 残 50 本。超えると
---   未処理出荷書 SH03 から消え、指示書の「次のステップ: 出荷書の作成」と
+--   未処理出荷書 DO21 から消え、指示書の「次のステップ: 出荷書の作成」と
 --   出荷書フォームの判定が食い違う（フォームは 受注数 − 出荷済 で数える）。
 INSERT INTO app.delivery_order_items (id, delivery_order_id,
   order_line_id, item_id, lot_number, quantity, notes, sort_order)

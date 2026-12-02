@@ -8,7 +8,7 @@ import { fetchEstimateBases, fetchPriceEntry } from "../../data";
 
 export const dynamic = "force-dynamic";
 
-/** 価格表 編集 (SA22 → edit). `id` は法人コード付きの価格表番号（CKK~PRC-2026-00001）。 */
+/** 価格表 編集 (SP23 → edit). `id` は法人コード付きの価格表番号（CKK~PRC-2026-00001）。 */
 export default async function PriceListEditPage({
   params,
   searchParams,

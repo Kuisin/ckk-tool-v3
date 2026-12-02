@@ -4,7 +4,7 @@
  * StockTakeDetail — 棚卸 詳細 (PD28, design.md §8.2)。
  *
  * ActionCard（承認依頼 / 承認・差し戻し / 承認依頼中 / 差し戻し —
- * components/approvals/ApprovalActionCard を共用。承認設定 (MS0B) に段が
+ * components/approvals/ApprovalActionCard を共用。承認設定 (CA11) に段が
  * 無ければ「提出」を押した瞬間にそのまま確定する）+ SummaryGrid +
  * 手続き状況（下書き → 記入 → 承認 → 確定）+ 対象バケットの記入グリッド
  * （canEditCounts の間だけ編集可）+ Tabs（履歴）。

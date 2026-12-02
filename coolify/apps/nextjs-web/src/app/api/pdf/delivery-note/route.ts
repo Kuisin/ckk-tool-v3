@@ -95,7 +95,7 @@ export async function GET(request: Request): Promise<Response> {
     metaLines.push(`${labels.endUserPrefix} ${note.endUserName}`);
   }
 
-  // 発行元（自社法人 MS0I）— 出荷元拠点 → 明細の担当拠点 → 既定の法人。
+  // 発行元（自社法人 OC11）— 出荷元拠点 → 明細の担当拠点 → 既定の法人。
   const { issuer, company } = await issuerForDeliveryNote(key, lang);
   // 見出しのロゴもその法人のもの（他の法人の書類に CKK のマークを刷らない）。
   const logo = await ownCompanyLogo(company, lang);

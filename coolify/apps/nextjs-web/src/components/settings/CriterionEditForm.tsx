@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * CriterionEditForm — 計算基準の個別編集ページ（SY02 のサブページ）.
+ * CriterionEditForm — 計算基準の個別編集ページ（CP11 のサブページ）.
  *
  * 1 つの基準（name / role / 適用工具種 / 式）を編集し、テスト実行で結果を確認。
  * 保存は基準リスト全体を updateCriteria で永続化する（この基準を upsert）。
@@ -93,7 +93,7 @@ const HELPER_TOKENS = [
   "inspectionAmount(",
 ];
 
-const BASE = "/settings/trial-pricing-engine";
+const BASE = "/config/trial-pricing-engine";
 
 const SAMPLE_INPUT: TrialInput = {
   toolType: "ROUND_BAR",

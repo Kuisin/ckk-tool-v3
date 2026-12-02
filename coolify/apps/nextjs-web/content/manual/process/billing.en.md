@@ -27,12 +27,12 @@ The full list of each step's branches and the app to use is in [Business Flow](/
 
 | Stage | What happens | Role | App used |
 |-------|--------------|------|----------|
-| 1. Close | Total up the shipments of every customer whose closing day has come by the chosen date, and create draft invoices | Accounting | [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BL02`) |
-| 2. Check the content | Check the line items and amounts | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BL01`) |
-| 3. Issue | Issue the PDF (approve first if extra charges were added) | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BL01`) |
-| 4. Send | Send it to the customer and record that it was sent | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BL01`) |
-| 5. Record payment | Set it to paid once payment arrives (through payment approval if a flow is set up) | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BL01`) |
-| 6. Hand over to accounting | Export the journal CSV for the accounting software, per invoice | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BL01`) |
+| 1. Close | Total up the shipments of every customer whose closing day has come by the chosen date, and create draft invoices | Accounting | [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BC11`) |
+| 2. Check the content | Check the line items and amounts | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) |
+| 3. Issue | Issue the PDF (approve first if extra charges were added) | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) |
+| 4. Send | Send it to the customer and record that it was sent | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) |
+| 5. Record payment | Set it to paid once payment arrives (through payment approval if a flow is set up) | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) |
+| 6. Hand over to accounting | Export the journal CSV for the accounting software, per invoice | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) |
 
 ## What happens at each stage
 
@@ -62,7 +62,7 @@ Invoices are created **per own company**. Even for the same customer and the sam
 
 An issued invoice can be exported **per invoice** as a journal CSV for the accounting software (TKC FX4 Cloud) (column order, character encoding and default account codes are set in [Accounting export](/manual/en/operations/system/accounting/user)) (the invoice's「…」→「会計連携CSV」(Accounting CSV); not from the billing closing screen). The first export posts an accounting document that freezes its content, and the billing closing that created that invoice moves from「処理済」(processed) to「**エクスポート済**」(exported). Later downloads return the same CSV. Draft invoices cannot be exported. To correct a mistake, cancel it with「反対仕訳を作成」(Create reversal — a reason is required) and export again.
 
-The sales account is normally the one from the tax category (or the default if none). **To book regrind sales to a different account from product sales**, enter the regrind account under "sales account code by order type" in [Accounting export](/manual/en/operations/system/accounting/user) (`SY0J`). When one invoice mixes products and regrinding, the sales rows are exported split by account.
+The sales account is normally the one from the tax category (or the default if none). **To book regrind sales to a different account from product sales**, enter the regrind account under "sales account code by order type" in [Accounting export](/manual/en/operations/system/accounting/user) (`XC11`). When one invoice mixes products and regrinding, the sales rows are exported split by account.
 
 ![Invoice actions menu. Accounting CSV is highlighted with a red box](../assets/screenshots/flow-invoice-csv-01.png)
 

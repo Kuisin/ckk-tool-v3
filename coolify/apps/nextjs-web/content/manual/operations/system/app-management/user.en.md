@@ -3,7 +3,7 @@ title: "App Management — Operation Manual"
 description: "An app that uses switches to choose which apps appear on everyone's screen."
 screenshots: [settings-apps-01, settings-apps-filter-01, settings-apps-switch-01, launcher-01]
 ---
-An app that **uses switches** to choose which apps appear on everyone's screen. The operation code is `SY05`.
+An app that **uses switches** to choose which apps appear on everyone's screen. The operation code is `ZA11`.
 
 When you turn a switch off, that app disappears from everyone's home screen. The data is not deleted.
 
@@ -18,7 +18,7 @@ When you turn a switch off, that app disappears from everyone's home screen. The
 
 - **dev（検証）(dev — testing)** … the screen used for practice and checking. It is a place to try things out, not the real work data.
 - **main（本番）(main — production)** … the real screen that everyone uses for their daily work.
-- **操作コード (operation code)** … the four-character code fixed for each app (such as `SA02`). Type it into the search box at the top of the screen to jump to that app.
+- **操作コード (operation code)** … the four-character code fixed for each app (such as `SP21`). Type it into the search box at the top of the screen to jump to that app.
 
 ## Before you start
 
@@ -29,7 +29,7 @@ When you turn a switch off, that app disappears from everyone's home screen. The
 
 ## How to open it
 
-Press **アプリ管理** (App Management) inside 「システム」 (System) on the home screen. Or type `SY05` into the search box at the top of the screen.
+Press **アプリ管理** (App Management) inside 「システム」 (System) on the home screen. Or type `ZA11` into the search box at the top of the screen.
 
 ## How to read the screen
 
@@ -39,7 +39,7 @@ When you open the app, the apps in the system are listed.
 
 - **カテゴリ** (Category) … the group the app belongs to (一般 (general) / 販売 (sales) / 購買 (purchasing) / 生産 (production) / 在庫 (inventory) / 出荷 (shipping) / 請求 (billing) / マスタ (master data) / ドキュメント (documents) / システム (system)).
 - **アプリ** (App) … the name of the app.
-- **操作コード** (Operation code) … the four-character code such as `SY05`.
+- **操作コード** (Operation code) … the four-character code such as `ZA11`.
 - **dev（検証）** … the switch for whether the app appears on the practice screen.
 - **main（本番）** … the switch for whether the app appears on the real screen.
 

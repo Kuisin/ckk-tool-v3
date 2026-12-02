@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * 自社法人の画像 — 社印（電子印影）とロゴ — の保存・削除（MS0I）。
+ * 自社法人の画像 — 社印（電子印影）とロゴ — の保存・削除（OC11）。
  *
  * **Server Action ではなく Route Handler（/api/master/own-companies/[id]/seal・
  * /logo）から呼ぶ** — 画像は Server Action の既定ボディ上限（1MB）に掛かり得る

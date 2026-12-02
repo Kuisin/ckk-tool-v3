@@ -82,7 +82,7 @@ export default async function KioskLayout({
   // 効いていないように見える）。ページ側の包みはそのままでも害は無い
   // （内側が勝つだけで、同じ値になる）。
   // 未ログイン（ログイン前の画面）は端末の言語設定を使う — セッションが
-  // 無いので利用者の言語を引けない（SY09 で設定する kiosk_devices.locale。
+  // 無いので利用者の言語を引けない（KD11 で設定する kiosk_devices.locale。
   // ログインすればすぐ利用者本人の設定に切り替わる）。
   let locale: Locale = deviceLocale;
   // **「セッションを読めなかった」と「ログインしていない」は別物。**

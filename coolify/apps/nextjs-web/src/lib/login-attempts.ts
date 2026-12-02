@@ -155,7 +155,7 @@ export async function upsertUserDevice(
   }
 }
 
-// ── 読み出し（SY0D ログイン履歴 / SY01 ユーザー詳細） ────────────────────────
+// ── 読み出し（ZL14 ログイン履歴 / ZU11 ユーザー詳細） ────────────────────────
 
 export const LOGIN_ATTEMPT_PAGE_SIZE = 50;
 
@@ -218,7 +218,7 @@ const attemptInclude = {
   user: { select: { id: true, displayName: true, username: true } },
   kioskDevice: { select: { id: true, name: true } },
   userDevice: { select: { label: true } },
-  // 表示名だけ。**メールアドレスは引かない**（社外の個人データ。SY0D には出さない）。
+  // 表示名だけ。**メールアドレスは引かない**（社外の個人データ。ZL14 には出さない）。
   portalAccount: { select: { displayName: true } },
 } as const;
 
@@ -253,8 +253,8 @@ function toRow(r: AttemptRow): LoginAttemptRow {
 }
 
 /**
- * 他画面に埋め込むための**薄い**行（SY01 ユーザー詳細・SY09 端末詳細）。
- * IP・UA・端末シグネチャ・相関キーは個人データで、SY0D では `personal_data` +
+ * 他画面に埋め込むための**薄い**行（ZU11 ユーザー詳細・KD11 端末詳細）。
+ * IP・UA・端末シグネチャ・相関キーは個人データで、ZL14 では `personal_data` +
  * 特権操作 `login_history_detail` の承認を経て初めて見せる。同じ値が
  * `user_admin` / `kiosk` だけで読める場所に出ていては門の意味が無いので、
  * 埋め込み用は結果・方式・理由・時刻・端末名だけに落とす。
@@ -377,7 +377,7 @@ export interface UserDeviceRow {
   lastSeenAt: string;
 }
 
-/** ユーザーの登録端末（SY01 詳細のタブ）。 */
+/** ユーザーの登録端末（ZU11 詳細のタブ）。 */
 export async function listUserDevices(
   userId: string,
 ): Promise<UserDeviceRow[]> {
@@ -400,8 +400,8 @@ export async function listUserDevices(
 }
 
 /**
- * SY01 ユーザー詳細に埋め込む端末行。toEmbeddedLoginAttemptRow と同じ理由で、
- * 端末シグネチャ・UA・最終 IP・所有判定の根拠を落とす — SY0D では
+ * ZU11 ユーザー詳細に埋め込む端末行。toEmbeddedLoginAttemptRow と同じ理由で、
+ * 端末シグネチャ・UA・最終 IP・所有判定の根拠を落とす — ZL14 では
  * `personal_data` + 特権操作 `login_history_detail` の承認を経て初めて見せる値で、
  * `user_admin` だけで読める場所に出ていては門の意味が無い。残すのは
  * 端末名・回数・時刻・所有区分（表示用の判定結果）だけ。

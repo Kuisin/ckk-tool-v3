@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DeliveryNoteDetail — 納品書 詳細 (SH22, design.md §8.2).
+ * DeliveryNoteDetail — 納品書 詳細 (DN13, design.md §8.2).
  *
  * SummaryGrid（番号 / 出荷書番号 link / 納品先 / 届け先 / 方法 / 価格記載 /
  * 納品日 …）+ 手続き状況（ProcedurePanel — 下書き→発行→納品済、出荷書・

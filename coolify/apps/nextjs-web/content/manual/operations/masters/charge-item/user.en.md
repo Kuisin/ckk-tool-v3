@@ -3,7 +3,7 @@ title: "Charge items — User Manual"
 description: "An app for registering the things you bill for other than the price of the product, such as shipping and packing."
 screenshots: [master-charge-item-list-01]
 ---
-This app is for registering **the things you bill for other than the price of the product**, such as shipping, packing and costs paid on the customer's behalf. The operation code is `MS0G`.
+This app is for registering **the things you bill for other than the price of the product**, such as shipping, packing and costs paid on the customer's behalf. The operation code is `MC11`.
 
 > ⚠️ This app is currently available **only in the test environment**. The screens and the steps may change before it becomes available for real work.
 

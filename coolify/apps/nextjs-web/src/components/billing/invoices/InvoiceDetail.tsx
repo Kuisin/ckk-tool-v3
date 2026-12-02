@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * InvoiceDetail — 請求書 詳細 (BL21, design.md §8.2).
+ * InvoiceDetail — 請求書 詳細 (BI13, design.md §8.2).
  *
  * SummaryGrid（番号 / 顧客+支店 / 請求期間 / 小計 / 消費税 / 合計 / 支払期限 /
  * 発行日 / 会計連携日時）+ 明細テーブル（摘要 / 数量 / 単価 / 金額 / 由来

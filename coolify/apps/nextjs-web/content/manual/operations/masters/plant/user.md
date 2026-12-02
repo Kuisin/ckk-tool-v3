@@ -3,7 +3,7 @@ title: "拠点 — 操作マニュアル"
 description: "拠点（工場・事業所）そのものを登録しておくアプリです。在庫や出荷は、ここで登録した拠点ごとに管理されます。"
 screenshots: [master-plant-list-01, master-plant-new-01, master-plant-detail-01, master-plant-floor-maps-01, master-plant-regions-01]
 ---
-**拠点（工場・事業所）そのもの** を登録しておくアプリです。操作コードは `MS0C` です。
+**拠点（工場・事業所）そのもの** を登録しておくアプリです。操作コードは `OS11` です。
 
 製品在庫・素材在庫は[在庫管理](/manual/ja/operations/inventory/inventory-management/user)で拠点ごとに分けて管理され、素材の入荷先などもここで登録した拠点から選びます。
 

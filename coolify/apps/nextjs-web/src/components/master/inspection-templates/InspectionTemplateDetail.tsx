@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * InspectionTemplateDetail.tsx — 検査表テンプレート 詳細 (MS29, design.md §8.2 / §13.4).
+ * InspectionTemplateDetail.tsx — 検査表テンプレート 詳細 (MQ13, design.md §8.2 / §13.4).
  *
  * サマリ（コード・バージョン・名称・関連工程・状態）+ タブ: テンプレート情報 /
  * 検査項目 / バージョン / 履歴。検査項目はサブテーブルでインライン追加・編集・
@@ -108,7 +108,7 @@ export interface InspectionTemplateDetailData {
   recordStyle: "VALUES" | "COUNTS";
   layoutStyle: "DIMENSIONAL" | "CHECKLIST";
   sampleNaming: "GENERIC" | "INITIAL_MID_FINAL";
-  /** 検査承認グループ（承認設定 MS0B）。null = 未設定 = 誰でも検収できる。 */
+  /** 検査承認グループ（承認設定 CA11）。null = 未設定 = 誰でも検収できる。 */
   approvalGroupId: string | null;
   approvalGroupName: string | null;
   /** カスタム承認者（この検査表だけの承認者）。グループと同時には設定されない。 */
@@ -162,7 +162,7 @@ export function InspectionTemplateDetail({
 }: {
   record: InspectionTemplateDetailData;
   auditEntries: AuditEntry[];
-  /** 検査承認グループの選択肢（承認設定 MS0B の approval_groups）。 */
+  /** 検査承認グループの選択肢（承認設定 CA11 の approval_groups）。 */
   groupOptions: { value: string; label: string }[];
 }) {
   const tr = useTranslations();

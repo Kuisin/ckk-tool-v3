@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * WorkOrderDetail — 指示書 詳細 (PD22) / 承認詳細 (PD23) (design.md §8.2)。
+ * WorkOrderDetail — 指示書 詳細 (WO13) / 承認詳細 (PD23) (design.md §8.2)。
  *
  * 最上部の WorkOrderApprovalCard（いまやること — 権限で色が変わる）+
  * サマリ + ApprovalStatusPanel (§12.4) + 工程ワークフロー表示 (§12.2) +
@@ -947,7 +947,7 @@ export function WorkOrderDetail({
                   <Anchor
                     onClick={() =>
                       router.push(
-                        `/sales/design-requests/${encodeURIComponent(designFile.requestNumber ?? "")}`,
+                        `/production/design-requests/${encodeURIComponent(designFile.requestNumber ?? "")}`,
                       )
                     }
                     size="sm"

@@ -3,7 +3,7 @@ title: "结算处理 — 操作手册"
 description: "每月一次，按客户把「当月发出的部分」汇总起来，做出请款单的基础。"
 screenshots: [billing-closing-list-01, billing-closing-run-01, billing-closing-detail-01, billing-closing-generate-01, billing-closing-processed-01]
 ---
-每月一次，按客户把「当月发出的部分」汇总起来，做出[请款单](/manual/zh/operations/billing/invoice/user)基础的应用。操作代码是 `BL02`。
+每月一次，按客户把「当月发出的部分」汇总起来，做出[请款单](/manual/zh/operations/billing/invoice/user)基础的应用。操作代码是 `BC11`。
 
 > ⚠️ 本应用还在准备中。正式启用之前，界面和步骤可能会有变化。
 

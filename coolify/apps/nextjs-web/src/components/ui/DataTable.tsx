@@ -108,7 +108,7 @@ export interface DataTableProps<T> {
    * `urlState=true` のときの URL 更新モード。既定 "client"
    * （`window.history.replaceState` — サーバー往復なし）。"server" は
    * `router.replace` で RSC を再取得する — サーバー側でページング・絞り込み
-   * をする画面（SY07 操作履歴等）向け。`useUrlPatcher` と同じ約束
+   * をする画面（ZL11 操作履歴等）向け。`useUrlPatcher` と同じ約束
    * （hooks/useUrlState.ts）。
    */
   urlMode?: "client" | "server";

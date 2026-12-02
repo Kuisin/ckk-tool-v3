@@ -3,7 +3,7 @@ title: "締日処理 — 操作マニュアル"
 description: "月に一度、お客様ごとに「その月に送った分」をまとめて、請求書のもとを作るアプリです。"
 screenshots: [billing-closing-list-01, billing-closing-run-01, billing-closing-detail-01, billing-closing-generate-01, billing-closing-processed-01]
 ---
-月に一度、お客様ごとに「その月に送った分」をまとめて、[請求書](/manual/ja/operations/billing/invoice/user)のもとを作るアプリです。操作コードは `BL02` です。
+月に一度、お客様ごとに「その月に送った分」をまとめて、[請求書](/manual/ja/operations/billing/invoice/user)のもとを作るアプリです。操作コードは `BC11` です。
 
 > ⚠️ このアプリはまだ準備中です。正式に使えるようになるまでに、画面や手順が変わることがあります。
 

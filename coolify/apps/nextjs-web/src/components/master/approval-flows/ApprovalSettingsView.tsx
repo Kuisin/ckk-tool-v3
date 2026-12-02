@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ApprovalSettingsView — 承認設定 (MS0B) のタブ。
+ * ApprovalSettingsView — 承認設定 (CA11) のタブ。
  *
  *   承認フロー — 書類種別ごとに「何段目にどのグループが」を並べる（既定タブ）。
  *   独自値の追加承認 — 書類に前の書類から引き継いでいない値があるときだけ、

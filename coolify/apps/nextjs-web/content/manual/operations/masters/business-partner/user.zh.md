@@ -3,7 +3,7 @@ title: "业务伙伴 — 操作手册"
 description: "把有业务往来的公司统一登记在一起的台账。先登记公司，再给它加上「ロール」（角色：客户・最终需求方・供应商/外协厂），该公司就会出现在对应单据的选项中。"
 screenshots: [master-bp-list-01, master-bp-new-01, master-bp-roles-01, master-bp-new-customer-01, master-bp-new-vendor-01, master-bp-vendor-list-01, master-bp-detail-01, master-bp-vendor-detail-01, master-bp-branches-01, master-bp-branch-new-01, master-bp-deactivate-01]
 ---
-这是把有业务往来的公司 **统一登记在一起的台账**。操作码是 `MS01`。
+这是把有业务往来的公司 **统一登记在一起的台账**。操作码是 `MB11`。
 
 以前分成「顧客」（客户）、「最終需要家」（最终需求方）、「外注企業」（外协企业）3 个应用，现在合并成这一个 **取引先**（业务伙伴）应用了。同一家公司不需要再登记 3 次。
 

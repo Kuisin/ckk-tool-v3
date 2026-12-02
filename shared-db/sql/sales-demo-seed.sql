@@ -1,4 +1,4 @@
--- sales-demo-seed.sql — 販売アプリ（SA02〜SA01）のマニュアル撮影用デモデータ。
+-- sales-demo-seed.sql — 販売アプリ（SP21〜SP11）のマニュアル撮影用デモデータ。
 --
 -- tools/docs-screenshots のローカル一時 DB に流す（orchestrate.ts SEED_FILES_POST）。
 -- 公開マニュアルのスクリーンショットに実在の取引先名を写さないため、架空の顧客
@@ -18,7 +18,7 @@ BEGIN;
 INSERT INTO app.feature_flags (key, is_enabled, description, updated_at) VALUES
   ('app:order-acceptances:main', true, '注文請書（マニュアル撮影用）', now()),
   ('app:design-requests:main',   true, '設計依頼書（マニュアル撮影用）', now()),
-  -- 設計図 (PD06) は設計依頼とセット — 依頼の完了に成果物の版が要るので、
+  -- 設計図 (WD21) は設計依頼とセット — 依頼の完了に成果物の版が要るので、
   -- 片方だけ有効にすると完了操作が撮れない。
   ('app:design-files:main',      true, '設計図（マニュアル撮影用）', now())
 ON CONFLICT (key) DO UPDATE
@@ -187,7 +187,7 @@ VALUES
    '設計図面_PRD-202607-0001_v1.pdf', 'application/pdf', 512000, '2026-07-03T14:00:00+09'),
   ('d5000000-0000-4000-8000-000000000004'::uuid, 'demo/design/dwg-v2.pdf',
    '設計図面_PRD-202607-0001_v2.pdf', 'application/pdf', 524288, '2026-07-06T15:00:00+09'),
-  -- 設計図 (PD06) の撮影用 — 顧客専用の系列と、進行中依頼の成果物。
+  -- 設計図 (WD21) の撮影用 — 顧客専用の系列と、進行中依頼の成果物。
   ('d5000000-0000-4000-8000-000000000005'::uuid, 'demo/design/dwg-demo-v1.pdf',
    '設計図面_デモ商事仕様_v1.pdf', 'application/pdf', 498176, '2026-07-05T11:00:00+09'),
   ('d5000000-0000-4000-8000-000000000006'::uuid, 'demo/design/dwg-0002-v1.pdf',
@@ -356,7 +356,7 @@ VALUES
    'a0b1c2d3-0000-4000-8000-000000005107'::uuid, '2026-07-06T15:30:00+09')
 ON CONFLICT (id) DO NOTHING;
 
--- 設計図 (PD06) — **系列が 2 本ある状態**を作る。上の 2 版は汎用（customer_bp_id
+-- 設計図 (WD21) — **系列が 2 本ある状態**を作る。上の 2 版は汎用（customer_bp_id
 -- が null）で、こちらはデモ商事専用。同じ製品 9001 に「汎用 v2」と「デモ商事 v1」が
 -- 同居し、版が (製品 × 受注元) ごとに数えられていることが一覧・詳細で見える。
 --

@@ -3,7 +3,7 @@ title: "Outsourcing Orders — User Manual"
 description: "An app that shows, in one list, the machining work you have asked outside companies to do — where it is now and when it is due back."
 screenshots: [outsource-order-list-01, outsource-order-list-02, outsource-order-work-order-01, outsource-order-step-01]
 ---
-This is the **外注依頼** (outsourcing orders) app, where you check in one list the machining work you have asked outside companies to do. The operation code is `PU04`.
+This is the **外注依頼** (outsourcing orders) app, where you check in one list the machining work you have asked outside companies to do. The operation code is `PS11`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * GoodsMovementForm.tsx — 手動入出庫 (ST06)。
+ * GoodsMovementForm.tsx — 手動入出庫 (IM12)。
  *
  * 移動タイプを選ぶと、その向き（IN/OUT/TRANSFER）+ requiresFrom/requiresTo に
  * よって 出庫元・入庫先の入力欄が現れる/隠れる。判定は
@@ -196,7 +196,7 @@ export function GoodsMovementForm({
     typeof quantity === "number" ? quantity : Number(quantity);
 
   // 預り品（所有者付き）のバケットがある品目を選んだときだけ「所有者」欄を出す。
-  // 常時出すと ST06 の普段の操作（自社在庫の棚移動）に無関係な欄が増える。
+  // 常時出すと IM12 の普段の操作（自社在庫の棚移動）に無関係な欄が増える。
   const selectedItemId = parsedItem?.itemId ?? null;
   useEffect(() => {
     // 品目が変われば所有者は持ち越さない — 別の品目の預り主を引き継ぐと、

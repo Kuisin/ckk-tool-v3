@@ -3,7 +3,7 @@ title: "价格表 — 操作手册"
 description: "按客户登记「这个产品多少钱」的台账。报价单的金额会自动从这里带入。"
 screenshots: [price-list-list-01, price-list-new-01, price-list-detail-01, price-list-edit-01, price-list-discounts-01, price-list-quote-01]
 ---
-按客户登记「这个[产品](/manual/zh/operations/masters/product/user)多少钱」的台账。操作码是 `SA02`。
+按客户登记「这个[产品](/manual/zh/operations/masters/product/user)多少钱」的台账。操作码是 `SP21`。
 
 > 本应用所属的流程……[销售流程](/manual/zh/process/sales)
 
@@ -33,8 +33,8 @@ screenshots: [price-list-list-01, price-list-new-01, price-list-detail-01, price
 
 | 销售物 | 品目登记位置 | 使用的订单类别 |
 |---|---|---|
-| **产品** | [产品](/manual/zh/operations/masters/product/user)（MS04） | 量产 / 试制 / 样品 / 其他 |
-| **再研磨**（研磨这项服务） | [再研磨服务](/manual/zh/operations/masters/regrind-item/user)（MS0H） | 再研磨 |
+| **产品** | [产品](/manual/zh/operations/masters/product/user)（MP11） | 量产 / 试制 / 样品 / 其他 |
+| **再研磨**（研磨这项服务） | [再研磨服务](/manual/zh/operations/masters/regrind-item/user)（MP21） | 再研磨 |
 
 一览中，再研磨的行会带有「**再研磨**」标签。刀具的名称与「研磨这项服务」的名称很相似，因此让行显示属于哪一种。「产品」筛选中也会出现再研磨服务。
 
@@ -44,7 +44,7 @@ screenshots: [price-list-list-01, price-list-new-01, price-list-detail-01, price
 
 ### 标准价格无法在此修改
 
-再研磨服务持有与客户无关的**标准价格**。本画面**仅供查看**，修改请在[再研磨服务](/manual/zh/operations/masters/regrind-item/user)（MS0H）中进行 — 为的是不让价格有两个所有者。详情画面可直接跳转。
+再研磨服务持有与客户无关的**标准价格**。本画面**仅供查看**，修改请在[再研磨服务](/manual/zh/operations/masters/regrind-item/user)（MP21）中进行 — 为的是不让价格有两个所有者。详情画面可直接跳转。
 
 价格按 2 段确定：
 
@@ -156,7 +156,7 @@ flowchart TD
 
 ## 自定义价格需要审批
 
-在审批设置（MS0B）的「**独自値の追加承認**」（自定义值追加审批）中设置了价格表的审批级时，含有**未从价格试算继承的价格**的价格表在保存后会自动提交审批申请。
+在审批设置（CA11）的「**独自値の追加承認**」（自定义值追加审批）中设置了价格表的审批级时，含有**未从价格试算继承的价格**的价格表在保存后会自动提交审批申请。
 
 - 自定义价格是指：未使用价格试算的基准单价、相对价格试算的试算单价修改过的基准单价、数量档的「自定义」单价（仅启用的订单类别）。
 - **批准前，该价格表不会用于报价单和订单确认书的定价。** 画面顶部会显示「审批中」卡片，审批人可在此批准或退回。

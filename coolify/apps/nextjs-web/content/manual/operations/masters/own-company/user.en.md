@@ -3,7 +3,7 @@ title: "Own Companies — User Manual"
 description: "An app for registering your own company (legal entity) that issues documents. The issuer on quotes, delivery notes and invoices, and how document numbers are counted, are decided per company registered here."
 screenshots: [master-own-company-list-01, master-own-company-new-01, master-own-company-detail-01, master-own-company-seal-01, master-own-company-logo-01]
 ---
-This app is for registering **your own company (legal entity) that issues documents**. The operation code is `MS0I`.
+This app is for registering **your own company (legal entity) that issues documents**. The operation code is `OC11`.
 
 Use it when two or more companies in the same group issue documents (for example CKK and TSP). The **issuer** on quotes, delivery notes and invoices, and **how document numbers are counted**, are decided per company registered here. If you have only one company, the one that is already registered is all you need — there is nothing to do.
 

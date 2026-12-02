@@ -34,7 +34,7 @@ const APP_MANUAL_PATH = {
   purchaseOrder: "operations/purchasing/purchase-order/user",
   materialReceipt: "operations/purchasing/material-receipt/user",
   workOrder: "operations/production/work-order/user",
-  // 在庫管理 (ST01) — 旧「製品在庫」「素材在庫」の 2 ページを統合した先。
+  // 在庫管理 (IS11) — 旧「製品在庫」「素材在庫」の 2 ページを統合した先。
   inventoryManagement: "operations/inventory/inventory-management/user",
   approval: "operations/general/my-tasks/user",
   deliveryOrder: "operations/shipping/delivery-order/user",

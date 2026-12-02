@@ -36,6 +36,6 @@ flowchart TD
 
 ## Getting started
 
-1. In [API Clients](/manual/en/operations/system/external-api/user) (`SY0I`), create a client for n8n, give it roles, and issue a token.
+1. In [API Clients](/manual/en/operations/system/external-api/user) (`XA11`), create a client for n8n, give it roles, and issue a token.
 2. In the "Outbound webhooks" section of the same screen, register n8n's webhook URL.
 3. Build the receiving side by following [Working with n8n](/manual/en/integration/n8n).

@@ -3,7 +3,7 @@ title: "订单确认书 — 操作手册"
 description: "自动读取客户寄来的订单，确认内容后，一直做到生成订单明细的应用。"
 screenshots: [order-acceptance-list-01, order-acceptance-new-01, order-acceptance-detail-01, order-acceptance-detail-03, order-acceptance-detail-02, order-acceptance-deploy-01]
 ---
-由电脑自动读取客户寄来的订单（PDF 或扫描的图片），确认内容后，一直做到生成 **「注文明細」（订单明细）** 的应用。操作码是 `SA04`。
+由电脑自动读取客户寄来的订单（PDF 或扫描的图片），确认内容后，一直做到生成 **「注文明細」（订单明细）** 的应用。操作码是 `SO11`。
 
 > ⚠️ 本应用仍在试验公开中，画面和步骤今后可能会变更。
 

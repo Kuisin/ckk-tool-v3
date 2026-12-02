@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ChargeItemForm.tsx — 料金マスタ 新規作成 (MS1G).
+ * ChargeItemForm.tsx — 料金マスタ 新規作成 (MC12).
  *
  * 詳細ページを持たないマスタなので、保存後は一覧へ戻る（編集は一覧のモーダル）。
  */

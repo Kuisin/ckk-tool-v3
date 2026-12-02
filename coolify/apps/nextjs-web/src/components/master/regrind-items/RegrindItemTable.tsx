@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * RegrindItemTable.tsx — 再研磨品目 一覧 (MS0H, design.md §8.1 / §14).
+ * RegrindItemTable.tsx — 再研磨品目 一覧 (MP21, design.md §8.1 / §14).
  *
  * 列: コード / 名称 / 工具の種類 / 加工箇所 / 刃数 / サイズ帯 / 標準価格 / 状態。
  * **条件の列を出す**のが要点 — 旧 再研マスタと同じで、どれを使うかは名前では

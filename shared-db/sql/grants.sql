@@ -151,23 +151,23 @@ REVOKE SELECT ON app.kiosk_sessions      FROM metabase_ro;  -- 稼働中セッ�
 REVOKE SELECT ON app.kiosk_link_requests FROM metabase_ro;  -- 端末リンクコード
 REVOKE SELECT ON app.push_subscriptions  FROM metabase_ro;  -- Web Push 秘密鍵
 -- 認証イベントと端末台帳。IP・端末シグネチャ・相関ハッシュ・ハードウェア構成を
--- 含み、従業員監視に隣接する。閲覧は SY0D（system 権限）に閉じるのが設計なので、
+-- 含み、従業員監視に隣接する。閲覧は ZL14（system 権限）に閉じるのが設計なので、
 -- BI からはテーブルごと外す。
 REVOKE SELECT ON app.login_attempts      FROM metabase_ro;  -- 認証イベント（個人データ）
 REVOKE SELECT ON app.user_devices        FROM metabase_ro;  -- 端末台帳（個人データ）
 -- 共有端末の位置履歴（GPS 緯度・経度・精度）。login_attempts / user_devices と同じく
 -- 従業員監視に隣接する個人データで、BI で集計する対象ではない（90 日で pg_cron が刈る。
--- 閲覧は SY09 端末管理に閉じる）。analytics-views.sql は参照していない。
+-- 閲覧は KD11 端末管理に閉じる）。analytics-views.sql は参照していない。
 REVOKE SELECT ON app.kiosk_device_locations FROM metabase_ro;  -- 端末の位置履歴（GPS・個人データ）
 -- 特権アクセスの申請と決裁。「誰がどの秘密を見たがったか」「誰が誰を止めよう
--- としたか」が理由つきで並ぶ表で、BI で集計する対象ではない。閲覧は SY0G と
+-- としたか」が理由つきで並ぶ表で、BI で集計する対象ではない。閲覧は ZU21 と
 -- 監査ログに閉じる。
 REVOKE SELECT ON app.privileged_access_requests            FROM metabase_ro;
 REVOKE SELECT ON app.privileged_access_request_operations  FROM metabase_ro;
 REVOKE SELECT ON app.user_change_requests                  FROM metabase_ro;
 -- 共有端末のメンテナンス退出 PIN。現行値は system_settings['kiosk.unlock_pin']、
 -- 履歴は kiosk_unlock_pins に生値で載る（端末が保持している値を引くための表）。
--- どちらも SY09 では特権操作 kiosk_secret の承認を経て初めて見える秘密なので、
+-- どちらも KD11 では特権操作 kiosk_secret の承認を経て初めて見える秘密なので、
 -- BI からは表ごと外す。system_settings には AI トークン（暗号化済み）なども
 -- 入る汎用 KV で、集計する対象ではない。analytics-views.sql は参照していない。
 REVOKE SELECT ON app.kiosk_unlock_pins   FROM metabase_ro;  -- 退出 PIN の履歴（生値）
@@ -220,7 +220,7 @@ REVOKE SELECT ON app.webhook_endpoints  FROM metabase_ro;
 REVOKE SELECT ON app.webhook_deliveries FROM metabase_ro;
 
 -- 取引先ポータル（社外向け）。生きた資格情報とその使われ方が並ぶので、
--- 生の秘密を持つ表はまるごと外す。閲覧は SY0H に閉じる。
+-- 生の秘密を持つ表はまるごと外す。閲覧は XP11 に閉じる。
 REVOKE SELECT ON app.portal_login_challenges FROM metabase_ro;  -- OTP のハッシュ（有効中）
 REVOKE SELECT ON app.portal_backup_codes     FROM metabase_ro;  -- バックアップコードのハッシュ
 REVOKE SELECT ON app.portal_sessions         FROM metabase_ro;  -- 稼働中セッション
@@ -234,14 +234,14 @@ REVOKE SELECT ON app.portal_access_logs      FROM metabase_ro;
 
 -- ポータルのアカウントは、取引先ごとの利用状況を数えられると有用なので
 -- 列単位で許す。**メールアドレスと相関キーは出さない** — 社外の個人データで、
--- 表示は SY0H の権限つき画面（マスク + 監査記録つき）に閉じる設計のため。
+-- 表示は XP11 の権限つき画面（マスク + 監査記録つき）に閉じる設計のため。
 REVOKE SELECT ON app.portal_accounts FROM metabase_ro;
 GRANT SELECT (id, bp_id, display_name, locale, is_active, disabled_at,
               last_login_at, created_at, updated_at)
   ON app.portal_accounts TO metabase_ro;  -- 隠す: email, email_ref, bp_contact_id, disabled_reason, disabled_by, created_by
 
 -- 外部 API（/api/v1・機械向け）。生きた資格情報とその使われ方が並ぶ。
--- 閲覧は SY0I に閉じる（login_attempts / portal と同じ 3 点セットの 1 つ目）。
+-- 閲覧は XA11 に閉じる（login_attempts / portal と同じ 3 点セットの 1 つ目）。
 REVOKE SELECT ON app.api_client_tokens FROM metabase_ro;  -- トークンハッシュ（有効中）
 -- どの呼び出しがなぜ弾かれたか + 送信元 IP。portal_access_logs と同じ扱い。
 REVOKE SELECT ON app.api_access_logs   FROM metabase_ro;

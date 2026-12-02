@@ -2,11 +2,11 @@
 title: "Order intake by email — administration guide"
 description: "Running the automatic intake of order forms sent to order-intake@ckk-tool.co.jp (intake-gateway): creating the mailbox, checking it works, and reading it when it doesn't."
 ---
-How order forms customers send to **order-intake@ckk-tool.co.jp** become order acceptances without anyone touching them. For the end-user screens, see「[注文書取込 (SY0C)](/manual/en/operations/system/order-intake/user)」.
+How order forms customers send to **order-intake@ckk-tool.co.jp** become order acceptances without anyone touching them. For the end-user screens, see「[注文書取込 (XO11)](/manual/en/operations/system/order-intake/user)」.
 
 > **Email intake lands in production (main).** The gateway is not per-environment — there is **exactly one, in `common`** — and it polls `order-intake@ckk-tool.co.jp` into the **production** intake folder. A mail address cannot be split by environment (there is one domain and one address), so two gateways would compete for the same mailbox.
 >
-> **There is no email intake on dev.** To try intake there, drop files in from SY0C or straight into the intake folder — the only difference is that email isn't involved; everything after that is the same path.
+> **There is no email intake on dev.** To try intake there, drop files in from XO11 or straight into the intake folder — the only difference is that email isn't involved; everything after that is the same path.
 
 ## The flow
 
@@ -69,7 +69,7 @@ flowchart TD
 
 ## Checking it
 
-**Did it arrive?** SY0C「注文書取込」lists it under "waiting" as `mail_sender_filename`. Within about 60 seconds it is renumbered `ORD-…` and appears in the order acceptance list.
+**Did it arrive?** XO11「注文書取込」lists it under "waiting" as `mail_sender_filename`. Within about 60 seconds it is renumbered `ORD-…` and appears in the order acceptance list.
 
 **The mailbox** — open `order-intake@ckk-tool.co.jp` in any mail client (IMAP `ckk-tool.sakura.ne.jp`, 993, SSL). Handled mail is in "Processed", failures in "Failed".
 
@@ -91,7 +91,7 @@ flowchart TD
 2. Still unread means the gateway isn't running, or the mail never arrived. Read the log.
 3. Check the attachment format — anything other than PDF/PNG/JPG/WEBP is skipped.
 
-**It reaches "waiting" but stays unnumbered** — that is the folder side, not email. Press "scan now" in SY0C; if it still doesn't move, read the `nextjs-web` log.
+**It reaches "waiting" but stays unnumbered** — that is the folder side, not email. Press "scan now" in XO11; if it still doesn't move, read the `nextjs-web` log.
 
 **The inbox is filling up** — the move to "Processed" may be failing. Look for `メールを … へ移せませんでした（既読にはしてあります）` in the log.
 
@@ -125,7 +125,7 @@ The step-by-step is in `coolify/apps/intake-gateway/README.md`.
 
 **The sender, the subject and the body are not stored on the order acceptance.** There are only two traces:
 
-1. The `mail_sender_` part of the filename (kept in the SY0C list and in the filename after numbering)
+1. The `mail_sender_` part of the filename (kept in the XO11 list and in the filename after numbering)
 2. The `intake-gateway` log
 
 You cannot reach it from the order acceptance detail page, and you cannot search for "mail from this customer". This is the price of keeping the intake mechanism separate from the business data. To read a subject or body, open the mailbox directly.

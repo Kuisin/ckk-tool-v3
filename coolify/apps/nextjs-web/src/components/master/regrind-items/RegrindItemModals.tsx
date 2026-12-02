@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * RegrindItemModals.tsx — 再研磨品目の編集 / 削除 / 有効・無効切替 (MS0H).
+ * RegrindItemModals.tsx — 再研磨品目の編集 / 削除 / 有効・無効切替 (MP21).
  *
  * 詳細ページを持たない小マスタなので、編集は一覧のモーダルで完結する
- * （料金マスタ MS0G と同じ作り）。コードは採番した識別子なので変えられない。
+ * （料金マスタ MC11 と同じ作り）。コードは採番した識別子なので変えられない。
  */
 
 import { Stack, TextInput } from "@mantine/core";

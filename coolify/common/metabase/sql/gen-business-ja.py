@@ -630,7 +630,7 @@ ANALYTICS_TABLES = {
     "v_process_step_catalog": "工程マスタ", "v_inspection_templates": "検査表テンプレート",
     "v_defect_types": "不良種類", "v_currencies": "通貨マスタ",
     "v_order_lines_disp": "注文明細(表示通貨別)", "v_invoices_disp": "請求書(表示通貨別)",
-    # フォーム (CM02)。項目が利用者定義なので、回答は縦持ち（1 行 = 1 回答 × 1 項目）。
+    # フォーム (GF11)。項目が利用者定義なので、回答は縦持ち（1 行 = 1 回答 × 1 項目）。
     "v_forms": "フォーム", "v_form_responses": "フォーム回答",
     "v_form_answers": "フォーム回答明細",
 }
@@ -682,7 +682,7 @@ ANALYTICS_COLS = {
     "amount_jpy": "金額(JPY)", "amount_usd": "金額(USD)",
     "base_unit_price_jpy": "基準単価(JPY)", "base_unit_price_usd": "基準単価(USD)",
     "total_amount_jpy": "合計金額(JPY)", "total_amount_usd": "合計金額(USD)",
-    # フォーム (CM02)
+    # フォーム (GF11)
     "form_code": "フォームコード", "form_title": "フォーム名", "form_kind": "フォーム種別",
     "form_version": "定義バージョン", "response_no": "回答番号", "record_no": "No.",
     "respondent_name": "回答者", "respondent_visibility": "回答者の表示",
@@ -713,7 +713,7 @@ VIEW_PKS = [
 ]
 
 VIEW_FKS = [
-    # フォーム (CM02) — 回答明細から回答へ、回答からフォームへ辿れるようにする。
+    # フォーム (GF11) — 回答明細から回答へ、回答からフォームへ辿れるようにする。
     # これが無いと、Metabase で「項目名で内訳を出しつつフォームで絞る」ができない。
     ("v_form_responses", "form_code", "v_forms", "form_code"),
     ("v_form_answers", "form_code", "v_forms", "form_code"),

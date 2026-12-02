@@ -1,7 +1,7 @@
 /**
  * device-profile-core.ts — 署名済み端末プロファイルの表示用の形。純関数。
  *
- * **server-only にしない**のが要点。SY09 の端末情報パネルはクライアント
+ * **server-only にしない**のが要点。KD11 の端末情報パネルはクライアント
  * コンポーネントで、そこから `deviceRiskFlags` を呼ぶ。これを
  * `kiosk-admin.ts`（server-only + Prisma）に置くと、クライアント側の
  * バンドルが Prisma を掴もうとして画面ごと 500 になる
@@ -13,7 +13,7 @@
 
 import type { Tr } from "./i18n";
 
-/** SY09 に出す項目だけ。端末同定用の値（androidId / serial）は載せない。 */
+/** KD11 に出す項目だけ。端末同定用の値（androidId / serial）は載せない。 */
 export interface DeviceProfileSummary {
   manufacturer: string | null;
   model: string | null;
@@ -64,7 +64,7 @@ export function toProfileSummary(value: unknown): DeviceProfileSummary | null {
 }
 
 /**
- * 端末プロファイルの危険サイン（SY09 の警告バナー）。
+ * 端末プロファイルの危険サイン（KD11 の警告バナー）。
  * 「社用と判定しない」ではなく「社用でも注意して見る」印。
  */
 export function deviceRiskFlags(

@@ -84,7 +84,7 @@ describe("resolvePreviewTarget", () => {
         ?.kind,
     ).toBe("purchase-request");
     expect(
-      resolvePreviewTarget("/sales/design-requests/CKK~DSG-2026-00003"),
+      resolvePreviewTarget("/production/design-requests/CKK~DSG-2026-00003"),
     ).toMatchObject({
       kind: "design-request",
       permissionCode: "design_request",

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 管理ディスプレイ（SY09 端末管理の「ディスプレイ」タブ）に必要な env を
+# 管理ディスプレイ（KD11 端末管理の「ディスプレイ」タブ）に必要な env を
 # Coolify のアプリへ足す（冪等）。
 # Run ON docker-mac-pro:  bash ~/stacks/coolify/add-display-envs.sh
 # (or from the workstation: ssh 192.168.50.15 'bash ~/stacks/coolify/add-display-envs.sh')

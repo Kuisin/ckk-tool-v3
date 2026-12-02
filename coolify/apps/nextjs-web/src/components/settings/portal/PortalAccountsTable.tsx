@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * SY0H のアカウント一覧 + 作成・有効化・無効化・共有範囲・バックアップコード。
+ * XP11 のアカウント一覧 + 作成・有効化・無効化・共有範囲・バックアップコード。
  *
  * バックアップコードは**発行直後の 1 回だけ**表示する（以後どこからも読めない）。
  */
@@ -34,7 +34,7 @@ import {
   createPortalAccount,
   deactivatePortalAccount,
   issueBackupCodes,
-} from "@/app/(dashboard)/settings/portal/actions";
+} from "@/app/(dashboard)/integration/portal/actions";
 import { PortalGuideButton } from "@/components/settings/portal/PortalGuideButton";
 import type { PortalAccountRow } from "@/lib/portal-admin";
 
@@ -139,7 +139,7 @@ export function PortalAccountsTable({
                     {/* 共有範囲・閲覧記録・発行済みリンクは詳細で読む。 */}
                     <Anchor
                       component={Link}
-                      href={`/settings/portal/${a.id}`}
+                      href={`/integration/portal/${a.id}`}
                       size="sm"
                     >
                       {a.displayName}

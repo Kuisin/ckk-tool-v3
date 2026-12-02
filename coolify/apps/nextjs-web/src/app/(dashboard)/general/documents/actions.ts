@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 社内文書 (CM03, app.internal_pages)。
+ * Server Actions — 社内文書 (GD11, app.internal_pages)。
  *
  * 保存のたびに不変のリビジョンを積み、同じトランザクションで
  *   ① 変更量（+N/-M）を数え
@@ -703,7 +703,7 @@ export async function rejectPagePublish(
 }
 
 /**
- * アーカイブ / 解除（使い終わった文書を片付ける。フォーム CM02 の ARCHIVED と同じ考え方）。
+ * アーカイブ / 解除（使い終わった文書を片付ける。フォーム GF11 の ARCHIVED と同じ考え方）。
  * 公開版・リビジョン・コメント・共有はそのまま残す — 状態だけを動かす。
  * 解除は公開版が最新版と一致していれば PUBLISHED、そうでなければ DRAFT に戻す
  * （DRAFT = 公開版が無い / 公開版より新しい編集がある、の定義どおり）。

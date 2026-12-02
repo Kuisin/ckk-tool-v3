@@ -5,7 +5,7 @@ import { listRegrindRoutes } from "@/lib/product-routes";
 export const dynamic = "force-dynamic";
 
 /**
- * 再研磨工程リスト（共通）— 工程マスタ (MS08) のサブページ。
+ * 再研磨工程リスト（共通）— 工程マスタ (MR11) のサブページ。
  *
  * 顧客の工具を預かって研ぎ直す手順（製品受入 → 研磨 → [コーティング] → [検査]）は
  * 工具の品目ごとに変わるものではないので、準備工程リストと同じく製品にも受注元にも

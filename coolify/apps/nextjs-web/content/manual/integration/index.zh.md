@@ -36,6 +36,6 @@ flowchart TD
 
 ## 开始的顺序
 
-1. 在 [API 客户端](/manual/zh/operations/system/external-api/user)（`SY0I`）中为 n8n 创建客户端，分配角色并签发令牌。
+1. 在 [API 客户端](/manual/zh/operations/system/external-api/user)（`XA11`）中为 n8n 创建客户端，分配角色并签发令牌。
 2. 在同一画面的“出站 Webhook”中登记 n8n 的 Webhook URL。
 3. 按 [与 n8n 配合](/manual/zh/integration/n8n) 的步骤搭建接收端。

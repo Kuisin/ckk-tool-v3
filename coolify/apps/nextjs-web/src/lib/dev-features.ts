@@ -3,7 +3,7 @@
  *
  * ■ なぜ feature_flags（lib/app-flags.ts）ではないのか
  *
- * 1. **dev と main は同じ DB を共有する。** feature_flags の行は SY05 の画面から
+ * 1. **dev と main は同じ DB を共有する。** feature_flags の行は ZA11 の画面から
  *    切り替えられるので、main の行を 1 つ足すだけで未完成の機能が本番で開く。
  *    ここに置けば、main で有効化するには PR とデプロイが要る。
  * 2. `getDisabledAppKeys()` は**ランチャー描画用で fail-open**（DB 障害時は全アプリ

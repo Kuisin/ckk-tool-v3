@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 設計図の版 (PD06 / PD26 / 版の詳細)。
+ * Server Actions — 設計図の版 (WD21 / WD23 / 版の詳細)。
  *
  * 版を**作る**・ファイルを**足す**のは Route Handler の仕事
  * （/api/design-files/upload, /api/design-files/versions/[id]/files —
@@ -10,7 +10,7 @@
  *
  *   - 仕様・メモの編集、ファイルの説明の編集、ファイルを外す（確定前のみ）
  *   - 下書きの版を消す（確定前のみ）
- *   - 確定 — 承認設定 (MS0B) に段があれば承認依頼、無ければその場で確定
+ *   - 確定 — 承認設定 (CA11) に段があれば承認依頼、無ければその場で確定
  *   - 承認 / 差し戻し
  *
  * 可否の判定は lib/design-files-core が唯一の定義元で、**画面と同じ関数を
@@ -79,7 +79,7 @@ function revalidate(v: { id: string; itemId: number }) {
   revalidatePath(BASE_PATH);
   revalidatePath(`${BASE_PATH}/${v.itemId}`);
   revalidatePath(`${BASE_PATH}/versions/${v.id}`);
-  // 製品マスタ (MS24) は確定した版の仕様を表示する。
+  // 製品マスタ (MP13) は確定した版の仕様を表示する。
   revalidatePath(`/master/products/${v.itemId}`);
   revalidatePath(APPROVALS_PATH);
 }
@@ -348,10 +348,10 @@ export async function deleteDesignVersion(
   }
 }
 
-// ─── 確定（承認は任意 — MS0B に段があれば通る） ──────────────────────────────
+// ─── 確定（承認は任意 — CA11 に段があれば通る） ──────────────────────────────
 
 /**
- * 確定へ進める。承認設定 (MS0B) の「設計図の版」に段があれば承認依頼
+ * 確定へ進める。承認設定 (CA11) の「設計図の版」に段があれば承認依頼
  * （REQUESTED）、無ければその場で確定する。**フローを組まない限り今までどおり
  * 登録してすぐ使える** — 出荷書・工程フロー変更と同じ「未設定 = 素通し」。
  */
@@ -562,7 +562,7 @@ export async function rejectDesignVersion(
 //
 // 申請そのものは Route Handler（ファイルを伴う — POST
 // /api/design-files/versions/[id]/programs）。対象は申請（design_program_changes
-// の uuid）で、段数・承認者は承認設定（MS0B）の「加工プログラムの変更」が決める。
+// の uuid）で、段数・承認者は承認設定（CA11）の「加工プログラムの変更」が決める。
 // 最終承認で当て、前提が崩れていれば FAILED として残る（lib/design-programs）。
 
 async function programChangeTarget(changeId: string) {

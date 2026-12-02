@@ -3,7 +3,7 @@ title: "注文請書 — 操作マニュアル"
 description: "お客様から届いた注文書を自動で読み取り、内容を確認して、注文明細を作るところまで進めるアプリです。"
 screenshots: [order-acceptance-list-01, order-acceptance-new-01, order-acceptance-detail-01, order-acceptance-detail-03, order-acceptance-detail-02, order-acceptance-deploy-01]
 ---
-お客様から届いた注文書（PDF やスキャンした画像）をコンピューターが自動で読み取り、内容を確認して **注文明細** を作るところまで進めるアプリです。操作コードは `SA04` です。
+お客様から届いた注文書（PDF やスキャンした画像）をコンピューターが自動で読み取り、内容を確認して **注文明細** を作るところまで進めるアプリです。操作コードは `SO11` です。
 
 > ⚠️ このアプリはまだ試験公開中です。画面や手順が今後変わることがあります。
 

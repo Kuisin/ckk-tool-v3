@@ -3,7 +3,7 @@ title: "Inspection Sheet Template — User Manual"
 description: "An app for making a template of the inspection sheet, deciding in advance what will be measured. The floor records inspections by following this template."
 screenshots: [master-inspection-template-list-01, master-inspection-template-new-01, master-inspection-template-detail-01, master-inspection-template-items-01, master-inspection-template-item-modal-01, master-inspection-template-versions-01, master-inspection-template-image-01, master-inspection-template-sheet-01, master-inspection-template-groups-01, master-inspection-template-transfer-01]
 ---
-This app is for making a **template** of the inspection sheet, deciding in advance **what will be measured**. The operation code is `MS09`.
+This app is for making a **template** of the inspection sheet, deciding in advance **what will be measured**. The operation code is `MQ11`.
 
 When you attach a template to an **inspection step** of a [指示書 (work order)](/manual/en/operations/production/work-order/user), the floor follows this template when entering the inspection record.
 

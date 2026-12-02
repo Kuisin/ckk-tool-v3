@@ -31,10 +31,10 @@ process-production
 
 | 阶段 | 做什么 | 负责人 | 使用的应用 |
 |------|--------|--------|------------|
-| 1. 确认产品库存 | 区分已有库存的部分与需要新制作的部分 | 生产管理 | [库存管理](/manual/zh/operations/inventory/inventory-management/user)（`ST01`） |
-| 2. 确认材料 | 查看制作所需的材料是否充足 | 生产管理 | [库存管理](/manual/zh/operations/inventory/inventory-management/user)（`ST01`） |
-| 3. 制作工单 | 分为库存分・制造分（排列工序的是制造分）。再研磨客户刀具的订单则为再研磨工单 | 内部销售助理 | [工单](/manual/zh/operations/production/work-order/user)（`PD02`） |
-| 4. 获得审批 | 通过审批设置中确定的全部审批级，使其成为可以开始制造的状态 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`CM01`） |
+| 1. 确认产品库存 | 区分已有库存的部分与需要新制作的部分 | 生产管理 | [库存管理](/manual/zh/operations/inventory/inventory-management/user)（`IS11`） |
+| 2. 确认材料 | 查看制作所需的材料是否充足 | 生产管理 | [库存管理](/manual/zh/operations/inventory/inventory-management/user)（`IS11`） |
+| 3. 制作工单 | 分为库存分・制造分（排列工序的是制造分）。再研磨客户刀具的订单则为再研磨工单 | 内部销售助理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） |
+| 4. 获得审批 | 通过审批设置中确定的全部审批级，使其成为可以开始制造的状态 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） |
 | 5. 执行工序 | 现场记录开始・完成与支数 | 制造 | [工单](/manual/zh/operations/production/work-order/user) / 现场平板电脑 |
 | 6. 完成 | 全部工序结束后成为产品库存 | 制造・生产管理 | [库存管理](/manual/zh/operations/inventory/inventory-management/user) |
 
@@ -50,19 +50,19 @@ process-production
 
 ### 3. 制作工单
 
-库存分与制造分各自制作工单。按顺序排列工序的是制造分，必须从**恰好 1 个**「出し・受渡し」（出库・交接）工序开始（不能选多个）。制造分的工序由所有产品共用的**准备工序清单**（出库・交接、切断等，始终为最新版本）与按产品 × 订货客户（业务伙伴）登记的**制造工序清单**这 2 份合并而成。制造工序清单按「订货客户一致的清单 → 不限定订货客户的清单 → 第一份清单」的顺序自动选择。**库存分不使用工序清单，从「製品出し」（产品出库）开始**，此外只能加入在工序主数据（`MS08`）中设为库存分可用的工序（默认只有「出荷前検査」（发货前检查））。仅创建工单不会占用库存 —— 占用由订单明细的「在庫照合」（库存核对）进行，该库存在工单完成时出库。出货本身不是工序，由[出货单](/manual/zh/operations/shipping/delivery-order/user)管理。同一订货客户・产品若有上一次的工单，可以复制（内容有变化时会显示警告）。按工序决定在厂内进行还是交给外协，设为外协后会出现在[外协委托单](/manual/zh/operations/purchasing/outsource-order/user)的一览中（操作步骤……[标准流程 §6](/manual/zh/process/default-flow#stage-6)）。
+库存分与制造分各自制作工单。按顺序排列工序的是制造分，必须从**恰好 1 个**「出し・受渡し」（出库・交接）工序开始（不能选多个）。制造分的工序由所有产品共用的**准备工序清单**（出库・交接、切断等，始终为最新版本）与按产品 × 订货客户（业务伙伴）登记的**制造工序清单**这 2 份合并而成。制造工序清单按「订货客户一致的清单 → 不限定订货客户的清单 → 第一份清单」的顺序自动选择。**库存分不使用工序清单，从「製品出し」（产品出库）开始**，此外只能加入在工序主数据（`MR11`）中设为库存分可用的工序（默认只有「出荷前検査」（发货前检查））。仅创建工单不会占用库存 —— 占用由订单明细的「在庫照合」（库存核对）进行，该库存在工单完成时出库。出货本身不是工序，由[出货单](/manual/zh/operations/shipping/delivery-order/user)管理。同一订货客户・产品若有上一次的工单，可以复制（内容有变化时会显示警告）。按工序决定在厂内进行还是交给外协，设为外协后会出现在[外协委托单](/manual/zh/operations/purchasing/outsource-order/user)的一览中（操作步骤……[标准流程 §6](/manual/zh/process/default-flow#stage-6)）。
 
 **再研磨**（接收客户使用过的刀具 — 本公司产品或他社产品 — 进行再研磨的订单）从订单类别为「再研磨」的明细创建为**再研磨工单**。由于没有要制造的东西，不持有使用材料・存放位置；工序使用不关联产品和客户的公共**再研磨工序清单**（产品接收 → 研磨 → 可选的涂层・检查）的最新版本（有效的清单只有 1 份时自动选择，2 份以上时需要选择）。在第一道工序「製品受入（再研磨）」记录到货支数后，该支数会作为客户寄存品记入库存（与本公司库存分开）。他社的刀具需先在产品主数据中登记为「他社製品」。
 
 **从在制品开始** —— 库存中有加工到一半的物品（在制品）时，可以在工单创建画面的「可用在制品」中选择，从后续工序接着做。候选分为 尺寸正好・较长・较粗 显示。加工状态与产品工序不符的「其他」也可以选择，但此时需要填写理由。选择后，已完成的工序在该工单中不再进行，也不使用材料。所选在制品在批准时被预留。
 
-**工序交期** —— 可以按工序决定内部期限（可选）。已过期仍未完成的工序，会在工序卡片・流程图・[作业场所一览](/manual/zh/operations/production/work-location-board/user)（`PD09`）・现场平板上以红色显示。
+**工序交期** —— 可以按工序决定内部期限（可选）。已过期仍未完成的工序，会在工序卡片・流程图・[作业场所一览](/manual/zh/operations/production/work-location-board/user)（`WL11`）・现场平板上以红色显示。
 
 ![由订单明细制作的工单新建画面。保存按钮以红框强调](../assets/screenshots/flow-work-order-new-01.png)
 
 ### 4. 审批
 
-工单在批准之前无法开始制造（若在审批设置中将工单的「承認を使う」（使用审批）关闭，提交审批的操作会不经审批直接变为「已批准」）。要经过几级审批由[审批设置](/manual/zh/operations/masters/approval-setting/user)（`MS0B`）决定，按确定的级数依次通过。设置了条件规则时，级数的构成可能因工单内容（类别・计划数量等）而变化。**若被退回，需要修改内容后重新申请审批**（操作步骤……[标准流程 §7](/manual/zh/process/default-flow#stage-7)）。
+工单在批准之前无法开始制造（若在审批设置中将工单的「承認を使う」（使用审批）关闭，提交审批的操作会不经审批直接变为「已批准」）。要经过几级审批由[审批设置](/manual/zh/operations/masters/approval-setting/user)（`CA11`）决定，按确定的级数依次通过。设置了条件规则时，级数的构成可能因工单内容（类别・计划数量等）而变化。**若被退回，需要修改内容后重新申请审批**（操作步骤……[标准流程 §7](/manual/zh/process/default-flow#stage-7)）。
 
 ![审批中的工单。批准按钮以红框强调](../assets/screenshots/flow-approval-01.png)
 
@@ -92,7 +92,7 @@ flowchart TD
 
 **半成品作为在制品入库** —— 在不良区分中划为「半成品」的部分，在工单完成时作为在制品进入库存。按加工到哪一步（加工状态）和成品尺寸分开入库，所以完成工序时要输入成品直径・成品长度（已完成改变形状的工序时为必填）。
 
-**查看哪里有什么在等待** —— 在办公室，可以用[作业场所一览](/manual/zh/operations/production/work-location-board/user)（`PD09`）按作业场所一次查看当天的计划・顺延・作业中的工序。在现场，手边没有纸质工单时，可以从现场平板的「[工单列表](/manual/zh/operations/kiosk/wo-list/user)」中选择已批准・进行中的工单并打开工序。
+**查看哪里有什么在等待** —— 在办公室，可以用[作业场所一览](/manual/zh/operations/production/work-location-board/user)（`WL11`）按作业场所一次查看当天的计划・顺延・作业中的工序。在现场，手边没有纸质工单时，可以从现场平板的「[工单列表](/manual/zh/operations/kiosk/wo-list/user)」中选择已批准・进行中的工单并打开工序。
 
 ### 6. 完成
 
@@ -108,7 +108,7 @@ flowchart TD
 |------|----------|
 | 订单明细 | 草稿 → 确定 → 生产中 → 部分出货 → 已出货（只能通过按订单确认书发起的申请 → 审批取消） |
 | 工单 | 草稿 → 审批中 → 已批准 → 进行中 → 已完成（在工序开始前可作废 —— 草稿・审批中，或已批准且工序未开始时。进行中的制造分工单通过「打ち切り」（中途终止）变为已取消） |
-| 工单的审批 | 审批中 → 已批准（可能退回）。现在处于第几级会显示在未处理列表（`CM01`）与工单画面中 |
+| 工单的审批 | 审批中 → 已批准（可能退回）。现在处于第几级会显示在未处理列表（`GT11`）与工单画面中 |
 | 工序 | 未开始 → 进行中 → 已完成（可能取消。暂停中仍为进行中） |
 
 ## 容易卡住的地方
@@ -129,12 +129,12 @@ flowchart TD
 
 库存会在本流程中自动变动。除此之外可以动库存的入口有 3 个，每一个都会留下出入库单。
 
-- 重新清点并对齐 … [盘点](/manual/zh/operations/inventory/stock-takes/user)（`ST05`）。确定后，库存会按差异数量修正（审批设置中有「盘点」的审批级时，提交后经批准才确定）。
-- 手动入库・出库・调拨 … [手动出入库](/manual/zh/operations/inventory/goods-movement/user)（`ST06`）
-- 追查变动记录 … [出入库单](/manual/zh/operations/inventory/inventory-movements/user)（`ST04`）
+- 重新清点并对齐 … [盘点](/manual/zh/operations/inventory/stock-takes/user)（`IC11`）。确定后，库存会按差异数量修正（审批设置中有「盘点」的审批级时，提交后经批准才确定）。
+- 手动入库・出库・调拨 … [手动出入库](/manual/zh/operations/inventory/goods-movement/user)（`IM12`）
+- 追查变动记录 … [出入库单](/manual/zh/operations/inventory/inventory-movements/user)（`IM11`）
 
 交给外协的部分，作为该外协厂商保管的物品另行计数（不计入本公司库存）。
-各保管方的支数在[库存一览](/manual/zh/operations/inventory/stock-overview/user)（`ST02`）中查看。
+各保管方的支数在[库存一览](/manual/zh/operations/inventory/stock-overview/user)（`IS14`）中查看。
 
 ## 相关页面
 

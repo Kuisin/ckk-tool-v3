@@ -53,7 +53,7 @@ const DOC_PREFIXES = [
   "MOV", // 入出庫伝票（PD07）
   "STK", // 棚卸（PD08）
   "ACC", // 会計文書
-  "OUT", // 外注依頼（PU04）
+  "OUT", // 外注依頼（PS11）
 ] as const;
 
 export type DocPrefix = (typeof DOC_PREFIXES)[number];

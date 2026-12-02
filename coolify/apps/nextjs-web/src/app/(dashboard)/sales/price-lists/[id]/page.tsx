@@ -36,7 +36,7 @@ export async function generateMetadata({
   };
 }
 
-/** 価格表 詳細 (SA22). `id` は法人コード付きの価格表番号（CKK~PRC-2026-00001）。 */
+/** 価格表 詳細 (SP23). `id` は法人コード付きの価格表番号（CKK~PRC-2026-00001）。 */
 export default async function PriceListDetailPage({
   params,
   searchParams,

@@ -3,7 +3,7 @@ title: "检查表模板 — 操作手册"
 description: "用于事先决定检查时测量什么的「检查表样板」的应用。现场按照这个样板记录检查结果。"
 screenshots: [master-inspection-template-list-01, master-inspection-template-new-01, master-inspection-template-detail-01, master-inspection-template-items-01, master-inspection-template-item-modal-01, master-inspection-template-versions-01, master-inspection-template-image-01, master-inspection-template-sheet-01, master-inspection-template-groups-01, master-inspection-template-transfer-01]
 ---
-这是用于事先决定 **检查时测量什么** 的检查表 **样板** 的应用。操作代码是 `MS09`。
+这是用于事先决定 **检查时测量什么** 的检查表 **样板** 的应用。操作代码是 `MQ11`。
 
 把样板附加到[工单](/manual/zh/operations/production/work-order/user)的**检查工序**上，现场就会按照这个样板输入检查记录。
 

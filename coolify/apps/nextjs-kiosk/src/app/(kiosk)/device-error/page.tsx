@@ -1,5 +1,5 @@
 /**
- * /device-error — サーバー側の門。端末の言語（SY09 で設定）を解決して包む。
+ * /device-error — サーバー側の門。端末の言語（KD11 で設定）を解決して包む。
  *
  * DISABLED/REVOKED でも開ける画面なので getDeviceForSettings()（status を
  * 絞らない）で引く。Cookie 自体が無ければ既定の ja。

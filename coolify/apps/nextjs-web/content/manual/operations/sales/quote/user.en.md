@@ -3,7 +3,7 @@ title: "Quote — User Manual"
 description: "An app for making the quote you send to a customer and issuing it as a PDF. Amounts are calculated for you."
 screenshots: [quote-list-01, quote-new-01, quote-detail-01, quote-issue-01, quote-pdf-01]
 ---
-This app makes the **見積書 (quote)** you send to a customer, and issues it as a PDF. The operation code is `SA03`.
+This app makes the **見積書 (quote)** you send to a customer, and issues it as a PDF. The operation code is `SQ11`.
 
 > This app belongs to … [Sales flow](/manual/en/process/sales)
 
@@ -123,7 +123,7 @@ If you tick「**発行後に顧客へメール送付する**」(email the custom
 - **The link expires at the end of the quote's valid-until date.** Once the quote has expired, the link no longer opens.
 - **The recipient** is chosen automatically: branch first, then head office; the primary contact, then other contacts, then the company email address. The recipient is shown under the checkbox on the issue screen — check it before issuing.
 - The email is written in the customer's **document language** (business partner master). Replies go to the **sales rep**.
-- Who it was sent to is recorded on the「**履歴**」(History) tab. Sent links can be checked and revoked in 「**書類リンク**」 (Document links) below the list in the [Partner portal](/manual/en/operations/system/portal/user) (`SY0H`). If the quote's detail screen shows the 「**ポータル共有**」 (Portal sharing) tab, you can also check and revoke them there.
+- Who it was sent to is recorded on the「**履歴**」(History) tab. Sent links can be checked and revoked in 「**書類リンク**」 (Document links) below the list in the [Partner portal](/manual/en/operations/system/portal/user) (`XP11`). If the quote's detail screen shows the 「**ポータル共有**」 (Portal sharing) tab, you can also check and revoke them there.
 
 To send it later (if you did not, or could not, send it when issuing), choose「**メールで送付**」(Send by email) from the「**…**」menu at the top right (issued quotes within their valid period only).
 

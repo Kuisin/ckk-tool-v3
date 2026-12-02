@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DeliveryOrderTable — 出荷書 一覧 (SH01, design.md §8.1 / §14).
+ * DeliveryOrderTable — 出荷書 一覧 (DO11, design.md §8.1 / §14).
  *
  * Columns: 出荷書番号 / 注文明細番号 / 種別 / 数量合計 / 状態 / 出荷日。
  * フィルタ: 検索（番号・顧客・製品）+ 種別 + 状態。行クリック → 詳細。

@@ -3,7 +3,7 @@ title: "Drawing — user guide"
 screenshots: [design-file-list-01, design-file-detail-01, design-version-programs-01, design-version-series-memo-01, work-order-step-series-memo-01, design-file-new-01]
 description: "Register product drawings as versions and manage them separately per customer."
 ---
-Register product drawings **as versions** and keep them **separate per ordering customer**. The operation code is `PD06`.
+Register product drawings **as versions** and keep them **separate per ordering customer**. The operation code is `WD21`.
 
 > ⚠️ This app is still in trial release. Screens and steps may change.
 
@@ -45,7 +45,7 @@ A work order picks its drawing in this order: the series whose ordering customer
 | **Sent back** | A version the approver sent back. Correct it and submit it again | Yes |
 | **Confirmed** | A usable version. Work orders and the product master read this version | No |
 
-**Approval is optional.** It only goes through approval when steps are set up for "**Drawing version**" in [Approval settings](/manual/en/operations/masters/approval-setting/user) (MS0B). With no steps, one **Confirm** button confirms it.
+**Approval is optional.** It only goes through approval when steps are set up for "**Drawing version**" in [Approval settings](/manual/en/operations/masters/approval-setting/user) (CA11). With no steps, one **Confirm** button confirms it.
 
 - If you turn off "**Use approval**" (承認を使う) on the same card in approval settings, the version is confirmed without approval even when steps exist ([Turning approval off for a document type](/manual/en/operations/masters/approval-setting/user#approval-policy)).
 - If "Use approval" is on but there are no steps at all, the version cannot be confirmed. If you see "approval flow is not set up" (承認フローが未設定です), ask an administrator to set up the steps.
@@ -116,7 +116,7 @@ Choose a **.sfc file exported from Zunou RAPID in "SXF format"** as the 2D drawi
 
 - **Title block** … the part name, drawing No., tool No., material, surface treatment, flutes, helix angle, marking and drawn date written in the title block
 - **Diameter / length** … among the drawing's dimensions, the thickest φ dimension is read as the diameter and the longest length dimension as the length
-- **Product items** … the items in [Product items](/manual/en/operations/system/product-type/settings) (SY03) whose name matches a word in the title block (e.g. 「図番」 ← drawing No.)
+- **Product items** … the items in [Product items](/manual/en/operations/system/product-type/settings) (MP31) whose name matches a word in the title block (e.g. 「図番」 ← drawing No.)
 - **Ordering customer** … selected only when the title block's customer name (「お得意先名」) resolves to exactly one ordering customer. Otherwise choose it by hand
 
 **Always check the values read before saving.** Items not written on the drawing are left unchanged. The material type cannot be decided from the drawing's "material" (such as ultra-fine-grain carbide), so choose it by hand.

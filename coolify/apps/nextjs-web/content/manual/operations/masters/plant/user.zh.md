@@ -3,7 +3,7 @@ title: "据点 — 操作手册"
 description: "用于登记据点（工厂・营业所）本身的应用。库存和出货都按这里登记的据点分别管理。"
 screenshots: [master-plant-list-01, master-plant-new-01, master-plant-detail-01, master-plant-floor-maps-01, master-plant-regions-01]
 ---
-这是用于登记 **据点（工厂・营业所）本身** 的应用。操作代码是 `MS0C`。
+这是用于登记 **据点（工厂・营业所）本身** 的应用。操作代码是 `OS11`。
 
 产品库存和材料库存在[库存管理](/manual/zh/operations/inventory/inventory-management/user)中按据点分开管理，材料的到货地点等也从这里登记的据点中选择。
 

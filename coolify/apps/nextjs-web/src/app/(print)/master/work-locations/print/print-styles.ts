@@ -66,7 +66,7 @@ export function workLocationPrintStyles(dims: {
       overflow: hidden;
     }
 
-    /* 十字トンボ（はさみ断裁の目印。SY08 と同じ描き方）。 */
+    /* 十字トンボ（はさみ断裁の目印。KC11 と同じ描き方）。 */
     .wl-crop { position: absolute; width: 0; height: 0; }
     .wl-crop::before,
     .wl-crop::after { content: ""; position: absolute; background: #888888; }

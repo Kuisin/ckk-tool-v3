@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * UsersTable — ユーザー管理（SY01, /settings/users）の一覧。
+ * UsersTable — ユーザー管理（ZU11, /settings/users）の一覧。
  *
  * app.users をロールバッジ付きで一覧表示する。行クリックで詳細
  * （/settings/users/[id] — ロール割当・実効権限）へ。読み取り専用。

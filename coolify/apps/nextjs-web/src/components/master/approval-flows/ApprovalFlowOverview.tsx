@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ApprovalFlowOverview — 書類種別ごとの承認フローの一覧（承認設定 MS0B）。
+ * ApprovalFlowOverview — 書類種別ごとの承認フローの一覧（承認設定 CA11）。
  *
  * 1 書類 = 1 枚のカード。段を「1 第一承認 · 工場長 · いずれか1名」の形で並べ、
  * 編集は種別ごとの編集ページへ。
@@ -29,7 +29,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
-import { setApprovalPolicy } from "@/app/(dashboard)/master/approval-settings/actions";
+import { setApprovalPolicy } from "@/app/(dashboard)/config/approval-settings/actions";
 import { EditButton } from "@/components/ui/buttons";
 import { useIsMobile } from "@/hooks/useViewport";
 import type { ApprovalNeed } from "@/lib/approval-policy-core";
@@ -44,7 +44,7 @@ import {
   hasApproverGap,
 } from "./ApproverPermissionBadge";
 
-const BASE_PATH = "/master/approval-settings";
+const BASE_PATH = "/config/approval-settings";
 
 export type { FlowApprover };
 

@@ -2,7 +2,7 @@
 title: "Tax categories — user guide"
 description: "Where the consumption tax categories (standard 10% / reduced 8% / exempt) and the date each rate starts are kept."
 ---
-This app holds the consumption tax **categories** and their **rates**. Its operation code is `MS0F`.
+This app holds the consumption tax **categories** and their **rates**. Its operation code is `CT11`.
 
 [Products](/manual/en/operations/masters/product/user), [business partners](/manual/en/operations/masters/business-partner/user) and [charge items](/manual/en/operations/masters/charge-item/user) point at these categories, and the tax on a [quote](/manual/en/operations/sales/quote/user), a [delivery note](/manual/en/operations/shipping/delivery-note/user) and an [invoice](/manual/en/operations/billing/invoice/user) is decided from them.
 
@@ -89,7 +89,7 @@ At the bottom of the add / edit screen for a category is the 「**会計連携**
 
 - There are three: 「**消費税コード**」 (tax code), 「**売上高 科目コード**」 (sales account code) and 「**仮受消費税 科目コード**」 (tax suspense account code).
 - Use half-width letters and digits, up to 16 characters.
-- Left empty, the default codes set in [Accounting export](/manual/en/operations/system/accounting/user) (`SY0J`) are used. Fill them in only when your accounting software treats this category differently.
+- Left empty, the default codes set in [Accounting export](/manual/en/operations/system/accounting/user) (`XC11`) are used. Fill them in only when your accounting software treats this category differently.
 
 ## When it will not delete
 

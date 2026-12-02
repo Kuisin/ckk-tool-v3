@@ -3,7 +3,7 @@ title: "Invoice — User Manual"
 description: "Check the invoice you send to a customer for payment, and record issuing, sending, and payment received."
 screenshots: [invoice-list-01, invoice-detail-01, invoice-items-01, invoice-menu-01, invoice-sent-01, invoice-pdf-01]
 ---
-This app is where you check the **invoice** (請求書) you send to a customer to ask for payment, and record everything from issuing it to receiving the money. The operation code is `BL01`.
+This app is where you check the **invoice** (請求書) you send to a customer to ask for payment, and record everything from issuing it to receiving the money. The operation code is `BI11`.
 
 > ⚠️ This app is still being prepared. Screens and steps may change before it is fully released.
 
@@ -95,7 +95,7 @@ flowchart TD
 
 Today's date is recorded as the **発行日 (issue date)**.
 
-> 💡 Only an invoice with **extra charges** (costs added from the [charge item master](/manual/en/operations/masters/charge-item/user) `MS0G`) needs approval before it is issued. Pressing 「発行」 (Issue) sends an approval request, and the approval status appears at the very top of the screen. Once it is approved, press 「発行」 (Issue) again. Changing the extra charges after approval resets the approval. If no steps are set up in [approval settings](/manual/en/operations/masters/approval-setting/user), or "use approval" is turned off for invoices, it is issued straight away without approval.
+> 💡 Only an invoice with **extra charges** (costs added from the [charge item master](/manual/en/operations/masters/charge-item/user) `MC11`) needs approval before it is issued. Pressing 「発行」 (Issue) sends an approval request, and the approval status appears at the very top of the screen. Once it is approved, press 「発行」 (Issue) again. Changing the extra charges after approval resets the approval. If no steps are set up in [approval settings](/manual/en/operations/masters/approval-setting/user), or "use approval" is turned off for invoices, it is issued straight away without approval.
 
 ### 2. When you have sent it to the customer
 
@@ -135,7 +135,7 @@ After issuing, press 「**PDF**」 at the top right of the screen and the invoic
 
 ![PDF tab of an invoice](../../../assets/screenshots/invoice-pdf-01.png)
 
-The issuer block at the top right of the PDF prints the name, address, phone number and invoice registration number of the invoice's **issuer** company. The company seal printed is also the one registered for that company. To correct these details or register a seal, use [Own companies](/manual/en/operations/masters/own-company/user) (`MS0I`).
+The issuer block at the top right of the PDF prints the name, address, phone number and invoice registration number of the invoice's **issuer** company. The company seal printed is also the one registered for that company. To correct these details or register a seal, use [Own companies](/manual/en/operations/masters/own-company/user) (`OC11`).
 
 ## Making the file for the accounting software
 
@@ -147,7 +147,7 @@ You can download, **per invoice**, a file for the accounting team to read into t
 
 The first export **freezes the journal as an accounting document**. The date and time appear in the 「**会計連携日時**」 (Accounting export date) box on the detail screen, and the document number is listed in 「**会計文書履歴**」 (Accounting document history). The billing closing that created this invoice moves from 「処理済」 (Processed) to 「**エクスポート済**」 (Exported).
 
-From the second time on, the menu shows 「**会計連携CSV（再ダウンロード）**」 (Accounting CSV (download again)), and **the contents are the same every time** — even if you later change the masters or the accounting export settings (`SY0J`).
+From the second time on, the menu shows 「**会計連携CSV（再ダウンロード）**」 (Accounting CSV (download again)), and **the contents are the same every time** — even if you later change the masters or the accounting export settings (`XC11`).
 
 To correct the contents, choose 「**反対仕訳を作成**」 (Create reversal) from 「**…**」, enter a reason and confirm. A cancelling document with debit and credit swapped is created, and the original becomes 「反対仕訳済み」 (Reversed). After fixing the masters, export 「会計連携CSV」 (Accounting CSV) again to write out a new document.
 

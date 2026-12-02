@@ -8,7 +8,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-/** 在庫一覧 (ST02) — 拠点・保管場所から見る在庫。 */
+/** 在庫一覧 (IS14) — 拠点・保管場所から見る在庫。 */
 export default async function StockOverviewPage() {
   const denied = await requireAppRead("stock-overview");
   if (denied) return denied;

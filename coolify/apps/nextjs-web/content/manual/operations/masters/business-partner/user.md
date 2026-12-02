@@ -3,7 +3,7 @@ title: "取引先 — 操作マニュアル"
 description: "お取引のある会社をまとめて登録しておく台帳です。会社を登録したあと「ロール」（顧客・最終需要家・仕入先・外注先）を付けると、その会社が各書類の選択肢に出てくるようになります。"
 screenshots: [master-bp-list-01, master-bp-new-01, master-bp-roles-01, master-bp-new-customer-01, master-bp-new-vendor-01, master-bp-vendor-list-01, master-bp-detail-01, master-bp-vendor-detail-01, master-bp-branches-01, master-bp-branch-new-01, master-bp-deactivate-01]
 ---
-お取引のある会社を **まとめて登録しておく台帳** です。操作コードは `MS01` です。
+お取引のある会社を **まとめて登録しておく台帳** です。操作コードは `MB11` です。
 
 以前は「顧客」「最終需要家」「外注企業」の 3 つのアプリに分かれていましたが、いまはこの **取引先** 1 つにまとまりました。同じ会社を 3 か所に登録し直す必要はありません。
 

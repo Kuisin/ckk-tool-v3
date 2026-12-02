@@ -204,7 +204,7 @@ async function main(): Promise<void> {
   await shot(page, "05-f4-picked");
   check("F4: 行で選ぶと欄に入る", (await customer.inputValue()).length > 0, await customer.inputValue());
 
-  // ── 3. ファイル管理（SY06）────────────────────────────────────────────
+  // ── 3. ファイル管理（ZF11）────────────────────────────────────────────
   let listings = 0;
   page.on("request", (r) => {
     if (r.method() === "GET" && new URL(r.url()).pathname === "/api/admin/files") listings += 1;

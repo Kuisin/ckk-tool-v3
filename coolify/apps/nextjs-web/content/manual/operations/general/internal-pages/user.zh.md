@@ -3,7 +3,7 @@ title: "内部文档 — 操作手册"
 description: "在公司内部撰写并共享操作步骤、通知事项的应用。会保留版本，发布前可以经过审阅和审批。"
 screenshots: [internal-pages-list-01, internal-page-detail-01, internal-page-archived-01, internal-page-archive-01]
 ---
-用于 **面向公司内部撰写并共享** 操作步骤书・注意事项・交接备忘等的应用。操作代码为 `CM03`。
+用于 **面向公司内部撰写并共享** 操作步骤书・注意事项・交接备忘等的应用。操作代码为 `GD11`。
 
 > ⚠️ 本应用目前 **仅在测试环境** 中可用。在正式环境可用之前，画面和步骤可能会有变化。
 
@@ -77,7 +77,7 @@ screenshots: [internal-pages-list-01, internal-page-detail-01, internal-page-arc
 
 也可以对评论「**返信**」（回复）。评论 **只会出现在审阅画面**。阅读已发布文档的人看不到。
 
-自己创建或修改的文档上未解决的评论，也会列在[未处理列表](/manual/zh/operations/general/my-tasks/user)（CM01）的「文档评论」中。
+自己创建或修改的文档上未解决的评论，也会列在[未处理列表](/manual/zh/operations/general/my-tasks/user)（GT11）的「文档评论」中。
 
 ## 发布
 
@@ -87,7 +87,7 @@ screenshots: [internal-pages-list-01, internal-page-detail-01, internal-page-arc
 2. 会出现确认画面。有未解决的评论时会显示件数。也可以直接继续。
 3. 点击「**申請する**」（申请）或「**公開する**」（发布）。
 
-需要审批的文档，状态会变为「**公開承認依頼中**」（待发布审批），获得批准后发布版会被替换。审批人在同一位置会看到「承認」（批准）「差し戻し」（退回）按钮。等待审批的文档也会列在[未处理列表](/manual/zh/operations/general/my-tasks/user)（CM01）的「审批中」中。审批期间无法修改正文。
+需要审批的文档，状态会变为「**公開承認依頼中**」（待发布审批），获得批准后发布版会被替换。审批人在同一位置会看到「承認」（批准）「差し戻し」（退回）按钮。等待审批的文档也会列在[未处理列表](/manual/zh/operations/general/my-tasks/user)（GT11）的「审批中」中。审批期间无法修改正文。
 
 发布后再修改正文，「发布版本」旁会显示「**未公開の変更あり**」（有未发布的更改）。再次发布后，会替换为该版本。
 

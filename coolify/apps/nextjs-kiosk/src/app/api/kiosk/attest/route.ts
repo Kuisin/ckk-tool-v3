@@ -5,7 +5,7 @@
  * POST — { nonce, publicKey (SPKI DER base64), signature (DER base64),
  *          profile? (署名済み端末プロファイル・v0.6.0+) }
  *        署名を検証し、鍵が未束縛なら TOFU で端末行に束縛（fingerprint 保存）。
- *        既存鍵と不一致は KEY_MISMATCH（管理者が SY09 で鍵リセット → 再束縛）。
+ *        既存鍵と不一致は KEY_MISMATCH（管理者が KD11 で鍵リセット → 再束縛）。
  *        成功で kiosk_attest Cookie（HMAC・12h）を発行。
  *
  *        profile が付いていれば、署名対象は `nonce\nprofileJson`。

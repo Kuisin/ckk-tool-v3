@@ -3,7 +3,7 @@ title: "送货单 — 操作手册"
 description: "查看出货单确定时自动生成的送货单，并可以转成 PDF 打印。"
 screenshots: [delivery-note-list-01, delivery-note-detail-noprice-01, delivery-note-detail-01, delivery-note-pdf-01]
 ---
-用来查看随发货产品一起送达的 **送货单**（納品書，出货单确定时自动生成，**生成时即为已发行**）。操作代码是 `SH02`。
+用来查看随发货产品一起送达的 **送货单**（納品書，出货单确定时自动生成，**生成时即为已发行**）。操作代码是 `DN11`。
 
 > ⚠️ 本应用还在准备中。正式启用之前，界面和步骤可能会有变化。
 

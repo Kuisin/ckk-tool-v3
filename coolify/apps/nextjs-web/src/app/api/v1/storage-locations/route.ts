@@ -1,7 +1,7 @@
 /**
  * GET /api/v1/storage-locations — 保管場所の一覧（keyset + 差分同期）。
  *
- * 権限は **`master:READ`**（`inventory` ではない — 画面 MS0E がマスタ側に
+ * 権限は **`master:READ`**（`inventory` ではない — 画面 OL21 がマスタ側に
  * あるため。`lib/app-list.ts` の requiredPermission と揃えている）。
  * 拠点に属するが、マスタなので行スコープは掛けない（どの拠点の棚が在るかは
  * 業務上ひらけた情報）。

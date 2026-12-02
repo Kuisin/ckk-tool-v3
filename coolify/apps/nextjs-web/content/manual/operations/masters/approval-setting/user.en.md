@@ -3,7 +3,7 @@ title: "Approval Settings — User Manual"
 description: "An app for deciding how many approval steps each document goes through, and who can approve each step. You can also register a stand-in who approves for someone who is away, for a set period."
 screenshots: [master-approval-setting-list-01, master-approval-setting-new-01, master-approval-setting-members-01, master-approval-setting-member-add-01, master-approval-setting-delegate-add-01]
 ---
-This app is for deciding **how many approval steps each document goes through** and **who can approve**. The operation code is `MS0B`.
+This app is for deciding **how many approval steps each document goes through** and **who can approve**. The operation code is `CA11`.
 
 You line up the approval steps a document must pass before it can be confirmed, per document type. Each step names a group, and only the people in that group can approve it. **A person who is not in the group cannot approve.**
 
@@ -206,7 +206,7 @@ The member table shows **Name / Username / Term / State / Approval permission**.
 - **Ended** … fixed term, and the end has passed. Can no longer approve.
 - **Disabled** … stopped by hand; cannot approve regardless of the period.
 
-The **Approval permission** column shows one badge per document this group approves. **Green** … they can approve. **Yellow** … they have the permission but only within their own sites. **Red** … they cannot view or edit that document and are turned away when they press Approve. Permissions come from **roles in User management (SY01)**, not from this app.
+The **Approval permission** column shows one badge per document this group approves. **Green** … they can approve. **Yellow** … they have the permission but only within their own sites. **Red** … they cannot view or edit that document and are turned away when they press Approve. Permissions come from **roles in User management (ZU11)**, not from this app.
 
 > 💡 The same column appears for stand-ins on the **Stand-ins** tab. A stand-in approves with **their own** permission, so they also need approval rights for the document.
 
@@ -292,10 +292,10 @@ A. That document has no approval flow yet. Open its card on the **Approval flows
 A. Three things must line up: (1) they can **view or edit** that document (green in the Approval permission column), (2) they are a **member of the group** for that step, and (3) their state is **Permanent** or **Active** (**Disabled**, **Scheduled** and **Ended** cannot approve). Check the step's group on the Approval flows tab, then check all three on that group's Members tab.
 
 **Q. A member's approval permission is red (no permission).**
-A. They do not have permission to view or edit that document. Permissions come from roles, so check that person in **User management (SY01)** — this app cannot change them. Pass on the permission name shown on the card or badge.
+A. They do not have permission to view or edit that document. Permissions come from roles, so check that person in **User management (ZU11)** — this app cannot change them. Pass on the permission name shown on the card or badge.
 
 **Q. It says "N limited" in yellow.**
-A. They have the permission, but only within their own sites. They can approve documents inside that range and not outside it. If they need to approve company-wide, review the scope of their permission in User management (SY01).
+A. They have the permission, but only within their own sites. They can approve documents inside that range and not outside it. If they need to approve company-wide, review the scope of their permission in User management (ZU11).
 
 **Q. A step set to "Everyone" does not move on after one person approves.**
 A. That is how it works. "Everyone" waits until every member as of the approval request has approved. The document screen shows "N remaining" with the names of those who have not approved yet.

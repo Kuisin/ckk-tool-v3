@@ -3,7 +3,7 @@ title: "Device Management — User Manual"
 description: "An app for registering the shared tablets placed in the plant so they can be used."
 screenshots: [kiosk-devices-01, kiosk-devices-create-01, kiosk-devices-link-01, kiosk-devices-detail-01, kiosk-devices-edit-01, kiosk-device-settings-01, kiosk-devices-displays-01, kiosk-display-detail-01]
 ---
-This is an app for registering the **shared tablets** placed in the plant so that they can be used. The operation code is `SY09`.
+This is an app for registering the **shared tablets** placed in the plant so that they can be used. The operation code is `KD11`.
 
 You can also check on this screen which tablets are running right now and who is using them.
 
@@ -28,14 +28,14 @@ You can also check on this screen which tablets are running right now and who is
 ## Before you start
 
 - To open this app you need the **Shared device admin** (共有端末管理) permission. If you cannot open it, please ask your system administrator.
-- Even with the permission, **creating a slot, linking, activating, re-enabling, unlinking, revoking, key reset, and showing or regenerating PINs and setting codes** cannot be done straight away. First request them in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`SY0G`) and have someone else approve. At the very top of the screen, two bands — 「共有端末の秘密」 (Shared device secrets) and 「端末アクセスの付与」 (Device access) — show which operations you can use on this screen right now under an approval.
+- Even with the permission, **creating a slot, linking, activating, re-enabling, unlinking, revoking, key reset, and showing or regenerating PINs and setting codes** cannot be done straight away. First request them in [Privileged Access](/manual/en/operations/system/privileged-access/user) (`ZU21`) and have someone else approve. At the very top of the screen, two bands — 「共有端末の秘密」 (Shared device secrets) and 「端末アクセスの付与」 (Device access) — show which operations you can use on this screen right now under an approval.
 - This app is not yet published in the production environment (it is currently available in the test environment). If it does not appear on the home screen, please ask your system administrator.
 - Preparing the tablet itself (installing the dedicated app, connecting it to the network) cannot be done from this screen. Please see your company's internal procedure document.
 - For employees to log in, a card must first be issued in [QR Card Management](/manual/en/operations/system/kiosk-card/user).
 
 ## How to open it
 
-On the home screen, press **端末管理** (Device Management) under 「システム」 (System). Or type `SY09` into the search box at the top of the screen.
+On the home screen, press **端末管理** (Device Management) under 「システム」 (System). Or type `KD11` into the search box at the top of the screen.
 
 ## Reading the screen
 
@@ -297,7 +297,7 @@ A. Press 「**リンク解除**」 (Unlink) on that device. The name, site, loca
 **Q. The camera cannot read the QR code.**
 A. If 「**カメラを起動できません。カメラ権限と HTTPS 接続を確認してください。**」 (The camera cannot be started. Please check the camera permission and the HTTPS connection.) is shown, allow the browser to use the camera. If that does not work, you can also register by typing the 12-character code by hand.
 
-**Q. I get 「この操作には承認が必要です（…）。特権アクセス（SY0G）から申請してください」 ("This operation needs approval (…). Please request it from Privileged Access (SY0G)").**
+**Q. I get 「この操作には承認が必要です（…）。特権アクセス（ZU21）から申請してください」 ("This operation needs approval (…). Please request it from Privileged Access (ZU21)").**
 A. That operation can only be done during an approved period. Request it with 「**特権アクセスを申請する**」 (Request privileged access) in the band at the top of the screen, and wait for approval. Editing the name and other details, disabling, and placing pins on the floor map can be done without approval.
 
 **Q. I changed the site, and the tablet disappeared from the floor map.**
@@ -320,7 +320,7 @@ Viewing only needs *View*. Where a screen offers adding, changing or deleting, e
 
 ### Operations that need approval
 
-Holding the permission is not enough for the operations below. You **request them in Privileged Access (SY0G) and may act only for the window someone else approves**.
+Holding the permission is not enough for the operations below. You **request them in Privileged Access (ZU21) and may act only for the window someone else approves**.
 
 | Operation | Permission | What it unlocks |
 | --- | --- | --- |

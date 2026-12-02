@@ -1,5 +1,5 @@
 /**
- * 自社法人の社印（電子印影）画像 API（MS0I）。
+ * 自社法人の社印（電子印影）画像 API（OC11）。
  *
  *   GET    /api/master/own-companies/{id}/seal  → 画像（詳細画面のプレビュー）
  *   POST   /api/master/own-companies/{id}/seal  → 差し替え（multipart: file）

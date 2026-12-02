@@ -98,7 +98,7 @@ border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD02>
-label: PD02;
+label: WO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -183,7 +183,7 @@ elseif (外注) than #blue
   [role_prod: 外注先へ出す] <block_apply>
   label: 外注依頼日;
   props: APP_PD02,MV;
-  desc: 工程の「外注日程」に依頼日を入れると、その本数は外注先の預け在庫になる（外注支給の入出庫伝票）。一覧は外注依頼（PU04）で見る。;
+  desc: 工程の「外注日程」に依頼日を入れると、その本数は外注先の預け在庫になる（外注支給の入出庫伝票）。一覧は外注依頼（PS11）で見る。;
   [role_supplier: 加工して戻す] <block_neutral>
   label: 外注加工;
   desc: センタレス・コーティングなどを外注先が行う。;

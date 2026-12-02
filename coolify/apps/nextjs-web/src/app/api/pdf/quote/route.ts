@@ -97,7 +97,7 @@ export async function GET(request: Request): Promise<Response> {
     tax: yen(b.taxAmount),
   }));
 
-  // 発行元（自社法人 MS0I）= 見積書が持つ法人。見積書は拠点を持たないので、
+  // 発行元（自社法人 OC11）= 見積書が持つ法人。見積書は拠点を持たないので、
   // 法人は作成時の「発行会社」で決まり、以後は変わらない（own_company_id）。
   const { issuer, company } = await issuerForQuote(key, lang);
   // 見出しのロゴもその法人のもの（他の法人の書類に CKK のマークを刷らない）。

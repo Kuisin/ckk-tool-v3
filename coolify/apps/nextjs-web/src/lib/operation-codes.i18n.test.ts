@@ -2,10 +2,9 @@
  * operation-codes.i18n.test.ts — 操作コードの表示名が全件、全言語で解決するか。
  *
  * `OPERATION_CODES[].label` は ja の完成形（「見積書 新規」）で、対訳は
- * **`app-list.ts` の 1 箇所だけ**にある。ja の名前で引き当てる作りなので、
- * アプリ名を片方だけ直すと（例: app-list の label は変えたが操作コード側は
- * 据え置き）引き当てが外れ、en/zh で日本語のまま出る — 型では捕まらない。
- * それをここで落とす。
+ * **`app-list.ts` の 1 箇所だけ**にある。アプリの key で引き当てる作りなので、
+ * 対訳の無いアプリや、アプリでない画面の訳し忘れは en/zh で日本語のまま出る
+ * — 型では捕まらない。それをここで落とす。
  *
  * app-list.test.ts と同じ理由で、このファイルは未翻訳の走査
  * （tools/i18n/i18n-scan.mjs）から除外してある。除外して良い根拠がこのテスト。
@@ -53,7 +52,11 @@ describe("操作コードの表示名", () => {
       if (!entry) throw new Error(`操作コードが見つかりません: ${code}`);
       return entry;
     };
-    expect(operationCodeLabel(byCode("SA03"), "en")).toBe("Quote");
-    expect(operationCodeLabel(byCode("SA13"), "en")).toBe("Quote – new");
+    expect(operationCodeLabel(byCode("SQ11"), "en")).toBe("Quotes");
+    expect(operationCodeLabel(byCode("SQ12"), "en")).toBe("Quotes – new");
+    // 親の新規画面として開くアプリは、自分の名前のまま（接尾辞を付けない）
+    expect(operationCodeLabel(byCode("IM12"), "en")).toBe(
+      "Manual stock movement",
+    );
   });
 });

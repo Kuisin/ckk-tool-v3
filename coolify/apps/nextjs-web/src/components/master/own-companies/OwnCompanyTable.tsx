@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * OwnCompanyTable.tsx — 自社法人 一覧 (MS0I, design.md §8.1 / §14).
+ * OwnCompanyTable.tsx — 自社法人 一覧 (OC11, design.md §8.1 / §14).
  *
  * 列: コード / 名称 / 登録番号 / 拠点数 / 状態 / 更新日。法人は数社しか
  * 無いので一括操作は持たない（行の操作だけ）。
@@ -40,7 +40,7 @@ import {
   ToggleOwnCompanyActiveModal,
 } from "./OwnCompanyModals";
 
-const BASE_PATH = "/master/own-companies";
+const BASE_PATH = "/org/own-companies";
 
 export interface OwnCompanyRow {
   id: number;

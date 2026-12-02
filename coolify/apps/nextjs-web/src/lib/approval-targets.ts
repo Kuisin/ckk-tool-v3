@@ -46,7 +46,7 @@ export const APPROVAL_TARGET_TYPES = [
 export type ApprovalTargetType = (typeof APPROVAL_TARGET_TYPES)[number];
 
 /**
- * 承認設定（MS0B）で段を組む書類種別。
+ * 承認設定（CA11）で段を組む書類種別。
  *
  * **フォームは含めない** — フォームは利用者がいくつでも作るもので、稟議・日報・
  * 点検簿が 1 本の承認を共有する理由が無い。段は `form_approval_steps` に
@@ -70,7 +70,7 @@ export const FLOW_SETTINGS_TARGET_TYPES: readonly ApprovalTargetType[] =
  * 書類だけが判定を持っている。書類を足すときは、ここに 1 行 + 承認依頼の
  * 入口で `startApprovalFlow({ customValues })` を渡す。
  *
- * 価格表（price_list_entries）は通常のフローを持たない（MS0B の一覧に出ない）—
+ * 価格表（price_list_entries）は通常のフローを持たない（CA11 の一覧に出ない）—
  * 承認を通るのは独自値があるときだけ。
  */
 export const CUSTOM_VALUE_TARGETS: Partial<
@@ -88,7 +88,7 @@ export function hasCustomValueLayer(targetType: string): boolean {
   return isApprovalTargetType(targetType) && targetType in CUSTOM_VALUE_TARGETS;
 }
 
-/** MS0B で設定する書類種別（通常のフロー or 独自値の追加承認のどちらかを持つ）。 */
+/** CA11 で設定する書類種別（通常のフロー or 独自値の追加承認のどちらかを持つ）。 */
 export const SETTINGS_TARGET_TYPES: readonly ApprovalTargetType[] =
   APPROVAL_TARGET_TYPES.filter(
     (t) => FLOW_SETTINGS_TARGET_TYPES.includes(t) || t in CUSTOM_VALUE_TARGETS,
@@ -123,14 +123,14 @@ export interface ApprovalTargetMeta {
    * 承認 / 差し戻しを押すのに必要な権限コード。要求されるのは
    * **その書類の閲覧（READ）または編集（UPDATE）**
    * （lib/authz.ts `checkApprovalDocAccess(code)` — 各書類の approve* Server
-   * Action）。承認そのものの可否は権限アクションではなく、承認設定（MS0B）の
+   * Action）。承認そのものの可否は権限アクションではなく、承認設定（CA11）の
    * 承認グループ所属だけが決める（旧 `code:APPROVE` 要件は廃止）。
    *
    * これは**追加ゲート**で、実際に押せるかは
    *   ① この権限（code:READ / code:UPDATE。code:ADMIN と system:ADMIN も内包）
    *   ② 承認グループの所属（本人 or 代理 — actOnCurrentStep）
    *   ③ 書類のスコープ（拠点 — *InScope。ALL 以外の grant は書類ごとに変わる）
-   * の **すべて**を満たしたときだけ。承認設定 (MS0B) はこのコードを画面に出し、
+   * の **すべて**を満たしたときだけ。承認設定 (CA11) はこのコードを画面に出し、
    * 各段のメンバーが ① を持っているかを突き合わせる。
    */
   approvePermission: string;
@@ -205,7 +205,7 @@ export const APPROVAL_TARGET: Record<ApprovalTargetType, ApprovalTargetMeta> = {
   design_requests: {
     label: label("common.designRequest2", "ja"),
     color: "orange",
-    href: (id) => `/sales/design-requests/${id}`,
+    href: (id) => `/production/design-requests/${id}`,
     appKey: "design-requests",
     approvePermission: "design_request",
   },

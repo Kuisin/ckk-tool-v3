@@ -254,7 +254,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   callbacks: {
     ...authConfig.callbacks,
-    // JWT は自己完結なので、利用停止（SY01 / user-suspension-cron）が
+    // JWT は自己完結なので、利用停止（ZU11 / user-suspension-cron）が
     // セッションに届かない。1 分に 1 回だけ users.is_active を見直し、
     // 停止されていれば token を捨てる（= 次のリクエストから未ログイン扱い）。
     // proxy 側（auth.config.ts）は Prisma を持てないので、この見直しは

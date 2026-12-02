@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ManualInvoiceForm — 手動請求 (BL11, design.md §8.3).
+ * ManualInvoiceForm — 手動請求 (BI12, design.md §8.3).
  *
  * 顧客を選ぶ → その顧客の未請求出荷（締日窓に依らず全件）を一覧 → 選んで
  * 「請求書を作成」。締日を待たない臨時請求（§9） — billing_closings に

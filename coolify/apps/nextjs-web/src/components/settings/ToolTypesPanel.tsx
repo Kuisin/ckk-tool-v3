@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ToolTypesPanel — SY02 工具種管理の一覧（マスタペイン, 閲覧モード）.
+ * ToolTypesPanel — CP11 工具種管理の一覧（マスタペイン, 閲覧モード）.
  *
  * MasterListNav の共通リスト。行を選ぶと右ペイン（デスクトップ）または詳細
  * ページ（モバイル）で種ごとの適用基準（計算基準 + 見積単価）を編集する。
@@ -24,7 +24,7 @@ import {
   type ToolTypeDef,
 } from "@/lib/trial-pricing-criteria";
 
-const BASE = "/settings/trial-pricing-engine/tool-types";
+const BASE = "/config/trial-pricing-engine/tool-types";
 
 export function ToolTypesPanel({
   toolTypes,

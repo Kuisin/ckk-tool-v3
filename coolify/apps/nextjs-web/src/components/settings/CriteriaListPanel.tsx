@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * CriteriaListPanel — SY02 計算基準の一覧（マスタペイン, 閲覧モード）.
+ * CriteriaListPanel — CP11 計算基準の一覧（マスタペイン, 閲覧モード）.
  *
  * MasterListNav の共通リスト。「計算基準（加算・中間）」と「見積単価（final・
  * 工具種別）」をセクションで分けて表示する。有効/無効の切替と削除は詳細ペイン
@@ -35,7 +35,7 @@ import {
   type ToolTypeDef,
 } from "@/lib/trial-pricing-criteria";
 
-const BASE = "/settings/trial-pricing-engine/criteria";
+const BASE = "/config/trial-pricing-engine/criteria";
 
 function roleMeta(
   tr: ReturnType<typeof useTranslations>,

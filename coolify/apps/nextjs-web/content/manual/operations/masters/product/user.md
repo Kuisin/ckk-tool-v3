@@ -3,7 +3,7 @@ title: "製品 — 操作マニュアル"
 description: "自社でつくる製品を登録しておく台帳です。ここに登録した製品が、価格試算や見積書の「製品」の選択肢になります。"
 screenshots: [master-product-list-01, master-product-new-01, master-product-detail-01, master-product-routes-01, master-product-route-new-01]
 ---
-自社でつくる製品を登録しておく台帳です。操作コードは `MS04` です。
+自社でつくる製品を登録しておく台帳です。操作コードは `MP11` です。
 
 **製品が登録されていないと、[価格試算](/manual/ja/operations/sales/trial-estimate/user)も[価格表](/manual/ja/operations/sales/price-list/user)も[見積書](/manual/ja/operations/sales/quote/user)もつくれません。** 新しい製品の話が来たら、まずこの画面で登録します。
 
@@ -119,7 +119,7 @@ flowchart TD
 
 ## 設計図を見る
 
-「関連」タブに、その製品の設計図が出ます。**ここは見るだけ**で、登録・編集・削除は[設計図](/manual/ja/operations/production/design-file/user)（PD06）で行います。書き込む場所を 1 つにしておかないと、版の番号の付け方が画面ごとにずれてしまうためです。右上の「**設計図で管理**」からその画面へ移れます。
+「関連」タブに、その製品の設計図が出ます。**ここは見るだけ**で、登録・編集・削除は[設計図](/manual/ja/operations/production/design-file/user)（WD21）で行います。書き込む場所を 1 つにしておかないと、版の番号の付け方が画面ごとにずれてしまうためです。右上の「**設計図で管理**」からその画面へ移れます。
 
 **版は「製品 × 受注元」ごとに数えます。** 同じ製品でもお客様ごとに図面が別々に育つので、A 社の v3 と B 社の v1 が同じ製品に並びます。受注元を持たない系列は **汎用** で、専用の図面が無いお客様の指示書から使われます。系列ごとに見出しが付き、いちばん上に最新のサムネイル（押すと拡大。3D はその場で回せます）が出ます。
 

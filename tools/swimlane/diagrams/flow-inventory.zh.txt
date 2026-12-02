@@ -86,42 +86,42 @@ icon: #circle-x;
 /prop/
 
 <APP_ST01>
-label: ST01;
+label: IS11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST02>
-label: ST02;
+label: IS14;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST03>
-label: ST03;
+label: IS21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST05>
-label: ST05;
+label: IC11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST06>
-label: ST06;
+label: IM12;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST09>
-label: ST09;
+label: IM21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -146,7 +146,7 @@ text-color: #065f46;
 if (事由) is (材料到货) than #blue
   [role_system: 材料入库] <block_system>
   label: 材料到货;
-  desc: 在材料到货（PU03）或材料采购单上登记到货后，到货据点的材料库存增加。;
+  desc: 在材料到货（PO21）或材料采购单上登记到货后，到货据点的材料库存增加。;
 elseif (分配) than #blue
   [role_system: 预留库存] <block_system>
   label: 预留;
@@ -189,7 +189,7 @@ desc: 库存每变动一次就留下一张带事由和来源单据的出入库�
 [role_prod: 确认库存] <block_neutral>
 label: 库存确认;
 props: APP_ST02;
-desc: 按场所看用库存一览；品目、在制品和预留看库存管理（ST01）；变动记录看出入库单（ST04）。;
+desc: 按场所看用库存一览；品目、在制品和预留看库存管理（IS11）；变动记录看出入库单（IM11）。;
 [role_prod: 查看是否够用] <block_neutral>
 label: 所要量;
 props: APP_ST03;

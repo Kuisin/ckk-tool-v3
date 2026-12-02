@@ -1,14 +1,14 @@
 "use server";
 
 /**
- * Server Actions — 料金マスタ (MS0G).
+ * Server Actions — 料金マスタ (MC11).
  *
  * 送料・梱包費など、製品の代金以外に請求する項目。金額の決まり方は 2 通りで、
  * その判断は lib/charge-core.ts が唯一の定義元（画面の入力欄の活性とサーバーの
  * 保存が同じ関数を見る）。
  *
  * 詳細ページを持たない小マスタなので、編集は一覧のモーダルで完結する
- * （不良種類 MS0A と同じ作り）。
+ * （不良種類 MQ21 と同じ作り）。
  */
 
 import { revalidatePath } from "next/cache";

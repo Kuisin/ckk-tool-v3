@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * accounting-settings.ts — 会計連携設定の読み書き（SY0J）。
+ * accounting-settings.ts — 会計連携設定の読み書き（XC11）。
  *
  * 汎用の設定表（`app.system_settings`）へ `accounting.*` として置くので、
  * 項目を足しても DB の変更は要らない（lib/app-config.ts の規約）。

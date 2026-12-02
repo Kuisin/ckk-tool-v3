@@ -3,7 +3,7 @@ title: "Kiosk 设置 — 操作手册"
 description: "决定工厂里的共享平板上摆放哪些应用的应用。"
 screenshots: [kiosk-settings-01, kiosk-settings-apps-01, kiosk-settings-policy-01]
 ---
-这是用来决定工厂里的 **共享平板** 上摆放哪些应用的应用。操作代码是 `SY0A`。
+这是用来决定工厂里的 **共享平板** 上摆放哪些应用的应用。操作代码是 `KD14`。
 
 平板登录的相关规定（例如多少小时后自动登出）也可以在这里查看。
 
@@ -27,7 +27,7 @@ screenshots: [kiosk-settings-01, kiosk-settings-apps-01, kiosk-settings-policy-0
 
 ## 打开方式
 
-点击主界面「システム」（系统）中的 **共有端末設定**（共用终端设置）。或者在画面上方的搜索框中输入 `SY0A`。
+点击主界面「システム」（系统）中的 **共有端末設定**（共用终端设置）。或者在画面上方的搜索框中输入 `KD14`。
 
 ## 画面的看法
 

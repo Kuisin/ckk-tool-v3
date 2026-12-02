@@ -17,7 +17,7 @@ export function generateMetadata() {
 }
 
 /**
- * 指示書ストリップ印刷（PD02, /production/work-orders/print?ids=1,2,3）。
+ * 指示書ストリップ印刷（WO11, /production/work-orders/print?ids=1,2,3）。
  *
  * (print) ルートグループ配下 — ダッシュボードシェル無しで帯だけを描く。
  * 1 枚 = 指示書 1 件の「最小限の要約 + QR」。A4 普通紙に 180×40mm を 6 本、

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * check-audit-table-labels.mjs — CI ガード: `recordAudit({ tableName: "..." })`
- * が書く**表名の文字列リテラル**すべてに `audit.table.<name>`（SY07 操作履歴の
+ * が書く**表名の文字列リテラル**すべてに `audit.table.<name>`（ZL11 操作履歴の
  * 「対象」列のラベル）が実在することを検査する。
  *
  * 背景: `lib/audit-record-key-core.ts` の登録簿と同じ形の穴 — 新しい監査
  * テーブルを足したのに `messages/ja.json` の `audit.table` へラベルを足し
- * 忘れると、SY07 の一覧・詳細に生のテーブル名（`kiosk_unlock_pins` 等）が
+ * 忘れると、ZL11 の一覧・詳細に生のテーブル名（`kiosk_unlock_pins` 等）が
  * そのまま出る。`check-dynamic-i18n-keys.mjs` と同種の穴だが、あちらは
  * 「鍵の名前空間が実在するか」しか見ないので、この 1 テーブル分の網羅性
  * までは拾えない。
@@ -53,7 +53,7 @@ const DYNAMIC_TABLE_NAME_SITES = [
   },
   {
     file: "src/app/(dashboard)/master/material-numbering/actions.ts",
-    // table 引数 / AUDIT_TABLE[kind] マップ（採番構成 MS07 の部品マスタ 7 表）。
+    // table 引数 / AUDIT_TABLE[kind] マップ（採番構成 MM31 の部品マスタ 7 表）。
     pattern: /tableName:\s*(?:table|AUDIT_TABLE\[kind\])\s*[,}]/,
   },
 ];
@@ -111,7 +111,7 @@ if (missing.length > 0) {
     );
   }
   console.error(
-    "\nmessages/{ja,en,zh}.json の audit.table に 1 行足してください（SY07 操作履歴の「対象」列のラベル）。",
+    "\nmessages/{ja,en,zh}.json の audit.table に 1 行足してください（ZL11 操作履歴の「対象」列のラベル）。",
   );
   process.exit(1);
 }

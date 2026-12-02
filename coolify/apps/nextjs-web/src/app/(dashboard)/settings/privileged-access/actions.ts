@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 特権アクセス（SY0G）。
+ * Server Actions — 特権アクセス（ZU21）。
  *
  * 方式 A（時限昇格）の申請と決裁。方式 B（ユーザー変更依頼）の決裁は
  * lib/user-change-requests.ts が持ち、ここからは再輸出するだけ
@@ -47,7 +47,7 @@ const BASE_PATH = "/settings/privileged-access";
 
 /**
  * 通知の件名にする「何の申請か」。方式 A は権限コードの表示名 1 行で足りる
- * （どの操作を求めたかは SY0G を開けば読める。通知に全部並べると端末側で切れる）。
+ * （どの操作を求めたかは ZU21 を開けば読める。通知に全部並べると端末側で切れる）。
  */
 async function codeSubject(code: string): Promise<string> {
   const locale = await getLocale();

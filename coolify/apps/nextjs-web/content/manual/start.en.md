@@ -26,7 +26,7 @@ These three connect in order: **Price Estimate → Price List → Quote** (see "
 ## 2. Reading the screen
 
 - Click the **logo (top left)** → the app launcher opens.
-- **Search box (top right, desktop only)** — type an app name or an "operation code" (e.g. `SA01`) and press Enter to jump straight to that screen. It is not shown on narrow screens such as phones; the same search sits inside the app launcher above.
+- **Search box (top right, desktop only)** — type an app name or an "operation code" (e.g. `SP11`) and press Enter to jump straight to that screen. It is not shown on narrow screens such as phones; the same search sits inside the app launcher above.
 - **Bell (top right)** — notifications. **Avatar** — Profile, Notification Settings, Home Screen Settings, Display Settings, My permissions, Sign out.
 - **Home** — available apps grouped by category (choose "Custom (by group)" in Home Screen Settings to arrange them by the groups you create instead). Apps you lack permission for are hidden, and the set of published apps also differs per environment (production / development).
 
@@ -38,8 +38,8 @@ These three connect in order: **Price Estimate → Price List → Quote** (see "
 
 Every screen has a 4-character code. Remembering them lets you jump from the search box (desktop) or from the search inside the app launcher.
 
-- `SA01` Price Estimate / `SA02` Price List / `SA03` Quote
-- `MS01` Business Partners / `MS0B` Approval Settings
+- `SP11` Price Estimate / `SP21` Price List / `SQ11` Quote
+- `MB11` Business Partners / `CA11` Approval Settings
 
 ## 4. The sales flow (start here)
 
@@ -49,9 +49,9 @@ Who does what at each step, and which app they use, is described in
 To follow the whole journey from order to invoice end to end, read
 [The standard flow](/manual/en/process/default-flow).
 
-- Work out a unit price … [Price Estimate](/manual/en/operations/sales/trial-estimate/user) (`SA01`)
-- Set the price for a customer … [Price List](/manual/en/operations/sales/price-list/user) (`SA02`)
-- Issue a quote … [Quote](/manual/en/operations/sales/quote/user) (`SA03`)
+- Work out a unit price … [Price Estimate](/manual/en/operations/sales/trial-estimate/user) (`SP11`)
+- Set the price for a customer … [Price List](/manual/en/operations/sales/price-list/user) (`SP21`)
+- Issue a quote … [Quote](/manual/en/operations/sales/quote/user) (`SQ11`)
 
 For detailed steps and what each input field means, open **Operations** in the sidebar.
 

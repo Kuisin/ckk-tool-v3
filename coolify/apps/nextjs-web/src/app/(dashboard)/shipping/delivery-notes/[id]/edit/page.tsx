@@ -8,7 +8,7 @@ import { fetchDeliveryNote } from "../../data";
 export const dynamic = "force-dynamic";
 
 /**
- * 納品書 編集 (SH22 → edit)。
+ * 納品書 編集 (DN13 → edit)。
  *
  * 編集できるのは下書きのみ — それ以外は詳細へリダイレクト
  * （サーバーアクション側でも同じガードを行う）。出荷書・納品先は変更不可。

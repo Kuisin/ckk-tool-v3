@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ApprovalGroupForm.tsx — 承認グループ 新規作成 / 編集フォーム (MS1B / MS2B).
+ * ApprovalGroupForm.tsx — 承認グループ 新規作成 / 編集フォーム (CA12 / CA13).
  *
  * グループは承認者の集合。どの書類の何段目で使うかは承認フローが決める。
  * メンバーは詳細画面の「メンバー」タブで管理する（design.md §13.5）。
@@ -17,7 +17,7 @@ import { z } from "zod";
 import {
   createApprovalGroup,
   updateApprovalGroup,
-} from "@/app/(dashboard)/master/approval-settings/actions";
+} from "@/app/(dashboard)/config/approval-settings/actions";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import { HelpLabel } from "@/components/ui/HelpLabel";
 import {
@@ -30,7 +30,7 @@ import { fieldHelp, fieldHelpTip } from "@/lib/field-help";
 import { zodResolver } from "@/lib/form";
 import type { Tr } from "@/lib/i18n";
 
-const BASE_PATH = "/master/approval-settings";
+const BASE_PATH = "/config/approval-settings";
 
 function buildGroupSchema(tr: Tr) {
   return z.object({

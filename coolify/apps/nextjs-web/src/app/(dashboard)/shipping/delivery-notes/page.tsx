@@ -4,7 +4,7 @@ import { fetchDeliveryNotes } from "./data";
 
 export const dynamic = "force-dynamic";
 
-/** 納品書 一覧 (SH02). */
+/** 納品書 一覧 (DN11). */
 export default async function ShippingDeliveryNotesPage() {
   const denied = await requireAppRead("delivery-notes");
   if (denied) return denied;

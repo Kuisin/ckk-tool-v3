@@ -334,7 +334,7 @@ export function QuoteDetail({
               disabledReason: tr("sales.quotes.youCannotRaiseThisFromA"),
               onClick: () =>
                 router.push(
-                  `/sales/design-requests/new?quote=${encodeURIComponent(quote.quoteNumber)}`,
+                  `/production/design-requests/new?quote=${encodeURIComponent(quote.quoteNumber)}`,
                 ),
             },
             {
@@ -601,7 +601,7 @@ export function QuoteDetail({
                     ? tr("sales.quotes.youCannotRaiseThisFromA")
                     : undefined
                 }
-                createHref={`/sales/design-requests/new?quote=${encodeURIComponent(quote.quoteNumber)}`}
+                createHref={`/production/design-requests/new?quote=${encodeURIComponent(quote.quoteNumber)}`}
                 links={designRequests}
               />
             </div>

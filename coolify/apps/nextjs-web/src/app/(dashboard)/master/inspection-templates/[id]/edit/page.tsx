@@ -14,7 +14,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-/** 検査表テンプレート 編集 (MS29 edit) — コードはロック、属性のみ編集可. */
+/** 検査表テンプレート 編集 (MQ13 edit) — コードはロック、属性のみ編集可. */
 export default async function MasterInspectionTemplatesEditPage({
   params,
 }: {

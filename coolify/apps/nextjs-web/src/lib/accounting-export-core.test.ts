@@ -715,7 +715,7 @@ describe("注文種別ごとの売上高科目（再研磨を製品と別の売�
   });
 });
 
-describe("accountingPreviewInvoice（SY0J のプレビュー）", () => {
+describe("accountingPreviewInvoice（XC11 のプレビュー）", () => {
   it("種別ごとの売上科目が無ければ、売上は税率ごとに 1 行ずつ（従来どおり）", () => {
     const rows = buildJournalRows(
       accountingPreviewInvoice("顧客", settings),

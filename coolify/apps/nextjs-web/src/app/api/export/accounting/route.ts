@@ -11,7 +11,7 @@
  * いたため、`force=1` が「同じ請求書番号のまま中身が変わった CSV」を作れてしまう
  * 穴だった）。ミスの訂正は請求書詳細の「反対仕訳を作成」から行う。
  *
- * 列の並び・文字コード・既定の科目コードは SY0J 会計連携（/settings/accounting）
+ * 列の並び・文字コード・既定の科目コードは XC11 会計連携（/integration/accounting）
  * が持つ。旧 /api/export/yayoi は next.config.ts のリダイレクトでここへ来る。
  */
 
