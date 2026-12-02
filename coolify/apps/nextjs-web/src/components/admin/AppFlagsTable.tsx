@@ -214,7 +214,7 @@ export function AppFlagsTable({
    * モバイルはタッチなので大きめ（md）にする。
    */
   const envControl = (r: AppFlagRow, env: AppEnv) => {
-    const size = isMobile ? "md" : "sm";
+    const size = isMobile ? "lg" : "sm";
     // 開発中機能（dev-features.json）で固定されている環境は切り替えても
     // 表示が変わらない。押せるスイッチを置くと「有効にしたのに出ない」になる。
     if (r.lockedByFeature[env]) {
@@ -245,22 +245,25 @@ export function AppFlagsTable({
       );
     }
     const on = enabledValue(r, env);
+    // 状態の文字を Switch の label にする — 文字を押しても切り替わるので、
+    // タッチで当たる範囲が広がる（design.md §20.1）。
     return (
-      <Group gap={8} onClick={(e) => e.stopPropagation()} wrap="nowrap">
-        <Switch
-          aria-label={tr("admin.appFlagsTable.enableLabelInEnv", {
-            label: r.label,
-            env: env,
-          })}
-          checked={on}
-          color={env === "main" ? "blue" : "teal"}
-          onChange={(e) => requestToggle(r, env, e.currentTarget.checked)}
-          size={size}
-        />
-        <Text c={on ? undefined : "dimmed"} size="xs">
-          {statusText(env, on)}
-        </Text>
-      </Group>
+      <Switch
+        aria-label={tr("admin.appFlagsTable.enableLabelInEnv", {
+          label: r.label,
+          env: env,
+        })}
+        checked={on}
+        color={env === "main" ? "blue" : "teal"}
+        label={
+          <Text c={on ? undefined : "dimmed"} size={isMobile ? "sm" : "xs"}>
+            {statusText(env, on)}
+          </Text>
+        }
+        onChange={(e) => requestToggle(r, env, e.currentTarget.checked)}
+        onClick={(e) => e.stopPropagation()}
+        size={size}
+      />
     );
   };
 
