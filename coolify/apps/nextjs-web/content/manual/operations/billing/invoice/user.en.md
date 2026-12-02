@@ -54,7 +54,7 @@ When you open the app, you see a list of the invoices made so far.
 
 At the top you see the invoice number, customer, billing period, subtotal, consumption tax, total with tax, payment due date, and issue date.
 
-- **発行元** (issuer) … your own company that issues this invoice ([own company](/manual/en/operations/masters/own-company/user)). There is no separate field for it on the screen. Only people who handle documents of two or more companies see it, as a company-code badge (for example `TSP`) next to the invoice number in the heading ([Issuing company badge](/manual/en/operations/masters/own-company/user#company-badge)). It is decided from the site of the underlying shipments when the invoice is created, and does not change afterwards. Even for the same customer and period, shipments of different companies become **separate invoices per company**.
+- **発行元** (issuer) … your own company that issues this invoice ([own company](/manual/en/operations/organization/own-company/user)). There is no separate field for it on the screen. Only people who handle documents of two or more companies see it, as a company-code badge (for example `TSP`) next to the invoice number in the heading ([Issuing company badge](/manual/en/operations/organization/own-company/user#company-badge)). It is decided from the site of the underlying shipments when the invoice is created, and does not change afterwards. Even for the same customer and period, shipments of different companies become **separate invoices per company**.
 - **支払期限 (Payment due date)** … Filled in for you. If a **payment day** (paid on day N of the month) is registered for the customer, it is the first payment day on or after the cut-off date plus the payment-terms days (at least 1 day). Without a payment day, it is the cut-off date plus the payment-terms days (30 days if nothing was agreed).
 - **会計連携日時 (Accounting export date)** … The date and time the file for the accounting software was made. If it has not been made yet, it shows 「**未エクスポート**」 (Not exported).
 
@@ -95,7 +95,7 @@ flowchart TD
 
 Today's date is recorded as the **発行日 (issue date)**.
 
-> 💡 Only an invoice with **extra charges** (costs added from the [charge item master](/manual/en/operations/masters/charge-item/user) `MC11`) needs approval before it is issued. Pressing 「発行」 (Issue) sends an approval request, and the approval status appears at the very top of the screen. Once it is approved, press 「発行」 (Issue) again. Changing the extra charges after approval resets the approval. If no steps are set up in [approval settings](/manual/en/operations/masters/approval-setting/user), or "use approval" is turned off for invoices, it is issued straight away without approval.
+> 💡 Only an invoice with **extra charges** (costs added from the [charge item master](/manual/en/operations/masters/charge-item/user) `MC11`) needs approval before it is issued. Pressing 「発行」 (Issue) sends an approval request, and the approval status appears at the very top of the screen. Once it is approved, press 「発行」 (Issue) again. Changing the extra charges after approval resets the approval. If no steps are set up in [approval settings](/manual/en/operations/configuration/approval-setting/user), or "use approval" is turned off for invoices, it is issued straight away without approval.
 
 ### 2. When you have sent it to the customer
 
@@ -135,7 +135,7 @@ After issuing, press 「**PDF**」 at the top right of the screen and the invoic
 
 ![PDF tab of an invoice](../../../assets/screenshots/invoice-pdf-01.png)
 
-The issuer block at the top right of the PDF prints the name, address, phone number and invoice registration number of the invoice's **issuer** company. The company seal printed is also the one registered for that company. To correct these details or register a seal, use [Own companies](/manual/en/operations/masters/own-company/user) (`OC11`).
+The issuer block at the top right of the PDF prints the name, address, phone number and invoice registration number of the invoice's **issuer** company. The company seal printed is also the one registered for that company. To correct these details or register a seal, use [Own companies](/manual/en/operations/organization/own-company/user) (`OC11`).
 
 ## Making the file for the accounting software
 

@@ -2,7 +2,7 @@
 title: "注文書のメール取込 — 管理マニュアル"
 description: "order-intake@ckk-tool.co.jp に届いた注文書を自動で取り込む仕組み（intake-gateway）の運用。受信箱の作り方、確認の仕方、詰まったときの見かた。"
 ---
-お客様が **order-intake@ckk-tool.co.jp** へ送った注文書を、人手を介さずに注文請書へ取り込む仕組みの運用ページです。利用者向けの操作は「[注文書取込（XO11）](/manual/ja/operations/system/order-intake/user)」を参照してください。
+お客様が **order-intake@ckk-tool.co.jp** へ送った注文書を、人手を介さずに注文請書へ取り込む仕組みの運用ページです。利用者向けの操作は「[注文書取込（XO11）](/manual/ja/operations/integrations/order-intake/user)」を参照してください。
 
 > **メール取込は本番（main）に届きます。** ゲートウェイは環境ごとではなく **`common` に 1 つだけ**置いてあり、`order-intake@ckk-tool.co.jp` を巡回して**本番の**取込フォルダへ入れます。メールアドレスは環境で分けられない（ドメインもアドレスも 1 つしかない）ため、2 つ置くと同じ受信箱を取り合ってしまうからです。
 >

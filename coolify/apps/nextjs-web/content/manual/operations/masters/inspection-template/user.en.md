@@ -31,7 +31,7 @@ When you attach a template to an **inspection step** of a [指示書 (work order
 
 - You need the **master permission** to use this app.
 - If you want to link the template to an inspection step, the inspection step must first be registered in the [process step master (工程マスタ)](/manual/en/operations/masters/process-step/user).
-- If you want only certain people to accept the inspection results, it is easier to make an approval group first in [approval settings (承認設定)](/manual/en/operations/masters/approval-setting/user) (you can also choose people directly).
+- If you want only certain people to accept the inspection results, it is easier to make an approval group first in [approval settings (承認設定)](/manual/en/operations/configuration/approval-setting/user) (you can also choose people directly).
 
 ## How to read the screen
 
@@ -89,7 +89,7 @@ When you choose 「割合(%)」 (percentage) or 「本数」 (fixed count), a bo
 
 Decide who can accept the inspection results recorded on the floor.
 
-- Choose 「**グループ**」 (group) to pick an approval group from [approval settings (承認設定)](/manual/en/operations/masters/approval-setting/user).
+- Choose 「**グループ**」 (group) to pick an approval group from [approval settings (承認設定)](/manual/en/operations/configuration/approval-setting/user).
 - Choose 「**カスタム**」 (custom) to search people by name and add approvers for this sheet only (any number of people).
 - If you choose nothing, it is 「**未設定（誰でも検収可）**」 (not set — anyone can accept).
 

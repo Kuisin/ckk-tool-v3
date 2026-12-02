@@ -31,11 +31,11 @@ flowchart TD
 ## What works today
 
 - ✅ The read API (`/api/v1`) and outbound webhooks.
-- ❌ There is no door yet for n8n to **write** business data (we will open one after the business rules are factored so the API can share them). Order-form PDFs can be pushed from n8n through a separate door ([Order intake](/manual/en/operations/system/order-intake/user)).
+- ❌ There is no door yet for n8n to **write** business data (we will open one after the business rules are factored so the API can share them). Order-form PDFs can be pushed from n8n through a separate door ([Order intake](/manual/en/operations/integrations/order-intake/user)).
 - ⚠️ This feature is currently available **only in the verification environment (dev)**.
 
 ## Getting started
 
-1. In [API Clients](/manual/en/operations/system/external-api/user) (`XA11`), create a client for n8n, give it roles, and issue a token.
+1. In [API Clients](/manual/en/operations/integrations/external-api/user) (`XA11`), create a client for n8n, give it roles, and issue a token.
 2. In the "Outbound webhooks" section of the same screen, register n8n's webhook URL.
 3. Build the receiving side by following [Working with n8n](/manual/en/integration/n8n).

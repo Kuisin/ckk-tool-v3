@@ -27,7 +27,7 @@ screenshots: [internal-pages-list-01, internal-page-detail-01, internal-page-arc
 
 - 创建文档需要创建权限（没有权限时不会出现「文書を作る」（创建文档）按钮）。
 - 列表中只显示自己可以阅读的文档。列表中显示「タイトル」（标题）、「状態」（状态：草稿 / 待发布审批 / 已发布 / 已归档）、「公開版」（发布版本）、「未解決」（未解决，即尚未解决的评论数）、「更新日」（更新日）。
-- 发布要使用审批时，请先在[审批设置](/manual/zh/operations/masters/approval-setting/user)中决定好各级。
+- 发布要使用审批时，请先在[审批设置](/manual/zh/operations/configuration/approval-setting/user)中决定好各级。
 
 ![内部文档列表](../../../assets/screenshots/internal-pages-list-01.png)
 

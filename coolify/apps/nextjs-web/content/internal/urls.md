@@ -72,11 +72,13 @@ description: "業務アプリ・共有端末・管理ツール・DB ブラウザ
 | `https://app.ckk-tool.co.jp/admin-manual` | 管理マニュアル（このページ・要ログイン） |
 | `https://app.ckk-tool.co.jp/portal` | 取引先ポータル（**社外の取引先向け**。社員のログインではなく、ポータルアカウントで入る） |
 
-## システム設定の画面（`/settings`）
+## 設定・管理の画面
 
-システムカテゴリのアプリは、どれも業務アプリの `/settings` の下にあります。
-本番なら `https://app.ckk-tool.co.jp`、検証なら `https://app-dev.ckk-tool.co.jp` の
-後ろに付けて開きます。`/settings` だけを開くと、ホームのシステムの欄へ移ります。
+設定と管理のアプリは、カテゴリごとに置き場所が分かれています — 組織は `/org`、
+業務設定は `/config`、連携は `/integration`、共有端末は `/kiosk`、システム管理は
+`/settings` の下です。本番なら `https://app.ckk-tool.co.jp`、検証なら
+`https://app-dev.ckk-tool.co.jp` の後ろに付けて開きます。`/settings` だけを開くと、
+ホームのシステム管理の欄へ移ります。
 
 | パス | 操作コード | アプリ |
 | --- | --- | --- |

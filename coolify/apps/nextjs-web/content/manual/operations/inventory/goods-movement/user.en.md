@@ -14,7 +14,7 @@ The **one door for a person to record a stock movement by hand** — in, out, or
 - Enter an item and quantity to create one [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (IM11) slip on the spot.
 - Keep entering several in a row — the movement type, source, and destination you last chose stay selected for the next entry.
 
-**Use this app whenever you need to correct a stock quantity by hand.** The "Move" button in [Inventory Management](/manual/en/operations/inventory/inventory-management/user) (IS11) is a dedicated entry point that only changes location — an actual in or out can only be recorded here.
+**Use this app whenever you need to correct a stock quantity by hand.** The "Move" button in [Stock ledger](/manual/en/operations/inventory/inventory-management/user) (IS11) is a dedicated entry point that only changes location — an actual in or out can only be recorded here.
 
 ## Terms used on this page
 
@@ -63,7 +63,7 @@ Using this app requires the inventory permission.
 A. That movement type is configured to need neither. Check or change it in [Movement Type](/manual/en/operations/inventory/movement-types/user) (IM21).
 
 **Q. When I try to register, it says there isn't enough.**
-A. The source doesn't have as much of that item as you want to move. Check the actual quantity in [Inventory Management](/manual/en/operations/inventory/inventory-management/user) (IS11) or [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (IS14).
+A. The source doesn't have as much of that item as you want to move. Check the actual quantity in [Stock ledger](/manual/en/operations/inventory/inventory-management/user) (IS11) or [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (IS14).
 
 **Q. I want to correct something I registered.**
 A. This app has no correction operation. If you made a mistake, register the reverse movement to undo it.

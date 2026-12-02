@@ -29,7 +29,7 @@ When you turn a switch off, that app disappears from everyone's home screen. The
 
 ## How to open it
 
-Press **アプリ** (Apps) inside 「システム」 (System) on the home screen. Or type `ZA11` into the search box at the top of the screen.
+Press **アプリ** (Apps) inside 「システム管理」 (Administration) on the home screen. Or type `ZA11` into the search box at the top of the screen.
 
 ## How to read the screen
 

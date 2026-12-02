@@ -235,7 +235,7 @@ flowchart TD
 - 若该据点已登记楼层地图（据点平面图）并放置了存放位置的图钉，还会显示 **楼层地图**。点击图钉，画面会滚动并高亮显示对应的卡片。
 - 该据点没有任何内容时，会显示「この拠点には保管場所も在庫もありません」（该据点没有存放位置也没有库存）。
 
-存放位置和货架本身的登记在[保管場所](/manual/zh/operations/masters/storage-location/user)中进行。
+存放位置和货架本身的登记在[保管場所](/manual/zh/operations/organization/storage-location/user)中进行。
 
 使用本应用需要库存权限。
 

@@ -5,7 +5,7 @@ screenshots: [login-history-user-01]
 ---
 This app shows **who signed in, when, from where, and on which device**, together with **the attempts that did not work**. Its operation code is `ZL14`.
 
-Sign-ins from PCs (Web), from the shared tablets on the floor (shared device), and by outside people entering the [Partner portal](/manual/en/operations/system/portal/user) appear together in the same list.
+Sign-ins from PCs (Web), from the shared tablets on the floor (shared device), and by outside people entering the [Partner portal](/manual/en/operations/integrations/portal/user) appear together in the same list.
 
 This is a view-only app. You cannot correct or erase records from this screen.
 
@@ -33,7 +33,7 @@ This is a view-only app. You cannot correct or erase records from this screen.
 
 ## Opening the app
 
-On the home screen, under "システム" (System), choose **ログイン履歴** (Login History). Or type `ZL14` into the search box at the top of the screen.
+On the home screen, under "システム" (System), choose **ログイン履歴** (Login history). Or type `ZL14` into the search box at the top of the screen.
 
 ## Device category (company device or not)
 
@@ -183,7 +183,7 @@ A. "Unmanaged" means "no evidence that this is a company device". It is not a st
 A. This screen only covers the sign-in itself. For what happened afterwards, use [Activity Log](/manual/en/operations/system/activity-log/user) (`ZL11`).
 
 **Q. I only want records from the shared tablets.**
-A. Set "アプリ" to 共有端末 (Shared device). To look at one specific tablet, the device detail page in [Device Management](/manual/en/operations/system/kiosk-device/user) (`KD11`) has an authentication-error list.
+A. Set "アプリ" to 共有端末 (Shared device). To look at one specific tablet, the device detail page in [Devices](/manual/en/operations/kiosk/kiosk-device/user) (`KD11`) has an authentication-error list.
 
 **Q. Older records do not appear.**
 A. Records are removed automatically (successes after 180 days, failures after 400 days). If you need to investigate something older, please ask your system administrator.

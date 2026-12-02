@@ -28,7 +28,7 @@ Start with **0. The whole flow** to get the big picture, then open the section f
 - **Diamonds** are decisions; the text on each branch is the condition. Line colours: red = send back / reject, orange = exception / shortage, blue = normal alternative, purple = the user chooses. A line going back up is a "fix and try again" loop.
 - Box colours: blue = action, green = approval, red = send-back / error, yellow = waiting, grey = end (cancelled etc.), indigo = automatic system processing.
 - Click a diagram to open it full-screen and zoom in.
-- Where a table says a request cannot be raised without steps, or that a document passes straight through without steps, that is how a document behaves while its「**承認を使う**」(Use approval) switch in [Approval settings](/manual/en/operations/masters/approval-setting/user) (`CA11`) has never been touched. Once the switch is changed, On means a request is refused without steps, and Off means the document proceeds without approval even if steps exist ([Turning approval off for a document type](/manual/en/operations/masters/approval-setting/user#approval-policy)).
+- Where a table says a request cannot be raised without steps, or that a document passes straight through without steps, that is how a document behaves while its「**承認を使う**」(Use approval) switch in [Approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`) has never been touched. Once the switch is changed, On means a request is refused without steps, and Off means the document proceeds without approval even if steps exist ([Turning approval off for a document type](/manual/en/operations/configuration/approval-setting/user#approval-policy)).
 
 ## 0. The whole flow [#overview]
 
@@ -81,7 +81,7 @@ This process sets the unit price of what we sell, registers it in a per-customer
 | 16 | Look up the price | System | (automatic) | Active price list × active order type × today within the valid period × tier matching the quantity → unit price (base price × multiplier, or custom) and discount / a regrind item with no matching price list uses its standard price |
 | 17 | Fix the price list | Sales | [Price list](/manual/en/operations/sales/price-list/user) (`SP21`) | Product with no price list, or one that is inactive or out of period → cannot be saved (prepare estimate and price list) / price list exists but no tier for the quantity → cannot be saved (add a tier; regrinding does not fall back to the standard price either) |
 | 18 | Save as draft | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | Unit price, discount and tax are frozen at save time / a draft can be edited, and saving again re-reads the current price list |
-| 19 | Raise design request | Sales | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | When there is no drawing. Raising it from the quote menu carries the quote over / not possible from an expired quote / continues in the [design request](#design) flow |
+| 19 | Raise design request | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | When there is no drawing. Raising it from the quote menu carries the quote over / not possible from an expired quote / continues in the [design request](#design) flow |
 | 20 | Issue | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | Valid-until date required, today or later / after issue it can be neither edited nor un-issued |
 | 21 | Generate PDF | System | (automatic) | Only issued quotes have a PDF (it cannot be opened for a draft) |
 | 22 | Regenerate PDF | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | When PDF generation failed. The quote is already issued |
@@ -116,7 +116,7 @@ This process imports a customer's order as an order acceptance, checks its conte
 |---|------|-----|-----|---------------------|
 | 1 | Send the order | Customer | — | Entry is a file (email / folder / priority intake) or by hand. A fax is scanned on the copier into a file |
 | 2 | Receive the email | System | (automatic) | Attachments (PDF, PNG, JPG, WEBP) sent to order-intake@ckk-tool.co.jp go into the intake folder. One attachment = one order acceptance. Production only. A failed email is not retried automatically |
-| 3 | Drop into folder | Administrator | [Order intake](/manual/en/operations/system/order-intake/user) (`XO11`) | Automatic scan (default every 60 s) or Scan now. A failed file can be re-imported; it keeps its number and only extraction is redone |
+| 3 | Drop into folder | Administrator | [Order intake](/manual/en/operations/integrations/order-intake/user) (`XO11`) | Automatic scan (default every 60 s) or Scan now. A failed file can be re-imported; it keeps its number and only extraction is redone |
 | 4 | Pick files | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Priority intake takes several files. They skip the folder; extraction is queued |
 | 5 | Number and import | System | (automatic) | An order acceptance with an `ORD-` number is created in status Importing |
 | 6 | AI extracts | System | (automatic) | Temporary failure → 7 / permanent failure or 3 failures → 8 / success → 9 |
@@ -173,22 +173,22 @@ Covers raising a design request when a drawing is needed, through approval, star
 | 1 | Ask about a shape | Customer | — | A special shape, a new product study or an in-house improvement — whatever makes a drawing necessary |
 | 2 | From a quote | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | Trigger = at quote. ⋯ → "Raise design request" on the quote fills in that quote |
 | 3 | From order line | Sales | [Order line](/manual/en/operations/sales/order-line/user) (`SO21`) | Trigger = at order. ⋯ → "Raise design request" on the order line fills in that line |
-| 4 | Raise standalone | Sales | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | Trigger = standalone, no source document. Coming from the product master or "No price list" on a quote opens it with the product filled in |
+| 4 | Raise standalone | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Trigger = standalone, no source document. Coming from the product master or "No price list" on a quote opens it with the product filled in |
 | 5 | New or revision? | System | (automatic) | Revision if the product × ordering-customer series has a version, otherwise New. Switching by hand shows "set manually". The kind is stored as it was at creation |
-| 6 | Base and reason | Sales | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | Revision only. Base drawing empty = latest version; reason for change is required |
-| 7 | Save draft | Sales | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | Product and assignee are required. Gets a `DSG-` number and becomes Draft. The assignee is notified. Trigger and source document cannot be changed later |
-| 8 | Request approval | Sales | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | Draft / Sent back → Pending approval. Refused if Approval settings has no steps for "Design request" |
+| 6 | Base and reason | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Revision only. Base drawing empty = latest version; reason for change is required |
+| 7 | Save draft | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Product and assignee are required. Gets a `DSG-` number and becomes Draft. The assignee is notified. Trigger and source document cannot be changed later |
+| 8 | Request approval | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Draft / Sent back → Pending approval. Refused if Approval settings has no steps for "Design request" |
 | 9 | Send back | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | Reason required. Pending approval → Sent back |
-| 10 | Fix and resubmit | Sales | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | Content can be edited while Sent back. Request approval again → back to 8 |
+| 10 | Fix and resubmit | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Content can be edited while Sent back. Request approval again → back to 8 |
 | 11 | Approve request | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | Step by step. Intermediate steps stay Pending approval; the last step makes it Not started |
 | 12 | Notify assignee | System | (automatic) | The assignee receives a "please start" notification |
-| 13 | Cancel request | Sales | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | When no longer needed. Reason required. Possible from any status before Completed (a pending approval request is withdrawn). After completion, reopen first |
-| 14 | Start work | Design | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | Not started → In progress. The requester is notified. Not possible before approval |
-| 15 | Attach work files | Design | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | Optional, on the Files tab. Only while Not started or In progress (any format, up to 20 MB each) |
+| 13 | Cancel request | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | When no longer needed. Reason required. Possible from any status before Completed (a pending approval request is withdrawn). After completion, reopen first |
+| 14 | Start work | Design | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Not started → In progress. The requester is notified. Not possible before approval |
+| 15 | Attach work files | Design | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Optional, on the Files tab. Only while Not started or In progress (any format, up to 20 MB each) |
 | 16 | Register drawing | Design | [Drawing](/manual/en/operations/production/design-file/user) (`WD21`) | Product and ordering customer are fixed to the request. A draft version with the series' next number. Refused if the series already has an unconfirmed version |
-| 17 | Complete request | Design | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | Needs at least one version from this request (a draft counts). In progress → Completed. The requester (and, at quote, the quote's sales rep) is notified |
-| 18 | Reopen request | Sales | [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | When a redraw is needed. Completed → In progress, completion date cleared. Approval is not taken again |
-| 19 | Redraw, complete | Design | [Drawing](/manual/en/operations/production/design-file/user) (`WD21`), [Design request](/manual/en/operations/sales/design-request/user) (`WD11`) | Register a new version and complete again. The earlier version stays |
+| 17 | Complete request | Design | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Needs at least one version from this request (a draft counts). In progress → Completed. The requester (and, at quote, the quote's sales rep) is notified |
+| 18 | Reopen request | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | When a redraw is needed. Completed → In progress, completion date cleared. Approval is not taken again |
+| 19 | Redraw, complete | Design | [Drawing](/manual/en/operations/production/design-file/user) (`WD21`), [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Register a new version and complete again. The earlier version stays |
 | 20 | Submit version | Design | [Drawing](/manual/en/operations/production/design-file/user) (`WD21`) | Draft or Sent-back versions only. Until confirmed, spec and files can be edited and the version can be deleted |
 | 21 | Send back | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | Only when Approval settings has steps for "Drawing version". Reason required. The version becomes Sent back |
 | 22 | Fix and resubmit | Design | [Drawing](/manual/en/operations/production/design-file/user) (`WD21`) | Fix and request approval again |
@@ -238,7 +238,7 @@ Covers checking product stock for confirmed order lines, turning what must be ma
 | 16 | Enter work plan | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | On the create form or later in each step's plan panel. Assignee and time are needed only where the process step master requires them |
 | 17 | Request approval | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Only in Draft. Branches into one of 18–20 below |
 | 18 | Complete plan | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Can request = plan missing. Every in-house step needs at least one plan row with a date and its required fields (outsourced and cancelled steps are exempt) → fill in and request again |
-| 19 | Set up flow | Administrator | [Approval settings](/manual/en/operations/masters/approval-setting/user) (`CA11`) | Can request = no flow. Without any step in the work order approval flow, no request can be sent |
+| 19 | Set up flow | Administrator | [Approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`) | Can request = no flow. Without any step in the work order approval flow, no request can be sent |
 | 20 | Pick approval flow | System | (automatic) | Conditional rules (type, planned quantity) can change the steps. Status Pending approval; the allocated lines are locked |
 | 21 | Approve WO | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) → [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Only members of the step's approval group and their delegates. An "All members" step closes when everyone has approved |
 | 22 | Fix and resubmit | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Decision = send back (reason required). Back to Draft and unlocked → edit and request approval again |
@@ -471,7 +471,7 @@ Covers closing the Shipped dispatch deliveries on each customer's closing day, i
 
 | # | Step | Who | App | Branches and patterns |
 |---|------|-----|-----|-----------------------|
-| 1 | Set up the export | Admin | [Accounting export](/manual/en/operations/system/accounting/user) (`XC11`) | Journal CSV column order, encoding and default account codes. Once, up front |
+| 1 | Set up the export | Admin | [Accounting export](/manual/en/operations/integrations/accounting/user) (`XC11`) | Journal CSV column order, encoding and default account codes. Once, up front |
 | 2 | Close daily at 6:00 | System | (automatic) | Only for a scheduled closing where auto-run is enabled. Once a day between 6:00 and 7:00 JST |
 | 3 | Simulate first | Accounting | [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BC11`) | Optional. Writes nothing. Future dates allowed |
 | 4 | Run the closing | Accounting | [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BC11`) | When closing by hand. Date is today at the latest. Running again never double-bills |

@@ -16,12 +16,12 @@ So these operations are off by default. You turn one on for a short time, with a
 
 A request is made for one of the following six "permissions". Within it, you choose the operations you want one by one.
 
-- **共有端末の秘密** (Shared-device secrets) … showing or regenerating the maintenance exit PIN, PIN history and device settings code, resetting a device key, and so on ([Device Management](/manual/en/operations/system/kiosk-device/user)).
-- **端末アクセスの付与** (Granting device access) … creating, linking, enabling, stopping and revoking shared devices and displays, and so on ([Device Management](/manual/en/operations/system/kiosk-device/user)).
-- **QRカードの発行・PIN** (QR card issue and PIN) … issuing, assigning and revoking QR cards, resetting PINs, printing card sheets, and so on ([QR Card Management](/manual/en/operations/system/kiosk-card/user)).
+- **共有端末の秘密** (Shared-device secrets) … showing or regenerating the maintenance exit PIN, PIN history and device settings code, resetting a device key, and so on ([Devices](/manual/en/operations/kiosk/kiosk-device/user)).
+- **端末アクセスの付与** (Granting device access) … creating, linking, enabling, stopping and revoking shared devices and displays, and so on ([Devices](/manual/en/operations/kiosk/kiosk-device/user)).
+- **QRカードの発行・PIN** (QR card issue and PIN) … issuing, assigning and revoking QR cards, resetting PINs, printing card sheets, and so on ([QR cards](/manual/en/operations/kiosk/kiosk-card/user)).
 - **個人データの閲覧** (Personal data access) … the detail of a login record, and the cross-document search and detail of the activity log ([Login History](/manual/en/operations/system/login-history/user), [Activity Log](/manual/en/operations/system/activity-log/user)).
-- **取引先ポータルの管理** (Partner portal administration) … activating a portal account, issuing backup codes, issuing a link without identity check ([Partner portal](/manual/en/operations/system/portal/user)).
-- **外部 API クライアントの管理** (External API client administration) … issuing an API token, activating an API client, managing outbound webhooks ([External API](/manual/en/operations/system/external-api/user)).
+- **取引先ポータルの管理** (Partner portal administration) … activating a portal account, issuing backup codes, issuing a link without identity check ([Partner portal](/manual/en/operations/integrations/portal/user)).
+- **外部 API クライアントの管理** (External API client administration) … issuing an API token, activating an API client, managing outbound webhooks ([External API](/manual/en/operations/integrations/external-api/user)).
 
 The request screen lists only the permissions you can request. If there are none, 「**申請できる特権操作がありません。**」 (There are no privileged operations you can request) is shown.
 
@@ -117,7 +117,7 @@ If circumstances moved in the meantime (already suspended, a site was deleted, t
 ## Questions
 
 **I pressed a button and was told "this operation requires approval".**
-You have no approved grant for that operation. Request one from Privileged Access. On [QR Card Management](/manual/en/operations/system/kiosk-card/user) and [Device Management](/manual/en/operations/system/kiosk-device/user), the band at the top of the screen shows which operations you can use now and which are 「（承認依頼中）」 (pending approval).
+You have no approved grant for that operation. Request one from Privileged Access. On [QR cards](/manual/en/operations/kiosk/kiosk-card/user) and [Devices](/manual/en/operations/kiosk/kiosk-device/user), the band at the top of the screen shows which operations you can use now and which are 「（承認依頼中）」 (pending approval).
 
 **It was approved but still does not work.**
 One of: the window has not started; the window ended; your duration ran out after first use; or the approver unticked that operation. Check 「**自分の申請**」 (My requests) — removed operations are listed as 「**許可されなかった操作:**」 (Operations not granted).

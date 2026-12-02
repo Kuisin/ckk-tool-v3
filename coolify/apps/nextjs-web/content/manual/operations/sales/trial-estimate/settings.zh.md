@@ -33,7 +33,7 @@ screenshots: [trial-pricing-hub-01, trial-pricing-criteria-01, trial-pricing-too
 
 ## 打开方式
 
-点击主页「システム」（系统）中的 **価格試算設定**。或者在界面上方的搜索框中输入 `CP11`。
+点击主页「業務設定」（业务设置）中的 **価格試算設定**。或者在界面上方的搜索框中输入 `CP11`。
 
 ## 修改后过去的价格试算不会改变
 

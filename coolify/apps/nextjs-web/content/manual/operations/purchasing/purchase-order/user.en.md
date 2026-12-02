@@ -67,7 +67,7 @@ When you open the app, you see a list of the material purchase orders made so fa
 - **状態** (status) … a coloured badge shows the current situation. Grey is 「下書き」 (draft), yellow is 「承認依頼中」 (pending approval), blue is 「承認済」 (approved), purple is 「発注済」 (ordered), green is 「入荷完了」 (receiving complete), and red is 「キャンセル」 (cancelled).
 - Type an order number or a supplier name into the search box at the top to narrow down the list.
 - The 「**状態**」 (status) box on the right lets you show, for example, only the ordered ones.
-- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the order number ([company badge](/manual/en/operations/masters/own-company/user#company-badge)).
+- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the order number ([company badge](/manual/en/operations/organization/own-company/user#company-badge)).
 - Click a row to open the detail screen for that purchase order.
 
 ## Creating a material purchase order
@@ -118,7 +118,7 @@ Reading alone saves nothing. When you save, the document you read is attached au
 
 The status changes to 「**承認依頼中**」 (pending approval), and the request reaches the person who approves it. The same request also appears on the [pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) screen.
 
-> ⚠️ The approval steps are decided in [approval settings](/manual/en/operations/masters/approval-setting/user) (`CA11`). If the material purchase order approval flow has no steps, you cannot request approval (a message such as "the approval flow is not configured" is shown). Ask an administrator to set up the approval settings.
+> ⚠️ The approval steps are decided in [approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`). If the material purchase order approval flow has no steps, you cannot request approval (a message such as "the approval flow is not configured" is shown). Ask an administrator to set up the approval settings.
 
 > 💡 If "use approval" is turned off for material purchase orders in the approval settings, pressing 「**承認依頼**」 (Request approval) makes the order 「**承認済**」 (approved) straight away (the message 「**承認なしで承認済にしました**」 (approved without approval) is shown). You can then place the order.
 
@@ -290,7 +290,7 @@ A. Press 「**分割入荷**」 (Partial receipt) on this purchase order and rec
 A. Press 「**未入荷のまま完了**」 (Close without receiving), write the reason, and close the order. The unreceived quantity does not go into stock and drops out of the expected receipts. Pressing 「入荷完了」 (Receiving complete) instead would put the missing quantity into stock.
 
 **Q. I see a message that the approval flow is not configured and cannot request approval.**
-A. The material purchase order approval flow has no steps. Ask an administrator to create the steps in [approval settings](/manual/en/operations/masters/approval-setting/user) (`CA11`).
+A. The material purchase order approval flow has no steps. Ask an administrator to create the steps in [approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`).
 
 **Q. I see 「未入荷の明細がありません」 (There are no line items still to arrive).**
 A. All the quantity is already treated as arrived. There is nothing left to do on this purchase order.

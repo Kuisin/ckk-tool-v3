@@ -70,11 +70,12 @@ description: "业务系统、共用终端、管理工具、数据库浏览器、
 | `https://app.ckk-tool.co.jp/admin-manual` | 管理手册（本页・需登录） |
 | `https://app.ckk-tool.co.jp/portal` | 客户门户（**面向外部业务伙伴**。不是员工登录，而是用门户账号登录） |
 
-## 系统设置画面（`/settings`）
+## 设置与管理画面
 
-系统类别的应用都位于业务系统的 `/settings` 下。生产环境接在
+设置与管理类应用按类别分开放置：组织在 `/org`，业务设置在 `/config`，集成在
+`/integration`，共用终端在 `/kiosk`，系统管理在 `/settings` 下。生产环境接在
 `https://app.ckk-tool.co.jp` 后面，验证环境接在 `https://app-dev.ckk-tool.co.jp`
-后面打开。只打开 `/settings` 时，会跳转到首页的系统栏。
+后面打开。只打开 `/settings` 时，会跳转到首页的系统管理栏。
 
 | 路径 | 操作代码 | 应用 |
 | --- | --- | --- |

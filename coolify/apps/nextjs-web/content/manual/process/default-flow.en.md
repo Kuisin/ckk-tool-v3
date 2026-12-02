@@ -104,7 +104,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 
 ### What happens (who does what)
 
-1. Sales (or sales support) raises a [Design request](/manual/en/operations/sales/design-request/user) (`WD11`). Opening it from the「…」menu on a quote, an order line, or the product master starts it with the source already filled in. **The product and the assignee are required.**
+1. Sales (or sales support) raises a [Design request](/manual/en/operations/production/design-request/user) (`WD11`). Opening it from the「…」menu on a quote, an order line, or the product master starts it with the source already filled in. **The product and the assignee are required.**
 2. Once the content is settled, press「**承認依頼**」(Request approval). Once approved it becomes 「**未着手**」(Not started — approved and waiting to be picked up).
 3. The named production assignee presses「**着手**」(Start).
 4. Once the drawing is ready, register it as a version in [Drawing](/manual/en/operations/production/design-file/user) (`WD21`) from「**設計図に登録**」(Register to drawing) on the request screen, then go back to the request and press「**完了**」(Complete). **It cannot be completed while there are zero deliverables.**
@@ -119,7 +119,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 - Registering to the drawing bundles the files uploaded at that time into a single version (v1, v2, …), and it replaces the [product master](/manual/en/operations/masters/product/user)'s latest drawing. A work order can also specify which version to use.
 - Versions are counted per "product × ordering customer". The request's ordering customer becomes the series directly; if it is empty, the version becomes **generic** (used by work orders for customers with no drawing of their own).
 
-> 💡 If [Approval settings](/manual/en/operations/masters/approval-setting/user) has no step at all for "Design request", an approval request cannot be raised. The steps can be varied by trigger, request kind (new / revision) and priority. To run without approval, turn off「承認を使う」(Use approval) in Approval settings (pressing the approval request then moves the request straight to「**未着手**」(Not started)).
+> 💡 If [Approval settings](/manual/en/operations/configuration/approval-setting/user) has no step at all for "Design request", an approval request cannot be raised. The steps can be varied by trigger, request kind (new / revision) and priority. To run without approval, turn off「承認を使う」(Use approval) in Approval settings (pressing the approval request then moves the request straight to「**未着手**」(Not started)).
 
 ## 4. Order acceptance — receiving the order [#stage-4]
 
@@ -177,7 +177,7 @@ For a product that has no drawing yet, a design request is raised **in parallel*
 - Each step's approval is recorded, and the next step's approver is notified.
 - Once every step is approved, manufacturing can begin.
 
-> 💡 If [Approval settings](/manual/en/operations/masters/approval-setting/user) has no step at all for "Work order", an approval request cannot be raised. To run without approval, turn off「承認を使う」(Use approval) (pressing the approval request then makes it「**承認済**」(Approved) straight away).
+> 💡 If [Approval settings](/manual/en/operations/configuration/approval-setting/user) has no step at all for "Work order", an approval request cannot be raised. To run without approval, turn off「承認を使う」(Use approval) (pressing the approval request then makes it「**承認済**」(Approved) straight away).
 
 ## 8. Manufacturing — the shop floor runs the steps [#stage-8]
 

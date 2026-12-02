@@ -21,7 +21,7 @@ This app lets you check, for a chosen day, **which steps are waiting at which wo
 
 ## Words used on this page
 
-- **Work location** … a place where steps are done, such as a machine or an area (registered in the [work location](/manual/en/operations/masters/work-location/user) master).
+- **Work location** … a place where steps are done, such as a machine or an area (registered in the [work location](/manual/en/operations/organization/work-location/user) master).
 - **Work plan** … the plan of who does the step, when, and at which work location. It is entered per step of a [work order](/manual/en/operations/production/work-order/user).
 - **Carried over (持ち越し)** … a step planned for an earlier day that is not finished yet.
 - **In progress here (作業中)** … an in-progress step for which actual work was recorded at that work location.

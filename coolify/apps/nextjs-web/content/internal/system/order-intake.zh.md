@@ -2,7 +2,7 @@
 title: "订单书的邮件导入 — 管理手册"
 description: "发送至 order-intake@ckk-tool.co.jp 的订单书自动导入机制（intake-gateway）的运维：邮箱的创建方法、确认方法，以及卡住时的排查方式。"
 ---
-客户发送到 **order-intake@ckk-tool.co.jp** 的订单书，无需人工介入即可导入为订单确认书 —— 本页说明该机制的运维。面向使用者的操作请参见「[注文書取込（XO11）](/manual/zh/operations/system/order-intake/user)」。
+客户发送到 **order-intake@ckk-tool.co.jp** 的订单书，无需人工介入即可导入为订单确认书 —— 本页说明该机制的运维。面向使用者的操作请参见「[注文書取込（XO11）](/manual/zh/operations/integrations/order-intake/user)」。
 
 > **邮件导入会进入生产环境（main）。** 网关并非按环境部署，而是**在 `common` 中只有 1 个**，巡回 `order-intake@ckk-tool.co.jp` 并写入**生产环境**的导入文件夹。邮件地址无法按环境区分（域名与地址都只有 1 个），部署 2 个会争抢同一邮箱。
 >

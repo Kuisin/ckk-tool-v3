@@ -39,7 +39,7 @@ flowchart TD
 
 - **Code** … a mark in letters that tells the items apart (for example `SHIPPING`). It cannot be changed after the item is created.
 - **How the amount is decided** … either 「固定」 (fixed) or 「可変」 (variable). Explained below.
-- **Tax category** (税区分) … whether consumption tax is added to that item, and at what %. You choose one of those registered in [Tax categories](/manual/en/operations/masters/tax-category/user).
+- **Tax category** (税区分) … whether consumption tax is added to that item, and at what %. You choose one of those registered in [Tax categories](/manual/en/operations/configuration/tax-category/user).
 
 ## Two ways the amount is decided
 
@@ -72,7 +72,7 @@ Correcting the amount does not change the amount on lines already written on wor
 
 ## How the tax category is decided
 
-It is decided **item by item** — shipping is taxable, revenue stamps are tax exempt, and so on. When the item's tax category is empty, the default category set in [Tax categories](/manual/en/operations/masters/tax-category/user) is used. However, if a tax category is set on the customer, **the customer's takes priority** (a tax-exempt business partner, for example).
+It is decided **item by item** — shipping is taxable, revenue stamps are tax exempt, and so on. When the item's tax category is empty, the default category set in [Tax categories](/manual/en/operations/configuration/tax-category/user) is used. However, if a tax category is set on the customer, **the customer's takes priority** (a tax-exempt business partner, for example).
 
 ## Items you no longer use
 

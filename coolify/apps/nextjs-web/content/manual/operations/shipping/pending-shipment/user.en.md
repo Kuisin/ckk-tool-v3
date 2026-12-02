@@ -24,7 +24,7 @@ This is the **未処理出荷書** (pending delivery orders) app, where you chec
 
 ## How to open it
 
-Press **未処理出荷書** (Pending Delivery Orders) inside 「出荷」 (Shipping) on the home screen. Or type `DO21` into the search box at the top of the screen. You need delivery order permission to view it.
+Press **未処理出荷書** (Pending shipments) inside 「出荷」 (Delivery) on the home screen. Or type `DO21` into the search box at the top of the screen. You need delivery order permission to view it.
 
 ## How to read the screen
 

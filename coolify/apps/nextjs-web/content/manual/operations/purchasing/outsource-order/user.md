@@ -60,7 +60,7 @@ flowchart TD
 
 上の検索欄に依頼番号・指示書番号・製品・工程・外注先を入れると、探している行を絞り込めます。右の「**外注先**」と「**状態**」でも絞り込めます。
 
-2 社以上の法人の書類を扱う人には、番号の横に法人コードの小さなバッジ（例 `TSP`）が出ます（[発行会社のバッジ](/manual/ja/operations/masters/own-company/user#company-badge)）。
+2 社以上の法人の書類を扱う人には、番号の横に法人コードの小さなバッジ（例 `TSP`）が出ます（[発行会社のバッジ](/manual/ja/operations/organization/own-company/user#company-badge)）。
 
 ![状態で絞り込んだ外注依頼の一覧](../../../assets/screenshots/outsource-order-list-02.png)
 

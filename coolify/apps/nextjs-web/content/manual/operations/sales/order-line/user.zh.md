@@ -103,7 +103,7 @@ flowchart TD
 
 画面上方会出现卡片。只要还剩未安排生产的数量，就显示「**下一步：创建工单**」；生产安排完毕、还剩未出货的数量时，则显示「**下一步：创建出货单**」。点击卡片上的「**创建工单**」「**创建出货单**」，会在已选中该订单明细的状态下打开[工单](/manual/zh/operations/production/work-order/user)或[出货单](/manual/zh/operations/shipping/delivery-order/user)的创建画面。
 
-右上角的「**…**」（三个点的按钮）中始终排列着「**创建工单**」「**创建出货单**」「**发起设计委托**」。当前不能执行的操作会呈灰色，并显示原因（例如「订单确认书确定后方可创建」）。点击「发起设计委托」，会在已填入该订单明细的状态下打开[设计委托单](/manual/zh/operations/sales/design-request/user)的创建画面。
+右上角的「**…**」（三个点的按钮）中始终排列着「**创建工单**」「**创建出货单**」「**发起设计委托**」。当前不能执行的操作会呈灰色，并显示原因（例如「订单确认书确定后方可创建」）。点击「发起设计委托」，会在已填入该订单明细的状态下打开[设计委托单](/manual/zh/operations/production/design-request/user)的创建画面。
 
 ### 确认打标编号 [#marking-number]
 
@@ -143,7 +143,7 @@ flowchart TD
 
 ### 查看设计委托
 
-「设计」标签页会列出从该订单明细发起的[设计委托单](/manual/zh/operations/sales/design-request/user)。也可以从这里新建。
+「设计」标签页会列出从该订单明细发起的[设计委托单](/manual/zh/operations/production/design-request/user)。也可以从这里新建。
 
 ### 需要取消时
 
@@ -190,7 +190,7 @@ flowchart TD
 - [订单确认书](/manual/zh/operations/sales/order-acceptance/user) — 新建和修改订单明细的画面
 - [工单](/manual/zh/operations/production/work-order/user) — 推进生产的画面
 - [出货单](/manual/zh/operations/shipping/delivery-order/user) — 出货的画面
-- [设计委托单](/manual/zh/operations/sales/design-request/user) — 委托制作图纸的画面
+- [设计委托单](/manual/zh/operations/production/design-request/user) — 委托制作图纸的画面
 - [库存台账](/manual/zh/operations/inventory/inventory-management/user) — 库存与预留的状况
 
 <!-- permissions:start -->

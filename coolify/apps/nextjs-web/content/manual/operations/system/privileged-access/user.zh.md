@@ -16,12 +16,12 @@ PIN 和卡片本身就是钥匙。能看到钥匙的人越多，就越难弄清�
 
 申请按以下 6 种「权限」分别提出，再从中逐项选择要进行的操作。
 
-- **共有端末の秘密**（共用终端的机密）… 显示或重新生成维护退出 PIN・PIN 历史・终端设置代码，重置终端密钥等（[终端](/manual/zh/operations/system/kiosk-device/user)）。
-- **端末アクセスの付与**（授予终端访问）… 共用终端和显示屏的创建・关联・启用・停止・撤销等（[终端](/manual/zh/operations/system/kiosk-device/user)）。
-- **QRカードの発行・PIN**（二维码卡发放・PIN）… 二维码卡的发放・分配・失效、PIN 重置、台纸打印等（[二维码卡](/manual/zh/operations/system/kiosk-card/user)）。
+- **共有端末の秘密**（共用终端的机密）… 显示或重新生成维护退出 PIN・PIN 历史・终端设置代码，重置终端密钥等（[终端](/manual/zh/operations/kiosk/kiosk-device/user)）。
+- **端末アクセスの付与**（授予终端访问）… 共用终端和显示屏的创建・关联・启用・停止・撤销等（[终端](/manual/zh/operations/kiosk/kiosk-device/user)）。
+- **QRカードの発行・PIN**（二维码卡发放・PIN）… 二维码卡的发放・分配・失效、PIN 重置、台纸打印等（[二维码卡](/manual/zh/operations/kiosk/kiosk-card/user)）。
 - **個人データの閲覧**（个人数据查看）… 登录历史的明细，操作历史的跨单据检索与明细（[登录历史](/manual/zh/operations/system/login-history/user)・[操作历史](/manual/zh/operations/system/activity-log/user)）。
-- **取引先ポータルの管理**（客户门户管理）… 启用门户账号、发放备用码、发放无需验证的链接（[客户门户](/manual/zh/operations/system/portal/user)）。
-- **外部 API クライアントの管理**（外部 API 客户端管理）… 签发 API 令牌、启用 API 客户端、管理外发 Webhook（[外部 API](/manual/zh/operations/system/external-api/user)）。
+- **取引先ポータルの管理**（客户门户管理）… 启用门户账号、发放备用码、发放无需验证的链接（[客户门户](/manual/zh/operations/integrations/portal/user)）。
+- **外部 API クライアントの管理**（外部 API 客户端管理）… 签发 API 令牌、启用 API 客户端、管理外发 Webhook（[外部 API](/manual/zh/operations/integrations/external-api/user)）。
 
 申请画面只列出你可以申请的权限。一项都没有时，会显示「**申請できる特権操作がありません。**」（没有可以申请的特权操作）。
 
@@ -117,7 +117,7 @@ sequenceDiagram
 ## 常见问题
 
 **点击后提示「需要批准」。**
-你尚未获得该操作的批准。请从特权访问提出申请。在[二维码卡](/manual/zh/operations/system/kiosk-card/user)和[终端](/manual/zh/operations/system/kiosk-device/user)中，画面上方的提示条会显示现在可用的操作以及「（承認依頼中）」（审批中）的操作。
+你尚未获得该操作的批准。请从特权访问提出申请。在[二维码卡](/manual/zh/operations/kiosk/kiosk-card/user)和[终端](/manual/zh/operations/kiosk/kiosk-device/user)中，画面上方的提示条会显示现在可用的操作以及「（承認依頼中）」（审批中）的操作。
 
 **已获批准却仍无法使用。**
 可能是：期间尚未开始／期间已结束／第一次使用后有效时长已用尽／批准的人取消勾选了该操作。请在「**自分の申請**」（我的申请）中确认，被取消的操作会以「**許可されなかった操作:**」（未获允许的操作）列出。

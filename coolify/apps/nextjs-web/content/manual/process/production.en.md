@@ -62,7 +62,7 @@ Make a work order for each of the stock portion and the manufactured portion. It
 
 ### 4. Approval
 
-A work order cannot start manufacturing until it is approved (if 「承認を使う」 (Use approval) is turned off for work orders in approval settings, requesting approval makes it Approved straight away, without approval). How many approval steps it goes through is decided in [Approval settings](/manual/en/operations/masters/approval-setting/user) (`CA11`), and it passes the set steps in order. When conditional rules are set, the steps can vary with the work order's content (such as its type or planned quantity). **If it is sent back, fix the content and request approval again** (steps … [Standard flow §7](/manual/en/process/default-flow#stage-7)).
+A work order cannot start manufacturing until it is approved (if 「承認を使う」 (Use approval) is turned off for work orders in approval settings, requesting approval makes it Approved straight away, without approval). How many approval steps it goes through is decided in [Approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`), and it passes the set steps in order. When conditional rules are set, the steps can vary with the work order's content (such as its type or planned quantity). **If it is sent back, fix the content and request approval again** (steps … [Standard flow §7](/manual/en/process/default-flow#stage-7)).
 
 ![Work order pending approval. The approve button is highlighted with a red box](../assets/screenshots/flow-approval-01.png)
 
@@ -98,7 +98,7 @@ flowchart TD
 
 Once every step is done, that work order's product goes into stock, and you can go on to [Shipping flow](/manual/en/process/shipping). **A regrind work order does not add to our own stock** — the received tools are recorded as the customer's property, and the reground pieces are returned with a delivery order.
 
-**Close-out** — when an in-progress manufacturing work order has to be stopped partway because the order was cancelled or the drawing changed, use "close out". Good pieces in the middle of the flow go back into stock as WIP (the rest is recorded as scrap) and the work order becomes cancelled. A reason is required, and if the [approval settings](/manual/en/operations/masters/approval-setting/user) use approval for "Work order close-out" and have steps for it, it is applied after approval (otherwise it is applied as soon as it is requested). The original order lines go back to not planned.
+**Close-out** — when an in-progress manufacturing work order has to be stopped partway because the order was cancelled or the drawing changed, use "close out". Good pieces in the middle of the flow go back into stock as WIP (the rest is recorded as scrap) and the work order becomes cancelled. A reason is required, and if the [approval settings](/manual/en/operations/configuration/approval-setting/user) use approval for "Work order close-out" and have steps for it, it is applied after approval (otherwise it is applied as soon as it is requested). The original order lines go back to not planned.
 
 ![Product stock transaction history. The stock-in record is highlighted with a red box](../assets/screenshots/flow-inventory-in-01.png)
 

@@ -5,7 +5,7 @@ screenshots: [login-history-user-01]
 ---
 这是一个可以集中查询「**谁、什么时候、从哪里、用哪台设备登录**」以及**没有成功的尝试**的应用。操作代码是 `ZL14`。
 
-从电脑（Web）的登录、从现场共享平板（共用终端）的登录，以及社外人员进入[客户门户](/manual/zh/operations/system/portal/user)的记录，会显示在同一个画面里。
+从电脑（Web）的登录、从现场共享平板（共用终端）的登录，以及社外人员进入[客户门户](/manual/zh/operations/integrations/portal/user)的记录，会显示在同一个画面里。
 
 这是只能查看的应用。无法从这个画面修改或删除记录。
 
@@ -183,7 +183,7 @@ A. 「未管理」的意思是「没有属于公司设备的证据」，并不�
 A. 这个画面只能看到登录本身。之后的操作请在[操作历史](/manual/zh/operations/system/activity-log/user)（`ZL11`）中查询。
 
 **Q. 我只想看共享平板的记录。**
-A. 把「アプリ」筛选为共用终端。想只看某一台时，[设备管理](/manual/zh/operations/system/kiosk-device/user)（`KD11`）的设备详情中有「认证错误」列表。
+A. 把「アプリ」筛选为共用终端。想只看某一台时，[设备管理](/manual/zh/operations/kiosk/kiosk-device/user)（`KD11`）的设备详情中有「认证错误」列表。
 
 **Q. 较早的记录查不到。**
 A. 记录会自动删除（成功 180 天 / 失败 400 天）。需要调查更早的内容时，请与系统管理员联系。

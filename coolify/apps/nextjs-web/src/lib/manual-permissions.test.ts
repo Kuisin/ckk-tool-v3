@@ -174,7 +174,7 @@ describe("参照ページ「権限とロール」", () => {
    */
   it("承認は CA11 のマニュアルへ案内するだけで、ここでは説明しない", () => {
     const md = buildPermissionsReferencePage("ja");
-    expect(md).toContain("(operations/masters/approval-setting/user)");
+    expect(md).toContain("(operations/configuration/approval-setting/user)");
     // 段・グループ・代理といった CA11 側の説明を持ち込まない
     for (const word of [
       "承認グループに入っている",

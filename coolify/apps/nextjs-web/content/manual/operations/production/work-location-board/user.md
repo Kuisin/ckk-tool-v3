@@ -21,7 +21,7 @@ screenshots: [work-location-board-01]
 
 ## 用語（このページで出てくる言葉）
 
-- **作業場所** … 機械や区画など、工程を行う場所です（[作業場所](/manual/ja/operations/masters/work-location/user)マスタで登録します）。
+- **作業場所** … 機械や区画など、工程を行う場所です（[作業場所](/manual/ja/operations/organization/work-location/user)マスタで登録します）。
 - **作業計画** … 「誰が・いつ・どの作業場所で」その工程を行うかの予定です。[指示書](/manual/ja/operations/production/work-order/user)の工程ごとに入れます。
 - **持ち越し** … 前の日までの計画で、まだ終わっていない工程です。
 - **作業中** … その作業場所で実績を記録した、進行中の工程です。

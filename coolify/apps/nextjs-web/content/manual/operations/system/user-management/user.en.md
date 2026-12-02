@@ -31,7 +31,7 @@ You cannot add a person or change a name or email here (those are brought in fro
 
 ## How to open it
 
-Press **ユーザー** (Users) inside 「システム」 (System) on the home screen. Or type `ZU11` into the search box at the top of the screen.
+Press **ユーザー** (Users) inside 「システム管理」 (Administration) on the home screen. Or type `ZU11` into the search box at the top of the screen.
 
 ## How to read the screen
 
@@ -88,7 +88,7 @@ This is the list of what the person can actually do right now. However many role
 Here is how to read the table.
 
 - 「**権限コード**」 (Permission code) … which permission it is. The permission's name (for example 見積書 (quotes) or システム管理 (system administration)) is shown on top, with its short code (`quote`, `system` and so on) in small letters below. When you ask about it, either one is fine.
-- 「**アクション**」 (Action) … what the person may do: 閲覧 (look only), 作成 (create), 更新 (change), 削除 (remove), 書き出し (export), and 管理 (operations for administrators). Note that whether someone can **approve** documents is not decided here — who can approve is decided by the approval groups in [承認設定](/manual/en/operations/masters/approval-setting/user) (Approval Settings, CA11).
+- 「**アクション**」 (Action) … what the person may do: 閲覧 (look only), 作成 (create), 更新 (change), 削除 (remove), 書き出し (export), and 管理 (operations for administrators). Note that whether someone can **approve** documents is not decided here — who can approve is decided by the approval groups in [承認設定](/manual/en/operations/configuration/approval-setting/user) (Approval Settings, CA11).
 - 「**スコープ**」 (Scope) … how far the permission reaches: 全社 (the whole company), 拠点 (their own site only), 地域 (their own region only), 自分の担当 (only the data they are responsible for), and so on. For site and region, the targets follow in brackets.
 
 When there is nothing, 「**権限がありません**」 (No permissions) is shown.

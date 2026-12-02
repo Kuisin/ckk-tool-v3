@@ -53,7 +53,7 @@ screenshots: [my-tasks-01]
 - **注文請書** … 確定前の承認（[注文請書](/manual/ja/operations/sales/order-acceptance/user) SO11）
 - **注文請書キャンセル依頼** … 確定済みの注文請書をキャンセルするための依頼。行をクリックすると、その注文請書の画面が開きます
 - **価格表** … 価格試算から引き継いでいない単価を入れた価格表だけが承認を通ります（[価格表](/manual/ja/operations/sales/price-list/user) SP21）
-- **設計依頼書** … [設計依頼書](/manual/ja/operations/sales/design-request/user) WD11
+- **設計依頼書** … [設計依頼書](/manual/ja/operations/production/design-request/user) WD11
 - **素材発注書** … 発注する前の承認（[素材発注書](/manual/ja/operations/purchasing/purchase-order/user) PO11）
 - **購買依頼** … [購買依頼](/manual/ja/operations/purchasing/purchase-request/user) PR11
 - **設計図の版** … 図面の版を確定する前の承認（[設計図](/manual/ja/operations/production/design-file/user) WD21）
@@ -177,7 +177,7 @@ A. 理由が空のままです。理由は必ず必要なので、内容を書�
 A. ほかの承認できる人が先に処理した可能性があります。処理が済んだ依頼はこの一覧から自動で消えます。書類そのものは、それぞれのアプリから開けます。
 
 **Q. 自分が休みのあいだ、承認が止まってしまいます。**
-A. 期間を決めて代理の人を設定できます。[承認設定](/manual/ja/operations/masters/approval-setting/user)の設定になるので、管理者に相談してください。
+A. 期間を決めて代理の人を設定できます。[承認設定](/manual/ja/operations/configuration/approval-setting/user)の設定になるので、管理者に相談してください。
 
 **Q. 使わないタブを消したいです。**
 A. 画面右上の「表示するタブ」から非表示にできます。あとから戻すこともできます。

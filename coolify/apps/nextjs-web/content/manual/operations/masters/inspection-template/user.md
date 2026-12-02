@@ -31,7 +31,7 @@ screenshots: [master-inspection-template-list-01, master-inspection-template-new
 
 - このアプリを使うには **マスタの権限** が必要です。
 - ひな形を検査の工程に結びつけたいときは、先に[工程マスタ](/manual/ja/operations/masters/process-step/user)に検査の工程が登録されている必要があります。
-- 検査の結果を決まった人だけに検収させたいときは、先に[承認設定](/manual/ja/operations/masters/approval-setting/user)で承認グループを作っておくと選びやすくなります（人を直接選ぶこともできます）。
+- 検査の結果を決まった人だけに検収させたいときは、先に[承認設定](/manual/ja/operations/configuration/approval-setting/user)で承認グループを作っておくと選びやすくなります（人を直接選ぶこともできます）。
 
 ## 画面の見かた
 
@@ -89,7 +89,7 @@ screenshots: [master-inspection-template-list-01, master-inspection-template-new
 
 現場が記録した検査の結果を、だれが検収できるかを決めます。
 
-- 「**グループ**」を選ぶと、[承認設定](/manual/ja/operations/masters/approval-setting/user)の承認グループから選べます。
+- 「**グループ**」を選ぶと、[承認設定](/manual/ja/operations/configuration/approval-setting/user)の承認グループから選べます。
 - 「**カスタム**」を選ぶと、この検査表だけの承認者を名前で検索して追加できます（何人でも選べます）。
 - 何も選ばなければ「**未設定（誰でも検収可）**」になります。
 

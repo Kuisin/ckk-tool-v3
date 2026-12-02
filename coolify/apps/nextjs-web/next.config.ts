@@ -12,7 +12,7 @@ const MANUAL_APP_CATEGORY: Record<string, string> = {
   "price-list": "sales",
   quote: "sales",
   "order-acceptance": "sales",
-  "design-request": "sales",
+  "design-request": "production",
   "purchase-request": "purchasing",
   "purchase-order": "purchasing",
   "material-receipt": "purchasing",
@@ -32,7 +32,7 @@ const MANUAL_APP_CATEGORY: Record<string, string> = {
   "delivery-note": "shipping",
   invoice: "billing",
   "billing-closing": "billing",
-  "product-type": "system",
+  "product-type": "masters",
 };
 
 /**
@@ -368,7 +368,7 @@ const nextConfig: NextConfig = {
       {
         source:
           "/manual/:lang(ja|en|zh)/operations/masters/approval-group/:path*",
-        destination: "/manual/:lang/operations/masters/approval-setting/:path*",
+        destination: "/manual/:lang/operations/configuration/approval-setting/:path*",
         permanent: true,
       },
 

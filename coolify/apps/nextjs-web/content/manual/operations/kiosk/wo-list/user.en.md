@@ -37,7 +37,7 @@ flowchart TD
 ## Before you start
 
 - You need the same **work order** permission as 「工程実行」 (Step execution) to use this app. If you cannot open it, please ask your system administrator.
-- The list shows only work orders that have at least one step done at **this tablet's site**. When no site is set on the tablet, work orders of all sites are shown. The site is set in Device Management (`KD11`).
+- The list shows only work orders that have at least one step done at **this tablet's site**. When no site is set on the tablet, work orders of all sites are shown. The site is set in Devices (`KD11`).
 
 ## How to open it
 

@@ -40,7 +40,7 @@ process-sales
 | 4. 注文を受ける | 顧客から届いた注文書を取り込み、内容を確認して承認を得る | 社内営業補助 | [注文請書](/manual/ja/operations/sales/order-acceptance/user)（`SO11`） |
 | 5. 受注を確定する | 承認された注文請書を確定し、明細ごとに注文明細を作る | 社内営業補助 | 注文明細（`SO21`） |
 | 6. 製造を指示する | 在庫分と製造分に分けて指示書を作る | 社内営業補助 | [指示書](/manual/ja/operations/production/work-order/user)（`WO11`） |
-| （並行）設計図が無いとき | 設計依頼書を起票し、承認を経て製造が図面を作る | 社内営業 / 社内営業補助 → 製造 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） |
+| （並行）設計図が無いとき | 設計依頼書を起票し、承認を経て製造が図面を作る | 社内営業 / 社内営業補助 → 製造 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） |
 
 ## それぞれの段階でおきること
 
@@ -52,11 +52,11 @@ process-sales
 
 ### 2. 顧客ごとの価格を決める（価格表）
 
-顧客と製品の組み合わせで 1 つの価格表を作る。注文種別（本番・テスト・サンプル・その他）ごとに価格を分けて持て、数量の範囲ごとに単価を変えられる。価格表は発行会社（[自社法人](/manual/ja/operations/masters/own-company/user)）ごとに別々に持つ（操作手順 … [標準フロー §2](/manual/ja/process/default-flow#stage-2)）。
+顧客と製品の組み合わせで 1 つの価格表を作る。注文種別（本番・テスト・サンプル・その他）ごとに価格を分けて持て、数量の範囲ごとに単価を変えられる。価格表は発行会社（[自社法人](/manual/ja/operations/organization/own-company/user)）ごとに別々に持つ（操作手順 … [標準フロー §2](/manual/ja/process/default-flow#stage-2)）。
 
 研ぎ直し（再研磨）の役務は価格試算を使わず、[再研磨品目](/manual/ja/operations/masters/regrind-item/user)（`MP21`）に標準価格を持つ。顧客ごとに値段を変えるときだけ価格表を作り、どの工具を研ぐかで値段を分けることもできる。当たる価格表が無い再研磨品目は標準価格になる。
 
-基準単価を手で入れた・価格試算と違う単価にした・段階の単価を上書きした価格表は、[承認設定](/manual/ja/operations/masters/approval-setting/user#custom-value-approval)に「独自値の追加承認」の段があれば承認を通る。**承認依頼中・差し戻しの間は、その価格表は見積書・注文請書の単価に使われない。** 段が無ければそのまま使える。
+基準単価を手で入れた・価格試算と違う単価にした・段階の単価を上書きした価格表は、[承認設定](/manual/ja/operations/configuration/approval-setting/user#custom-value-approval)に「独自値の追加承認」の段があれば承認を通る。**承認依頼中・差し戻しの間は、その価格表は見積書・注文請書の単価に使われない。** 段が無ければそのまま使える。
 
 ![価格表の新規画面。保存ボタンが赤枠で強調されている](../assets/screenshots/flow-price-list-01.png)
 
@@ -64,7 +64,7 @@ process-sales
 
 顧客と製品を選ぶと、価格表から単価が自動で入る。**価格表に無い製品（または数量に合う段階が無い明細）は単価が入らず、見積書を保存できない** — その場合は先に価格試算と価格表を作るか、段階を足す。発行すると PDF が保存され、顧客へ提出できる状態になる（操作手順 … [標準フロー §3](/manual/ja/process/default-flow#stage-3)）。
 
-書類を出す会社（[自社法人](/manual/ja/operations/masters/own-company/user)）が 2 つ以上あるときは、見積書を作るときに**発行会社**を決める（所属拠点が複数の会社にまたがる人にだけ欄が出る）。単価はその会社の価格表から入り、番号もその会社の連番から付く。値引きのある明細には値引きの注意書きが、明細の備考にはその内容が、PDF の明細のすぐ下に印字される。
+書類を出す会社（[自社法人](/manual/ja/operations/organization/own-company/user)）が 2 つ以上あるときは、見積書を作るときに**発行会社**を決める（所属拠点が複数の会社にまたがる人にだけ欄が出る）。単価はその会社の価格表から入り、番号もその会社の連番から付く。値引きのある明細には値引きの注意書きが、明細の備考にはその内容が、PDF の明細のすぐ下に印字される。
 
 ![見積書の発行モーダル。発行ボタンが赤枠で強調されている](../assets/screenshots/flow-quote-issue-01.png)
 
@@ -74,7 +74,7 @@ process-sales
 
 **価格差異の分岐** — 明細の単価は**価格表から自動で入り**、そのままでは編集できない。顧客の注文書に別の単価が書かれていた等で価格表と違う値段で受けるときは、行ごとに「**単価を上書き**」を入れて自分で決める — これは意図的な単価なので価格差異にはならず、承認依頼も止まらない（承認者の画面には「単価の上書き N 件」として出る）。その顧客・製品の価格表が無い明細は、単価を自由に入れる（これも価格差異ではない）。
 
-価格表どおりでない単価（上書き・確認して通した差異・価格表なし・数量段階なし）が 1 行でもあると、[承認設定](/manual/ja/operations/masters/approval-setting/user#custom-value-approval)の「独自値の追加承認」の段が通常の承認の後ろに足される（段が無ければ何も足さない）。
+価格表どおりでない単価（上書き・確認して通した差異・価格表なし・数量段階なし）が 1 行でもあると、[承認設定](/manual/ja/operations/configuration/approval-setting/user#custom-value-approval)の「独自値の追加承認」の段が通常の承認の後ろに足される（段が無ければ何も足さない）。
 
 残る**価格差異**は「上書きしていないのに価格表と食い違っている」行だけで、保存したあとに価格表が変わったときなどに出る。価格表はあるのに数量に合う段階が無い行も、差異と同じ扱いになる。見積書へ戻って価格を調整する / 価格表を直す / 上書きとして受ける、のいずれかを選んでから先へ進める（差異のまま依頼するには確認が要る）。
 
@@ -94,7 +94,7 @@ flowchart TD
 
 ![価格差異が表示された注文請書の詳細画面。差異表示が赤枠で強調されている](../assets/screenshots/flow-order-acceptance-diff-01.png)
 
-**承認の分岐** — 内容が確定したら承認を依頼する。依頼中は編集できない。差し戻された場合は内容を直して再依頼する。何段の承認を通るかは[承認設定](/manual/ja/operations/masters/approval-setting/user)の条件付きルールで決まっており、書類の内容（合計金額・配送方法・担当拠点など）によって段の構成が変わることがある。承認設定で注文請書の「[承認を使う](/manual/ja/operations/masters/approval-setting/user#approval-policy)」を切ってあれば、依頼と同時に「承認済」になる。
+**承認の分岐** — 内容が確定したら承認を依頼する。依頼中は編集できない。差し戻された場合は内容を直して再依頼する。何段の承認を通るかは[承認設定](/manual/ja/operations/configuration/approval-setting/user)の条件付きルールで決まっており、書類の内容（合計金額・配送方法・担当拠点など）によって段の構成が変わることがある。承認設定で注文請書の「[承認を使う](/manual/ja/operations/configuration/approval-setting/user#approval-policy)」を切ってあれば、依頼と同時に「承認済」になる。
 
 ![承認依頼中の注文請書。承認の操作が赤枠で強調されている](../assets/screenshots/flow-order-acceptance-01.png)
 
@@ -110,7 +110,7 @@ flowchart TD
 
 ### （並行）設計依頼
 
-設計図が無い製品では、見積時・受注時のいずれか、またはどちらにも紐づかない**単独**で設計依頼書を起票する。**承認を通ってはじめて着手できる**（段の構成は[承認設定](/manual/ja/operations/masters/approval-setting/user)で決まり、トリガー・依頼区分・優先度で変えられる）。製造が図面を作って[設計図](/manual/ja/operations/production/design-file/user)に版を登録し、依頼を完了する。製品の最新図面が入れ替わるのは、設計図でその版を確定したとき（操作手順 … [標準フロー（並行）設計依頼](/manual/ja/process/default-flow#design-request)）。
+設計図が無い製品では、見積時・受注時のいずれか、またはどちらにも紐づかない**単独**で設計依頼書を起票する。**承認を通ってはじめて着手できる**（段の構成は[承認設定](/manual/ja/operations/configuration/approval-setting/user)で決まり、トリガー・依頼区分・優先度で変えられる）。製造が図面を作って[設計図](/manual/ja/operations/production/design-file/user)に版を登録し、依頼を完了する。製品の最新図面が入れ替わるのは、設計図でその版を確定したとき（操作手順 … [標準フロー（並行）設計依頼](/manual/ja/process/default-flow#design-request)）。
 
 その製品 × 受注元の系列にすでに版があれば**改訂**、無ければ**新規**が自動で決まり（手で切り替えることもできる）、改訂では変更理由が要る。
 
@@ -144,7 +144,7 @@ flowchart TD
 承認依頼が完了しているか、承認者の承認が済んでいるかを確認する。配送方法がユーザー直送なのにエンドユーザーが未指定の場合も、承認依頼・確定ができない — エンドユーザーを指定してから進める。承認済みになったら「確定」を押すと注文明細ができ、指示書へ進められる。
 
 **設計依頼の「承認依頼」が通らない**
-[承認設定](/manual/ja/operations/masters/approval-setting/user)に「設計依頼書」の段が 1 つも登録されていない。段を登録してから依頼を出すか、承認を通さない運用なら「[承認を使う](/manual/ja/operations/masters/approval-setting/user#approval-policy)」を切る（切ると、依頼と同時に「未着手」になる）。
+[承認設定](/manual/ja/operations/configuration/approval-setting/user)に「設計依頼書」の段が 1 つも登録されていない。段を登録してから依頼を出すか、承認を通さない運用なら「[承認を使う](/manual/ja/operations/configuration/approval-setting/user#approval-policy)」を切る（切ると、依頼と同時に「未着手」になる）。
 
 **設計依頼を完了できない**
 その依頼の図面が[設計図](/manual/ja/operations/production/design-file/user)にまだ登録されていない。依頼の画面に出ている「設計図に登録」から登録する（製品・受注元は依頼のものが入る）。

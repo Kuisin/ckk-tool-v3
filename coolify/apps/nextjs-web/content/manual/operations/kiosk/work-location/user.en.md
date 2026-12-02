@@ -37,7 +37,7 @@ flowchart TD
 ## Before you start
 
 - You need the same **work order** permission as 「工程実行」 to use this app. If you cannot open it, please ask your system administrator.
-- This tablet needs a **default work location** set. If it is not set, the camera starts automatically when you open the app, and you are guided to scan a work-location QR code. This is set up in Device Management (`KD11`), so contact your administrator if it needs to be set first.
+- This tablet needs a **default work location** set. If it is not set, the camera starts automatically when you open the app, and you are guided to scan a work-location QR code. This is set up in Devices (`KD11`), so contact your administrator if it needs to be set first.
 
 ## How to open it
 

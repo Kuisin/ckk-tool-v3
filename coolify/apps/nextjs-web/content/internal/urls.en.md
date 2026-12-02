@@ -74,12 +74,14 @@ The old `.kai-lab.net` addresses for `dock` / `monitor` / `chat` still work for 
 | `https://app.ckk-tool.co.jp/admin-manual` | Admin manual (this page — login required) |
 | `https://app.ckk-tool.co.jp/portal` | Partner portal (**for outside business partners**; they sign in with a portal account, not an employee login) |
 
-## System settings screens (`/settings`)
+## Settings and administration screens
 
-Every app in the System category lives under `/settings` in the business app.
-Append the path to `https://app.ckk-tool.co.jp` for production or
-`https://app-dev.ckk-tool.co.jp` for staging. Opening `/settings` on its own takes
-you to the System section of the home screen.
+Settings and administration apps are placed by category: Organization under `/org`,
+Configuration under `/config`, Integrations under `/integration`, Shared devices
+under `/kiosk`, and Administration under `/settings`. Append the path to
+`https://app.ckk-tool.co.jp` for production or `https://app-dev.ckk-tool.co.jp` for
+staging. Opening `/settings` on its own takes you to the Administration section of
+the home screen.
 
 | Path | Operation code | App |
 | --- | --- | --- |

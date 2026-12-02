@@ -1,4 +1,12 @@
 {
-  "title": "现场平板",
-  "pages": ["start", "steps", "wo-list", "work-location"]
+  "title": "共用终端",
+  "pages": [
+    "kiosk-device",
+    "kiosk-card",
+    "kiosk-settings",
+    "start",
+    "steps",
+    "wo-list",
+    "work-location"
+  ]
 }

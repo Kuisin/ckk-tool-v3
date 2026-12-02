@@ -1,5 +1,5 @@
 ---
-title: "QR Card Management — User Manual"
+title: "QR cards — User Manual"
 description: "Operation code KC11. Issues and manages the QR cards employees use to log in to shared plant-floor tablets (kiosk dev…"
 ---
 Operation code **KC11**. Issues and manages the **QR cards** employees use to log in to shared plant-floor tablets (kiosk devices).
@@ -90,5 +90,5 @@ To move a card to a different user, **revoke** the existing card first, then ass
 
 ## Related pages
 
-- Device-side management (linking, activation, floor maps): see [Kiosk Device Management](/admin-manual/en/system/kiosk-devices).
+- Device-side management (linking, activation, floor maps): see [Kiosk Devices](/admin-manual/en/system/kiosk-devices).
 - Initial setup of the tablet itself: see [Kiosk Device Setup](/admin-manual/en/system/kiosk-device-setup).

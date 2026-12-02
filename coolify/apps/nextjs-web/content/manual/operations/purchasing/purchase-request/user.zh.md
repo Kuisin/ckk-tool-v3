@@ -29,7 +29,7 @@ screenshots: [purchase-request-list-01, purchase-request-new-01, purchase-reques
 ## 开始之前
 
 - 想申请的 **材料必须已登记在[材料主数据](/manual/zh/operations/masters/material/user)中**。未登记的材料无法选择。
-- 想指定收货地点时，该 **[据点](/manual/zh/operations/masters/plant/user)必须已登记**。
+- 想指定收货地点时，该 **[据点](/manual/zh/operations/organization/plant/user)必须已登记**。
 - 创建和编辑需要采购权限。看不到按钮时请咨询公司内的负责人。
 
 ## 申请推进的顺序
@@ -63,7 +63,7 @@ flowchart TD
 - **状態**（状态）… 用带颜色的徽章表示当前情况。灰色是「下書き」（草稿），黄色是「承認依頼中」（审批中），蓝色是「承認済」（已审批），紫色是「発注済」（已下单），红色是「差し戻し」（退回）或「キャンセル」（取消）。
 - **主要素材**（主要材料）… 显示第一行的材料。有多行时会加上「他 2 件」（另 2 件）这样的说明。
 - 在上方搜索框输入申请编号、申请人、材料编码，可以筛选出要找的申请。
-- 处理 2 家以上本公司法人单据的人，会在申请编号旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/masters/own-company/user#company-badge)）。
+- 处理 2 家以上本公司法人单据的人，会在申请编号旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/organization/own-company/user#company-badge)）。
 - 用右侧的「**状態**」（状态）可以只显示审批中的申请。
 - 点击某一行，会打开该申请的详情画面。
 
@@ -94,7 +94,7 @@ flowchart TD
 
 状态会变成「**承認依頼中**」（审批中），申请会送到审批人那里。同一份申请也会出现在[未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`）画面上。
 
-> ⚠️ 审批的级数由[审批设置](/manual/zh/operations/masters/approval-setting/user)（`CA11`）决定。如果采购申请的审批流程中一级也没有，就无法提交审批（会显示「审批流程尚未设置」之类的提示）。请联系管理员设置审批。
+> ⚠️ 审批的级数由[审批设置](/manual/zh/operations/configuration/approval-setting/user)（`CA11`）决定。如果采购申请的审批流程中一级也没有，就无法提交审批（会显示「审批流程尚未设置」之类的提示）。请联系管理员设置审批。
 
 > 💡 如果在审批设置中把采购申请的「使用审批」关闭了，点击「**承認依頼**」（提交审批）后会立即变成「**承認済**」（已审批）（会显示「**承認なしで承認済にしました**」（已不经审批设为已审批））。之后可以直接转换为采购单。
 

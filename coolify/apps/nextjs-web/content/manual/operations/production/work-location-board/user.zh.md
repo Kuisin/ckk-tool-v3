@@ -21,7 +21,7 @@ screenshots: [work-location-board-01]
 
 ## 术语（本页出现的词语）
 
-- **作业场所** … 机器、区域等进行工序的场所（在[作业场所](/manual/zh/operations/masters/work-location/user)主数据中登记）。
+- **作业场所** … 机器、区域等进行工序的场所（在[作业场所](/manual/zh/operations/organization/work-location/user)主数据中登记）。
 - **作业计划** … 「谁・何时・在哪个作业场所」进行该工序的安排。按[工单](/manual/zh/operations/production/work-order/user)的工序分别填写。
 - **持ち越し（顺延）** … 计划在之前的日期、但尚未完成的工序。
 - **作業中（作业中）** … 在该作业场所记录了实绩的进行中工序。

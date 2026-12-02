@@ -51,7 +51,7 @@ description: "登录（认证）与可做什么（授权）的机制，权限的
 
 ## 能否审批不由权限决定
 
-谁可以审批单据由**审批设置（CA11）**决定，而非权限。其机制与设置方法请参见「[审批设置](operations/masters/approval-setting/user)」。
+谁可以审批单据由**审批设置（CA11）**决定，而非权限。其机制与设置方法请参见「[审批设置](operations/configuration/approval-setting/user)」。
 
 ## 特权操作 — 仅有权限还不够
 

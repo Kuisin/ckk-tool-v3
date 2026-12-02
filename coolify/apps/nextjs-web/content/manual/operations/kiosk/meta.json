@@ -1,4 +1,12 @@
 {
-  "title": "現場タブレット",
-  "pages": ["start", "steps", "wo-list", "work-location"]
+  "title": "共有端末",
+  "pages": [
+    "kiosk-device",
+    "kiosk-card",
+    "kiosk-settings",
+    "start",
+    "steps",
+    "wo-list",
+    "work-location"
+  ]
 }

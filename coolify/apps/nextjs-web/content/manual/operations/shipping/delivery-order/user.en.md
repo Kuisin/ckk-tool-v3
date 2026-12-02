@@ -48,7 +48,7 @@ When you open the app, you see a list of the delivery orders made so far.
 - **状態 (Status)** … Grey is 「下書き」 (Draft), blue is 「確定」 (Confirmed), green is 「出荷済」 (Shipped).
 - In the search box at the top you can type a delivery order number, a order line number, or a customer name to narrow the list. This box is for **finding delivery orders you have already made**; it is a different box from the one for picking a order line when you make a new delivery order.
 - The list shows **delivery orders sent from the site you belong to**.
-- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the delivery order number ([company badge](/manual/en/operations/masters/own-company/user#company-badge)).
+- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the delivery order number ([company badge](/manual/en/operations/organization/own-company/user#company-badge)).
 - Click a row to open the detail screen for that delivery order.
 
 ## Making a delivery order
@@ -193,7 +193,7 @@ flowchart TD
 
 If you can approve it, a green 「**承認**」 (Approve) card appears at the top of the screen, where you can approve or send it back on the spot. If you cannot, a gray 「**承認依頼中**」 (Pending approval) card appears instead. A rejection turns the card red — 「**差し戻されました**」 (Sent back) — so fix the contents and confirm again.
 
-> 💡 Whether approval is needed comes from the business partner's settings (set separately for **inside** and **outside** the tolerance). **In an environment where no approval flow has been set up at all, or when "use approval" is turned off for delivery orders in [approval settings](/manual/en/operations/masters/approval-setting/user), no approval is requested and it confirms straight away.**
+> 💡 Whether approval is needed comes from the business partner's settings (set separately for **inside** and **outside** the tolerance). **In an environment where no approval flow has been set up at all, or when "use approval" is turned off for delivery orders in [approval settings](/manual/en/operations/configuration/approval-setting/user), no approval is requested and it confirms straight away.**
 
 ### Checking it on the detail screen
 

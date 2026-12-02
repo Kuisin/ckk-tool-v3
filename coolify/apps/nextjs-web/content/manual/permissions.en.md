@@ -51,7 +51,7 @@ The same *View* shows different amounts depending on scope. Limited to a plant, 
 
 ## Permissions do not decide who may approve
 
-Who may approve a document is decided by **承認設定 (CA11)**, not by permissions. How it works and how to set it up is covered in [Approval settings](operations/masters/approval-setting/user).
+Who may approve a document is decided by **承認設定 (CA11)**, not by permissions. How it works and how to set it up is covered in [Approval settings](operations/configuration/approval-setting/user).
 
 ## Privileged operations — permission alone is not enough
 

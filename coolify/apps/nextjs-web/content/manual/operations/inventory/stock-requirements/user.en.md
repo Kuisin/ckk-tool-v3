@@ -69,7 +69,7 @@ A. Even for an order line already partially shipped, the unshipped portion shows
 A. It means that, by that date, on-hand plus expected arrivals will fall short of what's reserved or planned for use. For a material, consider ordering more; for a product, consider reviewing the work order.
 
 **Q. The actual rows are cut off at 300.**
-A. Older records are not shown. If you need more detailed history, use the "取引履歴" (transaction history) tab in [Inventory Management](/manual/en/operations/inventory/inventory-management/user) (IS11) or the [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (IM11) list.
+A. Older records are not shown. If you need more detailed history, use the "取引履歴" (transaction history) tab in [Stock ledger](/manual/en/operations/inventory/inventory-management/user) (IS11) or the [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (IM11) list.
 
 <!-- permissions:start -->
 ## Permissions required

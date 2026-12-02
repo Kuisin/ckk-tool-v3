@@ -30,7 +30,7 @@ It is a view-only app. You cannot correct or erase any record from this screen.
 
 ## How to open it
 
-On the home screen, under 「システム」 (System), press **操作履歴** (Activity Log). Or type `ZL11` into the search box at the top of the screen.
+On the home screen, under 「システム管理」 (Administration), press **操作履歴** (Activity Log). Or type `ZL11` into the search box at the top of the screen.
 
 ## What is recorded and what is not
 

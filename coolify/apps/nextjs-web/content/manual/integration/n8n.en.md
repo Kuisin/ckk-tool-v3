@@ -8,7 +8,7 @@ Step-by-step for building the architecture from the [integration overview](/manu
 
 | Item | Where |
 | --- | --- |
-| An API client (with roles, enabled, token issued) | [API Clients](/manual/en/operations/system/external-api/user) (`XA11`) and Users (`ZU11`) |
+| An API client (with roles, enabled, token issued) | [API Clients](/manual/en/operations/integrations/external-api/user) (`XA11`) and Users (`ZU11`) |
 | An n8n **Header Auth credential** (`Authorization: Bearer <token>`) | n8n Credentials |
 | The signing secret (`whsec_…`) | Shown once when you register the webhook |
 
@@ -78,7 +78,7 @@ flowchart TD
 
 ## About writing
 
-There is no door yet for n8n to **create or change** business data. If you only need to hand over order-form PDFs, use the external intake door of [Order intake](/manual/en/operations/system/order-intake/user) (`XO11`).
+There is no door yet for n8n to **create or change** business data. If you only need to hand over order-form PDFs, use the external intake door of [Order intake](/manual/en/operations/integrations/order-intake/user) (`XO11`).
 
 ## Troubleshooting
 

@@ -103,7 +103,7 @@ flowchart TD
 
 画面の上にカードが出ます。まだ手配していない本数が残っているあいだは「**次のステップ: 指示書の作成**」、手配が済んで未出荷の本数が残っているときは「**次のステップ: 出荷書の作成**」です。カードの「**指示書を作成**」「**出荷書を作成**」を押すと、この注文明細が選ばれた状態で[指示書](/manual/ja/operations/production/work-order/user)や[出荷書](/manual/ja/operations/shipping/delivery-order/user)の作成画面が開きます。
 
-右上の「**…**」（点が 3 つのボタン）には「**指示書を作成**」「**出荷書を作成**」「**設計依頼を起票**」が常に並びます。いま押せない操作は灰色になり、理由（例:「注文請書の確定後に作成できます」）が表示されます。「設計依頼を起票」を押すと、この注文明細が入った状態で[設計依頼書](/manual/ja/operations/sales/design-request/user)の作成画面が開きます。
+右上の「**…**」（点が 3 つのボタン）には「**指示書を作成**」「**出荷書を作成**」「**設計依頼を起票**」が常に並びます。いま押せない操作は灰色になり、理由（例:「注文請書の確定後に作成できます」）が表示されます。「設計依頼を起票」を押すと、この注文明細が入った状態で[設計依頼書](/manual/ja/operations/production/design-request/user)の作成画面が開きます。
 
 ### 印字番号を確かめる [#marking-number]
 
@@ -143,7 +143,7 @@ flowchart TD
 
 ### 設計依頼を見る
 
-「設計」タブに、この注文明細から起票した[設計依頼書](/manual/ja/operations/sales/design-request/user)が並びます。ここからも新しく起票できます。
+「設計」タブに、この注文明細から起票した[設計依頼書](/manual/ja/operations/production/design-request/user)が並びます。ここからも新しく起票できます。
 
 ### キャンセルしたいとき
 
@@ -190,7 +190,7 @@ flowchart TD
 - [注文請書](/manual/ja/operations/sales/order-acceptance/user) — 注文明細を作る・直す画面
 - [指示書](/manual/ja/operations/production/work-order/user) — 製造を進める画面
 - [出荷書](/manual/ja/operations/shipping/delivery-order/user) — 出荷する画面
-- [設計依頼書](/manual/ja/operations/sales/design-request/user) — 図面の作成を頼む画面
+- [設計依頼書](/manual/ja/operations/production/design-request/user) — 図面の作成を頼む画面
 - [在庫台帳](/manual/ja/operations/inventory/inventory-management/user) — 在庫と引き当ての状況
 
 <!-- permissions:start -->

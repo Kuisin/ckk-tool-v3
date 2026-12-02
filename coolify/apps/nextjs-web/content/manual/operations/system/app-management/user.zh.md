@@ -29,7 +29,7 @@ screenshots: [settings-apps-01, settings-apps-filter-01, settings-apps-switch-01
 
 ## 打开方式
 
-点击主页「システム」（系统）中的 **アプリ**（应用）。或者在画面上方的搜索框中输入 `ZA11`。
+点击主页「システム管理」（系统管理）中的 **アプリ**（应用）。或者在画面上方的搜索框中输入 `ZA11`。
 
 ## 画面的看法
 

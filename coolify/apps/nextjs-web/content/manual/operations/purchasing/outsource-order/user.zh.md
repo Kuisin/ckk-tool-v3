@@ -60,7 +60,7 @@ flowchart TD
 
 在上方搜索框输入申请编号、工单编号、产品、工序、外协厂，可以筛选出要找的行。也可以用右侧的「**外注先**」（外协厂）和「**状態**」（状态）筛选。
 
-处理 2 家以上本公司法人单据的人，会在编号旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/masters/own-company/user#company-badge)）。
+处理 2 家以上本公司法人单据的人，会在编号旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/organization/own-company/user#company-badge)）。
 
 ![按状态筛选后的外协委托列表](../../../assets/screenshots/outsource-order-list-02.png)
 

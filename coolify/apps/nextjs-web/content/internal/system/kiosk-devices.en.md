@@ -1,5 +1,5 @@
 ---
-title: "Kiosk Device Management — User Manual"
+title: "Kiosk Devices — User Manual"
 description: "Operation code KD11. Registers and manages the shared plant-floor tablets (kiosk devices): linking, activation, floor…"
 ---
 Operation code **KD11**. Registers and manages the shared plant-floor tablets (kiosk devices): linking, activation, floor-map placement, and usage history.
@@ -111,5 +111,5 @@ In edit mode (toggle switch) you can:
 
 ## Related pages
 
-- Issuing and assigning login QR cards: see [QR Card Management](/admin-manual/en/system/kiosk-cards).
+- Issuing and assigning login QR cards: see [QR cards](/admin-manual/en/system/kiosk-cards).
 - Setting up the tablet itself (APK, kiosk lock, auto-update): see [Kiosk Device Setup](/admin-manual/en/system/kiosk-device-setup).

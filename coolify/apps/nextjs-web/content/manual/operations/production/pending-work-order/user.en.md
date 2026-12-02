@@ -24,7 +24,7 @@ This is the **未処理指示書** (pending work orders) app, where you check to
 
 ## How to open it
 
-Press **未処理指示書** (Pending Work Orders) inside 「生産」 (Production) on the home screen. Or type `WO21` into the search box at the top of the screen. You need work order permission to view it.
+Press **未処理指示書** (Pending work orders) inside 「生産」 (Production) on the home screen. Or type `WO21` into the search box at the top of the screen. You need work order permission to view it.
 
 ## How to read the screen
 

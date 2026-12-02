@@ -94,7 +94,7 @@ Outsourcing does not come from a purchase request or a purchase order but from a
 Check whether the reason for the request says nothing more than "because we need it". It can be judged when it states which step of which product it is for, and by when.
 
 **Approval cannot be requested**
-If 「承認を使う」 (Use approval) is on for purchase requests or material purchase orders but the approval flow has no steps, approval cannot be requested. An administrator creates the steps in [Approval settings](/manual/en/operations/masters/approval-setting/user) (`CA11`) (if you do not route them through approval, turning 「承認を使う」 off makes the approval request go straight to Approved).
+If 「承認を使う」 (Use approval) is on for purchase requests or material purchase orders but the approval flow has no steps, approval cannot be requested. An administrator creates the steps in [Approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`) (if you do not route them through approval, turning 「承認を使う」 off makes the approval request go straight to Approved).
 
 **Stock does not increase**
 The receipt may not have been recorded yet. Record the quantity that arrived and the receiving site — with「入荷完了」(Receiving complete) or「分割入荷」(Partial receipt) on the purchase order for ordered material, or in Material receipt for material bought without a purchase order.

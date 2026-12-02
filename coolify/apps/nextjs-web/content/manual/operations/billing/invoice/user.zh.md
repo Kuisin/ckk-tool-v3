@@ -54,7 +54,7 @@ screenshots: [invoice-list-01, invoice-detail-01, invoice-items-01, invoice-menu
 
 上方会显示请款单号、客户、请款期间、小计、消费税、合计金额（含税）、付款期限、发行日。
 
-- **発行元**（开具方）… 开具这张请款单的本公司（[本公司法人](/manual/zh/operations/masters/own-company/user)）。画面上没有专门的栏位。只有处理 2 个以上法人单据的人，会在标题的请款单号旁看到法人编号的标记（例 `TSP`）（[开具公司标记](/manual/zh/operations/masters/own-company/user#company-badge)）。在创建请款单时，由来源出货的据点决定，之后不会改变。即使是同一客户・同一期间，不同公司的出货也会 **按公司分成不同的请款单**。
+- **発行元**（开具方）… 开具这张请款单的本公司（[本公司法人](/manual/zh/operations/organization/own-company/user)）。画面上没有专门的栏位。只有处理 2 个以上法人单据的人，会在标题的请款单号旁看到法人编号的标记（例 `TSP`）（[开具公司标记](/manual/zh/operations/organization/own-company/user#company-badge)）。在创建请款单时，由来源出货的据点决定，之后不会改变。即使是同一客户・同一期间，不同公司的出货也会 **按公司分成不同的请款单**。
 - **支払期限（付款期限）** … 自动填入。客户登记了**付款日**（每月○日付款）时，是从结算截止日起经过账期天数（至少 1 天）之后的第一个付款日。没有付款日时，是结算截止日加上账期天数（没有约定时是 30 天）后的日期。
 - **会計連携日時（会计对接时间）** … 做出会计软件用文件的日期时间。还没做时显示「**未エクスポート**」（未导出）。
 
@@ -95,7 +95,7 @@ flowchart TD
 
 当天的日期会记为 **発行日（发行日）**。
 
-> 💡 只有含**追加费用**（从[费用主数据](/manual/zh/operations/masters/charge-item/user) `MC11` 追加的费用）的请款单，发行前需要审批。点「発行」（发行）会发出审批申请，画面最上方会显示审批状态。批准后，再点一次「発行」（发行）。批准后修改追加费用，审批会重新来过。[审批设置](/manual/zh/operations/masters/approval-setting/user)里一级都没有，或请款单的「使用审批」已关闭时，不经审批直接发行。
+> 💡 只有含**追加费用**（从[费用主数据](/manual/zh/operations/masters/charge-item/user) `MC11` 追加的费用）的请款单，发行前需要审批。点「発行」（发行）会发出审批申请，画面最上方会显示审批状态。批准后，再点一次「発行」（发行）。批准后修改追加费用，审批会重新来过。[审批设置](/manual/zh/operations/configuration/approval-setting/user)里一级都没有，或请款单的「使用审批」已关闭时，不经审批直接发行。
 
 ### 2. 寄给客户之后
 
@@ -135,7 +135,7 @@ flowchart TD
 
 ![请款单的 PDF 标签页](../../../assets/screenshots/invoice-pdf-01.png)
 
-PDF 右上方的开具方栏中，印的是该请款单 **开具方** 公司的名称・地址・电话号码・合格请款单发行事业者登记号。公司印章（印影）也使用该公司登记的印章。想修改这些内容或登记印章时，请在[本公司法人](/manual/zh/operations/masters/own-company/user)（`OC11`）中操作。
+PDF 右上方的开具方栏中，印的是该请款单 **开具方** 公司的名称・地址・电话号码・合格请款单发行事业者登记号。公司印章（印影）也使用该公司登记的印章。想修改这些内容或登记印章时，请在[本公司法人](/manual/zh/operations/organization/own-company/user)（`OC11`）中操作。
 
 ## 做出会计软件用的文件
 

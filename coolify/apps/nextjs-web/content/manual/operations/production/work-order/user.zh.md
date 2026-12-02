@@ -33,7 +33,7 @@ screenshots: [work-order-list-01, work-order-new-01, work-order-wip-candidates-0
 
 - 首先需要有 **订单明细**（订单明细）。订单明细由[订单请书](/manual/zh/operations/sales/order-acceptance/user)的导入画面生成，可以在「订单明细」画面（操作码 `SO21`）中确认。
 - 在订单明细画面执行「**在庫照合**」（库存核对）后，已有的库存会被为该订单预留。不足的部分用本应用来制造。
-- 负责审批的人必须事先登记在[审批设置](/manual/zh/operations/masters/approval-setting/user)中。
+- 负责审批的人必须事先登记在[审批设置](/manual/zh/operations/configuration/approval-setting/user)中。
 
 ## 画面的看法
 
@@ -41,7 +41,7 @@ screenshots: [work-order-list-01, work-order-new-01, work-order-wip-candidates-0
 
 ![工单列表画面](../../../assets/screenshots/work-order-list-01.zh.png)
 
-- **指示書番号**（工单编号）… 类似 `WOR-2026-00001` 的编号，与其他单据（报价单、订单回执等）格式相同，按开具公司、按会计年度从 1 开始编号（见[单据编号规则](/manual/zh/start#doc-number)）。批次号（类似 `#9001` 的流水号）另行编号，可在详情页面确认。处理两家以上[自有法人](/manual/zh/operations/masters/own-company/user)单据的人，会在编号旁看到开具公司的代码小标记（例如 `TSP`）（见[开具公司标记](/manual/zh/operations/masters/own-company/user#company-badge)）。
+- **指示書番号**（工单编号）… 类似 `WOR-2026-00001` 的编号，与其他单据（报价单、订单回执等）格式相同，按开具公司、按会计年度从 1 开始编号（见[单据编号规则](/manual/zh/start#doc-number)）。批次号（类似 `#9001` 的流水号）另行编号，可在详情页面确认。处理两家以上[自有法人](/manual/zh/operations/organization/own-company/user)单据的人，会在编号旁看到开具公司的代码小标记（例如 `TSP`）（见[开具公司标记](/manual/zh/operations/organization/own-company/user#company-badge)）。
 - **注文明細番号**（订单明细编号）… 作为来源的订单明细编号。未关联订单明细的工单显示「**在庫向け**」（库存用）。
 - **製品**（产品）… 要制造的产品。
 - **種別**（类别）… 分为「**在庫分**」（库存分，使用已有库存）、「**製造分**」（制造分，新制造）和「**再研磨**」（再研磨，接收客户的刀具进行再研磨）。
@@ -171,11 +171,11 @@ flowchart TD
 
 ## 获得审批
 
-工单在获得审批之前无法开始作业。**要通过几级审批**由[审批设置](/manual/zh/operations/masters/approval-setting/user)决定，级数也可能因单据内容而不同。画面上的卡片会显示当前处于第几级。
+工单在获得审批之前无法开始作业。**要通过几级审批**由[审批设置](/manual/zh/operations/configuration/approval-setting/user)决定，级数也可能因单据内容而不同。画面上的卡片会显示当前处于第几级。
 
 > ⚠️ **提交审批之前，作业计划必须齐备。** 每道公司内部工序至少需要 1 行作业计划，填有计划日期以及该工序要求的项目（负责人・作业场所等，参见下方「作业计划与作业实绩」）。不齐备时「**承認依頼**」按钮无法点击，并会提示「**作業計画が揃っていません: ◯◯（作業場所 なし）**」（作业计划不齐备：◯◯（缺作业场所））这样具体缺什么。外协工序和已取消的工序不在此列。
 
-> ⚠️ 若[审批设置](/manual/zh/operations/masters/approval-setting/user)中工单的审批流程一级都没有，提交审批时会显示「**指示書の承認フローが未設定です（承認設定 CA11 で設定してください）**」（工单的审批流程尚未设置），无法受理。请让管理员设置审批级。若审批设置中工单的「**承認を使う**」（使用审批）已关闭，按下「承認依頼」（提交审批）后会立即变为「**承認済**」（已审批）（显示「承認なしで承認済にしました」。见[不使用审批的单据](/manual/zh/operations/masters/approval-setting/user#approval-policy)）。
+> ⚠️ 若[审批设置](/manual/zh/operations/configuration/approval-setting/user)中工单的审批流程一级都没有，提交审批时会显示「**指示書の承認フローが未設定です（承認設定 CA11 で設定してください）**」（工单的审批流程尚未设置），无法受理。请让管理员设置审批级。若审批设置中工单的「**承認を使う**」（使用审批）已关闭，按下「承認依頼」（提交审批）后会立即变为「**承認済**」（已审批）（显示「承認なしで承認済にしました」。见[不使用审批的单据](/manual/zh/operations/configuration/approval-setting/user#approval-policy)）。
 
 1. 在工单画面最上方的卡片中点击「**承認依頼**」（提交审批）。
 2. 状态会变成「**承認依頼中**」（审批中）。从这时起，原来的订单明细将无法编辑。
@@ -331,7 +331,7 @@ flowchart TD
 
 ### 修改分支有时也需要审批
 
-在已审批・进行中的工单上添加、修改或删除分支时，如果[审批设置](/manual/zh/operations/masters/approval-setting/user)中有「工程フロー変更」（工序流程变更）的审批级，变更要**通过审批之后**才会生效。根据设置的内容，会是下面两种之一。
+在已审批・进行中的工单上添加、修改或删除分支时，如果[审批设置](/manual/zh/operations/configuration/approval-setting/user)中有「工程フロー変更」（工序流程变更）的审批级，变更要**通过审批之后**才会生效。根据设置的内容，会是下面两种之一。
 
 - **事前承認**（事前审批）… 变更被搁置，审批完成后才反映到工序上。搁置期间，工单画面上方会出现卡片（可以审批的人会看到审批・退回按钮）。
 - **事後承認**（事后审批）… 变更立即反映到工序上，审批在之后进行。之后被退回时，工序不会自动恢复原状，画面上会出现红色提示。请确认工序，必要时手动改回，然后点击「**確認済みにする**」（标记为已确认）。
@@ -388,7 +388,7 @@ flowchart TD
 
 ![工单中止的画面](../../../assets/screenshots/work-order-abort-01.png)
 
-[审批设置](/manual/zh/operations/masters/approval-setting/user)中“**工单中止**”没有审批级时，或其「**承認を使う**」（使用审批）已关闭时，立即中止（若「承認を使う」已开启却没有审批级，会提示审批流程尚未设置，无法中止）。有审批级时成为审批申请，画面顶部显示“**中止审批中**”。批准前工单仍在进行中。
+[审批设置](/manual/zh/operations/configuration/approval-setting/user)中“**工单中止**”没有审批级时，或其「**承認を使う**」（使用审批）已关闭时，立即中止（若「承認を使う」已开启却没有审批级，会提示审批流程尚未设置，无法中止）。有审批级时成为审批申请，画面顶部显示“**中止审批中**”。批准前工单仍在进行中。
 
 中止后：
 
@@ -513,7 +513,7 @@ flowchart TD
 
 ### 保管场所 [#field-storage-location]
 
-存放做好产品的场所。从[保管场所](/manual/zh/operations/masters/storage-location/user)主数据中选择。还没定的话留空即可。
+存放做好产品的场所。从[保管场所](/manual/zh/operations/organization/storage-location/user)主数据中选择。还没定的话留空即可。
 
 ### 允许交付不足/超出部分 [#field-allow-quantity-variance]
 

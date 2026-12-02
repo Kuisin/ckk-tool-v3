@@ -3,7 +3,8 @@
   "pages": [
     "work-order",
     "pending-work-order",
-    "work-location-board",
-    "design-file"
+    "design-request",
+    "design-file",
+    "work-location-board"
   ]
 }

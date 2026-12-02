@@ -30,7 +30,7 @@ screenshots: [settings-activity-01, settings-activity-filter-01, settings-activi
 
 ## 打开方式
 
-按主页画面「システム」（系统）中的 **操作履歴**（操作历史）。或者在画面上方的搜索框里输入 `ZL11`。
+按主页画面「システム管理」（系统管理）中的 **操作履歴**（操作历史）。或者在画面上方的搜索框里输入 `ZL11`。
 
 ## 会记录和不会记录的内容
 

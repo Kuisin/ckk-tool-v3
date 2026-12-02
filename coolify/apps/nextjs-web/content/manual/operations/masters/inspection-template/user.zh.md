@@ -31,7 +31,7 @@ screenshots: [master-inspection-template-list-01, master-inspection-template-new
 
 - 使用本应用需要 **主数据权限**。
 - 想把样板与检查工序关联时，需要先在[工序主数据](/manual/zh/operations/masters/process-step/user)中登记好检查工序。
-- 想只让特定的人验收检查结果时，先在[审批设置](/manual/zh/operations/masters/approval-setting/user)中建好审批组会更方便选择（也可以直接选人）。
+- 想只让特定的人验收检查结果时，先在[审批设置](/manual/zh/operations/configuration/approval-setting/user)中建好审批组会更方便选择（也可以直接选人）。
 
 ## 界面的看法
 
@@ -89,7 +89,7 @@ screenshots: [master-inspection-template-list-01, master-inspection-template-new
 
 决定谁可以验收现场记录的检查结果。
 
-- 选「**グループ**」（分组）时，可以从[审批设置](/manual/zh/operations/masters/approval-setting/user)的审批组中选择。
+- 选「**グループ**」（分组）时，可以从[审批设置](/manual/zh/operations/configuration/approval-setting/user)的审批组中选择。
 - 选「**カスタム**」（自定义）时，可以按姓名搜索，添加仅用于该检查表的审批人（人数不限）。
 - 什么都不选时，为「**未設定（誰でも検収可）**」（未设置，任何人都可验收）。
 

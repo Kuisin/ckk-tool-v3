@@ -53,7 +53,7 @@ The following document types can appear. Which documents go through approval is 
 - **Order acceptance** — approval before confirmation ([Order acceptance](/manual/en/operations/sales/order-acceptance/user), SO11)
 - **Order acceptance cancellation request** — a request to cancel an already-confirmed order acceptance. Clicking the row opens that order acceptance.
 - **Price list** — only price lists with unit prices not carried over from a price estimate go through approval ([Price list](/manual/en/operations/sales/price-list/user), SP21)
-- **Design request** — [Design request](/manual/en/operations/sales/design-request/user), WD11
+- **Design request** — [Design request](/manual/en/operations/production/design-request/user), WD11
 - **Material purchase order** — approval before ordering ([Material purchase order](/manual/en/operations/purchasing/purchase-order/user), PO11)
 - **Purchase request** — [Purchase request](/manual/en/operations/purchasing/purchase-request/user), PR11
 - **Drawing version** — approval before a drawing version is finalized ([Drawing](/manual/en/operations/production/design-file/user), WD21)
@@ -177,7 +177,7 @@ A. The reason field is empty — it's required. Fill it in and click Send back a
 A. Someone else who could approve it likely already handled it. Completed requests disappear from this list automatically; you can still open the document itself from its own app.
 
 **Q. Approvals stall while I'm away.**
-A. You can set a delegate for a fixed period. This is configured in [Approval settings](/manual/en/operations/masters/approval-setting/user) — ask an administrator.
+A. You can set a delegate for a fixed period. This is configured in [Approval settings](/manual/en/operations/configuration/approval-setting/user) — ask an administrator.
 
 **Q. I want to remove tabs I don't use.**
 A. Hide them from "Tabs to show" at the top right. You can bring them back later.

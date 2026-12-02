@@ -28,7 +28,7 @@ description: "価格試算から入金・会計連携まで、業務をプロセ
 - **ひし形** が分かれ道。枝に書いてあるのがその条件で、線の色は 赤 = 差し戻し・却下、橙 = 例外・不足、青 = ふつうの選択肢、紫 = 利用者が選ぶもの。上へ戻る線は「直してもう一度」のくり返し。
 - 箱の色: 青 = 操作、緑 = 承認、赤 = 差し戻し・エラー、黄 = 待ち、灰 = 終わり（キャンセルなど）、紺 = システムの自動処理。
 - 図は押すと全画面で拡大できる。
-- 表の「段が無いと依頼できない」「段が無ければ素通し」は、[承認設定](/manual/ja/operations/masters/approval-setting/user)（`CA11`）の「**承認を使う**」スイッチをまだ触っていない書類の動きである。スイッチを一度でも切り替えると、オンなら段が無いと依頼できず、オフなら段があっても承認なしで進む（[承認を使わない書類にする](/manual/ja/operations/masters/approval-setting/user#approval-policy)）。
+- 表の「段が無いと依頼できない」「段が無ければ素通し」は、[承認設定](/manual/ja/operations/configuration/approval-setting/user)（`CA11`）の「**承認を使う**」スイッチをまだ触っていない書類の動きである。スイッチを一度でも切り替えると、オンなら段が無いと依頼できず、オフなら段があっても承認なしで進む（[承認を使わない書類にする](/manual/ja/operations/configuration/approval-setting/user#approval-policy)）。
 
 ## 0. 全体の流れ [#overview]
 
@@ -81,7 +81,7 @@ description: "価格試算から入金・会計連携まで、業務をプロセ
 | 16 | 価格表から単価を引く | システム | （自動） | 有効な価格表 × 有効な注文種別 × 今日が有効期間内 × 数量に合う段階 → 単価（基準単価 × 倍率、またはカスタム）と値引き / 再研磨品目で当たる価格表が無ければ標準価格 |
 | 17 | 価格表を直す | 営業 | [価格表](/manual/ja/operations/sales/price-list/user)（`SP21`） | 製品で価格表が無い・無効・期間外 → 保存できない（価格試算と価格表を用意） / 価格表はあるが数量の段階が無い → 保存できない（段階を足す。再研磨でも標準価格に落ちない） |
 | 18 | 下書きで保存する | 営業 | [見積書](/manual/ja/operations/sales/quote/user)（`SQ11`） | 単価・値引き・税は保存時点で固まる / 下書きのうちは編集でき、保存し直すとその時点の価格表で引き直す |
-| 19 | 設計依頼を起票する | 営業 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | 設計図が無いとき。見積書のメニューから起票すると見積書が引き継がれる / 期限切れの見積書からは起票できない / 以後は[設計依頼](#design)の流れ |
+| 19 | 設計依頼を起票する | 営業 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | 設計図が無いとき。見積書のメニューから起票すると見積書が引き継がれる / 期限切れの見積書からは起票できない / 以後は[設計依頼](#design)の流れ |
 | 20 | 発行する | 営業 | [見積書](/manual/ja/operations/sales/quote/user)（`SQ11`） | 有効期限は必須で今日以降 / 発行後は編集も取り消しもできない |
 | 21 | PDF をつくる | システム | （自動） | PDF は発行済の見積書にだけある（下書きでは開けない） |
 | 22 | PDF を再生成する | 営業 | [見積書](/manual/ja/operations/sales/quote/user)（`SQ11`） | PDF の生成に失敗したとき。発行は済んでいる |
@@ -116,7 +116,7 @@ description: "価格試算から入金・会計連携まで、業務をプロセ
 |---|------|------|--------|--------------------|
 | 1 | 注文書を送る | 顧客 | — | 入口はファイル（メール / フォルダ / 優先取込）か手入力。FAX は複合機でスキャンしてファイルにする |
 | 2 | メールを受け取る | システム | （自動） | order-intake@ckk-tool.co.jp 宛の添付（PDF・PNG・JPG・WEBP）を取込フォルダへ置く。添付 1 通 = 1 件。本番環境だけ。失敗したメールは自動で再送しない |
-| 3 | フォルダへ投入する | 管理者 | [注文書取込](/manual/ja/operations/system/order-intake/user)（`XO11`） | 自動スキャン（既定 60 秒）か「今すぐスキャン」。失敗したファイルは「再取込」で同じ番号のまま抽出だけやり直す |
+| 3 | フォルダへ投入する | 管理者 | [注文書取込](/manual/ja/operations/integrations/order-intake/user)（`XO11`） | 自動スキャン（既定 60 秒）か「今すぐスキャン」。失敗したファイルは「再取込」で同じ番号のまま抽出だけやり直す |
 | 4 | ファイルを選ぶ | 営業補助 | [注文請書](/manual/ja/operations/sales/order-acceptance/user)（`SO11`） | 「優先取込」で複数選べる。フォルダを通らず、抽出は待ち行列に積まれる |
 | 5 | 採番して取り込む | システム | （自動） | `ORD-` 番号の注文請書が「取込中」でできる |
 | 6 | AI が読み取る | システム | （自動） | 一時的な失敗 → 7 / 直らない失敗・3 回失敗 → 8 / 成功 → 9 |
@@ -173,22 +173,22 @@ description: "価格試算から入金・会計連携まで、業務をプロセ
 | 1 | 形状を相談する | 顧客 | — | 特別な形状の相談・新製品の検討・社内改善など、図面が要るきっかけ |
 | 2 | 見積書から起票 | 営業 | [見積書](/manual/ja/operations/sales/quote/user)（`SQ11`） | トリガー = 見積時。見積書の「…」→「設計依頼を起票」でその見積書が入る |
 | 3 | 注文明細から起票 | 営業 | [注文明細](/manual/ja/operations/sales/order-line/user)（`SO21`） | トリガー = 受注時。注文明細の「…」→「設計依頼を起票」でその注文明細が入る |
-| 4 | 単独で起票する | 営業 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | トリガー = 単独。参照元は持たない。製品マスタ・見積の「価格表なし」から来ると製品が入った状態で開く |
+| 4 | 単独で起票する | 営業 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | トリガー = 単独。参照元は持たない。製品マスタ・見積の「価格表なし」から来ると製品が入った状態で開く |
 | 5 | 新規か改訂かを判定 | システム | （自動） | 製品 × 受注元の系列に版があれば改訂、無ければ新規。手で切り替えると「手動指定」。区分は作成時の値のまま保存される |
-| 6 | 元図面と理由を入力 | 営業 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | 改訂のときだけ。元図面は空なら最新版、変更理由は必須 |
-| 7 | 下書きを保存する | 営業 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | 製品・担当者は必須。依頼番号 `DSG-` が付き「下書き」。担当者に通知。トリガーと参照元はあとから変えられない |
-| 8 | 承認を依頼する | 営業 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | 下書き・差し戻し → 承認依頼中。承認設定に「設計依頼書」の段が無いと依頼できない |
+| 6 | 元図面と理由を入力 | 営業 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | 改訂のときだけ。元図面は空なら最新版、変更理由は必須 |
+| 7 | 下書きを保存する | 営業 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | 製品・担当者は必須。依頼番号 `DSG-` が付き「下書き」。担当者に通知。トリガーと参照元はあとから変えられない |
+| 8 | 承認を依頼する | 営業 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | 下書き・差し戻し → 承認依頼中。承認設定に「設計依頼書」の段が無いと依頼できない |
 | 9 | 依頼を差し戻す | 承認者 | [未処理一覧](/manual/ja/operations/general/my-tasks/user)（`GT11`） | 理由は必須。承認依頼中 → 差し戻し |
-| 10 | 直して再依頼する | 営業 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | 差し戻しの間は内容を直せる。もう一度「承認依頼」で 8 へ戻る |
+| 10 | 直して再依頼する | 営業 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | 差し戻しの間は内容を直せる。もう一度「承認依頼」で 8 へ戻る |
 | 11 | 依頼を承認する | 承認者 | [未処理一覧](/manual/ja/operations/general/my-tasks/user)（`GT11`） | 段ごとに承認。途中の段は承認依頼中のまま、最後の段で「未着手」 |
 | 12 | 担当者へ着手を通知 | システム | （自動） | 担当者に「着手してください」の通知 |
-| 13 | 依頼をキャンセル | 営業 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | 要らなくなったとき。理由は必須。完了前ならどの状態からでも可（承認依頼中なら承認依頼も取り下げ）。完了後は先に差し戻す |
-| 14 | 着手する | 設計 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | 未着手 → 進行中。依頼者に通知。承認前は着手できない |
-| 15 | 作業ファイルを添付 | 設計 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | 任意。「ファイル」タブ。未着手・進行中のあいだだけ（形式は自由・1 件 20MB まで） |
+| 13 | 依頼をキャンセル | 営業 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | 要らなくなったとき。理由は必須。完了前ならどの状態からでも可（承認依頼中なら承認依頼も取り下げ）。完了後は先に差し戻す |
+| 14 | 着手する | 設計 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | 未着手 → 進行中。依頼者に通知。承認前は着手できない |
+| 15 | 作業ファイルを添付 | 設計 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | 任意。「ファイル」タブ。未着手・進行中のあいだだけ（形式は自由・1 件 20MB まで） |
 | 16 | 設計図に登録する | 設計 | [設計図](/manual/ja/operations/production/design-file/user)（`WD21`） | 製品と受注元は依頼のもので固定。系列の次の番号で下書きの版。系列に確定前の版があると登録できない |
-| 17 | 依頼を完了する | 設計 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | この依頼から出来た版が 1 つ以上（下書きでも可）ないと完了できない。進行中 → 完了。依頼者（見積時は見積の営業担当にも）に通知 |
-| 18 | 完了を差し戻す | 営業 | [設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | 描き直しが要るとき。完了 → 進行中、完了日は消える。承認は取り直さない |
-| 19 | 描き直して再完了 | 設計 | [設計図](/manual/ja/operations/production/design-file/user)（`WD21`）・[設計依頼書](/manual/ja/operations/sales/design-request/user)（`WD11`） | 新しい版を登録してもう一度「完了」。前の版は残る |
+| 17 | 依頼を完了する | 設計 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | この依頼から出来た版が 1 つ以上（下書きでも可）ないと完了できない。進行中 → 完了。依頼者（見積時は見積の営業担当にも）に通知 |
+| 18 | 完了を差し戻す | 営業 | [設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | 描き直しが要るとき。完了 → 進行中、完了日は消える。承認は取り直さない |
+| 19 | 描き直して再完了 | 設計 | [設計図](/manual/ja/operations/production/design-file/user)（`WD21`）・[設計依頼書](/manual/ja/operations/production/design-request/user)（`WD11`） | 新しい版を登録してもう一度「完了」。前の版は残る |
 | 20 | 版を確定に出す | 設計 | [設計図](/manual/ja/operations/production/design-file/user)（`WD21`） | 下書き・差し戻しの版だけ。確定するまでは仕様・ファイルを直せ、版ごと削除もできる |
 | 21 | 版を差し戻す | 承認者 | [未処理一覧](/manual/ja/operations/general/my-tasks/user)（`GT11`） | 承認設定「設計図の版」に段があるときだけ。理由は必須。版は「差し戻し」 |
 | 22 | 版を直して再依頼 | 設計 | [設計図](/manual/ja/operations/production/design-file/user)（`WD21`） | 直してもう一度「承認依頼」 |
@@ -238,7 +238,7 @@ description: "価格試算から入金・会計連携まで、業務をプロセ
 | 16 | 作業計画を入れる | 生産管理 | [指示書](/manual/ja/operations/production/work-order/user)（`WO11`） | 作成画面か、作成後の工程ごとの計画パネルで入れる。担当者・時刻は工程マスタで必須にした工程だけ |
 | 17 | 承認を依頼する | 生産管理 | [指示書](/manual/ja/operations/production/work-order/user)（`WO11`） | 下書きのときだけ。下の 18〜20 のどれかに分かれる |
 | 18 | 計画を補う | 生産管理 | [指示書](/manual/ja/operations/production/work-order/user)（`WO11`） | 依頼の可否 = 計画が不足。社内工程ごとに 計画日 + 必須項目 の計画が 1 行以上要る（外注・キャンセル済みの工程は対象外）→ 補って依頼し直す |
-| 19 | 承認フローを組む | 管理者 | [承認設定](/manual/ja/operations/masters/approval-setting/user)（`CA11`） | 依頼の可否 = フロー未設定。指示書の承認フローに段が無いと依頼できない |
+| 19 | 承認フローを組む | 管理者 | [承認設定](/manual/ja/operations/configuration/approval-setting/user)（`CA11`） | 依頼の可否 = フロー未設定。指示書の承認フローに段が無いと依頼できない |
 | 20 | 承認フローを決める | システム | （自動） | 条件付きルール（種別・予定数量）があれば段の構成が変わる。状態「承認依頼中」、割当明細は編集ロック |
 | 21 | 指示書を承認する | 承認者 | [未処理一覧](/manual/ja/operations/general/my-tasks/user)（`GT11`）→ [指示書](/manual/ja/operations/production/work-order/user)（`WO11`） | 承認できるのは段の承認グループのメンバーと代理だけ。「全員」の段は全員がそろって閉じる |
 | 22 | 直して再依頼する | 生産管理 | [指示書](/manual/ja/operations/production/work-order/user)（`WO11`） | 承認判断 = 差し戻し（理由必須）。「下書き」に戻りロックが外れる → 編集して「再承認依頼」 |
@@ -471,7 +471,7 @@ description: "価格試算から入金・会計連携まで、業務をプロセ
 
 | # | 手順 | 担当 | アプリ | 分かれ道・パターン |
 |---|------|------|--------|--------------------|
-| 1 | 会計連携を設定する | 管理者 | [会計連携](/manual/ja/operations/system/accounting/user)（`XC11`） | 仕訳 CSV の列の並び・文字コード・既定の科目コード。最初に一度 |
+| 1 | 会計連携を設定する | 管理者 | [会計連携](/manual/ja/operations/integrations/accounting/user)（`XC11`） | 仕訳 CSV の列の並び・文字コード・既定の科目コード。最初に一度 |
 | 2 | 毎朝 6 時に締める | システム | （自動） | 起点が「定期の締め」で自動実行が有効な環境だけ。JST 6 時台に 1 日 1 回 |
 | 3 | 試算で確かめる | 経理 | [締日処理](/manual/ja/operations/billing/billing-closing/user)（`BC11`） | 任意。何も書き込まない。未来日も選べる |
 | 4 | 締日処理を実行する | 経理 | [締日処理](/manual/ja/operations/billing/billing-closing/user)（`BC11`） | 手動で締める場合。対象日は今日まで。何度実行しても二重にならない |

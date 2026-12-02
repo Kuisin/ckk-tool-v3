@@ -31,7 +31,7 @@ See **each individual record of stock moving** as a slip. The operation code is 
 | 指示書打ち切り (Work order aborted) | Stopping an in-progress [work order](/manual/en/operations/production/work-order/user) with 「打ち切り」(abort), so the partly processed items go back into stock as WIP |
 | 出荷 (Shipment) | Dispatching via a [delivery order](/manual/en/operations/shipping/delivery-order/user) |
 | 素材入荷 (Material receipt) | Registering a receipt in [Material Receipt](/manual/en/operations/purchasing/material-receipt/user) (PO21) |
-| 在庫移動 (Stock transfer) | Changing storage location via "Move" in [Inventory Management](/manual/en/operations/inventory/inventory-management/user) (IS11) |
+| 在庫移動 (Stock transfer) | Changing storage location via "Move" in [Stock ledger](/manual/en/operations/inventory/inventory-management/user) (IS11) |
 | 引当予約 (Stock reservation) | Stock being held via an order line's "stock check", or a work order being approved |
 | 予約解除 (Reservation released) | A hold being released |
 | 棚卸調整 (Adjustment) | Confirming a [Stock Take](/manual/en/operations/inventory/stock-takes/user) (IC11) with a discrepancy to correct (a stock take with no discrepancy creates no slip) |

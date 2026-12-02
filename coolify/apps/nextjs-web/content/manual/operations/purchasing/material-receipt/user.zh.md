@@ -28,7 +28,7 @@ screenshots: [material-receipt-list-01, material-receipt-new-01, material-receip
 ## 开始之前
 
 - 送到的 **材料必须已登记在[材料主数据](/manual/zh/operations/masters/material/user)中**。未登记的材料无法选择。
-- 要选择增加库存的据点，该 **[据点](/manual/zh/operations/masters/plant/user)必须已登记**。
+- 要选择增加库存的据点，该 **[据点](/manual/zh/operations/organization/plant/user)必须已登记**。
 - 登记需要材料到货权限。看不到按钮时请咨询公司内的负责人。
 
 > ⚠️ **本画面仅用于不经采购单购买的材料（直接采购）。** 通过采购单订购的材料送到时，无论全部还是部分，都不要在本画面（「新規作成」（新建）、「納品書から登録」（从送货单登记））登记。在本画面登记的到货 **不会关联到采购单**，因此采购单的剩余数量不会减少，之后再点击「入荷完了」（到货完成）时，**同样的材料会再次入库**。订购的材料请在[材料采购单](/manual/zh/operations/purchasing/purchase-order/user)画面上，全部送到时点击「**入荷完了**」（到货完成），只送到一部分时点击「**分割入荷**」（分批到货）。到货记录会自动生成。

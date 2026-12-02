@@ -24,7 +24,7 @@ sequenceDiagram
 
 ## 登録する
 
-1. [API クライアント](/manual/ja/operations/system/external-api/user)（`XA11`）を開き、下の「**外向き Webhook**」の「新規」を押します。
+1. [API クライアント](/manual/ja/operations/integrations/external-api/user)（`XA11`）を開き、下の「**外向き Webhook**」の「新規」を押します。
 2. 名前・API クライアント・送信先 URL・受け取りたいイベントを選んで保存します。
 3. **署名鍵（`whsec_…`）が 1 度だけ表示されます。** 必ず控えてください（再表示はできません。失くしたら「署名鍵を再発行」します）。
 4. 「**テスト送信**」で疎通を確かめます（`webhook.ping` が 1 通飛びます）。

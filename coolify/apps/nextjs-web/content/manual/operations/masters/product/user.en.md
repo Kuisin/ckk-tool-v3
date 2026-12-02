@@ -98,7 +98,7 @@ The screen of a saved product has five tabs (an other-company product has no 「
 - **関連** (Related) … this product's drawings (one series per ordering customer), design requests and price lists, listed per customer. Click one to open it.
 - **履歴** (History) … the record of when and who changed this registration.
 
-To correct the content, press 「**編集**」 (Edit) at the top right of the screen. When you need a drawing made, 「**設計依頼を起票**」 (Raise a design request) in the menu at the top right (the button with three dots) opens a new [design request](/manual/en/operations/sales/design-request/user) with this product already chosen.
+To correct the content, press 「**編集**」 (Edit) at the top right of the screen. When you need a drawing made, 「**設計依頼を起票**」 (Raise a design request) in the menu at the top right (the button with three dots) opens a new [design request](/manual/en/operations/production/design-request/user) with this product already chosen.
 
 ## Registering customer product codes
 
@@ -125,7 +125,7 @@ The "related" tab shows this product's drawings. **This view is read-only** — 
 
 Each version carries a source tag.
 
-- **依頼 (request)** — registered as the deliverable of a [design request](/manual/en/operations/sales/design-request/user).
+- **依頼 (request)** — registered as the deliverable of a [design request](/manual/en/operations/production/design-request/user).
 - **手動 (manual)** — registered without going through a request.
 
 ## Registering the order of the process steps
@@ -213,7 +213,7 @@ How it is counted. The default is pieces.
 
 The consumption tax category for this product. It decides the tax on quotes and invoices.
 
-Left empty, the **default** of the [tax category](/manual/en/operations/masters/tax-category/user) master applies — normally the standard 10% rate. Only pick a category for products on the reduced rate.
+Left empty, the **default** of the [tax category](/manual/en/operations/configuration/tax-category/user) master applies — normally the standard 10% rate. Only pick a category for products on the reduced rate.
 
 If the business partner has a tax category of its own, **that wins** (for a tax-exempt partner, for example).
 

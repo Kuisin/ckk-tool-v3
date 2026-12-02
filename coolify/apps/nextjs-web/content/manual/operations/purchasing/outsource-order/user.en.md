@@ -60,7 +60,7 @@ When you open the app, you see a list of the steps that have been sent out for o
 
 Type a request number, a work order number, a product, a step, or a partner into the search box at the top to narrow down the list. You can also narrow it down with 「**外注先**」 (outsourcing partner) and 「**状態**」 (status) on the right.
 
-If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the number ([company badge](/manual/en/operations/masters/own-company/user#company-badge)).
+If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the number ([company badge](/manual/en/operations/organization/own-company/user#company-badge)).
 
 ![Outsourcing order list narrowed down by status](../../../assets/screenshots/outsource-order-list-02.png)
 

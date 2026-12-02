@@ -107,3 +107,5 @@ The following Next.js imports are shimmed so designs that reference them still r
 - `next/image` → plain `<img>` tag
 
 In the preview iframe, `useSearchParams` reads the **frame** document’s query string (`window.location` inside the iframe).
+
+> **Frozen snapshot.** The app list and operation codes under `designs/lib/` are an early design-time copy and do not follow the current scheme (`_specs/operation-code.md`). Do not use them as a reference.

@@ -53,7 +53,7 @@ screenshots: [my-tasks-01]
 - **订单确认书** — 确定前的审批（[订单确认书](/manual/zh/operations/sales/order-acceptance/user) SO11）
 - **订单确认书作废申请** — 用于作废已确定订单确认书的申请。点击该行会打开对应订单确认书的画面
 - **价格表** — 只有填入了未从价格试算继承的单价的价格表才需要审批（[价格表](/manual/zh/operations/sales/price-list/user) SP21）
-- **设计委托单** — [设计委托单](/manual/zh/operations/sales/design-request/user) WD11
+- **设计委托单** — [设计委托单](/manual/zh/operations/production/design-request/user) WD11
 - **材料采购单** — 下单前的审批（[材料采购单](/manual/zh/operations/purchasing/purchase-order/user) PO11）
 - **采购申请** — [采购申请](/manual/zh/operations/purchasing/purchase-request/user) PR11
 - **图纸版本** — 确定图纸版本前的审批（[图纸](/manual/zh/operations/production/design-file/user) WD21）
@@ -177,7 +177,7 @@ flowchart TD
 答：可能已被其他可审批的人处理。已处理的申请会自动从列表中消失，单据本身仍可在对应应用中打开查看。
 
 **问：自己休假期间审批会停滞。**
-答：可以设置限定期间的代理人，该设置位于[审批设置](/manual/zh/operations/masters/approval-setting/user)，请联系管理员。
+答：可以设置限定期间的代理人，该设置位于[审批设置](/manual/zh/operations/configuration/approval-setting/user)，请联系管理员。
 
 **问：想隐藏用不到的标签。**
 答：可在画面右上角的「显示的标签页」中隐藏，之后也可以再恢复显示。

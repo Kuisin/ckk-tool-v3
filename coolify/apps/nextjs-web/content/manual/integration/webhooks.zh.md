@@ -24,7 +24,7 @@ sequenceDiagram
 
 ## 登记
 
-1. 打开 [API 客户端](/manual/zh/operations/system/external-api/user)（`XA11`），在下方“**出站 Webhook**”中点击“新建”。
+1. 打开 [API 客户端](/manual/zh/operations/integrations/external-api/user)（`XA11`），在下方“**出站 Webhook**”中点击“新建”。
 2. 选择名称、API 客户端、接收地址 URL 和所需事件后保存。
 3. **签名密钥（`whsec_…`）只显示一次。** 请务必保存（无法再次显示，丢失后请“重新签发签名密钥”）。
 4. 点击“**测试发送**”确认连通（会发送一条 `webhook.ping`）。

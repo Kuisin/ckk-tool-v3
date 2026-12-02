@@ -7,7 +7,7 @@ description: "认证、列表读取（keyset）、增量获取（updatedSince）
 ## 基础
 
 - 基础 URL 为 `https://<主机>/api/v1`（验证环境为 `https://app-dev.ckk-tool.co.jp/api/v1`）。
-- 认证使用 `Authorization: Bearer <令牌>`。令牌在 [API 客户端](/manual/zh/operations/system/external-api/user)（`XA11`）中签发。
+- 认证使用 `Authorization: Bearer <令牌>`。令牌在 [API 客户端](/manual/zh/operations/integrations/external-api/user)（`XA11`）中签发。
 - 连通性检查：`GET /api/v1/me` 会返回调用方名称和**有效权限代码**，可自行排查 403。
 - 机器可读的规格也可通过 `GET /api/v1/openapi.json`（需认证，OpenAPI 3.1）获取。
 

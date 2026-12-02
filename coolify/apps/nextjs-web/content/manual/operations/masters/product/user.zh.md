@@ -98,7 +98,7 @@ flowchart TD
 - **関連**（关联）… 该产品的图纸（按订货方分的系列）、设计委托单和价格表，按客户列出。点击即可打开。
 - **履歴**（历史）… 何时、由谁修改过本登记内容的记录。
 
-想修改内容时，请点击画面右上角的「**編集**」（编辑）。需要制作图纸时，可以从右上角菜单（三个点的按钮）的「**設計依頼を起票**」（创建设计委托），在已选中该产品的状态下新建[设计委托单](/manual/zh/operations/sales/design-request/user)。
+想修改内容时，请点击画面右上角的「**編集**」（编辑）。需要制作图纸时，可以从右上角菜单（三个点的按钮）的「**設計依頼を起票**」（创建设计委托），在已选中该产品的状态下新建[设计委托单](/manual/zh/operations/production/design-request/user)。
 
 ## 登记客户产品编号
 
@@ -125,7 +125,7 @@ flowchart TD
 
 每个版本都带有来源标签。
 
-- **依頼（委托）** … 作为[设计委托单](/manual/zh/operations/sales/design-request/user)的成果登记的版本。
+- **依頼（委托）** … 作为[设计委托单](/manual/zh/operations/production/design-request/user)的成果登记的版本。
 - **手動（手动）** … 不经委托单登记的版本。
 
 ## 登记工序顺序
@@ -213,7 +213,7 @@ flowchart TD
 
 该产品的消费税税种。报价单和请款单的税额由此决定。
 
-留空则按[税种](/manual/zh/operations/masters/tax-category/user)主数据的**默认值**（通常为标准税率 10%）。只有适用减免税率的产品才需要另行选择。
+留空则按[税种](/manual/zh/operations/configuration/tax-category/user)主数据的**默认值**（通常为标准税率 10%）。只有适用减免税率的产品才需要另行选择。
 
 若业务伙伴设置了自己的税种，则**以业务伙伴为准**（例如免税的业务伙伴）。
 

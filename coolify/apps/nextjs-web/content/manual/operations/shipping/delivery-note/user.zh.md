@@ -39,7 +39,7 @@ screenshots: [delivery-note-list-01, delivery-note-detail-noprice-01, delivery-n
 - **状態（状态）** … 蓝色是「発行済」（已发行），绿色是「納品済」（已送达）。自动生成的送货单一开始就是「已发行」。
 - 上面的搜索框里可以输入送货单号、出货单号、送货对象或最终需求方的名称来筛选。
 - 一览里显示的是 **从自己所属据点发出的送货单** 和 **自己做的送货单**。
-- 处理 2 家以上本公司法人单据的人，会在送货单号旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/masters/own-company/user#company-badge)）。
+- 处理 2 家以上本公司法人单据的人，会在送货单号旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/organization/own-company/user#company-badge)）。
 - 点一行就能打开这张送货单的详细界面。
 
 ## 送货单是怎么生成的
@@ -104,7 +104,7 @@ flowchart TD
 
 ## 打印（PDF）
 
-送货单生成后马上就能看到 PDF。开具方栏（公司名称・地址・电话号码・登记号）印的是与来源出货单相同的[本公司法人](/manual/zh/operations/masters/own-company/user)的内容。
+送货单生成后马上就能看到 PDF。开具方栏（公司名称・地址・电话号码・登记号）印的是与来源出货单相同的[本公司法人](/manual/zh/operations/organization/own-company/user)的内容。
 
 - 可以在「**PDF**」标签页里直接在画面中查看 PDF。想重新生成时点「**再生成**」（重新生成）。
 - 从画面右上角的「**…**」（三个点的按钮）选择「**PDFをダウンロード**」（下载 PDF），可以保存为文件。打印请从这里进行。

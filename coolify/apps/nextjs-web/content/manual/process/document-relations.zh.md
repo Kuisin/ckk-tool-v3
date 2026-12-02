@@ -25,7 +25,7 @@ description: "以一张表整理各单据如何制作、能否拆分・合并、
 | [报价单](/manual/zh/operations/sales/quote/user)（`QOT`） | 新建 | ― | ― | 价格表（参照）／订单确认书（可据此接续起草）／设计委托单（可并行起草） |
 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`ORD`） | 导入订单文件（邮件／监控文件夹／上传），或新建。可将报价单作为来源 | ― | ― | 报价单／订单明细（确定时生成）／设计委托单（可并行起草） |
 | 订单明细（`ORD-…-NN`） | 订单确认书确定时自动生成（每条明细 1 件，没有新建・编辑画面） | **可以** — 拆分给多张工单分批安排（分批安排）／拆分给多张出货单分批出货（分批出货） | ― | 订单确认书（父单据）／设计委托单（接单时可起草）／工单／出货单 |
-| [设计委托单](/manual/zh/operations/sales/design-request/user)（`DSG`） | 新建（从报价单・订单明细・产品主数据带来源起草，或不关联任何单据单独起草） | ― | ― | 报价单／订单明细／产品／图纸（完成时登记为版本） |
+| [设计委托单](/manual/zh/operations/production/design-request/user)（`DSG`） | 新建（从报价单・订单明细・产品主数据带来源起草，或不关联任何单据单独起草） | ― | ― | 报价单／订单明细／产品／图纸（完成时登记为版本） |
 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PRQ`） | 新建 | ― | ― | 材料采购单（审批后通过「转换为采购单」1:1 生成） |
 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO`） | 从已批准的采购申请转换而来（1:1），或不经采购申请直接新建 | **可以（分批到货）** — 已订购的数量可以分多次记录到货 | ― | 采购申请（转换来源，可选）／材料到货 |
 | [材料到货](/manual/zh/operations/purchasing/material-receipt/user) | 针对采购单明细的记录，或不经供应商的直接到货记录 | ― | ― | 材料采购单（采购明细，可选） |

@@ -1,5 +1,5 @@
 ---
-title: "Link Management — Operation Manual"
+title: "Links — Operation Manual"
 description: "An app for reviewing external links posted in memos/comments and blocking access to unsafe sites."
 ---
 An app for reviewing **external links** posted in the body of memos and comments, and **blocking** access to unsafe sites. The operation code is `ZK11`.
@@ -23,7 +23,7 @@ You need **system administration permission** to open this app. If you cannot op
 
 ## How to open it
 
-Press **リンク** (Link Management) inside 「システム」 (System) on the home screen. Or type `ZK11` into the search box at the top of the screen.
+Press **リンク** (Links) inside 「システム管理」 (Administration) on the home screen. Or type `ZK11` into the search box at the top of the screen.
 
 ## How to read the screen
 

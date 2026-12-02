@@ -2,7 +2,7 @@
 title: "Kiosk Device Setup"
 description: "Distribution and enrollment manual for the shared plant-floor tablets (kiosk devices). For administrators. QR cards a…"
 ---
-Distribution and enrollment manual for the shared plant-floor tablets (kiosk devices). For administrators. QR cards are issued in QR Card Management (KC11); devices are managed in Device Management (KD11).
+Distribution and enrollment manual for the shared plant-floor tablets (kiosk devices). For administrators. QR cards are issued in QR cards (KC11); devices are managed in Devices (KD11).
 
 ## The dedicated app (APK)
 
@@ -38,7 +38,7 @@ Configure a freshly factory-reset tablet as a dedicated kiosk device — no cabl
 
 Once the app starts, register the device with the system.
 
-1. Create a device profile in Device Management (KD11)
+1. Create a device profile in Devices (KD11)
 2. The tablet shows a link code (QR), valid for 10 minutes
 3. Scan or type that code in KD11 to link it to the profile
 4. **Activate** the linked device — QR-card login is now available on the tablet
@@ -79,7 +79,7 @@ The kiosk runs full-screen with the OS status bar hidden, so the app header alwa
 Even while kiosk-locked, an administrator can temporarily lift the lock to open Android Settings:
 
 1. **Tap the top-right corner 5 times within 3 seconds** (the maintenance dialog opens)
-2. Enter the **admin PIN** and tap **設定を開く** (Open Settings) — the PIN is **shared by all devices and auto-rotates daily at 4:00**; check it on the device detail page in Device Management (KD11) under "PIN・設定コード" (revealing is audit-logged)
+2. Enter the **admin PIN** and tap **設定を開く** (Open Settings) — the PIN is **shared by all devices and auto-rotates daily at 4:00**; check it on the device detail page in Devices (KD11) under "PIN・設定コード" (revealing is audit-logged)
 3. Android Settings opens — **change the Wi-Fi**
 4. Return to the app (back button etc.) and it **re-locks automatically**
 
@@ -206,7 +206,7 @@ You lose only the device token, the attestation key, and the PIN cached on the d
 
 The screen shows a 12-character link code and a QR. It **expires after 10 minutes** — reload the page to issue a new one.
 
-**3. Reopen the profile in KD11.** Open the device in Device Management (KD11) and press 「**リンク解除**」 (Unlink). It returns to PENDING (open) and **keeps its name, plant and floor-map pin** (creating a new profile instead would mean placing the pin again — always unlink). Only PENDING profiles can be linked.
+**3. Reopen the profile in KD11.** Open the device in Devices (KD11) and press 「**リンク解除**」 (Unlink). It returns to PENDING (open) and **keeps its name, plant and floor-map pin** (creating a new profile instead would mean placing the pin again — always unlink). Only PENDING profiles can be linked.
 
 **4. Link and activate.** In KD11 enter the tablet's link code (or scan its QR) → LINKED → press 「**有効化**」 (Activate) → ACTIVE. The tablet detects this by polling, issues its own device token and enters the kiosk screen.
 

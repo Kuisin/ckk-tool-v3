@@ -1,5 +1,5 @@
 ---
-title: "Inventory Management — User Manual"
+title: "Stock ledger — User Manual"
 description: "See how much product, material, and work in progress you have and where it is. Recording a change of storage location is also done here."
 screenshots: [inventory-products-01, inventory-product-detail-01, inventory-materials-01, inventory-material-detail-01, inventory-wip-stock-01, inventory-wip-classify-01, inventory-wip-01, inventory-transfer-01, inventory-locations-01, inventory-transactions-01]
 ---
@@ -70,7 +70,7 @@ flowchart TD
 
 ## The Product tab
 
-![Inventory Management product tab](../../../assets/screenshots/inventory-products-01.png)
+![Stock ledger product tab](../../../assets/screenshots/inventory-products-01.png)
 
 - **製品 (Product)** … the product's name and product code.
 - **拠点 (Site)** … which site it is at.
@@ -99,7 +99,7 @@ Below are 2 tabs:
 
 ## The Material tab
 
-![Inventory Management material tab](../../../assets/screenshots/inventory-materials-01.png)
+![Stock ledger material tab](../../../assets/screenshots/inventory-materials-01.png)
 
 - **素材 (Material)** … the material's code and name.
 - **拠点 (Site)** … which site it is at.
@@ -179,7 +179,7 @@ A heading 「**未分類**」(unclassified) may appear at the top. These are sem
 
 A screen listing how much is currently in progress, by work order and by process step.
 
-![Inventory Management In-process tab](../../../assets/screenshots/inventory-wip-01.png)
+![Stock ledger In-process tab](../../../assets/screenshots/inventory-wip-01.png)
 
 - Grouped by product, with a running total like "計 51" (total 51).
 - Below that, 「**指示書番号**」(work order number) / 「**工程**」(process step) / 「**仕掛数**」(WIP quantity) are listed.
@@ -227,7 +227,7 @@ This operation never happens automatically — like [Manual Stock Movement](/man
 
 A screen for seeing "what is where" in the shape of physical locations.
 
-![Inventory Management location tab](../../../assets/screenshots/inventory-locations-01.png)
+![Stock ledger location tab](../../../assets/screenshots/inventory-locations-01.png)
 
 - Choosing a 「**拠点**」(site) above shows that site's **storage location cards** (name and code).
 - Each card shows a **grid of shelves**, each with the goods and quantity on it. An empty shelf shows 「**空き**」(empty).
@@ -235,13 +235,13 @@ A screen for seeing "what is where" in the shape of physical locations.
 - If the site has a floor map registered with storage-location pins placed, the **floor map** is also shown. Clicking a pin scrolls to and highlights the matching card.
 - When a site has nothing registered, it shows "この拠点には保管場所も在庫もありません" (this site has no storage locations or stock).
 
-Storage locations and shelves themselves are registered in [Storage Location](/manual/en/operations/masters/storage-location/user).
+Storage locations and shelves themselves are registered in [Storage Location](/manual/en/operations/organization/storage-location/user).
 
 Using this app requires the inventory permission.
 
 ## Fields
 
-Inventory Management is mostly a **screen for viewing**, but you enter values only when moving stock to a different location.
+Stock ledger is mostly a **screen for viewing**, but you enter values only when moving stock to a different location.
 
 | Field | Required | What to enter |
 |-------|----------|----------------|

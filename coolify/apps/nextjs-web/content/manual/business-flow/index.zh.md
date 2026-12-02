@@ -28,7 +28,7 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 - **菱形** 表示分支，分支上的文字是条件。线的颜色：红 = 退回・驳回，橙 = 例外・不足，蓝 = 普通选项，紫 = 由用户选择。向上返回的线表示“修改后再来一次”的循环。
 - 方框颜色：蓝 = 操作，绿 = 审批，红 = 退回・错误，黄 = 等待，灰 = 结束（取消等），藏青 = 系统自动处理。
 - 点击图可全屏放大。
-- 表中“没有审批级就无法申请”“没有审批级则直接通过”，是指[审批设置](/manual/zh/operations/masters/approval-setting/user)（`CA11`）中「**承認を使う**」（使用审批）开关从未操作过的单据的行为。开关一旦切换过，开启时没有审批级就无法申请，关闭时即使有审批级也不经审批直接推进（[将某类单据设为不使用审批](/manual/zh/operations/masters/approval-setting/user#approval-policy)）。
+- 表中“没有审批级就无法申请”“没有审批级则直接通过”，是指[审批设置](/manual/zh/operations/configuration/approval-setting/user)（`CA11`）中「**承認を使う**」（使用审批）开关从未操作过的单据的行为。开关一旦切换过，开启时没有审批级就无法申请，关闭时即使有审批级也不经审批直接推进（[将某类单据设为不使用审批](/manual/zh/operations/configuration/approval-setting/user#approval-policy)）。
 
 ## 0. 全流程 [#overview]
 
@@ -81,7 +81,7 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 | 16 | 从价格表取单价 | 系统 | （自动） | 有效价格表 × 有效订单类别 × 今天在有效期内 × 符合数量的档位 → 单价（基准单价 × 系数或自定义）和折扣 / 再研磨服务没有对应价格表时采用标准价格 |
 | 17 | 修正价格表 | 销售 | [价格表](/manual/zh/operations/sales/price-list/user)（`SP21`） | 产品没有价格表、或价格表停用・期外 → 无法保存（准备价格试算和价格表） / 有价格表但没有符合数量的档位 → 无法保存（添加档位；再研磨也不会退回标准价格） |
 | 18 | 保存为草稿 | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | 单价・折扣・税额在保存时固定 / 草稿可编辑，重新保存时按当时的价格表重新取价 |
-| 19 | 发起设计委托 | 销售 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 没有图纸时。从报价单菜单发起会带入该报价单 / 已过期的报价单不能发起 / 之后进入[设计委托](#design)流程 |
+| 19 | 发起设计委托 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 没有图纸时。从报价单菜单发起会带入该报价单 / 已过期的报价单不能发起 / 之后进入[设计委托](#design)流程 |
 | 20 | 发行 | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | 有效期限必填且为今天或以后 / 发行后不能编辑，也不能撤销 |
 | 21 | 生成 PDF | 系统 | （自动） | 只有已发行的报价单才有 PDF（草稿打不开） |
 | 22 | 重新生成 PDF | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | PDF 生成失败时。发行已经完成 |
@@ -116,7 +116,7 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 |---|------|------|------|------------|
 | 1 | 发送订单 | 客户 | — | 入口为文件（邮件 / 文件夹 / 优先导入）或手动。传真用复合机扫描成文件 |
 | 2 | 接收邮件 | 系统 | （自动） | 发往 order-intake@ckk-tool.co.jp 的附件（PDF、PNG、JPG、WEBP）放入导入文件夹。1 个附件 = 1 份。仅正式环境。失败的邮件不会自动重发 |
-| 3 | 放入文件夹 | 管理员 | [订单导入](/manual/zh/operations/system/order-intake/user)（`XO11`） | 自动扫描（默认 60 秒）或“立即扫描”。失败的文件可“重新导入”，沿用原编号只重做提取 |
+| 3 | 放入文件夹 | 管理员 | [订单导入](/manual/zh/operations/integrations/order-intake/user)（`XO11`） | 自动扫描（默认 60 秒）或“立即扫描”。失败的文件可“重新导入”，沿用原编号只重做提取 |
 | 4 | 选择文件 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | “优先导入”可多选。不经文件夹，提取进入等待队列 |
 | 5 | 编号并导入 | 系统 | （自动） | 生成带 `ORD-` 编号、状态“导入中”的订单确认书 |
 | 6 | AI 提取 | 系统 | （自动） | 暂时失败 → 7 / 无法恢复的失败或失败 3 次 → 8 / 成功 → 9 |
@@ -173,22 +173,22 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 | 1 | 咨询形状 | 客户 | — | 特殊形状的咨询、新产品研讨、内部改善等需要图纸的契机 |
 | 2 | 从报价单起草 | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | 触发时机 = 报价时。报价单的“⋯”→“起草设计委托”会带入该报价单 |
 | 3 | 从订单明细起草 | 销售 | [订单明细](/manual/zh/operations/sales/order-line/user)（`SO21`） | 触发时机 = 接单时。订单明细的“⋯”→“起草设计委托”会带入该订单明细 |
-| 4 | 独立起草 | 销售 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 触发时机 = 独立，不关联来源单据。从产品主数据或报价的“无价格表”进入时已带入产品 |
+| 4 | 独立起草 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 触发时机 = 独立，不关联来源单据。从产品主数据或报价的“无价格表”进入时已带入产品 |
 | 5 | 判定新增或修订 | 系统 | （自动） | 产品 × 订货方的系列已有版本则为修订，否则为新增。手动切换时显示“手动指定”。类别按创建时的值保存 |
-| 6 | 输入原图与理由 | 销售 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 仅修订时。原图为空则用最新版，变更理由必填 |
-| 7 | 保存草稿 | 销售 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 产品和负责人必填。分配 `DSG-` 编号，状态为“草稿”。通知负责人。触发时机和来源单据之后不能更改 |
-| 8 | 提交审批申请 | 销售 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 草稿・已退回 → 审批中。审批设置中没有“设计委托单”的审批级时无法提交 |
+| 6 | 输入原图与理由 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 仅修订时。原图为空则用最新版，变更理由必填 |
+| 7 | 保存草稿 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 产品和负责人必填。分配 `DSG-` 编号，状态为“草稿”。通知负责人。触发时机和来源单据之后不能更改 |
+| 8 | 提交审批申请 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 草稿・已退回 → 审批中。审批设置中没有“设计委托单”的审批级时无法提交 |
 | 9 | 退回委托 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 理由必填。审批中 → 已退回 |
-| 10 | 修改后重新申请 | 销售 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 已退回期间可修改内容。再次“审批申请”回到 8 |
+| 10 | 修改后重新申请 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 已退回期间可修改内容。再次“审批申请”回到 8 |
 | 11 | 批准委托 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 逐级批准。中间级仍为审批中，通过最后一级后变为“未开始” |
 | 12 | 通知负责人开工 | 系统 | （自动） | 负责人收到“请开始”的通知 |
-| 13 | 取消委托 | 销售 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 不再需要时。理由必填。完成前任何状态都可以（审批中时一并撤回审批申请）。完成后需先退回 |
-| 14 | 开始作业 | 设计 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 未开始 → 进行中。通知申请人。批准前不能开始 |
-| 15 | 添加作业文件 | 设计 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 可选，在“文件”标签。仅在未开始・进行中期间（格式不限，每个 20MB 以内） |
+| 13 | 取消委托 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 不再需要时。理由必填。完成前任何状态都可以（审批中时一并撤回审批申请）。完成后需先退回 |
+| 14 | 开始作业 | 设计 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 未开始 → 进行中。通知申请人。批准前不能开始 |
+| 15 | 添加作业文件 | 设计 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 可选，在“文件”标签。仅在未开始・进行中期间（格式不限，每个 20MB 以内） |
 | 16 | 登记到图纸 | 设计 | [图纸](/manual/zh/operations/production/design-file/user)（`WD21`） | 产品和订货方固定为委托的内容。以系列的下一个编号生成草稿版本。系列中已有未确定版本时无法登记 |
-| 17 | 完成委托 | 设计 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 本委托须至少产生 1 个版本（草稿也可）。进行中 → 已完成。通知申请人（报价时还有报价的销售负责人） |
-| 18 | 退回已完成 | 销售 | [设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 需要重画时。已完成 → 进行中，完成日清除。不重新审批 |
-| 19 | 重画后再完成 | 设计 | [图纸](/manual/zh/operations/production/design-file/user)（`WD21`）・[设计委托单](/manual/zh/operations/sales/design-request/user)（`WD11`） | 登记新版本后再次“完成”。之前的版本保留 |
+| 17 | 完成委托 | 设计 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 本委托须至少产生 1 个版本（草稿也可）。进行中 → 已完成。通知申请人（报价时还有报价的销售负责人） |
+| 18 | 退回已完成 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 需要重画时。已完成 → 进行中，完成日清除。不重新审批 |
+| 19 | 重画后再完成 | 设计 | [图纸](/manual/zh/operations/production/design-file/user)（`WD21`）・[设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 登记新版本后再次“完成”。之前的版本保留 |
 | 20 | 提交版本确定 | 设计 | [图纸](/manual/zh/operations/production/design-file/user)（`WD21`） | 仅限草稿・已退回的版本。确定前可修改规格和文件，也可删除整个版本 |
 | 21 | 退回版本 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 仅当审批设置“图纸版本”有审批级时。理由必填。版本变为“已退回” |
 | 22 | 修改后重新申请 | 设计 | [图纸](/manual/zh/operations/production/design-file/user)（`WD21`） | 修改后再次“审批申请” |
@@ -238,7 +238,7 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 | 16 | 输入作业计划 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 在新建画面或创建后各工序的计划面板中输入。负责人和时间仅在工序主数据设为必填的工序需要 |
 | 17 | 申请审批 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 仅限草稿。分为下面 18〜20 之一 |
 | 18 | 补全计划 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 能否申请 = 计划不足。每个厂内工序需要至少 1 行含计划日和必填项目的计划（外协、已取消的工序除外）→ 补全后重新申请 |
-| 19 | 设置审批流程 | 管理员 | [审批设置](/manual/zh/operations/masters/approval-setting/user)（`CA11`） | 能否申请 = 未设流程。工单审批流程一级都没有时无法申请 |
+| 19 | 设置审批流程 | 管理员 | [审批设置](/manual/zh/operations/configuration/approval-setting/user)（`CA11`） | 能否申请 = 未设流程。工单审批流程一级都没有时无法申请 |
 | 20 | 确定审批流程 | 系统 | （自动） | 有条件规则（类别、计划数量）时审批级的构成会变化。状态「审批中」，所分配明细被锁定 |
 | 21 | 批准工单 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`）→ [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 只有该级审批组的成员和代理人可以批准。「全员」级需全员批准才结束 |
 | 22 | 修改后再申请 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 审批判断 = 退回（必须填写理由）。回到「草稿」并解除锁定 → 编辑后重新申请审批 |
@@ -471,7 +471,7 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 
 | # | 步骤 | 负责 | 应用 | 分支与模式 |
 |---|------|------|------|------------|
-| 1 | 设置会计对接 | 管理员 | [会计对接](/manual/zh/operations/system/accounting/user)（`XC11`） | 分录 CSV 的列顺序、字符编码、默认科目代码。最初设置一次 |
+| 1 | 设置会计对接 | 管理员 | [会计对接](/manual/zh/operations/integrations/accounting/user)（`XC11`） | 分录 CSV 的列顺序、字符编码、默认科目代码。最初设置一次 |
 | 2 | 每天 6 点结算 | 系统 | （自动） | 仅限起点为“定期结算”且启用了自动执行的环境。每天 JST 6 点时段执行一次 |
 | 3 | 先试算确认 | 财务 | [结算处理](/manual/zh/operations/billing/billing-closing/user)（`BC11`） | 可选。不写入任何数据。可选未来日期 |
 | 4 | 执行结算处理 | 财务 | [结算处理](/manual/zh/operations/billing/billing-closing/user)（`BC11`） | 手动结算时。对象日期最晚为今天。重复执行也不会重复请款 |

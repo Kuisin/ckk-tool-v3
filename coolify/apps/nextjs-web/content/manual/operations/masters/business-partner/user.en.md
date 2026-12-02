@@ -137,7 +137,7 @@ A 「**顧客情報**」 (Customer information) area appears.
 
 Two more areas follow:
 
-- 「**会計連携**」 (Accounting export) … enter the 「**売掛金 科目コード**」 (Accounts receivable code) and the 「**補助科目コード（得意先）**」 (Sub-account code, customer) that go into the journal CSV handed to the accounting software. Check the values with the accounting staff. If left empty, the default in [Accounting export](/manual/en/operations/system/accounting/user) is used.
+- 「**会計連携**」 (Accounting export) … enter the 「**売掛金 科目コード**」 (Accounts receivable code) and the 「**補助科目コード（得意先）**」 (Sub-account code, customer) that go into the journal CSV handed to the accounting software. Check the values with the accounting staff. If left empty, the default in [Accounting export](/manual/en/operations/integrations/accounting/user) is used.
 - 「**営業担当**」 (Sales rep) … register your own company's sales staff in charge of this customer. The steps are:
   1. Press 「**営業担当を追加**」 (Add a sales rep).
   2. In the field that appears, choose the employee in charge.
@@ -402,7 +402,7 @@ Whether a [delivery order](/manual/en/operations/shipping/delivery-order/user) w
 
 ### Accounts receivable code / Sub-account code (customer) [#field-receivable-account]
 
-Numbers used when the journal CSV for the accounting software is exported from invoices. Up to 16 half-width letters and digits; you can save with them empty. If the accounts receivable code is empty, the default in [Accounting export](/manual/en/operations/system/accounting/user) is used. The sub-account code is the customer number on the accounting software side, and is not the same as your in-house customer code.
+Numbers used when the journal CSV for the accounting software is exported from invoices. Up to 16 half-width letters and digits; you can save with them empty. If the accounts receivable code is empty, the default in [Accounting export](/manual/en/operations/integrations/accounting/user) is used. The sub-account code is the customer number on the accounting software side, and is not the same as your in-house customer code.
 
 ### Sales rep [#field-sales-reps]
 

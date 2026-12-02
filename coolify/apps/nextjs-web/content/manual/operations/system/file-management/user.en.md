@@ -43,7 +43,7 @@ flowchart TD
 
 ## How to open it
 
-On the home screen, under 「システム」 (System), press **ファイル** (Files). Or type `ZF11` into the search box at the top of the screen.
+On the home screen, under 「システム管理」 (Administration), press **ファイル** (Files). Or type `ZF11` into the search box at the top of the screen.
 
 ## Reading the screen
 

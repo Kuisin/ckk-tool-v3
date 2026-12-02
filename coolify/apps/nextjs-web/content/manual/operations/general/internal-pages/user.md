@@ -27,7 +27,7 @@ screenshots: [internal-pages-list-01, internal-page-detail-01, internal-page-arc
 
 - 文書を作るには作成の権限が要ります（持っていないときは「文書を作る」ボタンが出ません）。
 - 一覧には、自分が読める文書だけが出ます。一覧には「タイトル」「状態」（下書き / 公開承認依頼中 / 公開中 / アーカイブ）「公開版」「未解決」（まだ解決していないコメントの数）「更新日」が並びます。
-- 公開に承認を使う場合は、[承認設定](/manual/ja/operations/masters/approval-setting/user)で段を決めておきます。
+- 公開に承認を使う場合は、[承認設定](/manual/ja/operations/configuration/approval-setting/user)で段を決めておきます。
 
 ![社内文書の一覧](../../../assets/screenshots/internal-pages-list-01.png)
 

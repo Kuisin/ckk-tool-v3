@@ -27,7 +27,7 @@ An app for **writing and sharing documents inside the company** — procedures, 
 
 - Creating a document needs the Create permission (without it, the 「文書を作る」 (Create document) button does not appear).
 - The list shows only documents you can read. It shows 「タイトル」 (Title), 「状態」 (Status: Draft / Pending publish approval / Published / Archived), 「公開版」 (Published version), 「未解決」 (Unresolved — the number of comments not yet resolved) and 「更新日」 (Updated).
-- If publishing is to use approval, set up the steps in [Approval settings](/manual/en/operations/masters/approval-setting/user) beforehand.
+- If publishing is to use approval, set up the steps in [Approval settings](/manual/en/operations/configuration/approval-setting/user) beforehand.
 
 ![Internal document list](../../../assets/screenshots/internal-pages-list-01.png)
 

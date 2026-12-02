@@ -45,7 +45,7 @@ When you open the app, you see the list of the order forms that have been import
 
 ![Order acceptance list screen](../../../assets/screenshots/order-acceptance-list-01.en.png)
 
-- **番号 (number)** … a number starting with `ORD-`. It is added automatically when the form is imported. People who handle documents of two or more own companies see the issuing company's code (for example `TSP`) as a small badge next to the number ([Issuing company badge](/manual/en/operations/masters/own-company/user#company-badge)).
+- **番号 (number)** … a number starting with `ORD-`. It is added automatically when the form is imported. People who handle documents of two or more own companies see the issuing company's code (for example `TSP`) as a small badge next to the number ([Issuing company badge](/manual/en/operations/organization/own-company/user#company-badge)).
 - **取込元 (source)** … how it was registered. It is one of 「監視フォルダ」(watched folder), 「優先取込」(priority import) or 「手入力」(typed in).
 - **顧客 (customer)** … rows with an orange 「未特定」(not identified) badge have no customer decided yet.
 - **状態 (status)** … a colored badge shows where it stands now.
@@ -151,10 +151,10 @@ At the top of the screen, 「**製品**」 (products), 「**明細数 / 合計�
 
 ## Which company the order acceptance belongs to (own company) [#own-company]
 
-When two or more companies issue documents ([own companies](/manual/en/operations/masters/own-company/user)), an order acceptance is also created as belonging to **one of them**. If you have only one company, you do not need to think about this.
+When two or more companies issue documents ([own companies](/manual/en/operations/organization/own-company/user)), an order acceptance is also created as belonging to **one of them**. If you have only one company, you do not need to think about this.
 
 - **One order acceptance is one company.** Its number (`ORD-…`) is taken from that company's sequence, and unit prices come from that company's [price lists](/manual/en/operations/sales/price-list/user#per-company).
-- **It is decided when the document is created.** For an order acceptance made by hand, the system looks at the assigned site of the lines → the source quote, and the first company found wins. If none is found it is the default company. For an imported order acceptance it is decided by "own company of the intake channel" in [Order intake](/manual/en/operations/system/order-intake/user#intake-company).
+- **It is decided when the document is created.** For an order acceptance made by hand, the system looks at the assigned site of the lines → the source quote, and the first company found wins. If none is found it is the default company. For an imported order acceptance it is decided by "own company of the intake channel" in [Order intake](/manual/en/operations/integrations/order-intake/user#intake-company).
 - **It cannot be changed afterwards.** If the company is wrong, cancel the order acceptance and create it again.
 - **A line's「担当拠点」(assigned site) must be a site of the same company.** Saving with a site of another company shows「**明細 ◯ 行目: 担当拠点がこの注文請書の自社法人（◯◯）に属していません。注文請書 1 件の明細は同じ自社法人の拠点にしてください**」(line ◯: the assigned site does not belong to this order acceptance's own company; keep the lines of one order acceptance within sites of the same own company). Split the order acceptance for the part handled at another company's site.
 
@@ -165,11 +165,11 @@ You can tell which company an order acceptance belongs to from the company code 
 1. In view mode, press「**承認依頼**」(request approval) in the card at the very top of the screen. (The button is hidden while you are editing — save first.) The button stays disabled while something is missing: the card lists what it is (for example「顧客が未特定です」— no customer —,「明細 2 行目: 単価が未入力です」— no unit price on row 2 —, or「明細 2 行目: 研ぎ直す工具が未選択です」— no tool to regrind on row 2). Fix it with「**編集**」(edit) first.
 2. If there is a price difference (or a row with「数量段階なし」(no quantity tier)), a screen called「価格差異の確認」(check the price difference) appears. Check the contents and press「**差異を確認して依頼**」(confirm the difference and request). Rows with an overridden unit price **do not stop the request** (the price is deliberate), but the approver also sees them as「単価の上書き N 件」(N overridden unit prices).
 
-The status changes to「**承認依頼中**」(pending approval). If「**承認を使う**」(use approval) is turned off for order acceptances in the [approval settings](/manual/en/operations/masters/approval-setting/user#approval-policy), no request is made and it becomes「**承認済**」(approved) right away (the message「承認なしで承認済にしました」— approved without approval — appears).
+The status changes to「**承認依頼中**」(pending approval). If「**承認を使う**」(use approval) is turned off for order acceptances in the [approval settings](/manual/en/operations/configuration/approval-setting/user#approval-policy), no request is made and it becomes「**承認済**」(approved) right away (the message「承認なしで承認済にしました」— approved without approval — appears).
 
-> ⚠️ If the「**注文請書**」(order acceptance) flow in [approval settings](/manual/en/operations/masters/approval-setting/user) has no steps at all, approval cannot be requested (a message says the order acceptance approval flow is not set up). Ask an administrator to add steps. Note that this differs from the cancellation flow, which cancels at once when it has no steps.
+> ⚠️ If the「**注文請書**」(order acceptance) flow in [approval settings](/manual/en/operations/configuration/approval-setting/user) has no steps at all, approval cannot be requested (a message says the order acceptance approval flow is not set up). Ask an administrator to add steps. Note that this differs from the cancellation flow, which cancels at once when it has no steps.
 
-> 💡 How many approval steps there are and who approves is decided in the [approval settings](/manual/en/operations/masters/approval-setting/user). Depending on conditions such as the total amount, the delivery method or the assigned site, the number and makeup of the steps can differ from document to document. If even one row has an overridden unit price, a price difference, 「価格表なし」(no price list) or「数量段階なし」(no quantity tier), the steps of「**独自値の追加承認**」(extra approval for custom values) in the approval settings may be added at the end.
+> 💡 How many approval steps there are and who approves is decided in the [approval settings](/manual/en/operations/configuration/approval-setting/user). Depending on conditions such as the total amount, the delivery method or the assigned site, the number and makeup of the steps can differ from document to document. If even one row has an overridden unit price, a price difference, 「価格表なし」(no price list) or「数量段階なし」(no quantity tier), the steps of「**独自値の追加承認**」(extra approval for custom values) in the approval settings may be added at the end.
 
 ![Order acceptance pending approval](../../../assets/screenshots/order-acceptance-detail-03.png)
 
@@ -205,7 +205,7 @@ When an order is withdrawn, you cancel the **whole order acceptance** (there is 
 1. On a confirmed order acceptance, choose 「**キャンセル依頼**」 (request cancellation) from the 「…」 menu.
 2. Enter the **reason** (required) and press 「**キャンセルを依頼する**」.
 
-If the 「**注文請書キャンセル**」 (order acceptance cancellation) flow in the [approval settings](/manual/en/operations/masters/approval-setting/user) has steps, **nothing changes until approval finishes**. A card appears at the top of the screen. People who can approve see 「**注文請書キャンセルの承認**」 (approve the order acceptance cancellation) with 「**承認**」 (approve) and 「**差し戻し**」 (send back) buttons; everyone else sees 「**注文請書キャンセルの承認依頼中**」 (order acceptance cancellation pending approval). Approvers can also act from the [pending list](/manual/en/operations/general/my-tasks/user). With no steps configured, or with 「**承認を使う**」 (use approval) turned off, the cancellation applies immediately (if 「承認を使う」 is turned on but there are no steps, the request cannot be made).
+If the 「**注文請書キャンセル**」 (order acceptance cancellation) flow in the [approval settings](/manual/en/operations/configuration/approval-setting/user) has steps, **nothing changes until approval finishes**. A card appears at the top of the screen. People who can approve see 「**注文請書キャンセルの承認**」 (approve the order acceptance cancellation) with 「**承認**」 (approve) and 「**差し戻し**」 (send back) buttons; everyone else sees 「**注文請書キャンセルの承認依頼中**」 (order acceptance cancellation pending approval). Approvers can also act from the [pending list](/manual/en/operations/general/my-tasks/user). With no steps configured, or with 「**承認を使う**」 (use approval) turned off, the cancellation applies immediately (if 「承認を使う」 is turned on but there are no steps, the request cannot be made).
 
 On final approval, the following happens automatically:
 
@@ -355,7 +355,7 @@ The site of your own company that mainly handles that line. Choose it when you w
 
 ### Shipping work location [#field-shipping-work-location]
 
-The place where that line's shipping work (packing, loading and so on) is done. Choose from the [work location](/manual/en/operations/masters/work-location/user) master.
+The place where that line's shipping work (packing, loading and so on) is done. Choose from the [work location](/manual/en/operations/organization/work-location/user) master.
 
 ### Line notes [#field-item-notes]
 
