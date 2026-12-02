@@ -1,0 +1,42 @@
+# CKK gh-runner — GitHub Actions のセルフホストランナー（1 台）。
+#
+# **何のため**: nextjs-web CI のうち Playwright の重い 2 本（全画面の読み込み確認・
+# 業務の通し操作）を、GitHub のホストランナーではなくこのサーバーで走らせる。
+# PR のチェックとしては今までどおり出て、マージを止める力もそのまま — 使う計算機
+# だけが変わる。ワークフロー側は `runs-on: [self-hosted, ckk-e2e]`。
+#
+# ⚠️ **Coolify 管理にしない。** `deploy-stack.sh gh-runner` で直接デプロイする。
+# 理由: (1) これは「dev へ入れてよいか」を判定する側で、Coolify が dev を
+# デプロイする前に動く。判定する物を、判定される側の基盤に載せない。
+# (2) privileged（中で Docker を動かす）が要り、Coolify のアプリ定義に持ち込む
+# 利点が無い。
+#
+# **隔離**: ホストの /var/run/docker.sock は**渡さない**。ジョブが立てる使い捨て
+# DB は、このコンテナの中の Docker（DinD）に入る。PR のコードがホストの
+# コンテナ（本番 DB を含む）や `coolify` 網に触れる経路は無い。ポートも
+# 公開しない（ジョブは中の localhost だけを使う）。
+#
+# 登録・更新・障害時の手順は README.md。
+
+services:
+  gh-runner:
+    build: .
+    image: ckk-gh-runner
+    container_name: gh-runner
+    restart: unless-stopped
+    privileged: true # 中で dockerd を動かすため（docker.sock を渡すよりホストから遠い）
+    environment:
+      - RUNNER_REPO_URL=${RUNNER_REPO_URL:-https://github.com/Kuisin/ckk-tool-v3}
+      - RUNNER_NAME=${RUNNER_NAME:-ckk-e2e}
+      - RUNNER_LABELS=${RUNNER_LABELS:-ckk-e2e}
+      # 初回の登録にだけ使う使い捨てトークン（サーバーの .env）。登録後は消してよい。
+      - RUNNER_TOKEN=${RUNNER_TOKEN:-}
+    volumes:
+      # 登録情報（これを消すと再登録が要る）
+      - ${RUNNER_STATE_DIR:-/data/gh-runner/state}:/state
+      # 中の Docker のイメージ置き場（DB イメージを毎回引かないため）
+      - ${RUNNER_DOCKER_DIR:-/data/gh-runner/docker}:/var/lib/docker
+      # ジョブの作業ディレクトリと道具のキャッシュ（Node・pnpm ストア）
+      - ${RUNNER_WORK_DIR:-/data/gh-runner/work}:/actions-runner/_work
+    shm_size: 2gb # Chromium
+    stop_grace_period: 30s

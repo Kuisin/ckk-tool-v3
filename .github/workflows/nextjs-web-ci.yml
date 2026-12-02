@@ -458,7 +458,11 @@ jobs:
     name: nextjs-web — 全画面の読み込み確認 (Playwright)
     needs: changes
     if: needs.changes.outputs.pages == 'true'
-    runs-on: ubuntu-latest
+    # Playwright を全部回す重いジョブは GitHub のホストランナーで走らせない。
+    # サーバー（docker-mac-pro）のセルフホストランナーが拾う —
+    # coolify/common/gh-runner/README.md。ランナーが止まっていると、このジョブは
+    # 失敗ではなく待ち（queued）のままになる。
+    runs-on: [self-hosted, ckk-e2e]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -509,7 +513,11 @@ jobs:
     name: nextjs-web — 業務の通し操作 (Playwright)
     needs: changes
     if: needs.changes.outputs.walkthroughs == 'true'
-    runs-on: ubuntu-latest
+    # Playwright を全部回す重いジョブは GitHub のホストランナーで走らせない。
+    # サーバー（docker-mac-pro）のセルフホストランナーが拾う —
+    # coolify/common/gh-runner/README.md。ランナーが止まっていると、このジョブは
+    # 失敗ではなく待ち（queued）のままになる。
+    runs-on: [self-hosted, ckk-e2e]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
