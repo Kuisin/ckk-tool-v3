@@ -49,6 +49,10 @@ import { permissionActionLabel, permissionScopeLabel } from "@/lib/enum-labels";
 import { localized } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import type { LoginAttemptRow, UserDeviceRow } from "@/lib/login-attempts";
+import {
+  loginHistoryHrefForUser,
+  MAX_LOGIN_HISTORY_DAYS,
+} from "@/lib/login-history-filter-core";
 import { permissionLabel, permissionSummary } from "@/lib/permission-labels";
 import { canUpdateRoles } from "@/lib/user-change-core";
 import type {
@@ -677,7 +681,7 @@ export function UserDetail({
           </Text>
           <Anchor
             component={Link}
-            href="/settings/login-history"
+            href={loginHistoryHrefForUser(user.id)}
             mt="xs"
             size="sm"
           >
@@ -688,9 +692,19 @@ export function UserDetail({
         <>
           {/* ログイン履歴 — 成功・失敗の両方。失敗が続いていれば異常に気づける。 */}
           <Paper p="md" radius="md" withBorder>
-            <Title mb="sm" order={5}>
-              {tr("settings.userDetail.loginHistoryLast30Days")}
-            </Title>
+            <Group justify="space-between" mb="sm" wrap="wrap">
+              <Title order={5}>
+                {tr("settings.userDetail.loginHistoryLast30Days")}
+              </Title>
+              {/* この人に絞った SY0D（全期間）へ。ここは直近 30 日・30 件まで。 */}
+              <Anchor
+                component={Link}
+                href={loginHistoryHrefForUser(user.id, MAX_LOGIN_HISTORY_DAYS)}
+                size="sm"
+              >
+                {tr("settings.userDetail.viewAllLoginHistory")}
+              </Anchor>
+            </Group>
             <LoginAttemptList
               emptyMessage={tr("settings.userDetail.thereAreNoLoginRecordsIn")}
               rows={loginAttempts}

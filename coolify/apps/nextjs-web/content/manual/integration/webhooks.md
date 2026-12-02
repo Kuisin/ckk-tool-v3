@@ -56,8 +56,7 @@ webhook-signature: v1,K5oZfzN95Z9UhFK…=
   "occurredAt": "2026-09-10T04:11:52.881Z",
   "resource": {
     "type": "order_acceptance",
-    "id": "ORD-2026-00042",
-    "key": "CKK/ORD-2026-00042"
+    "id": "CKK~ORD-2026-00042"
   },
   "status": { "from": "DRAFT", "to": "CONFIRMED" },
   "links": {
@@ -68,7 +67,7 @@ webhook-signature: v1,K5oZfzN95Z9UhFK…=
 
 - `id` / `webhook-id` は**再送でも同じ**です。受け取り側の重複排除に使います。
 - `changedFields` は `.updated` のときだけ付き、**項目名だけ**（値は入りません）。`status` は `.status_changed` のときだけ付きます。
-- `resource.id` は画面と同じ書類番号です。**同じ番号が別の発行会社（自社法人）にもあり得る**ので、会社コードを付けた `resource.key`（`<会社コード>/<書類番号>`）も渡します。突き合わせにはこちらを使ってください（番号の決まりは[書類番号のルール](/manual/ja/start#doc-number)）。
+- `resource.id` は **API の一覧が返す `id` と同じ値**です。書類なら会社コード付きの書類番号（`<会社コード>~<書類番号>`）で、番号が別の発行会社（自社法人）と重なっても 1 件に決まります。マスタは主キーです。一覧の `data` から、`id` がこの値の行を選んでください（番号の決まりは[書類番号のルール](/manual/ja/start#doc-number)）。
 - 本体が欲しいときは `links.list` を、API クライアントのトークンで GET します。
 
 ### イベントの種類

@@ -321,7 +321,7 @@ desc: The delivery note travels with the goods. For direct delivery the unpriced
 [role_ship: Mark delivered] <block_apply>
 label: Delivered;
 props: APP_SH02,DN;
-desc: The delivery note becomes Delivered with the date. Only possible once the delivery order is Shipped. Dispatches that got here are billable.;
+desc: The delivery note becomes Delivered with the date. Only possible once the delivery order is Shipped. Billing picks up shipped dispatches whether or not they are marked delivered.;
 if (Return) is (Yes) than #orange
   [role_cust: Return goods] <block_neutral>
   label: Return;

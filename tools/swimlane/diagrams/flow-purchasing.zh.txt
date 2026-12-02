@@ -177,7 +177,7 @@ if (采购方式) is (通过采购单) than #blue
     [role_prod: 申请审批] <block_apply>
     label: 审批申请;
     props: APP_PU01;
-    desc: 审批设置（MS0B）中没有流程则无法申请。状态变为「审批中」，并通知第一级审批组。;
+    desc: 审批设置（MS0B）中「承認を使う」（使用审批）为开启但没有级时无法申请（关闭则不经审批直接「已批准」）。状态变为「审批中」，并通知第一级审批组。;
     if (审批判断) is (退回) than #red
       [role_prod: 修改后重新申请] <block_reject>
       label: 退回;
@@ -217,7 +217,7 @@ if (采购方式) is (通过采购单) than #blue
   [role_purch: 申请审批] <block_apply>
   label: 审批申请;
   props: APP_PU02;
-  desc: 没有审批流程则无法申请。状态变为「审批中」，并通知审批组。;
+  desc: 「承認を使う」（使用审批）为开启但没有级时无法申请（关闭则不经审批直接「已批准」）。状态变为「审批中」，并通知审批组。;
   if (审批判断) is (退回) than #red
     [role_purch: 修改后重新申请] <block_reject>
     label: 退回;

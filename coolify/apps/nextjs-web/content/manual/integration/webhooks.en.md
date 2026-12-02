@@ -56,8 +56,7 @@ webhook-signature: v1,K5oZfzN95Z9UhFK…=
   "occurredAt": "2026-09-10T04:11:52.881Z",
   "resource": {
     "type": "order_acceptance",
-    "id": "ORD-2026-00042",
-    "key": "CKK/ORD-2026-00042"
+    "id": "CKK~ORD-2026-00042"
   },
   "status": { "from": "DRAFT", "to": "CONFIRMED" },
   "links": {
@@ -68,7 +67,7 @@ webhook-signature: v1,K5oZfzN95Z9UhFK…=
 
 - `id` / `webhook-id` are **identical on every retry** — use them to deduplicate.
 - `changedFields` appears only on `.updated` and holds **field names only** (no values). `status` appears only on `.status_changed`.
-- `resource.id` is the document number you see on screen. **The same number can exist under another issuing company**, so `resource.key` (`<company code>/<document number>`) is provided too — match on that (see [Document number rules](/manual/en/start#doc-number)).
+- `resource.id` is **the same value as the `id` the API list returns**. For a document it is the document number with its company code (`<company code>~<document number>`), so it identifies one document even when another issuing company uses the same number; for master data it is the primary key. Pick the row in the list's `data` whose `id` equals it (see [Document number rules](/manual/en/start#doc-number)).
 - To get the row itself, GET `links.list` with the API client's token.
 
 ### Event types

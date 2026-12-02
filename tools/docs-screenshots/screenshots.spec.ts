@@ -72,6 +72,28 @@ const FULL_HEIGHT_CSS = `
 `;
 
 /**
+ * `env: "dev"` の撮影（APP_ENV=dev の 2 本目のアプリ）を main と同じ見た目にする。
+ *
+ * dev のアプリはヘッダーの上にオレンジの開発環境バー（AppHeader.tsx — 高さ
+ * DEV_BAR_HEIGHT = 28px）を出し、ヘッダーをその分だけ高くする。マニュアルに
+ * 「開発環境」の帯が写ると本番の画面ではないように読めるので、帯を消して
+ * ヘッダーの高さを main と同じ 60px に戻す。**ほかの差（ランチャーの未リリース
+ * 印）はホーム画面にしか出ない** — dev で撮るのは開発中の機能の画面だけなので
+ * 気にしなくてよい（ホームは dev で撮らないこと）。
+ *
+ * ヘッダーの直下は [帯（div）, 中身（.mantine-Group-root）] の 2 つで、帯だけが
+ * Group ではない。アプリ側に撮影用の印は足していない。
+ */
+const DEV_LOOK_CSS = `
+  .mantine-AppShell-header > div:first-child:not(.mantine-Group-root) { display: none !important; }
+  .mantine-AppShell-header > .mantine-Group-root { height: 100% !important; }
+  :root, .mantine-AppShell-root {
+    --app-shell-header-height: 60px !important;
+    --app-shell-header-offset: 60px !important;
+  }
+`;
+
+/**
  * 全高撮影の前に、折り返しより下の遅延読み込みを起こしてから先頭へ戻す。
  *
  * Chromium の全高撮影は表示領域を広げて 1 枚に収めるが、**それでは
@@ -297,20 +319,38 @@ for (const shot of shots.filter((s) => !s.external)) {
       // このテストだけ未ログイン状態になる。
       await page.context().clearCookies();
     }
-    if (shot.user === "admin") {
+    if (shot.user === "admin" || shot.env === "dev") {
       // system 権限が必要な画面は管理者（demo1）の storageState に差し替える。
-      // 既定コンテキストの描画設定（viewport/locale/TZ/reducedMotion）を引き継ぐ。
-      const admin = await browser.newContext({
-        storageState: ".auth/admin.json",
+      // env "dev" は開発中の機能を開いた 2 本目のアプリ（DEV_APP_URL）へ向ける —
+      // セッションは DB にあり cookie はポートを区別しないので、同じ storageState が
+      // そのまま効く。既定コンテキストの描画設定（viewport/locale/TZ/reducedMotion）を引き継ぐ。
+      const ctx = await browser.newContext({
+        storageState: shot.user === "admin" ? ".auth/admin.json" : ".auth/state.json",
         viewport: { width: 1440, height: 900 },
         deviceScaleFactor: 2,
         locale: "ja-JP",
         timezoneId: "Asia/Tokyo",
         colorScheme: "light",
         reducedMotion: "reduce",
-        baseURL: process.env.APP_URL ?? "http://localhost:3100",
+        baseURL:
+          shot.env === "dev"
+            ? (process.env.DEV_APP_URL ?? "http://localhost:3103")
+            : (process.env.APP_URL ?? "http://localhost:3100"),
       });
-      page = await admin.newPage();
+      if (shot.env === "dev") {
+        // 最初の描画から帯の無い高さで組ませる（steps の途中の遷移でも効く）。
+        await ctx.addInitScript((css) => {
+          const put = () => {
+            const style = document.createElement("style");
+            style.dataset.shotDevLook = "";
+            style.textContent = css;
+            document.head.appendChild(style);
+          };
+          if (document.head) put();
+          else document.addEventListener("DOMContentLoaded", put, { once: true });
+        }, DEV_LOOK_CSS);
+      }
+      page = await ctx.newPage();
     }
     if (shot.app === "kiosk") {
       // 現場タブレット（別アプリ・別ポート）。端末 cookie に撮影用シードの

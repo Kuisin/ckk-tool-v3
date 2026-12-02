@@ -1,7 +1,7 @@
 ---
 title: "Device Management — User Manual"
 description: "An app for registering the shared tablets placed in the plant so they can be used."
-screenshots: [kiosk-devices-01, kiosk-devices-create-01, kiosk-devices-link-01, kiosk-devices-detail-01, kiosk-devices-edit-01, kiosk-device-settings-01]
+screenshots: [kiosk-devices-01, kiosk-devices-create-01, kiosk-devices-link-01, kiosk-devices-detail-01, kiosk-devices-edit-01, kiosk-device-settings-01, kiosk-devices-displays-01, kiosk-display-detail-01]
 ---
 This is an app for registering the **shared tablets** placed in the plant so that they can be used. The operation code is `SY09`.
 
@@ -224,10 +224,14 @@ This registers the TVs hung on the floor walls (**displays**) to show production
 3. From 「**…**」 on the row, choose 「**ディスプレイをリンク**」 (Link the display). Read the QR shown on the TV with 「**ディスプレイのQRをスキャン**」 (Scan the display's QR code), or enter the 12-character 「**リンクコード**」 (Link code), then press 「**リンク**」 (Link).
 4. From 「**…**」 on the row, choose 「**有効化**」 (Activate). The TV starts showing.
 
+![The 「ディスプレイ」 (Display) tab in device management](../../../assets/screenshots/kiosk-devices-displays-01.png)
+
 Click a row to open the display's detail screen. It has three tabs: 「**表示内容**」 (What to show), 「**設定**」 (Settings), and 「**履歴**」 (History). 「表示内容」 and 「設定」 are changed after pressing 「**編集**」 (Edit).
 
 - 「**表示内容**」 (What to show) … what is shown. Choose 「**アプリの画面**」 (An app screen — production status, pending / awaiting arrangement, shipping schedule, quality / defects, announcement) or 「**画像**」 (Image). When you save, the TV display switches on the spot.
 - 「**設定**」 (Settings) … name, location, site, 「**表示倍率**」 (Zoom, 50–200%), and 「**この画面の表示言語**」 (Display language for this screen).
+
+![Display detail screen](../../../assets/screenshots/kiosk-display-detail-01.png)
 
 With the buttons at the top right of the screen you can, depending on the status, 「**一時停止**」 (Pause), 「**再開**」 (Resume), 「**リンク解除**」 (Unlink), 「**失効**」 (Revoke), or 「**削除**」 (Delete). A paused TV shows 「この画面は一時停止されています。」 (This screen has been paused). Link, activate, unlink, revoke, and delete need approval.
 

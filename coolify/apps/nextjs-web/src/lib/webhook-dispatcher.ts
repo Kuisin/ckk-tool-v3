@@ -43,6 +43,8 @@ import {
   loadPermissionRows,
   loadScopeContext,
 } from "@ckk/authz-core";
+import { apiDocId } from "./api-doc-id-core";
+import { isUuid } from "./audit-record-key-core";
 import { prisma } from "./db";
 import { isDevFeatureEnabled } from "./dev-features";
 import { openSecret } from "./secret-box";
@@ -142,6 +144,32 @@ async function writeCursor(id: bigint): Promise<void> {
   });
 }
 
+/**
+ * 監査行だけでは書類の id（`CKK~…`）が決まらない行を DB で引く。
+ * いまは指示書だけ — record_key が行の uuid（監査の解決方法が numberToUuid）で、
+ * 監査の本文に docRef を書かない呼び出し元が多い。他は buildEventPayload が
+ * 監査行から決める（apiIdFromAudit）。
+ */
+async function resolveAuditIds(
+  rows: { id: bigint; tableName: string; recordKey: string | null }[],
+): Promise<Map<bigint, string | null>> {
+  const out = new Map<bigint, string | null>();
+  const woRows = rows.filter(
+    (r) => r.tableName === "work_orders" && r.recordKey && isUuid(r.recordKey),
+  );
+  if (woRows.length === 0) return out;
+  const wos = await prisma.workOrder.findMany({
+    where: {
+      id: { in: [...new Set(woRows.map((r) => r.recordKey as string))] },
+    },
+    select: { id: true, docRef: true },
+  });
+  const byId = new Map(wos.map((w) => [w.id, apiDocId(w.docRef)]));
+  for (const r of woRows)
+    out.set(r.id, byId.get(r.recordKey as string) ?? null);
+  return out;
+}
+
 export async function enqueueFromAudit(): Promise<number> {
   const cursor = await readCursor();
   const rows = await prisma.auditLog.findMany({
@@ -168,6 +196,7 @@ export async function enqueueFromAudit(): Promise<number> {
   });
 
   const canRead = makeCanRead();
+  const resolvedIds = await resolveAuditIds(rows);
   const tables = new Set(WEBHOOK_RESOURCES.map((r) => r.table));
   const data: {
     endpointId: string;
@@ -186,7 +215,9 @@ export async function enqueueFromAudit(): Promise<number> {
       for (const ep of endpoints) {
         if (!subscribes(ep.eventTypes, type)) continue;
         if (!(await canRead(ep.client.userId, res.permission))) continue;
-        payload ??= JSON.stringify(buildEventPayload(row, type));
+        payload ??= JSON.stringify(
+          buildEventPayload(row, type, resolvedIds.get(row.id)),
+        );
         data.push({
           endpointId: ep.id,
           auditEventId: row.id,

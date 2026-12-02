@@ -1,6 +1,7 @@
 ---
 title: "API Clients — User Manual"
 description: "An app for issuing and managing the credentials (API clients) external systems use to read business data automatically."
+screenshots: [api-clients-list-01, api-clients-edit-01]
 ---
 This app creates and manages **API clients** — the credentials external systems use to **read business data automatically** through `/api/v1`. Its operation code is `SY0I`.
 
@@ -58,6 +59,8 @@ On the right of each row are the 「**トークンを発行**」 (Issue token), 
 
 If any client has an issued token, a separate **token list** appears below the client list. The raw token value is never shown there — only the last four characters, as `••••••ab3x`.
 
+![API client list](../../../assets/screenshots/api-clients-list-01.png)
+
 ## Creating a client
 
 1. Press 「**新規**」 (New) at the top right of the screen.
@@ -73,6 +76,8 @@ The client starts **disabled**, with no token. Activating it and issuing a token
 1. In the list, press 「**編集**」 (Edit) for the client.
 2. On the 「**API クライアントを編集**」 (Edit API client) screen, change the 「**説明**」 (Description), 「**許可 IP 範囲**」 (Allowed IP ranges) and 「**有効期限**」 (Expires). Leave the expiry empty for no end date.
 3. Press 「**保存**」 (Save).
+
+![Edit API client dialog](../../../assets/screenshots/api-clients-edit-01.png)
 
 > ⚠️ On an **enabled client** you can only **narrow** the allowed IP ranges and expiry (limit the ranges, bring the expiry forward). A change that **widens** them (adding a range, removing the restriction, pushing the expiry later, removing the expiry) is not saved, and the screen shows 「**有効なクライアントの許可 IP 範囲・有効期限は広げられません。無効化してから変更し、承認を受けて再有効化してください。**」 (The allowed IP ranges and expiry of an enabled client cannot be widened. Disable it, make the change, then re-enable it with approval.).
 

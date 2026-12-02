@@ -1,6 +1,7 @@
 ---
 title: "Login History — User Guide"
 description: "Look up who signed in, when, from where, and on which device — including the attempts that failed."
+screenshots: [login-history-user-01]
 ---
 This app shows **who signed in, when, from where, and on which device**, together with **the attempts that did not work**. Its operation code is `SY0D`.
 
@@ -14,6 +15,7 @@ This is a view-only app. You cannot correct or erase records from this screen.
 - Notice patterns such as "the same person keeps failing" or "someone is trying from a place we don't recognise".
 - Open one record to see the **connection and device details** for that attempt.
 - Narrow by IP address range (for example, the whole office network).
+- Narrow to **one specific person**'s sign-ins.
 
 ## Words used on this page
 
@@ -93,12 +95,15 @@ The list shows at most the 50 newest matching records. When there are older ones
 
 Use the controls at the top to narrow the range.
 
-1. **期間** (period) — 24 hours / 7 days / 30 days / 90 days / all. It starts at 7 days.
-2. **結果** (outcome) — failures only, or successes only. When investigating, choosing "失敗" (failure) first makes things much easier to read.
-3. **アプリ** — Web only, shared device only, or partner portal only.
-4. **端末区分** — for example, show only "未管理" (unmanaged).
-5. **Search box (IP / CIDR)** — type an IP address directly, or **give a whole range**. For example `192.168.50.0/24` covers everything from `192.168.50.1` to `192.168.50.254`.
-6. To clear every condition, press **リセット** (reset).
+1. **User** — type a name or username and pick one person to show only their sign-ins. The chosen person's name stays in the box. When you arrive from the user detail page in [Users](/manual/en/operations/system/user-management/user) (`SY01`), the list is already narrowed to that person.
+2. **期間** (period) — 24 hours / 7 days / 30 days / 90 days / all. It starts at 7 days.
+3. **結果** (outcome) — failures only, or successes only. When investigating, choosing "失敗" (failure) first makes things much easier to read.
+4. **アプリ** — Web only, shared device only, or partner portal only.
+5. **端末区分** — for example, show only "未管理" (unmanaged).
+6. **Search box (IP / CIDR)** — type an IP address directly, or **give a whole range**. For example `192.168.50.0/24` covers everything from `192.168.50.1` to `192.168.50.254`.
+7. To clear every condition, press **リセット** (reset). This also clears the user.
+
+![Login history narrowed down to one person](../../../assets/screenshots/login-history-user-01.png)
 
 ## Looking at one record
 
@@ -129,11 +134,16 @@ Login History is a **view-only screen**. There is nothing to fill in — you onl
 
 | Filter | What it changes |
 |--------|-----------------|
+| [User](#field-user) | Only one person's sign-ins |
 | [Period](#field-days) | How many days of records to show |
 | [Outcome](#field-outcome) | Successes only or failures only |
 | [App](#field-app) | Web only, shared device only, or partner portal only |
 | [Device category](#field-ownership) | Narrow by whether it is a company device |
 | [IP / CIDR](#field-ip) | Narrow by connection origin (ranges allowed) |
+
+### User [#field-user]
+
+Whose sign-ins to show. Type part of a name or username, then pick one person from the suggestions. Suspended people can be picked too. Attempts with a username that does not exist ("unresolved") and partner-portal sign-ins are not tied to a user, so this filter does not show them.
 
 ### Period [#field-days]
 

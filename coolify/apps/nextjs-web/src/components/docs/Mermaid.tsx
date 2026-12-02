@@ -35,7 +35,7 @@ type Rendered = { svg: string } | { error: string } | null;
 /** initialize はページ内の全図で 1 回だけ。 */
 let mermaidReady: Promise<typeof import("mermaid").default> | null = null;
 
-function loadMermaid() {
+export function loadMermaid() {
   mermaidReady ??= import("mermaid").then(({ default: mermaid }) => {
     mermaid.initialize({
       startOnLoad: false,

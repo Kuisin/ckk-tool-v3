@@ -90,16 +90,18 @@ CREATE VIEW kot.v_labor AS
 GRANT SELECT ON ALL TABLES IN SCHEMA kot TO kot_ro, app, ldap_sync;
 
 -- ─── 架空の従業員（6 名・2 部署系統）───────────────────────────────
+-- employee_code も入れる — 「総労働時間【部門別】」は本番と同じく従業員コードで
+-- ディレクトリを結合しており、無いと「会社」フィルタが効かない。
 INSERT INTO directory.employee_directory
-  (username, display_name, department, title, company, is_active, last_synced_at)
+  (username, display_name, department, title, company, is_active, employee_code, last_synced_at)
 VALUES
-  ('demo6',  '山本 六郎', '製造1課',   '主任',   '本社工場', true, now()),
-  ('demo7',  '中村 七美', '製造1課',   '担当',   '本社工場', true, now()),
-  ('demo8',  '小林 八郎', '製造2課',   '担当',   '第二工場', true, now()),
-  ('demo9',  '加藤 久美', '品質保証部', '係長',   '本社工場', true, now()),
-  ('demo10', '吉田 十',   '総務部',    '担当',   '本社工場', true, now()),
-  ('demo11', '渡辺 十一', '製造2課',   '担当',   '第二工場', true, now())
-ON CONFLICT (username) DO NOTHING;
+  ('demo6',  '山本 六郎', '製造1課',   '主任',   '本社工場', true, 9006, now()),
+  ('demo7',  '中村 七美', '製造1課',   '担当',   '本社工場', true, 9007, now()),
+  ('demo8',  '小林 八郎', '製造2課',   '担当',   '第二工場', true, 9008, now()),
+  ('demo9',  '加藤 久美', '品質保証部', '係長',   '本社工場', true, 9009, now()),
+  ('demo10', '吉田 十',   '総務部',    '担当',   '本社工場', true, 9010, now()),
+  ('demo11', '渡辺 十一', '製造2課',   '担当',   '第二工場', true, 9011, now())
+ON CONFLICT (username) DO UPDATE SET employee_code = EXCLUDED.employee_code;
 
 INSERT INTO kot.employees (employee_code, username) VALUES
   (9006, 'demo6'), (9007, 'demo7'), (9008, 'demo8'),
@@ -113,6 +115,9 @@ ON CONFLICT (employee_code) DO NOTHING;
 
 -- ─── 勤怠実績（平日のみ・直近 1 ヶ月分）───────────────────────────────
 -- 実労働 7.5h 前後 + 曜日と社員番号で決まる緩やかな残業パターン（毎回同じ形）。
+-- ときどき有休（1 日）と遅早（30 分）も混ぜる — 「残業時間の日次集計」の
+-- セル表記（+ 残業 / + 休 / + 欠）が一通り見えるように。残業は 30 分刻み —
+-- セルは時間を文字列にしたものなので、半端な分だと 0.9666… のように出る。
 INSERT INTO kot.hr_records
   (employee_username, zone, date, wt_normal, wt_overtime, wt_overtime_night,
    wt_night, wt_leave_late, pto, plan_start, plan_end)
@@ -120,9 +125,12 @@ SELECT
   u.username,
   'JPN',
   d::date,
-  450,
-  CASE WHEN ((u.n + extract(dow FROM d)::int) % 4 = 0) THEN 30 + (u.n * 7) % 60 ELSE 0 END,
-  0, 0, 0, 0,
+  CASE WHEN ((u.n + extract(day FROM d)::int) % 13 = 0) THEN 0 ELSE 450 END,
+  CASE WHEN ((u.n + extract(day FROM d)::int) % 13 = 0) THEN 0
+       WHEN ((u.n + extract(dow FROM d)::int) % 4 = 0) THEN 30 * (1 + u.n % 3) ELSE 0 END,
+  0, 0,
+  CASE WHEN ((u.n * 3 + extract(day FROM d)::int) % 17 = 0) THEN 30 ELSE 0 END,
+  CASE WHEN ((u.n + extract(day FROM d)::int) % 13 = 0) THEN 450 ELSE 0 END,
   d + time '08:30',
   d + time '17:30'
 FROM generate_series((current_date - interval '32 days')::date, current_date, interval '1 day') AS d

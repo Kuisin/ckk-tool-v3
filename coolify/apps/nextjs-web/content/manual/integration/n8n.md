@@ -54,7 +54,7 @@ return [{ json: JSON.parse(raw) }];
 
    > n8n のバージョンによって生の本文の取り方が違います。動かないときは Webhook ノードの出力で「バイナリ」が出ているかを確かめてください。**検証を省くなら、URL を推測不能にし、n8n を社内ネットワークに閉じてください**（おすすめしません）。
 3. **IF ノード**: `{{ $json.type }}` が欲しいイベントか（例: `order_acceptance.status_changed` かつ `status.to == CONFIRMED`）。
-4. **HTTP Request ノード**: 認証は Header Auth。URL は `https://app-dev.ckk-tool.co.jp{{ $json.links.list }}`。応答の `data` から `number` が `{{ $json.resource.id }}` の行を選びます。値はここで初めて受け取ります。
+4. **HTTP Request ノード**: 認証は Header Auth。URL は `https://app-dev.ckk-tool.co.jp{{ $json.links.list }}`。応答の `data` から `id` が `{{ $json.resource.id }}` の行を選びます（`number` は会社をまたいで重なることがあるので、`number` では選ばないでください）。値はここで初めて受け取ります。
 
 重複排除が要るなら、`{{ $json.id }}` を n8n の Data Store（または DB）に覚えておき、既出なら止めます。
 

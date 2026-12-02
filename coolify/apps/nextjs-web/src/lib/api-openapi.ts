@@ -35,6 +35,32 @@ once: **process deliveries idempotently**.
 
 **Deletions** are invisible to \`updatedSince\`. Poll \`/deletions\` as well.
 
+**Identifiers** — every numbered document (quote, order acceptance, order line,
+work order, delivery order, delivery note, invoice) is identified by **one**
+value, \`id\` = \`<companyCode>~<number>\`, e.g. \`CKK~QOT-2026-00001\` or
+\`CKK~ORD-2026-00042-01\` for an order line. Document numbers are sequential per
+issuing company *and* fiscal year, so the number alone is not unique; together
+with the company code it is unique everywhere — the list endpoints, every
+reference field (\`acceptanceId\`, \`workOrderId\`, \`orderLineId\`,
+\`deliveryOrderId\`, \`invoiceId\`, \`referenceId\`), \`/deletions\` and the
+webhook \`resource.id\` all use this same value. \`~\` is not reserved in URLs,
+so the id fits in a single path segment as is. \`companyCode\` and \`number\`
+are returned too, as its two parts for display. Row UUIDs are not exposed.
+Master data (business partners, products, materials, material types, sites,
+storage locations) keeps its own primary key — masters are shared across
+companies and are not numbered per fiscal year. Rows without a number of their
+own keep their row id: billing closings, stock rows, ledger rows, and child rows
+embedded in a document (\`items[].id\`, \`steps[].id\`).
+Order lines appear in \`/order-lines\` only once they have a line number
+(assigned when the acceptance is confirmed, never changed afterwards).
+
+**Breaking change, 2026-11-29 — document ids** — \`id\` and the reference
+fields of documents used to be row UUIDs, the webhook \`resource.id\` used to
+be the bare number and a separate \`key\` (\`CKK/ORD-…\`) carried the unique
+key. All of them are now the single \`CKK~…\` id; \`key\`, \`docNumber\`,
+\`acceptanceNumber\`, \`deliveryOrderNumber\`, \`invoiceNumber\` and
+\`referenceCompanyCode\` were removed. Re-sync documents from scratch.
+
 **Breaking change, 2026-09-20 — product and material ids** — products and
 materials became one master table. The endpoints, their field names and their
 shapes are unchanged, but the *values* of \`/products.id\`, \`/materials.id\` and
@@ -142,7 +168,7 @@ function deletionsSchema() {
         type: "array",
         items: {
           type: "object",
-          required: ["eventId", "resource", "id", "number", "key", "deletedAt"],
+          required: ["eventId", "resource", "id", "number", "deletedAt"],
           properties: {
             eventId: { type: "string" },
             resource: {
@@ -153,17 +179,12 @@ function deletionsSchema() {
             id: {
               type: ["string", "integer", "null"],
               description:
-                "The deleted row's `id` — the same value the list and detail endpoints return (row UUID for documents, the primary key for master data). Match your synced rows by this. null only for deletions recorded before this field existed; fall back to `key` then.",
+                "The deleted row's `id` — the same value the list endpoints return (`CKK~DOR-2026-00003` for documents, the primary key for master data). Match your synced rows by this. null only for old records that kept the bare number without its company.",
             },
             number: {
               type: ["string", "null"],
               description:
-                "Display number (`DOR-2026-00003`). Unique only together with the issuing company — do not identify rows by it.",
-            },
-            key: {
-              type: ["string", "null"],
-              description:
-                "Stable key: `<companyCode>/<number>` for documents, the primary key for master data. Same as the webhook `resource.key`.",
+                "Display number (`DOR-2026-00003`) — the second half of a document `id`; null for master data. Do not identify rows by it.",
             },
             deletedAt: { type: "string", format: "date-time" },
           },
@@ -216,6 +237,38 @@ const ERROR_RESPONSES = {
 
 const SAMPLE_TIME = new Date("2026-09-10T04:11:52.881Z");
 
+/** 例に載せる番号（書類の資源だけ）。 */
+const SAMPLE_NUMBERS: Record<string, string> = {
+  order_acceptances: "ORD-2026-00042",
+  order_lines: "ORD-2026-00042-01",
+  work_orders: "WOR-2026-00012",
+  quotes: "QOT-2026-00007",
+  delivery_orders: "DOR-2026-00003",
+  delivery_notes: "DRN-2026-00003",
+  invoices: "INV-2026-00005",
+};
+
+/** 例の監査行の record_id / record_key（実際の記録と同じ形）。 */
+function sampleRecord(table: string): {
+  recordId: string;
+  recordKey: string;
+} {
+  const n = SAMPLE_NUMBERS[table];
+  if (table === "work_orders") {
+    // 指示書は record_id がロット番号、record_key が行の uuid。
+    return {
+      recordId: "4711",
+      recordKey: "0b0e7c1e-0000-4000-8000-000000000012",
+    };
+  }
+  if (n) return { recordId: n, recordKey: `CKK/${n}` };
+  if (table === "billing_closings") {
+    const id = "0b0e7c1e-0000-4000-8000-000000000031";
+    return { recordId: id, recordKey: id };
+  }
+  return { recordId: "12", recordKey: "12" };
+}
+
 function webhookEventSchema() {
   return {
     type: "object",
@@ -234,21 +287,16 @@ function webhookEventSchema() {
       occurredAt: { type: "string", format: "date-time" },
       resource: {
         type: "object",
-        required: ["type", "id", "key"],
+        required: ["type", "id"],
         properties: {
           type: {
             type: "string",
             description: "Resource name; the prefix of the event type.",
           },
           id: {
-            type: ["string", "null"],
+            type: ["string", "integer", "null"],
             description:
-              "Public identifier (document number such as `ORD-2026-00042`, or the master id). Document numbers are sequential per issuing company and fiscal year, so a number alone does not identify a document — use `key`.",
-          },
-          key: {
-            type: ["string", "null"],
-            description:
-              "Stable key. For numbered documents it is `<companyCode>/<number>` (e.g. `CKK/ORD-2026-00042`), which is unique across issuing companies; for other resources it is the row id.",
+              "The same `id` the list endpoint returns: `<companyCode>~<number>` for numbered documents (e.g. `CKK~ORD-2026-00042`, unique across issuing companies and fiscal years), the primary key for master data and billing closings.",
           },
         },
       },
@@ -330,13 +378,16 @@ function buildWebhooks(): Record<string, unknown> {
             ? "DELETE"
             : "UPDATE",
       tableName: e.resource.table,
-      recordId: action === "deleted" ? "ORD-2026-00042" : "ORD-2026-00042",
-      recordKey: "CKK/ORD-2026-00042",
+      ...sampleRecord(e.resource.table),
       beforeData: before,
       afterData: after,
       createdAt: SAMPLE_TIME,
     };
-    const example = buildEventPayload(row, e.type);
+    const example = buildEventPayload(
+      row,
+      e.type,
+      e.resource.table === "work_orders" ? "CKK~WOR-2026-00012" : undefined,
+    );
     out[e.type] = {
       post: {
         tags: ["Webhooks"],

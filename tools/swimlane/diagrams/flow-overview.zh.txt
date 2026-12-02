@@ -346,18 +346,18 @@ desc: 确定后自动生成送货单。;
 [role_ship: 出货] <block_apply>
 label: 出货;
 props: APP_SH01;
-desc: 产品库存减少，订单明细变为「出荷済」（已出货）。;
+desc: 产品库存减少，订单明细变为「一部出荷」（部分出货）或「出荷済」（已出货）。;
 [role_ship: 标记为已交货] <block_apply>
 label: 交货;
 props: APP_SH02;
 [role_acct: 按结算日结算] <block_money>
 label: 结算处理;
 props: APP_BL02;
-desc: 按各客户的结算日汇总该期间的交货。;
+desc: 按各客户的结算日汇总该期间的出货，并生成请款单草稿。;
 [role_acct: 寄送请款单] <block_money>
 label: 请款;
 props: APP_BL01,INV;
-desc: 根据结算内容生成请款单，发行后寄送 PDF。;
+desc: 确认请款单草稿后发行，并寄送 PDF。;
 [role_cust: 付款] <block_neutral>
 label: 付款;
 [role_acct: 登记收款] <block_money>

@@ -1,7 +1,7 @@
 ---
 title: "终端管理 — 操作手册"
 description: "用于注册放置在工厂里的共享平板，让它可以使用的应用。"
-screenshots: [kiosk-devices-01, kiosk-devices-create-01, kiosk-devices-link-01, kiosk-devices-detail-01, kiosk-devices-edit-01, kiosk-device-settings-01]
+screenshots: [kiosk-devices-01, kiosk-devices-create-01, kiosk-devices-link-01, kiosk-devices-detail-01, kiosk-devices-edit-01, kiosk-device-settings-01, kiosk-devices-displays-01, kiosk-display-detail-01]
 ---
 这是一个用来注册放在工厂里的 **共享平板**、让它可以使用的应用。操作代码是 `SY09`。
 
@@ -224,10 +224,14 @@ flowchart TD
 3. 从行的「**…**」中选择「**ディスプレイをリンク**」（链接显示屏），用「**ディスプレイのQRをスキャン**」（扫描显示屏的 QR）读取电视上显示的 QR，或输入 12 位「**リンクコード**」（链接代码），然后按「**リンク**」（链接）。
 4. 从行的「**…**」中选择「**有効化**」（启用）。电视开始显示。
 
+![终端管理的「ディスプレイ」（显示屏）标签页](../../../assets/screenshots/kiosk-devices-displays-01.png)
+
 点击行会打开显示屏的详情画面。有「**表示内容**」（显示内容）、「**設定**」（设置）、「**履歴**」（历史）3 个标签页。「表示内容」和「設定」需按「**編集**」（编辑）后再修改。
 
 - 「**表示内容**」（显示内容） … 显示什么。选择「**アプリの画面**」（应用画面：生产状况・未处理・待安排・出货预定・品质・不良・通知）或「**画像**」（图片）。保存后，电视的显示会当场切换。
 - 「**設定**」（设置） … 名称、设置位置、据点、「**表示倍率**」（显示倍率，50〜200%）、「**この画面の表示言語**」（本画面的显示语言）。
+
+![显示屏详情画面](../../../assets/screenshots/kiosk-display-detail-01.png)
 
 用画面右上角的按钮，可以根据状态进行「**一時停止**」（暂停）、「**再開**」（恢复）、「**リンク解除**」（解除链接）、「**失効**」（撤销）、「**削除**」（删除）。暂停中的电视会显示「この画面は一時停止されています。」（本画面已暂停）。链接、启用、解除链接、撤销、删除需要批准。
 

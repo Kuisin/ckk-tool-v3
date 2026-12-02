@@ -58,7 +58,7 @@ export function invalidCursorResponse(instance: string): Response {
   });
 }
 
-export interface RunListOptions<Row, Dto> {
+export interface RunListOptions<Row, Dto, Ctx = undefined> {
   query: ListQuery;
   /** 順序キー。不変の台帳だけ `createdAt`。 */
   orderField?: "updatedAt" | "createdAt";
@@ -73,7 +73,12 @@ export interface RunListOptions<Row, Dto> {
   /** 行 → カーソル位置。 */
   toCursor: (row: Row) => Cursor;
   /** 行 → 応答の形。 */
-  toDto: (row: Row) => Dto;
+  toDto: (row: Row, ctx: Ctx) => Dto;
+  /**
+   * 1 ページ分の行を見てから引く追加の情報（多態参照の id 解決など — FK が無く
+   * select で辿れないもの）。トランザクションの外で 1 回だけ呼ぶ。
+   */
+  loadContext?: (rows: Row[]) => Promise<Ctx>;
   /**
    * 決着キーの並び順。**行の `id` だけ**（書類も uuid の id で決着する —
    * 番号は法人をまたいで重なり得るので決着に使えない）。省略可。
@@ -81,8 +86,8 @@ export interface RunListOptions<Row, Dto> {
   tiebreak?: "id";
 }
 
-export async function runList<Row, Dto>(
-  o: RunListOptions<Row, Dto>,
+export async function runList<Row, Dto, Ctx = undefined>(
+  o: RunListOptions<Row, Dto, Ctx>,
 ): Promise<Response> {
   const orderField = o.orderField ?? "updatedAt";
   const where = andWhere(
@@ -105,8 +110,12 @@ export async function runList<Row, Dto>(
   const page = takePage(rows as Row[], o.query.limit, o.toCursor);
   const syncedAt = (clock as { now: Date }[])[0]?.now ?? new Date();
 
+  const ctx = (
+    o.loadContext ? await o.loadContext(page.data) : undefined
+  ) as Ctx;
+
   return jsonList(
-    page.data.map(o.toDto),
+    page.data.map((row) => o.toDto(row, ctx)),
     { hasMore: page.hasMore, nextCursor: page.nextCursor },
     syncedAt,
   );
