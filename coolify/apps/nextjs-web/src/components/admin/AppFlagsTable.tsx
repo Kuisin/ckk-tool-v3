@@ -41,6 +41,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useState, useTransition } from "react";
 import { setAppEnabled } from "@/app/(dashboard)/settings/apps/actions";
 import { type Column, DataTable } from "@/components/ui/DataTable";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { ListShell } from "@/components/ui/shells";
 import { useUrlSelectState, useUrlStringState } from "@/hooks/useUrlState";
 import { useIsMobile } from "@/hooks/useViewport";
@@ -382,53 +383,17 @@ export function AppFlagsTable({
     envSwitch("main"),
   ];
 
+  // 集計と説明は検索の上に置く — 画面を開いて最初に読むのは「いまどの
+  // 環境で、何が公開されているか」で、検索はその後の操作だから。
+  // ListShell は見出しの直下に検索の枠を置くので、見出しはここで出して
+  // ListShell は embedded にする。
   return (
-    <ListShell
-      breadcrumbs={[tr("common.system"), tr("admin.appFlagsTable.apps")]}
-      filters={
-        <>
-          <Select
-            aria-label={tr("common.category")}
-            clearable
-            data={categoryOptions}
-            onChange={setCategory}
-            placeholder={tr("common.category")}
-            value={category}
-            w={isMobile ? 120 : 140}
-          />
-          <Select
-            aria-label={tr("admin.appFlagsTable.mainStatus")}
-            clearable
-            data={[
-              {
-                value: "published",
-                label: tr("admin.appFlagsTable.statusPublished"),
-              },
-              {
-                value: "unpublished",
-                label: tr("admin.appFlagsTable.statusUnpublished"),
-              },
-            ]}
-            onChange={setMainStatus}
-            placeholder={tr("admin.appFlagsTable.mainStatus")}
-            value={mainStatus}
-            w={isMobile ? 120 : 160}
-          />
-        </>
-      }
-      onReset={reset}
-      search={
-        <TextInput
-          aria-label={tr("admin.appFlagsTable.searchByAppNameOrOperation")}
-          leftSection={<IconSearch size={14} />}
-          onChange={(e) => setSearch(e.currentTarget.value)}
-          placeholder={tr("admin.appFlagsTable.searchByAppNameOrOperation")}
-          value={search}
-        />
-      }
-      title={tr("admin.appFlagsTable.apps")}
-    >
-      <Stack gap="sm" mb="sm">
+    <Stack gap="md">
+      <PageHeader
+        breadcrumbs={[tr("common.system"), tr("admin.appFlagsTable.apps")]}
+        title={tr("admin.appFlagsTable.apps")}
+      />
+      <Stack gap="sm">
         <SimpleGrid cols={3} spacing={isMobile ? "xs" : "sm"}>
           <SummaryTile
             compact={isMobile}
@@ -484,16 +449,63 @@ export function AppFlagsTable({
             : tr("admin.appFlagsTable.effectNoteDev")}
         </Alert>
       </Stack>
-      <DataTable
-        columns={columns}
-        data={filtered}
-        emptyIcon={<IconApps size={24} />}
-        emptyMessage={tr("admin.appFlagsTable.thereAreNoApps")}
-        getRowId={(r) => r.key}
-        renderCard={renderCard}
-        urlState
-      />
-    </ListShell>
+      <ListShell
+        breadcrumbs={[tr("common.system"), tr("admin.appFlagsTable.apps")]}
+        embedded
+        filters={
+          <>
+            <Select
+              aria-label={tr("common.category")}
+              clearable
+              data={categoryOptions}
+              onChange={setCategory}
+              placeholder={tr("common.category")}
+              value={category}
+              w={isMobile ? 120 : 140}
+            />
+            <Select
+              aria-label={tr("admin.appFlagsTable.mainStatus")}
+              clearable
+              data={[
+                {
+                  value: "published",
+                  label: tr("admin.appFlagsTable.statusPublished"),
+                },
+                {
+                  value: "unpublished",
+                  label: tr("admin.appFlagsTable.statusUnpublished"),
+                },
+              ]}
+              onChange={setMainStatus}
+              placeholder={tr("admin.appFlagsTable.mainStatus")}
+              value={mainStatus}
+              w={isMobile ? 120 : 160}
+            />
+          </>
+        }
+        onReset={reset}
+        search={
+          <TextInput
+            aria-label={tr("admin.appFlagsTable.searchByAppNameOrOperation")}
+            leftSection={<IconSearch size={14} />}
+            onChange={(e) => setSearch(e.currentTarget.value)}
+            placeholder={tr("admin.appFlagsTable.searchByAppNameOrOperation")}
+            value={search}
+          />
+        }
+        title={tr("admin.appFlagsTable.apps")}
+      >
+        <DataTable
+          columns={columns}
+          data={filtered}
+          emptyIcon={<IconApps size={24} />}
+          emptyMessage={tr("admin.appFlagsTable.thereAreNoApps")}
+          getRowId={(r) => r.key}
+          renderCard={renderCard}
+          urlState
+        />
+      </ListShell>
+    </Stack>
   );
 }
 
