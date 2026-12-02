@@ -180,13 +180,23 @@ export function AppFlagsTable({
     });
   };
 
+  const envLabel = (env: AppEnv) =>
+    env === "dev"
+      ? tr("admin.appFlagsTable.devVerification")
+      : tr("admin.appFlagsTable.mainProduction");
+
+  const statusText = (env: AppEnv, on: boolean) =>
+    env === "main"
+      ? on
+        ? tr("admin.appFlagsTable.statusPublished")
+        : tr("admin.appFlagsTable.statusUnpublished")
+      : on
+        ? tr("admin.appFlagsTable.statusShown")
+        : tr("admin.appFlagsTable.hidden");
+
   const envHeader = (env: AppEnv) => (
     <Group gap={6} wrap="nowrap">
-      <span>
-        {env === "dev"
-          ? tr("admin.appFlagsTable.devVerification")
-          : tr("admin.appFlagsTable.mainProduction")}
-      </span>
+      <span>{envLabel(env)}</span>
       {env === currentEnv && (
         <Badge
           color={env === "main" ? "red" : "teal"}
@@ -199,68 +209,131 @@ export function AppFlagsTable({
     </Group>
   );
 
+  /**
+   * 環境 1 つ分のスイッチ。表のセルとモバイルのカードで同じものを使う。
+   * モバイルはタッチなので大きめ（md）にする。
+   */
+  const envControl = (r: AppFlagRow, env: AppEnv) => {
+    const size = isMobile ? "md" : "sm";
+    // 開発中機能（dev-features.json）で固定されている環境は切り替えても
+    // 表示が変わらない。押せるスイッチを置くと「有効にしたのに出ない」になる。
+    if (r.lockedByFeature[env]) {
+      return (
+        <Tooltip
+          label={tr("admin.appFlagsTable.lockedByFeature")}
+          maw={280}
+          multiline
+          withinPortal
+        >
+          <Group gap={6} onClick={(e) => e.stopPropagation()} wrap="nowrap">
+            <Switch
+              aria-label={tr("admin.appFlagsTable.enableLabelInEnv", {
+                label: r.label,
+                env: env,
+              })}
+              checked={false}
+              disabled
+              readOnly
+              size={size}
+            />
+            <IconLock size={14} />
+            <Text c="dimmed" size="xs">
+              {tr("admin.appFlagsTable.locked")}
+            </Text>
+          </Group>
+        </Tooltip>
+      );
+    }
+    const on = enabledValue(r, env);
+    return (
+      <Group gap={8} onClick={(e) => e.stopPropagation()} wrap="nowrap">
+        <Switch
+          aria-label={tr("admin.appFlagsTable.enableLabelInEnv", {
+            label: r.label,
+            env: env,
+          })}
+          checked={on}
+          color={env === "main" ? "blue" : "teal"}
+          onChange={(e) => requestToggle(r, env, e.currentTarget.checked)}
+          size={size}
+        />
+        <Text c={on ? undefined : "dimmed"} size="xs">
+          {statusText(env, on)}
+        </Text>
+      </Group>
+    );
+  };
+
   const envSwitch = (env: AppEnv) => ({
     key: env,
     header: envHeader(env),
     width: 190,
     sortable: true,
     sortValue: (r: AppFlagRow) => (enabledValue(r, env) ? 1 : 0),
-    render: (r: AppFlagRow) => {
-      // 開発中機能（dev-features.json）で固定されている環境は切り替えても
-      // 表示が変わらない。押せるスイッチを置くと「有効にしたのに出ない」になる。
-      if (r.lockedByFeature[env]) {
-        return (
-          <Tooltip
-            label={tr("admin.appFlagsTable.lockedByFeature")}
-            maw={280}
-            multiline
-            withinPortal
-          >
-            <Group gap={6} onClick={(e) => e.stopPropagation()} wrap="nowrap">
-              <Switch
-                aria-label={tr("admin.appFlagsTable.enableLabelInEnv", {
-                  label: r.label,
-                  env: env,
-                })}
-                checked={false}
-                disabled
-                readOnly
-                size="sm"
-              />
-              <IconLock size={14} />
-              <Text c="dimmed" size="xs">
-                {tr("admin.appFlagsTable.locked")}
-              </Text>
-            </Group>
-          </Tooltip>
-        );
-      }
-      const on = enabledValue(r, env);
-      return (
-        <Group gap={8} onClick={(e) => e.stopPropagation()} wrap="nowrap">
-          <Switch
-            aria-label={tr("admin.appFlagsTable.enableLabelInEnv", {
-              label: r.label,
-              env: env,
-            })}
-            checked={on}
-            color={env === "main" ? "blue" : "teal"}
-            onChange={(e) => requestToggle(r, env, e.currentTarget.checked)}
-            size="sm"
-          />
-          <Text c={on ? undefined : "dimmed"} size="xs">
-            {env === "main"
-              ? on
-                ? tr("admin.appFlagsTable.statusPublished")
-                : tr("admin.appFlagsTable.statusUnpublished")
-              : on
-                ? tr("admin.appFlagsTable.statusShown")
-                : tr("admin.appFlagsTable.hidden")}
-          </Text>
-        </Group>
-      );
-    },
+    render: (r: AppFlagRow) => envControl(r, env),
   });
+
+  /**
+   * モバイルの 1 行 = 1 カード（design.md §8.1）。列を横に 5 つ並べると
+   * スイッチが画面外に出るので、名前の下に環境 2 つを横並びで置く。
+   * いまの環境を先に（左に）置く — 押して効くのはそちらだから。
+   */
+  const envOrder: AppEnv[] =
+    currentEnv === "main" ? ["main", "dev"] : ["dev", "main"];
+  const renderCard = (r: AppFlagRow) => (
+    <Stack gap="xs">
+      <Group gap="xs" justify="space-between" wrap="nowrap">
+        <Stack gap={2} style={{ minWidth: 0 }}>
+          <Text fw={600} size="sm" truncate>
+            {nameOf(r)}
+          </Text>
+          <Text c="dimmed" ff="mono" size="xs">
+            {r.operationCode}
+          </Text>
+        </Stack>
+        <Badge
+          color={CATEGORY_COLORS[r.category as keyof typeof CATEGORY_COLORS]}
+          size="sm"
+          style={{ flexShrink: 0 }}
+          variant="light"
+        >
+          {categoryLabel(r.category, locale)}
+        </Badge>
+      </Group>
+      <SimpleGrid cols={2} spacing="xs">
+        {envOrder.map((env) => (
+          <Paper
+            bg={
+              env === currentEnv
+                ? "var(--mantine-color-default-hover)"
+                : undefined
+            }
+            key={env}
+            p="xs"
+            radius="sm"
+            withBorder
+          >
+            <Group gap={4} mb={6} wrap="nowrap">
+              <Text c="dimmed" size="xs" truncate>
+                {envLabel(env)}
+              </Text>
+              {env === currentEnv && (
+                <Badge
+                  color={env === "main" ? "red" : "teal"}
+                  size="xs"
+                  style={{ flexShrink: 0 }}
+                  variant="light"
+                >
+                  {tr("admin.appFlagsTable.thisEnvironment")}
+                </Badge>
+              )}
+            </Group>
+            {envControl(r, env)}
+          </Paper>
+        ))}
+      </SimpleGrid>
+    </Stack>
+  );
 
   const columns: Column<AppFlagRow>[] = [
     {
@@ -353,29 +426,42 @@ export function AppFlagsTable({
       title={tr("admin.appFlagsTable.apps")}
     >
       <Stack gap="sm" mb="sm">
-        <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="sm">
+        <SimpleGrid cols={3} spacing={isMobile ? "xs" : "sm"}>
           <SummaryTile
-            label={tr("admin.appFlagsTable.currentEnvIs", { env: currentEnv })}
+            compact={isMobile}
+            label={
+              isMobile
+                ? tr("admin.appFlagsTable.thisEnvironment")
+                : tr("admin.appFlagsTable.currentEnvIs", { env: currentEnv })
+            }
             value={
               <Badge
                 color={currentEnv === "main" ? "red" : "teal"}
-                size="lg"
+                size={isMobile ? "md" : "lg"}
                 variant="light"
               >
-                {currentEnv === "main"
-                  ? tr("admin.appFlagsTable.mainProduction")
-                  : tr("admin.appFlagsTable.devVerification")}
+                {isMobile ? currentEnv : envLabel(currentEnv)}
               </Badge>
             }
           />
           <SummaryTile
+            compact={isMobile}
             label={tr("admin.appFlagsTable.publishedInMain")}
-            suffix={tr("admin.appFlagsTable.ofTotal", { total })}
+            suffix={
+              isMobile
+                ? `/ ${total}`
+                : tr("admin.appFlagsTable.ofTotal", { total })
+            }
             value={publishedCount}
           />
           <SummaryTile
+            compact={isMobile}
             label={tr("admin.appFlagsTable.visibleInDev")}
-            suffix={tr("admin.appFlagsTable.ofTotal", { total })}
+            suffix={
+              isMobile
+                ? `/ ${total}`
+                : tr("admin.appFlagsTable.ofTotal", { total })
+            }
             value={shownInDevCount}
           />
         </SimpleGrid>
@@ -401,6 +487,7 @@ export function AppFlagsTable({
         emptyIcon={<IconApps size={24} />}
         emptyMessage={tr("admin.appFlagsTable.thereAreNoApps")}
         getRowId={(r) => r.key}
+        renderCard={renderCard}
         urlState
       />
     </ListShell>
@@ -412,21 +499,29 @@ function SummaryTile({
   label,
   value,
   suffix,
+  compact = false,
 }: {
   label: string;
   value: ReactNode;
   suffix?: string;
+  /** モバイル: 3 枚を横に並べるので余白と数字を詰める。 */
+  compact?: boolean;
 }) {
   return (
-    <Paper p="sm" radius="md" withBorder>
-      <Text c="dimmed" size="xs">
+    <Paper
+      p={compact ? "xs" : "sm"}
+      radius="md"
+      style={{ minWidth: 0 }}
+      withBorder
+    >
+      <Text c="dimmed" lineClamp={2} size="xs">
         {label}
       </Text>
-      <Group align="baseline" gap={6} mt={4} wrap="nowrap">
+      <Group align="baseline" gap={compact ? 4 : 6} mt={4} wrap="nowrap">
         {typeof value === "number" ? (
           <Text
             fw={700}
-            size="xl"
+            size={compact ? "lg" : "xl"}
             style={{ fontVariantNumeric: "tabular-nums" }}
           >
             {value}
