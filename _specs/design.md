@@ -39,8 +39,12 @@ All tokens are derived from Mantine's theme object. Reference semantic tokens in
 | 出荷 | `orange` |
 | 請求 | `pink` |
 | マスタ | `gray` |
-| ドキュメント | `cyan` |
-| システム | `dark` |
+| 組織 | `grape` |
+| 業務設定 | `yellow` |
+| 連携 | `lime` |
+| 共有端末 | `green` |
+| システム管理 | `dark` |
+| ヘルプ | `cyan` |
 
 **Unread notification accent** — `blue.5` left border (3px) on unread items.
 
@@ -283,96 +287,20 @@ Stack (gap="sm", w="100%")
 
 ## 6. Operation Codes
 
-Operation codes provide keyboard-shortcut navigation. Format: `{CAT}{MODE}{IDX}` (4 characters).
+Operation codes provide keyboard-shortcut navigation and name a screen in manuals.
+**Format: 2 letters + 2 digits** — category, family, app number, screen
+(`SO12` = 販売 / 注文 / 注文請書 / 新規).
 
 | Part | Position | Values |
 |------|----------|--------|
-| CAT | 1–2 | `CM` `SA` `PU` `PD` `SH` `BL` `MS` `DC` `SY` |
-| MODE | 3 | `0`=list `1`=new `2`=detail |
-| IDX | 4 | `1`–`9`, `A`–`Z` |
+| Category | 1 | `G` `S` `P` `W` `I` `D` `B` `M` `O` `C` `X` `K` `Z` `H` |
+| Family | 2 | a letter for the thing the apps work on (`SO` = 注文) |
+| App | 3 | `1`–`9` inside the family |
+| Screen | 4 | `1`=list `2`=new `3`=detail `4`–`9`=other screens of the app |
 
-**Full table** — 実装の正は `coolify/apps/nextjs-web/src/lib/app-list.ts`
-（コードの組み立ては `src/lib/operation-codes.ts`）。`design-preview/` 配下は
-デザイン確認用の複製なので、参照しないこと。
-
-| Category | IDX | Base label | list | new | detail |
-|----------|-----|-----------|------|-----|--------|
-| 共通 | — | ダッシュボード | GH11 | — | — |
-| 一般 | 1 | 未処理一覧 | GT11 | — | — |
-| 販売 | 1 | 価格試算 | SP11 | SP12 | SP13 |
-| 販売 | 2 | 価格表 | SP21 | SP22 | SP23 |
-| 販売 | 3 | 見積書 | SQ11 | SQ12 | SQ13 |
-| 販売 | 4 | 注文請書 | SO11 | SO12 | SO13 |
-| 販売 | 5 | 注文明細 | SO21 | — | SO23 |
-| 販売 | 6 | 設計依頼書 | WD11 | WD12 | WD13 |
-| 購買 | 1 | 購買依頼 | PR11 | PR12 | PR13 |
-| 購買 | 2 | 素材発注書 | PO11 | PO12 | PO13 |
-| 購買 | 3 | 素材入荷 | PO21 | PO22 | PO23 |
-| 購買 | 4 | 外注依頼 | PS11 | PS12 | PS13 |
-| 生産 | 2 | 指示書 | WO11 | WO12 | WO13 |
-| 在庫 | 1 | 在庫管理 | IS11 | — | — |
-| 生産 | 5 | 未処理指示書 | WO21 | — | — |
-| 生産 | 6 | 設計図 | WD21 | WD22 | WD23 |
-| 生産 | 9 | 作業場所一覧 | WL11 | — | — |
-| 在庫 | 4 | 入出庫伝票 | IM11 | — | IM13 |
-| 在庫 | 5 | 棚卸 | IC11 | IC12 | IC13 |
-| 出荷 | 1 | 出荷書 | DO11 | DO12 | DO13 |
-| 出荷 | 2 | 納品書 | DN11 | DN12 | DN13 |
-| 出荷 | 3 | 未処理出荷書 | DO21 | — | — |
-| 請求 | 1 | 請求書 | BI11 | BI12 | BI13 |
-| 請求 | 2 | 締日処理 | BC11 | BC12 | BC13 |
-| マスタ | 1 | 取引先 | MB11 | MB12 | MB13 |
-| マスタ | 4 | 製品 | MP11 | MP12 | MP13 |
-| マスタ | 5 | 材種 | MM21 | MM22 | MM23 |
-| マスタ | 6 | 素材 | MM11 | MM12 | MM13 |
-| マスタ | 7 | 採番構成 | MM31 | — | — |
-| マスタ | 8 | 工程マスタ | MR11 | MR12 | MR13 |
-| マスタ | 9 | 検査表テンプレート | MQ11 | MQ12 | MQ13 |
-| マスタ | A | 不良種類 | MQ21 | MQ22 | MQ23 |
-| マスタ | B | 承認設定 | CA11 | CA12 | CA13 |
-| マスタ | C | 拠点 | OS11 | OS12 | OS13 |
-| マスタ | D | 作業場所 | OL11 | — | — |
-| マスタ | E | 保管場所 | OL21 | — | — |
-| マスタ | G | 料金マスタ | MC11 | MC12 | — |
-| マスタ | H | 再研磨品目 | MP21 | MP22 | — |
-| マスタ | I | 自社法人 | OC11 | OC12 | OC13 |
-| ドキュメント | 1 | マニュアル | HM11 | — | — |
-| ドキュメント | 2 | 管理マニュアル | HM21 | — | — |
-| システム | 1 | ユーザー管理 | ZU11 | — | — |
-| システム | 2 | 価格試算計算 | CP11 | — | — |
-| システム | 3 | 製品項目 | MP31 | — | — |
-| システム | 4 | 製品種別 | MP34 | — | — |
-| システム | 5 | アプリ管理 | ZA11 | — | — |
-| システム | 6 | ファイル管理 | ZF11 | — | — |
-| システム | 7 | 操作履歴 | ZL11 | — | — |
-| システム | 8 | QRカード管理 | KC11 | — | — |
-| システム | 9 | 端末管理 | KD11 | — | — |
-| システム | A | 共有端末設定 | KD14 | — | — |
-| システム | B | リンク管理 | ZK11 | — | — |
-| システム | C | 注文書取込 | XO11 | — | — |
-| システム | D | ログイン履歴 | ZL14 | — | — |
-| システム | E | AI プロバイダ | XI11 | — | — |
-| システム | G | 特権アクセス | ZU21 | — | — |
-| システム | F | 通知メール | CN11 | — | — |
-| システム | H | 取引先ポータル | XP11 | — | — |
-| システム | I | API クライアント | XA11 | — | — |
-| システム | J | 会計連携 | XC11 | — | — |
-
-> `GH11`（ダッシュボード）は**アプリ一覧（`lib/app-list.ts`）には登録されて
-> いない** — ホーム自体だから。ランチャーに出るアプリの正は常に
-> `lib/app-list.ts`。
->
-> `PD03` / `PD13` / `PD23` は**欠番**。旧 承認管理 は 一般カテゴリの
-> 未処理一覧（`GT11`, `/general/tasks` — 自分の作業予定 + 承認依頼中の
-> 横断一覧）へ移設した。旧 `/production/approvals` はリダイレクト。
->
-> `PD01` / `PD11` / `PD21` は**欠番**。旧 注文請書 は注文請書の明細に統合され、
-> 注文明細（`SO21`）として販売カテゴリへ移った。注文明細は新規・編集画面を
-> 持たない（作成は注文請書の明細エディタ）ため `SO22` も欠番で、一覧 `SO21` と
-> 詳細 `SO23` だけを登録する。
->
-> `PD04` / `PD07` / `PD08` も**欠番**（在庫カテゴリ `ST*` へ移設した旧画面）。
-> そのため 作業場所一覧 は `WL11`（一覧だけ — 作る画面は無い）。
+**The rules and the full table are in `_specs/operation-code.md`** — not repeated here.
+Codes are written once, in `coolify/apps/nextjs-web/src/lib/app-list.ts`;
+`src/lib/operation-codes.ts` derives the new/detail codes from it.
 
 `OperationCodeJump` component (`src/components/layout/OperationCodeJump.tsx`) renders as a compact TextInput in the header center. Pressing Enter or clicking a result navigates to that screen.
 
@@ -429,7 +357,7 @@ Stack (gap="xl", p="md", maw={1200})
 | 価格表 | `IconCurrencyYen` |
 | 見積書 | `IconFileText` |
 | 注文請書 | `IconClipboardCheck` |
-| 設計依頼書 | `IconRuler2` |
+| 設計依頼 | `IconRuler2` |
 | 価格試算 | `IconCalculator` |
 | 素材入荷 | `IconPackageImport` |
 | 外注依頼 | `IconTruckDelivery` |
@@ -437,7 +365,7 @@ Stack (gap="xl", p="md", maw={1200})
 | 指示書 | `IconSettings2` |
 | 未処理指示書 | `IconProgress` |
 | 設計図 | `IconFileVector` |
-| 作業場所一覧 | `IconMapPin` |
+| 工程一覧 | `IconMapPin` |
 | 入出庫伝票 | `IconArrowsExchange` |
 | 棚卸 | `IconClipboardList` |
 | 未処理一覧 | `IconClipboardList` |
@@ -457,18 +385,18 @@ Stack (gap="xl", p="md", maw={1200})
 | 不良種類 | `IconAlertTriangle` |
 | 承認設定 | `IconUsersGroup` |
 | 拠点 | `IconBuildingWarehouse` |
-| 料金マスタ | `IconCoin` |
+| 料金項目 | `IconCoin` |
 | 再研磨品目 | `IconTool` |
 | 自社法人 | `IconBuildingBank` |
-| ユーザー管理 | `IconUserCog` |
-| 価格試算計算 | `IconMathFunction` |
+| ユーザー | `IconUserCog` |
+| 価格試算設定 | `IconMathFunction` |
 | 製品項目 | `IconListDetails` |
 | 製品種別 | `IconCategory` |
-| アプリ管理 | `IconLayoutGrid` |
-| ファイル管理 | `IconFolder` |
+| アプリ | `IconLayoutGrid` |
+| ファイル | `IconFolder` |
 | 操作履歴 | `IconHistory` |
-| QRカード管理 | `IconQrcode` |
-| 端末管理 | `IconDeviceTablet` |
+| QRカード | `IconQrcode` |
+| 端末 | `IconDeviceTablet` |
 | 注文書取込 | `IconFileImport` |
 | ログイン履歴 | `IconShieldLock` |
 | AI プロバイダ | `IconRobot` |
@@ -1589,9 +1517,9 @@ Row click navigates to detail page.
 | SalesOrder | 注文明細番号 / 顧客 / 製品 / 数量 / 金額 / 納期 / 状態 |
 | WorkOrder | 指示書番号 / 注文明細番号 / 種別 / 予定数量 / 承認状態 / 状態 / 更新日 |
 | DeliveryOrder | 出荷書番号 / 注文明細番号 / 種別 / 状態 / 出荷日 |
-| ProductStock（在庫管理 IS11 製品タブ） | 製品 / 拠点 / 保管場所 / ロット / 在庫数 / 利用可能 / 使える仕掛品 / 更新日 |
-| WipStock（在庫管理 IS11 仕掛品タブ — **材種 / 径 / 長 → 加工状態 でまとめる**） | 加工状態 / 仕上がり寸法 / 数量 / 予約 / 利用可能 / 拠点・保管場所 / ロット / 目標製品 / 発生工程 / 経過日数 |
-| InProcess（在庫管理 IS11 工程内タブ — 製品でまとめる） | 指示書番号 / 工程 / 仕掛数 |
+| ProductStock（在庫 IS11 製品タブ） | 製品 / 拠点 / 保管場所 / ロット / 在庫数 / 利用可能 / 使える仕掛品 / 更新日 |
+| WipStock（在庫 IS11 仕掛品タブ — **材種 / 径 / 長 → 加工状態 でまとめる**） | 加工状態 / 仕上がり寸法 / 数量 / 予約 / 利用可能 / 拠点・保管場所 / ロット / 目標製品 / 発生工程 / 経過日数 |
+| InProcess（在庫 IS11 工程内タブ — 製品でまとめる） | 指示書番号 / 工程 / 仕掛数 |
 | UnplannedOrderLine (WO21 未手配) | 注文明細番号 / 顧客 / 製品 / 受注数 / 手配済 / 未手配 / 在庫引当 / 納期 / 状態 |
 | UnshippedOrderLine (DO21 未手配) | 注文明細番号 / 顧客 / 製品 / 完了ロット / 完成数 / 出荷手配済 / 未手配 / 納期 / 状態 |
 | DeliveryNote | 納品番号 / 出荷書番号 / 納品先 / 方法 / 状態 / 納品日 |
@@ -1613,7 +1541,7 @@ Row click navigates to detail page.
 | DefectType | コード / 名称 / 状態 |
 | ApprovalGroup | 名称 / 種別 / メンバー数 / 状態 |
 
-**在庫管理 (IS11) の仕掛品タブ** — 在庫に置いた仕掛品（仕掛ブランク × 加工状態）は
+**在庫 (IS11) の仕掛品タブ** — 在庫に置いた仕掛品（仕掛ブランク × 加工状態）は
 `DataTable` ではなく **見出し行つきの表**（`components/inventory/wip/WipStockList.tsx`）。
 同じ仕掛ブランクがどこまで加工された状態で何本あるかを上から読むための並びで、
 更新日順のフラットな表にすると同じブランクが散らばる。並びは

@@ -56,7 +56,7 @@ Make a work order for each of the stock portion and the manufactured portion. It
 
 **Starting from WIP** — when partly processed pieces are in stock (WIP), you can choose them from "usable WIP" on the work order create screen and continue from there. Candidates are shown grouped as exact size, longer, and larger diameter. WIP whose processing state does not match the product's steps ("other") can also be chosen, but then a reason is required. When chosen, the steps already done are not performed in that work order, and no material is used. The chosen WIP is reserved at approval.
 
-**Step due date** — an internal deadline can be set per step (optional). A step that is past it and not finished is shown in red on the step card, the flow chart, the [Work location board](/manual/en/operations/production/work-location-board/user) (`WL11`) and the shop-floor tablet.
+**Step due date** — an internal deadline can be set per step (optional). A step that is past it and not finished is shown in red on the step card, the flow chart, the [Step board](/manual/en/operations/production/work-location-board/user) (`WL11`) and the shop-floor tablet.
 
 ![New work order screen made from an order line. The save button is highlighted with a red box](../assets/screenshots/flow-work-order-new-01.png)
 
@@ -92,7 +92,7 @@ flowchart TD
 
 **Semi-finished pieces go into stock as WIP** — pieces classified as "semi-finished" in the defect category go into stock as WIP when the work order is completed. They are entered separately by how far they were processed (processing state) and by finished size, so the finished diameter and finished length are entered when completing the step (required once a shape-changing step is done).
 
-**Seeing what is waiting where** — from the office, the [Work location board](/manual/en/operations/production/work-location-board/user) (`WL11`) shows that day's plans, carried-over steps and steps being worked on, per work location, all at once. On the shop floor, when the paper work order is not at hand, the "[Work order list](/manual/en/operations/kiosk/wo-list/user)" on the shop-floor tablet lets you pick an approved or in-progress work order and open its steps.
+**Seeing what is waiting where** — from the office, the [Step board](/manual/en/operations/production/work-location-board/user) (`WL11`) shows that day's plans, carried-over steps and steps being worked on, per work location, all at once. On the shop floor, when the paper work order is not at hand, the "[Work order list](/manual/en/operations/kiosk/wo-list/user)" on the shop-floor tablet lets you pick an approved or in-progress work order and open its steps.
 
 ### 6. Completing
 

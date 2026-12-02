@@ -132,7 +132,7 @@ export function WorkOrderDetail({
   designPinned?: boolean;
   /** 追加料金（送料など）— **予定**。請求される実体は出荷書側の行。 */
   charges?: ChargeRowView[];
-  /** 料金マスタの選択肢（編集時のみ使う）。 */
+  /** 料金項目の選択肢（編集時のみ使う）。 */
   chargeItems?: ChargeItemChoice[];
   canEditCharges?: boolean;
   /** 承認依頼中の工程フロー変更（承認設定が未設定なら常に null = 即適用）。 */

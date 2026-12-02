@@ -32,6 +32,7 @@ export default async function LauncherPage() {
       key: app.key,
       label: m.apps[app.labelKey],
       href: app.href,
+      operationCode: app.operationCode,
     }));
 
   // QR ログイン後はユーザーの言語（users.locale）で描画（ログイン前は日本語固定）

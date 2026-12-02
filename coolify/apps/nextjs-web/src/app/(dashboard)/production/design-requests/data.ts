@@ -1,5 +1,5 @@
 /**
- * data.ts — 設計依頼書 (WD11) ページのサーバーサイド取得・マッピング。
+ * data.ts — 設計依頼 (WD11) ページのサーバーサイド取得・マッピング。
  *
  * app.design_requests は uuid PK。依頼番号（DSG-FFFF-NNNNN）は DB が払い出し、行は
  * 参照 doc_ref で引く。URL id と DTO の requestNumber は id の姿（CKK~DSG-2026-00001）。

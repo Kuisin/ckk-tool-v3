@@ -84,8 +84,8 @@ you to the System section of the home screen.
 | Path | Operation code | App |
 | --- | --- | --- |
 | `/settings/users` | ZU11 | Users |
-| `/config/trial-pricing-engine` | CP11 | Price estimate engine |
-| `/master/product-items` | MP31 | Product items |
+| `/config/trial-pricing-engine` | CP11 | Price estimate settings |
+| `/master/product-items` | MP31 | Product fields |
 | `/master/product-types` | MP34 | Product types |
 | `/settings/apps` | ZA11 | Apps |
 | `/settings/files` | ZF11 | Files |

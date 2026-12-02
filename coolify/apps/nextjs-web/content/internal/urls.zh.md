@@ -78,17 +78,17 @@ description: "业务系统、共用终端、管理工具、数据库浏览器、
 
 | 路径 | 操作代码 | 应用 |
 | --- | --- | --- |
-| `/settings/users` | ZU11 | 用户管理 |
-| `/config/trial-pricing-engine` | CP11 | 价格试算计算 |
-| `/master/product-items` | MP31 | 产品项目 |
+| `/settings/users` | ZU11 | 用户 |
+| `/config/trial-pricing-engine` | CP11 | 价格试算设置 |
+| `/master/product-items` | MP31 | 产品字段 |
 | `/master/product-types` | MP34 | 产品类别 |
-| `/settings/apps` | ZA11 | 应用管理 |
-| `/settings/files` | ZF11 | 文件管理 |
+| `/settings/apps` | ZA11 | 应用 |
+| `/settings/files` | ZF11 | 文件 |
 | `/settings/activity` | ZL11 | 操作历史 |
-| `/kiosk/cards` | KC11 | 二维码卡管理 |
-| `/kiosk/devices` | KD11 | 终端管理 |
+| `/kiosk/cards` | KC11 | 二维码卡 |
+| `/kiosk/devices` | KD11 | 终端 |
 | `/kiosk/settings` | KD14 | 共用终端设置 |
-| `/settings/links` | ZK11 | 链接管理 |
+| `/settings/links` | ZK11 | 链接 |
 | `/integration/order-intake` | XO11 | 订单导入 |
 | `/settings/login-history` | ZL14 | 登录历史 |
 | `/integration/ai-provider` | XI11 | AI 服务商 |

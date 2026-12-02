@@ -307,7 +307,7 @@ How the steps of an approved work order are started and completed on the shop-fl
 - A completed work order, or a completed "Tool receipt (regrind)" step, has already posted stock and cannot be rolled back. Correct differences with manual goods movements or stocktaking in [Inventory](#inventory).
 - Pieces classified as "semi-finished" in the defect category go into stock as **WIP**. They are separated by how far they were processed (processing state) and by finished size, so the finished diameter and length are entered when completing the step (required once a shape-changing step is done).
 - To stop an in-progress manufacturing work order partway, use "**close out**". Good pieces in the middle of the flow go back to stock as WIP, and the rest is scrapped. A reason is required, and if the approval settings have steps for "Work order close-out" it is applied after approval. It is not applied if steps progress while approval is pending.
-- A step past its deadline (**step due date**) and not finished is shown in red on the step card, the flow chart, the Work location board (`WL11`) and the shared device.
+- A step past its deadline (**step due date**) and not finished is shown in red on the step card, the flow chart, the Step board (`WL11`) and the shared device.
 - On the shared device, even without the paper work order you can pick an approved or in-progress work order from the "**Work order list**" and open its steps. The steps you can operate after opening are the same as with Work order scan.
 - The step screen shows the **machining programs** for that step (registered on the drawing version) and the **marking number**.
 - When one order line is made over several work orders, each work order's marking numbers get a split number (`A2000001-001` …). The shop floor marks only that work order's range.
@@ -398,7 +398,7 @@ Stock is not typed in by people: it goes up and down automatically when the surr
 
 ### Patterns to keep in mind
 - A stock check reserves only free own stock and leaves the rest as a shortage. Unconfirmed order lines and regrind lines cannot be stock-checked.
-- Material may be reserved beyond what is on hand. A negative "available" on the ATP timeline in Inventory (`IS11`) or in Stock requirements (`IS21`) is the signal to order.
+- Material may be reserved beyond what is on hand. A negative "available" on the ATP timeline in Stock (`IS11`) or in Stock requirements (`IS21`) is the signal to order.
 - When a work order completes and the material ledger holds less than the reservation, only what the ledger holds is issued; completion is not blocked (the material ledger catches up later).
 - Items that went negative at shipment show "shipped without stock" on the slip line. Bring them back with Stocktaking (`IC11`) or Manual stock movement (`IM12`).
 - A return only puts stock back; it does not change the delivery order status or billing. Returns of regrind lines go back to the customer-owned stock.

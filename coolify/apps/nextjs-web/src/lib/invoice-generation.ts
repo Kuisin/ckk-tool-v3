@@ -230,7 +230,7 @@ async function buildInvoiceDraft(
         deliveryOrderId: s.id,
         deliveryNoteId: deliveryNote?.id ?? null,
         orderLineId: null,
-        // 由来は料金マスタ（MC11）— 手動費用の判定（deliveryOrderId が
+        // 由来は料金項目（MC11）— 手動費用の判定（deliveryOrderId が
         // null かどうか）には効かないが、この行が MC11 のどの項目から
         // 来たのかの追跡には要る（tables.md invoice_items.charge_item_id）。
         chargeItemId: c.chargeItemId,

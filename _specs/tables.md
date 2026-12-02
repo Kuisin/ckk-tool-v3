@@ -61,7 +61,7 @@
 >   （引当・ATP・出荷のロット選択・所要量。「未分類」の仕掛品は製品の品目のまま
 >   なので品目で絞るだけでは混ざる）。棚卸と在庫台帳は仕掛品も読む（実物が棚に
 >   ある）。絞り忘れは `lib/inventory-custody-scope.test.ts` の 3 つめの軸が止める
->   **読み出し（PR 4/7）**: 在庫管理 (IS11) の「仕掛品」タブが、加工状態を持つ行を
+>   **読み出し（PR 4/7）**: 在庫 (IS11) の「仕掛品」タブが、加工状態を持つ行を
 >   材種 / 径 / 長 → 加工状態 でまとめて見せる（行スコープは製品・素材と同じ保管拠点）。
 >   製品タブは仕掛品を出さなくなり、代わりに製品ごとの「使える仕掛品 n 本」
 >   （`matchWip` の ちょうど + 長い + 太い — `lib/wip-stock-core.ts` `usableWipSummary`）を
@@ -134,7 +134,7 @@
 >   書類・製品の `currency` 列（products / quotes / order_acceptances / invoices に
 >   追加。既定 'JPY'、FK なし — 既存 price_list_entries.currency と同じ規約）が指す。
 >   レートは手動更新の分析用換算（会計処理用ではない）。注文明細はヘッダから読む。
-> - `master.prisma`: `charge_items` — 料金マスタ（送料などの追加項目）。製品の代金以外に
+> - `master.prisma`: `charge_items` — 料金項目（送料などの追加項目）。製品の代金以外に
 >   請求するものを表す場所がこれまで無く、備考に書いて人が請求書へ足すか単価に混ぜるしか
 >   なかった（どちらも後から「何にいくら掛かったのか」を読めない）。**金額の決まり方が
 >   2 通りある**ので `amount_mode` で分ける: FIXED = マスタの金額をそのまま使う（担当者ごとに
@@ -2150,7 +2150,7 @@ Table invoice_items {
   invoice_id      uuid [not null, ref: > invoices.id]
   delivery_order_id uuid [ref: > delivery_orders.id]
   delivery_note_id  uuid [ref: > delivery_notes.id]
-  // **手動で足した追加費用**の由来（料金マスタ MC11）。出荷書由来の追加料金
+  // **手動で足した追加費用**の由来（料金項目 MC11）。出荷書由来の追加料金
   // （送料等）にも入るが、それは delivery_order_id が伴う。
   // delivery_order_id が無く charge_item_id が入っている行だけが「発行前
   // 承認が要る、人が足した費用」（§9）。下書きのうちだけ足す/消せる。
@@ -3045,7 +3045,7 @@ Table ad_sync_logs {
 //   **登録の流れはキオスク端末と同じ**（profile-first）: 管理者がプロファイルを
 //   作り（PENDING）→ 画面が出すリンクコードで結び（LINKED）→ 有効化する
 //   （ACTIVE）→ 画面が自分でトークンを受け取る。端末とディスプレイで手順を
-//   変えないのは、覚えることを増やさないため。管理は KD11 端末管理の
+//   変えないのは、覚えることを増やさないため。管理は KD11 端末の
 //   「ディスプレイ」タブで、スキャナもコード形式（12桁）も共有する。
 //
 //   違うのは **遷移ログを持たない**点だけ（kiosk_device_logs 相当は作らない）。

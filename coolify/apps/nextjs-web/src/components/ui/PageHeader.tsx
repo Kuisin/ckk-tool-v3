@@ -14,11 +14,15 @@
 
 import { Anchor, Breadcrumbs, Group, Stack, Text, Title } from "@mantine/core";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { useIsMobile } from "@/hooks/useViewport";
 import {
+  appForPath,
+  appLabel,
+  appTabLabel,
   categoryLabel,
   isAppCategory,
   workprocessHomeHref,
@@ -55,6 +59,34 @@ function normalize(c: Crumb, locale: Locale): { label: string; href?: string } {
   return { label: c };
 }
 
+/**
+ * 先頭のパンくず（カテゴリ）を、**いま開いているアプリのカテゴリ**に差し替える。
+ *
+ * 各画面は先頭に「システム」「マスタ」のようなカテゴリ名を自分で書いている。
+ * アプリがどのカテゴリに属するかは `app-list.ts` が決めることなので、画面ごとの
+ * 写しはカテゴリを組み替えるたびに古くなる（実際に 100 画面以上が古い名前を
+ * 指した）。ここでアプリ一覧から引き直せば、画面側は何を書いていても正しい
+ * カテゴリが出て、絞り込んだホームへのリンクにもなる。
+ *
+ * 先頭がアプリ名そのもの（カテゴリを省いた画面）のときは触らない。
+ */
+function withAppCategory(
+  breadcrumbs: Crumb[],
+  pathname: string | null,
+  locale: Locale,
+): Crumb[] {
+  const app = pathname ? appForPath(pathname) : null;
+  const [first, ...rest] = breadcrumbs;
+  if (!app || typeof first !== "string") return breadcrumbs;
+  const ownNames = [
+    app.label,
+    appLabel(app, locale),
+    appTabLabel(app.key, locale),
+  ];
+  if (ownNames.includes(first)) return [app.category, ...breadcrumbs];
+  return [app.category, ...rest];
+}
+
 export function PageHeader({
   breadcrumbs,
   title,
@@ -71,10 +103,12 @@ export function PageHeader({
   const isMobile = useIsMobile();
   const tr = useTranslations();
   const { locale } = usePreferences();
+  const pathname = usePathname();
+  const crumbs = withAppCategory(breadcrumbs, pathname, locale);
   const items = [
     { label: tr("ui.pageHeader.home"), href: "/" },
     // パンくずに書類の id を渡されても、表示は番号だけにする（リンク先は触らない）。
-    ...breadcrumbs
+    ...crumbs
       .map((c) => normalize(c, locale))
       .map((c) => ({ ...c, label: docNo(c.label) })),
   ];

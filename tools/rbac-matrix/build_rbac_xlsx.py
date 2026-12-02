@@ -235,7 +235,7 @@ def main() -> None:
         ("本番投入手順:", True),
         ("  1. shared-db/sql/rbac-seed.sql → roles-seed.sql を本番 DB に適用（冪等）", False),
         ("  2. 実ユーザー（SSO 初回ログインで app.users に作成される）へ user_role_relation で割当", False),
-        ("     割当画面: ZU11 ユーザー管理 /settings/users", False),
+        ("     割当画面: ZU11 ユーザー /settings/users", False),
         ("  3. 承認者は承認グループ（CA11 承認設定）へメンバー追加 — 承認の可否はこれだけで決まる", False),
         ("  ※ dev_* / demo* ユーザーは検証専用 — 本番 DB には投入しないこと", False),
     ]

@@ -290,7 +290,7 @@ flowchart TD
 
 ![工程の画面の工程納期の欄](../../../assets/screenshots/work-order-step-due-date-01.png)
 
-- 工程納期を過ぎても、その工程が完了（またはキャンセル）していないと、工程のカード・フロー図・[作業場所一覧](/manual/ja/operations/production/work-location-board/user)（`WL11`）・現場の共有端末で **赤く** 表示されます。納期の当日は、まだ赤くなりません。
+- 工程納期を過ぎても、その工程が完了（またはキャンセル）していないと、工程のカード・フロー図・[工程一覧](/manual/ja/operations/production/work-location-board/user)（`WL11`）・現場の共有端末で **赤く** 表示されます。納期の当日は、まだ赤くなりません。
 - 直せるのは、その工程が未着手か進行中のあいだです。完了・キャンセルした工程と、承認依頼中の指示書の工程は直せません。
 - 変えたことは「履歴」タブに残ります。
 

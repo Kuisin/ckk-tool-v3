@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * FloorMapsPanel — 拠点フロアマップ管理（端末管理 KD11 と共用の図面）。
+ * FloorMapsPanel — 拠点フロアマップ管理（端末 KD11 と共用の図面）。
  *
  * フロアの追加・名称変更・図面アップロード・削除と、「重ね表示」（他フロアの
  * 図面を低不透明度で重ねた位置合わせ）を提供する。フロア（図面）管理は
@@ -45,7 +45,7 @@ import { FloorMapCanvas } from "@/components/ui/FloorMapCanvas";
 import { openConfirm } from "@/components/ui/modals";
 import { uploadFloorMapImage } from "@/lib/floor-map-client";
 
-/** 拠点のフロアマップ（端末管理 KD11 と共用の図面）。 */
+/** 拠点のフロアマップ（端末 KD11 と共用の図面）。 */
 export interface PlantFloorMapRef {
   id: string;
   name: string;

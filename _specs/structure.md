@@ -10,6 +10,14 @@
 >   `lib/accounting-export-core.ts`）。
 > - `production/approvals/` は 一般カテゴリの `general/tasks`（GT11）へ移設済み。
 > - システム設定は `settings/*` 配下（`admin/*` は旧パス）。
+> - **2026-12 にカテゴリを組み替え、URL をカテゴリに合わせた**（下のツリーは旧配置のまま）:
+>   組織 `org/*`（own-companies / plants / work-locations / storage-locations）、
+>   業務設定 `config/*`（approval-settings / tax-categories / trial-pricing-engine /
+>   notification-email）、連携 `integration/*`（order-intake / portal / api-clients /
+>   accounting / ai-provider）、共有端末 `kiosk/*`（devices / cards / settings）、
+>   システム管理 `settings/*`（users / privileged-access / activity / login-history /
+>   apps / files / links）。設計依頼は `production/design-requests`、製品項目・製品種別は
+>   `master/product-items` / `master/product-types`。一覧は `_specs/operation-code.md`。
 
 ```
 src/
@@ -183,7 +191,7 @@ src/
 │   │       ├── regrind-items/                      # 再研磨品目（MP21 — 売る「役務」としての
 │   │       │                                       #   研ぎ直し。値段はここに付く。
 │   │       │                                       #   研ぐ工具は products 側の行）
-│   │       ├── material-numbering/                 # 採番構成（MM31 — 材種/素材コードの部品）
+│   │       ├── material-numbering/                 # 素材コード構成（MM31 — 材種/素材コードの部品）
 │   │       ├── work-locations/                     # 作業場所（OL11 — 工程の実施場所）
 │   │       ├── storage-locations/                  # 保管場所（OL21 — 棚・フロアマップのピン）
 │   │       └── approval-settings/                  # 承認設定（承認フロー・グループ・代理）

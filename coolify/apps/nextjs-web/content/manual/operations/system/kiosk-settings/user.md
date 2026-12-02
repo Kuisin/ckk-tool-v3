@@ -23,7 +23,7 @@ screenshots: [kiosk-settings-01, kiosk-settings-apps-01, kiosk-settings-policy-0
 
 - このアプリを使うには **「共有端末管理」の権限** が必要です。開けない場合は、システム管理者にご相談ください。
 - このアプリは、本番の環境ではまだ公開していません（いまはテスト環境で使えます）。ホーム画面に出ないときは、システム管理者にご相談ください。
-- タブレット本体の登録は[端末管理](/manual/ja/operations/system/kiosk-device/user)、ログイン用のカードは[QRカード管理](/manual/ja/operations/system/kiosk-card/user)で行います。
+- タブレット本体の登録は[端末管理](/manual/ja/operations/system/kiosk-device/user)、ログイン用のカードは[QRカード](/manual/ja/operations/system/kiosk-card/user)で行います。
 
 ## 開き方
 

@@ -53,7 +53,7 @@ const DYNAMIC_TABLE_NAME_SITES = [
   },
   {
     file: "src/app/(dashboard)/master/material-numbering/actions.ts",
-    // table 引数 / AUDIT_TABLE[kind] マップ（採番構成 MM31 の部品マスタ 7 表）。
+    // table 引数 / AUDIT_TABLE[kind] マップ（素材コード構成 MM31 の部品マスタ 7 表）。
     pattern: /tableName:\s*(?:table|AUDIT_TABLE\[kind\])\s*[,}]/,
   },
 ];

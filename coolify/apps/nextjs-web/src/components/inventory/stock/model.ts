@@ -1,5 +1,5 @@
 /**
- * model.ts — 在庫一覧 (IS14) view-model types + pure ラベル定義。
+ * model.ts — 保管場所別在庫 (IS14) view-model types + pure ラベル定義。
  *
  * Model (app.item_inventory — 製品在庫・素材在庫を統合した鏡テーブル。
  * shared-db/prisma/schema/inventory.prisma 参照):

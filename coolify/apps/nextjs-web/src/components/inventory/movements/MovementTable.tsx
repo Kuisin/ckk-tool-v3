@@ -12,7 +12,9 @@ import { Alert, Badge, Select, Stack, Text, TextInput } from "@mantine/core";
 import { IconArrowsExchange, IconSearch } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { useHiddenApps } from "@/components/layout/AppFlags";
 import { useFormat } from "@/components/layout/PreferencesProvider";
+import { CreateButton } from "@/components/ui/buttons";
 import { type Column, DataTable } from "@/components/ui/DataTable";
 import { WithDocCompany } from "@/components/ui/DocCompanyBadge";
 import { DocNumber } from "@/components/ui/DocNumber";
@@ -44,6 +46,7 @@ export function MovementTable({
   const fmt = useFormat();
   const router = useRouter();
   const isMobile = useIsMobile();
+  const hiddenApps = useHiddenApps();
 
   // 検索・フィルタは URL search params に保持（design.md §8.1 / ページ共有）
   const [search, setSearch] = useUrlStringState("q");
@@ -143,6 +146,12 @@ export function MovementTable({
 
   return (
     <ListShell
+      action={
+        // 入出庫伝票を人の手で起こす口は 手動入出庫（IM12）だけ。
+        hiddenApps.has("goods-movement") ? undefined : (
+          <CreateButton href="/inventory/goods-movement" />
+        )
+      }
       breadcrumbs={[
         categoryLabel("在庫", locale), // i18n-ignore — app-list のカテゴリ名（対訳は app-list.ts が持つ）
         tr("common.stockMovement"),

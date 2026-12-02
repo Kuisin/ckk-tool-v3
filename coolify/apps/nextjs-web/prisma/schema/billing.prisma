@@ -164,7 +164,7 @@ model InvoiceItem {
   deliveryNoteSeq        Int?    @map("delivery_note_seq") @ignore
   // 由来の注文明細（1 出荷書が複数明細を束ねるため、単価はこの行から取る）
   orderLineId            String? @map("order_line_id") @db.Uuid
-  /// **手動で足した追加費用**の由来（料金マスタ MC11）。出荷書由来（送料等）の
+  /// **手動で足した追加費用**の由来（料金項目 MC11）。出荷書由来（送料等）の
   /// 追加料金行にも入るが、それは delivery_order_id が伴う。
   /// deliveryOrderId IS NULL かつ chargeItemId が入っている行だけが
   /// 「発行前承認が要る、人が足した費用」— lib/invoice-charges.ts が唯一の判定元。

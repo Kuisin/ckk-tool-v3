@@ -157,7 +157,7 @@ flowchart TD
 
 另外，[工序主数据](/manual/zh/operations/masters/process-step/user#field-allowed-locations)可以按类型或场所限制「该工序可使用的作业场所」。
 
-在[订单确认书](/manual/zh/operations/sales/order-acceptance/user#field-shipping-work-location)的明细中，可以把进行出货作业的场所选为「**出荷作業場所**」（出货作业场所）。每个作业场所当天有哪些工序在等待，可以在[作业场所一览](/manual/zh/operations/production/work-location-board/user)中查看。
+在[订单确认书](/manual/zh/operations/sales/order-acceptance/user#field-shipping-work-location)的明细中，可以把进行出货作业的场所选为「**出荷作業場所**」（出货作业场所）。每个作业场所当天有哪些工序在等待，可以在[工序看板](/manual/zh/operations/production/work-location-board/user)中查看。
 
 使用中的数量会显示在作业场所表格的「**計画 / 実績**」（计划／实绩）列中。任一数字不为 0 的场所表示仍在使用中。此外，被选为共享终端的默认作业场所、订单确认书的出货作业场所、订单明细的出货作业场所、工序主数据的允许作业场所的场所，也视为使用中。使用中的场所无法删除，请改为停用。尝试删除时，确认画面会列出所有使用之处及件数。
 

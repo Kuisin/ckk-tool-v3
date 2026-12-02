@@ -27,7 +27,7 @@ screenshots: [master-material-type-list-01, master-material-type-new-01, master-
 
 このアプリを使うには **マスタ権限** が必要です。画面が開かないときは、管理者にご相談ください。
 
-材種を登録するには、先に **メーカー・メーカー材種・形状** が[採番構成](/manual/ja/operations/masters/material-numbering/user)に登録されている必要があります。選びたいメーカーが出てこないときは、先にそちらで登録してください。
+材種を登録するには、先に **メーカー・メーカー材種・形状** が[素材コード構成](/manual/ja/operations/masters/material-numbering/user)に登録されている必要があります。選びたいメーカーが出てこないときは、先にそちらで登録してください。
 
 ## 材種コードのしくみ
 
@@ -145,7 +145,7 @@ flowchart TD
 
 ### メーカー [#field-manufacturer]
 
-材料のメーカーです。選択肢は[採番構成](/manual/ja/operations/masters/material-numbering/user)で登録します。
+材料のメーカーです。選択肢は[素材コード構成](/manual/ja/operations/masters/material-numbering/user)で登録します。
 
 ### メーカー材種 [#field-grade]
 

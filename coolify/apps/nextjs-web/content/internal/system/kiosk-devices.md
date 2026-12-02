@@ -111,5 +111,5 @@ sequenceDiagram
 
 ## 関連ページ
 
-- ログイン用 QR カードの発行・割当は [QRカード管理](/admin-manual/ja/system/kiosk-cards) を参照してください。
+- ログイン用 QR カードの発行・割当は [QRカード](/admin-manual/ja/system/kiosk-cards) を参照してください。
 - タブレット本体のセットアップ（APK・キオスクロック・自動更新）は [キオスク端末セットアップ](/admin-manual/ja/system/kiosk-device-setup) を参照してください。

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * UserDetail — ユーザー管理（ZU11）の詳細。
+ * UserDetail — ユーザー（ZU11）の詳細。
  *
  * プロフィール概要 + ロール割当履歴（user_role_relation）+ 実効権限
  * （user_permissions ビュー = 有効ロール経由の全 grant 行）+ 所属拠点

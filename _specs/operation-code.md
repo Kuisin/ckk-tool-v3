@@ -1,249 +1,232 @@
 # 操作コード（画面番号）
 
-キーボードから **4文字の操作コード** で任意の画面へ直接ジャンプする機能。
+キーボードから **4 文字の操作コード** で任意の画面へ直接ジャンプする機能。
+マニュアルや会話で画面を指す名前としても使う。
 
-実装: `coolify/apps/nextjs-web/src/lib/operation-codes.ts`（コード生成）と
-`src/lib/app-list.ts`（アプリと採番の対応 — **どのコードが実在するかの正**）。
-`design-preview/` 配下にも同名ファイルがあるが、デザイン確認用の複製。
+実装: `coolify/apps/nextjs-web/src/lib/app-list.ts` — **コードを書く場所はここだけ**。
+`src/lib/operation-codes.ts` は `appList` から新規・詳細のコードを組み立てるだけで、
+アプリのコードを 1 つも持たない。規則は `operation-codes.test.ts` が守る。
+`design-preview/` と `tools/demo-system/` は旧方式のままの複製（参照しない）。
 
 ---
 
 ## 形式
 
 ```
-{CAT}{MODE}{IDX}
+C  F  A  S
+│  │  │  └─ 数字  画面       1 一覧 / 2 新規 / 3 詳細 / 4〜9 そのアプリの別画面
+│  │  └──── 数字  アプリ     ファミリーの中で 1, 2, 3 …（業務の流れの順）
+│  └─────── 英字  ファミリー  同じ物を扱うアプリの組
+└────────── 英字  カテゴリ    業務の工程
 ```
 
-| 部分 | 内容 | 値域 | 例 |
-|------|------|------|-----|
-| `CAT` | カテゴリ（英字2文字） | `CM` `SA` `PU` `PD` `SH` `BL` `MS` `DC` `SY` | `SA` |
-| `MODE` | 画面モード（1文字） | `0` 一覧 / `1` 新規 / `2` 詳細 | `2` |
-| `IDX`  | 画面インデックス（1文字） | `0`–`9`、超過時 `A`–`Z`（最大36件） | `A` |
+**英字 2 文字 + 数字 2 文字の固定 4 文字**（`^[A-Z]{2}[1-9]{2}$`）。数字の桁に英字は使わず、
+`0` も使わない。入力は大文字に正規化する。
 
-**固定4文字。** 使用可能文字: 英字（A–Z）・数字（0–9）。入力は大文字に正規化。
+- **ファミリー（2 文字目）** は 1 画面ではなく**扱う物**の頭文字。同じ物を扱うアプリは
+  同じ文字を共有する — `SO` = 注文 なので、注文請書は `SO1_`、注文明細は `SO2_`。
+  単独のアプリは 1 つだけのファミリーで、アプリ番号は必ず `1`（`SQ1_` 見積書）。
+- **アプリ（3 文字目）** はファミリーの中で 1 から詰めて振る。
+- **画面（4 文字目）** の意味は全アプリ共通。新規画面の無いアプリには `_2` が無い —
+  あとで埋める欠番ではない。
+- ランチャーのカードに出るコードは一覧画面なので、必ず `1` で終わる。
+- **旧方式の接頭辞は使わない**（`CM` `SA` `PU` `PD` `ST` `SH` `BL` `MS` `DC` `SY`）。
+  古い資料に残ったコードを新しいコードと取り違えないため。
 
-### カテゴリ接頭辞
+### カテゴリ（1 文字目）
 
-| 接頭辞 | 区分 |
-|--------|------|
-| `CM` | 共通 |
-| `SA` | 販売 |
-| `PU` | 購買 |
-| `PD` | 生産 |
-| `SH` | 出荷 |
-| `BL` | 請求 |
-| `MS` | マスタ |
-| `DC` | ドキュメント |
-| `SY` | システム |
+| | カテゴリ | 読み | 何を置くか |
+|---|---|---|---|
+| `G` | 一般 | General | 自分のやること・フォーム・社内文書 |
+| `S` | 販売 | Sales | 価格 → 見積 → 注文 |
+| `P` | 購買 | Purchasing | 購買依頼・素材の発注と入荷・外注 |
+| `W` | 生産 | Work | 指示書・設計（依頼と図面）・工程一覧 |
+| `I` | 在庫 | Inventory | 在庫・入出庫・棚卸 |
+| `D` | 出荷 | Delivery | 出荷書・納品書 |
+| `B` | 請求 | Billing | 請求書・締日処理 |
+| `M` | マスタ | Master data | 何を売り、どう作るか — 取引先・品目・工程（業務が日々触る） |
+| `O` | 組織 | Organization | 誰が・どこで — 自社法人・拠点・場所 |
+| `C` | 業務設定 | Configuration | 業務の決め事 — 承認・税・価格試算の式・通知 |
+| `X` | 連携 | eXternal | 外との口 — 取込・ポータル・API・会計・AI |
+| `K` | 共有端末 | Kiosk | 現場のタブレットとカード |
+| `Z` | システム管理 | (admin) | 利用者・権限・履歴・基盤 |
+| `H` | ヘルプ | Help | マニュアル |
 
-### 画面モード（3文字目）
+カテゴリの色・アイコン・en/zh は `app-list.ts`（`CATEGORY_*`）と `lib/icons.ts`。
+URL もカテゴリに合わせてある（`/org/*` `/config/*` `/integration/*` `/kiosk/*`。
+システム管理は `/settings/*`）。
 
-| 値 | モード | URL 例 |
-|----|--------|--------|
-| `0` | 一覧 | `/sales/quotes` |
-| `1` | 新規作成 | `/sales/quotes/new` |
-| `2` | 詳細 | `/sales/quotes/[id]` — IDなし時は検索画面 |
+### 1 枚のカードにまとめたアプリ（`parent`）
 
-新しいモードを追加する場合は `3`–`9` を順に割り当てる（例: `3` 編集、`4` 印刷プレビュー など、必要に応じて）。
+別々の画面を 1 つのアプリとして並べるものがある。`app-list.ts` で `parent` を持つ行は
+**ランチャーに並ばず**、親アプリの別画面として開く。権限・公開フラグ・ページのゲートは
+その行自身のものをそのまま使う（画面は別の URL のまま）。
 
-### 画面インデックス（4文字目）
+| 4 文字目 | 開き方 | 例 |
+|---|---|---|
+| `4`〜`9` | 親の画面の上に出る**タブ**（`components/layout/AppRouteTabs.tsx`） | `ZL14` ログイン履歴 = 履歴 `ZL11` のタブ |
+| `2` | 親の一覧の**新規ボタン**から開く | `IM12` 手動入出庫 = 入出庫伝票 `IM11` の新規 |
 
-カテゴリ内の連番。
-
-| 値 | 対応 |
-|----|------|
-| `0` | （予約：将来のカテゴリトップ等） |
-| `1`–`9` | 1〜9件目 |
-| `A`–`Z` | 10〜35件目 |
-
-**10件以下なら数字のみ**で表現可能。10件目以降は `A` から英字を使う（旧仕様の `20–29` overflow は廃止）。
-
-例: マスタの10件目（承認設定）
-- `MS0B` 一覧
-- `MS1B` 新規
-- `MS2B` 詳細
-
-### 派生コードの導出
-
-同じ画面の別モードは **MODE 桁を差し替えるだけ**:
-
-| 一覧 | 新規 | 詳細 |
-|------|------|------|
-| `SA03` | `SA13` | `SA23` |
-| `MS0B` | `MS1B` | `MS2B` |
+親のタブとしての名前（履歴 の中の「操作履歴」）は `APP_TAB_LABEL`。
 
 ---
 
-## 詳細モード（`2`）の動作
+## コード一覧
 
-詳細コード（例 `SA23` 見積書詳細）の遷移ルール:
+`app-list.ts` から起こした表。食い違ったら**コードが正**。
 
-| 状況 | 遷移先 | 例 |
-|------|--------|----|
-| URL の `id` パラメータが解決可能 | 詳細画面 | `/sales/quotes/abc-123` |
-| `id` が無い・無効 | **検索画面** | `/sales/quotes/_search` |
+### `G` 一般
 
-検索画面は当該リソースから1件を選んで詳細へ進むためのピッカー UI。
-キーボードから `SA23 Enter` と入力したユーザーは、まず検索画面で対象の見積書を絞り込み、選択すると詳細画面へ遷移する。
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `GH11` | ホーム（アプリではない — カードは無い） | — | — | `/` | Home | 首页 |
+| `GT11` | 未処理一覧 | — | — | `/general/tasks` | Pending list | 未处理列表 |
+| `GF11` | フォーム | `GF12` | `GF13` | `/general/forms` | Forms | 表单 |
+| `GD11` | 社内文書 | `GD12` | `GD13` | `/general/documents` | Internal documents | 内部文档 |
 
-**実装方針:**
-- ルート: `app/(dashboard)/{path}/_search/page.tsx`
-- もしくは一覧画面に `?mode=select` クエリを付与して「選択モード」を有効化（行クリックで詳細へ jump）
-- 戻り先: `searchParams.from=op:SA23` を保存し、選択完了後は元の操作フローを継続できるようにする
+### `S` 販売
 
----
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `SP11` | 価格試算 | `SP12` | `SP13` | `/sales/trial-estimates` | Price estimates | 价格试算 |
+| `SP21` | 価格表 | `SP22` | `SP23` | `/sales/price-lists` | Price lists | 价格表 |
+| `SQ11` | 見積書 | `SQ12` | `SQ13` | `/sales/quotes` | Quotes | 报价单 |
+| `SO11` | 注文請書 | `SO12` | `SO13` | `/sales/order-acceptances` | Order acceptances | 订单确认书 |
+| `SO21` | 注文明細 | — | `SO23` | `/sales/order-lines` | Order lines | 订单明细 |
 
-## 改訂版コード（将来）
+### `P` 購買
 
-画面 UI を全面リニューアルした際は **末尾に `N` を付加**（5文字）:
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `PR11` | 購買依頼 | `PR12` | `PR13` | `/purchase/purchase-requests` | Purchase requests | 采购申请 |
+| `PO11` | 素材発注書 | `PO12` | `PO13` | `/purchase/purchase-orders` | Material purchase orders | 材料采购单 |
+| `PO21` | 素材入荷 | `PO22` | `PO23` | `/purchase/material-receipts` | Material receipts | 材料到货 |
+| `PO24` | 納品書の読み取り（素材入荷 の別画面） | — | — | `/purchase/material-receipts/intake` | Read a delivery note | 读取送货单 |
+| `PS11` | 外注依頼 | `PS12` | `PS13` | `/purchase/outsource-orders` | Outsource orders | 外协委托单 |
 
-```
-PD02     現行の指示書一覧
-PD02N    改訂版の指示書一覧
-```
+### `W` 生産
 
-UI 入力欄は通常4文字で Enter 自動確定、`N` が続く場合のみ5文字まで受理。
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `WO11` | 指示書 | `WO12` | `WO13` | `/production/work-orders` | Work orders | 工单 |
+| `WO21` | 未処理指示書 | — | — | `/production/pending-work-orders` | Pending work orders | 未处理工单 |
+| `WD11` | 設計依頼 | `WD12` | `WD13` | `/production/design-requests` | Design requests | 设计委托 |
+| `WD21` | 設計図 | `WD22` | `WD23` | `/production/design-files` | Drawings | 图纸 |
+| `WL11` | 工程一覧 | — | — | `/production/work-location-board` | Step board | 工序看板 |
 
----
+### `I` 在庫
 
-## 操作コード一覧
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `IS11` | 在庫 | — | — | `/inventory` | Stock | 库存 |
+| `IS14` | 保管場所別在庫（在庫 のタブ） | — | — | `/inventory/stock` | Stock by location | 按存放位置库存 |
+| `IS21` | 在庫・所要量 | — | — | `/inventory/requirements` | Stock requirements | 库存・所要量 |
+| `IM11` | 入出庫伝票 | — | `IM13` | `/inventory/movements` | Stock movements | 出入库单 |
+| `IM12` | 手動入出庫（入出庫伝票 の新規画面） | — | — | `/inventory/goods-movement` | Manual stock movement | 手动出入库 |
+| `IM21` | 移動タイプ | — | — | `/inventory/movement-types` | Movement types | 移动类型 |
+| `IC11` | 棚卸 | `IC12` | `IC13` | `/inventory/stock-takes` | Stocktaking | 盘点 |
 
-### 共通・一般
+### `D` 出荷
 
-| コード | 画面 | パス |
-|--------|------|------|
-| `CM00` | ダッシュボード | `/` |
-| `CM01` | 未処理一覧（一般カテゴリ — 自分の作業予定 + 承認依頼中の横断一覧） | `/general/tasks` |
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `DO11` | 出荷書 | `DO12` | `DO13` | `/shipping/delivery-orders` | Delivery orders | 出货单 |
+| `DO21` | 未処理出荷書 | — | — | `/shipping/pending-shipments` | Pending shipments | 未处理出货 |
+| `DN11` | 納品書 | `DN12` | `DN13` | `/shipping/delivery-notes` | Delivery notes | 送货单 |
 
-> `CM02` / `CM03` は **予約済み** — フォーム（`/general/forms`）と
-> 社内文書（`/general/documents`）が入る。一般カテゴリに別のアプリを足すときは
-> `CM04` から使うこと。
+### `B` 請求
 
-各カテゴリの IDX は **業務フロー順**（2026-08 再編 — マニュアル・印刷物も同期済み）。
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `BI11` | 請求書 | `BI12` | `BI13` | `/billing/invoices` | Invoices | 请款单 |
+| `BC11` | 締日処理 | `BC12` | `BC13` | `/billing/closings` | Billing closing | 结算处理 |
 
-### 販売 (`SA`) — 価格試算 → 価格表 → 見積書 → 注文請書
+### `M` マスタ
 
-| 一覧 | 新規 | 詳細 | 画面 |
-|------|------|------|------|
-| `SA01` | `SA11` | `SA21` | 価格試算 |
-| `SA02` | `SA12` | `SA22` | 価格表 |
-| `SA03` | `SA13` | `SA23` | 見積書 |
-| `SA04` | `SA14` | `SA24` | 注文請書 |
-| `SA05` | — | `SA25` | 注文明細（注文請書の確定で生成。新規・編集画面なし） |
-| `SA06` | `SA16` | `SA26` | 設計依頼書（見積・受注と並行のサブフロー） |
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `MB11` | 取引先 | `MB12` | `MB13` | `/master/business-partners` | Business partners | 业务伙伴 |
+| `MP11` | 製品 | `MP12` | `MP13` | `/master/products` | Products | 产品 |
+| `MP21` | 再研磨品目 | `MP22` | — | `/master/regrind-items` | Regrind items | 再研磨服务 |
+| `MP31` | 製品設定 | — | — | `/master/product-items` | Product settings | 产品设置 |
+| `MP34` | 製品種別（製品設定 のタブ） | — | — | `/master/product-types` | Product types | 产品类别 |
+| `MM11` | 素材 | `MM12` | `MM13` | `/master/materials` | Materials | 材料 |
+| `MM21` | 材種 | `MM22` | `MM23` | `/master/material-types` | Material types | 材料类别 |
+| `MM31` | 素材コード構成 | — | — | `/master/material-numbering` | Material code parts | 材料编号构成 |
+| `MC11` | 料金項目 | `MC12` | — | `/master/charge-items` | Charge items | 费用项目 |
+| `MR11` | 工程マスタ | `MR12` | `MR13` | `/master/process-steps` | Process steps | 工序主数据 |
+| `MQ11` | 検査表テンプレート | `MQ12` | `MQ13` | `/master/inspection-templates` | Inspection templates | 检查表模板 |
+| `MQ21` | 不良種類 | `MQ22` | `MQ23` | `/master/defect-types` | Defect types | 不良类别 |
 
-### 購買 (`PU`) — 購買依頼 → 素材発注書 → 素材入荷
+### `O` 組織
 
-| 一覧 | 新規 | 詳細 | 画面 |
-|------|------|------|------|
-| `PU01` | `PU11` | `PU21` | 購買依頼 |
-| `PU02` | `PU12` | `PU22` | 素材発注書 |
-| `PU03` | `PU13` | `PU23` | 素材入荷 |
-| `PU04` | `PU14` | `PU24` | 外注依頼（工程外注の別フロー） |
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `OC11` | 自社法人 | `OC12` | `OC13` | `/org/own-companies` | Own companies | 本公司法人 |
+| `OS11` | 拠点 | `OS12` | `OS13` | `/org/plants` | Sites | 据点 |
+| `OL11` | 作業場所 | — | — | `/org/work-locations` | Work locations | 作业场所 |
+| `OL21` | 保管場所 | — | — | `/org/storage-locations` | Storage locations | 存放位置 |
 
-### 生産 (`PD`) — 注文明細 → 指示書 → 承認 → 在庫
+### `C` 業務設定
 
-| 一覧 | 新規 | 詳細 | 画面 |
-|------|------|------|------|
-| `PD01` | `PD11` | `PD21` | 注文明細（ランチャー非掲載 — SA04 からの展開が入口） |
-| `PD02` | `PD12` | `PD22` | 指示書（`PD22` ID なし → 検索 → 工程実行へ） |
-| `PD03` | — | — | 欠番（旧 承認管理 — 未処理一覧 `CM01` へ移設） |
-| `PD04` | — | — | 在庫管理（旧 製品在庫 PD04 / 素材在庫 PD05 を統合した単一画面） |
-| `PD05` | — | — | 未処理指示書（作業キュー — 未手配の注文明細 + 進行中の指示書。作成は PD12） |
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `CA11` | 承認設定 | `CA12` | `CA13` | `/config/approval-settings` | Approval settings | 审批设置 |
+| `CT11` | 税区分 | — | — | `/config/tax-categories` | Tax categories | 税种 |
+| `CP11` | 価格試算設定 | — | — | `/config/trial-pricing-engine` | Price estimate settings | 价格试算设置 |
+| `CN11` | 通知メール | — | — | `/config/notification-email` | Notification email | 通知邮件 |
 
-旧 `PD20`（工程実行）は廃止。`PD22` の詳細フロー（ID 無しで検索 → 該当指示書を選択 → 工程実行画面）に統合。
+### `X` 連携
 
-### 出荷 (`SH`)
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `XO11` | 注文書取込 | — | — | `/integration/order-intake` | Order intake | 订单导入 |
+| `XP11` | 取引先ポータル | — | — | `/integration/portal` | Partner portal | 客户门户 |
+| `XA11` | API クライアント | — | — | `/integration/api-clients` | API clients | API 客户端 |
+| `XC11` | 会計連携 | — | — | `/integration/accounting` | Accounting export | 会计对接 |
+| `XI11` | AI プロバイダ | — | — | `/integration/ai-provider` | AI provider | AI 服务商 |
 
-| 一覧 | 新規 | 詳細 | 画面 |
-|------|------|------|------|
-| `SH01` | `SH11` | `SH21` | 出荷書 |
-| `SH02` | `SH12` | `SH22` | 納品書 |
-| `SH03` | — | — | 未処理出荷書（作業キュー — 未手配の注文明細 + 出荷準備中の出荷書。作成は SH11） |
+### `K` 共有端末
 
-### 請求 (`BL`)
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `KD11` | 端末 | — | — | `/kiosk/devices` | Devices | 终端 |
+| `KD14` | 共有端末設定（端末 のタブ） | — | — | `/kiosk/settings` | Shared device settings | 共用终端设置 |
+| `KC11` | QRカード | — | — | `/kiosk/cards` | QR cards | 二维码卡 |
+| `KT11` | 工程実行（共有端末アプリ） | — | — | `/steps`（nextjs-kiosk） | Step Execution | 工序执行 |
+| `KT21` | 指示書スキャン（共有端末アプリ） | — | — | `/wo-scan`（nextjs-kiosk） | Work Order Scan | 工单扫码 |
+| `KT31` | 指示書一覧（共有端末アプリ） | — | — | `/wo-list`（nextjs-kiosk） | Work order list | 工单列表 |
+| `KT41` | 作業場所の工程（共有端末アプリ） | — | — | `/work-location`（nextjs-kiosk） | Work Location Steps | 作业场所工序 |
 
-| 一覧 | 新規 | 詳細 | 画面 |
-|------|------|------|------|
-| `BL01` | `BL11` | `BL21` | 請求書 |
-| `BL02` | `BL12` | `BL22` | 締日処理 |
+### `Z` システム管理
 
-### マスタ (`MS`) — 取引先系 → 製品・素材系 → 製造定義系 → 組織・拠点系
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `ZU11` | ユーザー | — | — | `/settings/users` | Users | 用户 |
+| `ZU21` | 特権アクセス | — | — | `/settings/privileged-access` | Privileged access | 特权访问 |
+| `ZL11` | 履歴 | — | — | `/settings/activity` | History | 历史 |
+| `ZL14` | ログイン履歴（履歴 のタブ） | — | — | `/settings/login-history` | Login history | 登录历史 |
+| `ZA11` | アプリ | — | — | `/settings/apps` | Apps | 应用 |
+| `ZF11` | ファイル | — | — | `/settings/files` | Files | 文件 |
+| `ZK11` | リンク | — | — | `/settings/links` | Links | 链接 |
 
-| 一覧 | 新規 | 詳細 | 画面 |
-|------|------|------|------|
-| `MS01` | `MS11` | `MS21` | 取引先（顧客・最終需要家・仕入先/外注先をロールで兼ねる） |
-| `MS02` | — | — | 欠番（旧 最終需要家 — 取引先へ統合） |
-| `MS03` | — | — | 欠番（旧 外注企業 — 取引先へ統合） |
-| `MS04` | `MS14` | `MS24` | 製品 |
-| `MS05` | `MS15` | `MS25` | 材種 |
-| `MS06` | `MS16` | `MS26` | 素材 |
-| `MS07` | — | — | 採番構成（単一管理画面） |
-| `MS08` | `MS18` | `MS28` | 工程マスタ |
-| `MS09` | `MS19` | `MS29` | 検査表テンプレート |
-| `MS0A` | `MS1A` | `MS2A` | 不良種類 |
-| `MS0B` | `MS1B` | `MS2B` | 承認設定 |
-| `MS0C` | `MS1C` | `MS2C` | 拠点 |
-| `MS0D` | — | — | 作業場所（単一管理画面） |
-| `MS0E` | — | — | 保管場所（単一管理画面） |
+### `H` ヘルプ
 
-### ドキュメント (`DC`)
-
-| 一覧 | 画面 | パス | 権限 |
-|------|------|------|------|
-| `DC01` | マニュアル（公開） | `/manual/ja` | 不要（未ログインでも閲覧可） |
-| `DC02` | 管理マニュアル | `/admin-manual/ja` | `admin_manual`（ログイン + 権限） |
-
-管理マニュアルは**公開マニュアルとは別権限**。ランチャーで隠すだけでなく、
-ルート（レイアウト）と検索 API でも `admin_manual` を確認する。
-
----
-
-## 追加ルール
-
-### 新しい画面を追加する
-
-1. カテゴリ内で未使用の IDX を割り当て（`1`–`9`、超過時 `A`–`Z`）
-2. 一覧 `0X`・新規 `1X`・詳細 `2X` の3コードを同時登録
-3. 検索画面（詳細 `2X` の ID 無し時用）を実装
-
-### 画面改訂時
-
-1. `{CAT}{MODE}{IDX}N` を登録（例: `PD02N`）
-2. 旧コードはリダイレクトまたは一定期間併存
-
----
-
-## UI
-
-| 場所 | 動作 |
-|------|------|
-| ヘッダー | 4文字入力。Enter でジャンプ |
-| アプリランチャー | コード・名称で検索 |
-| ショートカット | `⌘K` / `⌘G` |
+| コード | アプリ | 新規 | 詳細 | パス | en | zh |
+|---|---|---|---|---|---|---|
+| `HM11` | マニュアル | — | — | `/manual/ja` | Manual | 操作手册 |
+| `HM21` | 管理マニュアル | — | — | `/admin-manual/ja` | Admin manual | 管理手册 |
 
 ---
 
-## API
+## 追加・変更の手順
 
-```ts
-import {
-  resolveOperationCode,
-  navigateByOperationCode,
-  toNewOperationCode,
-  toDetailOperationCode,
-  toListOperationCode,
-  toUpdatedOperationCode,
-  getListOperationCode,
-} from '@/lib/operation-codes';
+1. `app-list.ts` に 1 行足す（`operationCode` は一覧のコード。新規・詳細があれば `screens`）。
+   既存のファミリーに入るならそのファミリーの次の番号、無ければ新しい文字を選ぶ。
+2. `APP_LABEL_I18N` に en / zh、`lib/icons.ts` にアイコン。
+3. この表と `_specs/i18n-glossary.md` §3.2 に 1 行足す。
+4. `pnpm test -- src/lib/operation-codes.test.ts`（形式・重複・カテゴリの文字・並び）。
 
-resolveOperationCode('PD02');         // 指示書一覧の Entry
-toNewOperationCode('PD02');           // → 'PD12'
-toDetailOperationCode('PD02');        // → 'PD22'
-toDetailOperationCode('PD02', 'wo-1'); // → { code: 'PD22', href: '/production/work-orders/wo-1' }
-toListOperationCode('PD22');          // → 'PD02'（モード桁を 0 に戻す）
-toUpdatedOperationCode('PD02');       // → 'PD02N'（将来）
-getListOperationCode('/sales/quotes'); // → 'SA03'
-```
-
-本番実装時は RBAC（`user_permissions`）を照合すること。
+アプリを消したときは、ファミリーの中を詰め直す（番号が飛ぶと試験が落ちる）。
+利用開始後にコードを動かすのは利用者への影響が大きいので、そのときは
+「欠番を許す」に試験のほうを変える判断をすること。

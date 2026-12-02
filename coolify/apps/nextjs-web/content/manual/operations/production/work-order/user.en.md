@@ -290,7 +290,7 @@ You can set a deadline for each step: by when it should be finished (the **step 
 
 ![Step due date field on the step screen](../../../assets/screenshots/work-order-step-due-date-01.png)
 
-- When the step due date has passed and the step is not completed (or cancelled), it is shown **in red** on the step card, the flow chart, the [Work location board](/manual/en/operations/production/work-location-board/user) (`WL11`) and the shared shop-floor device. On the due date itself it is not red yet.
+- When the step due date has passed and the step is not completed (or cancelled), it is shown **in red** on the step card, the flow chart, the [Step board](/manual/en/operations/production/work-location-board/user) (`WL11`) and the shared shop-floor device. On the due date itself it is not red yet.
 - It can be changed while the step is not started or in progress. Completed and cancelled steps, and steps of a work order that is pending approval, cannot be changed.
 - The change is recorded on the 「履歴」 (History) tab.
 

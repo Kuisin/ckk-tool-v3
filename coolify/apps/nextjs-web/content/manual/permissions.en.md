@@ -107,7 +107,7 @@ Permissions fall into four kinds. To see which you hold, open [My permissions](/
 
 | Permission | Code | What it covers |
 | --- | --- | --- |
-| System admin | `system` | Change system-side settings: app management, price estimate engine, links, order intake, AI provider, notification email. |
+| System admin | `system` | Change system-side settings: app management, price estimate settings, links, order intake, AI provider, notification email. |
 | Shared device admin | `kiosk` | View shared devices and edit their name and location. **Revealing secrets and enrolling or revoking devices are separate** (see privileged operations). |
 
 ### Privileged (request & approval required)

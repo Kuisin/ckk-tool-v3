@@ -4,7 +4,7 @@
  * RegrindItemModals.tsx — 再研磨品目の編集 / 削除 / 有効・無効切替 (MP21).
  *
  * 詳細ページを持たない小マスタなので、編集は一覧のモーダルで完結する
- * （料金マスタ MC11 と同じ作り）。コードは採番した識別子なので変えられない。
+ * （料金項目 MC11 と同じ作り）。コードは採番した識別子なので変えられない。
  */
 
 import { Stack, TextInput } from "@mantine/core";
@@ -67,7 +67,7 @@ export function EditRegrindItemModal({
   const [values, setValues] = useState<RegrindItemFieldValues | null>(null);
   const [seededFrom, setSeededFrom] = useState<number | null>(null);
 
-  // 編集対象が変わるたびに現在値を流し込む（料金マスタと同じ作法）。
+  // 編集対象が変わるたびに現在値を流し込む（料金項目と同じ作法）。
   if (opened && target && seededFrom !== target.id) {
     setSeededFrom(target.id);
     setValues(toValues(target));

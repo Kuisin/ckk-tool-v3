@@ -35,10 +35,10 @@ import { useIsMobile } from "@/hooks/useViewport";
 import {
   type AppEntry,
   appLabel,
-  launcherApps,
   CATEGORY_COLORS,
   categoryLabel,
   isAppCategory,
+  launcherApps,
   WORKPROCESS_PARAM,
 } from "@/lib/app-list";
 import {

@@ -758,7 +758,7 @@ model WorkOrderCharge {
   workOrderId  String @map("work_order_id") @db.Uuid
   chargeItemId Int    @map("charge_item_id")
 
-  /// 但し書き（「○○運輸 着払い」など）。null = 料金マスタの名称だけを出す。
+  /// 但し書き（「○○運輸 着払い」など）。null = 料金項目の名称だけを出す。
   description String?
   quantity    Int     @default(1)
   unitPrice   Decimal @map("unit_price") @db.Decimal(12, 2)

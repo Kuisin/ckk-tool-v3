@@ -125,7 +125,7 @@ export function InvoiceDetail({
   auditEntries: AuditEntry[];
   /** 社内メモ（document_memos 由来、メモタブ）。 */
   memos: MemoView[];
-  /** 追加費用の選択肢（料金マスタ、有効な行だけ）。 */
+  /** 追加費用の選択肢（料金項目、有効な行だけ）。 */
   chargeItems: ChargeItemChoice[];
   /** 追加費用を編集できるか（invoice:UPDATE を持ち、かつ下書きのとき）。 */
   canEditCharges: boolean;
@@ -736,7 +736,7 @@ export function InvoiceDetail({
 
         <Tabs.Panel pt="md" value="overview">
           <Stack gap="md">
-            {/* 追加費用（料金マスタからだけ選べる）。**下書きのうちだけ**編集できる
+            {/* 追加費用（料金項目からだけ選べる）。**下書きのうちだけ**編集できる
                 — 発行後は締日処理・手動請求と同じ「金額を凍結したら根拠も
                 凍結する」規約を守る（§9）。 */}
             {invoice.status === "DRAFT" && (

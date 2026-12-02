@@ -1,7 +1,6 @@
 import { Stack } from "@mantine/core";
 import { getTranslations } from "next-intl/server";
 import { ProductTypesListPanel } from "@/components/settings/ProductTypesListPanel";
-import { SecondaryButton } from "@/components/ui/buttons";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { requireAppRead } from "@/lib/authz-page";
 import { getProductTypes } from "@/lib/product-settings";
@@ -17,11 +16,6 @@ export default async function ProductTypesPage() {
   return (
     <Stack gap="md">
       <PageHeader
-        actions={
-          <SecondaryButton href="/master/product-items">
-            {tr("settings.productTypes.toProductItems")}
-          </SecondaryButton>
-        }
         breadcrumbs={[tr("common.system"), tr("common.productTypes")]}
         title={tr("common.productTypes")}
       />

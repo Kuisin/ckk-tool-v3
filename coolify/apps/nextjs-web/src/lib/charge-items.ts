@@ -1,5 +1,5 @@
 /**
- * charge-items.ts — 料金マスタの読み口（server-only）。
+ * charge-items.ts — 料金項目の読み口（server-only）。
  *
  * 金額の決まり方の判断は lib/charge-core.ts（純ロジック・試験あり）が持ち、
  * ここは DB から選択肢を取ってくるだけ。
@@ -13,7 +13,7 @@ import { prisma } from "./db";
 import { type LocalizedText, localized } from "./format";
 import type { Locale } from "./i18n";
 
-/** 追加料金を足す画面が使う、料金マスタ 1 件ぶんの選択肢。 */
+/** 追加料金を足す画面が使う、料金項目 1 件ぶんの選択肢。 */
 export interface ChargeItemOption {
   id: number;
   code: string;

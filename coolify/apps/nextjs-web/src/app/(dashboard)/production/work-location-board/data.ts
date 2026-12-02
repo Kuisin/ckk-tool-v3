@@ -1,5 +1,5 @@
 /**
- * 作業場所一覧 (WL11) のデータ取得。
+ * 工程一覧 (WL11) のデータ取得。
  *
  * 共有端末の /work-location（nextjs-kiosk lib/steps.ts listStepsAtLocation）と
  * 同じ問い — 「この作業場所で、この日に何が待っているか」— を、全部の作業場所に

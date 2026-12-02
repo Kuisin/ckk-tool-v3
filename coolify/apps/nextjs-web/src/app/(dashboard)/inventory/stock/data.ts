@@ -1,5 +1,5 @@
 /**
- * data.ts — 在庫一覧 (IS14) のサーバーサイド取得・マッピング。
+ * data.ts — 保管場所別在庫 (IS14) のサーバーサイド取得・マッピング。
  *
  * app.item_inventory は 製品在庫 (product_inventory) / 素材在庫
  * (material_inventory) を統合した鏡テーブル（inventory.prisma 冒頭コメント参照。

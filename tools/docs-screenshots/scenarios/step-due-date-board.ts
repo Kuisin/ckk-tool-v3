@@ -1,9 +1,9 @@
 /**
- * 工程納期 と 作業場所一覧 WL11（#971）。
+ * 工程納期 と 工程一覧 WL11（#971）。
  *
  *   1. 指示書の新規作成（工程の組み立て画面）で工程納期を入れる → 工程カードとフロー図に出る
  *   2. 進行中の指示書 #9001 の工程実行画面（計画パネル）で工程納期を入れ、今日の作業計画を足す
- *   3. 作業場所一覧 (WL11) — 今日: 計画した工程が作業場所の下に工程納期つきで出る / 日付を替える
+ *   3. 工程一覧 (WL11) — 今日: 計画した工程が作業場所の下に工程納期つきで出る / 日付を替える
  *   4. 過ぎて未完了の工程は赤、完了した工程は赤くしない（過ぎた日付は fixtures で入れる）
  *   5. 画面から過去の日付を選べるか（どうなるかの記録）
  */
@@ -62,7 +62,7 @@ function flowNode(s: Scn, name: string): Locator {
   return s.page.locator(".react-flow__node").filter({ has: s.page.getByText(name, { exact: true }) }).first();
 }
 
-/** 作業場所一覧の、作業場所 1 つぶんの枠。 */
+/** 工程一覧の、作業場所 1 つぶんの枠。 */
 function boardGroup(s: Scn, location: string): Locator {
   return s.page
     .locator(".mantine-Paper-root")
@@ -79,8 +79,8 @@ let newWoNumber = "";
 
 export const stepDueDateBoard: Scenario = {
   id: "step-due-date-board",
-  title: "工程納期 — 入力・表示・期限超過の赤表示と、作業場所一覧 (WL11)",
-  feature: "D 工程納期・作業場所一覧 (#971)",
+  title: "工程納期 — 入力・表示・期限超過の赤表示と、工程一覧 (WL11)",
+  feature: "D 工程納期・工程一覧 (#971)",
   user: "staff",
   fixtures: ["scenarios/fixtures/step-due-date-board.sql"],
   steps: [
@@ -166,7 +166,7 @@ export const stepDueDateBoard: Scenario = {
         );
         s.check("履歴に「工程納期を … に変更」が残る", audit.includes("工程納期を") && audit.includes(due.iso), audit);
 
-        // 今日の作業計画（作業場所つき）を足す — 作業場所一覧に出すため。
+        // 今日の作業計画（作業場所つき）を足す — 工程一覧に出すため。
         await s.pickDate(p.getByRole("button", { name: "日付", exact: true }).first(), "today");
         await s.pick(p.getByRole("combobox", { name: "作業場所" }).first(), /研磨機 1号機/);
         // ここでは撮らない — この画面は全高で撮ると、保存前の入力（日付・作業場所）が消える
@@ -186,13 +186,13 @@ export const stepDueDateBoard: Scenario = {
       },
     },
     {
-      caption: "作業場所一覧 (WL11) — 今日: 計画した工程が「研磨機 1号機」の下に工程納期つきで出る。前日以前の未完了は「持ち越し」",
+      caption: "工程一覧 (WL11) — 今日: 計画した工程が「研磨機 1号機」の下に工程納期つきで出る。前日以前の未完了は「持ち越し」",
       run: async (s) => {
         const p = s.page;
         const due = jstDate(1, 15);
         const today = jstDate(0);
         await s.goto("/production/work-location-board");
-        await s.see("作業場所一覧");
+        await s.see("工程一覧");
         await s.see("研磨機 1号機");
         const dateBox = p.getByRole("button", { name: "日付", exact: true });
         s.check("日付の初期値は今日", (await dateBox.innerText()).trim() === today.slash, await dateBox.innerText());
@@ -222,7 +222,7 @@ export const stepDueDateBoard: Scenario = {
           s.check("手順 1 で作った下書きの指示書は（今日の計画があっても）出ない", !(await p.locator("main").innerText()).includes(newDoc), newDoc);
         }
         await top(s);
-        await s.shot("作業場所一覧 — 今日");
+        await s.shot("工程一覧 — 今日");
 
         // 行を押すと工程実行画面へ。
         await s.click(boardGroup(s, "研磨機 1号機").locator("tbody tr").first());
@@ -231,7 +231,7 @@ export const stepDueDateBoard: Scenario = {
       },
     },
     {
-      caption: "作業場所一覧の日付を来月 10 日に替える — その日の計画（段加工検査承認・マシニング 1号機）だけになる。「今日」で戻る",
+      caption: "工程一覧の日付を来月 10 日に替える — その日の計画（段加工検査承認・マシニング 1号機）だけになる。「今日」で戻る",
       run: async (s) => {
         const p = s.page;
         const day = jstDate(1, 10);
@@ -249,7 +249,7 @@ export const stepDueDateBoard: Scenario = {
         const planned = s.sql(`select to_char(planned_date, 'YYYY-MM-DD') from app.work_order_step_plans where work_order_step_id = '${STEP_APPROVAL}'`);
         s.check("DB: その計画の日付と一致", planned === day.iso, planned);
         await top(s);
-        await s.shot("作業場所一覧 — 来月 10 日");
+        await s.shot("工程一覧 — 来月 10 日");
 
         await s.click(p.getByRole("button", { name: "今日", exact: true }));
         await s.see("研磨機 1号機");

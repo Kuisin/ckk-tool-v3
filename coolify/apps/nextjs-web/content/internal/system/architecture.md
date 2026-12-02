@@ -268,10 +268,10 @@ adm -> adt
 | カテゴリ | アプリ（操作コード） | 主に使うコンテナ・外部 |
 |---|---|---|
 | 一般 | 未処理一覧 GT11・フォーム GF11・社内文書 GD11 | nextjs-web・ckk-db |
-| 販売 | 価格試算 SP11・価格表 SP21・見積書 SQ11・注文請書 SO11・注文明細 SO21・設計依頼書 WD11 | + gotenberg（PDF）・po-extract / intake-gateway（注文書の取込） |
+| 販売 | 価格試算 SP11・価格表 SP21・見積書 SQ11・注文請書 SO11・注文明細 SO21・設計依頼 WD11 | + gotenberg（PDF）・po-extract / intake-gateway（注文書の取込） |
 | 購買 | 購買依頼 PR11・素材発注書 PO11・素材入荷 PO21・外注依頼 PS11 | + po-extract（見積書・納品書の読み取り） |
-| 生産 | 指示書 WO11・未処理指示書 WO21・設計図 WD21・作業場所一覧 WL11 | + nextjs-kiosk（工程実行）・seaweedfs（図面） |
-| 在庫 | 在庫管理 IS11・入出庫伝票 IM11・棚卸 IC11・手動入出庫 IM12 | nextjs-web・nextjs-kiosk |
+| 生産 | 指示書 WO11・未処理指示書 WO21・設計図 WD21・工程一覧 WL11 | + nextjs-kiosk（工程実行）・seaweedfs（図面） |
+| 在庫 | 在庫 IS11・入出庫伝票 IM11・棚卸 IC11・手動入出庫 IM12 | nextjs-web・nextjs-kiosk |
 | 出荷 | 出荷書 DO11・納品書 DN11・未処理出荷書 DO21 | + gotenberg |
 | 請求 | 請求書 BI11・締日処理 BC11 | + gotenberg・TKC FX4クラウド（仕訳 CSV） |
 | マスタ | 取引先・製品・材種・素材・工程・検査表・承認設定・拠点・作業場所・保管場所・税区分・料金・再研磨品目・自社法人（MB11〜OC11） | + fx-rates（通貨） |

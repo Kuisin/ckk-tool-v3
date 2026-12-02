@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * KioskDevicesTable — 端末管理（KD11, /kiosk/devices）の一覧。
+ * KioskDevicesTable — 端末（KD11, /kiosk/devices）の一覧。
  *
  * プロファイル先行の登録フロー:
  *   1. 管理者がここで端末プロファイルを作成（PENDING = オープン/リンク待ち）。

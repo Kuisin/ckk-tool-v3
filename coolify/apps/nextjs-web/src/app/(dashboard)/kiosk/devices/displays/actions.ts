@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — ディスプレイ（KD11 端末管理の「ディスプレイ」タブ）。
+ * Server Actions — ディスプレイ（KD11 端末の「ディスプレイ」タブ）。
  *
  * **登録の流れは共有端末（タブレット）と同じ** profile-first:
  *   作る（PENDING）→ リンク（LINKED）→ 有効化（ACTIVE）→ 画面が自分で

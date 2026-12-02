@@ -7,7 +7,7 @@
  *   表示するときは `<DocNumber>` / `docNo()` で番号だけにする（lib/doc-number.ts）。
  *   請求書は締日処理 (BC11, closingKind=SCHEDULED) の締めか、手動請求
  *   (BI12, closingKind=MANUAL) から作成される。明細は出荷書（DISPATCH ×
- *   SHIPPED）由来のほか、**下書きの間だけ**料金マスタから手動で足せる
+ *   SHIPPED）由来のほか、**下書きの間だけ**料金項目から手動で足せる
  *   （§9 更新 — isManualCharge が立つ行）。
  *
  * ステータス遷移: DRAFT →(発行)→ ISSUED →(送付)→ SENT →(入金)→ PAID。
@@ -43,13 +43,13 @@ export interface InvoiceItem {
   /** 由来の納品書の id（`CKK~DRN-2026-00001`。未発行時は null）。 */
   deliveryNoteNumber: string | null;
   /**
-   * 手動で足した追加費用の行か（料金マスタ MC11 由来・出荷書に紐づかない）。
+   * 手動で足した追加費用の行か（料金項目 MC11 由来・出荷書に紐づかない）。
    * この行が 1 つでもある請求書は発行に承認が要る（§9）。
    */
   isManualCharge: boolean;
-  /** 由来の料金マスタ項目 id（手動費用のときだけ）。 */
+  /** 由来の料金項目項目 id（手動費用のときだけ）。 */
   chargeItemId: number | null;
-  /** 料金マスタの**現在の**表示名（手動費用のときだけ。編集モーダルの選択肢用）。 */
+  /** 料金項目の**現在の**表示名（手動費用のときだけ。編集モーダルの選択肢用）。 */
   chargeItemLabel: string | null;
 }
 

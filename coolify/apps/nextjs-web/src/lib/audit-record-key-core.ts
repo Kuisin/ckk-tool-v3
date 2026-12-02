@@ -123,7 +123,7 @@ export const AUDIT_KEY_SHAPES: Record<string, AuditKeyShapeKind> = {
   // カードごとに 1 行へ直す（1.5）。直った後は record_id = カードの物理 ID
   // = kiosk_cards.id そのもの。
   kiosk_cards: "identity",
-  // 材種番号の部品マスタ（採番構成 MM31）。record_id は "code" または
+  // 材種番号の部品マスタ（素材コード構成 MM31）。record_id は "code" または
   // "parentCode/code" — どちらも複合 PK の文字列表現そのもの。
   material_manufacturers: "identity",
   material_manufacturer_grades: "identity",

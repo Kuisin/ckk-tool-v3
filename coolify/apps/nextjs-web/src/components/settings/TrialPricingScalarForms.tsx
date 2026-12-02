@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * TrialPricingScalarForms — 価格試算計算（CP11）のスカラー系セクション編集フォーム。
+ * TrialPricingScalarForms — 価格試算設定（CP11）のスカラー系セクション編集フォーム。
  *
  * 材料参照ポリシー / 既定値・係数 / カスタム入力項目 をそれぞれ独立ページで編集。
  * いずれも全設定を読み込み、該当セクションだけ編集して updateTrialPricingSettings

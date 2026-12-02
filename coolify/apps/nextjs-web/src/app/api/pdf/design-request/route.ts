@@ -12,7 +12,7 @@
  * 2. **完了前はキャッシュを読まない。** 承認済〜進行中は依頼内容・担当者・
  *    添付が動くので、保管分をそのまま返すと古い依頼内容を刷ってしまう。
  *    COMPLETED（もう動かない）のときだけ保管分を使う。書き込みは常に行う
- *    ので、ファイル管理 (ZF11) からはいつでも参照できる。
+ *    ので、ファイル (ZF11) からはいつでも参照できる。
  */
 
 import { fetchDesignRequest } from "@/app/(dashboard)/production/design-requests/data";

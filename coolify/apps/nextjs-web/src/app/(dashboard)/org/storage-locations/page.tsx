@@ -55,7 +55,7 @@ async function fetchStorageLocations(
   });
 }
 
-/** 選択拠点のフロアマップ（端末管理 KD11 と共用の図面）。 */
+/** 選択拠点のフロアマップ（端末 KD11 と共用の図面）。 */
 async function fetchPlantFloorMaps(
   plantId: number,
 ): Promise<PlantFloorMapRef[]> {

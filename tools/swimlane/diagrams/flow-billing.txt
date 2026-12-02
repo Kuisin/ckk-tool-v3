@@ -205,7 +205,7 @@ elseif (あり) than #orange
   [role_acct: 追加費用を足す] <block_apply>
   label: 追加費用;
   props: APP_BL01,INV;
-  desc: 料金マスタの費目から追加費用を足す。合計が引き直され、承認状態は未承認へ戻る。;
+  desc: 料金項目の費目から追加費用を足す。合計が引き直され、承認状態は未承認へ戻る。;
   if (発行前承認) is (差し戻し) than #red
     [role_acct: 直して再依頼する] <block_reject>
     label: 差し戻し;

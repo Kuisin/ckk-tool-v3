@@ -45,7 +45,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 - **「代表見積単価」（代表试算单价）** … 该价格试算每支的售价。带橙色「原価試算」（成本试算）徽章的行，显示的不是售价而是「原価合計」（成本合计）（参见下文「只估算成本」）。
 - 在上方搜索框里输入价格试算编号、名称或客户名称即可缩小范围。也可以用右侧的「状態」（状态）、「工具種」（刀具类别）筛选。
 - 点击某一行，就会打开该价格试算的详细画面。
-- 点击右上角的「**設定**」（设置），会打开决定计算方式的[价格试算计算](/manual/zh/operations/sales/trial-estimate/settings)（CP11）。这个按钮只对拥有系统管理权限的人显示。
+- 点击右上角的「**設定**」（设置），会打开决定计算方式的[价格试算设置](/manual/zh/operations/sales/trial-estimate/settings)（CP11）。这个按钮只对拥有系统管理权限的人显示。
 
 ## 制作价格试算
 
@@ -61,7 +61,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 10. 在「**加工**」（加工）栏里，输入阶梯加工、颈下加工的长度与种类，以及「**加工時間 (分)**」（加工时间·分钟）。
 11. 在「**コート・処理**」（涂层·处理）栏里，选择「**コート**」（涂层）、「**ラップ処理**」（研磨抛光）、「**検査成績書**」（检查成绩书）。
 12. 有 LD 加工时，在「**LD**」栏里打开「**LD加工あり**」（有 LD 加工），并输入部位、外径、刃长。
-13. 出现「**カスタム項目**」（自定义项目）栏时，也请填写这些项目（这是各公司在[价格试算计算](/manual/zh/operations/sales/trial-estimate/settings)中追加的项目）。
+13. 出现「**カスタム項目**」（自定义项目）栏时，也请填写这些项目（这是各公司在[价格试算设置](/manual/zh/operations/sales/trial-estimate/settings)中追加的项目）。
 14. 最后在「**価格試算名**」（价格试算名称）里输入名称（必填）。
 15. 点击画面最下方的「**保存**」（保存）。
 
@@ -96,7 +96,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 
 手动重新输入过的价格试算，会带上橙色的「**カスタム**」（自定义）徽章。
 
-> ⚠️ 参考单价上出现黄色的「**既定価格**」（默认价格）徽章时，表示该材料还没有采购实绩，计算时使用的是[材料类别](/manual/zh/operations/masters/material-type/user)中按「材料类别 × 直径 × 表面处理」登记的默认单价。该组合也没有默认单价时，使用[价格试算计算](/manual/zh/operations/sales/trial-estimate/settings)（CP11）的「既定材料単価」（默认材料单价）。
+> ⚠️ 参考单价上出现黄色的「**既定価格**」（默认价格）徽章时，表示该材料还没有采购实绩，计算时使用的是[材料类别](/manual/zh/operations/masters/material-type/user)中按「材料类别 × 直径 × 表面处理」登记的默认单价。该组合也没有默认单价时，使用[价格试算设置](/manual/zh/operations/sales/trial-estimate/settings)（CP11）的「既定材料単価」（默认材料单价）。
 
 参考单价的决定方式用图表示如下。
 

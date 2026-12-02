@@ -48,7 +48,7 @@
     "partnerPortal": "取引先ポータル",
     "productItems": "製品項目",
     "productTypes": "製品種別",
-    "priceEstimateEngine": "価格試算計算",
+    "priceEstimateEngine": "価格試算設定",
     "calculationBasis": "計算基準",
     "lookupTable": "ルックアップ表",
     "toolTypes": "工具種管理",
@@ -432,7 +432,7 @@
     "semiFinished": "半製品",
     "finishedGoods": "完成品",
     "nextReceipt": "次回入荷",
-    "inventory": "在庫管理",
+    "inventory": "在庫",
     "workOrderNumber": "指示書番号",
     "reserved": "予約数",
     "lotNumber": "ロット番号",
@@ -503,7 +503,7 @@
     "unitPricePriceList": "単価（価格表）",
     "noPriceList": "価格表なし",
     "sales": "販売",
-    "designRequest2": "設計依頼書",
+    "designRequest2": "設計依頼",
     "trigger": "トリガー",
     "source": "参照元",
     "quote": "見積書",
@@ -575,7 +575,7 @@
     "default": "既定値",
     "scope": "スコープ",
     "theApproverDecidesBasedOnWhat": "承認者がこの内容を見て判断します",
-    "users": "ユーザー管理",
+    "users": "ユーザー",
     "email": "メール",
     "reasonOptional": "理由（任意）",
     "whatToShow": "映すもの",
@@ -583,7 +583,7 @@
     "revoked": "失効させました",
     "resume": "再開",
     "revoke2": "失効",
-    "devices": "端末管理",
+    "devices": "端末",
     "online": "オンライン",
     "lastChecked": "最終確認",
     "location": "設置場所",
@@ -599,7 +599,7 @@
     "assigned": "割当しました",
     "theCardWasAssignedToThe": "カードをユーザーに割り当てました",
     "backToTheList": "一覧へ戻る",
-    "qRCards": "QRカード管理",
+    "qRCards": "QRカード",
     "assignedUser": "割当ユーザー",
     "locked": "ロック中",
     "lastUsed": "最終使用",
@@ -1785,7 +1785,7 @@
       },
       "system": {
         "label": "システム管理",
-        "summary": "アプリ設定・価格試算計算・リンク管理・注文書取込・AI プロバイダ・通知メールなど、システム側の設定を扱えます。"
+        "summary": "アプリ設定・価格試算設定・リンク管理・注文書取込・AI プロバイダ・通知メールなど、システム側の設定を扱えます。"
       },
       "kiosk": {
         "label": "共有端末管理",
@@ -2231,7 +2231,7 @@
       "issueApprovalApproveHelpWithCharges": "手動で追加した費用が {count} 件含まれています（合計 {amount}）。内容を確認して承認してください。",
       "chargesClosedForEditing": "下書きの請求書だけ追加費用を編集できます",
       "chargesSaveFailed": "追加費用の保存に失敗しました",
-      "chargesHelp": "この請求書へ手動で足す費用（料金マスタからだけ選べます）。発行前に承認が要ります。直せるのは下書きのうちだけです。",
+      "chargesHelp": "この請求書へ手動で足す費用（料金項目からだけ選べます）。発行前に承認が要ります。直せるのは下書きのうちだけです。",
       "manualInvoiceHelp": "臨時に請求する顧客を選びます。締日を待たず、いま未請求の出荷から請求書（下書き）を作ります。",
       "unbilledShipments": "未請求の出荷",
       "noUnbilledShipmentsForCustomer": "未請求の出荷がありません",
@@ -3632,7 +3632,7 @@
       "auditChanged": "工程納期を {date} に変更"
     },
     "workLocationBoard": {
-      "title": "作業場所一覧",
+      "title": "工程一覧",
       "date": "日付",
       "today": "今日",
       "time": "時刻",
@@ -4341,7 +4341,7 @@
       "androidApiWithPatch": "API {sdk}（パッチ {patch}）"
     },
     "links": {
-      "links": "リンク管理",
+      "links": "リンク",
       "removeTheBlock": "ブロック指定の削除",
       "shortCode": "短縮コード",
       "host": "ホスト",
@@ -5717,7 +5717,7 @@
       "ruleCountBadge": "条件付き {count} 本",
       "requiredPermissionLine": "承認に必要な権限: {permission} の閲覧または編集",
       "setUp": "設定",
-      "permissionNote": "{target}の承認・差し戻しには、「{permission}」を閲覧または編集できる権限（<mono>{code}:READ / UPDATE</mono>）が要ります。誰が承認するかは、この画面で指定した{who}だけで決まります。書類を開けない人は、指定しても承認できません（権限はユーザー管理 ZU11 のロールで決まります）。",
+      "permissionNote": "{target}の承認・差し戻しには、「{permission}」を閲覧または編集できる権限（<mono>{code}:READ / UPDATE</mono>）が要ります。誰が承認するかは、この画面で指定した{who}だけで決まります。書類を開けない人は、指定しても承認できません（権限はユーザー ZU11 のロールで決まります）。",
       "noConditionalFlows": "条件付きフローはありません。すべての{target}が既定フローで進みます。",
       "priorityBadge": "優先 {n}",
       "stepsLine": "段: {steps}",
@@ -5726,7 +5726,7 @@
     "approvalSettings": {
       "thisGroupIsNotUsedIn": "このグループはどの承認フローにも使われていません（承認設定の「承認フロー」で段に割り当てます）。",
       "theDocumentsThisGroupApprovesAnd": "このグループが承認する書類と、必要な権限",
-      "approvingNeedsPermissionToViewOr": "承認に必要なのは、その書類を閲覧または編集できる権限です。書類を\n          開けないメンバーは、承認ボタンを押しても弾かれます。権限は\n          ユーザー管理 (ZU11) のロールで決まります。",
+      "approvingNeedsPermissionToViewOr": "承認に必要なのは、その書類を閲覧または編集できる権限です。書類を\n          開けないメンバーは、承認ボタンを押しても弾かれます。権限は\n          ユーザー (ZU11) のロールで決まります。",
       "groupInformation": "グループ情報",
       "members": "メンバー",
       "delegation": "代理設定",
@@ -6062,7 +6062,7 @@
       "nameEnglish": "名称（English）",
       "disable": "無効化する",
       "thereAreNoComponents": "構成要素がありません",
-      "codeNumbering": "採番構成",
+      "codeNumbering": "素材コード構成",
       "addDiameter": "直径の追加",
       "addKind": "種類の追加",
       "addLengthVariant": "全長の追加",
@@ -6137,7 +6137,7 @@
       "materialUpdated": "素材を更新しました"
     },
     "plants": {
-      "siteDrawingsSharedWithDevicesSy09": "端末管理 (KD11) と共用の拠点図面",
+      "siteDrawingsSharedWithDevicesSy09": "端末 (KD11) と共用の拠点図面",
       "thereAreNoFloorMapsCreate": "フロアマップがありません。「フロアを追加」から作成し、図面画像を\n          アップロードしてください。",
       "eG1fMachiningArea": "例: 1F 加工場",
       "siteCode": "拠点コード",
@@ -7016,7 +7016,7 @@
       "cannotUnsetDefault": "既定の税区分は外せません。先に別の税区分を既定にしてください。"
     },
     "chargeItems": {
-      "pageTitle": "料金マスタ",
+      "pageTitle": "料金項目",
       "newChargeItem": "料金項目を新規作成",
       "editTheChargeItem": "料金項目を編集",
       "deleteTheChargeItem": "料金項目を削除",
@@ -7028,7 +7028,7 @@
       "amountMode": "金額の決まり方",
       "modeFixed": "固定",
       "modeVariable": "可変",
-      "modeFixedHelp": "料金マスタの金額をそのまま使います。使うときに変えられません",
+      "modeFixedHelp": "料金項目の金額をそのまま使います。使うときに変えられません",
       "modeVariableHelp": "使うたびに人が入れます。下の金額は入力欄の既定値です",
       "amount": "金額",
       "defaultAmount": "既定の金額",
@@ -7362,7 +7362,7 @@
       "mainProduction": "main（本番）",
       "enableLabelInEnv": "{label} を {env} で有効化",
       "operationCode": "操作コード",
-      "apps": "アプリ管理",
+      "apps": "アプリ",
       "searchByAppNameOrOperation": "アプリ名・操作コードで検索",
       "thereAreNoApps": "アプリがありません",
       "devVerification": "dev（検証）",
@@ -7398,7 +7398,7 @@
       "unknown": "不明",
       "systemFiles": "システムファイル",
       "open": "開く",
-      "files": "ファイル管理",
+      "files": "ファイル",
       "list": "リスト",
       "icon": "アイコン",
       "column": "カラム",
@@ -8415,7 +8415,7 @@
       "backToAutoButton": "自動に戻す",
       "resetToPreset": "プリセットに戻す",
       "resetToPresetTitle": "数量段階をプリセットに戻す",
-      "resetToPresetMessage": "このバリアントの数量段階を、数量スケールのプリセット（価格試算計算の設定）に置き換えます。手で足した範囲とカスタム単価は消えます。",
+      "resetToPresetMessage": "このバリアントの数量段階を、数量スケールのプリセット（価格試算設定の設定）に置き換えます。手で足した範囲とカスタム単価は消えます。",
       "addACustomRange": "範囲を追加",
       "unapprovedNotUsedForPricing": "この価格表は独自値の追加承認が済んでいないため、見積書・注文請書の価格には使われません。",
       "approvalTab": "承認",
@@ -8500,7 +8500,7 @@
       "lDArea": "LD部位",
       "lDOuterDiameterMm": "LD外径 (mm)",
       "lDFluteLengthMm": "LD刃長 (mm)",
-      "extraInputsDefinedUnderThePrice": "価格試算計算（CP11）で定義された追加入力。計算基準の式で変数として使われます。",
+      "extraInputsDefinedUnderThePrice": "価格試算設定（CP11）で定義された追加入力。計算基準の式で変数として使われます。",
       "customFields": "カスタム項目",
       "priceEstimateName": "価格試算名",
       "eGPrecisionShaft338": "例: 精密軸 φ3×38 BAL ｱﾙｸﾛｰﾅ",
@@ -8743,7 +8743,7 @@
       "readyForPriceListBase": "価格表の基準単価にできる状態へ"
     },
     "trialEstimateForm": {
-      "machiningRateSpareShapeNote": "加工単価（¥{rate}/10分）・予備形状本数（{count}本）は価格試算計算のグローバル固定係数を使用します。",
+      "machiningRateSpareShapeNote": "加工単価（¥{rate}/10分）・予備形状本数（{count}本）は価格試算設定のグローバル固定係数を使用します。",
       "policyBasisMonths": "ポリシー: {basis}・直近{months}ヶ月",
       "reEstimatedName": "{name}（作り直し）",
       "referenceBasisMonths": "参照: {basis}（直近{months}ヶ月）",
@@ -9816,7 +9816,7 @@
       "estimates": "価格試算",
       "price_list_entries": "価格表",
       "products": "製品",
-      "charge_items": "料金マスタ",
+      "charge_items": "料金項目",
       "materials": "素材",
       "material_types": "材種",
       "business_partners": "取引先",
@@ -10830,7 +10830,7 @@
     "materialType": {
       "manufacturer": {
         "label": "メーカー",
-        "summary": "材料のメーカーです。選択肢は採番構成で登録します。"
+        "summary": "材料のメーカーです。選択肢は素材コード構成で登録します。"
       },
       "grade": {
         "label": "メーカー材種",
@@ -11346,7 +11346,7 @@
     "total": "追加料金 合計",
     "empty": "追加料金はありません",
     "everyRowNeedsAnItem": "各行の料金項目を選択してください",
-    "fixedByMaster": "料金マスタの固定金額",
+    "fixedByMaster": "料金項目の固定金額",
     "quantityTimesUnitPrice": "{quantity} × ¥{unitPrice}",
     "copiedFromWorkOrder": "指示書 #{number} から複写",
     "couldNotSave": "追加料金の保存に失敗しました",

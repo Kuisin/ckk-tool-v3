@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ChargeItemFields.tsx — 料金マスタの入力欄（新規フォームと編集モーダルで共用）。
+ * ChargeItemFields.tsx — 料金項目の入力欄（新規フォームと編集モーダルで共用）。
  *
  * 金額欄の見え方が `amountMode` で変わる — 固定は「この金額で使う」、可変は
  * 「入力欄の既定値」。同じ NumberInput が 2 つの意味を持つので、説明文を

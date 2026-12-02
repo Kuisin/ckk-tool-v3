@@ -48,7 +48,7 @@
     "partnerPortal": "Partner portal",
     "productItems": "Product items",
     "productTypes": "Product types",
-    "priceEstimateEngine": "Price estimate engine",
+    "priceEstimateEngine": "Price estimate settings",
     "calculationBasis": "Calculation basis",
     "lookupTable": "Lookup table",
     "toolTypes": "Tool types",
@@ -432,7 +432,7 @@
     "semiFinished": "Semi-finished",
     "finishedGoods": "Finished goods",
     "nextReceipt": "Next receipt",
-    "inventory": "Inventory",
+    "inventory": "Stock",
     "workOrderNumber": "Work order number",
     "reserved": "Reserved",
     "lotNumber": "Lot number",
@@ -1785,7 +1785,7 @@
       },
       "system": {
         "label": "System admin",
-        "summary": "Change system-side settings: app management, price estimate engine, links, order intake, AI provider, notification email."
+        "summary": "Change system-side settings: app management, price estimate settings, links, order intake, AI provider, notification email."
       },
       "kiosk": {
         "label": "Shared device admin",
@@ -3632,7 +3632,7 @@
       "auditChanged": "Step due date changed to {date}"
     },
     "workLocationBoard": {
-      "title": "Work location board",
+      "title": "Step board",
       "date": "Date",
       "today": "Today",
       "time": "Time",
@@ -6062,7 +6062,7 @@
       "nameEnglish": "Name (English)",
       "disable": "Disable",
       "thereAreNoComponents": "There are no components",
-      "codeNumbering": "Code numbering",
+      "codeNumbering": "Material code parts",
       "addDiameter": "Add diameter",
       "addKind": "Add kind",
       "addLengthVariant": "Add overall length",
@@ -6282,9 +6282,9 @@
       "newProduct": "New product",
       "formatPrdYyyymmNnnnNumberedAutomatically": "Format: PRD-YYYYMM-NNNN (numbered automatically)",
       "theMaterialAProductNeedsIs": "The material a product needs is given as type + diameter + length. Material of the same type and diameter is cut to length (it is not tied to a specific material code).",
-      "choosingATypeUnfoldsTheInput": "Choosing a type unfolds the input fields it defines (edited under Product items, MP31).",
+      "choosingATypeUnfoldsTheInput": "Choosing a type unfolds the input fields it defines (edited under Product fields, MP31).",
       "selectATypeOptional": "Select a type (optional)",
-      "onlyFieldsDefinedUnderProductItems": "Only fields defined under Product items (MP31) can be added. Arbitrary keys are not allowed.",
+      "onlyFieldsDefinedUnderProductItems": "Only fields defined under Product fields (MP31) can be added. Arbitrary keys are not allowed.",
       "extraFields": "Extra fields",
       "removeThisField": "Remove this field",
       "thereAreNoFieldsLeftTo": "There are no fields left to add",
@@ -8415,7 +8415,7 @@
       "backToAutoButton": "Back to auto",
       "resetToPreset": "Reset to preset",
       "resetToPresetTitle": "Reset tiers to the preset",
-      "resetToPresetMessage": "Replaces this variant's quantity tiers with the quantity-scale preset (price estimate engine settings). Ranges you added and custom prices are lost.",
+      "resetToPresetMessage": "Replaces this variant's quantity tiers with the quantity-scale preset (price estimate settings settings). Ranges you added and custom prices are lost.",
       "addACustomRange": "Add a range",
       "unapprovedNotUsedForPricing": "This price list has not passed custom value approval, so it is not used to price quotes or order acceptances.",
       "approvalTab": "Approval",
@@ -8500,7 +8500,7 @@
       "lDArea": "LD area",
       "lDOuterDiameterMm": "LD outer diameter (mm)",
       "lDFluteLengthMm": "LD flute length (mm)",
-      "extraInputsDefinedUnderThePrice": "Extra inputs defined under the price estimate engine (CP11). They are variables in criterion formulas.",
+      "extraInputsDefinedUnderThePrice": "Extra inputs defined under the price estimate settings (CP11). They are variables in criterion formulas.",
       "customFields": "Custom fields",
       "priceEstimateName": "Price estimate name",
       "eGPrecisionShaft338": "e.g. Precision shaft φ3×38 BAL Alcrona",
@@ -8743,7 +8743,7 @@
       "readyForPriceListBase": "Toward becoming usable as a price list's base unit price"
     },
     "trialEstimateForm": {
-      "machiningRateSpareShapeNote": "The machining rate (¥{rate}/10 min) and spare-shape count ({count} pcs) use the price estimate engine's global fixed factors.",
+      "machiningRateSpareShapeNote": "The machining rate (¥{rate}/10 min) and spare-shape count ({count} pcs) use the price estimate settings's global fixed factors.",
       "policyBasisMonths": "Policy: {basis} · last {months} months",
       "reEstimatedName": "{name} (re-estimated)",
       "referenceBasisMonths": "Reference: {basis} (last {months} months)",
@@ -10830,7 +10830,7 @@
     "materialType": {
       "manufacturer": {
         "label": "Manufacturer",
-        "summary": "The material's manufacturer. Options are registered in Code numbering."
+        "summary": "The material's manufacturer. Options are registered in Material code parts."
       },
       "grade": {
         "label": "Manufacturer grade",
@@ -11372,7 +11372,7 @@
       "noStock": "No stock"
     },
     "requirements": {
-      "title": "Stock / requirements",
+      "title": "Stock requirements",
       "item": "Item",
       "itemPlaceholder": "Search by code or name",
       "plantPlaceholder": "Select a site",

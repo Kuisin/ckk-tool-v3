@@ -8,7 +8,7 @@ description: "n8n の Webhook ノードで合図を受け、署名を検証し�
 
 | 用意 | どこで |
 | --- | --- |
-| API クライアント（ロール付き・有効化済み・トークン発行済み） | [API クライアント](/manual/ja/operations/system/external-api/user)（`XA11`）と ユーザー管理（`ZU11`） |
+| API クライアント（ロール付き・有効化済み・トークン発行済み） | [API クライアント](/manual/ja/operations/system/external-api/user)（`XA11`）と ユーザー（`ZU11`） |
 | n8n の **Header Auth 認証情報**（`Authorization: Bearer <トークン>`） | n8n の Credentials |
 | 署名鍵（`whsec_…`） | Webhook を登録したときに 1 度だけ表示される |
 

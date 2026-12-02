@@ -29,13 +29,13 @@ This app lets you check, for a chosen day, **which steps are waiting at which wo
 
 ## How to open it
 
-Press **作業場所一覧** (Work location board) under 「生産」 (Production) on the home screen, or type `WL11` in the search box at the top of the screen. You need the work order permission to view it.
+Press **工程一覧** (Step board) under 「生産」 (Production) on the home screen, or type `WL11` in the search box at the top of the screen. You need the work order permission to view it.
 
 ## How to read the screen
 
 When you open it, the list for **today** is shown.
 
-![Work location board screen](../../../assets/screenshots/work-location-board-01.png)
+![Step board screen](../../../assets/screenshots/work-location-board-01.png)
 
 There is one box per work location. The box heading shows the **work location name, group name and code**, and the count for that day (「2 件」). Boxes are ordered as in the work location master (group → work location), and work locations with no step are not shown.
 

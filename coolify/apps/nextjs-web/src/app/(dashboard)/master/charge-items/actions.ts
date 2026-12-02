@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 料金マスタ (MC11).
+ * Server Actions — 料金項目 (MC11).
  *
  * 送料・梱包費など、製品の代金以外に請求する項目。金額の決まり方は 2 通りで、
  * その判断は lib/charge-core.ts が唯一の定義元（画面の入力欄の活性とサーバーの

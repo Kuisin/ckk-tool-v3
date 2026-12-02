@@ -1,5 +1,5 @@
 ---
-title: "编号构成 — 操作手册"
+title: "材料编号构成 — 操作手册"
 description: "用于登记组成材料类别代码和材料代码的「部件」的画面。开始使用新的制造商或新的形状时，在这里添加。"
 screenshots: [master-material-numbering-01, master-material-numbering-grades-01, master-material-numbering-add-01, master-material-numbering-diameters-01]
 ---
@@ -32,7 +32,7 @@ screenshots: [master-material-numbering-01, master-material-numbering-grades-01,
 
 本画面分为 7 个标签。点击上方的标签即可切换显示内容。
 
-![编号构成的制造商标签](../../../assets/screenshots/master-material-numbering-01.png)
+![材料编号构成的制造商标签](../../../assets/screenshots/master-material-numbering-01.png)
 
 | 标签 | 是什么的选项 | 用在哪里 |
 |---|---|---|
@@ -58,7 +58,7 @@ flowchart TD
 
 无论哪个标签，表格中都会有「**コード**」（代码）、「**名称**」（名称）、「**状態**」（状态）、「**更新日**」（更新日期）。「メーカー材種」（制造商牌号）标签还会有表示属于哪家制造商的「**メーカー**」（制造商）列，「種類」（种类）标签则会有「**形状**」（形状）列。「直径」（直径）标签会有「**直径 (mm)**」列，「全長」（全长）标签会有「**全長 (mm)**」（全长 mm）列。
 
-![编号构成的制造商牌号标签](../../../assets/screenshots/master-material-numbering-grades-01.png)
+![材料编号构成的制造商牌号标签](../../../assets/screenshots/master-material-numbering-grades-01.png)
 
 ## 添加选项
 
@@ -83,7 +83,7 @@ flowchart TD
 
 > 💡 在「直径」（直径）和「全長」（全长）标签中，**不需要自己决定代码**。输入数值后，输入栏下方会显示自动确定的 3 位数字「コード:」（代码）。
 
-![编号构成的直径标签](../../../assets/screenshots/master-material-numbering-diameters-01.png)
+![材料编号构成的直径标签](../../../assets/screenshots/master-material-numbering-diameters-01.png)
 
 > 💡 「直径」（直径）和「全長」（全长）在登记[材料](/manual/zh/operations/masters/material/user)时会 **当场自动添加**。在本画面事先添加，只是为了预先准备好选项，或者为了整理名称。
 

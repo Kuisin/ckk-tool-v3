@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * users-admin.ts — ユーザー管理（ZU11）のデータ取得。server-only・読み取り専用。
+ * users-admin.ts — ユーザー（ZU11）のデータ取得。server-only・読み取り専用。
  *
  * app.users + ロール割当（user_role_relation）+ 実効権限（user_permissions
  * ビュー — 集約済み・最上位スコープのみ）を提供する。閲覧は RBAC

@@ -73,7 +73,7 @@ describe("chargeInputError", () => {
     ).toBeNull();
   });
 
-  it("料金マスタが見つからない", () => {
+  it("料金項目が見つからない", () => {
     expect(chargeInputError({ chargeItemId: 9, quantity: 1 }, undefined)).toBe(
       "master.chargeItems.unknownChargeItem",
     );

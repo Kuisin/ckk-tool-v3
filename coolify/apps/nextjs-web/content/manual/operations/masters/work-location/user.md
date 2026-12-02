@@ -157,7 +157,7 @@ flowchart TD
 
 また、[工程マスタ](/manual/ja/operations/masters/process-step/user#field-allowed-locations) では「この工程で使える作業場所」を種別や場所で制限できます。
 
-[注文請書](/manual/ja/operations/sales/order-acceptance/user#field-shipping-work-location)の明細では、出荷作業をする場所を「**出荷作業場所**」として選べます。作業場所ごとに、その日に何の工程が待っているかは[作業場所一覧](/manual/ja/operations/production/work-location-board/user)で見られます。
+[注文請書](/manual/ja/operations/sales/order-acceptance/user#field-shipping-work-location)の明細では、出荷作業をする場所を「**出荷作業場所**」として選べます。作業場所ごとに、その日に何の工程が待っているかは[工程一覧](/manual/ja/operations/production/work-location-board/user)で見られます。
 
 使われている件数は、作業場所の表の「**計画 / 実績**」の列に出ます。どちらかが 0 でない場所は、まだ使われている場所です。このほか、共有端末の既定の作業場所・注文請書の出荷作業場所・注文明細の出荷作業場所・工程マスタの許可作業場所に選ばれている場所も、使われている場所として扱われます。使われている場所は削除できません — 無効化してください。削除しようとすると、確認の画面に、どこで何件使われているかがすべて並びます。
 

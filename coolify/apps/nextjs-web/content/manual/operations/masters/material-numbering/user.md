@@ -1,5 +1,5 @@
 ---
-title: "採番構成 — 操作マニュアル"
+title: "素材コード構成 — 操作マニュアル"
 description: "材種コードと素材コードを組み立てるための「部品」を登録しておく画面です。新しいメーカーや形状を使うようになったときに足します。"
 screenshots: [master-material-numbering-01, master-material-numbering-grades-01, master-material-numbering-add-01, master-material-numbering-diameters-01]
 ---
@@ -32,7 +32,7 @@ screenshots: [master-material-numbering-01, master-material-numbering-grades-01,
 
 この画面は 7 つのタブに分かれています。上のタブを押すと表示が切り替わります。
 
-![採番構成のメーカータブ](../../../assets/screenshots/master-material-numbering-01.png)
+![素材コード構成のメーカータブ](../../../assets/screenshots/master-material-numbering-01.png)
 
 | タブ | 何の選択肢か | どこで使うか |
 |---|---|---|
@@ -58,7 +58,7 @@ flowchart TD
 
 どのタブでも、表には「**コード**」「**名称**」「**状態**」「**更新日**」が並びます。「メーカー材種」のタブにはどのメーカーのものかを示す「**メーカー**」の列が、「種類」のタブには「**形状**」の列が付きます。「直径」のタブには「**直径 (mm)**」、「全長」のタブには「**全長 (mm)**」の列が付きます。
 
-![採番構成のメーカー材種タブ](../../../assets/screenshots/master-material-numbering-grades-01.png)
+![素材コード構成のメーカー材種タブ](../../../assets/screenshots/master-material-numbering-grades-01.png)
 
 ## 選択肢を足す
 
@@ -83,7 +83,7 @@ flowchart TD
 
 > 💡 「直径」と「全長」のタブでは、**コードを自分で決める必要はありません**。数値を入れると、入力欄の下に「コード:」と自動で決まった 3 桁が表示されます。
 
-![採番構成の直径タブ](../../../assets/screenshots/master-material-numbering-diameters-01.png)
+![素材コード構成の直径タブ](../../../assets/screenshots/master-material-numbering-diameters-01.png)
 
 > 💡 「直径」と「全長」は、[素材](/manual/ja/operations/masters/material/user)を登録したときに **その場で自動で足されます**。この画面で先に足しておくのは、選択肢をあらかじめ用意しておきたいときや、名前を整えたいときだけです。
 
@@ -101,7 +101,7 @@ flowchart TD
 
 ## 入力項目
 
-採番構成は、材種コード・素材コードを組み立てるための「部品」を登録する画面です。部品ごとに入力する項目は共通で、次のとおりです。
+素材コード構成は、材種コード・素材コードを組み立てるための「部品」を登録する画面です。部品ごとに入力する項目は共通で、次のとおりです。
 
 | 項目 | 必須 | 何を入れるか |
 |------|------|-------------|

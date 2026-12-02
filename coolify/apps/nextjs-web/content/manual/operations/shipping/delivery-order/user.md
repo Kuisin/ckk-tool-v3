@@ -105,8 +105,8 @@ screenshots: [delivery-order-list-01, delivery-order-new-01, delivery-order-deta
 1. 「下書き」の出荷書の画面で、「**概要**」タブを開きます。
 2. 「**追加料金**」の枠の「**編集**」を押します。
 3. 「**料金を追加**」を押します。
-4. 「**料金項目**」を選びます（項目は[料金マスタ](/manual/ja/operations/masters/charge-item/user)で登録します）。
-5. 必要なら、但し書き（「○○運輸 着払い」など）・数量・単価を入れます。料金マスタで金額が決まっている項目は、単価を直せません。
+4. 「**料金項目**」を選びます（項目は[料金項目](/manual/ja/operations/masters/charge-item/user)で登録します）。
+5. 必要なら、但し書き（「○○運輸 着払い」など）・数量・単価を入れます。料金項目で金額が決まっている項目は、単価を直せません。
 6. 「**保存**」を押します。
 
 ![出荷書の概要タブの追加料金](../../../assets/screenshots/delivery-order-charges-01.png)

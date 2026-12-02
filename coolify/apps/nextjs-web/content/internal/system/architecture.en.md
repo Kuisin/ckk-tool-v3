@@ -64,7 +64,7 @@ system ckk "CKK business management system" "Sales, purchasing, production, inve
         component appr "Approval flows" "Steps, conditional flows, custom value approval" "lib"
         component audit "Audit" "audit_logs・login_attempts" "lib"
         component wf "Step and inventory rules" "workflow-core / inventory (same files as shared devices)" "twin"
-        component price "Pricing" "Price list resolution, price estimate engine, tax" "lib"
+        component price "Pricing" "Price list resolution, price estimate settings, tax" "lib"
         component notif "Notifications" "In-app, email digest, push" "lib"
         component rt "Realtime" "LISTEN/NOTIFY → SSE" "lib"
         component jobs "Background jobs" "Intake poller, notification email, closing autorun" "instrumentation.ts"
@@ -270,8 +270,8 @@ The apps per category and the containers behind them. The source of truth for ap
 | General | Pending list GT11, Forms GF11, Internal documents GD11 | nextjs-web, ckk-db |
 | Sales | Price estimate SP11, Price list SP21, Quote SQ11, Order acceptance SO11, Order line SO21, Design request WD11 | + gotenberg (PDF), po-extract / intake-gateway (order intake) |
 | Purchasing | Purchase request PR11, Material purchase order PO11, Material receipt PO21, Outsource order PS11 | + po-extract (reading quotes and delivery notes) |
-| Production | Work order WO11, Pending work orders WO21, Drawing WD21, Work location board WL11 | + nextjs-kiosk (step execution), seaweedfs (drawings) |
-| Inventory | Inventory IS11, Stock movement IM11, Stocktaking IC11, Manual stock movement IM12 | nextjs-web, nextjs-kiosk |
+| Production | Work order WO11, Pending work orders WO21, Drawing WD21, Step board WL11 | + nextjs-kiosk (step execution), seaweedfs (drawings) |
+| Inventory | Stock IS11, Stock movement IM11, Stocktaking IC11, Manual stock movement IM12 | nextjs-web, nextjs-kiosk |
 | Shipping | Delivery order DO11, Delivery note DN11, Pending shipments DO21 | + gotenberg |
 | Billing | Invoice BI11, Billing closing BC11 | + gotenberg, TKC FX4 Cloud (journal CSV) |
 | Master data | Partners, products, material types, materials, process steps, inspection templates, approval settings, sites, work locations, storage locations, tax categories, charge items, regrind items, own companies (MB11–OC11) | + fx-rates (currencies) |

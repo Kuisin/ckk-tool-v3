@@ -32,7 +32,7 @@ screenshots: [kiosk-cards-01, kiosk-cards-issue-01, kiosk-cards-detail-01]
 
 ## 如何打开
 
-在主页的「システム」（系统）中点击 **QRカード管理**（QR卡管理）。或者在画面上方的搜索框中输入 `KC11`。
+在主页的「システム」（系统）中点击 **QRカード**（QR卡管理）。或者在画面上方的搜索框中输入 `KC11`。
 
 ## 画面的看法
 

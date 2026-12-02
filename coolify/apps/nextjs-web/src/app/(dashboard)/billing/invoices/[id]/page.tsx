@@ -93,7 +93,7 @@ export default async function BillingInvoicesDetailPage({
       ])
     : [null, []];
 
-  // 追加費用（§9） — 料金マスタの選択肢と、下書きだけ編集できるの判定。
+  // 追加費用（§9） — 料金項目の選択肢と、下書きだけ編集できるの判定。
   const locale = await getServerLocale();
   const [chargeItems, chargeAuthz] = await Promise.all([
     loadChargeItemOptions(locale),

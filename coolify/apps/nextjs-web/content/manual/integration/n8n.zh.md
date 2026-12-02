@@ -8,7 +8,7 @@ description: "用 n8n 的 Webhook 节点接收信号、验证签名，并通过 
 
 | 准备项 | 位置 |
 | --- | --- |
-| API 客户端（已分配角色、已启用、已签发令牌） | [API 客户端](/manual/zh/operations/system/external-api/user)（`XA11`）与用户管理（`ZU11`） |
+| API 客户端（已分配角色、已启用、已签发令牌） | [API 客户端](/manual/zh/operations/system/external-api/user)（`XA11`）与用户（`ZU11`） |
 | n8n 的 **Header Auth 凭据**（`Authorization: Bearer <令牌>`） | n8n 的 Credentials |
 | 签名密钥（`whsec_…`） | 登记 Webhook 时只显示一次 |
 

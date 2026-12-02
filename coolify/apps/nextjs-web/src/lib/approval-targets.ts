@@ -225,7 +225,7 @@ export const APPROVAL_TARGET: Record<ApprovalTargetType, ApprovalTargetMeta> = {
     appKey: "stock-takes",
     approvePermission: "inventory",
   },
-  // 請求書の発行前承認 — **追加費用（料金マスタから手動で足した明細）が
+  // 請求書の発行前承認 — **追加費用（料金項目から手動で足した明細）が
   // ある請求書だけ**が通る（§9）。追加費用の無い請求書はこれまでどおり
   // 依頼を作らない。
   invoices: {

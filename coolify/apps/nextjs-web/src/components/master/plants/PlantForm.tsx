@@ -21,10 +21,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { z } from "zod";
-import {
-  createPlant,
-  updatePlant,
-} from "@/app/(dashboard)/org/plants/actions";
+import { createPlant, updatePlant } from "@/app/(dashboard)/org/plants/actions";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import { HelpLabel } from "@/components/ui/HelpLabel";
 import {

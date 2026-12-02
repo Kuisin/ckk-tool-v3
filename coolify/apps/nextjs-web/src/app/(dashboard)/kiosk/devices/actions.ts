@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 端末管理（KD11, /kiosk/devices）。
+ * Server Actions — 端末（KD11, /kiosk/devices）。
  *
  * キオスク端末プロファイル（app.kiosk_devices）の作成・リンク・リンク解除・
  * 有効化・編集・無効化・取り消しと、フロアマップ（app.kiosk_floor_maps）の
@@ -1233,7 +1233,7 @@ export async function unplaceDevice(id: string): Promise<ActionResult> {
 // ── フロアマップ: 管理 ──────────────────────────────────────────────────────
 
 /**
- * フロアマップは端末管理 (KD11)・拠点マスタ (OS11 フロアマップタブ)・保管場所 (OL21) で共用 —
+ * フロアマップは端末 (KD11)・拠点マスタ (OS11 フロアマップタブ)・保管場所 (OL21) で共用 —
  * kiosk / master どちらの権限でも管理できる。
  */
 // 判定は lib/floor-map-image.ts と共用（API 経路と同じルールを使う）。

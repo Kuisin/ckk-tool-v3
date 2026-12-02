@@ -5,7 +5,7 @@
     "appKeys": ["portal-admin"]
   },
   "display": {
-    "description": "管理ディスプレイ（KD11 端末管理のディスプレイ関連タブ）",
+    "description": "管理ディスプレイ（KD11 端末のディスプレイ関連タブ）",
     "environments": ["dev"],
     "appKeys": []
   },

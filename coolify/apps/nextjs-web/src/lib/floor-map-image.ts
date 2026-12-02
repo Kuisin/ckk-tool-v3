@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * フロアマップの図面画像の保存（KD11 端末管理 / 拠点マスタ 共通）。
+ * フロアマップの図面画像の保存（KD11 端末 / 拠点マスタ 共通）。
  *
  * **Server Action ではなく Route Handler（/api/floor-maps/[mapId]/image）から
  * 呼ぶ**こと。Server Action のリクエストボディは既定 1MB 上限で、図面（〜10MB）

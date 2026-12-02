@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ChargeItemModals.tsx — 料金マスタの編集 / 削除 / 有効・無効切替 (MC11).
+ * ChargeItemModals.tsx — 料金項目の編集 / 削除 / 有効・無効切替 (MC11).
  *
  * 詳細ページを持たない小マスタなので、編集は一覧のモーダルで完結する
  * （コードは識別子なので disabled — 不良種類 MQ21 と同じ作り）。

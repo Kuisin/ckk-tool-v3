@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * KioskCardsTable — QRカード管理（KC11, /kiosk/cards）の一覧。
+ * KioskCardsTable — QRカード（KC11, /kiosk/cards）の一覧。
  *
  * キオスクログイン用 QR カードの発行・割当・停止・取り消し・PIN 管理。
  * カード ID は前半をマスクし末尾 8 文字のみ表示（フル ID は印刷シートでのみ

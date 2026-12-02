@@ -4,7 +4,7 @@ description: "消費税の区分（標準 10% / 軽減 8% / 非課税）と、�
 ---
 消費税の **区分** と **税率** を登録しておくアプリです。操作コードは `CT11` です。
 
-ここで決めた区分を[製品](/manual/ja/operations/masters/product/user)・[取引先](/manual/ja/operations/masters/business-partner/user)・[料金マスタ](/manual/ja/operations/masters/charge-item/user)が参照し、[見積書](/manual/ja/operations/sales/quote/user)・[納品書](/manual/ja/operations/shipping/delivery-note/user)・[請求書](/manual/ja/operations/billing/invoice/user)の消費税がここから決まります。
+ここで決めた区分を[製品](/manual/ja/operations/masters/product/user)・[取引先](/manual/ja/operations/masters/business-partner/user)・[料金項目](/manual/ja/operations/masters/charge-item/user)が参照し、[見積書](/manual/ja/operations/sales/quote/user)・[納品書](/manual/ja/operations/shipping/delivery-note/user)・[請求書](/manual/ja/operations/billing/invoice/user)の消費税がここから決まります。
 
 最初から「課税（10%）」「軽減税率（8%）」「非課税（0%）」の 3 つが入っているので、**ふだんは触りません**。税率が変わったときと、独自の区分を足したいときに使います。
 

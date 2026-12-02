@@ -405,9 +405,7 @@ export function DisplaysTable({ rows, plantOptions }: Props) {
               : tr("settings.displays.noDisplaysMatchTheConditions")
           }
           getRowId={(r) => r.id}
-          onRowClick={(r) =>
-            router.push(`/kiosk/devices/displays/${r.id}`)
-          }
+          onRowClick={(r) => router.push(`/kiosk/devices/displays/${r.id}`)}
           renderCard={(r) => (
             <Stack gap={3} style={{ minWidth: 0 }}>
               <Text fw={600} size="sm" truncate>

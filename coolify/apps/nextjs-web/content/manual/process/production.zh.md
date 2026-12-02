@@ -56,7 +56,7 @@ process-production
 
 **从在制品开始** —— 库存中有加工到一半的物品（在制品）时，可以在工单创建画面的「可用在制品」中选择，从后续工序接着做。候选分为 尺寸正好・较长・较粗 显示。加工状态与产品工序不符的「其他」也可以选择，但此时需要填写理由。选择后，已完成的工序在该工单中不再进行，也不使用材料。所选在制品在批准时被预留。
 
-**工序交期** —— 可以按工序决定内部期限（可选）。已过期仍未完成的工序，会在工序卡片・流程图・[作业场所一览](/manual/zh/operations/production/work-location-board/user)（`WL11`）・现场平板上以红色显示。
+**工序交期** —— 可以按工序决定内部期限（可选）。已过期仍未完成的工序，会在工序卡片・流程图・[工序看板](/manual/zh/operations/production/work-location-board/user)（`WL11`）・现场平板上以红色显示。
 
 ![由订单明细制作的工单新建画面。保存按钮以红框强调](../assets/screenshots/flow-work-order-new-01.png)
 
@@ -92,7 +92,7 @@ flowchart TD
 
 **半成品作为在制品入库** —— 在不良区分中划为「半成品」的部分，在工单完成时作为在制品进入库存。按加工到哪一步（加工状态）和成品尺寸分开入库，所以完成工序时要输入成品直径・成品长度（已完成改变形状的工序时为必填）。
 
-**查看哪里有什么在等待** —— 在办公室，可以用[作业场所一览](/manual/zh/operations/production/work-location-board/user)（`WL11`）按作业场所一次查看当天的计划・顺延・作业中的工序。在现场，手边没有纸质工单时，可以从现场平板的「[工单列表](/manual/zh/operations/kiosk/wo-list/user)」中选择已批准・进行中的工单并打开工序。
+**查看哪里有什么在等待** —— 在办公室，可以用[工序看板](/manual/zh/operations/production/work-location-board/user)（`WL11`）按作业场所一次查看当天的计划・顺延・作业中的工序。在现场，手边没有纸质工单时，可以从现场平板的「[工单列表](/manual/zh/operations/kiosk/wo-list/user)」中选择已批准・进行中的工单并打开工序。
 
 ### 6. 完成
 

@@ -1,5 +1,5 @@
 /**
- * work-location-board-core.ts — 作業場所一覧（WL11）の並べ方。純ロジック。
+ * work-location-board-core.ts — 工程一覧（WL11）の並べ方。純ロジック。
  *
  * 共有端末の /work-location（1 か所の機械の前で「ここに待っている仕事」）を、
  * 事務所から**全部の作業場所を一度に**見るための並べ替え。行の拾い方は

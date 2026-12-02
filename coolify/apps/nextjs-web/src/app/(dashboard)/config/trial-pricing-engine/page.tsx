@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 const BASE = "/config/trial-pricing-engine";
 
-/** 価格試算計算（CP11）— 各セクションを閲覧し、クリックで個別の編集ページへ。 */
+/** 価格試算設定（CP11）— 各セクションを閲覧し、クリックで個別の編集ページへ。 */
 export default async function TrialPricingEnginePage() {
   const tr = await getTranslations();
   const denied = await requireAppRead("trial-pricing-engine");

@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — QRカード管理（KC11, /kiosk/cards）。
+ * Server Actions — QRカード（KC11, /kiosk/cards）。
  *
  * キオスクログイン用 QR カード（app.kiosk_cards）の発行・割当・停止・
  * 取り消し・PIN 管理。全アクションを RBAC（kiosk）でゲートし、監査ログ
@@ -274,7 +274,7 @@ async function transitionCard(
   note: string,
 ): Promise<ActionResult> {
   const tr = await getTranslations();
-  // KC11 の権限は kiosk_card（kiosk は KD11 端末管理）。一時停止・再開は
+  // KC11 の権限は kiosk_card（kiosk は KD11 端末）。一時停止・再開は
   // 特権操作の登録簿（lib/privileged-operations.ts）に入れていない —
   // アクセスを減らす操作を承認待ちにしない判断で、再開は承認を経た割当を
   // 元へ戻すだけなので素の kiosk_card:UPDATE で足りる。

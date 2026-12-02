@@ -290,7 +290,7 @@ flowchart TD
 
 ![工序画面的工序交期栏](../../../assets/screenshots/work-order-step-due-date-01.png)
 
-- 超过工序交期而该工序仍未完成（或取消）时，会在工序卡片・流程图・[作业场所一览](/manual/zh/operations/production/work-location-board/user)（`WL11`）・现场共用终端上以 **红色** 显示。交期当天还不会变红。
+- 超过工序交期而该工序仍未完成（或取消）时，会在工序卡片・流程图・[工序看板](/manual/zh/operations/production/work-location-board/user)（`WL11`）・现场共用终端上以 **红色** 显示。交期当天还不会变红。
 - 只有在该工序未开始或进行中时才能修改。已完成・已取消的工序，以及审批中工单的工序不能修改。
 - 修改会记录在「履歴」（历史）标签页中。
 

@@ -45,7 +45,7 @@ When you open the app, you see a list of the estimates made so far.
 - **代表見積単価 (representative estimated unit price)** … the selling price per piece of that estimate. On a row with the orange「原価試算」(cost estimate) badge, the「原価合計」(total cost) is shown instead of a selling price (see "Estimating cost only" below).
 - Type an estimate number, a name, or a customer name in the search box at the top to narrow down the list. You can also narrow it down with「状態」(status) and「工具種」(tool type) on the right.
 - Click a row to open the detail screen for that estimate.
-- Press「**設定**」(settings) at the top right to open the [Price estimate engine](/manual/en/operations/sales/trial-estimate/settings) (CP11), which decides how the price is calculated. This button is shown only to people with the system administration permission.
+- Press「**設定**」(settings) at the top right to open the [Price estimate settings](/manual/en/operations/sales/trial-estimate/settings) (CP11), which decides how the price is calculated. This button is shown only to people with the system administration permission.
 
 ## Making an estimate
 
@@ -61,7 +61,7 @@ When you open the app, you see a list of the estimates made so far.
 10. In the「**加工**」(machining) area, enter the length and kind of the step machining and the neck machining, and the「**加工時間 (分)**」(machining time in minutes).
 11. In the「**コート・処理**」(coating and treatment) area, choose「**コート**」(coating),「**ラップ処理**」(lapping) and「**検査成績書**」(inspection certificate).
 12. If there is LD machining, turn on「**LD加工あり**」(has LD machining) in the「**LD**」area and enter the position, outer diameter and blade length.
-13. If a「**カスタム項目**」(custom fields) area is shown, fill in those fields too (they are fields your company added in the [Price estimate engine](/manual/en/operations/sales/trial-estimate/settings)).
+13. If a「**カスタム項目**」(custom fields) area is shown, fill in those fields too (they are fields your company added in the [Price estimate settings](/manual/en/operations/sales/trial-estimate/settings)).
 14. Finally enter a name in「**価格試算名**」(estimate name). This one is required.
 15. Press「**保存**」(save) at the very bottom of the screen.
 
@@ -96,7 +96,7 @@ Open the「**素材価格推移**」(material price history) tab to see, as a gr
 
 An estimate typed in by hand gets an orange「**カスタム**」(custom) badge.
 
-> ⚠️ If a yellow「**既定価格**」(default price) badge appears on the reference unit price, there are no purchase records for that material yet. The calculation uses the default price registered on the [material type](/manual/en/operations/masters/material-type/user) for that material type × diameter × surface finish. If that combination has no default price either, the 「既定材料単価」(default material unit price) in the [Price estimate engine](/manual/en/operations/sales/trial-estimate/settings) (CP11) is used.
+> ⚠️ If a yellow「**既定価格**」(default price) badge appears on the reference unit price, there are no purchase records for that material yet. The calculation uses the default price registered on the [material type](/manual/en/operations/masters/material-type/user) for that material type × diameter × surface finish. If that combination has no default price either, the 「既定材料単価」(default material unit price) in the [Price estimate settings](/manual/en/operations/sales/trial-estimate/settings) (CP11) is used.
 
 How the reference unit price is decided, as a diagram:
 

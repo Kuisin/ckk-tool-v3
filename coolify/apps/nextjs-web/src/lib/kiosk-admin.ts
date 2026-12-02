@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * kiosk-admin.ts — キオスク管理（KC11 QRカード管理 / KD11 端末管理）の
+ * kiosk-admin.ts — キオスク管理（KC11 QRカード / KD11 端末）の
  * データ取得。server-only・読み取り専用。
  *
  * 書き込みは各画面の Server Actions（kiosk/cards/actions.ts /

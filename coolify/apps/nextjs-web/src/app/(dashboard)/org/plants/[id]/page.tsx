@@ -8,7 +8,7 @@ import { requireAppRead } from "@/lib/authz-page";
 import { prisma } from "@/lib/db";
 import { type LocalizedText, localized } from "@/lib/format";
 
-/** フロアマップタブ用 — 拠点のフロアマップ（端末管理 KD11 と共用の図面）。 */
+/** フロアマップタブ用 — 拠点のフロアマップ（端末 KD11 と共用の図面）。 */
 async function fetchPlantFloorMaps(
   plantId: number,
 ): Promise<PlantFloorMapRef[]> {

@@ -30,14 +30,14 @@ These settings let you prepare, in advance, the input boxes that appear when you
 ## Before you start
 
 - First make the input boxes under 「**製品項目**」 (Product items), then combine them under 「**製品種別**」 (Product types). In the other order there are no input boxes to assign.
-- To open it, choose 「**製品項目**」 (Product items) or 「**製品種別**」 (Product types) under System on the home screen, or type `MP31` (Product items) or `MP34` (Product types) in the search box at the top.
+- To open it, choose 「**製品項目**」 (Product items) or 「**製品種別**」 (Product types) under System on the home screen, or type `MP31` (Product fields) or `MP34` (Product types) in the search box at the top.
 - You can move between the two screens with the 「**製品種別へ**」 (To product types) and 「**製品項目へ**」 (To product items) buttons at the top right of each.
 
 As a diagram, the three screens connect like this:
 
 ```mermaid
 flowchart TD
-  item["製品項目 (Product items, MP31)<br/>Make the input boxes one by one"] -->|"Assign"| type["製品種別 (Product types, MP34)<br/>A template combining input boxes"]
+  item["製品項目 (Product fields, MP31)<br/>Make the input boxes one by one"] -->|"Assign"| type["製品種別 (Product types, MP34)<br/>A template combining input boxes"]
   type -->|"Choose a product type"| prod["Product registration screen<br/>The template's input boxes appear"]
   item -.->|"Add under 追加項目 (Extra items)"| prod
 ```

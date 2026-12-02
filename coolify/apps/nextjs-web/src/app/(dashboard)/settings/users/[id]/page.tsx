@@ -24,7 +24,7 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * ユーザー管理（ZU11）— ユーザー詳細（ロール割当・実効権限・所属拠点）。
+ * ユーザー（ZU11）— ユーザー詳細（ロール割当・実効権限・所属拠点）。
  * 入口（閲覧）は user_admin（app-list の requiredPermission）。利用停止 / 復帰 /
  * 所属拠点 / ロール割当の変更は方式 B の変更依頼（user_admin）を通る。
  */

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * UnifiedInventory — 在庫管理 (IS11) 統合ビュー。
+ * UnifiedInventory — 在庫 (IS11) 統合ビュー。
  *
  * 製品在庫・素材在庫・仕掛品を 1 アプリに統合し、タブで切り替える
  * （旧 IS11 製品在庫 / IS11 素材在庫 は本アプリへ統合 — 旧 URL はリダイレクト）。
@@ -1079,7 +1079,7 @@ function LocationView({
     </Paper>
   );
 
-  // フロアマップ（端末管理 KD11 と共用）: 配置済み保管場所のピンを表示し、
+  // フロアマップ（端末 KD11 と共用）: 配置済み保管場所のピンを表示し、
   // クリックで下のロケーションカード（棚ダイアグラム）へスクロール・ハイライト
   const activeMap =
     selected.floorMaps.find((m) => m.id === activeMapId) ??

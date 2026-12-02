@@ -28,7 +28,18 @@ import {
 } from "./operation-codes";
 
 /** 旧方式（英字 2 + モード + 連番）の接頭辞。新しいコードと紛れないよう使わない。 */
-const OLD_PREFIXES = ["CM", "SA", "PU", "PD", "ST", "SH", "BL", "MS", "DC", "SY"];
+const OLD_PREFIXES = [
+  "CM",
+  "SA",
+  "PU",
+  "PD",
+  "ST",
+  "SH",
+  "BL",
+  "MS",
+  "DC",
+  "SY",
+];
 
 describe("operation code registry", () => {
   it("すべてのコードが 英字 2 + 数字 2 に一致する", () => {

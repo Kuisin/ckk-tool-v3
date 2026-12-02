@@ -965,7 +965,10 @@ export const APP_LABEL_I18N: Record<string, { en: string; zh: string }> = {
   "master-products": { en: "Products", zh: "产品" },
   "master-material-types": { en: "Material types", zh: "材料类别" },
   "master-materials": { en: "Materials", zh: "材料" },
-  "master-material-numbering": { en: "Material code parts", zh: "材料编号构成" },
+  "master-material-numbering": {
+    en: "Material code parts",
+    zh: "材料编号构成",
+  },
   "master-process-steps": { en: "Process steps", zh: "工序主数据" },
   "master-inspection-templates": {
     en: "Inspection templates",
@@ -1037,6 +1040,17 @@ export const APP_TAB_LABEL: Record<string, Record<Locale, string>> = {
   "product-items": { ja: "製品項目", en: "Product fields", zh: "产品字段" },
   "activity-log": { ja: "操作履歴", en: "Activity log", zh: "操作历史" },
 };
+
+/** pathname が属するアプリ（href の最長一致）。属さなければ null。 */
+export function appForPath(pathname: string): AppEntry | null {
+  let best: AppEntry | null = null;
+  for (const app of appList) {
+    if (pathname === app.href || pathname.startsWith(`${app.href}/`)) {
+      if (!best || app.href.length > best.href.length) best = app;
+    }
+  }
+  return best;
+}
 
 /** ランチャー・ホームに並ぶアプリ（親を持つ行は親の画面として開く）。 */
 export const launcherApps: AppEntry[] = appList.filter((app) => !app.parent);

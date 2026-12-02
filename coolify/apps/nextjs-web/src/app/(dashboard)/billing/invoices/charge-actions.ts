@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * charge-actions.ts — 下書きへの追加費用（§9. 料金マスタ MC11 からだけ選べる）。
+ * charge-actions.ts — 下書きへの追加費用（§9. 料金項目 MC11 からだけ選べる）。
  *
  * `ChargesPanel`（指示書・出荷書と共用の部品）の `onSave` は「手動費用の
  * 全行を入れ替える」形（delete-then-create）。同じ形をここでも使い、

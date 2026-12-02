@@ -123,7 +123,7 @@
 - 仕訳生成: `lib/accounting-export-core.ts`（CSV の組み立てと一体。独立した `lib/journal.ts` は無い）
 - 請求書ステータス: `DRAFT → ISSUED → SENT → PAID`
 - 締日処理ステータス: `PENDING → PROCESSED → EXPORTED`
-- **下書きへの追加費用** — 料金マスタ（MC11）からだけ選べる。出荷書由来の
+- **下書きへの追加費用** — 料金項目（MC11）からだけ選べる。出荷書由来の
   行と違い、人が金額を決めて足すので**発行前に承認が要る**（下の承認節）。
   `invoice_items.charge_item_id` が入り `delivery_order_year_month` が無い行が
   手動費用（`saveInvoiceCharges`、`ChargesPanel` — 指示書・出荷書と共用）。

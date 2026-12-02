@@ -7,7 +7,7 @@
  * その下の SummaryGrid で日時・操作・対象・レコード・ユーザーを個別に見せる。
  * 変更点は列名と値の表（AuditChangeTable）で、生データ（before/after JSON）は
  * その中の折りたたみで見られる。関連ドキュメント/アプリへのジャンプは
- * lib/audit-links、ユーザーはユーザー管理 (ZU11) の詳細ページへリンクする。
+ * lib/audit-links、ユーザーはユーザー (ZU11) の詳細ページへリンクする。
  */
 
 import { Anchor, Badge, Group, Paper, Stack, Text } from "@mantine/core";

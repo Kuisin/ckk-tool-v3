@@ -157,7 +157,7 @@ When a step is started or resumed from a shared floor tablet, the tablet's **def
 
 [Process steps](/manual/en/operations/masters/process-step/user#field-allowed-locations) can also restrict which work locations a step may use, by type or by individual location.
 
-On the lines of an [order acceptance](/manual/en/operations/sales/order-acceptance/user#field-shipping-work-location), you can choose the place where shipping work is done as 「**出荷作業場所**」 (shipping work location). To see, for each work location, which steps are waiting on a given day, use the [work location board](/manual/en/operations/production/work-location-board/user).
+On the lines of an [order acceptance](/manual/en/operations/sales/order-acceptance/user#field-shipping-work-location), you can choose the place where shipping work is done as 「**出荷作業場所**」 (shipping work location). To see, for each work location, which steps are waiting on a given day, use the [step board](/manual/en/operations/production/work-location-board/user).
 
 Usage counts appear in the 「**計画 / 実績**」 (plans / actuals) column of the work location table. A place where either count is not 0 is still in use. A place is also treated as in use when it is the default work location of a shared device, the shipping work location of an order acceptance or of an order line, or an allowed work location of a process step. Places in use cannot be deleted — deactivate them instead. When you try to delete one, the confirmation screen lists every place it is used and how many times.
 

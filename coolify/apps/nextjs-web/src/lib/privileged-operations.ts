@@ -79,7 +79,7 @@ export interface PrivilegedOperation {
  *                  承認を待たせるほうが危ない）
  */
 export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
-  // ── kiosk_secret（KD11 端末管理の「秘密」側）─────────────────────────────
+  // ── kiosk_secret（KD11 端末の「秘密」側）─────────────────────────────
   {
     key: "kiosk_secret.reveal_unlock_pin",
     code: "kiosk_secret",
@@ -153,7 +153,7 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
     appKey: "kiosk-devices",
   },
 
-  // ── kiosk_device（KD11 端末管理の「アクセス」側）─────────────────────────
+  // ── kiosk_device（KD11 端末の「アクセス」側）─────────────────────────
   {
     key: "kiosk_device.create_profile",
     code: "kiosk_device",
@@ -227,7 +227,7 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
     appKey: "kiosk-devices",
   },
 
-  // ── kiosk_device（KD11 端末管理の「ディスプレイ」タブ）──────────────────
+  // ── kiosk_device（KD11 端末の「ディスプレイ」タブ）──────────────────
   // 一覧・名称変更・表示内容の切替は素の `kiosk` で足りる。ここに入れているのは
   // 「画面を 1 枚増やす／取り上げる」— どちらも業務データが出る場所そのものを
   // 変える操作なので、もう 1 人の目を通す。
@@ -256,7 +256,7 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
     appKey: "kiosk-devices",
   },
 
-  // ── kiosk_card（KC11 QRカード管理）───────────────────────────────────────
+  // ── kiosk_card（KC11 QRカード）───────────────────────────────────────
   {
     key: "kiosk_card.issue",
     code: "kiosk_card",
@@ -442,7 +442,7 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
   // 素の api_client で足りる（アクセスを減らす操作を承認待ちにしない、という
   // portal_admin と同じ約束）。
   //
-  // ロールの割り当ては**ここに無い** — ZU11 ユーザー管理の変更依頼（方式 B・
+  // ロールの割り当ては**ここに無い** — ZU11 ユーザーの変更依頼（方式 B・
   // user_admin）が持つ。身元を作る人と権限を与える人を分けるため。
   {
     key: "api_client.issue_token",

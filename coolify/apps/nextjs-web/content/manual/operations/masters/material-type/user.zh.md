@@ -27,7 +27,7 @@ screenshots: [master-material-type-list-01, master-material-type-new-01, master-
 
 使用本应用需要 **主数据权限**。画面打不开时，请咨询管理员。
 
-要登记材料类别，必须先在[编号构成](/manual/zh/operations/masters/material-numbering/user)中登记好 **制造商、制造商牌号、形状**。想选的制造商没有出现时，请先在那里登记。
+要登记材料类别，必须先在[材料编号构成](/manual/zh/operations/masters/material-numbering/user)中登记好 **制造商、制造商牌号、形状**。想选的制造商没有出现时，请先在那里登记。
 
 ## 材料类别代码的构成
 

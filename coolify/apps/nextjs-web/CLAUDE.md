@@ -289,9 +289,10 @@ inside the Server Action / route handler, not only in the UI.
 - **App on/off**: `feature_flags` table via `lib/app-flags.ts`. On `main`, an app
   shows only with an explicit `app:<key>:main` = true row
   (`../../shared-db/sql/feature-flags-seed.sql`); `dev` shows all by default.
-- **Registries** (keep in sync when adding an app): `lib/app-list.ts` (launcher +
-  home), `lib/operation-codes.ts` (`{CAT}{MODE}{IDX}` jump codes),
-  `lib/icons.ts` (name→Tabler icon).
+- **Registries** (when adding an app): `lib/app-list.ts` (launcher + home +
+  **the operation code** — 2 letters + 2 digits, `_specs/operation-code.md`) and
+  `lib/icons.ts` (name→Tabler icon). `lib/operation-codes.ts` is derived from the
+  app list — do not add codes there.
 
 ## Docs system (`/manual` public + `/admin-manual` auth) — fumadocs
 

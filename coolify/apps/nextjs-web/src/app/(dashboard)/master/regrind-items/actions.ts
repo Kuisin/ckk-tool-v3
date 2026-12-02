@@ -21,7 +21,7 @@
  * 落とし込みは `lib/standard-price.ts` と `resolvePriceFromEntries`。
  *
  * 詳細ページを持たない小マスタなので、編集は一覧のモーダルで完結する
- * （料金マスタ MC11・不良種類 MQ21 と同じ作り）。
+ * （料金項目 MC11・不良種類 MQ21 と同じ作り）。
  */
 
 import { revalidatePath } from "next/cache";

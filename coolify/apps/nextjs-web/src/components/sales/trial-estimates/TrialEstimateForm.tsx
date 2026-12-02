@@ -219,7 +219,7 @@ export function TrialEstimateForm({
   // （customValues）を使用。数量スケール（×倍率）は価格表側で管理するため、
   // 価格試算はこの1点の基準単価だけを算出する。
 
-  // ── カスタム入力項目（管理者が価格試算計算 CP11 で定義）───────────────────────
+  // ── カスタム入力項目（管理者が価格試算設定 CP11 で定義）───────────────────────
   const [customValues, setCustomValues] = useState<
     Record<string, number | boolean | string>
   >(() => {

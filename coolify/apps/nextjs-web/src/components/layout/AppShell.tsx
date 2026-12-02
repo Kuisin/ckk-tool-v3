@@ -12,6 +12,7 @@ import type { ReactNode } from "react";
 import { ConfirmLocaleSync } from "@/components/ui/modals";
 import { AppFooter } from "./AppFooter";
 import { AppHeader, DEV_BAR_HEIGHT, type HeaderUser } from "./AppHeader";
+import { AppRouteTabs } from "./AppRouteTabs";
 import { VersionSkewBanner } from "./VersionSkewBanner";
 
 export function DashboardShell({
@@ -41,6 +42,8 @@ export function DashboardShell({
         <AppShell.Main className="app-shell-main">
           {/* デプロイ跨ぎの古いタブへの再読み込み案内（スキュー時のみ表示）。 */}
           <VersionSkewBanner />
+          {/* 1 枚のカードにまとめたアプリの画面切り替え（無いアプリでは何も描かない）。 */}
+          <AppRouteTabs />
           {children}
         </AppShell.Main>
 

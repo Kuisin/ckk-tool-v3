@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — ユーザー管理（ZU11）。
+ * Server Actions — ユーザー（ZU11）。
  *
  * 利用停止 / 復帰 / 所属拠点の変更 / ロール割当の変更は **特権操作**
  * （権限コード user_admin）で、

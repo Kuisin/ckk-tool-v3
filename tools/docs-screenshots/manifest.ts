@@ -300,7 +300,7 @@ export const shots: Shot[] = [
       await page.getByRole("button", { name: "確定" }).first().waitFor();
     },
   },
-  // ── 販売: 設計依頼書（WD11）────────────────────────────────────────────────
+  // ── 販売: 設計依頼（WD11）────────────────────────────────────────────────
   {
     id: "design-request-list-01",
     docPage: "operations/sales/design-request/user",
@@ -1278,7 +1278,7 @@ export const shots: Shot[] = [
       await page.getByText("関東").first().waitFor();
     },
   },
-  // ── マスタ: 採番構成（MM31）────────────────────────────────────────────────
+  // ── マスタ: 素材コード構成（MM31）────────────────────────────────────────────────
   {
     id: "master-material-numbering-01",
     docPage: "operations/masters/material-numbering/user",
@@ -1538,7 +1538,7 @@ export const shots: Shot[] = [
      * 固定サンプル時刻なので、mask/clip 無しで決定的に撮れる。
      */
   },
-  // ── 設定: 価格試算計算（CP11, 管理者）──────────────────────────────────────────
+  // ── 設定: 価格試算設定（CP11, 管理者）──────────────────────────────────────────
   {
     id: "trial-pricing-hub-01",
     docPage: "operations/sales/trial-estimate/settings",
@@ -1918,7 +1918,7 @@ export const shots: Shot[] = [
       await page.getByText("フロアマップ配置").first().waitFor();
     },
   },
-  // ── システム: ユーザー管理（ZU11, 管理者）──────────────────────────────────
+  // ── システム: ユーザー（ZU11, 管理者）──────────────────────────────────
   {
     id: "settings-users-list-01",
     docPage: "operations/system/user-management/user",
@@ -1938,7 +1938,7 @@ export const shots: Shot[] = [
       await page.getByText("実効権限").first().waitFor();
     },
   },
-  // ── システム: アプリ管理（ZA11, 管理者）────────────────────────────────────
+  // ── システム: アプリ（ZA11, 管理者）────────────────────────────────────
   {
     id: "settings-apps-01",
     docPage: "operations/system/app-management/user",
@@ -1948,7 +1948,7 @@ export const shots: Shot[] = [
       await page.getByText("価格試算").first().waitFor();
     },
   },
-  // ── システム: ファイル管理（ZF11, 管理者）──────────────────────────────────
+  // ── システム: ファイル（ZF11, 管理者）──────────────────────────────────
   {
     id: "settings-files-grants-01",
     docPage: "operations/system/file-management/user",
@@ -1982,7 +1982,7 @@ export const shots: Shot[] = [
       await page.getByText("変更内容").first().waitFor();
     },
   },
-  // ── システム: QRカード管理（KC11, 管理者）──────────────────────────────────
+  // ── システム: QRカード（KC11, 管理者）──────────────────────────────────
   {
     id: "kiosk-cards-01",
     docPage: "operations/system/kiosk-card/user",
@@ -1992,7 +1992,7 @@ export const shots: Shot[] = [
       await page.getByText("カード").first().waitFor();
     },
   },
-  // ── システム: 端末管理（KD11, 管理者）──────────────────────────────────────
+  // ── システム: 端末（KD11, 管理者）──────────────────────────────────────
   {
     id: "kiosk-devices-01",
     docPage: "operations/system/kiosk-device/user",
@@ -2660,7 +2660,7 @@ export const shots: Shot[] = [
   // ─── Metabase（分析ダッシュボード）── scripts/metabase-demo-shots.sh が
   // 完全に別のローカル使い捨て Metabase + DB に対して撮影する（external: true
   // で通常の docs:shots / docs:verify から除外）。path は本番の実 URL（記録用）。
-  // ── 2026-11 追加: 自社法人（OC11）/ 作業場所一覧（WL11）/ 共有端末の指示書一覧 /
+  // ── 2026-11 追加: 自社法人（OC11）/ 工程一覧（WL11）/ 共有端末の指示書一覧 /
   //    工程納期 / 仕掛品 ──────────────────────────────────────────────────────
   {
     id: "master-own-company-list-01",
@@ -3099,7 +3099,7 @@ export const shots: Shot[] = [
       await page.getByText("緩衝材を詰める").first().waitFor();
     },
   },
-  // ── 出荷: 出荷書の追加料金 / マスタ: 料金マスタ（MC11）─────────────────────
+  // ── 出荷: 出荷書の追加料金 / マスタ: 料金項目（MC11）─────────────────────
   {
     // 下書きの出荷書の概要タブ — 追加料金（送料 1 行）
     id: "delivery-order-charges-01",
@@ -3182,7 +3182,7 @@ export const shots: Shot[] = [
     },
   },
   {
-    // KD11 端末管理 — 「ディスプレイ」タブ
+    // KD11 端末 — 「ディスプレイ」タブ
     id: "kiosk-devices-displays-01",
     docPage: "operations/system/kiosk-device/user",
     path: "/kiosk/devices",

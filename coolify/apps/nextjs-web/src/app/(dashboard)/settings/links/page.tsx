@@ -8,7 +8,7 @@ import { listBlacklist, listIndexedLinks } from "@/lib/link-index";
 export const dynamic = "force-dynamic";
 
 /**
- * リンク管理（ZK11）— メモ / コメント内の外部リンク索引とブロック指定。system 権限。
+ * リンク（ZK11）— メモ / コメント内の外部リンク索引とブロック指定。system 権限。
  *
  * 索引タブは「どの外部サイトへのリンクが社内文書に貼られているか」の一覧、
  * ブロックタブはその遷移を禁止するホスト名の管理。ブロックは確認ページ

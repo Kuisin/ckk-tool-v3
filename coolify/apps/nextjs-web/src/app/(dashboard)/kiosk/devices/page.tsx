@@ -9,7 +9,7 @@ import { fetchWorkLocationOptionsWithPlant } from "@/lib/work-locations";
 export const dynamic = "force-dynamic";
 
 /**
- * 端末管理（KD11）— 現場に置く機器を 1 か所で扱う。kiosk 権限（READ）。
+ * 端末（KD11）— 現場に置く機器を 1 か所で扱う。kiosk 権限（READ）。
  *
  * **共有端末（タブレット）とディスプレイを同じ画面に置いている**のは、
  * どちらも「拠点に据える機器」で、登録の手順も同じ（作る → リンク →

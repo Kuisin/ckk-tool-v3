@@ -1,5 +1,5 @@
 /**
- * File API — SeaweedFS 上のファイル管理 (ZF11)。
+ * File API — SeaweedFS 上のファイル (ZF11)。
  *
  *   GET    /api/admin/files            → list objects（アクセス可能分のみ）
  *   POST   /api/admin/files            → upload (multipart: file[, prefix])

@@ -14,7 +14,7 @@ import { getServerLocale } from "@/lib/user-preferences";
 
 export const dynamic = "force-dynamic";
 
-/** 料金マスタ 一覧 (MC11). */
+/** 料金項目 一覧 (MC11). */
 export default async function MasterChargeItemsPage() {
   const denied = await requireAppRead("master-charge-items");
   if (denied) return denied;

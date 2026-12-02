@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * FileManager — ファイル管理 (ZF11)。SeaweedFS のオブジェクトを Finder 風に
+ * FileManager — ファイル (ZF11)。SeaweedFS のオブジェクトを Finder 風に
  * ブラウズする。
  *
  * - フォルダ階層ナビゲーション（パンくず + フォルダを開いて掘る）

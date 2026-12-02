@@ -48,9 +48,9 @@ import { useIsMobile } from "@/hooks/useViewport";
 import {
   type AppEntry,
   appLabel,
-  launcherApps,
   CATEGORY_COLORS,
   categoryLabel,
+  launcherApps,
 } from "@/lib/app-list";
 import {
   type HomeMode,

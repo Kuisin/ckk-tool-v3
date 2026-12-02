@@ -32,7 +32,7 @@ An employee holds the card up to the tablet and enters a PIN that they chose the
 
 ## How to open it
 
-On the home screen, under 「システム」 (System), press **QRカード管理** (QR Card Management). Or type `KC11` into the search box at the top of the screen.
+On the home screen, under 「システム」 (System), press **QRカード** (QR Card Management). Or type `KC11` into the search box at the top of the screen.
 
 ## Reading the screen
 

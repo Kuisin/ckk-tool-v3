@@ -45,7 +45,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 - **代表見積単価** … その価格試算の 1 本あたりの売値です。「原価試算」のオレンジのバッジが付いた行は、売値ではなく「原価合計」が出ます（下の「原価だけを見積もる」を参照）。
 - 上の検索欄に価格試算番号・名称・顧客の名前を入れると絞り込めます。右側の「状態」「工具種」でも絞り込めます。
 - 行をクリックすると、その価格試算の詳しい画面が開きます。
-- 右上の「**設定**」を押すと、計算のしかたを決める[価格試算計算](/manual/ja/operations/sales/trial-estimate/settings)（CP11）が開きます。このボタンは、システム管理の権限を持つ人にだけ表示されます。
+- 右上の「**設定**」を押すと、計算のしかたを決める[価格試算設定](/manual/ja/operations/sales/trial-estimate/settings)（CP11）が開きます。このボタンは、システム管理の権限を持つ人にだけ表示されます。
 
 ## 価格試算をつくる
 
@@ -61,7 +61,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 10. 「**加工**」の欄で、段加工・首下加工の長さと種類、「**加工時間 (分)**」を入れます。
 11. 「**コート・処理**」の欄で「**コート**」「**ラップ処理**」「**検査成績書**」を選びます。
 12. LD 加工がある場合は、「**LD**」の欄で「**LD加工あり**」をオンにして、部位・外径・刃長を入れます。
-13. 「**カスタム項目**」の欄が出ているときは、その項目も入れます（会社ごとに[価格試算計算](/manual/ja/operations/sales/trial-estimate/settings)で追加した項目です）。
+13. 「**カスタム項目**」の欄が出ているときは、その項目も入れます（会社ごとに[価格試算設定](/manual/ja/operations/sales/trial-estimate/settings)で追加した項目です）。
 14. 最後に「**価格試算名**」に名前を入れます（必ず入力してください）。
 15. 画面のいちばん下にある「**保存**」を押します。
 
@@ -96,7 +96,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 
 手で入れ直した価格試算には、オレンジの「**カスタム**」バッジが付きます。
 
-> ⚠️ 参照単価に「**既定価格**」という黄色いバッジが出たときは、その素材の仕入れ実績がまだありません。[材種](/manual/ja/operations/masters/material-type/user)に「材種 × 直径 × 黒皮/研磨」ごとに登録された既定単価で計算されています。その組み合わせの既定単価も無いときは、[価格試算計算](/manual/ja/operations/sales/trial-estimate/settings)（CP11）の「既定材料単価」が使われます。
+> ⚠️ 参照単価に「**既定価格**」という黄色いバッジが出たときは、その素材の仕入れ実績がまだありません。[材種](/manual/ja/operations/masters/material-type/user)に「材種 × 直径 × 黒皮/研磨」ごとに登録された既定単価で計算されています。その組み合わせの既定単価も無いときは、[価格試算設定](/manual/ja/operations/sales/trial-estimate/settings)（CP11）の「既定材料単価」が使われます。
 
 参照単価の決まり方を図にすると次のとおりです。
 

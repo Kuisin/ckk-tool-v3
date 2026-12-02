@@ -184,7 +184,9 @@ export function ProductDetail({
               label: tr("common.raiseADesignRequest"),
               icon: <IconRuler2 size={14} />,
               onClick: () =>
-                router.push(`/production/design-requests/new?item=${record.id}`),
+                router.push(
+                  `/production/design-requests/new?item=${record.id}`,
+                ),
             },
             {
               label: tr("common.duplicate"),

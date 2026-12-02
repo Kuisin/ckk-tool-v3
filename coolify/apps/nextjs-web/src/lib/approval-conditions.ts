@@ -131,7 +131,7 @@ export function approvalConditionFields(
         unit: tr("master.approvalConditions.items"),
       },
     ],
-    // 設計依頼書 (WD11)。
+    // 設計依頼 (WD11)。
     //   トリガー … 見積時の起票（受注前の引合）と受注時では通す相手が変わりうる
     //   依頼区分 … 新規設計は部長承認・改訂は係長だけ、といった分岐に使う
     //   優先度   … 急ぎは段を減らす、といった運用に使う

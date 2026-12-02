@@ -1,5 +1,5 @@
 /**
- * model.ts — 設計依頼書 (WD11) view-model types + pure helpers.
+ * model.ts — 設計依頼 (WD11) view-model types + pure helpers.
  *
  * Model (app.design_requests — uuid PK):
  *   依頼番号 DSG-FFFF-NNNNN は DB が払い出す（自社法人 × 会計年度の連番）。

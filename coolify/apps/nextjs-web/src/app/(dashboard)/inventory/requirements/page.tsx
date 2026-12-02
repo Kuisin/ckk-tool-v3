@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * 在庫・所要量 (IS21) — 品目 1 つ × 拠点 1 つの過去実績・未来供給/需要の時系列。
- * IS14 在庫一覧（場所から見る）とは入口が別（design.md 参照）。
+ * IS14 保管場所別在庫（場所から見る）とは入口が別（design.md 参照）。
  */
 export default async function StockRequirementsPage({
   searchParams,

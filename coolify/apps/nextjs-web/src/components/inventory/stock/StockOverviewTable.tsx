@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * StockOverviewTable — 在庫一覧 (IS14, design.md §8.1 / §14)。
+ * StockOverviewTable — 保管場所別在庫 (IS14, design.md §8.1 / §14)。
  *
  * **場所起点の一覧。** 「この拠点・この棚に何があるか」に答える — 品目 1 つを
  * 追う 在庫・所要量 (IS21) とは目的も入口も別なので、行から IS21 へのリンクは

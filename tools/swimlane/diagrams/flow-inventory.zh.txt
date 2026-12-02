@@ -189,7 +189,7 @@ desc: 库存每变动一次就留下一张带事由和来源单据的出入库�
 [role_prod: 确认库存] <block_neutral>
 label: 库存确认;
 props: APP_ST02;
-desc: 按场所看用库存一览；品目、在制品和预留看库存管理（IS11）；变动记录看出入库单（IM11）。;
+desc: 按场所看用库存一览；品目、在制品和预留看库存（IS11）；变动记录看出入库单（IM11）。;
 [role_prod: 查看是否够用] <block_neutral>
 label: 所要量;
 props: APP_ST03;

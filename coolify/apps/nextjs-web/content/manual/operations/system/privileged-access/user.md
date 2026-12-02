@@ -18,7 +18,7 @@ PIN やカードは、それ自体が鍵です。鍵を見られる人を増や�
 
 - **共有端末の秘密** … メンテナンス退出 PIN・PIN 履歴・端末設定コードの表示や作り直し、端末の鍵のリセットなど（[端末管理](/manual/ja/operations/system/kiosk-device/user)）。
 - **端末アクセスの付与** … 共有端末やディスプレイの登録・リンク・有効化・停止・取り消しなど（[端末管理](/manual/ja/operations/system/kiosk-device/user)）。
-- **QRカードの発行・PIN** … QRカードの発行・割り当て・失効・PIN のリセット・台紙の印刷など（[QRカード管理](/manual/ja/operations/system/kiosk-card/user)）。
+- **QRカードの発行・PIN** … QRカードの発行・割り当て・失効・PIN のリセット・台紙の印刷など（[QRカード](/manual/ja/operations/system/kiosk-card/user)）。
 - **個人データの閲覧** … ログイン履歴の詳細、操作履歴の横断検索と詳細（[ログイン履歴](/manual/ja/operations/system/login-history/user)・[操作履歴](/manual/ja/operations/system/activity-log/user)）。
 - **取引先ポータルの管理** … ポータルアカウントの有効化、バックアップコードの発行、本人確認なしリンクの発行（[取引先ポータル](/manual/ja/operations/system/portal/user)）。
 - **外部 API クライアントの管理** … API トークンの発行、API クライアントの有効化、外向き Webhook の管理（[外部 API](/manual/ja/operations/system/external-api/user)）。
@@ -107,7 +107,7 @@ sequenceDiagram
 
 これらは少し違う形です。時間を先に確保するのではなく、**変更したい内容そのものを申請します**。
 
-1. **ユーザー管理**（`ZU11`）で対象の人を開きます。
+1. **ユーザー**（`ZU11`）で対象の人を開きます。
 2. 利用停止・復帰・所属拠点の変更・ロール割当の変更を、いつもどおり入力します。
 3. 理由を書いて **承認を依頼**（利用停止・復帰では「**停止の承認を依頼**」「**復帰の承認を依頼**」）を押します。この時点ではまだ何も変わりません。
 4. 承認する人は「**承認する**」タブで「**承認**」を押し、「**変更を承認**」の画面で「**承認して適用**」を押します。この時点で、**その変更が適用されます**。
@@ -117,7 +117,7 @@ sequenceDiagram
 ## よくある質問
 
 **押したら「この操作には承認が必要です」と出ました。**
-その操作の承認をまだ受けていません。特権アクセスから申請してください。[QRカード管理](/manual/ja/operations/system/kiosk-card/user)や[端末管理](/manual/ja/operations/system/kiosk-device/user)では、画面の上の帯に、いま使える操作と「（承認依頼中）」のものが出ます。
+その操作の承認をまだ受けていません。特権アクセスから申請してください。[QRカード](/manual/ja/operations/system/kiosk-card/user)や[端末管理](/manual/ja/operations/system/kiosk-device/user)では、画面の上の帯に、いま使える操作と「（承認依頼中）」のものが出ます。
 
 **承認されたのに使えません。**
 次のどれかです。期間の開始前 / 期間が終わった / 最初に使ってから有効時間が過ぎた / 承認する人がその操作の印を外した。特権アクセスの「**自分の申請**」で状態を確認してください。外された操作は「**許可されなかった操作:**」として出ます。

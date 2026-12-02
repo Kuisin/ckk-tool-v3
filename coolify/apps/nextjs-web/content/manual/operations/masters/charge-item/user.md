@@ -1,5 +1,5 @@
 ---
-title: "料金マスタ — 操作マニュアル"
+title: "料金項目 — 操作マニュアル"
 description: "送料や梱包費など、製品の代金以外に請求する項目を登録するアプリです。"
 screenshots: [master-charge-item-list-01]
 ---
@@ -16,7 +16,7 @@ screenshots: [master-charge-item-list-01]
 - 項目ごとに税区分（消費税の区分。課税・非課税など）を決められます。
 - 使わなくなった項目を無効にできます。
 
-![料金マスタの一覧](../../../assets/screenshots/master-charge-item-list-01.png)
+![料金項目の一覧](../../../assets/screenshots/master-charge-item-list-01.png)
 
 > 💡 ここで登録した項目は、[指示書](/manual/ja/operations/production/work-order/user)（予定）・[出荷書](/manual/ja/operations/shipping/delivery-order/user)（確定）・[請求書](/manual/ja/operations/billing/invoice/user)の追加費用の選択肢に出ます。
 
@@ -24,7 +24,7 @@ screenshots: [master-charge-item-list-01]
 
 ```mermaid
 flowchart TD
-  m["料金マスタ<br/>項目を登録"]
+  m["料金項目<br/>項目を登録"]
   wo["指示書<br/>追加料金（予定）"]
   dord["出荷書<br/>追加料金（確定）"]
   inv["請求書"]

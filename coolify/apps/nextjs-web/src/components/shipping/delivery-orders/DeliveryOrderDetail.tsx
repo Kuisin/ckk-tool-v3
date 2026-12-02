@@ -335,7 +335,7 @@ export function DeliveryOrderDetail({
   approvalTrail: ApprovalTrailEntry[];
   /** 追加料金（送料など）— **請求される実体**。締日処理が請求明細へ写す。 */
   charges?: ChargeRowView[];
-  /** 料金マスタの選択肢（編集時のみ使う）。 */
+  /** 料金項目の選択肢（編集時のみ使う）。 */
   chargeItems?: ChargeItemChoice[];
   canEditCharges?: boolean;
 }) {

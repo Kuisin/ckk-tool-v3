@@ -85,7 +85,7 @@ type InvoiceRow = NonNullable<Awaited<ReturnType<typeof findRow>>>;
 /**
  * その率の明細を注文種別ごとに足し上げる（会計連携の売上科目の振り分け用）。
  *
- * 追加費用の行（料金マスタ由来 = chargeItemId あり）は入れない — 送料などは
+ * 追加費用の行（料金項目由来 = chargeItemId あり）は入れない — 送料などは
  * 注文明細の売上ではないので、種別の科目ではなく従来の科目へ落とす。
  * 種別の分からない行も入れない（内訳に無い分は従来の科目へ落ちる）。
  */
@@ -132,7 +132,7 @@ function mapInvoice(r: InvoiceRow, forDocument = false): Invoice {
     amount: Number(it.amount),
     deliveryOrderNumber: docIdOrNull(it.deliveryOrder),
     deliveryNoteNumber: docIdOrNull(it.deliveryNote),
-    // 手動費用 = 出荷書の由来が無く、料金マスタの由来が入っている行
+    // 手動費用 = 出荷書の由来が無く、料金項目の由来が入っている行
     // （invoices/charge-actions.ts と同じ判定）。
     isManualCharge: it.deliveryOrderId == null && it.chargeItemId != null,
     chargeItemId: it.chargeItemId,

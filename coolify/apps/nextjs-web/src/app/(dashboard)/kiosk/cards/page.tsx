@@ -5,7 +5,7 @@ import { listKioskAssignableUsers, listKioskCards } from "@/lib/kiosk-admin";
 
 export const dynamic = "force-dynamic";
 
-/** QRカード管理（KC11）— キオスクログイン用カードの一覧。kiosk 権限（READ）。 */
+/** QRカード（KC11）— キオスクログイン用カードの一覧。kiosk 権限（READ）。 */
 export default async function KioskCardsPage() {
   const denied = await requireAppRead("kiosk-cards");
   if (denied) return denied;
