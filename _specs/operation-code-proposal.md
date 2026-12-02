@@ -41,22 +41,37 @@ keeps its meaning.
 
 **Category letter (L1)**
 
-| L1 | Category | Reads as | was |
-|----|----------|----------|-----|
-| `G` | 一般 | General | `CM` |
-| `S` | 販売 | Sales | `SA` |
-| `P` | 購買 | Purchasing | `PU` |
-| `W` | 生産 | Work (work orders) | `PD` |
-| `I` | 在庫 | Inventory | `ST` |
-| `D` | 出荷 | Delivery | `SH` |
-| `B` | 請求 | Billing | `BL` |
-| `M` | マスタ | Master data | `MS` |
-| `H` | ドキュメント | Help | `DC` |
-| `Z` | システム | (admin) | `SY` |
+| L1 | Category | Reads as | Apps | was |
+|----|----------|----------|------|-----|
+| `G` | 一般 | General | 4 | `CM` |
+| `S` | 販売 | Sales | 6 | `SA` |
+| `P` | 購買 | Purchasing | 4 | `PU` |
+| `W` | 生産 | Work (work orders) | 3 | `PD` |
+| `I` | 在庫 | Inventory | 6 | `ST` |
+| `D` | 出荷 | Delivery | 2 | `SH` |
+| `B` | 請求 | Billing | 2 | `BL` |
+| `M` | マスタ | Master data | 9 | `MS` (part) |
+| `O` | 組織 | Organization | 4 | `MS` (part) — **new** |
+| `C` | 業務設定 | Configuration | 7 | `MS` + `SY` (part) — **new** |
+| `X` | 連携 | eXternal integration | 5 | `SY` (part) — **new** |
+| `K` | 共有端末 | Kiosk | 3 | `SY` (part) — **new** |
+| `Z` | システム管理 | (admin) | 7 | `SY` (part) |
+| `H` | ドキュメント | Help | 2 | `DC` |
 
-**Exception — システム (`Z`).** System-management apps are mostly single settings pages, so
-list/new/detail does not apply. There, L2 is a **sub-area** and NN is a plain **sequence
-number of the app** inside it (§3.10). The shape (2 letters + 2 digits) is the same.
+**マスタ and システム are split.** Today マスタ holds 16 apps and システム 19, and both mix
+unrelated things. They become six categories, sorted by *what kind of thing* is maintained:
+
+| Category | Holds | Who touches it |
+|----------|-------|----------------|
+| `M` マスタ | what we trade and how we make it — partners, items, steps | daily, by the business |
+| `O` 組織 | who and where we are — companies, sites, locations | rarely |
+| `C` 業務設定 | rules the business runs by — approval, tax, numbering, pricing formula | rarely, by a key user |
+| `X` 連携 | doors to the outside — intake, portal, API, accounting, AI | administrator |
+| `K` 共有端末 | plant-floor tablets and cards | administrator |
+| `Z` システム管理 | users, access, audit, the platform itself | administrator |
+
+With no category above 9 apps, **every app gets its own letter and the system exception is
+no longer needed** — `Z`, `K`, `X` and `C` follow the same `01`/`02`/`03` rule as the rest.
 
 ## 3. Proposed codes
 
@@ -130,51 +145,71 @@ Columns `01` / `02` / `03` show which screens exist today. "was" is the current 
 |-----|----|----|----|----|-----|
 | 取引先 | `MB` Business partner | MB01 | MB02 | MB03 | MS01 |
 | 製品 | `MP` Product | MP01 | MP02 | MP03 | MS04 |
-| 材種 | `MT` material Type | MT01 | MT02 | MT03 | MS05 |
 | 素材 | `MM` Material | MM01 | MM02 | MM03 | MS06 |
+| 材種 | `MT` material Type | MT01 | MT02 | MT03 | MS05 |
 | 再研磨品目 | `MG` reGrind item | MG01 | MG02 | — | MS0H |
-| 採番構成 | `MN` Numbering | MN01 | — | — | MS07 |
+| 料金マスタ | `MC` Charge | MC01 | MC02 | — | MS0G |
 | 工程マスタ | `MR` pRocess step | MR01 | MR02 | MR03 | MS08 |
 | 検査表テンプレート | `MI` Inspection | MI01 | MI02 | MI03 | MS09 |
 | 不良種類 | `MD` Defect | MD01 | MD02 | MD03 | MS0A |
-| 作業場所 | `MW` Work location | MW01 | — | — | MS0D |
-| 保管場所 | `ML` storage Location | ML01 | — | — | MS0E |
-| 拠点 | `MS` Site | MS01 | MS02 | MS03 | MS0C |
-| 自社法人 | `MO` Own company | MO01 | MO02 | MO03 | MS0I |
-| 税区分 | `MX` taX | MX01 | — | — | MS0F |
-| 料金マスタ | `MC` Charge | MC01 | MC02 | — | MS0G |
-| 承認設定 | `MA` Approval | MA01 | MA02 | MA03 | MS0B |
 
-### 3.9 ドキュメント — `H`
+### 3.9 組織 — `O` (new)
+
+| App | L2 | 01 | 02 | 03 | was |
+|-----|----|----|----|----|-----|
+| 自社法人 | `OC` Company | OC01 | OC02 | OC03 | MS0I |
+| 拠点 | `OS` Site | OS01 | OS02 | OS03 | MS0C |
+| 作業場所 | `OW` Work location | OW01 | — | — | MS0D |
+| 保管場所 | `OL` storage Location | OL01 | — | — | MS0E |
+
+### 3.10 業務設定 — `C` (new)
+
+| App | L2 | 01 | 02 | 03 | was |
+|-----|----|----|----|----|-----|
+| 承認設定 | `CA` Approval | CA01 | CA02 | CA03 | MS0B |
+| 税区分 | `CX` taX | CX01 | — | — | MS0F |
+| 採番構成 | `CN` Numbering | CN01 | — | — | MS07 |
+| 価格試算計算 | `CE` Estimate engine | CE01 | — | — | SY02 |
+| 製品項目 | `CF` product Fields | CF01 | — | — | SY03 |
+| 製品種別 | `CT` product Types | CT01 | — | — | SY04 |
+| 通知メール | `CM` notification Mail | CM01 | — | — | SY0F |
+
+### 3.11 連携 — `X` (new)
+
+| App | L2 | 01 | was |
+|-----|----|----|-----|
+| 注文書取込 | `XO` Order intake | XO01 | SY0C |
+| 取引先ポータル | `XP` Portal | XP01 | SY0H |
+| API クライアント | `XA` API | XA01 | SY0I |
+| 会計連携 | `XC` aCcounting | XC01 | SY0J |
+| AI プロバイダ | `XI` aI | XI01 | SY0E |
+
+### 3.12 共有端末 — `K` (new)
+
+| App | L2 | 01 | was |
+|-----|----|----|-----|
+| 端末管理 | `KD` Devices | KD01 | SY09 |
+| QRカード管理 | `KC` Cards | KC01 | SY08 |
+| 共有端末設定 | `KS` Settings | KS01 | SY0A |
+
+### 3.13 システム管理 — `Z`
+
+| App | L2 | 01 | 03 | was |
+|-----|----|----|----|-----|
+| ユーザー管理 | `ZU` Users | ZU01 | ZU03 | SY01 |
+| 特権アクセス | `ZP` Privileged access | ZP01 | — | SY0G |
+| ログイン履歴 | `ZL` Login history | ZL01 | — | SY0D |
+| 操作履歴 | `ZH` History | ZH01 | — | SY07 |
+| アプリ管理 | `ZA` Apps | ZA01 | — | SY05 |
+| ファイル管理 | `ZF` Files | ZF01 | — | SY06 |
+| リンク管理 | `ZK` linKs | ZK01 | — | SY0B |
+
+### 3.14 ドキュメント — `H`
 
 | App | L2 | 01 | was |
 |-----|----|----|-----|
 | マニュアル | `HM` Manual | HM01 | DC01 |
 | 管理マニュアル | `HA` Admin manual | HA01 | DC02 |
-
-### 3.10 システム — `Z` (exception: L2 = sub-area, NN = app number)
-
-| Sub-area | Code | App | was |
-|----------|------|-----|-----|
-| `ZU` ユーザー・監査 | ZU01 | ユーザー管理 | SY01 |
-| | ZU02 | 特権アクセス | SY0G |
-| | ZU03 | ログイン履歴 | SY0D |
-| | ZU04 | 操作履歴 | SY07 |
-| `ZK` 共有端末 | ZK01 | 端末管理 | SY09 |
-| | ZK02 | QRカード管理 | SY08 |
-| | ZK03 | 共有端末設定 | SY0A |
-| `ZC` 業務設定 | ZC01 | 価格試算計算 | SY02 |
-| | ZC02 | 製品項目 | SY03 |
-| | ZC03 | 製品種別 | SY04 |
-| | ZC04 | 通知メール | SY0F |
-| `ZI` 連携 | ZI01 | 注文書取込 | SY0C |
-| | ZI02 | 取引先ポータル | SY0H |
-| | ZI03 | API クライアント | SY0I |
-| | ZI04 | 会計連携 | SY0J |
-| | ZI05 | AI プロバイダ | SY0E |
-| `ZA` アプリ基盤 | ZA01 | アプリ管理 | SY05 |
-| | ZA02 | ファイル管理 | SY06 |
-| | ZA03 | リンク管理 | SY0B |
 
 ## 4. Decisions to confirm
 
@@ -187,17 +222,23 @@ Columns `01` / `02` / `03` show which screens exist today. "was" is the current 
    Alternative: their own letters (`WQ01`, `DQ01`).
 3. **手動入出庫 = `IV02`.** It is the screen that creates an 入出庫伝票 by hand, so it takes the
    新規 slot of 入出庫伝票. Alternative: its own app `IG01`.
-4. **System exception as in §3.10** — sub-area + sequence instead of list/new/detail. A
-   system app with a detail screen (ユーザー管理) has no separate code for it.
-5. **`MS01` changes meaning** (取引先 → 拠点). It is the only code that survives with a
-   different target. Harmless before go-live, but if that is unwanted, 拠点 can take `MY`.
+4. **The split of マスタ / システム (§2, §3.8–3.13).** Borderline placements:
+   - 工程マスタ・検査表テンプレート・不良種類 stay in `M` (9 apps). Alternative: a seventh
+     category for production master data, leaving `M` with 6.
+   - 承認設定・税区分・採番構成 move from マスタ to `C`; 通知メール sits in `C` rather than `Z`.
+   - 移動タイプ stays in 在庫 (`IT01`) although it is configuration.
+5. **URLs stay as they are** (`/master/*`, `/settings/*`). Only the launcher category, its
+   colour and the code change. Moving the routes to match (`/org/*`, `/config/*`, …) is
+   possible but is a much larger change with redirects of its own.
 6. **Home gets a code** (`GH01`) although it is not a launcher card — same as `CM00` today.
 
 ## 5. What the implementation will touch (after approval)
 
 - `lib/operation-codes.ts` — the registry, `OPERATION_CODE_PREFIX`, pattern, `makeResource`
   (digits `01/02/03` instead of mode + index), and its tests.
-- `lib/app-list.ts` — `operationCode` of every app; the launcher order follows §3.
+- `lib/app-list.ts` — `operationCode` and `category` of every app, four new `AppCategory`
+  values with colour, icon and ja/en/zh label (`_specs/design.md` §1.1, glossary §3.1);
+  the launcher order follows §3.
 - `_specs/operation-code.md` (replaced by this file's content), `_specs/design.md` §6,
   `_specs/i18n-glossary.md` §3.2, `CLAUDE.md`, `coolify/apps/nextjs-web/CLAUDE.md`.
 - Manuals (`content/manual`, `content/internal`, ja/en/zh), `field-help`, screenshots tooling
