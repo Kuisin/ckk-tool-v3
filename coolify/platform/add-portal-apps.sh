@@ -3,7 +3,7 @@
 # Run ON docker-mac-pro:  bash ~/stacks/coolify/add-portal-apps.sh [dev|main|all]
 #
 # 作るもの:
-#   nextjs-portal-dev   branch dev   host :3008   env development  別名 portal
+#   nextjs-portal-dev   branch dev   host :3008   env development  別名 portal-dev
 #   nextjs-portal-main  branch main  host :3009   env production   別名 portal-main
 #
 # ソースは nextjs-web と同じで、Dockerfile だけが違う
@@ -20,7 +20,7 @@
 #   2. add-db-app-roles.sh を流してある（portal ロールのパスワードと LOGIN）
 #
 # このスクリプトがやらないこと（人が決める・外から見える変更）:
-#   - Cloudflare Tunnel の公開ホスト名（app-ex-dev / app-ex → http://portal:3000 /
+#   - Cloudflare Tunnel の公開ホスト名（app-ex-dev / app-ex → http://portal-dev:3000 /
 #     http://portal-main:3000）。手順は coolify/apps/nextjs-portal/README.md
 #   - app.ckk-tool.co.jp / app-dev を Tunnel から外すこと（同上）
 #
@@ -148,10 +148,10 @@ create_portal() { # env_lower ENV_UPPER branch host_port coolify_env alias publi
 }
 
 case "$TARGET" in
-  dev) create_portal dev DEV dev 3008 development portal "https://app-ex-dev.ckk-tool.co.jp" ;;
+  dev) create_portal dev DEV dev 3008 development portal-dev "https://app-ex-dev.ckk-tool.co.jp" ;;
   main) create_portal main MAIN main 3009 production portal-main "https://app-ex.ckk-tool.co.jp" ;;
   all)
-    create_portal dev DEV dev 3008 development portal "https://app-ex-dev.ckk-tool.co.jp"
+    create_portal dev DEV dev 3008 development portal-dev "https://app-ex-dev.ckk-tool.co.jp"
     create_portal main MAIN main 3009 production portal-main "https://app-ex.ckk-tool.co.jp"
     ;;
   *)

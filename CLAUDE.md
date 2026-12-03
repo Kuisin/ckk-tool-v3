@@ -327,7 +327,7 @@ Enforcement is `lib/privileged-access.ts`, layered **after** `decide()` (authz-c
 | `nextjs-web-main` | `main` | `:3005` | `app.ckk-tool.co.jp` |
 | `nextjs-kiosk-dev` | `dev` | `:3006` | `ckk-kiosk-dev.kai-lab.net` |
 | `nextjs-kiosk-main` | `main` | `:3007` | `ckk-kiosk.kai-lab.net` |
-| `nextjs-portal-dev` | `dev` | `:3008` | `app-ex-dev.ckk-tool.co.jp` (alias `portal:3000`) |
+| `nextjs-portal-dev` | `dev` | `:3008` | `app-ex-dev.ckk-tool.co.jp` (alias `portal-dev:3000`) |
 | `nextjs-portal-main` | `main` | `:3009` | `app-ex.ckk-tool.co.jp` (alias `portal-main:3000`) |
 | `po-extract-dev` | `dev` | — (internal) | — (alias `po-extract-dev:8000`) |
 | `po-extract-main` | `main` | — (internal) | — (alias `po-extract-main:8000`) |

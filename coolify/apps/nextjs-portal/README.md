@@ -58,8 +58,8 @@ bash ~/stacks/coolify/add-portal-apps.sh dev
 ./deploy.sh dev                 # 社内アプリが PORTAL_BASE_URL を読み直す
 
 # 3. 中から確かめる
-docker run --rm --network coolify curlimages/curl -s -o /dev/null -w '%{http_code}\n' http://portal:3000/portal/login   # 200
-docker run --rm --network coolify curlimages/curl -s -o /dev/null -w '%{http_code}\n' http://portal:3000/login          # 404
+docker run --rm --network coolify curlimages/curl -s -o /dev/null -w '%{http_code}\n' http://portal-dev:3000/portal/login   # 200
+docker run --rm --network coolify curlimages/curl -s -o /dev/null -w '%{http_code}\n' http://portal-dev:3000/login          # 404
 ```
 
 ### 4. Cloudflare Tunnel（公開ホスト名）
@@ -71,7 +71,7 @@ docker run --rm --network coolify curlimages/curl -s -o /dev/null -w '%{http_cod
 
 | hostname | service |
 |---|---|
-| `app-ex-dev.ckk-tool.co.jp` | `http://portal:3000` |
+| `app-ex-dev.ckk-tool.co.jp` | `http://portal-dev:3000` |
 | `app-ex.ckk-tool.co.jp` | `http://portal-main:3000` |
 
 DNS は各ホスト名を `<tunnel-id>.cfargotunnel.com` への CNAME（proxied）にする。
