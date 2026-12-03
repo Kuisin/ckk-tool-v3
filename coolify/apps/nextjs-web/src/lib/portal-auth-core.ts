@@ -106,3 +106,19 @@ export function isPortalLinkExpiryAllowed(now: Date, expiresAt: Date): boolean {
   const ms = expiresAt.getTime() - now.getTime();
   return ms > 0 && ms <= PORTAL_LINK_MAX_TTL_MS;
 }
+
+/**
+ * 発行した確認コードを**実際に送るか**（false = デコイ。行は作るが送らない）。
+ *
+ *   - 有効なアカウントの宛先 … 送る
+ *   - 書類リンクの依頼 … 送る。宛先はリンクに束縛されたアドレス（社員が決めたもの）
+ *     で、訪問者の入力ではないので、送っても「そのアドレスが登録済みか」は漏れない
+ *   - それ以外（ログイン画面に打ち込まれた未登録・無効のアドレス）… 送らない。
+ *     送る / 送らないの違いで登録の有無を教えないため
+ */
+export function challengeCodeDeliverable(input: {
+  accountActive: boolean;
+  linkId: string | null;
+}): boolean {
+  return input.accountActive || input.linkId !== null;
+}

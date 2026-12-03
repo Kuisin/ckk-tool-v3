@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  challengeCodeDeliverable,
   isPortalChallengeUsable,
   isPortalLinkExpiryAllowed,
   isPortalSessionAlive,
@@ -141,5 +142,23 @@ describe("isPortalLinkExpiryAllowed", () => {
     expect(isPortalLinkExpiryAllowed(NOW, at(PORTAL_LINK_MAX_TTL_MS + 1))).toBe(
       false,
     );
+  });
+});
+
+describe("challengeCodeDeliverable", () => {
+  it("有効なアカウントには送る", () => {
+    expect(
+      challengeCodeDeliverable({ accountActive: true, linkId: null }),
+    ).toBe(true);
+  });
+  it("書類リンクの依頼はアカウントが無くても送る（宛先はリンクが決めている）", () => {
+    expect(
+      challengeCodeDeliverable({ accountActive: false, linkId: "l1" }),
+    ).toBe(true);
+  });
+  it("ログイン画面の未登録アドレスには送らない（デコイ）", () => {
+    expect(
+      challengeCodeDeliverable({ accountActive: false, linkId: null }),
+    ).toBe(false);
   });
 });
