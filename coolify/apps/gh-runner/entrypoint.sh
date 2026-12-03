@@ -9,8 +9,8 @@ set -euo pipefail
 STATE=/state
 RUNNER=/actions-runner
 : "${RUNNER_REPO_URL:?RUNNER_REPO_URL が未設定（例: https://github.com/Kuisin/ckk-tool-v3）}"
-RUNNER_NAME="${RUNNER_NAME:-ckk-ci-1}"
-RUNNER_LABELS="${RUNNER_LABELS:-ckk-ci}"
+RUNNER_NAME="${RUNNER_NAME:-ckk-ci-dev-1}"
+RUNNER_LABELS="${RUNNER_LABELS:-ckk-ci-dev}"
 
 # ── (1) 中の Docker ─────────────────────────────────────────────────────────
 rm -f /var/run/docker.pid

@@ -27,7 +27,7 @@
 
 set -euo pipefail
 
-USAGE="usage: deploy.sh dev|main|admin-dev|admin-main|kiosk-dev|kiosk-main|po-extract-dev|po-extract-main|intake-gateway|kot-import|gh-runner|db-migrate-dev|db-migrate-main|manual-videos-dev|manual-videos-main|ckk-db-dev|ckk-db-main [git-sha]"
+USAGE="usage: deploy.sh dev|main|admin-dev|admin-main|kiosk-dev|kiosk-main|po-extract-dev|po-extract-main|intake-gateway|kot-import|gh-runner-dev|gh-runner-main|db-migrate-dev|db-migrate-main|manual-videos-dev|manual-videos-main|ckk-db-dev|ckk-db-main [git-sha]"
 TARGET=${1:?$USAGE}
 SHA=${2:-}
 case "$TARGET" in
@@ -41,7 +41,7 @@ case "$TARGET" in
   po-extract-main)        APP_NAME=po-extract-main ;;
   intake-gateway)         APP_NAME=intake-gateway ;;
   kot-import)             APP_NAME=kot-import ;;
-  gh-runner)              APP_NAME=gh-runner ;;
+  gh-runner-dev|gh-runner-main) APP_NAME=$TARGET ;;
   db-migrate-dev)         APP_NAME=db-migrate-dev ;;
   db-migrate-main)        APP_NAME=db-migrate-main ;;
   manual-videos-dev|manual-videos-main) APP_NAME=$TARGET ;;
