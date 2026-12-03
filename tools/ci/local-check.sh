@@ -362,7 +362,7 @@ start_app() {
   cd "$WEB"
   # 本番と同じ TZ（サーバーとブラウザで時刻文字列が割れると hydration #418 が混ざる）
   TZ=Asia/Tokyo NODE_ENV=production AUTH_SECRET="$AUTH_SECRET" AUTH_URL="$APP_URL" \
-    DATABASE_URL="postgresql://postgres:shots@127.0.0.1:${PORT_APP_DB}/ckk" \
+    DATABASE_URL="postgresql://app:shots@127.0.0.1:${PORT_APP_DB}/ckk" \
     nohup pnpm exec next start -p "$APP_PORT" >"$LOG_DIR/app.log" 2>&1 &
   echo $! >"$LOG_DIR/app.pid"
   for _ in $(seq 1 90); do

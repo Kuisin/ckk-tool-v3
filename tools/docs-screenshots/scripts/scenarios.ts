@@ -46,6 +46,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { scenarios } from "../scenarios";
 import type { AnyScenario, CheckResult, ScenarioResult } from "../scenarios/types";
+import { roleDatabaseUrl } from "./db-roles";
 import { buildReport } from "./scenario-report";
 
 const HERE = join(fileURLToPath(import.meta.url), "../..");
@@ -302,7 +303,7 @@ async function startStack(
     env: {
       ...process.env,
       TZ: "Asia/Tokyo",
-      DATABASE_URL: databaseUrl,
+      DATABASE_URL: roleDatabaseUrl(databaseUrl, "app"),
       AUTH_SECRET,
       AUTH_URL: appUrl,
       NODE_ENV: "production",
@@ -327,7 +328,7 @@ async function startStack(
       env: {
         ...process.env,
         TZ: "Asia/Tokyo",
-        DATABASE_URL: databaseUrl,
+        DATABASE_URL: roleDatabaseUrl(databaseUrl, "kiosk"),
         NODE_ENV: "production",
         PORT: String(kioskPort),
         KIOSK_WS_SECRET: "docs-screenshots-fixed-ws-secret",

@@ -25,7 +25,8 @@ DO $$
 DECLARE r text;
 BEGIN
   FOREACH r IN ARRAY ARRAY['kot','ldap_sync','admintools','app','kot_ro',
-                           'metabase_ro','fx_rates','studio_ro','backup']
+                           'metabase_ro','fx_rates','studio_ro','backup',
+                           'kiosk','portal']
   LOOP
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r) THEN
       EXECUTE format('CREATE ROLE %I NOLOGIN', r);
@@ -46,6 +47,8 @@ ALTER ROLE kot_ro     IN DATABASE ckk SET search_path = kot, directory;
 ALTER ROLE metabase_ro IN DATABASE ckk SET search_path = app, analytics;
 ALTER ROLE fx_rates   IN DATABASE ckk SET search_path = app;
 ALTER ROLE studio_ro  IN DATABASE ckk SET search_path = app, analytics, kot, directory, admintools;
+ALTER ROLE kiosk      IN DATABASE ckk SET search_path = app;
+ALTER ROLE portal     IN DATABASE ckk SET search_path = app;
 
 -- ── kot: KOT importer + admintools match_employees ───────────────────
 -- CREATE on schema kot: the apps run legacy `CREATE TABLE IF NOT EXISTS`
@@ -113,17 +116,156 @@ BEGIN
 END
 $$;
 
--- ── app: nextjs-web (Prisma Client) — full rw on v3 schemas,
---        read-only on labor data ─────────────────────────────────────
+-- ── app: nextjs-web (Prisma Client) — 業務スキーマの読み書き（DML だけ）─────
+-- 以前は GRANT ALL だった。アプリが使うのは SELECT / INSERT / UPDATE / DELETE
+-- だけなので、それ以外（TRUNCATE = 監査トリガーを通らずに表を空にできる、
+-- REFERENCES / TRIGGER = DDL 寄り、シーケンスの setval）は持たせない。
+-- アプリが乗っ取られても「行を 1 件ずつ、トリガーを通して」しか壊せない。
+--
+-- **記録の表は追記だけ**（下の一覧）。アプリは書き足すだけで、直す・消す口を
+-- コードに持たない（刈り取りは pg_cron = postgres が行う）。権限でも閉じて
+-- おくと、侵入されても足跡を消せない。FK の CASCADE / SET NULL は表の所有者の
+-- 権限で動くので、親を消したときの連鎖はこれで止まらない。
+--
+-- 1 つのトランザクションにまとめる — 毎デプロイ流れるので、REVOKE と GRANT の
+-- 間を動いているアプリに見せない。
+BEGIN;
 GRANT USAGE ON SCHEMA app TO app;
-GRANT ALL ON ALL TABLES    IN SCHEMA app TO app;
-GRANT ALL ON ALL SEQUENCES IN SCHEMA app TO app;
-ALTER DEFAULT PRIVILEGES IN SCHEMA app GRANT ALL ON TABLES TO app;
-ALTER DEFAULT PRIVILEGES IN SCHEMA app GRANT ALL ON SEQUENCES TO app;
+REVOKE TRUNCATE, REFERENCES, TRIGGER ON ALL TABLES IN SCHEMA app FROM app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA app TO app;
+REVOKE UPDATE ON ALL SEQUENCES IN SCHEMA app FROM app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA app TO app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA app REVOKE ALL ON TABLES FROM app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA app GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA app REVOKE ALL ON SEQUENCES FROM app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA app GRANT USAGE, SELECT ON SEQUENCES TO app;
+
+-- 追記だけの表。★ ここに足す前に、アプリ（Web・共有端末）と DB のトリガーに
+-- UPDATE / DELETE が無いことを確かめること。移行用トリガー
+-- rewrite_legacy_doc_refs はこのうち数表を UPDATE するが、legacy_number の入った
+-- 行でしか動かず（WHEN 句）、それを書くのはシード（postgres）だけ。
+REVOKE UPDATE, DELETE ON
+  app.audit_logs,                 -- 監査ログ
+  app.login_attempts,             -- 認証イベント
+  app.portal_access_logs,         -- ポータルのアクセス記録
+  app.api_access_logs,            -- 外部 API のアクセス記録
+  app.kiosk_device_logs,          -- 共有端末の接続記録
+  app.approval_records,           -- 承認・差し戻しの記録
+  app.inventory_movements,        -- 入出庫伝票（訂正は逆仕訳の伝票）
+  app.inventory_transactions,     -- 在庫取引
+  app.accounting_document_lines,  -- 転記済みの仕訳行（訂正は反対仕訳）
+  app.kiosk_unlock_pins
+FROM app;
+-- 退出 PIN の履歴は pg_cron（postgres）だけが書く。アプリは読むだけ。
+REVOKE INSERT ON app.kiosk_unlock_pins FROM app;
+
+-- /api/health がマイグレーションの適用状況を読む（lib/schema-readiness.ts）。
+GRANT SELECT ON public._prisma_migrations TO app;
+
 GRANT USAGE ON SCHEMA kot, directory TO app;
 GRANT SELECT ON ALL TABLES IN SCHEMA kot, directory TO app;
 ALTER DEFAULT PRIVILEGES IN SCHEMA kot GRANT SELECT ON TABLES TO app;
 ALTER DEFAULT PRIVILEGES IN SCHEMA directory GRANT SELECT ON TABLES TO app;
+COMMIT;
+
+-- ── kiosk: nextjs-kiosk（共有端末）— 現場の作業に要る分だけ ────────────────
+-- 以前は Web と同じ `app` ロールで繋いでいた。共有端末は工場の床に置いた
+-- タブレットから届く要求を受けるアプリで、見積・請求・ユーザー管理には
+-- 用が無い。乗っ取られたときに届く範囲を「工程の実行と在庫の計上」に絞る。
+--
+--   読み: 業務の表は読める（工程・指示書・品目の表示は関連を広くたどる）。
+--         ただし下の「読ませない表」は除く — 秘密（トークン・ハッシュ）、
+--         個人データ、お金の書類。このファイルは毎デプロイ流れるので、
+--         新しい表は次のデプロイで読めるようになる（metabase_ro と同じ流儀）。
+--         ★ 秘密・個人データ・お金の表を足したら「読ませない表」にも足すこと。
+--   書き: 下に列挙した表だけ。列挙は共有端末のコード（prisma.*.create /
+--         update …）と、その書き込みで動くトリガーが触る表から作った。
+--
+-- ★ 共有端末に書き込みを足したら、ここにも足すこと。足し忘れは
+--   `permission denied` で落ちる — 検査（pnpm scenarios / e2e）は共有端末を
+--   このロールで動かすので、そこで分かる。
+BEGIN;
+REVOKE ALL ON ALL TABLES    IN SCHEMA app FROM kiosk;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA app FROM kiosk;
+GRANT USAGE ON SCHEMA app TO kiosk;
+GRANT SELECT ON ALL TABLES IN SCHEMA app TO kiosk;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA app TO kiosk;
+
+-- 読ませない表
+REVOKE SELECT ON
+  -- 秘密・認証（共有端末のものではない）
+  app.api_client_tokens, app.api_clients, app.api_access_logs, app.api_idempotency_keys,
+  app.webhook_endpoints, app.webhook_deliveries,
+  app.portal_accounts, app.portal_grants, app.portal_sessions, app.portal_login_challenges,
+  app.portal_backup_codes, app.portal_rate_limits, app.portal_document_links, app.portal_access_logs,
+  app.push_subscriptions, app.kiosk_unlock_pins,
+  -- 個人データ・特権の申請
+  app.login_attempts, app.user_devices,
+  app.privileged_access_requests, app.privileged_access_request_operations,
+  app.user_change_requests,
+  -- お金の書類・取引条件
+  app.estimates, app.quotes, app.quote_items,
+  app.price_list_entries, app.price_list_variants, app.price_list_tiers, app.price_list_discounts,
+  app.invoices, app.invoice_items, app.invoice_tax_summaries, app.billing_closings,
+  app.accounting_documents, app.accounting_document_lines,
+  app.bp_vendor_attrs
+FROM kiosk;
+
+-- users は password_hash を除く列だけ（列単位の GRANT — 書かない列は見えない）。
+-- ★ users に列を足したらここにも足すこと。
+REVOKE SELECT ON app.users FROM kiosk;
+GRANT SELECT (id, "group", employee_id, username, display_name, email, is_active,
+              last_login_at, created_at, updated_at, locale, avatar_file_id,
+              avatar_thumb_file_id, date_format, time_format, time_zone,
+              password_change_required, font_family, disabled_until, disabled_reason,
+              disabled_at, disabled_by, text_scale, bold_text, color_scheme)
+  ON app.users TO kiosk;
+-- 本人の表示設定（言語・文字の大きさ）だけ直せる。
+GRANT UPDATE (locale, text_scale, updated_at) ON app.users TO kiosk;
+
+-- 認証イベントは書くだけ（RETURNING のため id だけ読める）。
+GRANT INSERT ON app.login_attempts TO kiosk;
+GRANT SELECT (id) ON app.login_attempts TO kiosk;
+
+-- 端末・セッション・カード
+GRANT INSERT, UPDATE         ON app.kiosk_sessions TO kiosk;
+GRANT UPDATE                 ON app.kiosk_devices, app.kiosk_cards, app.display_devices TO kiosk;
+GRANT INSERT, DELETE         ON app.kiosk_link_requests, app.display_link_requests TO kiosk;
+GRANT INSERT                 ON app.kiosk_device_logs, app.kiosk_device_locations TO kiosk;
+
+-- 工程の実行（開始・一時停止・完了・検査・不良・最終検査）
+GRANT UPDATE                 ON app.work_orders, app.work_order_steps TO kiosk;
+GRANT INSERT, UPDATE         ON app.work_order_step_actuals, app.work_order_final_inspections,
+                                app.inspection_records TO kiosk;
+GRANT INSERT, UPDATE, DELETE ON app.inspection_record_items TO kiosk;
+GRANT INSERT                 ON app.defect_records, app.work_order_step_programs TO kiosk;
+
+-- 在庫の計上（最終工程の完了・製品受入（再研磨））
+GRANT INSERT, UPDATE         ON app.item_inventory, app.inventory_reservations TO kiosk;
+GRANT INSERT                 ON app.inventory_movements, app.inventory_transactions TO kiosk;
+
+-- 監査
+GRANT INSERT                 ON app.audit_logs TO kiosk;
+
+-- 上の書き込みで動くトリガーが触る表（関数は呼び出したロールの権限で動く）:
+--   document_sequences  入出庫伝票・外注依頼の番号（assign_document_number）
+--   own_companies       採番が法人の行を FOR SHARE で掴む。行ロックには UPDATE 権限が
+--                       「どれか 1 列に」要るので、害の無い updated_at だけを渡す
+--                       （社名・口座・登録番号は直せない）
+--   outsource_orders    外注工程に依頼日が入ると 1 行できる
+--   items / wip_states  仕掛ブランク・加工状態の自動作成（仕掛品の計上）
+--   numbering_sequences 通し番号（lib/numbering.ts の twin）
+GRANT INSERT, UPDATE         ON app.document_sequences, app.numbering_sequences TO kiosk;
+GRANT UPDATE (updated_at)    ON app.own_companies TO kiosk;
+GRANT INSERT                 ON app.outsource_orders, app.items, app.wip_states TO kiosk;
+COMMIT;
+
+-- ── portal: 取引先ポータル（社外向けアプリ）────────────────────────────────
+-- ロールだけ先に用意する。権限は社外向けアプリ（nextjs-portal）と一緒に、
+-- そのアプリの問い合わせをこのロールで流す検査と併せて入れる — 使われて
+-- いない権限の一覧を推測で書かない。それまでは何も読めず、何も書けない。
+REVOKE ALL ON ALL TABLES    IN SCHEMA app FROM portal;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA app FROM portal;
 
 -- ── kot_ro: Metabase / reporting (read-only) ─────────────────────────
 GRANT USAGE ON SCHEMA kot, directory TO kot_ro;

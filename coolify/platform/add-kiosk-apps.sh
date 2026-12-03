@@ -46,6 +46,9 @@ KIOSK_WS_SECRET=$(cat "$SECRET_FILE")
 
 set -a; . ~/stacks/nextjs-web/.env; set +a
 # dev / main で DB は別。呼び出し側が環境に合わせて上書きする。
+# ★ ここで入れるのは登録時の初期値（`app` ロール）。共有端末は専用の最小権限
+#   ロール `kiosk` で繋ぐのが正で、パスワードの発行と DATABASE_URL の差し替えは
+#   add-db-app-roles.sh が行う（grants.sql が当たったあとに流す）。
 DATABASE_URL="postgresql://app:${APP_DB_PASSWORD}@ckk-db-dev:5432/ckk"
 
 create_app() { # name branch host_port env_name

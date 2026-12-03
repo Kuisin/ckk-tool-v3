@@ -35,6 +35,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { RecordedVideo, VideoManifest } from "../walkthroughs/types";
+import { roleDatabaseUrl } from "./db-roles";
 
 const HERE = join(fileURLToPath(import.meta.url), "../..");
 const REPO = resolve(HERE, "../..");
@@ -184,7 +185,7 @@ async function main(): Promise<void> {
           ...process.env,
           // 本番のコンテナと同じ TZ。合わせないとサーバーとブラウザで時刻文字列が割れる。
           TZ: "Asia/Tokyo",
-          DATABASE_URL,
+          DATABASE_URL: roleDatabaseUrl(DATABASE_URL, "app"),
           AUTH_SECRET,
           AUTH_URL: APP_URL,
           NODE_ENV: "production",
