@@ -176,8 +176,10 @@ describe("generateNumericCode", () => {
     for (let i = 0; i < 2000; i++)
       for (const c of generateNumericCode(8)) counts[Number(c)]++;
     // 16000 文字 / 10 = 1600 前後。±20% に収まること（偏りの検出には十分）。
-    for (const n of counts)
-      expect(n).toBeGreaterThan(1280), expect(n).toBeLessThan(1920);
+    for (const n of counts) {
+      expect(n).toBeGreaterThan(1280);
+      expect(n).toBeLessThan(1920);
+    }
   });
 });
 
