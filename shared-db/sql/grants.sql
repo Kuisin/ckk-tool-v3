@@ -306,6 +306,9 @@ GRANT SELECT ON
   app.forms, app.form_responses,
   app.files
 TO portal;
+-- 自社法人は名前だけ（フッターに出す — nextjs-web lib/portal-company.ts）。
+-- 住所・口座・登録番号・社印は読ませない。
+GRANT SELECT (id, name, is_default, is_active) ON app.own_companies TO portal;
 -- 顧客属性は書類の表示に要る列だけ（与信・科目コード・許容幅は見せない）。
 GRANT SELECT (bp_id, tax_type, tax_category_id, billing_bp_id) ON app.bp_customer_attrs TO portal;
 

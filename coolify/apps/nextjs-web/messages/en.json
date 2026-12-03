@@ -5590,8 +5590,7 @@
       "status": "Status"
     },
     "portalShell": {
-      "cKKPartnerPortal": "CKK partner portal",
-      "chuetsuToolWorks": "Chuetsu Tool Works"
+      "cKKPartnerPortal": "CKK partner portal"
     },
     "linkActions": {
       "otpInvalid": "The verification code is incorrect or has expired.",

@@ -5590,8 +5590,7 @@
       "status": "状況"
     },
     "portalShell": {
-      "cKKPartnerPortal": "CKK 取引先ポータル",
-      "chuetsuToolWorks": "中越工具製作所"
+      "cKKPartnerPortal": "CKK 取引先ポータル"
     },
     "linkActions": {
       "otpInvalid": "確認コードが正しくないか、有効期限が切れています。",

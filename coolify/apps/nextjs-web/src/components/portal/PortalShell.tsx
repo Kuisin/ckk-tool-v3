@@ -76,9 +76,12 @@ function isActive(pathname: string, href: string): boolean {
 
 export function PortalShell({
   children,
+  companyName,
   nav = false,
 }: {
   children: ReactNode;
+  /** フッターに出す自社の名前（既定の自社法人 — lib/portal-company.ts）。 */
+  companyName: string;
   /** 行き先とログアウトを出すか（= 通常ログインのセッションがあるか）。 */
   nav?: boolean;
 }) {
@@ -167,7 +170,7 @@ export function PortalShell({
       <AppShell.Footer>
         <Group gap="lg" h="100%" justify="center" px="md">
           <Text c="dimmed" size="xs">
-            {tr("portal.portalShell.chuetsuToolWorks")}
+            {companyName}
           </Text>
         </Group>
       </AppShell.Footer>

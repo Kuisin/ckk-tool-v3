@@ -78,10 +78,12 @@ export default async function PortalDocumentPage({
     // 日付と金額で見分けてもらう。
     return (
       <Stack gap="md">
-        <PortalBackLink
-          href="/portal/documents"
-          label={tr("portal.documents.document")}
-        />
+        {gate.session.accountId ? (
+          <PortalBackLink
+            href="/portal/documents"
+            label={tr("portal.documents.document")}
+          />
+        ) : null}
         <Stack gap={4}>
           <Title order={3}>{portalDocumentLabel(type, tr)}</Title>
           <Text c="dimmed" ff="monospace" size="sm">
@@ -140,10 +142,14 @@ export default async function PortalDocumentPage({
 
   return (
     <Stack gap="md">
-      <PortalBackLink
-        href="/portal/documents"
-        label={tr("portal.documents.document")}
-      />
+      {/* 書類リンク（1 件だけを見せるセッション）からは一覧へ戻る先が無い —
+          一覧はアカウントでログインした人だけのもの。 */}
+      {gate.session.accountId ? (
+        <PortalBackLink
+          href="/portal/documents"
+          label={tr("portal.documents.document")}
+        />
+      ) : null}
 
       <Stack gap={4}>
         <Title order={3}>{portalDocumentLabel(type, tr)}</Title>
