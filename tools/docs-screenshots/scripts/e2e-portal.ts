@@ -18,7 +18,7 @@
  *          SHOT_PORTAL_PORT（既定 3130）。並行するワークツリーとは変えること。
  */
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
-import { appendFileSync, createWriteStream, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, createWriteStream, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -58,6 +58,10 @@ function buildPortal(): void {
   // next build は distDir の型の置き場を tsconfig.json の include に書き足すので、控えておいて戻す。
   const tsconfigPath = join(NEXTJS_WEB, "tsconfig.json");
   const tsconfig = readFileSync(tsconfigPath);
+  // next-env.d.ts（git 管理外）も distDir の型を import するよう書き換えられる。戻さないと
+  // 社内アプリの typecheck がポータルの経路の型（"/" だけ）を読んで落ちる。
+  const nextEnvPath = join(NEXTJS_WEB, "next-env.d.ts");
+  const nextEnv = existsSync(nextEnvPath) ? readFileSync(nextEnvPath) : null;
   try {
     sh("pnpm", ["exec", "fumadocs-mdx"], { cwd: NEXTJS_WEB });
     sh("pnpm", ["exec", "next", "build"], {
@@ -67,6 +71,7 @@ function buildPortal(): void {
   } finally {
     sh("node", ["scripts/prune-surface.mjs", "--restore", STASH], { cwd: NEXTJS_WEB });
     writeFileSync(tsconfigPath, tsconfig);
+    if (nextEnv) writeFileSync(nextEnvPath, nextEnv);
   }
 }
 
