@@ -17,7 +17,12 @@ import { fetchDeliveryNoteForDocument } from "@/app/(dashboard)/shipping/deliver
 import { deliveryNoteTotals } from "@/components/shipping/delivery-notes/model";
 import { requirePermissionResponse } from "@/lib/authz";
 import { docNo } from "@/lib/doc-number";
-import { isIssued, notIssuedResponse, pdfStorageKey } from "@/lib/document-pdf";
+import {
+  isIssued,
+  linkStoredPdf,
+  notIssuedResponse,
+  pdfStorageKey,
+} from "@/lib/document-pdf";
 import { documentFormatters, escapeHtml } from "@/lib/format";
 import { normalizeLocale } from "@/lib/i18n";
 import { issuerForDeliveryNote, ownCompanyLogo } from "@/lib/own-companies";
@@ -77,6 +82,12 @@ export async function GET(request: Request): Promise<Response> {
   if (!force) {
     const cached = await getObject(storageKey);
     if (cached) {
+      await linkStoredPdf(
+        "deliveryNote",
+        note.deliveryNumber,
+        storageKey,
+        cached.byteLength,
+      );
       return new Response(cached, {
         status: 200,
         headers: pdfHeaders(note.deliveryNumber, download),
@@ -170,7 +181,13 @@ export async function GET(request: Request): Promise<Response> {
   // Persist to SeaweedFS for later view/download (best-effort; non-blocking on failure).
   if (!(await putObject(storageKey, pdf, "application/pdf"))) {
     console.warn(`[pdf/delivery-note] storage write failed for ${storageKey}`);
-  }
+  } else
+    await linkStoredPdf(
+      "deliveryNote",
+      note.deliveryNumber,
+      storageKey,
+      pdf.byteLength,
+    );
 
   return new Response(pdf, {
     status: 200,

@@ -12,7 +12,12 @@ import { fetchQuote } from "@/app/(dashboard)/sales/quotes/data";
 import { quoteTotals } from "@/components/sales/quotes/model";
 import { requirePermissionResponse } from "@/lib/authz";
 import { docNo } from "@/lib/doc-number";
-import { isIssued, notIssuedResponse, pdfStorageKey } from "@/lib/document-pdf";
+import {
+  isIssued,
+  linkStoredPdf,
+  notIssuedResponse,
+  pdfStorageKey,
+} from "@/lib/document-pdf";
 import { documentFormatters } from "@/lib/format";
 import { normalizeLocale } from "@/lib/i18n";
 import { issuerForQuote, ownCompanyLogo } from "@/lib/own-companies";
@@ -74,6 +79,12 @@ export async function GET(request: Request): Promise<Response> {
   if (!force) {
     const cached = await getObject(storageKey);
     if (cached) {
+      await linkStoredPdf(
+        "quote",
+        quote.quoteNumber,
+        storageKey,
+        cached.byteLength,
+      );
       return new Response(cached, {
         status: 200,
         headers: pdfHeaders(quote.quoteNumber, download),
@@ -168,7 +179,8 @@ export async function GET(request: Request): Promise<Response> {
   // Persist to SeaweedFS for later view/download (best-effort; non-blocking on failure).
   if (!(await putObject(storageKey, pdf, "application/pdf"))) {
     console.warn(`[pdf/quote] storage write failed for ${storageKey}`);
-  }
+  } else
+    await linkStoredPdf("quote", quote.quoteNumber, storageKey, pdf.byteLength);
 
   return new Response(pdf, {
     status: 200,

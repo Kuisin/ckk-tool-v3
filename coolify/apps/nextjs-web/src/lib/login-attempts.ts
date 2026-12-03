@@ -100,6 +100,10 @@ export async function recordLoginAttempt(
         ownership: device.ownership,
         ownershipSource: device.ownershipSource,
       },
+      // 社外向けポータルの DB ロールはこの表を「書くだけ」（読めるのは id だけ —
+      // shared-db/sql/grants.sql）。全列を返させると RETURNING で落ち、下の catch が
+      // 黙って飲むので、記録が 1 行も残らなくなる。
+      select: { id: true },
     });
   } catch {
     // 記録に失敗してもログインは通す（監視の副作用で業務を止めない）

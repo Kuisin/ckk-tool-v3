@@ -63,6 +63,10 @@ ENV NEXT_SKIP_TYPE_CHECK=$NEXT_SKIP_TYPE_CHECK
 # experimental.turbopackMemoryLimit）。未指定なら無効。
 ARG TURBOPACK_MEMORY_LIMIT=
 ENV TURBOPACK_MEMORY_LIMIT=$TURBOPACK_MEMORY_LIMIT
+# 社内アプリのイメージには社外向けポータル（/portal）を入れない。ポータルは
+# 同じソースから別のイメージ（coolify/apps/nextjs-portal/Dockerfile）として作り、
+# 別のホスト・別の DB ロールで動かす。分け方は scripts/prune-surface.mjs。
+RUN node scripts/prune-surface.mjs internal
 # Prisma Client は上（アプリソース COPY の前）で生成済み。
 RUN pnpm build
 

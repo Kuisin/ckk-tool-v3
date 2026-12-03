@@ -23,14 +23,16 @@ set -euo pipefail
 
 API="http://127.0.0.1:8000/api/v1"
 TOKEN_FILE=/data/coolify/source/.api-token
-DB_PW_FILE=/data/coolify/source/.ckk-db-passwords
+# 既存のロールのパスワード（.ckk-db-passwords）は root の持ち物なので触らない。
+# あとから足したロールの分は、このスクリプトの持ち物として別のファイルに置く。
+DB_PW_FILE=/data/coolify/source/.ckk-db-app-role-passwords
 TARGET="${1:-all}"
 
 TOKEN=$(cat "$TOKEN_FILE")
 api() { local m=$1 p=$2; shift 2; curl -sf -X "$m" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Accept: application/json" "$API$p" "$@"; }
 api GET /version >/dev/null && echo "API ok"
 
-[ -f "$DB_PW_FILE" ] || { echo "!! $DB_PW_FILE が無い — add-db-apps.sh を先に"; exit 1; }
+[ -f "$DB_PW_FILE" ] || { : > "$DB_PW_FILE"; chmod 600 "$DB_PW_FILE"; }
 
 # パスワードは環境 × ロールごとに 1 度だけ生成（再実行しても同じ値に収束する）。
 for env_key in DEV MAIN; do

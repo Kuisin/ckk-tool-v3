@@ -155,6 +155,7 @@ promotion 後 — dev へのマージで ingress や監視が再起動しない�
 |---|---|---|---|
 | `nextjs-web-dev` / `-main` | dev / main | リポジトリ root（pnpm workspace） | app-dev / app.ckk-tool.co.jp |
 | `nextjs-kiosk-dev` / `-main` | dev / main | リポジトリ root | ckk-kiosk-dev / ckk-kiosk.kai-lab.net（**キオスクのみ kai-lab 継続** — 将来 LAN 専用にするため） |
+| `nextjs-portal-dev` / `-main` | dev / main | リポジトリ root | app-ex-dev / app-ex.ckk-tool.co.jp（**取引先ポータル — 社外に出る唯一の業務アプリ**。ソースは nextjs-web、ポータル以外のルートを外してビルド。DB ロール `portal`） |
 | `admintools-dev` / `-main` | dev / main | `apps/admintools/` | 内部のみ |
 | `po-extract-dev` / `-main` | dev / main | `apps/po-extract/` | 内部のみ（alias 有り） |
 | `ckk-db-dev` / `ckk-db-main` | dev / main | `ckk-db/` | 内部のみ（alias 有り）**業務 DB 本体** |
@@ -303,6 +304,7 @@ Coolify が git から直接建てるので、サーバー側に対応ディレ�
 |---|---|
 | `apps/nextjs-web/` | `nextjs-web-dev` / `-main`（リポジトリ root が build context） |
 | `apps/nextjs-kiosk/` | `nextjs-kiosk-dev` / `-main`（同上） |
+| `apps/nextjs-portal/` | `nextjs-portal-dev` / `-main`（Dockerfile と手順書だけ。ソースは `apps/nextjs-web/`） |
 | `apps/admintools/` | `admintools-dev` / `-main` |
 | `apps/po-extract/` | `po-extract-dev` / `-main`（旧 `ai-stack/extractor/`） |
 | `apps/intake-gateway/` | `intake-gateway` — 注文請書のメール取込（**common / main に 1 つだけ**）。IMAP で受信箱を巡回し、添付を**本番の**取込フォルダへ直接書く。DB にも nextjs-web にも繋がない（隔離） |

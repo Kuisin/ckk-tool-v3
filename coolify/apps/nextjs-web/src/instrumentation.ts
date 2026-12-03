@@ -21,6 +21,10 @@ function intervalMs(name: string, fallback: number): number {
 
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  // 社外向けポータルのイメージでは何も動かさない（締日・通知・Webhook・取込は
+  // 社内アプリの仕事で、ポータルの DB ロールにはその権限も無い）。ポータルの
+  // ビルドはこのファイルごと外す（scripts/prune-surface.mjs）— これは二重の止め。
+  if (process.env.APP_SURFACE === "portal") return;
 
   // 締日処理の日次オートラン（CLOSING_AUTORUN=1 のとき JST 06 時台に 1 回）
   const { maybeRunDailyClosing } = await import("./lib/closing");

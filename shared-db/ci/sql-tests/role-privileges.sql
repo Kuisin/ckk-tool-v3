@@ -69,6 +69,33 @@ DECLARE
     'kiosk_device_logs', 'approval_records',
     'inventory_movements', 'inventory_transactions', 'accounting_document_lines'
   ];
+  -- 社外向けポータルの許可リスト（表の権限）。grants.sql の portal の節と同じ。
+  v_portal_tables text[] := ARRAY[
+    'app.portal_accounts:SELECT', 'app.portal_grants:SELECT',
+    'app.portal_sessions:SELECT', 'app.portal_sessions:INSERT', 'app.portal_sessions:UPDATE',
+    'app.portal_login_challenges:SELECT', 'app.portal_login_challenges:INSERT',
+    'app.portal_login_challenges:UPDATE', 'app.portal_login_challenges:DELETE',
+    'app.portal_rate_limits:SELECT', 'app.portal_rate_limits:INSERT',
+    'app.portal_rate_limits:UPDATE', 'app.portal_rate_limits:DELETE',
+    'app.portal_backup_codes:SELECT', 'app.portal_document_links:SELECT',
+    'app.portal_access_logs:INSERT', 'app.login_attempts:INSERT',
+    'app.business_partners:SELECT', 'app.quotes:SELECT', 'app.quote_items:SELECT',
+    'app.order_acceptances:SELECT', 'app.order_lines:SELECT',
+    'app.delivery_orders:SELECT', 'app.delivery_order_items:SELECT',
+    'app.delivery_notes:SELECT', 'app.delivery_note_items:SELECT',
+    'app.invoices:SELECT', 'app.invoice_items:SELECT',
+    'app.items:SELECT', 'app.forms:SELECT', 'app.form_responses:SELECT', 'app.files:SELECT',
+    'public._prisma_migrations:SELECT'
+  ];
+  -- 同じく列単位の権限。
+  v_portal_columns text[] := ARRAY[
+    'portal_accounts.last_login_at:UPDATE', 'portal_accounts.updated_at:UPDATE',
+    'portal_backup_codes.used_at:UPDATE', 'portal_backup_codes.used_ip:UPDATE',
+    'portal_document_links.use_count:UPDATE', 'portal_document_links.last_used_at:UPDATE',
+    'portal_access_logs.id:SELECT', 'login_attempts.id:SELECT',
+    'bp_customer_attrs.bp_id:SELECT', 'bp_customer_attrs.tax_type:SELECT',
+    'bp_customer_attrs.tax_category_id:SELECT', 'bp_customer_attrs.billing_bp_id:SELECT'
+  ];
   t text;
 BEGIN
   -- ── どのロールも DDL 寄りの権限を持たない ──────────────────────────────
@@ -163,20 +190,58 @@ BEGIN
     RAISE EXCEPTION 'kiosk が users の列を読めない（grants.sql の列の一覧に足す）: %', v_extra;
   END IF;
 
-  -- ── portal: まだ何も持たない（権限は社外向けアプリと一緒に入れる）──────
-  SELECT string_agg(DISTINCT g.table_name, ', ')
+  -- ── portal: 許可リストのとおりで、それ以外に無い ────────────────────────
+  SELECT string_agg(x.entry, ', ' ORDER BY x.entry)
     INTO v_extra
-    FROM information_schema.role_table_grants g
-   WHERE g.grantee = 'portal' AND g.table_schema NOT IN ('pg_catalog', 'information_schema');
+    FROM (
+      SELECT g.table_schema || '.' || g.table_name || ':' || g.privilege_type AS entry
+        FROM information_schema.role_table_grants g
+       WHERE g.grantee = 'portal'
+         AND g.table_schema NOT IN ('pg_catalog', 'information_schema')
+    ) x
+   WHERE x.entry <> ALL (v_portal_tables);
   IF v_extra IS NOT NULL THEN
-    RAISE EXCEPTION 'portal が表の権限を持っている: %', v_extra;
+    RAISE EXCEPTION 'portal が一覧に無い表の権限を持っている: %', v_extra;
   END IF;
-  FOR r IN
-    SELECT c.oid, c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-     WHERE n.nspname = 'app' AND c.relkind = 'r'
-  LOOP
-    IF has_any_column_privilege('portal', r.oid, 'SELECT, INSERT, UPDATE') THEN
-      RAISE EXCEPTION 'portal が % の列の権限を持っている', r.relname;
+
+  SELECT string_agg(w, ', ')
+    INTO v_extra
+    FROM unnest(v_portal_tables) AS w
+   WHERE NOT has_table_privilege('portal', split_part(w, ':', 1), split_part(w, ':', 2));
+  IF v_extra IS NOT NULL THEN
+    RAISE EXCEPTION 'portal に一覧の権限が無い: %', v_extra;
+  END IF;
+
+  -- 列単位（表の権限でまかなわれている列は数えない）
+  SELECT string_agg(x.entry, ', ' ORDER BY x.entry)
+    INTO v_extra
+    FROM (
+      SELECT c.table_name || '.' || c.column_name || ':' || c.privilege_type AS entry
+        FROM information_schema.column_privileges c
+        JOIN pg_namespace n ON n.nspname = c.table_schema
+        JOIN pg_class cls ON cls.relnamespace = n.oid AND cls.relname = c.table_name
+       WHERE c.table_schema = 'app' AND c.grantee = 'portal'
+         AND NOT has_table_privilege('portal', cls.oid, c.privilege_type)
+    ) x
+   WHERE x.entry <> ALL (v_portal_columns);
+  IF v_extra IS NOT NULL THEN
+    RAISE EXCEPTION 'portal が一覧に無い列の権限を持っている: %', v_extra;
+  END IF;
+
+  SELECT string_agg(w, ', ')
+    INTO v_extra
+    FROM unnest(v_portal_columns) AS w
+   WHERE NOT has_column_privilege('portal', 'app.' || split_part(split_part(w, ':', 1), '.', 1),
+                                  split_part(split_part(w, ':', 1), '.', 2), split_part(w, ':', 2));
+  IF v_extra IS NOT NULL THEN
+    RAISE EXCEPTION 'portal に一覧の列の権限が無い: %', v_extra;
+  END IF;
+
+  -- 念のための名指し: 社員・設定・監査には届かない。
+  FOREACH t IN ARRAY ARRAY['users', 'system_settings', 'audit_logs', 'user_role_relation',
+                           'api_client_tokens', 'kiosk_cards', 'estimates', 'item_inventory'] LOOP
+    IF has_any_column_privilege('portal', 'app.' || t, 'SELECT, INSERT, UPDATE') THEN
+      RAISE EXCEPTION 'portal が % に届く', t;
     END IF;
   END LOOP;
 END

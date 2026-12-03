@@ -23,6 +23,10 @@
  * `portal(?:$|/)` とアンカーすること** — 素だと将来の `/portalXxx` まで
  * 未認証になる（`api/intake` を広く書いて `/api/intake/upload` の認証まで
  * 外した前例と同じ罠）。
+ * **`/portal` があるのは手元とポータルのイメージだけ。** 社内アプリのイメージは
+ * ビルドの前に `app/(portal)` を外す（scripts/prune-surface.mjs internal）ので、
+ * そこでは除外されていても 404 になる。ポータルのイメージはこのファイルごと
+ * `proxy.portal.ts` に差し替わる。
  * なお matcher は `config` の静的な定数なので**環境で分岐できない**。
  * 除外は dev / main を問わず入り、main では機能フラグ
  * （src/config/dev-features.json）を見るページ・ルートハンドラ側が 404 を返して

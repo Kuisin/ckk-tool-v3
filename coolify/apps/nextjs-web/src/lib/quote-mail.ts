@@ -29,7 +29,7 @@ import { isDevFeatureEnabled } from "./dev-features";
 import { type DocKey, formatQuoteNumber } from "./doc-number";
 import { createFormatters, localized } from "./format";
 import { normalizeLocale } from "./i18n";
-import { appBaseUrl, isMailerConfigured, sendMail } from "./mailer";
+import { isMailerConfigured, portalBaseUrl, sendMail } from "./mailer";
 import { label } from "./messages";
 import { PORTAL_LINK_MAX_TTL_MS } from "./portal-auth-core";
 import { mintPortalLink, revokePortalLink } from "./portal-links";
@@ -159,7 +159,7 @@ export async function sendQuoteMail(
       expiresAt,
       createdBy: actorId,
     },
-    appBaseUrl(),
+    portalBaseUrl(),
   );
   if (!minted.ok) return { ok: false, reason: "linkFailed" };
 
