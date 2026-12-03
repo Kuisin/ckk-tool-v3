@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Register the manual-screenshots (マニュアルの画面イメージの撮影) apps in Coolify (idempotent).
-# Run ON docker-mac-pro:  bash ~/stacks/coolify/add-manual-screenshot-apps.sh
+# Run ON docker-mac-pro:  bash ~/stacks/coolify/add-manual-screenshot-apps.sh [dev|main|all]
 #
 # Creates:
 #   manual-screenshots-dev   branch dev   環境 development  → ~/manual-screenshots/dev
@@ -146,10 +146,23 @@ wire_reader() { # web_app_name host_dir
   fi
 }
 
-create_recorder manual-screenshots-dev  dev  development "$HOST_ROOT/dev"  http://gotenberg-dev:3000
-create_recorder manual-screenshots-main main production  "$HOST_ROOT/main" http://gotenberg-main:3000
-wire_reader nextjs-web-dev  "$HOST_ROOT/dev"
-wire_reader nextjs-web-main "$HOST_ROOT/main"
+# 環境ごとに流せる（本番は dev → main の昇格のあとで）。既定は両方。
+TARGET="${1:-all}"
+case "$TARGET" in
+  dev | main | all) ;;
+  *)
+    echo "usage: $0 [dev|main|all]"
+    exit 2
+    ;;
+esac
+if [ "$TARGET" != main ]; then
+  create_recorder manual-screenshots-dev dev development "$HOST_ROOT/dev" http://gotenberg-dev:3000
+  wire_reader nextjs-web-dev "$HOST_ROOT/dev"
+fi
+if [ "$TARGET" != dev ]; then
+  create_recorder manual-screenshots-main main production "$HOST_ROOT/main" http://gotenberg-main:3000
+  wire_reader nextjs-web-main "$HOST_ROOT/main"
+fi
 
 # ── 非公開リポジトリのデプロイキーへ付け替える ─────────────────────────
 # **必須。** /applications/public で作ると匿名 HTTPS clone を試みてビルドが落ちる。
