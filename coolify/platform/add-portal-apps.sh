@@ -67,7 +67,9 @@ web_env() { # web_app_name key
 
 set_env() { # uuid app_name key value — 既にあれば値を更新する
   local uuid=$1 app=$2 key=$3 value=$4 body
-  body=$(jq -n --arg k "$key" --arg v "$value" '{key: $k, value: $v}')
+  # 実行時だけ（is_buildtime=false）— ビルド時にすると Coolify が値を Dockerfile の
+  # ARG に書いてデプロイログとイメージの履歴に残す（secure-envs.sh）。
+  body=$(jq -n --arg k "$key" --arg v "$value" '{key: $k, value: $v, is_buildtime: false}')
   if api GET "/applications/$uuid/envs" | jq -e ".[] | select(.key == \"$key\")" >/dev/null; then
     api PATCH "/applications/$uuid/envs" -d "$body" >/dev/null && echo "  $app: $key updated"
   else

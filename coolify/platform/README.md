@@ -181,3 +181,24 @@ changes), rsync, `docker compose up -d`.
 
 ローカルで本番ビルドを動かすときも同じ — `pnpm build` と `next start` に同じ値を
 渡す（`tools/docs-screenshots` の巡回・通し確認はこれを揃えている）。
+
+## 秘密の env は「実行時だけ」（`secure-envs.sh`）
+
+Coolify の env は既定で「ビルド時にも使える」で作られ、その値は Dockerfile の先頭に
+`ARG KEY=<値>` として書き足される。つまり**秘密がデプロイログ（Coolify の画面と DB）と
+イメージの履歴（`docker history`）に残る**。2026-12-04 に調べたら、DB のパスワード・
+メールの送信トークン・設定の暗号鍵・pepper などが dev / main / 共有アプリのデプロイログに
+出ていた。どのアプリもビルドで秘密を使っていないので、実行時だけで足りる。
+
+```bash
+bash ~/stacks/coolify/secure-envs.sh --check --env all   # 数えるだけ（0 件なら exit 0）
+bash ~/stacks/coolify/secure-envs.sh --env dev           # dev のアプリを直す（main / common も同じ）
+```
+
+- **env を足したら流す。** `add-*.sh` のうち新しいもの（portal / db-app-roles / security-envs）は
+  最初から `is_buildtime: false` で作るが、古いスクリプトと画面から足した env は既定のまま。
+- 反映は**次のビルドから**。同じコミットの再デプロイはイメージを使い回すので、古いイメージの
+  履歴には残る（ロールバック用に残してあるイメージも同じ）。
+- 過去のデプロイログに出た値は消えない。出た値を無効にするには鍵そのものを入れ替える
+  （入れ替えの影響はリポジトリルートの CLAUDE.md「Secrets」— 例えば
+  `CRED_ENCRYPTION_KEY` は保存済みの資格情報が読めなくなる）。
