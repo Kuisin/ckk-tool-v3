@@ -18,7 +18,8 @@
  *          SHOT_PORTAL_PORT（既定 3130）。並行するワークツリーとは変えること。
  */
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
-import { createWriteStream, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, createWriteStream, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,6 +58,10 @@ function buildPortal(): void {
   // next build は distDir の型の置き場を tsconfig.json の include に書き足すので、控えておいて戻す。
   const tsconfigPath = join(NEXTJS_WEB, "tsconfig.json");
   const tsconfig = readFileSync(tsconfigPath);
+  // next-env.d.ts（git 管理外）も distDir の型を import するよう書き換えられる。戻さないと
+  // 社内アプリの typecheck がポータルの経路の型（"/" だけ）を読んで落ちる。
+  const nextEnvPath = join(NEXTJS_WEB, "next-env.d.ts");
+  const nextEnv = existsSync(nextEnvPath) ? readFileSync(nextEnvPath) : null;
   try {
     sh("pnpm", ["exec", "fumadocs-mdx"], { cwd: NEXTJS_WEB });
     sh("pnpm", ["exec", "next", "build"], {
@@ -66,6 +71,7 @@ function buildPortal(): void {
   } finally {
     sh("node", ["scripts/prune-surface.mjs", "--restore", STASH], { cwd: NEXTJS_WEB });
     writeFileSync(tsconfigPath, tsconfig);
+    if (nextEnv) writeFileSync(nextEnvPath, nextEnv);
   }
 }
 
@@ -82,9 +88,40 @@ async function waitForPortal(): Promise<void> {
   throw new Error(`portal did not come up at ${PORTAL_URL}`);
 }
 
+/**
+ * メールの受け口（mail-api の代わり）。ポータルが送った確認コードのメールを
+ * 1 行 1 通の JSON で書き留める — 検査はそこからコードを読んで本人確認を通す。
+ * これが無いと「コードは発行されたが 1 通も送られていない」が見えない（実際に
+ * 書類リンクの確認コードが一度も送られていなかった）。
+ */
+function startMailCapture(file: string): Promise<{ url: string; close: () => void }> {
+  return new Promise((done) => {
+    const server = createServer((req, res) => {
+      let body = "";
+      req.on("data", (c) => {
+        body += c;
+      });
+      req.on("end", () => {
+        if (req.method === "POST" && req.url === "/send") appendFileSync(file, `${body}\n`);
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end('{"ok":true}');
+      });
+    });
+    server.listen(0, "127.0.0.1", () => {
+      const addr = server.address();
+      const port = typeof addr === "object" && addr ? addr.port : 0;
+      done({ url: `http://127.0.0.1:${port}`, close: () => server.close() });
+    });
+  });
+}
+
 async function main(): Promise<void> {
   const reuse = flag("--reuse");
-  const logFile = join(mkdtempSync(join(tmpdir(), "ckk-portal-")), "portal.log");
+  const tmp = mkdtempSync(join(tmpdir(), "ckk-portal-"));
+  const logFile = join(tmp, "portal.log");
+  const mailFile = join(tmp, "mail.jsonl");
+  writeFileSync(mailFile, "");
+  const mail = await startMailCapture(mailFile);
   try {
     if (!reuse) {
       log(`seed: ${DB_CONTAINER} on :${DB_PORT}`);
@@ -110,6 +147,10 @@ async function main(): Promise<void> {
         DATABASE_URL: roleDatabaseUrl(DATABASE_URL, "portal"),
         // 社内アプリの秘密は渡さない（本番のポータルと同じ）。
         AUTH_SECRET: "",
+        // メールは手元の受け口へ（startMailCapture）。dev の安全弁（許可リスト）も通す。
+        MAIL_API_URL: mail.url,
+        MAIL_API_TOKEN: "e2e-portal",
+        PORTAL_MAIL_ALLOWLIST: "@example.test",
       },
       stdio: ["ignore", "pipe", "pipe"],
     });
@@ -118,11 +159,25 @@ async function main(): Promise<void> {
     appProc.stderr?.pipe(out);
     await waitForPortal();
 
-    sh("pnpm", ["exec", "tsx", "e2e-portal.ts"], {
-      env: { PORTAL_URL, SHOT_DB_CONTAINER: DB_CONTAINER, PORTAL_LOG: logFile },
+    // **非同期で**走らせる — 同期（execFileSync）だとこのプロセスの処理が止まり、上の
+    // メールの受け口が応答できない（ポータルの送信が 10 秒で切れ、送れなかったことになる）。
+    await new Promise<void>((done, fail) => {
+      const child = spawn("pnpm", ["exec", "tsx", "e2e-portal.ts"], {
+        cwd: HERE,
+        stdio: "inherit",
+        env: {
+          ...process.env,
+          PORTAL_URL,
+          SHOT_DB_CONTAINER: DB_CONTAINER,
+          PORTAL_LOG: logFile,
+          PORTAL_MAIL_FILE: mailFile,
+        },
+      });
+      child.on("exit", (code) => (code === 0 ? done() : fail(new Error(`e2e-portal.ts exited ${code}`))));
     });
     log("portal ok");
   } finally {
+    mail.close();
     if (appProc && !appProc.killed) appProc.kill("SIGTERM");
     if (!reuse) {
       try {
