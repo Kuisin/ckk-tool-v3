@@ -20,7 +20,11 @@
 # ■ 何を「秘密」とみなすか
 #   キー名が SECRET / TOKEN / PASSWORD / _PASS / PEPPER / _KEY / KEY / CREDENTIAL /
 #   PRIVATE / DATABASE_URL / _DB_URL を含むもの。NEXT_PUBLIC_* は除く（ビルド時に
-#   埋め込む前提の公開値）。値は送り直すだけで、表示もしない。
+#   埋め込む前提の公開値）。値は保存されている形（.value）のまま送り直し、表示もしない。
+#
+# ■ 流したあとは、そのアプリを 1 回デプロイして起動を確かめる
+#   env の書き換えは次のデプロイで初めて .env になる。壊れていると Coolify は古い
+#   コンテナを外してから新しいものの起動に失敗し、アプリが止まる。
 #
 # ■ 反映
 #   次のデプロイから。**同じコミットの再デプロイではイメージが使い回され**、古い
@@ -88,7 +92,12 @@ for app in "${APPS[@]}"; do
   n=0
   while IFS= read -r row; do
     [ -n "$row" ] || continue
-    body=$(jq -c '{key: .key, value: (.real_value // .value), is_preview: .is_preview,
+    # **値は .value（保存されている形）をそのまま送る。.real_value は使わない。**
+    # real_value は Coolify が解決した後の形で、literal の変数は引用符で包まれ、
+    # 共有変数の参照（{{environment.X}}）は中身に置き換わっている。それを送り返すと
+    # 引用符が二重になって生成される .env が壊れ、コンテナが起動しない（2026-12-04 に
+    # nextjs-web-dev が約 1.5 時間止まった — 古いコンテナを外したあとで起動に失敗した）。
+    body=$(jq -c '{key: .key, value: .value, is_preview: .is_preview,
                    is_buildtime: false, is_literal: .is_literal, is_multiline: .is_multiline}' <<<"$row")
     if api -X PATCH "$API/applications/$uuid/envs" -d "$body" >/dev/null; then
       n=$((n + 1))
