@@ -39,8 +39,10 @@ concurrency:
 # ── どこで走るか ──────────────────────────────────────────────────────────
 # 重いジョブ（web / kiosk の lint & build、migration の適用 2 本、Playwright の
 # 全画面確認と通し操作）は GitHub のホストランナーで走らせない。サーバー
-# （docker-mac-pro）のセルフホストランナー 3 台が拾う — `runs-on: [self-hosted,
-# ckk-ci]`、中身は coolify/common/gh-runner/。軽いジョブ（変更範囲の判定・
+# （docker-mac-pro）のセルフホストランナーが拾う。**ランナーは環境ごとに 1 組** —
+# dev へ入る PR は `ckk-ci-dev`（Coolify の gh-runner-dev）、main へ入る PR
+# （昇格）は `ckk-ci-main`（gh-runner-main）。下の runs-on の式が PR の向き先
+# （base_ref）で選ぶ。中身は coolify/apps/gh-runner/。軽いジョブ（変更範囲の判定・
 # 適用済み migration の保護・監査・Python・authz-core）だけが ubuntu-latest。
 #
 # ★ ランナーが止まっていると、重いジョブは**失敗ではなく待ち（queued）のまま**に
@@ -116,7 +118,7 @@ jobs:
     name: shared-db — まっさらな DB へ migrate deploy
     needs: changes
     if: needs.changes.outputs.shared_db == 'true'
-    runs-on: [self-hosted, ckk-ci]
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 15
     services:
       postgres:
@@ -191,7 +193,7 @@ jobs:
     name: shared-db — base のデータ入り DB へ head の migration を当てる
     needs: changes
     if: needs.changes.outputs.shared_db == 'true'
-    runs-on: [self-hosted, ckk-ci]
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -345,7 +347,7 @@ jobs:
     name: nextjs-web — lint & build (base ${{ github.base_ref }})
     needs: changes
     if: needs.changes.outputs.web == 'true'
-    runs-on: [self-hosted, ckk-ci]
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 15
     defaults:
       run:
@@ -469,7 +471,7 @@ jobs:
     name: nextjs-web — 全画面の読み込み確認 (Playwright)
     needs: changes
     if: needs.changes.outputs.pages == 'true'
-    runs-on: [self-hosted, ckk-ci]
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -520,7 +522,7 @@ jobs:
     name: nextjs-web — 業務の通し操作 (Playwright)
     needs: changes
     if: needs.changes.outputs.walkthroughs == 'true'
-    runs-on: [self-hosted, ckk-ci]
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -561,7 +563,7 @@ jobs:
     name: nextjs-kiosk — lint & build (base ${{ github.base_ref }})
     needs: changes
     if: needs.changes.outputs.kiosk == 'true'
-    runs-on: [self-hosted, ckk-ci]
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 15
     defaults:
       run:

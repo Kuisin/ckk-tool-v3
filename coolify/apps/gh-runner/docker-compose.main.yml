@@ -1,0 +1,61 @@
+# CKK gh-runner（main）— GitHub Actions のセルフホストランナー 3 台。
+#
+# **main へ入る PR のジョブを走らせる**（`runs-on: [self-hosted, ckk-ci-main]`）。
+# アプリ・キオスクと同じく環境ごとに 1 組: `gh-runner-dev`（dev ブランチ）と
+# `gh-runner-main`（main ブランチ）。このファイルは main 用で、もう片方は
+# docker-compose.dev.yml — **違うのは名前・ラベル・データの置き場だけ**なので、
+# 片方を直したらもう片方も同じに直すこと。
+#
+# - GitHub から繋ぎに来る口は無い（ランナーが外向きに繋ぐだけ）
+# - ホストの /var/run/docker.sock は渡さない。各ランナーが中に自分の Docker を持つ
+# - ボリュームは bind mount（Coolify は名前付きボリュームを改名する）:
+#     state  … 登録情報。消すと再登録が要る
+#     docker … 中の Docker のイメージ置き場
+#     work   … ジョブの作業ディレクトリと道具のキャッシュ
+#
+# 登録・更新・障害時の手順は README.md。
+
+x-runner: &runner
+  build: .
+  image: ckk-gh-runner-main
+  restart: unless-stopped
+  privileged: true # 中で dockerd を動かすため（docker.sock を渡すよりホストから遠い）
+  shm_size: 2gb # Chromium
+  stop_grace_period: 30s
+
+x-runner-env: &runner-env
+  RUNNER_REPO_URL: ${RUNNER_REPO_URL:-https://github.com/Kuisin/ckk-tool-v3}
+  RUNNER_LABELS: ckk-ci-main
+  # 初回の登録にだけ使う使い捨てトークン。登録後は空でよい（README「登録」）。
+  RUNNER_TOKEN: ${RUNNER_TOKEN:-}
+
+services:
+  gh-runner-main-1:
+    <<: *runner
+    environment:
+      <<: *runner-env
+      RUNNER_NAME: ckk-ci-main-1
+    volumes:
+      - /data/gh-runner/main/1/state:/state
+      - /data/gh-runner/main/1/docker:/var/lib/docker
+      - /data/gh-runner/main/1/work:/actions-runner/_work
+
+  gh-runner-main-2:
+    <<: *runner
+    environment:
+      <<: *runner-env
+      RUNNER_NAME: ckk-ci-main-2
+    volumes:
+      - /data/gh-runner/main/2/state:/state
+      - /data/gh-runner/main/2/docker:/var/lib/docker
+      - /data/gh-runner/main/2/work:/actions-runner/_work
+
+  gh-runner-main-3:
+    <<: *runner
+    environment:
+      <<: *runner-env
+      RUNNER_NAME: ckk-ci-main-3
+    volumes:
+      - /data/gh-runner/main/3/state:/state
+      - /data/gh-runner/main/3/docker:/var/lib/docker
+      - /data/gh-runner/main/3/work:/actions-runner/_work

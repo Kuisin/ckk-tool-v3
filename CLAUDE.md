@@ -106,10 +106,12 @@ and changes to the CI itself always run everything. When in doubt the rules run 
 job. That is why the local run matters: a skipped CI job is not a passed one.
 
 **The heavy CI jobs run on our own server, not on GitHub** — `web`, `kiosk`,
-`migrate-deploy`, `migrate-with-data`, `pages` (page-load crawl) and `walkthroughs` use
-`runs-on: [self-hosted, ckk-ci]`, picked up by three self-hosted runners on
-`docker-mac-pro` (Coolify app `gh-runner`, `common` / `main`, source
-`coolify/common/gh-runner/` — see its README). Only the light jobs (changed-area
+`migrate-deploy`, `migrate-with-data`, `pages` (page-load crawl) and `walkthroughs` run on
+self-hosted runners on `docker-mac-pro`. **There is one set of runners per environment,
+like the app and the kiosk**: a PR into `dev` runs on `ckk-ci-dev` (Coolify app
+`gh-runner-dev`, branch `dev`), a PR into `main` (promotion) runs on `ckk-ci-main`
+(`gh-runner-main`, branch `main`); the `runs-on` expression picks by `github.base_ref`.
+Source: `coolify/apps/gh-runner/` (see its README). Only the light jobs (changed-area
 detection, the applied-migration guard, the dependency audit, Python, authz-core) stay on
 `ubuntu-latest`. They are still PR checks and still block a merge. **Runners connect out
 to GitHub; nothing connects in** — there is no domain, port or tunnel entry for CI.
@@ -327,6 +329,8 @@ Enforcement is `lib/privileged-access.ts`, layered **after** `decide()` (authz-c
 | `po-extract-main` | `main` | — (internal) | — (alias `po-extract-main:8000`) |
 | `manual-videos-dev` | `dev` | — (internal) | — (writes `~/manual-videos/dev`) |
 | `manual-videos-main` | `main` | — (internal) | — (writes `~/manual-videos/main`) |
+| `gh-runner-dev` | `dev` | — (outbound only) | — (CI runners for PRs into `dev`) |
+| `gh-runner-main` | `main` | — (outbound only) | — (CI runners for PRs into `main`) |
 
 - Deploy: `coolify/platform/deploy.sh dev` (or `main`, `kiosk-dev`, `kiosk-main`) after pushing; GitHub push auto-deploy activates once Coolify is exposed via the tunnel (see README).
 - **Rollback (main)**: Coolify UI → nextjs-web-main → Deployments → redeploy a previous build, or `deploy.sh main <git-sha>`. Deployment images are kept, so rollback is fast.
