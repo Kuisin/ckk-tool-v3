@@ -77,5 +77,7 @@ export function resolveShot(
  */
 export function placeholderSvg(label: string): string {
   const safe = label.replace(/[^A-Za-z0-9_.-]/g, "");
+  // 画像の中の文字（日英併記の固定文言）。画面の文言ではないので訳の対象外。
+  // i18n-ignore-next-line
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="screenshot not available"><rect width="960" height="540" fill="#f1f3f5"/><rect x="1" y="1" width="958" height="538" fill="none" stroke="#ced4da" stroke-width="2" stroke-dasharray="8 6"/><text x="480" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#868e96">画面イメージは準備中です / Screenshot not available</text><text x="480" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" fill="#adb5bd">${safe}</text></svg>`;
 }
