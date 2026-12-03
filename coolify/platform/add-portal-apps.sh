@@ -36,7 +36,7 @@ WATCH_PATHS="coolify/apps/nextjs-web/**\ncoolify/apps/nextjs-portal/**\npackages
 API="http://127.0.0.1:8000/api/v1"
 TOKEN_FILE=/data/coolify/source/.api-token
 WEBHOOK_FILE=/data/coolify/source/.webhook-secrets
-DB_PW_FILE=/data/coolify/source/.ckk-db-passwords
+DB_PW_FILE=/data/coolify/source/.ckk-db-app-role-passwords
 PEPPER_FILE=/data/coolify/source/.login-attempt-pepper
 TARGET="${1:-all}"
 
@@ -48,6 +48,7 @@ SERVER_UUID=$(api GET /servers | jq -r '.[0].uuid')
 PROJECT_UUID=$(api GET /projects | jq -r '.[] | select(.name == "ckk") | .uuid' | head -1)
 [ -n "$PROJECT_UUID" ] || { echo "!! project ckk not found — run setup.sh first"; exit 1; }
 
+[ -f "$DB_PW_FILE" ] || { echo "!! $DB_PW_FILE が無い — add-db-app-roles.sh を先に"; exit 1; }
 # shellcheck disable=SC1090
 . "$DB_PW_FILE"
 pw() { eval "printf '%s' \"\${${1}_${2}_PASSWORD:-}\""; }

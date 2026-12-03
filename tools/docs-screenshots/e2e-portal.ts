@@ -65,7 +65,8 @@ function prepare(): void {
     INSERT INTO app.portal_document_links (id, token_hash, resource_type, resource_id, policy, label, use_count, expires_at, created_by, created_at)
     SELECT '${LINK_ID}', '${sha256(LINK_TOKEN)}', 'quotes', q.doc_ref, 'LINK_ONLY', 'e2e', 0, now() + interval '1 hour',
            (SELECT id FROM app.users WHERE username = 'demo1'), now()
-      FROM app.quotes q WHERE q.status = 'ISSUED' ORDER BY q.created_at LIMIT 1;
+      FROM app.quotes q WHERE q.status = 'ISSUED'
+     ORDER BY EXISTS (SELECT 1 FROM app.quote_items i WHERE i.quote_id = q.id) DESC, q.created_at LIMIT 1;
   `);
 }
 
@@ -162,7 +163,15 @@ async function main(): Promise<void> {
   const l = await linkCtx.newPage();
   l.on("pageerror", (e) => pageErrors.push(String(e)));
   await open(l, `/portal/d/${LINK_TOKEN}`, "書類リンク");
+  // 開くと書類の詳細へ進む（明細つきの見積書 — quote_items を読む経路）。
+  await l.waitForURL(/\/portal\/documents\/quotes\//, { timeout: 20_000 }).catch(() => undefined);
   await l.waitForLoadState("networkidle");
+  const linkBody = await l.locator("body").innerText();
+  check(
+    "書類リンクから見積書の詳細が開く",
+    l.url().includes("/portal/documents/quotes/") && !/Application error|Internal Server Error/.test(linkBody),
+    l.url(),
+  );
   const used = Number(sql(`SELECT use_count FROM app.portal_document_links WHERE id = '${LINK_ID}'`));
   console.log(`      書類リンクの利用回数: ${used}`);
   await linkCtx.close();

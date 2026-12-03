@@ -79,7 +79,7 @@ DECLARE
     'app.portal_rate_limits:UPDATE', 'app.portal_rate_limits:DELETE',
     'app.portal_backup_codes:SELECT', 'app.portal_document_links:SELECT',
     'app.portal_access_logs:INSERT', 'app.login_attempts:INSERT',
-    'app.business_partners:SELECT', 'app.quotes:SELECT',
+    'app.business_partners:SELECT', 'app.quotes:SELECT', 'app.quote_items:SELECT',
     'app.order_acceptances:SELECT', 'app.order_lines:SELECT',
     'app.delivery_orders:SELECT', 'app.delivery_order_items:SELECT',
     'app.delivery_notes:SELECT', 'app.delivery_note_items:SELECT',

@@ -297,7 +297,7 @@ GRANT USAGE ON SEQUENCE app.login_attempts_id_seq TO portal;
 -- 取引先に見せる書類（読むだけ）
 GRANT SELECT ON
   app.business_partners,
-  app.quotes,
+  app.quotes, app.quote_items,
   app.order_acceptances, app.order_lines,
   app.delivery_orders, app.delivery_order_items,
   app.delivery_notes, app.delivery_note_items,
