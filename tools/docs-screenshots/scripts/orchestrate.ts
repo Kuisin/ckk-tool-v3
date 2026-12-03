@@ -424,6 +424,11 @@ async function startKiosk(): Promise<void> {
       DATABASE_URL: roleDatabaseUrl(DATABASE_URL, "kiosk"),
       NODE_ENV: "production",
       PORT: String(KIOSK_PORT),
+      // キオスクのサーバーは HOSTNAME で待ち受ける。コンテナの中では Docker が
+      // HOSTNAME にコンテナ ID を入れるので、そのままだとコンテナの IP でだけ
+      // 待ち受け、下の localhost への確認が届かない（撮影アプリで実際に落ちた —
+      // 手元の Mac では HOSTNAME が無いので起きない）。
+      HOSTNAME: "0.0.0.0",
       KIOSK_WS_SECRET: "docs-screenshots-fixed-ws-secret",
     },
     stdio: "inherit",
