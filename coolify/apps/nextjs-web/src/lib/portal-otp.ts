@@ -31,6 +31,7 @@ import { correlationRef } from "./login-attempts";
 import { hashPassword, verifyPassword } from "./password";
 import {
   challengeCodeDeliverable,
+  generateNumericCode,
   isPortalChallengeUsable,
   PORTAL_BACKUP_CODE_COUNT,
   PORTAL_BACKUP_CODE_LENGTH,
@@ -105,7 +106,8 @@ export async function issuePortalChallenge(input: {
     linkId: input.linkId ?? null,
   });
   // デコイでも本物と同じ仕事をする（scrypt のコストまで込みで揃える）。
-  const code = generateCode(PORTAL_OTP_LENGTH);
+  // 数字だけ（自動入力のため — generateNumericCode のコメント）。
+  const code = generateNumericCode(PORTAL_OTP_LENGTH);
   const challengeRef = mintChallengeRef();
   // デコイでも本物と同じ scrypt を回す（応答時間で存在を漏らさない）
   const codeHash = await hashPassword(code);

@@ -198,18 +198,42 @@ async function main(): Promise<void> {
     await v.getByRole("button", { name: "確認コードを送る" }).click();
     await v.getByLabel("確認コード").waitFor({ state: "visible", timeout: 20_000 });
     let code: string | null = null;
+    let mailSubject = "";
+    let mailText = "";
     for (let i = 0; i < 20 && !code; i++) {
       const mails = readFileSync(MAIL_FILE, "utf8").split("\n").filter(Boolean).slice(before);
       for (const raw of mails) {
         const m = JSON.parse(raw) as { to: string; text: string };
-        if (m.to === VERIFY_EMAIL) code = /(?<![A-Z0-9-])([A-Z0-9]{4}-[A-Z0-9]{4})(?![A-Z0-9-])/.exec(m.text)?.[1] ?? null; // 書類番号（INV-2026-00001）の一部を拾わない
+        if (m.to !== VERIFY_EMAIL) continue;
+        // コードは数字 8 桁だけの行（書類番号 INV-2026-00001 の数字を拾わない）。
+        code = /^\s*([0-9]{8})\s*$/m.exec(m.text)?.[1] ?? null;
+        mailSubject = (m as { subject?: string }).subject ?? "";
+        mailText = m.text;
       }
       if (!code) await new Promise((r) => setTimeout(r, 500));
     }
     check("確認コードのメールが束縛アドレスへ送られる", code !== null, readFileSync(MAIL_FILE, "utf8").slice(-300));
     if (code) {
-      await v.getByLabel("確認コード").fill(code);
-      await v.getByRole("button", { name: "書類を開く" }).click();
+      // 自動入力（iOS の「メールから」など）が拾える形になっていること。
+      check("件名にコードが入っている", mailSubject.includes(code), mailSubject);
+      check("本文に英語の 1 文がある", mailText.includes(`Your CKK verification code is ${code}.`), mailText.slice(0, 200));
+      check(
+        "本文の末尾がホスト名に結びついた書式（@host #code）",
+        mailText.trimEnd().endsWith(`@${new URL(PORTAL).host} #${code}`),
+        mailText.slice(-80),
+      );
+      const input = v.getByLabel("確認コード");
+      const attrs = await input.evaluate((el) => ({
+        autocomplete: el.getAttribute("autocomplete"),
+        inputmode: el.getAttribute("inputmode"),
+      }));
+      check(
+        "入力欄が自動入力に対応（autocomplete=one-time-code・inputmode=numeric）",
+        attrs.autocomplete === "one-time-code" && attrs.inputmode === "numeric",
+        attrs,
+      );
+      // 自動入力と同じく、値が一度に入る。**ボタンを押さずに**開くこと（桁が揃えば送る）。
+      await input.fill(code);
       await v.waitForURL(/\/portal\/documents\/invoices\//, { timeout: 20_000 }).catch(() => undefined);
       const opened = v.url().includes("/portal/documents/invoices/");
       check("コードを入れると請求書が開く", opened, {

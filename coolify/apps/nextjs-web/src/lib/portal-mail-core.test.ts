@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isMailAllowlisted, maskEmail } from "./portal-mail-core";
+import { isMailAllowlisted, maskEmail, otpMailParts } from "./portal-mail-core";
 
 describe("isMailAllowlisted", () => {
   it("**未設定なら送らない**（開けっ放しの既定を作らない）", () => {
@@ -77,5 +77,24 @@ describe("maskEmail", () => {
     expect(maskEmail("")).toBe("***");
     expect(maskEmail("no-at-sign")).toBe("***");
     expect(maskEmail("@leading")).toBe("***");
+  });
+});
+
+describe("otpMailParts", () => {
+  const parts = otpMailParts({
+    code: "12345678",
+    origin: "https://app-ex.ckk-tool.co.jp",
+  });
+  it("件名にコードを入れる（開かずに読める・自動入力の手がかり）", () => {
+    expect(parts.subjectSuffix).toBe("12345678");
+  });
+  it("英語の 1 文に、コードを区切らずに入れる", () => {
+    expect(parts.englishLine).toBe("Your CKK verification code is 12345678.");
+  });
+  it("末尾はホスト名に結びついた書式（@host #code）", () => {
+    expect(parts.boundLine).toBe("@app-ex.ckk-tool.co.jp #12345678");
+  });
+  it("ホスト名が読めなければ末尾の行は出さない", () => {
+    expect(otpMailParts({ code: "1", origin: "not a url" }).boundLine).toBe("");
   });
 });

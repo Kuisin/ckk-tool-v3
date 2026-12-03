@@ -31,6 +31,7 @@ import {
   verifyPortalBackupCode,
   verifyPortalOtp,
 } from "@/app/(portal)/portal/login/actions";
+import { OtpCodeInput } from "./OtpCodeInput";
 
 type Mode = "email" | "code" | "backup";
 
@@ -65,12 +66,12 @@ export function PortalLoginForm({
     });
   }
 
-  function submitCode() {
+  function submitCode(value: string = code) {
     setError(null);
     start(async () => {
       const fd = new FormData();
       fd.set("challengeRef", challengeRef ?? "");
-      fd.set("code", code);
+      fd.set("code", value);
       const res = await verifyPortalOtp(fd);
       if (res.ok) {
         router.replace("/portal");
@@ -147,15 +148,13 @@ export function PortalLoginForm({
 
           {mode === "code" ? (
             <>
-              <TextInput
-                autoComplete="one-time-code"
-                autoFocus
-                label={tr("common.verificationCode")}
-                onChange={(e) => setCode(e.currentTarget.value)}
-                placeholder="ABCD-EFGH"
+              <OtpCodeInput
+                disabled={pending}
+                onChange={setCode}
+                onComplete={submitCode}
                 value={code}
               />
-              <Button fullWidth loading={pending} onClick={submitCode}>
+              <Button fullWidth loading={pending} onClick={() => submitCode()}>
                 {tr("common.logIn")}
               </Button>
               <Group justify="space-between">

@@ -22,7 +22,7 @@ Manage the entrance through which a business partner's contact person can **view
 - **Portal account** (ポータルアカウント) … the login for a business partner's contact person. It is **separate from employee accounts**.
 - **Sharing scope** (共有範囲) … the range of documents shown to that person. It is decided per business partner.
 - **Document link** (書類リンク) … a URL that shows a single document only. It can be opened without an account.
-- **Identity verification** (本人確認) … a verification code is sent to the registered email address so that only that person can open the document.
+- **Identity verification** (本人確認) … a verification code is sent to the registered email address so that only that person can open the document. The code is **8 digits** and is valid for 10 minutes. In Safari on iPhone, iPad and Mac, the code from the email appears above the keyboard and can be filled with one tap (the document then opens by itself).
 - **Backup code** (バックアップコード) … a one-time code used when the person cannot receive email.
 
 ## Reading the screen

@@ -5387,7 +5387,7 @@
     "portalMail": {
       "viewingContext": "「{context}」の閲覧",
       "login": "ログイン",
-      "ckkVerificationCode": "【CKK】確認コード",
+      "verificationCodeSubject": "【CKK】確認コード {code}",
       "theVerificationCodeForWhat": "{what}の確認コードは次のとおりです。",
       "validFor10MinutesEnterIt": "有効期限は 10 分です。画面に入力してください。",
       "ifThisIsUnexpectedDiscard": "心当たりが無い場合は、このメールを破棄してください。",

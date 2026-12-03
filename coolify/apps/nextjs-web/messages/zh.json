@@ -5387,7 +5387,7 @@
     "portalMail": {
       "viewingContext": "查看\"{context}\"",
       "login": "登录",
-      "ckkVerificationCode": "【CKK】验证码",
+      "verificationCodeSubject": "【CKK】验证码 {code}",
       "theVerificationCodeForWhat": "{what}的验证码如下。",
       "validFor10MinutesEnterIt": "有效期为 10 分钟，请在页面中输入。",
       "ifThisIsUnexpectedDiscard": "如果您没有此请求，请忽略此邮件。",

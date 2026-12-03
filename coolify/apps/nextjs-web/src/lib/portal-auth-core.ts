@@ -122,3 +122,33 @@ export function challengeCodeDeliverable(input: {
 }): boolean {
   return input.accountActive || input.linkId !== null;
 }
+
+/**
+ * 確認コード（数字だけ・PORTAL_OTP_LENGTH 桁）。
+ *
+ * **数字にしているのは自動入力のため。** iOS / macOS の Safari は、メール（と SMS）に
+ * 届いた確認コードをキーボードの上に出して 1 タップで入れられる（「メールから」）。
+ * これが拾うのは「コード」の語の近くにある数字の並びで、以前の英数字・ハイフン入り
+ * （`69HR-82WB`）は拾われなかった。8 桁 = 1 億通りで、1 つのチャレンジは 5 回で
+ * 焼けるうえ発行も照合も回数で止めているので、総当たりは成り立たない。
+ * バックアップコード（人が書き写す）は従来どおり英数字のまま。
+ */
+export function generateNumericCode(
+  length: number = PORTAL_OTP_LENGTH,
+): string {
+  const out: string[] = [];
+  const buf = new Uint8Array(length * 2);
+  while (out.length < length) {
+    crypto.getRandomValues(buf);
+    for (const b of buf) {
+      // 250 以上を捨てて 0〜9 を等確率にする（250 = 10 の倍数）。
+      if (b < 250 && out.length < length) out.push(String(b % 10));
+    }
+  }
+  return out.join("");
+}
+
+/** 確認コードの入力欄の中身から数字だけを取り出す（貼り付け・自動入力の空白やハイフンを許す）。 */
+export function digitsOnly(value: string): string {
+  return value.replace(/[^0-9]/g, "");
+}
