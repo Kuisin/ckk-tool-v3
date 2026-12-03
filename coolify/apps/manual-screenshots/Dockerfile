@@ -42,6 +42,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 RUN corepack enable
 
+# poppler-utils（pdftoppm）は PDF の 1 ページ目を画像にする撮影（検査表など — screenshots.spec.ts
+# pdfFirstPage）に要る。無いと gs を探して落ちる（最初の撮影で 1 枚落ちた）。
 # 日本語フォント。アプリは Noto Sans JP を指定しているが、Web フォントとして
 # 配ってはいない（利用者の端末のフォントで描く）。入れないと録画の文字が全部
 # 豆腐（□）になる。gzip はレガシー import（.sql.gz）の展開用。
@@ -52,7 +54,7 @@ RUN corepack enable
 # ソースを外してから使う — 下の Playwright（--with-deps）も apt を使う。
 RUN find /etc/apt/sources.list.d -type f ! -name 'debian.sources' -delete \
  && apt-get update \
- && apt-get install -y --no-install-recommends fonts-noto-cjk ca-certificates gzip \
+ && apt-get install -y --no-install-recommends fonts-noto-cjk ca-certificates gzip poppler-utils \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /repo
