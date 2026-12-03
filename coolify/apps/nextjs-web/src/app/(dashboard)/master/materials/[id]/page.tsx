@@ -11,7 +11,7 @@ import { type LocalizedText, localized } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 /**
- * 素材 詳細 (MS26).
+ * 素材 詳細 (MM13).
  *
  * URL の id は **items.id**（品目統合 第 3 段）。履歴だけは旧 materials.id で
  * 積まれているので、その 1 件のためだけに対応を引く（actions.ts の監査の節）。

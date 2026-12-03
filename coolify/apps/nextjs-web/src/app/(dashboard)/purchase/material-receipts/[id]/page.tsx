@@ -17,7 +17,7 @@ export async function generateMetadata() {
   };
 }
 
-/** 素材入荷 詳細 (PU23). URL id = uuid. */
+/** 素材入荷 詳細 (PO23). URL id = uuid. */
 export default async function PurchaseMaterialReceiptsDetailPage({
   params,
 }: {

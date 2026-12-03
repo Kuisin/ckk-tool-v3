@@ -13,15 +13,14 @@
 
 import { Alert, Card, Stack, Text, Title } from "@mantine/core";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { PortalLinkOpenForm } from "@/components/portal/PortalLinkOpenForm";
 import { PortalLinkVerifyForm } from "@/components/portal/PortalLinkVerifyForm";
 import { resolveDeviceContext } from "@/lib/device-signals";
 import type { Tr } from "@/lib/i18n";
 import type { LoginFailureReason } from "@/lib/login-attempt-core";
 import { recordLoginAttempt } from "@/lib/login-attempts";
-import { createPortalSession } from "@/lib/portal-auth";
-import { consumePortalLink, resolvePortalLink } from "@/lib/portal-links";
+import { resolvePortalLink } from "@/lib/portal-links";
 import { maskEmail } from "@/lib/portal-mail-core";
 import { requirePortalFeature } from "@/lib/portal-page";
 import {
@@ -71,34 +70,17 @@ export default async function PortalLinkPage({
   const link = resolved.link;
 
   if (link.policy === "LINK_ONLY") {
-    // 使用回数を条件付きで 1 つ進める。上限に達していれば通さない。
-    if (!(await consumePortalLink(link.id))) {
-      void recordLoginAttempt({
-        outcome: "FAILURE",
-        method: "PORTAL_LINK",
-        reason: "PORTAL_LINK_EXHAUSTED",
-        device,
-      });
-      return <DeadLink tr={tr} />;
-    }
-    await createPortalSession({
-      linkId: link.id,
-      method: "PORTAL_LINK",
-      ipAddress: device.ip,
-      userAgent: device.userAgent,
-    });
-    void recordLoginAttempt({
-      outcome: "SUCCESS",
-      method: "PORTAL_LINK",
-      portalAccountId: link.portalAccountId,
-      device,
-    });
-    redirect(
-      `/portal/documents/${link.resourceType}/${encodeURIComponent(link.resourceId)}`,
+    // セッションはここでは作れない（Cookie を書けるのは Server Action だけ）。
+    // 開く操作は画面側が openLinkOnly を呼んで行う。
+    return (
+      <Stack gap="md" maw={420} mt="xl" mx="auto">
+        <Card padding="lg" radius="md" withBorder>
+          <PortalLinkOpenForm token={token} />
+        </Card>
+      </Stack>
     );
   }
 
-  // VERIFY — 中身は返さず、宛先のヒントだけを出す。
   return (
     <Stack gap="md" maw={420} mt="xl" mx="auto">
       <Title order={3}>{tr("portal.d.identityCheck")}</Title>

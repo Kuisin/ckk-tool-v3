@@ -1,5 +1,5 @@
 // 素材発注・入荷 (_specs/tables.md §素材発注). 購買は素材 (materials) 単位で管理する。
-// PU01/PU03 の画面は後続タスク — 本ファイルはテーブル + 試算参照価格の
+// PR11/PO21 の画面は後続タスク — 本ファイルはテーブル + 試算参照価格の
 // データ源（仕入実績 = material_purchase_order_items）として先行導入。
 // plant_id (入荷先拠点) は inventory 導入時に追加済み（ATP の拠点別集計に使用）。
 // material_purchase_approvers は承認フロー導入時に追加する。 // TODO
@@ -68,7 +68,7 @@ model MaterialPurchaseOrder {
 
   items MaterialPurchaseOrderItem[]
 
-  // この発注書を生成した購買依頼（PU04 変換元、1:1）
+  // この発注書を生成した購買依頼（PS11 変換元、1:1）
   sourceRequest PurchaseRequest? @relation("PrqPurchaseOrder")
 
   ownCompany OwnCompany @relation("MaterialPurchaseOrderOwnCompany", fields: [ownCompanyId], references: [id], onDelete: Restrict)
@@ -138,7 +138,7 @@ model MaterialReceipt {
   @@schema("app")
 }
 
-// ─── 購買依頼（PU04 — 発注書の前段） ─────────────────────────────────────────
+// ─── 購買依頼（PS11 — 発注書の前段） ─────────────────────────────────────────
 
 enum PurchaseRequestStatus {
   DRAFT // 作成中（編集可）

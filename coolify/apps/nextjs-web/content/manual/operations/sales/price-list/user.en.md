@@ -3,7 +3,7 @@ title: "Price List — User Manual"
 description: "A register where you record the price of each product for each customer. The amounts on a quote come from here automatically."
 screenshots: [price-list-list-01, price-list-new-01, price-list-detail-01, price-list-edit-01, price-list-discounts-01, price-list-quote-01]
 ---
-A register where you record "this [product](/manual/en/operations/masters/product/user) costs this much" for each customer. The operation code is `SA02`.
+A register where you record "this [product](/manual/en/operations/masters/product/user) costs this much" for each customer. The operation code is `SP21`.
 
 > This app belongs to … [Sales flow](/manual/en/process/sales)
 
@@ -33,8 +33,8 @@ There are two kinds of sellable thing, and **both carry their per-customer price
 
 | Sellable | Where the item is registered | Order type used |
 |---|---|---|
-| **Product** | [Products](/manual/en/operations/masters/product/user) (MS04) | Production / test / sample / other |
-| **Regrind** (the regrinding service) | [Regrind items](/manual/en/operations/masters/regrind-item/user) (MS0H) | 再研磨 (regrind) |
+| **Product** | [Products](/manual/en/operations/masters/product/user) (MP11) | Production / test / sample / other |
+| **Regrind** (the regrinding service) | [Regrind items](/manual/en/operations/masters/regrind-item/user) (MP21) | 再研磨 (regrind) |
 
 In the list, regrind rows carry a 「**再研磨**」 badge. A tool's name and the name of "the regrinding service" look alike, so the row says which it is. The 「製品」 (product) filter offers regrind items too.
 
@@ -44,7 +44,7 @@ In the list, regrind rows carry a 「**再研磨**」 badge. A tool's name and t
 
 ### The standard price cannot be edited here
 
-A regrind item carries a customer-independent **standard price**. This screen only **reads** it — edit it on [regrind items](/manual/en/operations/masters/regrind-item/user) (MS0H), so the price has one owner rather than two. The detail screen links straight there.
+A regrind item carries a customer-independent **standard price**. This screen only **reads** it — edit it on [regrind items](/manual/en/operations/masters/regrind-item/user) (MP21), so the price has one owner rather than two. The detail screen links straight there.
 
 A price resolves in two tiers:
 
@@ -156,7 +156,7 @@ In the quantity table, a row with an orange「**手動**」(manual) badge uses a
 
 ## Custom prices go through approval
 
-When the price list steps are set under "**独自値の追加承認**" (custom value approval) in the approval settings (MS0B), a price list with **prices not carried over from a price estimate** submits an approval request automatically when saved.
+When the price list steps are set under "**独自値の追加承認**" (custom value approval) in the approval settings (CA11), a price list with **prices not carried over from a price estimate** submits an approval request automatically when saved.
 
 - Custom prices are a base unit price not taken from a price estimate, a base unit price changed from the estimate, and a "custom" tier price (enabled order types only).
 - **Until it is approved, the price list is not used to price quotes or order acceptances.** A "pending approval" card appears at the top of the screen, from which approvers can approve or send it back.
@@ -188,7 +188,7 @@ When another company has a price list for the same customer and product, the pri
 - "**差分を見る**" (Show differences) shows what differs in a table.
 - "**〇〇 の内容で同期**" (Sync from 〇〇) makes this price list's content the same as that company's. Order types only in this price list are deleted. Custom prices go through approval.
 
-In the list, rows with another company's price list show "**同じ**" (Same) or "**差分あり**" (Differs). When there are two or more companies, you can filter by issuing company. The company-code badge next to the customer name (for example `TSP`) tells you whose price list it is ([Issuing company badge](/manual/en/operations/masters/own-company/user#company-badge)).
+In the list, rows with another company's price list show "**同じ**" (Same) or "**差分あり**" (Differs). When there are two or more companies, you can filter by issuing company. The company-code badge next to the customer name (for example `TSP`) tells you whose price list it is ([Issuing company badge](/manual/en/operations/organization/own-company/user#company-badge)).
 
 ## Registering a discount rule
 

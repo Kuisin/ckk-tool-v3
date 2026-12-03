@@ -7,7 +7,7 @@ description: "認証、一覧の読み方（keyset）、差分取得（updatedSi
 ## 基本
 
 - 基点の URL は `https://<ホスト>/api/v1`（検証環境は `https://app-dev.ckk-tool.co.jp/api/v1`）。
-- 認証は `Authorization: Bearer <トークン>`。トークンは [API クライアント](/manual/ja/operations/system/external-api/user)（`SY0I`）で発行します。
+- 認証は `Authorization: Bearer <トークン>`。トークンは [API クライアント](/manual/ja/operations/integrations/external-api/user)（`XA11`）で発行します。
 - 疎通確認は `GET /api/v1/me`。呼び出し元の名前と**実効権限のコード**が返るので、403 の原因もここで確かめられます。
 - 口の仕様そのものは `GET /api/v1/openapi.json`（要認証・OpenAPI 3.1）でも取れます。
 

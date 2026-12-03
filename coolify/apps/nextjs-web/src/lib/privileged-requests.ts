@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * privileged-requests.ts — 特権アクセス（SY0G）の読み取り。server-only.
+ * privileged-requests.ts — 特権アクセス（ZU21）の読み取り。server-only.
  *
  * 2 方式ぶんの申請を 1 つの画面に並べるので、行の形をここで揃える
  * （画面側で 2 種類の分岐を持たないため）。時刻は ISO 文字列にして渡す

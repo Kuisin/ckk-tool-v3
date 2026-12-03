@@ -2,7 +2,7 @@
 
 /**
  * Server Actions — 表示設定（本人のみ）。
- * 言語・日付形式・時刻形式・タイムゾーン・文字の大きさ・文字を太くする・書体を
+ * 言語・日付形式・時刻形式・タイムゾーン・文字の大きさ・文字を太くする・書体・配色を
  * app.users の各列へ保存する。
  *
  * 言語列（locale）はキオスクと共有なので、ここでの変更は共有タブレット側の
@@ -14,6 +14,7 @@ import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { recordAudit } from "@/lib/audit";
+import { COLOR_SCHEMES } from "@/lib/color-scheme-core";
 import { LOCALES } from "@/lib/i18n";
 import { type ActionResult, actionError, actionOk } from "@/lib/server-action";
 import { saveCurrentPreferences } from "@/lib/user-preferences";
@@ -40,6 +41,7 @@ function preferencesSchema(tr: Awaited<ReturnType<typeof getTranslations>>) {
     textScale: z.enum(TEXT_SCALES),
     boldText: z.boolean(),
     fontFamily: z.enum(FONT_FAMILIES),
+    colorScheme: z.enum(COLOR_SCHEMES),
   });
 }
 

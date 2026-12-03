@@ -173,3 +173,58 @@ export async function verifyLinkOtp(
     href: `/portal/documents/${resolved.link.resourceType}/${encodeURIComponent(resolved.link.resourceId)}`,
   };
 }
+
+/**
+ * 「リンクのみ」の書類リンクを開く（本人確認なし）。
+ *
+ * ページの描画中には行えない — セッションの Cookie を書けるのは Server Action と
+ * Route Handler だけで、Server Component から書くと Next が例外を投げる（以前は
+ * ページが直接セッションを作っていて、リンクのみのリンクは必ず 500 になっていた）。
+ * 利用回数を数えるのもここ: メールの安全確認などが URL を先読みしただけでは
+ * 回数が減らない。
+ */
+export async function openLinkOnly(
+  formData: FormData,
+): Promise<{ ok: true; href: string } | { ok: false; error: string }> {
+  const tr = await getTranslations();
+  const dead = tr("portal.d.deadLink");
+  requirePortalFeature();
+  const { device, ip, userAgent } = await ctx();
+  const token = tokenSchema.safeParse(String(formData.get("token") ?? ""));
+  if (!token.success) return { ok: false, error: dead };
+
+  if ((await checkPortalLimit("LINK_RESOLVE", token.data)).locked) {
+    return { ok: false, error: dead };
+  }
+  const resolved = await resolvePortalLink(token.data);
+  // 本人確認ありのリンクをこの口から開かせない。
+  if (!resolved.ok || resolved.link.policy !== "LINK_ONLY") {
+    await recordPortalLimitFailure("LINK_RESOLVE", token.data);
+    return { ok: false, error: dead };
+  }
+  if (!(await consumePortalLink(resolved.link.id))) {
+    void recordLoginAttempt({
+      outcome: "FAILURE",
+      method: "PORTAL_LINK",
+      reason: "PORTAL_LINK_EXHAUSTED",
+      device,
+    });
+    return { ok: false, error: dead };
+  }
+  await createPortalSession({
+    linkId: resolved.link.id,
+    method: "PORTAL_LINK",
+    ipAddress: ip,
+    userAgent,
+  });
+  void recordLoginAttempt({
+    outcome: "SUCCESS",
+    method: "PORTAL_LINK",
+    portalAccountId: resolved.link.portalAccountId,
+    device,
+  });
+  return {
+    ok: true,
+    href: `/portal/documents/${resolved.link.resourceType}/${encodeURIComponent(resolved.link.resourceId)}`,
+  };
+}

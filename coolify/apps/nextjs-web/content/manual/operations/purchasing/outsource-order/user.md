@@ -3,7 +3,7 @@ title: "外注依頼 — 操作マニュアル"
 description: "外の会社にお願いしている加工が、いまどこにあって、いつ戻る予定かを一覧で確認するアプリです。"
 screenshots: [outsource-order-list-01, outsource-order-list-02, outsource-order-work-order-01, outsource-order-step-01]
 ---
-外の会社にお願いしている加工を一覧で確認する **外注依頼** のアプリです。操作コードは `PU04` です。
+外の会社にお願いしている加工を一覧で確認する **外注依頼** のアプリです。操作コードは `PS11` です。
 
 > ⚠️ このアプリはまだ準備中のため、本番の画面には出ていないことがあります。見当たらないときは、社内の担当者にご確認ください。
 
@@ -60,7 +60,7 @@ flowchart TD
 
 上の検索欄に依頼番号・指示書番号・製品・工程・外注先を入れると、探している行を絞り込めます。右の「**外注先**」と「**状態**」でも絞り込めます。
 
-2 社以上の法人の書類を扱う人には、番号の横に法人コードの小さなバッジ（例 `TSP`）が出ます（[発行会社のバッジ](/manual/ja/operations/masters/own-company/user#company-badge)）。
+2 社以上の法人の書類を扱う人には、番号の横に法人コードの小さなバッジ（例 `TSP`）が出ます（[発行会社のバッジ](/manual/ja/operations/organization/own-company/user#company-badge)）。
 
 ![状態で絞り込んだ外注依頼の一覧](../../../assets/screenshots/outsource-order-list-02.png)
 

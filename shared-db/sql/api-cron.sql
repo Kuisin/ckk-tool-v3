@@ -21,7 +21,7 @@
 --
 -- ■ 期間を切ることは設計の一部
 -- api_access_logs は「どの外部システムが、いつ、どこから、何を読んだか」と
--- 送信元 IP を持つ。「SY0I を権限で閉じる」「metabase_ro から剥がす
+-- 送信元 IP を持つ。「XA11 を権限で閉じる」「metabase_ro から剥がす
 -- （sql/grants.sql）」「ここで期間を切る」の 3 点セットで初めて成立する。
 
 CREATE EXTENSION IF NOT EXISTS pg_cron;

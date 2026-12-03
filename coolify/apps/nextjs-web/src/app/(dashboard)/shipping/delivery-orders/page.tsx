@@ -4,7 +4,7 @@ import { fetchDeliveryOrders } from "./data";
 
 export const dynamic = "force-dynamic";
 
-/** 出荷書 一覧 (SH01). */
+/** 出荷書 一覧 (DO11). */
 export default async function ShippingDeliveryOrdersPage() {
   const denied = await requireAppRead("delivery-orders");
   if (denied) return denied;

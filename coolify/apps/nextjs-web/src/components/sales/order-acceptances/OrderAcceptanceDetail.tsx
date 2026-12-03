@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * OrderAcceptanceDetail — 注文請書 詳細 (SA24, design.md §8.2)。
+ * OrderAcceptanceDetail — 注文請書 詳細 (SO13, design.md §8.2)。
  *
  * ライフサイクル: 取込（IMPORT）→ 下書き（DRAFT — インライン編集可）→
  * 承認依頼（REQUESTED）→ 承認（APPROVED）→ 確定（COMPLETED）→
@@ -14,7 +14,7 @@
  *   「編集」を押すと入力（基本情報 + 明細エディタ）に切り替わり、保存 /
  *   キャンセルで閲覧へ戻る。編集中は承認依頼を出さない（未保存の編集が
  *   消えるため）。
- * - REQUESTED: 承認 / 差し戻し（承認設定 MS0B のフローに従う — 代理可）。
+ * - REQUESTED: 承認 / 差し戻し（承認設定 CA11 のフローに従う — 代理可）。
  * - APPROVED: 確定（明細ごとに注文明細 ORD-…-NN を一括作成）。
  * - COMPLETED: 生成された注文明細リンク + アーカイブ。
  * 状態ごとの操作は最上部の ActionCard にまとめる（承認権限の有無で色が変わる
@@ -557,7 +557,7 @@ export function OrderAcceptanceDetail({
       />
     );
   } else if (a.status === "REQUESTED") {
-    // 承認・差し戻しは 4 書類共通のカードに任せる（段数は承認設定 MS0B）。
+    // 承認・差し戻しは 4 書類共通のカードに任せる（段数は承認設定 CA11）。
     // 依頼側（DRAFT）は完成条件・価格差異の確認があるので上の分岐が持つ。
     actionCard = (
       <ApprovalActionCard
@@ -634,7 +634,7 @@ export function OrderAcceptanceDetail({
               onClick: () => setArchiveOpen(true),
             },
             // 明細単位のキャンセルは無い — 注文請書ごと依頼して
-            // 承認設定（MS0B）の「注文請書キャンセル」フローを通す。
+            // 承認設定（CA11）の「注文請書キャンセル」フローを通す。
             {
               // 確定済みの請書を直す唯一の道 — キャンセルしたあと、この
               // 操作で内容を引き継いだ下書きを起こす（紐付けは残る）。
@@ -1108,7 +1108,7 @@ export function OrderAcceptanceDetail({
                           return (
                             <Table.Tr key={it.id}>
                               <Table.Td>
-                                {/* 確定済みの行は注文明細（SA25）へリンク。
+                                {/* 確定済みの行は注文明細（SO23）へリンク。
                                     未確定は枝番未採番のため番号なし。 */}
                                 {it.lineNumber ? (
                                   <Anchor

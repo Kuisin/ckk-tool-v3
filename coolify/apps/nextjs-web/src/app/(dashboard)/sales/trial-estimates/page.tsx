@@ -25,7 +25,7 @@ export default async function TrialEstimatesPage() {
     getTrialPricingSettings(),
     getTranslations(),
     checkPermission(ESTIMATE_COST_PERMISSION, "READ"),
-    // 「設定」= 価格試算計算 (SY02)。開けない人にはボタンを出さない。
+    // 「設定」= 価格試算設定 (CP11)。開けない人にはボタンを出さない。
     checkPermission("system", "READ").then((r) => r.ok),
   ]);
   // 原価は権限の無い人にはサーバーから出さない（詳細ページと同じ規則）。

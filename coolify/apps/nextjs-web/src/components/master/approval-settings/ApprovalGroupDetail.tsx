@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ApprovalGroupDetail.tsx — 承認グループ 詳細 (MS2B, design.md §8.2 / §13.5).
+ * ApprovalGroupDetail.tsx — 承認グループ 詳細 (CA13, design.md §8.2 / §13.5).
  *
  * サマリ（名称・種別・状態）+ タブ: グループ情報 / メンバー / 代理設定 / 履歴。
  * メンバー・代理人には「この書類の承認権限を持っているか」を並べる — 承認
@@ -40,7 +40,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { setGroupMemberActive } from "@/app/(dashboard)/master/approval-settings/actions";
+import { setGroupMemberActive } from "@/app/(dashboard)/config/approval-settings/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import { AppTabs } from "@/components/ui/AppTabs";
@@ -77,7 +77,7 @@ import {
   ToggleApprovalGroupActiveModal,
 } from "./ApprovalGroupModals";
 
-const BASE_PATH = "/master/approval-settings";
+const BASE_PATH = "/config/approval-settings";
 
 /** このグループが承認を任されている書類 1 つぶん。 */
 export interface GroupFlowUsage {

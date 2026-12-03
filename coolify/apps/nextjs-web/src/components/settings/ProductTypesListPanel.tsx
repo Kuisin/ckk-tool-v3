@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * ProductTypesListPanel — 製品種別（SY04）の一覧。
+ * ProductTypesListPanel — 製品種別（MP34）の一覧。
  *
  * 一覧は SettingsReorderableList（有効切替・並び替え・削除・追加）。
- * 各種別（項目の割り当て）の編集は行クリックで /settings/product-types/[id] へ。
+ * 各種別（項目の割り当て）の編集は行クリックで /master/product-types/[id] へ。
  */
 
 import { Badge, Group, Text } from "@mantine/core";
@@ -14,7 +14,7 @@ import { updateProductTypes } from "@/app/(dashboard)/settings/actions";
 import { SettingsReorderableList } from "@/components/settings/SettingsReorderableList";
 import type { ProductType } from "@/lib/product-types";
 
-const BASE = "/settings/product-types";
+const BASE = "/master/product-types";
 
 export function ProductTypesListPanel({ initial }: { initial: ProductType[] }) {
   const tr = useTranslations();

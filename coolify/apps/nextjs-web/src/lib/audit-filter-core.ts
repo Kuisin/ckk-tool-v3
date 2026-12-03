@@ -1,8 +1,8 @@
 /**
- * audit-filter-core.ts — 操作履歴 (SY07) の URL クエリ → サーバー側の絞り込み値。
+ * audit-filter-core.ts — 操作履歴 (ZL11) の URL クエリ → サーバー側の絞り込み値。
  *
- * `src/lib/login-history-filter-core.ts`（SY0D）と同じ理由・同じ形の姉妹
- * モジュール — あちらのヘッダ注記が言うとおり、**SY07 が「全件を持ってきて
+ * `src/lib/login-history-filter-core.ts`（ZL14）と同じ理由・同じ形の姉妹
+ * モジュール — あちらのヘッダ注記が言うとおり、**ZL11 が「全件を持ってきて
  * クライアントで絞る」をやっていたのが直すべき側**だった。クエリ文字列は
  * 誰でも書き換えられるので、許可した値以外を Prisma の絞り込みへそのまま
  * 渡すと `PrismaClientValidationError` で画面ごと 500 になる — ここで

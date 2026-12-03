@@ -3,7 +3,7 @@ title: "Quote — User Manual"
 description: "An app for making the quote you send to a customer and issuing it as a PDF. Amounts are calculated for you."
 screenshots: [quote-list-01, quote-new-01, quote-detail-01, quote-issue-01, quote-pdf-01]
 ---
-This app makes the **見積書 (quote)** you send to a customer, and issues it as a PDF. The operation code is `SA03`.
+This app makes the **見積書 (quote)** you send to a customer, and issues it as a PDF. The operation code is `SQ11`.
 
 > This app belongs to … [Sales flow](/manual/en/process/sales)
 
@@ -34,7 +34,7 @@ When you open the app, you see a list of the quotes made so far.
 
 ![Quote list screen](../../../assets/screenshots/quote-list-01.en.png)
 
-- **見積番号 (quote number)** … a number starting with `QOT-`. The system adds it for you. People who handle documents of two or more [own companies](/manual/en/operations/masters/own-company/user) see the issuing company's code (for example `TSP`) as a small badge next to the number ([Issuing company badge](/manual/en/operations/masters/own-company/user#company-badge)). Typing a company code in the search box narrows the list to that company's quotes.
+- **見積番号 (quote number)** … a number starting with `QOT-`. The system adds it for you. People who handle documents of two or more [own companies](/manual/en/operations/organization/own-company/user) see the issuing company's code (for example `TSP`) as a small badge next to the number ([Issuing company badge](/manual/en/operations/organization/own-company/user#company-badge)). Typing a company code in the search box narrows the list to that company's quotes.
 - **状態 (status)** … a colored badge shows where the quote stands. Gray is 「下書き」(draft), blue is 「発行済」(issued), orange is 「期限切れ」(expired — issued and past its valid-until date).
 - The list shows「**見積番号**」(quote number),「**顧客**」(customer),「**有効期限**」(valid until),「**合計金額**」(total amount),「**状態**」(status) and「**更新日**」(updated).
 - Type a quote number or a customer name in the search box at the top (「見積番号・顧客で検索」, search by quote number or customer) to narrow down the list. The number from the previous system (legacy number) also works.
@@ -60,7 +60,7 @@ When you open the app, you see a list of the quotes made so far.
 
 Once saved, the quote is registered as 「下書き」(draft) and the detail screen opens.
 
-> 💡 **Some people also see a「発行会社」(issuing company) field.** For people whose assigned sites span two or more [own companies](/manual/en/operations/masters/own-company/user), 「**発行会社**」 appears after「支店」(branch). Choose which company issues this quote. Unit prices come from that company's price lists, so **changing the issuing company re-resolves the unit prices**. The issuing company cannot be changed after the quote is created (it is not on the edit screen).
+> 💡 **Some people also see a「発行会社」(issuing company) field.** For people whose assigned sites span two or more [own companies](/manual/en/operations/organization/own-company/user), 「**発行会社**」 appears after「支店」(branch). Choose which company issues this quote. Unit prices come from that company's price lists, so **changing the issuing company re-resolves the unit prices**. The issuing company cannot be changed after the quote is created (it is not on the edit screen).
 
 > 💡 Amounts come automatically from the price list for that customer. To change a price, do not change it here — change the [price list](/manual/en/operations/sales/price-list/user) instead.
 
@@ -72,7 +72,7 @@ Once saved, the quote is registered as 「下書き」(draft) and the detail scr
 > -「**価格表が承認待ち**」(price list pending approval) … the price list's prices are waiting for approval ([approval of custom prices](/manual/en/operations/sales/price-list/user)). It can be used once approved.
 > -「**数量段階なし**」(no quantity tier) … no quantity tier matches the quantity entered. Review the quantity or add a tier to the price list.
 >
-> Except for "no quantity tier", a「**設計依頼を起票**」(raise a design request) link also appears under the reason. For a new product that has no drawing yet, you can create a [design request](/manual/en/operations/sales/design-request/user) from there.
+> Except for "no quantity tier", a「**設計依頼を起票**」(raise a design request) link also appears under the reason. For a new product that has no drawing yet, you can create a [design request](/manual/en/operations/production/design-request/user) from there.
 >
 > For regrind items only, the item's **standard price** is used in the four cases other than "no quantity tier". With "no quantity tier" it does not fall back to the standard price.
 
@@ -109,7 +109,7 @@ The PDF carries these notes per line.
 - **Line notes** … what you wrote in the line's「備考」(notes) is printed under the discount note, keeping the line breaks.
 - A line with neither gets nothing added. The wording of the notes follows the customer's **document language**.
 
-If a logo is registered for the issuing [own company](/manual/en/operations/masters/own-company/user), it is printed in the PDF header.
+If a logo is registered for the issuing [own company](/manual/en/operations/organization/own-company/user), it is printed in the PDF header.
 
 Open the PDF tab to view the finished quote, or download it and print it. After issuing, you can also save it from「**PDFをダウンロード**」(download PDF) in the「**…**」menu at the top right.
 
@@ -123,7 +123,7 @@ If you tick「**発行後に顧客へメール送付する**」(email the custom
 - **The link expires at the end of the quote's valid-until date.** Once the quote has expired, the link no longer opens.
 - **The recipient** is chosen automatically: branch first, then head office; the primary contact, then other contacts, then the company email address. The recipient is shown under the checkbox on the issue screen — check it before issuing.
 - The email is written in the customer's **document language** (business partner master). Replies go to the **sales rep**.
-- Who it was sent to is recorded on the「**履歴**」(History) tab. Sent links can be checked and revoked in 「**書類リンク**」 (Document links) below the list in the [Partner portal](/manual/en/operations/system/portal/user) (`SY0H`). If the quote's detail screen shows the 「**ポータル共有**」 (Portal sharing) tab, you can also check and revoke them there.
+- Who it was sent to is recorded on the「**履歴**」(History) tab. Sent links can be checked and revoked in 「**書類リンク**」 (Document links) below the list in the [Partner portal](/manual/en/operations/integrations/portal/user) (`XP11`). If the quote's detail screen shows the 「**ポータル共有**」 (Portal sharing) tab, you can also check and revoke them there.
 
 To send it later (if you did not, or could not, send it when issuing), choose「**メールで送付**」(Send by email) from the「**…**」menu at the top right (issued quotes within their valid period only).
 
@@ -190,7 +190,7 @@ The branch the quote is addressed to. If no branch is registered for that custom
 
 ### Issuing company [#field-issuing-company]
 
-The [own company](/manual/en/operations/masters/own-company/user) that issues this quote. The field is shown **only to people whose assigned sites span two or more companies**; people who belong to one company do not see it (that company is filled in automatically). The quote number is taken from the sequence of the company chosen here, and that company is printed in the issuer block of the PDF. It cannot be changed after the quote is created.
+The [own company](/manual/en/operations/organization/own-company/user) that issues this quote. The field is shown **only to people whose assigned sites span two or more companies**; people who belong to one company do not see it (that company is filled in automatically). The quote number is taken from the sequence of the company chosen here, and that company is printed in the issuer block of the PDF. It cannot be changed after the quote is created.
 
 ### Sales rep [#field-sales-rep]
 

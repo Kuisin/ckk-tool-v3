@@ -133,7 +133,7 @@ export function isLineShippable(
  * 出荷済のすべて。下書きに載せた時点で「もう手配済み」なので、SHIPPED だけを
  * 数えると同じ明細を複数の出荷書に二重に載せられてしまう。在庫保管
  * （STOCK_STORAGE）は請求フロー外で明細の進捗に影響しないため数えない。
- * 過出荷ガード（validateLineRemaining）と未処理出荷書（SH03）の未手配数が
+ * 過出荷ガード（validateLineRemaining）と未処理出荷書（DO21）の未手配数が
  * 同じ条件を見る。
  */
 export const LINE_CONSUMING_DELIVERY_ORDER_WHERE: {

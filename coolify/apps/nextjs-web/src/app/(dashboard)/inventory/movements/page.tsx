@@ -4,7 +4,7 @@ import { fetchInventoryMovements, fetchPlantOptions } from "./data";
 
 export const dynamic = "force-dynamic";
 
-/** 入出庫伝票 一覧 (PD07). */
+/** 入出庫伝票 一覧 (IM11). */
 export default async function InventoryMovementsPage() {
   const denied = await requireAppRead("inventory-movements");
   if (denied) return denied;

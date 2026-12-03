@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ChargeItemTable.tsx — 料金マスタ 一覧 (MS0G, design.md §8.1 / §14).
+ * ChargeItemTable.tsx — 料金項目 一覧 (MC11, design.md §8.1 / §14).
  *
  * 列: コード / 名称 / 金額の決まり方 / 金額 / 税区分 / 表示順 / 状態。
  * 詳細ページを持たない小マスタなので、行クリックと「編集」はモーダルで完結する。

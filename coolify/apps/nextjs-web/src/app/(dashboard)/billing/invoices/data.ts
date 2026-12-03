@@ -1,5 +1,5 @@
 /**
- * data.ts — 請求書 (BL01) ページのサーバーサイド取得・マッピング。
+ * data.ts — 請求書 (BI11) ページのサーバーサイド取得・マッピング。
  *
  * 請求書番号 INV-FFFF-NNNNN は DB が払い出す（法人 × 会計年度の連番）。行は
  * 参照 doc_ref（`CKK/INV-…`）で引き、画面の DTO は id（`CKK~INV-…`）で持つ
@@ -33,7 +33,7 @@ const INVOICE_INCLUDE = {
   customerBranchBp: true,
   salesRep: { select: { id: true, displayName: true } },
   createdByUser: { select: { displayName: true } },
-  // 発行元の自社法人（作成時のスナップショット。MS0I）
+  // 発行元の自社法人（作成時のスナップショット。OC11）
   ownCompany: { select: { name: true } },
   items: {
     orderBy: { sortOrder: "asc" as const },
@@ -47,7 +47,7 @@ const INVOICE_INCLUDE = {
       },
       chargeItem: { select: { name: true } },
       // 注文種別は会計連携のためだけに読む — 再研磨など、種別ごとに売上高の
-      // 科目を分ける設定（SY0J）がある。
+      // 科目を分ける設定（XC11）がある。
       orderLine: { select: { orderType: true } },
       // 由来の書類（リンク用）。番号は関連から読む（子の旧キー列は読まない）。
       deliveryOrder: { select: { docRef: true } },
@@ -85,7 +85,7 @@ type InvoiceRow = NonNullable<Awaited<ReturnType<typeof findRow>>>;
 /**
  * その率の明細を注文種別ごとに足し上げる（会計連携の売上科目の振り分け用）。
  *
- * 追加費用の行（料金マスタ由来 = chargeItemId あり）は入れない — 送料などは
+ * 追加費用の行（料金項目由来 = chargeItemId あり）は入れない — 送料などは
  * 注文明細の売上ではないので、種別の科目ではなく従来の科目へ落とす。
  * 種別の分からない行も入れない（内訳に無い分は従来の科目へ落ちる）。
  */
@@ -132,7 +132,7 @@ function mapInvoice(r: InvoiceRow, forDocument = false): Invoice {
     amount: Number(it.amount),
     deliveryOrderNumber: docIdOrNull(it.deliveryOrder),
     deliveryNoteNumber: docIdOrNull(it.deliveryNote),
-    // 手動費用 = 出荷書の由来が無く、料金マスタの由来が入っている行
+    // 手動費用 = 出荷書の由来が無く、料金項目の由来が入っている行
     // （invoices/charge-actions.ts と同じ判定）。
     isManualCharge: it.deliveryOrderId == null && it.chargeItemId != null,
     chargeItemId: it.chargeItemId,

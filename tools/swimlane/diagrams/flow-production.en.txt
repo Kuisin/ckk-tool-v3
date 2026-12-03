@@ -98,7 +98,7 @@ border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD02>
-label: PD02;
+label: WO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -183,7 +183,7 @@ elseif (Outsourced) than #blue
   [role_prod: Send out] <block_apply>
   label: Requested date;
   props: APP_PD02,MV;
-  desc: Entering the requested date in the step's outsourcing dates moves the quantity to stock held by the subcontractor (stock movement "Issued to subcontractor"). The list is in Outsource order (PU04).;
+  desc: Entering the requested date in the step's outsourcing dates moves the quantity to stock held by the subcontractor (stock movement "Issued to subcontractor"). The list is in Outsource order (PS11).;
   [role_supplier: Process and return] <block_neutral>
   label: Outsourced work;
   desc: The subcontractor does centerless grinding, coating and the like.;

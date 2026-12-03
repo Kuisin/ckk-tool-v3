@@ -3,7 +3,7 @@ title: "工序主数据 — 操作手册"
 description: "用于登记工厂中所做作业种类的应用，例如「切断」（切断）、「円筒加工」（圆筒加工）、「製作検査」（制作检查）。工单就是把这里登记的工序排列起来制作的。"
 screenshots: [master-process-step-list-01, master-process-step-new-01, master-process-step-deps-01, master-process-step-detail-01, master-process-step-dependencies-01, master-process-step-locations-01]
 ---
-这是用于登记工厂中所做 **作业种类** 的应用，例如「切断」（切断）、「円筒加工」（圆筒加工）、「製作検査」（制作检查）。操作代码是 `MS08`。
+这是用于登记工厂中所做 **作业种类** 的应用，例如「切断」（切断）、「円筒加工」（圆筒加工）、「製作検査」（制作检查）。操作代码是 `MR11`。
 
 [工单](/manual/zh/operations/production/work-order/user)上的工序，都是从这里登记的内容中挑选并排列的。这里没有登记的作业，在工单上也无法选择。
 

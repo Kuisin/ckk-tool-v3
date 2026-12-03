@@ -2,7 +2,7 @@
 title: "Pending Work Orders — User Manual"
 description: "A work queue that shows, on one screen, the order lines that do not yet have enough work orders and the work orders that are not finished…"
 ---
-This is the **未処理指示書** (pending work orders) app, where you check together "orders that do not have a work order yet" and "work orders that were made but are not finished yet". The operation code is `PD05`.
+This is the **未処理指示書** (pending work orders) app, where you check together "orders that do not have a work order yet" and "work orders that were made but are not finished yet". The operation code is `WO21`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 
@@ -24,7 +24,7 @@ This is the **未処理指示書** (pending work orders) app, where you check to
 
 ## How to open it
 
-Press **未処理指示書** (Pending Work Orders) inside 「生産」 (Production) on the home screen. Or type `PD05` into the search box at the top of the screen. You need work order permission to view it.
+Press **未処理指示書** (Pending work orders) inside 「生産」 (Production) on the home screen. Or type `WO21` into the search box at the top of the screen. You need work order permission to view it.
 
 ## How to read the screen
 
@@ -55,7 +55,7 @@ Work orders that are not completed or cancelled are listed. Click a row to open 
 - **種別** (type) … 「製造分」 (manufactured), 「在庫分」 (from stock) or 「再研磨」 (regrind).
 - **予定数量 / 承認状態 / 状態** (planned quantity / approval status / status) … how many are planned, how far approval has gone, and which stage the work order is at (draft, pending approval, approved, in progress).
 
-Completed work orders do not appear on this screen. Check them in the [work order](/manual/en/operations/production/work-order/user) list (`PD02`).
+Completed work orders do not appear on this screen. Check them in the [work order](/manual/en/operations/production/work-order/user) list (`WO11`).
 
 ## Making a work order from an unarranged order
 
@@ -72,7 +72,7 @@ Orders and work orders move between the two tabs like this:
 flowchart TD
   line["Confirmed order line"] --> un["「未手配」 tab (not arranged)<br/>quantity not yet on a work order"]
   un -->|"指示書作成<br/>Create work order"| wo["「進行中」 tab (in progress)<br/>work orders not finished yet"]
-  wo -->|"Work order completed"| done["Leaves this screen<br/>(see the work order list, PD02)"]
+  wo -->|"Work order completed"| done["Leaves this screen<br/>(see the work order list, WO11)"]
   wo -.->|"Work order cancelled<br/>(its quantity returns to not arranged)"| un
   wo -.->|"Completed but short because of defects<br/>(the shortfall returns to not arranged)"| un
 ```
@@ -80,7 +80,7 @@ flowchart TD
 ## Frequently asked questions / troubleshooting
 
 **Q. An order line that was in the list has disappeared.**
-A. The whole ordered quantity has been allocated to work orders (the unarranged quantity became zero). You can find the work orders you made on the in-flight tab or in the work order list (`PD02`).
+A. The whole ordered quantity has been allocated to work orders (the unarranged quantity became zero). You can find the work orders you made on the in-flight tab or in the work order list (`WO11`).
 
 **Q. I cancelled (or closed out) a work order and the order came back to the unarranged tab.**
 A. That is the correct behaviour. The quantity of a cancelled or closed-out work order is removed from the arranged quantity, so that amount returns to unarranged and can be arranged again.
@@ -89,7 +89,7 @@ A. That is the correct behaviour. The quantity of a cancelled or closed-out work
 A. It means there is no order line that needs a work order right now. Order lines appear here once they are confirmed (once they get a branch number).
 
 **Q. Where can I see completed work orders?**
-A. This screen is a work queue, so completed and cancelled work orders are not shown. In the work order list (`PD02`), filter the status to 「完了」 (completed).
+A. This screen is a work queue, so completed and cancelled work orders are not shown. In the work order list (`WO11`), filter the status to 「完了」 (completed).
 
 **Q. Can I split one order across several work orders?**
 A. Yes. If you reduce the quantity in 「指示書作成」 (create work order) and save, the remaining quantity stays in this list as unarranged.

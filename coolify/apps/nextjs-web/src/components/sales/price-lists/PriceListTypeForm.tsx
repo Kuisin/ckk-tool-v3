@@ -295,7 +295,7 @@ export function PriceListTypeForm({
   productOption?: Option | null;
   /** All current (顧客, 製品) identities — duplicate warnings. */
   existingEntries: EntryIdentity[];
-  /** 数量スケールのプリセット（SY02）。新しいバリアントの数量段階の初期値。 */
+  /** 数量スケールのプリセット（CP11）。新しいバリアントの数量段階の初期値。 */
   scalePreset?: readonly ScalePresetRow[];
 }) {
   const tr = useTranslations();

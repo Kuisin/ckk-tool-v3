@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * SY0H アカウント詳細の中身 — 概要 / 共有範囲 / 発行済みリンク / 閲覧記録。
+ * XP11 アカウント詳細の中身 — 概要 / 共有範囲 / 発行済みリンク / 閲覧記録。
  *
  * 表は 4 つとも「読んで点検する」ためのもので、並べ替えも列の出し入れも要らない
  * （社内の DataTable は載せない）。狭い画面では表をやめて 1 行 = 1 ブロックに
  * する（design.md §20.2）。
  *
  * 操作は**アクセスを減らすもの**だけ置く: 共有範囲の失効・リンクの失効。
- * 有効化とバックアップコードの発行は一覧の側（SY0G の承認が要る）。
+ * 有効化とバックアップコードの発行は一覧の側（ZU21 の承認が要る）。
  */
 
 import {
@@ -29,7 +29,7 @@ import { type ReactNode, useTransition } from "react";
 import {
   revokeLink,
   revokePortalGrant,
-} from "@/app/(dashboard)/settings/portal/actions";
+} from "@/app/(dashboard)/integration/portal/actions";
 import { PortalGuideButton } from "@/components/settings/portal/PortalGuideButton";
 import { DangerButton } from "@/components/ui/buttons";
 import { useIsMobile } from "@/hooks/useViewport";

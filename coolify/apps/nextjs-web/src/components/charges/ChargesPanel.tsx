@@ -7,7 +7,7 @@
  * 違うのは意味のほうで、指示書は予定・出荷書は請求される実体 — その説明は
  * 呼び出し側が `description` で渡す。
  *
- * 金額を人が入れられるかは**料金マスタの決まり方**で決まる（lib/charge-core.ts）:
+ * 金額を人が入れられるかは**料金項目の決まり方**で決まる（lib/charge-core.ts）:
  * 固定なら入力欄を読み取り専用にする。サーバーも同じ関数を見て保存するので、
  * 画面を迂回しても固定料金は書き換わらない。
  *
@@ -67,7 +67,7 @@ export interface ChargeRowInput {
   unitPrice: number | null;
 }
 
-/** 選択肢（料金マスタ）。 */
+/** 選択肢（料金項目）。 */
 export interface ChargeItemChoice extends ChargeItemRef {
   code: string;
   label: string;

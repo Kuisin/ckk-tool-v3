@@ -131,14 +131,14 @@ OCR/Extraction: ローカルLLM（self-hosted）— po-extract API
                 （FastAPI /extract: PDF/画像 → 構造化JSON）。3段ハイブリッド:
                 ①OCR（PP-OCRモデルをONNXRuntime=RapidOCRで実行）+ ②Vision
                 転写（qwen2.5vl）→ ③LLMがJSON生成。
-                **モデルの接続先は実行時に差し替えられる**（SY0E）—
+                **モデルの接続先は実行時に差し替えられる**（XI11）—
                 ローカル ollama（既定）/ OpenAI 互換 / Anthropic / Gemini。
                 設定は nextjs-web が持ち、リクエストごとにヘッダ
                 X-AI-Config で渡す。SDK は足さず httpx の生 REST。
                 OCR は常にローカル。既定のままなら従来と同一挙動。
 AI補助タスク:    同じ po-extract の /generate/<task>（紙なし・LLM 1回・数秒）。
                 アプリ内の道具から呼ぶ汎用口で、第1号は keywords
-                （製品・素材マスタのキーワード候補生成 — MS04/MS06）。
+                （製品・素材マスタのキーワード候補生成 — MP11/MM11）。
                 自前スキーマを渡す /generate も可。アプリ側は
                 nextjs-web の lib/po-extract.ts 経由。
 External API:   /api/v1（Bearer・読み取り）+ 外向き Webhook（Standard Webhooks 互換の
@@ -159,7 +159,7 @@ Manual Video:   Playwright の録画（recordVideo → WebM）。追加の依存
 
 # Data Integration
 Accounting:     TKC FX4クラウド（仕訳 CSV export）
-                列の並び・文字コード・既定の科目コードは SY0J 会計連携が
+                列の並び・文字コード・既定の科目コードは XC11 会計連携が
                 持つ（`lib/accounting-export-core.ts`）。会計ソフトの製品名は
                 画面にも DB の列名にも出さない — i18n-glossary §4 決定 19
 HR:             Samba AD sync（ldap-sync コンテナ + pg_cron の日次ジョブ）

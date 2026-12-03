@@ -1,5 +1,5 @@
 /**
- * model.ts — 素材発注書 (PU02) view-model types + pure helpers.
+ * model.ts — 素材発注書 (PO11) view-model types + pure helpers.
  *
  * Model (app.material_purchase_orders — uuid PK + doc_ref unique):
  *   発注番号 PO-FFFF-NNNNN は DB が INSERT 時に払い出す（自社法人 × 会計年度）。
@@ -20,7 +20,7 @@ export type PurchaseStatus =
   | "COMPLETED"
   | "CANCELLED";
 
-/** 一覧 (PU02) の1行。 */
+/** 一覧 (PO11) の1行。 */
 export interface PurchaseOrderRow {
   /** id の姿（`CKK~PO-2026-00001`）。 */
   poNumber: string;
@@ -62,7 +62,7 @@ export interface PurchaseHistoryView {
   notes: string | null;
 }
 
-/** 詳細 (PU22) view model。 */
+/** 詳細 (PO13) view model。 */
 export interface PurchaseOrderView {
   /** DB uuid — 内部参照用。 */
   id: string;
@@ -74,7 +74,7 @@ export interface PurchaseOrderView {
   supplierName: string;
   /** 作成者の表示名（システム作成は null）。 */
   createdByName: string | null;
-  /** 変換元の購買依頼（PU01 から作成された場合のみ）。id の姿（`CKK~PRQ-…`）。 */
+  /** 変換元の購買依頼（PR11 から作成された場合のみ）。id の姿（`CKK~PRQ-…`）。 */
   sourceRequestNumber: string | null;
   status: PurchaseStatus;
   totalAmount: number;

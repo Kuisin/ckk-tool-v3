@@ -54,7 +54,7 @@ async function loadFormApprovalPanel(formId: string): Promise<{
   ]);
 
   // 選択肢に出る全グループぶん引く — 段のグループを付け替えた瞬間に
-  // 「その人たちは承認できるのか」を出せるようにするため（MS0B と同じ）。
+  // 「その人たちは承認できるのか」を出せるようにするため（CA11 と同じ）。
   const approvers = await loadGroupApprovers(
     groups.map((g) => g.id),
     [APPROVE_PERMISSION],

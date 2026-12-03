@@ -30,7 +30,12 @@ import { playLogoutSound } from "@/lib/sound";
 import { ActivityMonitor } from "./ActivityMonitor";
 import { useI18n } from "./I18nProvider";
 
-type LauncherApp = { key: string; label: string; href: string };
+type LauncherApp = {
+  key: string;
+  label: string;
+  href: string;
+  operationCode: string;
+};
 
 type Props = {
   displayName: string;
@@ -145,6 +150,13 @@ export function LauncherShell({ displayName, apps }: Props) {
                     </ThemeIcon>
                     <Text fw={500} ta="center">
                       {app.label}
+                    </Text>
+                    <Text
+                      c="dimmed"
+                      size="xs"
+                      style={{ fontVariantNumeric: "tabular-nums" }}
+                    >
+                      {app.operationCode}
                     </Text>
                   </Stack>
                 </Paper>

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * CustomValueStepsEditor — 「独自値の追加承認」の段を並べる編集画面（MS0B）。
+ * CustomValueStepsEditor — 「独自値の追加承認」の段を並べる編集画面（CA11）。
  *
  * 通常の承認フローとは**別建て**の段構成で、書類に前の書類から引き継いでいない
  * 値（独自値）があるときだけ、通常の段の後ろに足される
@@ -14,12 +14,12 @@ import { Alert, Stack, Text } from "@mantine/core";
 import { IconInfoCircle } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { saveCustomValueSteps } from "@/app/(dashboard)/master/approval-settings/actions";
+import { saveCustomValueSteps } from "@/app/(dashboard)/config/approval-settings/actions";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ApprovalFlowEditor, type FlowEditorStep } from "./ApprovalFlowEditor";
 import type { FlowApprover } from "./ApproverPermissionBadge";
 
-const BASE_PATH = "/master/approval-settings";
+const BASE_PATH = "/config/approval-settings";
 
 export function CustomValueStepsEditor({
   targetType,

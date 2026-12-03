@@ -9,6 +9,8 @@
 #   ./deploy.sh admin-main <sha> pin/rollback admintools prod to a commit
 #   ./deploy.sh kiosk-dev        deploy nextjs-kiosk dev  (ckk-kiosk-dev.kai-lab.net:3006)
 #   ./deploy.sh kiosk-main       deploy nextjs-kiosk prod (ckk-kiosk.kai-lab.net:3007)
+#   ./deploy.sh portal-dev       deploy 取引先ポータル dev  (app-ex-dev.ckk-tool.co.jp:3008)
+#   ./deploy.sh portal-main      deploy 取引先ポータル prod (app-ex.ckk-tool.co.jp:3009)
 #   ./deploy.sh po-extract-dev   deploy po-extract dev  (internal only — 公開ポート無し)
 #   ./deploy.sh po-extract-main  deploy po-extract prod (internal only — 公開ポート無し)
 #   ./deploy.sh intake-gateway       deploy メール取込ゲートウェイ (common/main, internal only)
@@ -27,7 +29,7 @@
 
 set -euo pipefail
 
-USAGE="usage: deploy.sh dev|main|admin-dev|admin-main|kiosk-dev|kiosk-main|po-extract-dev|po-extract-main|intake-gateway|kot-import|db-migrate-dev|db-migrate-main|manual-videos-dev|manual-videos-main|ckk-db-dev|ckk-db-main [git-sha]"
+USAGE="usage: deploy.sh dev|main|admin-dev|admin-main|kiosk-dev|kiosk-main|portal-dev|portal-main|po-extract-dev|po-extract-main|intake-gateway|kot-import|gh-runner-dev|gh-runner-main|db-migrate-dev|db-migrate-main|manual-videos-dev|manual-videos-main|ckk-db-dev|ckk-db-main [git-sha]"
 TARGET=${1:?$USAGE}
 SHA=${2:-}
 case "$TARGET" in
@@ -37,10 +39,13 @@ case "$TARGET" in
   admin-main|admintools-main) APP_NAME=admintools-main ;;
   kiosk-dev)              APP_NAME=nextjs-kiosk-dev ;;
   kiosk-main)             APP_NAME=nextjs-kiosk-main ;;
+  portal-dev)             APP_NAME=nextjs-portal-dev ;;
+  portal-main)            APP_NAME=nextjs-portal-main ;;
   po-extract-dev)         APP_NAME=po-extract-dev ;;
   po-extract-main)        APP_NAME=po-extract-main ;;
   intake-gateway)         APP_NAME=intake-gateway ;;
   kot-import)             APP_NAME=kot-import ;;
+  gh-runner-dev|gh-runner-main) APP_NAME=$TARGET ;;
   db-migrate-dev)         APP_NAME=db-migrate-dev ;;
   db-migrate-main)        APP_NAME=db-migrate-main ;;
   manual-videos-dev|manual-videos-main) APP_NAME=$TARGET ;;

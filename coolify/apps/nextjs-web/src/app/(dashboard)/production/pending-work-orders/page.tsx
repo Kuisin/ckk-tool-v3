@@ -5,7 +5,7 @@ import { fetchOpenWorkOrders, fetchUnplannedOrderLines } from "./data";
 export const dynamic = "force-dynamic";
 
 /**
- * 未処理指示書 (PD05) — 指示書がまだ足りていない注文明細（未手配）と、
+ * 未処理指示書 (WO21) — 指示書がまだ足りていない注文明細（未手配）と、
  * 作られたが完了していない指示書（進行中）の作業キュー。
  */
 export default async function ProductionPendingWorkOrdersPage() {

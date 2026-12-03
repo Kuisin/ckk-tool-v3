@@ -89,35 +89,35 @@ icon: #circle-x;
 /prop/
 
 <APP_SY0J>
-label: SY0J;
+label: XC11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_BL02>
-label: BL02;
+label: BC11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_BL11>
-label: BL11;
+label: BI12;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_BL01>
-label: BL01;
+label: BI11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_CM01>
-label: CM01;
+label: GT11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;

@@ -5,7 +5,7 @@ import { listForms } from "@/lib/forms";
 
 export const dynamic = "force-dynamic";
 
-/** フォーム一覧 (CM02) — 自分が作った / 自分に共有されたフォームだけを出す。 */
+/** フォーム一覧 (GF11) — 自分が作った / 自分に共有されたフォームだけを出す。 */
 export default async function FormsPage() {
   const denied = await requireAppRead("forms");
   if (denied) return denied;

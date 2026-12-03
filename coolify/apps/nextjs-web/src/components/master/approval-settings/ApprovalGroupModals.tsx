@@ -2,7 +2,7 @@
 
 /**
  * ApprovalGroupModals.tsx — 承認グループの削除 / 有効・無効切替と、
- * メンバー・期間限定代理の追加・削除ポップアップ (MS0B, design.md §13.5)。
+ * メンバー・期間限定代理の追加・削除ポップアップ (CA11, design.md §13.5)。
  */
 
 import {
@@ -27,7 +27,7 @@ import {
   removeGroupMember,
   setApprovalGroupsActive,
   updateGroupMemberValidity,
-} from "@/app/(dashboard)/master/approval-settings/actions";
+} from "@/app/(dashboard)/config/approval-settings/actions";
 import { HelpLabel } from "@/components/ui/HelpLabel";
 import {
   ConfirmModal,

@@ -15,7 +15,7 @@ import { MasterListNav } from "@/components/ui/MasterListNav";
 import { localized } from "@/lib/format";
 import type { LookupTable } from "@/lib/trial-pricing-criteria";
 
-const BASE = "/settings/trial-pricing-engine/lookups";
+const BASE = "/config/trial-pricing-engine/lookups";
 
 export function LookupTablesList({ tables }: { tables: LookupTable[] }) {
   const tr = useTranslations();

@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 素材発注書 (app.material_purchase_orders, PU02)。
+ * Server Actions — 素材発注書 (app.material_purchase_orders, PO11)。
  *
  * - 採番: DB が INSERT 時に払い出す（PO-FFFF-NNNNN。自社法人 × 会計年度）。
  *   アプリは番号を渡さず、作った行の doc_ref を読み戻す。
@@ -211,7 +211,7 @@ function inventoryErrorMessage(
 
 /**
  * 明細の単位を素材マスタの単位と突き合わせる（不一致ならエラー文言を返す）。
- * 素材入荷 (PU03) と同じ規則をここでも当てる — 発注のときに違う単位を通すと、
+ * 素材入荷 (PO21) と同じ規則をここでも当てる — 発注のときに違う単位を通すと、
  * その明細は入荷しようとした瞬間に在庫台帳（material_inventory）の単位と
  * ぶつかって**永久に入荷できない発注**になる。単位は発注の時点で閉じる。
  */
@@ -740,7 +740,7 @@ export async function orderPurchaseOrder(
  * 入荷完了 — ORDERED → COMPLETED。
  * 明細ごとに MaterialReceipt を「全量入荷」で作成し、onMaterialReceipt で
  * 素材在庫へ入庫する。明細単位の分納（部分入荷）はスコープ外 — 分納が必要な
- * 場合は素材入荷 (PU03) の直接登録で補う。
+ * 場合は素材入荷 (PO21) の直接登録で補う。
  */
 /** 分納入荷の 1 行分の入力。 */
 export interface PoReceiptLine {

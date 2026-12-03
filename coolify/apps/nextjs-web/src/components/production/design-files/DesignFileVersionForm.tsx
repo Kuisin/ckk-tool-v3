@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * DesignFileVersionForm — 設計図の版を 1 つ**下書きで**作る (PD16)。
+ * DesignFileVersionForm — 設計図の版を 1 つ**下書きで**作る (WD22)。
  *
- * **版の登録口はここ 1 つ。** 設計依頼 (SA06) の成果物も、依頼を経ない
+ * **版の登録口はここ 1 つ。** 設計依頼 (WD11) の成果物も、依頼を経ない
  * 取り込みも同じフォームを通る。保存すると下書きの版ができ、版の詳細で
- * 確定する（承認設定 MS0B に段があれば承認依頼）。確定するまでは指示書・
+ * 確定する（承認設定 CA11 に段があれば承認依頼）。確定するまでは指示書・
  * 製品マスタから見えない。
  *
  * 1 版 = 2D 原図 + 3D 原図 + プレビュー + 参考資料 + 仕様（どれも任意）。
@@ -76,7 +76,7 @@ export function DesignFileVersionForm({
   customerOptions: Option[];
   /** `?item=` から来たときの既定値。 */
   initialProduct: Option | null;
-  /** `?customer=` から来たときの受注元（設計図 PD26 で系列を絞っていたとき）。 */
+  /** `?customer=` から来たときの受注元（設計図 WD23 で系列を絞っていたとき）。 */
   initialCustomerBpId?: string | null;
   /** `?request=` から来たときの依頼。 */
   requestContext: DesignRequestContext | null;

@@ -89,7 +89,7 @@ create_app() { # name branch env_name alias
   # ollama は ai-stack 側の 1 台を共有（GPU 1 枚）。OWN_COMPANY 等は app.py の既定でよい。
   #
   # ここで入れるのは **既定値**。実際にどのモデルを叩くかは nextjs-web の
-  # AI プロバイダ設定（SY0E）が決め、リクエストごとにヘッダ X-AI-Config で
+  # AI プロバイダ設定（XI11）が決め、リクエストごとにヘッダ X-AI-Config で
   # 届く。外部プロバイダの API トークンをここに置く必要は無い（置かないこと —
   # 鍵は暗号化して DB に持ち、画面から入れ替えられるようにしてある）。
   api PATCH "/applications/$uuid/envs/bulk" -d "{\"data\": [

@@ -1,5 +1,5 @@
 /**
- * types.ts — 価格試算 (価格試算) view-model shared by the SA01 screens.
+ * types.ts — 価格試算 (価格試算) view-model shared by the SP11 screens.
  *
  * Rows come from sales.estimates via Prisma（行は参照 doc_ref で引く）;
  * `id` は書類の id（法人コード + 番号 `CKK~EST-2026-00001`）で、URL id を兼ねる。 `input` snapshots the full calc input so the detail page recomputes

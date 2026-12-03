@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — リンク管理（SY0B）。
+ * Server Actions — リンク（ZK11）。
  * 権限チェック・監査記録は lib/link-index.ts 側で行う。
  */
 

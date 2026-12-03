@@ -36,6 +36,19 @@ concurrency:
   group: nextjs-web-ci-${{ github.ref }}
   cancel-in-progress: true
 
+# ── どこで走るか ──────────────────────────────────────────────────────────
+# 重いジョブ（web / kiosk の lint & build、migration の適用 2 本、Playwright の
+# 全画面確認と通し操作）は GitHub のホストランナーで走らせない。サーバー
+# （docker-mac-pro）のセルフホストランナーが拾う。**ランナーは環境ごとに 1 組** —
+# dev へ入る PR は `ckk-ci-dev`（Coolify の gh-runner-dev）、main へ入る PR
+# （昇格）は `ckk-ci-main`（gh-runner-main）。下の runs-on の式が PR の向き先
+# （base_ref）で選ぶ。中身は coolify/apps/gh-runner/。軽いジョブ（変更範囲の判定・
+# 適用済み migration の保護・監査・Python・authz-core）だけが ubuntu-latest。
+#
+# ★ ランナーが止まっていると、重いジョブは**失敗ではなく待ち（queued）のまま**に
+#   なる。チェックが黄色のまま動かないときは gh-runner/README.md「止まっているとき」。
+# ★ 重いジョブを足すときは同じ runs-on を付けること。
+
 jobs:
   # どのジョブが要るかを決める（上の「費用を抑える約束」）。下書きでは
   # このジョブ自体が飛ぶので、`needs: changes` の全ジョブも一緒に飛ぶ。
@@ -105,7 +118,7 @@ jobs:
     name: shared-db — まっさらな DB へ migrate deploy
     needs: changes
     if: needs.changes.outputs.shared_db == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 15
     services:
       postgres:
@@ -180,7 +193,7 @@ jobs:
     name: shared-db — base のデータ入り DB へ head の migration を当てる
     needs: changes
     if: needs.changes.outputs.shared_db == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -334,7 +347,7 @@ jobs:
     name: nextjs-web — lint & build (base ${{ github.base_ref }})
     needs: changes
     if: needs.changes.outputs.web == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 15
     defaults:
       run:
@@ -400,7 +413,7 @@ jobs:
       - name: i18n dynamic key prefixes exist (tr(`ns.${x}`))
         run: node scripts/check-dynamic-i18n-keys.mjs
 
-      # 監査ログ (SY07) が書く表名すべてに audit.table のラベルがあるか。
+      # 監査ログ (ZL11) が書く表名すべてに audit.table のラベルがあるか。
       # 足し忘れると「対象」列に生のテーブル名が出る。
       - name: audit table labels exist for every recordAudit tableName
         run: node scripts/check-audit-table-labels.mjs
@@ -458,7 +471,7 @@ jobs:
     name: nextjs-web — 全画面の読み込み確認 (Playwright)
     needs: changes
     if: needs.changes.outputs.pages == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -494,6 +507,44 @@ jobs:
           path: /tmp/page-load-report.json
           if-no-files-found: ignore
 
+  # 社外向けポータル（app-ex.ckk-tool.co.jp）— 社内アプリと同じソースから、ポータルの
+  # ルートだけを残して作る別のイメージ（coolify/apps/nextjs-portal/Dockerfile）。
+  # ここでは同じ手順でビルドして、DB ロール `portal`（grants.sql の許可リスト）で
+  # 起動し、(1) 社内のページ・API が入っていないこと (2) 権限の欠けが無いことを見る。
+  # 足りない権限は本番でしか出ない種類の欠陥なので、merge の前にここで踏む。
+  portal:
+    name: nextjs-portal — 社外向けポータルの面と DB ロール (Playwright)
+    needs: changes
+    if: needs.changes.outputs.pages == 'true'
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install (frozen lockfile, workspace root)
+        run: pnpm install --frozen-lockfile
+      - name: Install shared-db（workspace 外 — 自前の lockfile）
+        run: pnpm install --frozen-lockfile --ignore-workspace
+        working-directory: shared-db
+      - name: Install docs-screenshots（workspace 外）+ Chromium
+        run: |
+          pnpm install --frozen-lockfile --ignore-workspace
+          pnpm exec playwright install --with-deps chromium
+        working-directory: tools/docs-screenshots
+      - name: Sync Prisma schema (shared-db) + generate client
+        run: pnpm db:sync-schema && pnpm db:generate
+        working-directory: coolify/apps/nextjs-web
+      - name: Seed → ポータルの面でビルド → portal ロールで起動 → e2e-portal.ts
+        run: pnpm e2e:portal
+        working-directory: tools/docs-screenshots
+
   # 業務の通し操作 — 販売 / 購買 / 生産 / 出荷 / 請求 の流れを、マニュアルのプロセス編と
   # 同じ順に**実際に画面で最後まで行う**（書類を作り、承認し、出荷し、請求書を出す）。
   # 上の pages は「開けるか」しか見ないので、保存が効かない・承認しても次へ進めない、
@@ -509,7 +560,7 @@ jobs:
     name: nextjs-web — 業務の通し操作 (Playwright)
     needs: changes
     if: needs.changes.outputs.walkthroughs == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -550,7 +601,7 @@ jobs:
     name: nextjs-kiosk — lint & build (base ${{ github.base_ref }})
     needs: changes
     if: needs.changes.outputs.kiosk == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
     timeout-minutes: 15
     defaults:
       run:

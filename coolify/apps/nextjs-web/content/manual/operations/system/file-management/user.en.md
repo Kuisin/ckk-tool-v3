@@ -1,9 +1,9 @@
 ---
-title: "File Management — User Manual"
+title: "Files — User Manual"
 description: "An app that lets you open and look at the files kept in the system, just like folders on your computer."
 screenshots: [settings-files-grants-01]
 ---
-This app lets you **open and look at** the files kept in the system, just like folders on your computer. The operation code is `SY06`.
+This app lets you **open and look at** the files kept in the system, just like folders on your computer. The operation code is `ZF11`.
 
 It holds the files you uploaded yourself, and also the PDFs the system made for you automatically, such as quotes and invoices.
 
@@ -43,7 +43,7 @@ flowchart TD
 
 ## How to open it
 
-On the home screen, under 「システム」 (System), press **ファイル管理** (File Management). Or type `SY06` into the search box at the top of the screen.
+On the home screen, under 「システム管理」 (Administration), press **ファイル** (Files). Or type `ZF11` into the search box at the top of the screen.
 
 ## Reading the screen
 

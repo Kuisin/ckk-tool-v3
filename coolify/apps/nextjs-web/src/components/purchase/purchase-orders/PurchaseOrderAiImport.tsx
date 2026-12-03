@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PurchaseOrderAiImport — 素材発注書 (PU12) の「仕入先の書類から作る」入口。
+ * PurchaseOrderAiImport — 素材発注書 (PO12) の「仕入先の書類から作る」入口。
  *
  * 仕入先の見積書 / 注文請書 / 発注書控え（PDF・画像）を po-extract に読ませ、
  * 仕入先と素材まで突合したうえで、下の発注書フォームへ流し込む。

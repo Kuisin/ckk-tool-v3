@@ -3,9 +3,9 @@ title: "材料 — 操作手册"
 description: "用于逐一登记采购并库存的材料棒的台账。在这里登记的材料，会成为采购和库存的选项。"
 screenshots: [master-material-list-01, master-material-new-01, master-material-search-01, master-material-detail-01]
 ---
-这是用于逐一登记采购并库存的材料棒的台账。操作码是 `MS06`。
+这是用于逐一登记采购并库存的材料棒的台账。操作码是 `MM11`。
 
-如果说[材料类别](/manual/zh/operations/masters/material-type/user)表示「是什么样的材料」，那么「素材」（材料）就是 **「该材料类别中，这个直径、这个长度、这种表面处理的那一根」**，也就是实际买回来放在货架上的那一根。没有在这里登记的材料，在[材料订购单](/manual/zh/operations/purchasing/purchase-order/user)和[库存管理（材料・在制品）](/manual/zh/operations/inventory/inventory-management/user)中 **无法选择**。
+如果说[材料类别](/manual/zh/operations/masters/material-type/user)表示「是什么样的材料」，那么「素材」（材料）就是 **「该材料类别中，这个直径、这个长度、这种表面处理的那一根」**，也就是实际买回来放在货架上的那一根。没有在这里登记的材料，在[材料订购单](/manual/zh/operations/purchasing/purchase-order/user)和[库存台账（材料・在制品）](/manual/zh/operations/inventory/inventory-management/user)中 **无法选择**。
 
 > ⚠️ 本应用目前 **仅在开发环境（测试用环境）** 中可用。在正式投入使用之前，画面和操作步骤可能会有变化。
 
@@ -39,7 +39,7 @@ screenshots: [master-material-list-01, master-material-new-01, master-material-s
 flowchart TD
   mt["材料类别<br/>是什么样的材料"]
   mt -->|"确定粗细・长度・表面处理"| mat["材料<br/>实际购买并放在货架上的 1 根"]
-  mat --> use["可在材料采购单・库存管理中选择"]
+  mat --> use["可在材料采购单・库存台账中选择"]
   mt -.->|"以 材料类别 + 直径 + 全长 指定"| prod["产品<br/>不与某个特定的材料绑定"]
 ```
 

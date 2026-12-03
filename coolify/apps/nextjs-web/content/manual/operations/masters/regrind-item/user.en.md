@@ -3,7 +3,7 @@ title: "Regrind items — user guide"
 description: "Where regrinding itself is registered as an item, so the price has somewhere to live."
 screenshots: [master-regrind-item-list-01]
 ---
-This app registers **the regrinding itself** as an item, and the price is put on it. Its operation code is `MS0H`.
+This app registers **the regrinding itself** as an item, and the price is put on it. Its operation code is `MP21`.
 
 > ⚠️ This app is currently available **only in the test environment**. The screens and the steps may change before it becomes available for real work.
 
@@ -22,8 +22,8 @@ A regrind job points at **two items**. They are easy to mix up, so separate them
 
 | | Where it is registered | What it is |
 |---|---|---|
-| **Regrind item** | This screen (`MS0H`) | The **service you sell**. This is what carries a price |
-| **Tool to regrind** | [Products](/manual/en/operations/masters/product/user) (`MS04`) | The **actual tool you take in, work on and return**. Usually an external product |
+| **Regrind item** | This screen (`MP21`) | The **service you sell**. This is what carries a price |
+| **Tool to regrind** | [Products](/manual/en/operations/masters/product/user) (`MP11`) | The **actual tool you take in, work on and return**. Usually an external product |
 
 The tool is not something you sell, so it has no price and no [price list](/manual/en/operations/sales/price-list/user). That means **you do not need a price per tool part number** — the price lives on the row in this screen.
 
@@ -194,7 +194,7 @@ A. Make a [price list](/manual/en/operations/sales/price-list/user) for that cus
 A. The code is numbered automatically and cannot be changed. Disable the row and create a new one.
 
 **Q. Do I register the tool to regrind here too?**
-A. No. Tools go in [Products](/manual/en/operations/masters/product/user) (`MS04`). A tool made by another maker is registered as an external product.
+A. No. Tools go in [Products](/manual/en/operations/masters/product/user) (`MP11`). A tool made by another maker is registered as an external product.
 
 <!-- permissions:start -->
 ## Permissions required

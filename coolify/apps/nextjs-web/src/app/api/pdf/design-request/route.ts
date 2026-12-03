@@ -12,10 +12,10 @@
  * 2. **完了前はキャッシュを読まない。** 承認済〜進行中は依頼内容・担当者・
  *    添付が動くので、保管分をそのまま返すと古い依頼内容を刷ってしまう。
  *    COMPLETED（もう動かない）のときだけ保管分を使う。書き込みは常に行う
- *    ので、ファイル管理 (SY06) からはいつでも参照できる。
+ *    ので、ファイル (ZF11) からはいつでも参照できる。
  */
 
-import { fetchDesignRequest } from "@/app/(dashboard)/sales/design-requests/data";
+import { fetchDesignRequest } from "@/app/(dashboard)/production/design-requests/data";
 import {
   hasSourceDocument,
   isIssuedDesign,
@@ -103,7 +103,7 @@ export async function GET(request: Request): Promise<Response> {
       ? (docNo(req.quoteNumber) ?? "—")
       : (docNo(req.orderLineNumber) ?? "—");
 
-  // 発行元（自社法人 MS0I）= 設計依頼書が持つ法人。社内向けの紙なので ja。
+  // 発行元（自社法人 OC11）= 設計依頼書が持つ法人。社内向けの紙なので ja。
   const { issuer, company } = await issuerForDesignRequest(
     req.requestNumber,
     "ja",

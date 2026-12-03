@@ -10,7 +10,7 @@ import "server-only";
  * 3. 所有アプリの権限 — 生成ファイルはフォルダ → アプリ権限のマップで
  *    そのアプリの READ を持つユーザーに読みを許可（例: pdfs/quotes → quote）
  *
- * SY06 の「システムファイル」トグル（= OS・ツールの残骸）は表示上の分類で、
+ * ZF11 の「システムファイル」トグル（= OS・ツールの残骸）は表示上の分類で、
  * アクセス制御とは無関係 — lib/system-files.ts を参照。
  */
 
@@ -32,13 +32,13 @@ export const APP_PREFIX_PERMISSIONS: { prefix: string; code: string }[] = [
   { prefix: "attachments/work_orders", code: "work_order" },
   { prefix: "attachments/design_requests", code: "design_request" },
   { prefix: "kiosk", code: "kiosk" },
-  // 管理ディスプレイに映す画像。入口は SY09 の「ディスプレイ」タブなので
+  // 管理ディスプレイに映す画像。入口は KD11 の「ディスプレイ」タブなので
   // 端末と同じ kiosk 権限で読める。
   { prefix: "display", code: "kiosk" },
   { prefix: "intake", code: "order_acceptance" },
   // 検査表テンプレートの参考画像（測定位置の図解・写真）。
   { prefix: "inspection-templates", code: "master" },
-  // 自社法人の社印（MS0I）
+  // 自社法人の社印（OC11）
   { prefix: "own-companies", code: "master" },
 ];
 
@@ -101,7 +101,7 @@ export function canWriteKey(access: FileAccess, key: string): boolean {
   );
 }
 
-/** アクセス可能なファイルだけに絞る（SY06 一覧用）。 */
+/** アクセス可能なファイルだけに絞る（ZF11 一覧用）。 */
 export function filterReadableKeys<T extends { key: string }>(
   access: FileAccess,
   files: T[],

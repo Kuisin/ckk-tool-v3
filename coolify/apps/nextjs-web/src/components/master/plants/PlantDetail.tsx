@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * PlantDetail.tsx — 拠点 詳細 (MS2C, design.md §8.2 / §13.6).
+ * PlantDetail.tsx — 拠点 詳細 (OS13, design.md §8.2 / §13.6).
  *
  * サマリーグリッドに連絡先・住所を表示する。タブは 概要（備考）と
- * フロアマップ（端末管理 SY09 と共用の拠点図面の管理）のみ。
- * 保管場所の管理は専用アプリ 保管場所 (MS0E, /master/storage-locations) へ移設。
+ * フロアマップ（端末 KD11 と共用の拠点図面の管理）のみ。
+ * 保管場所の管理は専用アプリ 保管場所 (OL21, /org/storage-locations) へ移設。
  */
 
 import { Stack, Tabs } from "@mantine/core";
@@ -28,7 +28,7 @@ import { countryLabel } from "@/lib/enum-labels";
 import { FloorMapsPanel, type PlantFloorMapRef } from "./FloorMapsPanel";
 import { DeletePlantModal, TogglePlantActiveModal } from "./PlantModals";
 
-const BASE_PATH = "/master/plants";
+const BASE_PATH = "/org/plants";
 
 export interface PlantDetailData {
   id: number;

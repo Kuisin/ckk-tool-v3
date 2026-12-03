@@ -11,7 +11,7 @@ import { type LocalizedText, localized } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-/** 材種 詳細 (MS25). */
+/** 材種 詳細 (MM23). */
 export default async function MasterMaterialTypesDetailPage({
   params,
 }: {
@@ -30,7 +30,7 @@ export default async function MasterMaterialTypesDetailPage({
           manufacturer: true,
           grade: true,
           shape: true,
-          // この材種の素材。行クリックの遷移先は素材マスタ (MS26) で、URL の id は
+          // この材種の素材。行クリックの遷移先は素材マスタ (MM13) で、URL の id は
           // items.id（品目統合 第 3 段）なので、旧 materials ではなく品目を読む。
           itemsByType: {
             where: { itemType: "MATERIAL" },

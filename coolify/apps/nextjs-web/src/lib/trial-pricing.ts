@@ -38,7 +38,7 @@ import {
 import { runCriteriaEngine } from "./trial-pricing-engine";
 
 /**
- * 工具種 — 管理者定義（SY02 工具種管理、trial_pricing.tool_types）。組み込み
+ * 工具種 — 管理者定義（CP11 工具種管理、trial_pricing.tool_types）。組み込み
  * 3 種（ROUND_BAR/CYLINDER/OH）は常に存在し、カスタム種を追加できるため
  * union ではなく string。カスタム種の計算入力は丸棒系（参照単価ベース）。
  */
@@ -120,7 +120,7 @@ export interface CostBreakdown {
  */
 export interface LotResult {
   lotIndex: number;
-  /** 形状出しを按分した本数（SY02 の固定値）。 */
+  /** 形状出しを按分した本数（CP11 の固定値）。 */
   quantity: number;
   perPiece: number; // 形状出し（1本按分）
   minimumPrice: number; // 最低単価

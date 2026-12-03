@@ -7,7 +7,7 @@
  * 何を変えたかを 1 画面で見せる。変更点は before/after を突き合わせた
  * フィールド単位の表で示し、生データは折りたたみ（普段は畳んでおく）。
  *
- * SY07 の詳細ページ（ActivityLogDetail）と役割は同じだが、こちらは画面遷移
+ * ZL11 の詳細ページ（ActivityLogDetail）と役割は同じだが、こちらは画面遷移
  * なしで確認するためのもの。
  */
 
@@ -90,7 +90,7 @@ export function AuditDetailModal({
             </Group>
           </Paper>
 
-          {/* 変更点と生データは共通部品（SY07 の詳細と同じ見せ方）。 */}
+          {/* 変更点と生データは共通部品（ZL11 の詳細と同じ見せ方）。 */}
           <AuditChangeTable
             actionRaw={entry.actionRaw ?? entry.action}
             after={entry.after}

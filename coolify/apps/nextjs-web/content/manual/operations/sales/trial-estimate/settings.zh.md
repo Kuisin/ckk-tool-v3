@@ -1,9 +1,9 @@
 ---
-title: "価格試算計算（价格试算计算）— 设置手册"
+title: "価格試算設定（价格试算设置）— 设置手册"
 description: "管理员用来决定价格试算应用如何计算单价的应用。"
 screenshots: [trial-pricing-hub-01, trial-pricing-criteria-01, trial-pricing-tool-types-01, trial-pricing-material-policy-01, trial-pricing-custom-inputs-01, trial-pricing-lookups-01]
 ---
-这是管理员用来决定 [価格試算](/manual/zh/operations/sales/trial-estimate/user)（价格试算）应用 **如何计算单价** 的应用。操作码是 `SY02`。
+这是管理员用来决定 [価格試算](/manual/zh/operations/sales/trial-estimate/user)（价格试算）应用 **如何计算单价** 的应用。操作码是 `CP11`。
 
 这个界面会改变计算方式本身，所以 **请只让了解公司规定的负责人** 操作。
 
@@ -33,7 +33,7 @@ screenshots: [trial-pricing-hub-01, trial-pricing-criteria-01, trial-pricing-too
 
 ## 打开方式
 
-点击主页「システム」（系统）中的 **価格試算計算**。或者在界面上方的搜索框中输入 `SY02`。
+点击主页「業務設定」（业务设置）中的 **価格試算設定**。或者在界面上方的搜索框中输入 `CP11`。
 
 ## 修改后过去的价格试算不会改变
 
@@ -47,7 +47,7 @@ screenshots: [trial-pricing-hub-01, trial-pricing-criteria-01, trial-pricing-too
 
 打开应用后会排列出 6 张卡片。点击卡片即可打开各自的设置界面。
 
-![価格試算計算的首页界面](../../../assets/screenshots/trial-pricing-hub-01.png)
+![価格試算設定的首页界面](../../../assets/screenshots/trial-pricing-hub-01.png)
 
 - 「**計算基準**」（计算基准）… 组成单价的部件一览。
 - 「**工具種管理**」（刀具类别管理）… 刀具类别的添加、删除，以及各种类的设置。

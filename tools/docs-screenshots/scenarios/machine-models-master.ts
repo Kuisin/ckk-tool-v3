@@ -1,5 +1,5 @@
 /**
- * 作業場所マスタ (MS0D) の「機種」— 登録・機械への割り当て・使用中は削除できない。
+ * 作業場所マスタ (OL11) の「機種」— 登録・機械への割り当て・使用中は削除できない。
  *
  * シード（masters-demo-seed）: NC旋盤 A型（NC-01・NC-02）/ マシニング V5（MC-01）/
  * 円筒研磨機 C型（GR-01・GR-02）。加工プログラムは production-demo-seed が機種に当てる。
@@ -40,9 +40,9 @@ export const machineModelsMaster: Scenario = {
   user: "admin",
   steps: [
     {
-      caption: "作業場所 (MS0D) を開く —「作業場所」「機種」のタブ。機械の表に機種が出る",
+      caption: "作業場所 (OL11) を開く —「作業場所」「機種」のタブ。機械の表に機種が出る",
       run: async (s) => {
-        await s.goto("/master/work-locations");
+        await s.goto("/org/work-locations");
         await s.see("切削エリア");
         s.check("タブが 2 つ（作業場所 / 機種）", (await s.page.getByRole("tab", { name: "作業場所" }).count()) === 1 && (await s.page.getByRole("tab", { name: "機種" }).count()) === 1);
         const nc01 = (await locationRow(s, "NC-01").innerText()).replace(/\s+/g, " ");

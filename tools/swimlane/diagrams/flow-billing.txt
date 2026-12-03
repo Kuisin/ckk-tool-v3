@@ -89,35 +89,35 @@ icon: #circle-x;
 /prop/
 
 <APP_SY0J>
-label: SY0J;
+label: XC11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_BL02>
-label: BL02;
+label: BC11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_BL11>
-label: BL11;
+label: BI12;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_BL01>
-label: BL01;
+label: BI11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_CM01>
-label: CM01;
+label: GT11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -205,7 +205,7 @@ elseif (あり) than #orange
   [role_acct: 追加費用を足す] <block_apply>
   label: 追加費用;
   props: APP_BL01,INV;
-  desc: 料金マスタの費目から追加費用を足す。合計が引き直され、承認状態は未承認へ戻る。;
+  desc: 料金項目の費目から追加費用を足す。合計が引き直され、承認状態は未承認へ戻る。;
   if (発行前承認) is (差し戻し) than #red
     [role_acct: 直して再依頼する] <block_reject>
     label: 差し戻し;

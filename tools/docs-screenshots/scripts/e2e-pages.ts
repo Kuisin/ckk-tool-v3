@@ -21,6 +21,7 @@
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { roleDatabaseUrl } from "./db-roles";
 
 const HERE = join(fileURLToPath(import.meta.url), "../..");
 const REPO = resolve(HERE, "../..");
@@ -94,7 +95,7 @@ async function main(): Promise<void> {
         // 割れ、hydration の #418 が「環境差」として混ざる。実際に TZ 依存の
         // hydration 不一致は別の欠陥として見張る（page-load.spec.ts は
         // ブラウザ側を Asia/Tokyo に固定している）。
-        env: { ...process.env, TZ: "Asia/Tokyo", DATABASE_URL, AUTH_SECRET, AUTH_URL: APP_URL, NODE_ENV: "production" },
+        env: { ...process.env, TZ: "Asia/Tokyo", DATABASE_URL: roleDatabaseUrl(DATABASE_URL, "app"), AUTH_SECRET, AUTH_URL: APP_URL, NODE_ENV: "production" },
         stdio: "inherit",
       });
       await waitForApp();

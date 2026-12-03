@@ -293,7 +293,7 @@ export interface WorkOrderView {
   materialItemId: number | null;
   materialCode: string | null;
   materialName: string | null;
-  /** 完成品の保管場所（保管場所マスタ MS0E。null = 未指定）。 */
+  /** 完成品の保管場所（保管場所マスタ OL21。null = 未指定）。 */
   storageLocationId: number | null;
   /**
    * 不足 / 超過分もそのまま納品してよいロットか（§8 過不足納品）。
@@ -305,7 +305,7 @@ export interface WorkOrderView {
   storageLocationName: string | null;
   /**
    * この指示書が作る製品の品目 id（items.id）。製品ピッカー・工程リストの
-   * 解決・製品マスタ (MS04) へのリンクがすべてこの 1 つの id 空間を見る。
+   * 解決・製品マスタ (MP11) へのリンクがすべてこの 1 つの id 空間を見る。
    */
   productItemId: number | null;
   /** 工程ルート出所（未使用 = null）。 */

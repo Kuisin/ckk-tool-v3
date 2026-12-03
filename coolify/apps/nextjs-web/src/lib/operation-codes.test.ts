@@ -1,28 +1,48 @@
 /**
- * operation-codes.test.ts — app-list.ts ↔ operation-codes.ts の整合を守る。
+ * operation-codes.test.ts — 操作コードの規則を守る（_specs/operation-code.md）。
  *
- * なぜ必要か:
- *   アプリを 1 つ足すたびに 2 つのレジストリを手で直す必要があり、片方を忘れると
- *   「ホームにはカードが出るのに操作コード検索では出ない」という半端な状態になる。
- *   実際に SY0C（注文書取込）がその状態でしばらく放置された。型では守れないので
- *   テストで守る。
+ * コードは `app-list.ts` にしか書かない（`operation-codes.ts` はそこから組み立てる）
+ * ので、「2 つのレジストリの食い違い」はもう起きない。ここで守るのは規則のほう:
+ * 形式・重複なし・1 文字目とカテゴリの一致・ランチャーの並び = コード順・
+ * 親子の関係。どれも型では守れない。
  */
 import { describe, expect, it } from "vitest";
 import {
   type AppCategory,
   appList,
+  appTabs,
+  CATEGORY_CODE,
   CATEGORY_COLORS,
+  CATEGORY_ORDER,
   getAppsByCategory,
   isAppCategory,
+  launcherApps,
 } from "./app-list";
 import {
   OPERATION_CODE_PATTERN,
   OPERATION_CODES,
   resolveOperationCode,
+  toDetailOperationCode,
+  toListOperationCode,
+  toNewOperationCode,
 } from "./operation-codes";
 
+/** 旧方式（英字 2 + モード + 連番）の接頭辞。新しいコードと紛れないよう使わない。 */
+const OLD_PREFIXES = [
+  "CM",
+  "SA",
+  "PU",
+  "PD",
+  "ST",
+  "SH",
+  "BL",
+  "MS",
+  "DC",
+  "SY",
+];
+
 describe("operation code registry", () => {
-  it("すべてのコードが 4 文字の形式に一致する", () => {
+  it("すべてのコードが 英字 2 + 数字 2 に一致する", () => {
     for (const entry of OPERATION_CODES) {
       expect(
         OPERATION_CODE_PATTERN.test(entry.code),
@@ -43,12 +63,11 @@ describe("operation code registry", () => {
     }
   });
 
-  it("code は categoryCode + mode + index から組み立てられている", () => {
-    for (const entry of OPERATION_CODES) {
-      expect(entry.code).toBe(
-        `${entry.categoryCode}${entry.mode}${entry.index}`,
-      );
-    }
+  it("旧方式の接頭辞を使っていない", () => {
+    const clashes = OPERATION_CODES.filter((e) =>
+      OLD_PREFIXES.includes(e.code.slice(0, 2)),
+    ).map((e) => e.code);
+    expect(clashes).toEqual([]);
   });
 
   it("カテゴリはアプリカテゴリか共通のいずれか", () => {
@@ -57,55 +76,118 @@ describe("operation code registry", () => {
       expect(ok, `${entry.code} の category=${entry.category}`).toBe(true);
     }
   });
+
+  it("同じアプリの別画面へ読み替えられる", () => {
+    expect(toNewOperationCode("SQ11")).toBe("SQ12");
+    expect(toDetailOperationCode("SQ12")).toBe("SQ13");
+    expect(toListOperationCode("SQ13")).toBe("SQ11");
+    // 注文明細は新規を持たない
+    expect(toNewOperationCode("SO21")).toBeNull();
+  });
 });
 
-describe("app-list ↔ operation-codes parity", () => {
-  it("appList の operationCode はすべて操作コードとして解決できる", () => {
-    const missing = appList
-      .filter((app) => resolveOperationCode(app.operationCode) === null)
-      .map((app) => `${app.operationCode} (${app.label} / key=${app.key})`);
-    expect(
-      missing,
-      "operation-codes.ts への登録漏れ — ランチャー検索に出ない",
-    ).toEqual([]);
+describe("app-list の操作コード", () => {
+  it("1 文字目がカテゴリの文字と一致する", () => {
+    const wrong = appList
+      .filter((app) => app.operationCode[0] !== CATEGORY_CODE[app.category])
+      .map((app) => `${app.operationCode} ${app.key} (${app.category})`);
+    expect(wrong).toEqual([]);
   });
 
-  it("解決したエントリのカテゴリと href が appList と一致する", () => {
+  it("ランチャーに並ぶアプリは一覧コード（末尾 1）を持つ", () => {
+    const wrong = launcherApps
+      .filter((app) => !app.operationCode.endsWith("1"))
+      .map((app) => `${app.operationCode} ${app.key}`);
+    expect(wrong).toEqual([]);
+  });
+
+  it("親を持つ行は、親と同じ 3 文字で始まり、末尾が 1 でも 3 でもない", () => {
     for (const app of appList) {
-      const entry = resolveOperationCode(app.operationCode);
-      if (!entry) continue; // 上のテストが報告する
-      expect(entry.category, `${app.operationCode} のカテゴリ`).toBe(
-        app.category,
+      if (!app.parent) continue;
+      const parent = appList.find((a) => a.key === app.parent);
+      expect(parent, `${app.key} の親 ${app.parent}`).toBeDefined();
+      if (!parent) continue;
+      expect(parent.parent, `${app.key} の親は親を持たない`).toBeUndefined();
+      expect(parent.category).toBe(app.category);
+      expect(app.operationCode.slice(0, 3)).toBe(
+        parent.operationCode.slice(0, 3),
       );
-      expect(entry.href, `${app.operationCode} の href`).toBe(app.href);
+      expect(["1", "3"]).not.toContain(app.operationCode[3]);
     }
   });
 
-  it("一覧コード（mode=0）は appList かダッシュボードのどちらかに対応する", () => {
-    const appCodes = new Set(appList.map((app) => app.operationCode));
-    const orphans = OPERATION_CODES.filter(
-      (entry) =>
-        entry.mode === "0" &&
-        entry.code !== "CM00" &&
-        !appCodes.has(entry.code),
-    ).map((entry) => `${entry.code} (${entry.label})`);
-    expect(
-      orphans,
-      "operation-codes.ts にあるが appList に無い一覧コード",
-    ).toEqual([]);
+  it("appList はカテゴリ順で、ファミリーがまとまり、その中はコード順", () => {
+    // カテゴリの中でファミリーをどの順に並べるかは業務の流れで決める
+    // （SP 価格 → SQ 見積 → SO 注文）。守るのは「まとまっていること」。
+    const ranks = appList.map((a) => CATEGORY_ORDER.indexOf(a.category));
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+
+    const closed = new Set<string>();
+    let previous = "";
+    for (const app of appList) {
+      const family = app.operationCode.slice(0, 2);
+      if (family !== previous.slice(0, 2)) {
+        expect(closed.has(family), `${family} が離れて 2 回出てくる`).toBe(
+          false,
+        );
+        if (previous) closed.add(previous.slice(0, 2));
+      } else {
+        expect(
+          app.operationCode > previous,
+          `${previous} の後ろに ${app.operationCode}`,
+        ).toBe(true);
+      }
+      previous = app.operationCode;
+    }
+  });
+
+  it("ファミリー内のアプリ番号は 1 から詰めて振られている", () => {
+    const byFamily = new Map<string, Set<number>>();
+    for (const app of launcherApps) {
+      const family = app.operationCode.slice(0, 2);
+      const set = byFamily.get(family) ?? new Set<number>();
+      set.add(Number(app.operationCode[2]));
+      byFamily.set(family, set);
+    }
+    for (const [family, numbers] of byFamily) {
+      const expected = Array.from({ length: numbers.size }, (_, i) => i + 1);
+      expect([...numbers].sort(), `ファミリー ${family}`).toEqual(expected);
+    }
+  });
+
+  it("appList の operationCode と href はレジストリから引ける", () => {
+    for (const app of appList) {
+      const entry = resolveOperationCode(app.operationCode);
+      expect(entry?.href, app.operationCode).toBe(app.href);
+      expect(entry?.category, app.operationCode).toBe(app.category);
+    }
+  });
+
+  it("タブを持つアプリは親が先頭に来る", () => {
+    expect(appTabs("login-history").map((t) => t.key)).toEqual([
+      "activity-log",
+      "login-history",
+    ]);
+    // 新規画面として開く子（手動入出庫）はタブにならない
+    expect(appTabs("inventory-movements")).toEqual([]);
+    expect(appTabs("quotes")).toEqual([]);
   });
 });
 
 describe("category maps", () => {
-  it("getAppsByCategory がすべてのカテゴリを網羅している", () => {
-    const covered = getAppsByCategory().map((section) => section.category);
-    const declared = Object.keys(CATEGORY_COLORS) as AppCategory[];
-    expect([...covered].sort()).toEqual([...declared].sort());
+  it("カテゴリの並び・色・文字が同じ集合を持つ", () => {
+    const declared = (Object.keys(CATEGORY_COLORS) as AppCategory[]).sort();
+    expect([...CATEGORY_ORDER].sort()).toEqual(declared);
+    expect((Object.keys(CATEGORY_CODE) as AppCategory[]).sort()).toEqual(
+      declared,
+    );
+    const letters = Object.values(CATEGORY_CODE);
+    expect(new Set(letters).size).toBe(letters.length);
   });
 
-  it("すべてのアプリがいずれかのカテゴリセクションに現れる", () => {
+  it("ランチャーのアプリがすべていずれかのカテゴリセクションに現れる", () => {
     const grouped = getAppsByCategory().flatMap((section) => section.apps);
-    expect(grouped.length).toBe(appList.length);
+    expect(grouped.length).toBe(launcherApps.length);
   });
 
   it("アプリのキーが重複していない", () => {

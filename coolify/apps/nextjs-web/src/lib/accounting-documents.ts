@@ -2,7 +2,7 @@
  * lib/accounting-documents.ts — 会計文書の永続化（転記・反対仕訳）。server-only.
  *
  * SAP の会計文書（BKPF/BSEG）を参考に、**転記した瞬間に仕訳行を固定して
- * DB へ残す**。以後マスタ（税区分・取引先の科目コード・SY0J 設定）が変わっても
+ * DB へ残す**。以後マスタ（税区分・取引先の科目コード・XC11 設定）が変わっても
  * 転記済みの文書は動かない。訂正は行を書き換えず、**反対仕訳**（貸借を入れ替えた
  * 別の文書。SAP FB08 と同じ形）で行う。
  *
@@ -202,7 +202,7 @@ export async function fetchAccountingDocumentByNumber(
   return row ? toSummary(row) : null;
 }
 
-/** 一覧（SY0J 文書履歴）— 全社の会計文書を新しい順で。 */
+/** 一覧（XC11 文書履歴）— 全社の会計文書を新しい順で。 */
 export async function fetchAccountingDocuments(
   status?: "POSTED" | "REVERSED",
 ): Promise<AccountingDocumentSummary[]> {

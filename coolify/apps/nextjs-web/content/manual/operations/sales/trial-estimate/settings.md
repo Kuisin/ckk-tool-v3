@@ -1,9 +1,9 @@
 ---
-title: "価格試算計算 — 設定マニュアル"
+title: "価格試算設定 — 設定マニュアル"
 description: "価格試算アプリが単価をどう計算するかを、管理者が決めるためのアプリです。"
 screenshots: [trial-pricing-hub-01, trial-pricing-criteria-01, trial-pricing-tool-types-01, trial-pricing-material-policy-01, trial-pricing-custom-inputs-01, trial-pricing-lookups-01]
 ---
-[価格試算](/manual/ja/operations/sales/trial-estimate/user)アプリが **単価をどう計算するか** を、管理者が決めるためのアプリです。操作コードは `SY02` です。
+[価格試算](/manual/ja/operations/sales/trial-estimate/user)アプリが **単価をどう計算するか** を、管理者が決めるためのアプリです。操作コードは `CP11` です。
 
 計算のしかた自体を変える画面なので、**社内の決まりを分かっている担当者だけ** が触ってください。
 
@@ -33,7 +33,7 @@ screenshots: [trial-pricing-hub-01, trial-pricing-criteria-01, trial-pricing-too
 
 ## 開き方
 
-ホーム画面の「システム」の中にある **価格試算計算** を押します。または、画面上の検索欄に `SY02` と入れます。
+ホーム画面の「業務設定」の中にある **価格試算設定** を押します。または、画面上の検索欄に `CP11` と入れます。
 
 ## 変えても過去の価格試算は変わりません
 
@@ -47,7 +47,7 @@ screenshots: [trial-pricing-hub-01, trial-pricing-criteria-01, trial-pricing-too
 
 アプリを開くと、6 つのカードが並びます。カードを押すと、それぞれの設定画面が開きます。
 
-![価格試算計算のトップ画面](../../../assets/screenshots/trial-pricing-hub-01.png)
+![価格試算設定のトップ画面](../../../assets/screenshots/trial-pricing-hub-01.png)
 
 - 「**計算基準**」… 単価を組み立てる部品の一覧です。
 - 「**工具種管理**」… 工具の種類の追加・削除と、種類ごとの設定です。

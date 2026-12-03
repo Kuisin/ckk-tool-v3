@@ -81,7 +81,7 @@ line \`productId\` is the *service* being sold, not the tool: the tool is a
 separate field and is not exposed here yet.
 
 **Outbound webhooks** — business changes are also *pushed* to endpoints an
-administrator registers (SY0I), signed per the Standard Webhooks scheme
+administrator registers (XA11), signed per the Standard Webhooks scheme
 (\`webhook-id\`, \`webhook-timestamp\`, \`webhook-signature\`). An event is a
 **signal, not a payload**: it names the resource and what changed, never the
 values. Pull the row from the matching list endpoint. Delivery is at-least-once

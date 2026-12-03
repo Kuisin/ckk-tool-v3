@@ -3,7 +3,7 @@ title: "再研磨服务 — 操作手册"
 description: "把再研磨这项服务本身登记为一个品目，并在此设定价格。"
 screenshots: [master-regrind-item-list-01]
 ---
-把**再研磨这件事本身**登记为一个品目，并在此设定价格的应用。操作代码为 `MS0H`。
+把**再研磨这件事本身**登记为一个品目，并在此设定价格的应用。操作代码为 `MP21`。
 
 > ⚠️ 本应用目前 **仅在测试环境** 中可用。在正式投入使用之前，画面和操作步骤可能会有变化。
 
@@ -22,8 +22,8 @@ screenshots: [master-regrind-item-list-01]
 
 | | 在哪里登记 | 表示什么 |
 |---|---|---|
-| **再研磨服务** | 本画面（`MS0H`） | 我方**出售的服务**。价格挂在这里 |
-| **要研磨的刀具** | [产品](/manual/zh/operations/masters/product/user)（`MS04`） | 从客户处**代管、加工后返还的实物**。多为 他社产品 |
+| **再研磨服务** | 本画面（`MP21`） | 我方**出售的服务**。价格挂在这里 |
+| **要研磨的刀具** | [产品](/manual/zh/operations/masters/product/user)（`MP11`） | 从客户处**代管、加工后返还的实物**。多为 他社产品 |
 
 刀具不是卖品，因此没有价格，也没有[价格表](/manual/zh/operations/sales/price-list/user)。也就是说，**无需按刀具型号逐个设定价格**——价格由本画面的行持有。
 
@@ -194,7 +194,7 @@ A. 请为该客户建立[价格表](/manual/zh/operations/sales/price-list/user)
 A. 编号为自动生成，无法更改。请停用该行并重新建立一行。
 
 **Q. 要研磨的刀具也在本画面登记吗？**
-A. 不。刀具在[产品](/manual/zh/operations/masters/product/user)（`MS04`）中登记。其他厂商制造的刀具请登记为「他社产品」。
+A. 不。刀具在[产品](/manual/zh/operations/masters/product/user)（`MP11`）中登记。其他厂商制造的刀具请登记为「他社产品」。
 
 <!-- permissions:start -->
 ## 所需权限

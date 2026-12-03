@@ -9,7 +9,7 @@ import { type LocalizedText, localized } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 /**
- * 素材 一覧 (MS06).
+ * 素材 一覧 (MM11).
  *
  * 行の id は **items.id**（品目統合 第 3 段）。黒皮研磨だけは items 側に FK が
  * 無い（コード 1 文字を持つだけ）ので、名称は構成マスタを 1 回読んで引き当てる

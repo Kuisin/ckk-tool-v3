@@ -17,7 +17,7 @@
  * 管理画面（nextjs-web = 別プロセス）が端末を取り消し / 無効化 / リンク解除 /
  * 鍵リセットしたときは pg_notify（kiosk-events.ts）で合図が届き、その端末の
  * ソケットを閉じる。閉じないと端末側は繋いだまま 30s ごとに活動時刻が刻まれ、
- * 止めたはずの端末が SY09 で「オンライン」のまま残る（display-ws-server と同型）。
+ * 止めたはずの端末が KD11 で「オンライン」のまま残る（display-ws-server と同型）。
  *
  * メッセージ形状は nextjs-web 側 useKioskPresence.ts と twin — 両方同時に更新。
  */

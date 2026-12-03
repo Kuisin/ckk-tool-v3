@@ -1,9 +1,9 @@
 ---
-title: "App Management — Operation Manual"
+title: "Apps — Operation Manual"
 description: "An app that uses switches to choose which apps appear on everyone's screen."
 screenshots: [settings-apps-01, settings-apps-filter-01, settings-apps-switch-01, launcher-01]
 ---
-An app that **uses switches** to choose which apps appear on everyone's screen. The operation code is `SY05`.
+An app that **uses switches** to choose which apps appear on everyone's screen. The operation code is `ZA11`.
 
 When you turn a switch off, that app disappears from everyone's home screen. The data is not deleted.
 
@@ -18,27 +18,28 @@ When you turn a switch off, that app disappears from everyone's home screen. The
 
 - **dev（検証）(dev — testing)** … the screen used for practice and checking. It is a place to try things out, not the real work data.
 - **main（本番）(main — production)** … the real screen that everyone uses for their daily work.
-- **操作コード (operation code)** … the four-character code fixed for each app (such as `SA02`). Type it into the search box at the top of the screen to jump to that app.
+- **操作コード (operation code)** … the four-character code fixed for each app (such as `SP21`). Type it into the search box at the top of the screen to jump to that app.
 
 ## Before you start
 
 - You need **system administration permission** to open this app. If you cannot open it, please ask your system administrator.
-- The practice screen and the real screen **each keep their own settings**. Whether an app appears on the real screen is switched in **App Management opened on the real screen**. Pressing the 「main（本番）」 switch on the practice screen does not change the real screen.
+- The practice screen and the real screen **each keep their own settings**. Whether an app appears on the real screen is switched in **Apps opened on the real screen**. Pressing the 「main（本番）」 switch on the practice screen does not change the real screen.
 - When you flip a switch, **it changes on everyone's screen straight away**. If you turn off a real switch during working hours, the app stops working for people at that moment. Please take care over the timing.
+- To prevent mis-taps, **pressing a main (production) switch asks you to confirm first**. It only changes when you press "Publish" or "Unpublish". If in doubt, press "Cancel" and nothing changes.
 
 ## How to open it
 
-Press **アプリ管理** (App Management) inside 「システム」 (System) on the home screen. Or type `SY05` into the search box at the top of the screen.
+Press **アプリ** (Apps) inside 「システム管理」 (Administration) on the home screen. Or type `ZA11` into the search box at the top of the screen.
 
 ## How to read the screen
 
 When you open the app, the apps in the system are listed.
 
-![App Management list screen](../../../assets/screenshots/settings-apps-01.png)
+![Apps list screen](../../../assets/screenshots/settings-apps-01.png)
 
 - **カテゴリ** (Category) … the group the app belongs to (一般 (general) / 販売 (sales) / 購買 (purchasing) / 生産 (production) / 在庫 (inventory) / 出荷 (shipping) / 請求 (billing) / マスタ (master data) / ドキュメント (documents) / システム (system)).
 - **アプリ** (App) … the name of the app.
-- **操作コード** (Operation code) … the four-character code such as `SY05`.
+- **操作コード** (Operation code) … the four-character code such as `ZA11`.
 - **dev（検証）** … the switch for whether the app appears on the practice screen.
 - **main（本番）** … the switch for whether the app appears on the real screen.
 
@@ -113,7 +114,7 @@ The switch is saved **per environment** (the test and production sites are separ
 A. Either you do not have permission to change it, or the connection failed. Changing a switch needs system administration permission. Please ask your system administrator.
 
 **Q. I turned a switch on, but the app does not appear on someone's screen.**
-A. The switch only decides whether the app appears on screen at all. Separately from that, the person also needs permission to use that app. Please check that person's permissions in [User Management](/manual/en/operations/system/user-management/user).
+A. The switch only decides whether the app appears on screen at all. Separately from that, the person also needs permission to use that app. Please check that person's permissions in [Users](/manual/en/operations/system/user-management/user).
 
 **Q. The app I want to use is not in this list.**
 A. This list is built automatically from the apps that are part of the system. Adding a new app needs work by the development side. Please ask your system administrator.
@@ -122,7 +123,7 @@ A. This list is built automatically from the apps that are part of the system. A
 A. Press it again to turn it back on and it returns immediately. No data has been lost.
 
 **Q. I want to know who changed a switch, and when.**
-A. You can check in the [Activity Log](/manual/en/operations/system/activity-log/user). Narrow 「**対象**」 (Target) to 「**アプリ管理**」 (App Management) and only the switch changes are listed.
+A. You can check in the [Activity Log](/manual/en/operations/system/activity-log/user). Narrow 「**対象**」 (Target) to 「**アプリ**」 (Apps) and only the switch changes are listed.
 
 **Q. I turned on the 「main（本番）」 switch on the real screen, but the app does not appear.**
 A. 「取引先ポータル」 (Partner portal) and 「API クライアント」 (API clients) are apps that are still being prepared. For now they can only be used on the practice screen. Their 「main（本番）」 switch is 「**固定**」 (Locked) and cannot be turned on.

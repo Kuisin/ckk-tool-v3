@@ -3,7 +3,7 @@ title: "工程マスタ — 操作マニュアル"
 description: "「切断」「円筒加工」「製作検査」など、工場で行う作業の種類を登録しておくアプリです。指示書はここに登録した工程を並べて作られます。"
 screenshots: [master-process-step-list-01, master-process-step-new-01, master-process-step-deps-01, master-process-step-detail-01, master-process-step-dependencies-01, master-process-step-locations-01]
 ---
-「切断」「円筒加工」「製作検査」など、工場で行う **作業の種類** を登録しておくアプリです。操作コードは `MS08` です。
+「切断」「円筒加工」「製作検査」など、工場で行う **作業の種類** を登録しておくアプリです。操作コードは `MR11` です。
 
 [指示書](/manual/ja/operations/production/work-order/user) の工程は、ここに登録したものの中から選んで並べます。ここに無い作業は、指示書でも選べません。
 

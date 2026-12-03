@@ -3,7 +3,7 @@
  *
  * キオスク端末の /api/kiosk/setup/begin と**同じ形**。リンクリクエスト
  * （display_link_requests: 12桁・10分）を作り、/display が QR + テキストで
- * 表示する。管理者は SY09 でこのコードを入力/スキャンし、**オープン
+ * 表示する。管理者は KD11 でこのコードを入力/スキャンし、**オープン
  * （PENDING）なプロファイルにのみ**リンクできる。
  *
  * 成立は /api/display/setup/link-status のポーリングで検知する。

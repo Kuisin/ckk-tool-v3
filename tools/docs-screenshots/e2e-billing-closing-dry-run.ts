@@ -1,7 +1,7 @@
 /**
  * e2e-billing-closing-dry-run.ts — ad-hoc Playwright check (not part of CI,
  * see README「通し確認」/ memory worktree-local-ui-verification) for the
- * 締日処理 (BL02) の「実行は今日まで + 試算は未来日も見られる」規則。
+ * 締日処理 (BC11) の「実行は今日まで + 試算は未来日も見られる」規則。
  *
  * What this guards:
  *   runClosing は 1 回の実行で **2 つの時計**を見ていた — 候補集めは指定日

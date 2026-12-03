@@ -3,7 +3,7 @@ title: "Activity Log — User Manual"
 description: "An app that lets you look up, across the whole system, who changed which data, when, and how."
 screenshots: [settings-activity-01, settings-activity-filter-01, settings-activity-detail-01, settings-activity-diff-01]
 ---
-This app lets you look up, across the whole system, **who changed which data, when, and how**. The operation code is `SY07`.
+This app lets you look up, across the whole system, **who changed which data, when, and how**. The operation code is `ZL11`.
 
 It is a view-only app. You cannot correct or erase any record from this screen.
 
@@ -24,13 +24,13 @@ It is a view-only app. You cannot correct or erase any record from this screen.
 ## Before you start
 
 - You need the **Personal data access** (`personal_data`) permission to open this app. If it will not open, please ask your system administrator.
-- Holding the permission is not enough to open the list (the cross-document search) or the details of one record. Request "**Cross-document activity search**" and "**Activity log detail**" in [Privileged access](/manual/en/operations/system/privileged-access/user) (`SY0G`); you can use them only during the period another person approves. After approval, your time starts counting down **from the first time you open this screen**.
+- Holding the permission is not enough to open the list (the cross-document search) or the details of one record. Request "**Cross-document activity search**" and "**Activity log detail**" in [Privileged access](/manual/en/operations/system/privileged-access/user) (`ZU21`); you can use them only during the period another person approves. After approval, your time starts counting down **from the first time you open this screen**.
 - The 「**履歴**」 (History) tab on each document's own screen does not need this approval.
 - If you only want the history of one particular document, the **「履歴」 (History) tab on that document's own screen** will find it faster. The contents are the same.
 
 ## How to open it
 
-On the home screen, under 「システム」 (System), press **操作履歴** (Activity Log). Or type `SY07` into the search box at the top of the screen.
+On the home screen, under 「システム管理」 (Administration), press **操作履歴** (Activity Log). Or type `ZL11` into the search box at the top of the screen.
 
 ## What is recorded and what is not
 
@@ -81,7 +81,7 @@ Click a row in the list and the screen for that single record opens.
 
 At the very top, one sentence says who did what. Below it you will see the date/time, operation, target, record, user, and related page.
 
-- Click the name under 「**ユーザー**」 (User) and that person's details open in [ユーザー管理](/manual/en/operations/system/user-management/user) (User Management).
+- Click the name under 「**ユーザー**」 (User) and that person's details open in [ユーザー](/manual/en/operations/system/user-management/user) (Users).
 - When a document name appears under 「**関連ページ**」 (Related page), you can move to that document's screen.
 - A button also appears at the top right of the screen: 「**〈app name〉を開く**」 (Open 〈app name〉). Press it and the document that was changed opens directly. If the document cannot be narrowed down to a single one, the button reads 「**〈app name〉で表示**」 (Show in 〈app name〉) instead, and it opens that app's list already filtered.
 
@@ -138,13 +138,13 @@ A. The quickest way is to open that quote's screen and look at the 「**履歴**
 A. Set a period with 「**開始日**」 (Start date) and 「**終了日**」 (End date), or move to later pages below the table. Also check that you have not set too many conditions.
 
 **Q. I want to know who logged in.**
-A. You cannot tell from this screen. Sign-in records live in [Login History](/manual/en/operations/system/login-history/user) (`SY0D`).
+A. You cannot tell from this screen. Sign-in records live in [Login History](/manual/en/operations/system/login-history/user) (`ZL14`).
 
 **Q. 「ユーザー」 says 「システム」. Who did it?**
 A. It was not a person — the system did it automatically. Overnight automatic processing and data imports are examples of this.
 
-**Q. What are the records where 「対象」 says 「アプリ管理」 (App Management)?**
-A. They are records of apps being switched on or off for display in [アプリ管理](/manual/en/operations/system/app-management/user) (App Management).
+**Q. What are the records where 「対象」 says 「アプリ」 (Apps)?**
+A. They are records of apps being switched on or off for display in [アプリ](/manual/en/operations/system/app-management/user) (Apps).
 
 **Q. The 「〈app name〉を開く」 button does not appear at the top right.**
 A. If the record cannot be narrowed down to a single document, the button does not appear. Note down the number shown under 「レコード」 and look for it on that app's screen.
@@ -163,7 +163,7 @@ Viewing only needs *View*. Where a screen offers adding, changing or deleting, e
 
 ### Operations that need approval
 
-Holding the permission is not enough for the operations below. You **request them in Privileged Access (SY0G) and may act only for the window someone else approves**.
+Holding the permission is not enough for the operations below. You **request them in Privileged Access (ZU21) and may act only for the window someone else approves**.
 
 | Operation | Permission | What it unlocks |
 | --- | --- | --- |

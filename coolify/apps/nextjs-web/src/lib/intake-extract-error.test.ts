@@ -217,7 +217,7 @@ describe("AI プロバイダ由来の失敗", () => {
 
   it("原因ごとに次の一手を書き分ける", () => {
     expect(po("auth").summary).toContain("認証");
-    expect(po("auth").hint).toContain("SY0E");
+    expect(po("auth").hint).toContain("XI11");
     expect(po("model_not_found").hint).toContain("モデル名");
     expect(po("no_vision").summary).toContain("画像");
     // 429 でも「po-extract が混んでいる」ではなくプロバイダの話にする
@@ -235,7 +235,7 @@ describe("AI プロバイダ由来の失敗", () => {
     const f = po("bad_sampling");
     expect(f.summary).toContain("生成パラメータ");
     expect(f.retryable).toBe(false);
-    expect(f.hint).toContain("SY0E");
+    expect(f.hint).toContain("XI11");
   });
 
   it("知らない ai_* は既存の分類へ素通しする", () => {

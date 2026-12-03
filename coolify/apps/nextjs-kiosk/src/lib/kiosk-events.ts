@@ -1,7 +1,7 @@
 /**
  * kiosk-events.ts — 共有端末宛の合図（Postgres LISTEN/NOTIFY）。
  *
- * display-events.ts の端末版。管理画面（nextjs-web の SY09）が端末を
+ * display-events.ts の端末版。管理画面（nextjs-web の KD11）が端末を
  * 取り消し / 無効化 / リンク解除 / 鍵リセットした瞬間に、この WS サーバーが
  * その端末のソケットを閉じるための経路。閉じないと端末は繋いだまま
  * 30s ごとに last_activity_at を刻み続け、止めたはずの端末が「オンライン」

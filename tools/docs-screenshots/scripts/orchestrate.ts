@@ -68,6 +68,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { shots } from "../manifest";
+import { ROLE_LOGIN_SQL, roleDatabaseUrl } from "./db-roles";
 
 const HERE = join(fileURLToPath(import.meta.url), "../..");
 const REPO = resolve(HERE, "../..");
@@ -131,12 +132,12 @@ const SEED_FILES_POST = [
   "sql/purchase-demo-seed.sql",
   "sql/production-demo-seed.sql",
   "sql/shipping-billing-demo-seed.sql",
-  // 一般カテゴリ（CM02 フォーム / CM03 社内文書）。作成者が demo_shot なので
+  // 一般カテゴリ（GF11 フォーム / GD11 社内文書）。作成者が demo_shot なので
   // screenshot-user-seed（PRE）の後ならどこでもよいが、system-demo-seed の
   // 監査ログ正規化より前に置く。
   "sql/general-demo-seed.sql",
   "sql/system-demo-seed.sql",
-  // 再研磨品目（MS0H）だけ。工程リスト・注文・価格表は**作らない** —
+  // 再研磨品目（MP21）だけ。工程リスト・注文・価格表は**作らない** —
   // 理由はシードの頭に書いてある（既存の撮影がずれる / e2e の自動選択が止まる）。
   "sql/regrind-demo-seed.sql",
   // キオスク撮影用の端末（既知トークン）+ カード（PIN 4321・demo_shot 割当）。
@@ -354,6 +355,11 @@ function seed(): void {
     log(`seed: ${f}`);
     psqlFile(join(SHARED_DB, f));
   }
+  // アプリは本番と同じロール（app / kiosk）で繋ぐ（scripts/db-roles.ts）。
+  // 権限はシードのあと — grants.sql は「いまある表」に付けるので最後に流す。
+  log("grants.sql + app / kiosk ロール");
+  psqlFile(join(SHARED_DB, "sql/grants.sql"));
+  psqlInput(ROLE_LOGIN_SQL);
   log("seeding complete");
 }
 
@@ -400,7 +406,7 @@ async function startKiosk(): Promise<void> {
     cwd: NEXTJS_KIOSK,
     env: {
       ...process.env,
-      DATABASE_URL,
+      DATABASE_URL: roleDatabaseUrl(DATABASE_URL, "kiosk"),
       NODE_ENV: "production",
       PORT: String(KIOSK_PORT),
       KIOSK_WS_SECRET: "docs-screenshots-fixed-ws-secret",
@@ -452,15 +458,15 @@ async function startAppInstance(
     cwd: NEXTJS_WEB,
     env: {
       ...process.env,
-      DATABASE_URL,
+      DATABASE_URL: roleDatabaseUrl(DATABASE_URL, "app"),
       AUTH_SECRET,
       AUTH_URL: url,
       ...(EXTERNAL_DATABASE_URL ? {} : { GOTENBERG_URL }),
       NODE_ENV: "production",
       APP_ENV: appEnv,
-      // 外向き Webhook（SY0I）は署名鍵を暗号化して保管する鍵が無いと「暗号鍵が
+      // 外向き Webhook（XA11）は署名鍵を暗号化して保管する鍵が無いと「暗号鍵が
       // 設定されていません」の警告を出す。撮影用の固定値（本物の秘密ではない）。
-      // dev だけに渡す — main の撮影（SY0E AI プロバイダの未設定表示など）は変えない。
+      // dev だけに渡す — main の撮影（XI11 AI プロバイダの未設定表示など）は変えない。
       ...(appEnv === "dev"
         ? { SETTINGS_ENCRYPTION_KEY: "docs-screenshots-fixed-settings-key-not-production" }
         : {}),

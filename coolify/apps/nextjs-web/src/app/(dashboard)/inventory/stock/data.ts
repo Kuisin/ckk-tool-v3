@@ -1,5 +1,5 @@
 /**
- * data.ts — 在庫一覧 (ST02) のサーバーサイド取得・マッピング。
+ * data.ts — 保管場所別在庫 (IS14) のサーバーサイド取得・マッピング。
  *
  * app.item_inventory は 製品在庫 (product_inventory) / 素材在庫
  * (material_inventory) を統合した鏡テーブル（inventory.prisma 冒頭コメント参照。
@@ -100,7 +100,7 @@ export interface StockOverviewListResult {
 }
 
 /**
- * 一覧 (ST02)。スコープ（RBAC）: 拠点。
+ * 一覧 (IS14)。スコープ（RBAC）: 拠点。
  *
  * 並びは **拠点 → 保管場所 → 棚 → 品目**。倉庫を歩く順で読めるようにするため
  * （更新日順だと「同じ棚のもの」が散らばって、この画面の用途に合わない）。

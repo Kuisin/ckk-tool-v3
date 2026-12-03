@@ -1,5 +1,5 @@
 /**
- * model.ts — 製品在庫 (PD04) view-model types。pure / client-safe のみ。
+ * model.ts — 製品在庫 (IS11) view-model types。pure / client-safe のみ。
  *
  * id = product_inventory.id (uuid) — URL id と同一。
  * 工程内（進行中の指示書に乗っている本数）は在庫レコードではなく、工程数量から

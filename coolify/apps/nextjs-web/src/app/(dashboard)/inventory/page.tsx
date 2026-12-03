@@ -55,7 +55,7 @@ async function fetchPlantStorageOptions(): Promise<TransferPlantOption[]> {
   }));
 }
 
-/** 在庫管理 (PD04) — 製品・素材・仕掛品・工程内・ロケーションの統合ビュー。 */
+/** 在庫台帳 (IS11) — 製品・素材・仕掛品・工程内・ロケーションの統合ビュー。 */
 export default async function UnifiedInventoryPage() {
   const denied = await requireAppRead("inventory");
   if (denied) return denied;

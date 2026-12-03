@@ -1,5 +1,5 @@
 /**
- * webhooks-admin.ts — SY0I「外向き Webhook」の読み書き。server-only.
+ * webhooks-admin.ts — XA11「外向き Webhook」の読み書き。server-only.
  *
  * 権限のチェック・特権の消費・監査行は呼び出し側（Server Action）が持つ。
  * ここは DB と、鍵（署名鍵の封筒）の取り扱いだけ。

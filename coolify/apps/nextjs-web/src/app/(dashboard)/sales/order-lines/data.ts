@@ -1,10 +1,10 @@
 /**
- * data.ts — 注文明細 (SA05) ページのサーバーサイド取得・マッピング。
+ * data.ts — 注文明細 (SO21) ページのサーバーサイド取得・マッピング。
  *
  * 注文明細の番号（ORD-FFFF-NNNNN-NN = 注文請書の番号 + 枝番）と参照 line_ref は、
  * 枝番が入った時点で DB が導出する。行は line_ref で引き、DTO の orderNumber は
  * id の姿（CKK~ORD-2026-00001-01 — URL id を兼ねる）。枝番は確定時に採番されるため、**この画面は確定済み
- * （branch != null）だけを扱う**。確定前の明細は注文請書 (SA04) の明細エディタ。
+ * （branch != null）だけを扱う**。確定前の明細は注文請書 (SO11) の明細エディタ。
  *
  * 顧客・注文書番号・見積キー・作成者は行に複写せず、注文請書ヘッダから読む。
  * Prisma Decimal はここで Number() へ変換してからクライアントへ渡す。
@@ -220,7 +220,7 @@ function mapOrderLine(r: OrderLineRow): OrderLine {
  * 注文明細のスコープ where 断片（PLANT = 配下指示書の工程実施拠点経由 ∪
  * OWN = 注文請書の作成者）。ALL は {} — 従来通り全件。
  *
- * 未処理キュー（PD05 / SH03）も同じ断片を使う — 注文明細の可視範囲は
+ * 未処理キュー（WO21 / DO21）も同じ断片を使う — 注文明細の可視範囲は
  * どの画面から見ても 1 つであるべきなので、キュー側で別解釈をしない。
  */
 export function orderLineScopeWhere(
@@ -279,7 +279,7 @@ export async function fetchOrderLines(): Promise<OrderLine[]> {
   const rows = await prisma.orderLine.findMany({
     take: LIST_FETCH_CAP,
     where: {
-      // 未確定（枝番なし）は公開番号を持たない — SA04 の明細エディタの領分。
+      // 未確定（枝番なし）は公開番号を持たない — SO11 の明細エディタの領分。
       branch: { not: null },
       ...orderLineScopeWhere(authz.access, authz.userId),
     },

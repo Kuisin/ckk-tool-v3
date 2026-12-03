@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * WorkLocationsManager.tsx — 作業場所マスタ (MS0D) 単一管理画面。
+ * WorkLocationsManager.tsx — 作業場所マスタ (OL11) 単一管理画面。
  *
  * グループ（= 同型機械のまとまり・エリア区分。種別 + 拠点 + 状態）ごとの
  * カードに配下の場所（1 台の機械・1 区画。capacity = 同時に割り当て可能な
@@ -11,7 +11,7 @@
  *
  * 「機種」タブ — 同じ型の機械をまとめる名前（machine_models）。機械 1 台は
  * 機種を 0..1 持ち（場所の編集モーダルで選ぶ）、加工プログラムは機種を 0..N
- * 持つ（設計図 PD06 の版）。工程実行画面の「この機種用」はこの対応で決まる。
+ * 持つ（設計図 WD21 の版）。工程実行画面の「この機種用」はこの対応で決まる。
  */
 
 import {
@@ -62,7 +62,7 @@ import {
   updateWorkLocationGroup,
   type WorkLocationGroupInput,
   type WorkLocationInput,
-} from "@/app/(dashboard)/master/work-locations/actions";
+} from "@/app/(dashboard)/org/work-locations/actions";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import { AppTabs } from "@/components/ui/AppTabs";
 import {
@@ -86,12 +86,12 @@ import type { Tr } from "@/lib/i18n";
 import { openInNewContext } from "@/lib/pwa-display";
 
 /**
- * QR ラベル印刷シートを新しいタブで開く（SY08 と同じ `openInNewContext` —
+ * QR ラベル印刷シートを新しいタブで開く（KC11 と同じ `openInNewContext` —
  * `window.open` のブロックに掛からず、PWA でもアプリ内ブラウザで開く）。
  */
 function openQrPrintSheet(ids: number[]) {
   openInNewContext(
-    `/master/work-locations/print?ids=${encodeURIComponent(ids.join(","))}`,
+    `/org/work-locations/print?ids=${encodeURIComponent(ids.join(","))}`,
   );
 }
 
@@ -1063,7 +1063,7 @@ export function WorkLocationsManager({
     <Stack gap="md">
       <PageHeader
         actions={
-          // 携帯では題と並ぶ 1 行に入らないので文字を詰める（SY09 と同じ流儀）。
+          // 携帯では題と並ぶ 1 行に入らないので文字を詰める（KD11 と同じ流儀）。
           tab === "models" ? (
             <PrimaryButton
               leftSection={<IconPlus size={14} />}

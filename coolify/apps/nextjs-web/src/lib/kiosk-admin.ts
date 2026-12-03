@@ -1,11 +1,11 @@
 import "server-only";
 
 /**
- * kiosk-admin.ts — キオスク管理（SY08 QRカード管理 / SY09 端末管理）の
+ * kiosk-admin.ts — キオスク管理（KC11 QRカード / KD11 端末）の
  * データ取得。server-only・読み取り専用。
  *
- * 書き込みは各画面の Server Actions（settings/kiosk-cards/actions.ts /
- * settings/kiosk-devices/actions.ts）。閲覧は RBAC（kiosk:READ）でゲート —
+ * 書き込みは各画面の Server Actions（kiosk/cards/actions.ts /
+ * kiosk/devices/actions.ts）。閲覧は RBAC（kiosk:READ）でゲート —
  * 呼び出し側ページで checkPermission を通すこと。
  */
 
@@ -48,7 +48,7 @@ function liveSessionInclude(now: number) {
   };
 }
 
-// ── QRカード（SY08） ─────────────────────────────────────────────────────────
+// ── QRカード（KC11） ─────────────────────────────────────────────────────────
 
 export interface KioskCardRow {
   /** カード ID（Crockford 16桁・正規化形）。 */
@@ -118,7 +118,7 @@ export async function listKioskCards(): Promise<KioskCardRow[]> {
   return rows.map((r) => toCardRow(now, r));
 }
 
-/** カード詳細（SY08 /settings/kiosk-cards/[id]）。 */
+/** カード詳細（KC11 /kiosk/cards/[id]）。 */
 export interface KioskCardDetail extends KioskCardRow {
   pinSetAt: string | null;
   pinLastVerifiedAt: string | null;
@@ -229,7 +229,7 @@ export async function listKioskAssignableUsers(): Promise<KioskUserOption[]> {
   }));
 }
 
-// ── 端末（SY09） ─────────────────────────────────────────────────────────────
+// ── 端末（KD11） ─────────────────────────────────────────────────────────────
 
 export interface KioskDeviceRow {
   id: string;
@@ -602,7 +602,7 @@ export async function listKioskFloorMaps(): Promise<KioskFloorMapRow[]> {
   }));
 }
 
-/** フロアマップ上の保管場所ピン（読み取り専用レイヤ — 配置は MS0C）。 */
+/** フロアマップ上の保管場所ピン（読み取り専用レイヤ — 配置は OS11）。 */
 export interface StorageLocationPin {
   id: number;
   floorMapId: string;

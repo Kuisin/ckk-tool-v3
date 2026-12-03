@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 価格試算 (SA01 価格試算).
+ * Server Actions — 価格試算 (SP11 価格試算).
  *
  * 番号（EST-FFFF-NNNNN）は DB が払い出し、行は参照 doc_ref で引く
  * （lib/doc-number.ts）。価格試算は任意で製品にリンクでき（1製品に複数可）、

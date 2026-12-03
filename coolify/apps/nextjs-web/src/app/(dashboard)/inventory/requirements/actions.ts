@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * actions.ts — 在庫・所要量 (ST03) の Server Action。
+ * actions.ts — 在庫・所要量 (IS21) の Server Action。
  *
  * `SearchSelect`（ItemPicker）はクライアント側から呼ぶので、これだけは
  * `data.ts`（プレーンな server-only モジュール）ではなく "use server" ファイル

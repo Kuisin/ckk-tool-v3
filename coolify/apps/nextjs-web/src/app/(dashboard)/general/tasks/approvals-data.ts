@@ -1,5 +1,5 @@
 /**
- * approvals-data.ts — 未処理一覧 (CM01) の承認セクションのデータソース
+ * approvals-data.ts — 未処理一覧 (GT11) の承認セクションのデータソース
  * （旧 承認管理 PD03 の横断一覧）。
  *
  * PENDING の approval_requests のうち、**自分が承認する番のもの**を対象種別

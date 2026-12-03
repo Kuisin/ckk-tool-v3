@@ -6,7 +6,7 @@ import { fetchBpDetail } from "../../_shared/bp-data";
 
 export const dynamic = "force-dynamic";
 
-/** 取引先 詳細 (MS21). */
+/** 取引先 詳細 (MB13). */
 export default async function MasterBusinessPartnersDetailPage({
   params,
 }: {

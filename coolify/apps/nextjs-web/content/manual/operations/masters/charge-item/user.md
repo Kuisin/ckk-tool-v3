@@ -1,9 +1,9 @@
 ---
-title: "料金マスタ — 操作マニュアル"
+title: "料金項目 — 操作マニュアル"
 description: "送料や梱包費など、製品の代金以外に請求する項目を登録するアプリです。"
 screenshots: [master-charge-item-list-01]
 ---
-送料・梱包費・立替金など、**製品の代金以外に請求するもの** を登録しておくアプリです。操作コードは `MS0G` です。
+送料・梱包費・立替金など、**製品の代金以外に請求するもの** を登録しておくアプリです。操作コードは `MC11` です。
 
 > ⚠️ このアプリは今のところ **テスト用の環境だけ** で使えます。本番で使えるようになるまでに、画面や手順が変わることがあります。
 
@@ -16,7 +16,7 @@ screenshots: [master-charge-item-list-01]
 - 項目ごとに税区分（消費税の区分。課税・非課税など）を決められます。
 - 使わなくなった項目を無効にできます。
 
-![料金マスタの一覧](../../../assets/screenshots/master-charge-item-list-01.png)
+![料金項目の一覧](../../../assets/screenshots/master-charge-item-list-01.png)
 
 > 💡 ここで登録した項目は、[指示書](/manual/ja/operations/production/work-order/user)（予定）・[出荷書](/manual/ja/operations/shipping/delivery-order/user)（確定）・[請求書](/manual/ja/operations/billing/invoice/user)の追加費用の選択肢に出ます。
 
@@ -24,7 +24,7 @@ screenshots: [master-charge-item-list-01]
 
 ```mermaid
 flowchart TD
-  m["料金マスタ<br/>項目を登録"]
+  m["料金項目<br/>項目を登録"]
   wo["指示書<br/>追加料金（予定）"]
   dord["出荷書<br/>追加料金（確定）"]
   inv["請求書"]
@@ -39,7 +39,7 @@ flowchart TD
 
 - **コード** … 項目を見分けるための英字の記号です（例: `SHIPPING`）。作ったあとは変えられません。
 - **金額の決まり方** … 「固定」か「可変」かです。下で説明します。
-- **税区分** … その項目に消費税が付くかどうか、何 % かの区分です。[税区分](/manual/ja/operations/masters/tax-category/user)で登録したものから選びます。
+- **税区分** … その項目に消費税が付くかどうか、何 % かの区分です。[税区分](/manual/ja/operations/configuration/tax-category/user)で登録したものから選びます。
 
 ## 金額の決まり方は 2 通り
 
@@ -72,7 +72,7 @@ flowchart TD
 
 ## 税区分の決まりかた
 
-送料は課税、印紙代は非課税、というように **項目ごとに** 決まります。項目の税区分が空のときは、[税区分](/manual/ja/operations/masters/tax-category/user)で決めた既定の区分が使われます。ただし、顧客の側に課税区分が設定されていれば **顧客のほうが優先** します（非課税の取引先など）。
+送料は課税、印紙代は非課税、というように **項目ごとに** 決まります。項目の税区分が空のときは、[税区分](/manual/ja/operations/configuration/tax-category/user)で決めた既定の区分が使われます。ただし、顧客の側に課税区分が設定されていれば **顧客のほうが優先** します（非課税の取引先など）。
 
 ## 使わなくなった項目
 

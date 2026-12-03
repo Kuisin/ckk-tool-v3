@@ -80,7 +80,7 @@ model LoginAttempt {
   identifierRef String? @map("identifier_ref") @db.Char(64)
 
   // ── 取引先ポータル（社外向け）─────────────────────────────────────────────
-  // ポータルの主体は app.users ではないので user_id には入らない。SY0D で
+  // ポータルの主体は app.users ではないので user_id には入らない。ZL14 で
   // 名前を出すためだけの参照。**identifier は常に null のまま**にする
   // （CHECK 制約に従う。顧客のメールアドレスを平文で残さない）。
   // 相関は identifier_ref = HMAC(pepper, email) が担う。
@@ -123,7 +123,7 @@ model LoginAttempt {
   userDevice  UserDevice?  @relation("LoginAttemptUserDevice", fields: [userDeviceId], references: [id], onDelete: SetNull)
   portalAccount PortalAccount? @relation("LoginAttemptPortalAccount", fields: [portalAccountId], references: [id], onDelete: SetNull)
 
-  // 「失敗だけを新しい順に」は SY0D の既定表示なので、部分索引を migration 側で
+  // 「失敗だけを新しい順に」は ZL14 の既定表示なので、部分索引を migration 側で
   // 別に張っている（成功行のほうが桁で多く、全体索引だと失敗の走査が重い）。
   @@index([createdAt(sort: Desc)])
   @@index([userId, createdAt(sort: Desc)])

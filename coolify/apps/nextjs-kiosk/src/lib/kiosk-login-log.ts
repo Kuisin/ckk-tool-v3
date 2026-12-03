@@ -144,6 +144,10 @@ async function record(
         ownership: verdict.ownership,
         ownershipSource: verdict.source,
       },
+      // 共有端末の DB ロールは login_attempts を「書くだけ」（読めるのは id だけ —
+      // grants.sql）。全列を返させると RETURNING で落ち、下の catch が黙って
+      // 飲むので、記録が 1 行も残らなくなる。
+      select: { id: true },
     })
     .catch(() => undefined);
 }

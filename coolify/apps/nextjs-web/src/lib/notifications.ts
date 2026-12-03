@@ -90,7 +90,7 @@ async function dispatchExternal(
   // dev/main が DB を共有しているため、検証環境からの実ユーザーへの
   // メール・プッシュを止めるキルスイッチ（監査 P1-4）。アプリ内通知は残る。
   if (process.env.NOTIFY_EXTERNAL_DISABLED === "1") return;
-  // メールを 1 件ずつ送るか、ダイジェストに回すか（SY0F の設定）。
+  // メールを 1 件ずつ送るか、ダイジェストに回すか（CN11 の設定）。
   // 回す場合はここでは何も送らず、notification-digest.ts の掃き出しが
   // 「猶予を過ぎても未読のもの」だけをまとめて 1 通にする。
   const emailSettings = await getNotificationEmailSettings();

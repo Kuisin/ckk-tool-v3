@@ -283,7 +283,8 @@ export function ImageCropModal({
             maxWidth: "100%",
             overflow: "hidden",
             borderRadius: circular ? "50%" : "var(--mantine-radius-md)",
-            background: "var(--mantine-color-gray-2)",
+            background:
+              "light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5))",
             cursor: image ? "grab" : "default",
             touchAction: "none",
             border: "1px solid var(--mantine-color-default-border)",

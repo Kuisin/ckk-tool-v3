@@ -31,10 +31,10 @@ The full list of each step's branches and the app to use is in [Business Flow](/
 
 | Stage | What happens | Role | App used |
 |-------|--------------|------|----------|
-| 1. Check product stock | Split into the portion already in stock and the portion to make new | Production control | [Inventory](/manual/en/operations/inventory/inventory-management/user) (`ST01`) |
-| 2. Check material | See whether there is enough material to make it | Production control | [Inventory](/manual/en/operations/inventory/inventory-management/user) (`ST01`) |
-| 3. Make the work order | Split into the stock portion and the manufactured portion (only the manufactured portion has steps lined up). Orders to regrind the customer's tools become regrind work orders | Sales support | [Work order](/manual/en/operations/production/work-order/user) (`PD02`) |
-| 4. Get approval | Pass every step set in approval settings, so that manufacturing can begin | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`CM01`) |
+| 1. Check product stock | Split into the portion already in stock and the portion to make new | Production control | [Inventory](/manual/en/operations/inventory/inventory-management/user) (`IS11`) |
+| 2. Check material | See whether there is enough material to make it | Production control | [Inventory](/manual/en/operations/inventory/inventory-management/user) (`IS11`) |
+| 3. Make the work order | Split into the stock portion and the manufactured portion (only the manufactured portion has steps lined up). Orders to regrind the customer's tools become regrind work orders | Sales support | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) |
+| 4. Get approval | Pass every step set in approval settings, so that manufacturing can begin | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) |
 | 5. Run the steps | The shop floor records start, completion and quantities | Production | [Work order](/manual/en/operations/production/work-order/user) / shop-floor tablet |
 | 6. Complete | Once every step is done, it becomes product stock | Production / production control | [Inventory](/manual/en/operations/inventory/inventory-management/user) |
 
@@ -50,19 +50,19 @@ First look at product stock and split it into **the portion that can be taken fr
 
 ### 3. Making the work order
 
-Make a work order for each of the stock portion and the manufactured portion. It is the manufactured portion that has its steps lined up in order, and it always begins with **exactly one**「出し・受渡し」(issue / hand-over) step (more than one cannot be chosen). The steps of the manufactured portion combine two lists: the **preparation step list** shared by all products (issue / hand-over, cutting and so on — always its latest version) and the **manufacturing step list** per product × ordering customer (business partner). The manufacturing step list is chosen automatically in the order: the list whose ordering customer matches → a list not limited to any ordering customer → the first list. **The stock portion uses no step list and begins with「製品出し」(product issue)**; the only other steps it can hold are those marked as usable for the stock portion in Process steps (`MS08`) — by default only「出荷前検査」(pre-shipment inspection). Creating it does not allocate any stock — the allocation is made by「在庫照合」(stock matching) on the order line, and that stock is issued when the work order completes. Shipping itself is not a step; it is managed by [Delivery order](/manual/en/operations/shipping/delivery-order/user). If there is a previous work order for the same ordering customer and product, it can be copied (a warning appears if the content has changed). For each step, decide whether it is done in-house or outsourced; outsourcing it makes it appear in the [Outsource order](/manual/en/operations/purchasing/outsource-order/user) list (steps … [Standard flow §6](/manual/en/process/default-flow#stage-6)).
+Make a work order for each of the stock portion and the manufactured portion. It is the manufactured portion that has its steps lined up in order, and it always begins with **exactly one**「出し・受渡し」(issue / hand-over) step (more than one cannot be chosen). The steps of the manufactured portion combine two lists: the **preparation step list** shared by all products (issue / hand-over, cutting and so on — always its latest version) and the **manufacturing step list** per product × ordering customer (business partner). The manufacturing step list is chosen automatically in the order: the list whose ordering customer matches → a list not limited to any ordering customer → the first list. **The stock portion uses no step list and begins with「製品出し」(product issue)**; the only other steps it can hold are those marked as usable for the stock portion in Process steps (`MR11`) — by default only「出荷前検査」(pre-shipment inspection). Creating it does not allocate any stock — the allocation is made by「在庫照合」(stock matching) on the order line, and that stock is issued when the work order completes. Shipping itself is not a step; it is managed by [Delivery order](/manual/en/operations/shipping/delivery-order/user). If there is a previous work order for the same ordering customer and product, it can be copied (a warning appears if the content has changed). For each step, decide whether it is done in-house or outsourced; outsourcing it makes it appear in the [Outsource order](/manual/en/operations/purchasing/outsource-order/user) list (steps … [Standard flow §6](/manual/en/process/default-flow#stage-6)).
 
 **Regrinding** (an order to regrind tools the customer has used — ours or another maker's) is made as a **regrind work order** from an order line whose order type is regrind. Nothing is manufactured, so it has no material and no storage location; its steps come from the latest version of the shared **regrind step list** (tool receipt → grinding → optional coating / inspection), tied to neither product nor customer (chosen automatically when there is exactly one active list; with two or more, you choose). Recording the number of tools that arrived on the first step, tool receipt, books them as the customer's stock (separate from our own). Another maker's tool is registered in the product master as an external product first.
 
 **Starting from WIP** — when partly processed pieces are in stock (WIP), you can choose them from "usable WIP" on the work order create screen and continue from there. Candidates are shown grouped as exact size, longer, and larger diameter. WIP whose processing state does not match the product's steps ("other") can also be chosen, but then a reason is required. When chosen, the steps already done are not performed in that work order, and no material is used. The chosen WIP is reserved at approval.
 
-**Step due date** — an internal deadline can be set per step (optional). A step that is past it and not finished is shown in red on the step card, the flow chart, the [Work location board](/manual/en/operations/production/work-location-board/user) (`PD09`) and the shop-floor tablet.
+**Step due date** — an internal deadline can be set per step (optional). A step that is past it and not finished is shown in red on the step card, the flow chart, the [Step board](/manual/en/operations/production/work-location-board/user) (`WL11`) and the shop-floor tablet.
 
 ![New work order screen made from an order line. The save button is highlighted with a red box](../assets/screenshots/flow-work-order-new-01.png)
 
 ### 4. Approval
 
-A work order cannot start manufacturing until it is approved (if 「承認を使う」 (Use approval) is turned off for work orders in approval settings, requesting approval makes it Approved straight away, without approval). How many approval steps it goes through is decided in [Approval settings](/manual/en/operations/masters/approval-setting/user) (`MS0B`), and it passes the set steps in order. When conditional rules are set, the steps can vary with the work order's content (such as its type or planned quantity). **If it is sent back, fix the content and request approval again** (steps … [Standard flow §7](/manual/en/process/default-flow#stage-7)).
+A work order cannot start manufacturing until it is approved (if 「承認を使う」 (Use approval) is turned off for work orders in approval settings, requesting approval makes it Approved straight away, without approval). How many approval steps it goes through is decided in [Approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`), and it passes the set steps in order. When conditional rules are set, the steps can vary with the work order's content (such as its type or planned quantity). **If it is sent back, fix the content and request approval again** (steps … [Standard flow §7](/manual/en/process/default-flow#stage-7)).
 
 ![Work order pending approval. The approve button is highlighted with a red box](../assets/screenshots/flow-approval-01.png)
 
@@ -92,13 +92,13 @@ flowchart TD
 
 **Semi-finished pieces go into stock as WIP** — pieces classified as "semi-finished" in the defect category go into stock as WIP when the work order is completed. They are entered separately by how far they were processed (processing state) and by finished size, so the finished diameter and finished length are entered when completing the step (required once a shape-changing step is done).
 
-**Seeing what is waiting where** — from the office, the [Work location board](/manual/en/operations/production/work-location-board/user) (`PD09`) shows that day's plans, carried-over steps and steps being worked on, per work location, all at once. On the shop floor, when the paper work order is not at hand, the "[Work order list](/manual/en/operations/kiosk/wo-list/user)" on the shop-floor tablet lets you pick an approved or in-progress work order and open its steps.
+**Seeing what is waiting where** — from the office, the [Step board](/manual/en/operations/production/work-location-board/user) (`WL11`) shows that day's plans, carried-over steps and steps being worked on, per work location, all at once. On the shop floor, when the paper work order is not at hand, the "[Work order list](/manual/en/operations/kiosk/wo-list/user)" on the shop-floor tablet lets you pick an approved or in-progress work order and open its steps.
 
 ### 6. Completing
 
 Once every step is done, that work order's product goes into stock, and you can go on to [Shipping flow](/manual/en/process/shipping). **A regrind work order does not add to our own stock** — the received tools are recorded as the customer's property, and the reground pieces are returned with a delivery order.
 
-**Close-out** — when an in-progress manufacturing work order has to be stopped partway because the order was cancelled or the drawing changed, use "close out". Good pieces in the middle of the flow go back into stock as WIP (the rest is recorded as scrap) and the work order becomes cancelled. A reason is required, and if the [approval settings](/manual/en/operations/masters/approval-setting/user) use approval for "Work order close-out" and have steps for it, it is applied after approval (otherwise it is applied as soon as it is requested). The original order lines go back to not planned.
+**Close-out** — when an in-progress manufacturing work order has to be stopped partway because the order was cancelled or the drawing changed, use "close out". Good pieces in the middle of the flow go back into stock as WIP (the rest is recorded as scrap) and the work order becomes cancelled. A reason is required, and if the [approval settings](/manual/en/operations/configuration/approval-setting/user) use approval for "Work order close-out" and have steps for it, it is applied after approval (otherwise it is applied as soon as it is requested). The original order lines go back to not planned.
 
 ![Product stock transaction history. The stock-in record is highlighted with a red box](../assets/screenshots/flow-inventory-in-01.png)
 
@@ -108,7 +108,7 @@ Once every step is done, that work order's product goes into stock, and you can 
 |----------|----------------------|
 | Order line | Draft → Confirmed → In production → Partially shipped → Shipped (can only be cancelled via a request → approval made per order acceptance) |
 | Work order | Draft → Pending approval → Approved → In progress → Completed (can be cancelled until work starts — while draft, pending approval, or approved with no step started. An in-progress manufacture work order becomes cancelled through "打ち切り" (stop partway)) |
-| Work order approval | Pending approval → Approved (can be sent back). Which step it is on now is shown in the Pending list (`CM01`) and on the work order screen |
+| Work order approval | Pending approval → Approved (can be sent back). Which step it is on now is shown in the Pending list (`GT11`) and on the work order screen |
 | Step | Not started → In progress → Completed (can be cancelled; while paused it stays in progress) |
 
 ## Where things tend to get stuck
@@ -129,12 +129,12 @@ The good quantity is calculated automatically from the received quantity and the
 
 Stock moves automatically within this flow. Besides that there are three ways to touch it, and each leaves a stock movement document.
 
-- Recount and reconcile … [Stock take](/manual/en/operations/inventory/stock-takes/user) (`ST05`). Confirming it corrects the stock by the difference (if approval settings have steps for stock takes, it is confirmed after approval following submission).
-- Put in, take out or move by hand … [Manual stock movement](/manual/en/operations/inventory/goods-movement/user) (`ST06`)
-- Trace what moved … [Stock movement](/manual/en/operations/inventory/inventory-movements/user) (`ST04`)
+- Recount and reconcile … [Stock take](/manual/en/operations/inventory/stock-takes/user) (`IC11`). Confirming it corrects the stock by the difference (if approval settings have steps for stock takes, it is confirmed after approval following submission).
+- Put in, take out or move by hand … [Manual stock movement](/manual/en/operations/inventory/goods-movement/user) (`IM12`)
+- Trace what moved … [Stock movement](/manual/en/operations/inventory/inventory-movements/user) (`IM11`)
 
 What has been sent out to a subcontractor is counted separately, as held by that subcontractor (it is not part of our own stock).
-See the quantity per holder in [Stock overview](/manual/en/operations/inventory/stock-overview/user) (`ST02`).
+See the quantity per holder in [Stock by location](/manual/en/operations/inventory/stock-overview/user) (`IS14`).
 
 ## Related pages
 

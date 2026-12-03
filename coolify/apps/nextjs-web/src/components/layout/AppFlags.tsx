@@ -19,7 +19,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { appList } from "@/lib/app-list";
+import { appForPath } from "@/lib/app-list";
 
 interface AppFlagsValue {
   disabled: ReadonlySet<string>;
@@ -84,15 +84,7 @@ export function useHiddenApps(): ReadonlySet<string> {
 
 /** pathname がどのアプリ（appList entry）に属するか。属さなければ null。 */
 export function appKeyForPath(pathname: string): string | null {
-  let best: { key: string; len: number } | null = null;
-  for (const app of appList) {
-    if (pathname === app.href || pathname.startsWith(`${app.href}/`)) {
-      if (!best || app.href.length > best.len) {
-        best = { key: app.key, len: app.href.length };
-      }
-    }
-  }
-  return best?.key ?? null;
+  return appForPath(pathname)?.key ?? null;
 }
 
 /**

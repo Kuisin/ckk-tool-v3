@@ -20,6 +20,12 @@ export type KioskAppEntry = {
   key: string;
   /** i18n 辞書 `apps` 名前空間のキー。 */
   labelKey: keyof KioskMessages["apps"];
+  /**
+   * 操作コード（_specs/operation-code.md）。共有端末のアプリはファミリー `KT`
+   * （K = 共有端末 / T = 端末上のアプリ）で、Web と同じ形 — マニュアルや会話で
+   * 画面を指す名前として使う。共有端末にコードで飛ぶ機能は無い。
+   */
+  operationCode: string;
   href: string;
   icon: Icon;
   requiredPermission: string;
@@ -28,6 +34,7 @@ export type KioskAppEntry = {
 export const KIOSK_APPS: KioskAppEntry[] = [
   {
     key: "step-execution",
+    operationCode: "KT11",
     labelKey: "stepExecution",
     href: "/steps",
     icon: IconSettings2,
@@ -35,6 +42,7 @@ export const KIOSK_APPS: KioskAppEntry[] = [
   },
   {
     key: "wo-scan",
+    operationCode: "KT21",
     labelKey: "woScan",
     href: "/wo-scan",
     icon: IconQrcode,
@@ -44,6 +52,7 @@ export const KIOSK_APPS: KioskAppEntry[] = [
     // 指示書一覧 — QR が手元に無いとき、動いている指示書（承認済み / 進行中・
     // 端末の拠点）から選んで /wo-scan/[woNumber] へ入る。
     key: "wo-list",
+    operationCode: "KT31",
     labelKey: "woList",
     href: "/wo-list",
     icon: IconClipboardList,
@@ -51,6 +60,7 @@ export const KIOSK_APPS: KioskAppEntry[] = [
   },
   {
     key: "work-location",
+    operationCode: "KT41",
     labelKey: "workLocation",
     href: "/work-location",
     icon: IconMapPin,

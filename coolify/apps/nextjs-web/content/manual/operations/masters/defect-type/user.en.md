@@ -3,7 +3,7 @@ title: "Defect Type — User Manual"
 description: "An app for registering the categories you choose when recording a defect, such as 「キズ」 (scratch), 「欠け」 (chip) and 「寸法不良」 (wrong size)."
 screenshots: [master-defect-type-list-01, master-defect-type-new-01, master-defect-type-edit-01, master-defect-type-delete-01]
 ---
-This app is for registering the **categories** you choose when a defect appears, such as 「キズ」 (scratch), 「欠け」 (chip) and 「寸法不良」 (wrong size). The operation code is `MS0A`.
+This app is for registering the **categories** you choose when a defect appears, such as 「キズ」 (scratch), 「欠け」 (chip) and 「寸法不良」 (wrong size). The operation code is `MQ21`.
 
 The categories registered here become the choices when a defect is recorded on a step of a [指示書 (work order)](/manual/en/operations/production/work-order/user). Defects are recorded one line at a time with 「種別」 (kind), 「不良種類」 (defect type), 「詳細」 (details) and 「本数」 (count), and **the defect type must always be chosen**. The step cannot be completed until every line is filled in, and the defect totals are calculated automatically from these records.
 

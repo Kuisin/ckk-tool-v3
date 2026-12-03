@@ -40,7 +40,7 @@ import { notifications } from "@mantine/notifications";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { updateDisplay } from "@/app/(dashboard)/settings/kiosk-devices/displays/actions";
+import { updateDisplay } from "@/app/(dashboard)/kiosk/devices/displays/actions";
 import { SecondaryButton } from "@/components/ui/buttons";
 import { FieldValue } from "@/components/ui/FieldValue";
 import { FormActions, SummaryGrid } from "@/components/ui/shells";

@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — フォーム (CM02, app.forms)。
+ * Server Actions — フォーム (GF11, app.forms)。
  *
  * 2 つの権限軸が混ざるので、どちらを見ているか常に意識すること:
  *   - `form` 権限コード … フォームを作る / 直す / アーカイブする側の門番。
@@ -87,7 +87,7 @@ const FORM_OWNER_TYPE = "forms";
 
 function revalidate(code?: string, responseNumber?: string) {
   revalidatePath(BASE_PATH);
-  // 承認依頼中・未回答フォームは 未処理一覧 (CM01) にも出る。
+  // 承認依頼中・未回答フォームは 未処理一覧 (GT11) にも出る。
   revalidatePath(TASKS_PATH);
   if (code) {
     revalidatePath(`${BASE_PATH}/${code}`);
@@ -1403,7 +1403,7 @@ export async function importForm(
 
 // ── 承認フロー（フォームごと） ──────────────────────────────────────────────
 //
-// 書類共通の承認設定（MS0B）ではなく、フォーム 1 件ごとに段を持つ。稟議・日報・
+// 書類共通の承認設定（CA11）ではなく、フォーム 1 件ごとに段を持つ。稟議・日報・
 // 点検簿が同じ承認を共有する理由が無いため。エンジン側は依頼時に flow_snapshot
 // へ写すので、進行中の依頼は後からフローを変えても影響を受けない。
 

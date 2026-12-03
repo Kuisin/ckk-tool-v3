@@ -3,7 +3,7 @@ title: "材種 — 操作マニュアル"
 description: "材料の種類を登録しておく台帳です。どのメーカーの、どんな材料かを登録すると、製品や素材、価格試算で選べるようになります。"
 screenshots: [master-material-type-list-01, master-material-type-new-01, master-material-type-detail-01, master-material-type-prices-01]
 ---
-材料の種類を登録しておく台帳です。操作コードは `MS05` です。
+材料の種類を登録しておく台帳です。操作コードは `MM21` です。
 
 「どのメーカーの、どんな材料か」をここに登録します。**材種が登録されていないと、[製品](/manual/ja/operations/masters/product/user)にも[素材](/manual/ja/operations/masters/material/user)にも材料を指定できません。** また[価格試算](/manual/ja/operations/sales/trial-estimate/user)の材料代も計算できません。
 
@@ -27,7 +27,7 @@ screenshots: [master-material-type-list-01, master-material-type-new-01, master-
 
 このアプリを使うには **マスタ権限** が必要です。画面が開かないときは、管理者にご相談ください。
 
-材種を登録するには、先に **メーカー・メーカー材種・形状** が[採番構成](/manual/ja/operations/masters/material-numbering/user)に登録されている必要があります。選びたいメーカーが出てこないときは、先にそちらで登録してください。
+材種を登録するには、先に **メーカー・メーカー材種・形状** が[素材コード構成](/manual/ja/operations/masters/material-numbering/user)に登録されている必要があります。選びたいメーカーが出てこないときは、先にそちらで登録してください。
 
 ## 材種コードのしくみ
 
@@ -145,7 +145,7 @@ flowchart TD
 
 ### メーカー [#field-manufacturer]
 
-材料のメーカーです。選択肢は[採番構成](/manual/ja/operations/masters/material-numbering/user)で登録します。
+材料のメーカーです。選択肢は[素材コード構成](/manual/ja/operations/masters/material-numbering/user)で登録します。
 
 ### メーカー材種 [#field-grade]
 

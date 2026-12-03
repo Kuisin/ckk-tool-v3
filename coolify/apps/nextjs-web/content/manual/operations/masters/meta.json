@@ -3,19 +3,14 @@
   "pages": [
     "business-partner",
     "product",
-    "tax-category",
-    "material-type",
+    "regrind-item",
+    "product-type",
     "material",
+    "material-type",
+    "material-numbering",
+    "charge-item",
     "process-step",
     "inspection-template",
-    "defect-type",
-    "approval-setting",
-    "own-company",
-    "plant",
-    "material-numbering",
-    "work-location",
-    "storage-location",
-    "charge-item",
-    "regrind-item"
+    "defect-type"
   ]
 }

@@ -93,42 +93,42 @@ icon: #circle-x;
 /prop/
 
 <APP_PD02>
-label: PD02;
+label: WO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PU01>
-label: PU01;
+label: PR11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PU02>
-label: PU02;
+label: PO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PU03>
-label: PU03;
+label: PO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PU04>
-label: PU04;
+label: PS11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_CM01>
-label: CM01;
+label: GT11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -167,7 +167,7 @@ text-color: #5b21b6;
 [role_prod: 素材の不足を知る] <block_neutral>
 label: 不足;
 props: APP_PD02;
-desc: 指示書で素材を選ぶと在庫との比較が出て、足りず入荷予定も無いと「入荷予定がありません」と出る。在庫・所要量（ST03）でも分かる。購買依頼は自動では作られない。;
+desc: 指示書で素材を選ぶと在庫との比較が出て、足りず入荷予定も無いと「入荷予定がありません」と出る。在庫・所要量（IS21）でも分かる。購買依頼は自動では作られない。;
 if (調達) is (発注書で買う) than #blue
   if (起点) is (購買依頼から) than #blue
     [role_prod: 購買依頼を作る] <block_apply>
@@ -177,7 +177,7 @@ if (調達) is (発注書で買う) than #blue
     [role_prod: 承認を依頼する] <block_apply>
     label: 承認依頼;
     props: APP_PU01;
-    desc: 承認設定（MS0B）で「承認を使う」がオンなのに段が無いと依頼できない（オフなら承認なしで「承認済」）。「承認依頼中」になり、1 段目の承認グループへ通知が届く。;
+    desc: 承認設定（CA11）で「承認を使う」がオンなのに段が無いと依頼できない（オフなら承認なしで「承認済」）。「承認依頼中」になり、1 段目の承認グループへ通知が届く。;
     if (承認判断) is (差し戻し) than #red
       [role_prod: 直して再依頼する] <block_reject>
       label: 差し戻し;

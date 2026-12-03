@@ -3,7 +3,7 @@
  * POST   /api/inspection-templates/[id]/image — 参考画像の設定・差し替え（multipart: file）
  * DELETE /api/inspection-templates/[id]/image — 参考画像の削除
  *
- * MS09 検査表テンプレートの参考画像（測定位置の図解・現物写真）。設定すると
+ * MQ11 検査表テンプレートの参考画像（測定位置の図解・現物写真）。設定すると
  * PDF（空欄シート・記入済みシート）にも印刷される。権限確認・保存・監査は
  * lib/inspection-template-image.ts。
  *

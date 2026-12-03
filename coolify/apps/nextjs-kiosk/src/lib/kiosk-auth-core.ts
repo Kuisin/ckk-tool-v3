@@ -168,7 +168,7 @@ export function isDeviceTokenAlive(now: Date, expiresAt: Date | null): boolean {
   return expiresAt !== null && now.getTime() < expiresAt.getTime();
 }
 
-/** リンクコードの有効判定（発行と TTL は SY09 側 — 24h）。 */
+/** リンクコードの有効判定（発行と TTL は KD11 側 — 24h）。 */
 export function isRegistrationAlive(
   now: Date,
   expiresAt: Date | null,

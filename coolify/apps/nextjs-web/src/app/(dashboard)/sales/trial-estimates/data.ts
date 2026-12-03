@@ -1,5 +1,5 @@
 /**
- * data.ts — server-side fetch/mapping for the 価格試算 (SA01) pages.
+ * data.ts — server-side fetch/mapping for the 価格試算 (SP11) pages.
  *
  * Maps sales.estimates rows to the TrialEstimateRecord view-model. 番号
  * （EST-FFFF-NNNNN）は DB が払い出し、行は参照 doc_ref で引く。DTO の

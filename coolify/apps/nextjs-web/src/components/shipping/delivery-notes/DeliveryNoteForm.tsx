@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DeliveryNoteForm — 納品書 編集 (SH02, design.md §8.3).
+ * DeliveryNoteForm — 納品書 編集 (DN11, design.md §8.3).
  *
  * 納品書は出荷書の確定時に自動作成される（1 通、ユーザー直送は 2 通 —
  * confirmDeliveryOrder / lib 側 planAutoDeliveryNotes）。この画面は

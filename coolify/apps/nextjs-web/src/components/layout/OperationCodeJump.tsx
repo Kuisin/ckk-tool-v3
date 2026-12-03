@@ -3,7 +3,7 @@
 /**
  * OperationCodeJump.tsx — 操作コード jump input (_specs/design.md §6).
  *
- * 4-char code (e.g. PD02) → navigates to the screen. ⌘/ focuses the input.
+ * 4-char code (e.g. WO11) → navigates to the screen. ⌘/ focuses the input.
  * Compact mode renders in the AppShell header center.
  */
 

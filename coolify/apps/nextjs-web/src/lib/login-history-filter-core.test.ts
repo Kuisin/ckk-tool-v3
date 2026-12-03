@@ -1,5 +1,5 @@
 /**
- * login-history-filter-core.test.ts — SY0D の URL クエリ許可リスト。
+ * login-history-filter-core.test.ts — ZL14 の URL クエリ許可リスト。
  *
  * 守るもの: 不正なクエリ値が Prisma の enum 条件へ届かないこと。届くと
  * PrismaClientValidationError で画面ごと 500 になる（実際に起きた壊れ方）。
@@ -96,7 +96,7 @@ describe("parseLoginUserId", () => {
 
 describe("loginHistoryHrefForUser", () => {
   const id = "9a1c2e34-56f7-4890-abcd-ef0123456789";
-  it("user を付けた SY0D の URL", () => {
+  it("user を付けた ZL14 の URL", () => {
     expect(loginHistoryHrefForUser(id)).toBe(
       `/settings/login-history?user=${id}`,
     );

@@ -60,7 +60,7 @@ interface ManualPageSource {
   /**
    * 画面そのものは開ける（`code: null` / requiredPermission が null）けれど、
    * **中の操作ごとに権限が要る**ページの、操作 → 権限の表。
-   * 例: フォーム（CM02）は誰でも開いて回答できるが、作るのは `form:CREATE`、
+   * 例: フォーム（GF11）は誰でも開いて回答できるが、作るのは `form:CREATE`、
    * 書き出すのは `form:EXPORT`。キオスクはログインに権限は要らないが、
    * ログイン後のアプリはどれも `work_order`。
    * 「特別な権限は要りません」だけを書くと、作れない・書き出せない理由が
@@ -86,7 +86,7 @@ export const MANUAL_PAGES: readonly ManualPageSource[] = [
   { path: "operations/sales/quote/user", app: "quotes" },
   { path: "operations/sales/order-acceptance/user", app: "order-acceptances" },
   { path: "operations/sales/order-line/user", app: "order-lines" },
-  { path: "operations/sales/design-request/user", app: "design-requests" },
+  { path: "operations/production/design-request/user", app: "design-requests" },
   // ── 購買 ────────────────────────────────────────────────────────────────
   {
     path: "operations/purchasing/purchase-request/user",
@@ -132,7 +132,7 @@ export const MANUAL_PAGES: readonly ManualPageSource[] = [
   { path: "operations/inventory/stock-takes/user", app: "stock-takes" },
   { path: "operations/inventory/goods-movement/user", app: "goods-movement" },
   { path: "operations/inventory/movement-types/user", app: "movement-types" },
-  // 旧 承認管理（PD03）は 一般カテゴリの 未処理一覧（CM01）へ移設した。画面自体は
+  // 旧 承認管理（PD03）は 一般カテゴリの 未処理一覧（GT11）へ移設した。画面自体は
   // ログインだけで開くが、承認依頼中の一覧が出るかは approve:READ で決まる。
   // ── 出荷 ────────────────────────────────────────────────────────────────
   { path: "operations/shipping/delivery-order/user", app: "delivery-orders" },
@@ -192,7 +192,7 @@ export const MANUAL_PAGES: readonly ManualPageSource[] = [
   },
   { path: "operations/masters/product/user", app: "master-products" },
   {
-    path: "operations/masters/tax-category/user",
+    path: "operations/configuration/tax-category/user",
     app: "master-tax-categories",
   },
   {
@@ -211,16 +211,16 @@ export const MANUAL_PAGES: readonly ManualPageSource[] = [
   },
   { path: "operations/masters/defect-type/user", app: "master-defect-types" },
   {
-    path: "operations/masters/approval-setting/user",
+    path: "operations/configuration/approval-setting/user",
     app: "master-approval-groups",
   },
-  { path: "operations/masters/plant/user", app: "master-plants" },
+  { path: "operations/organization/plant/user", app: "master-plants" },
   {
-    path: "operations/masters/work-location/user",
+    path: "operations/organization/work-location/user",
     app: "master-work-locations",
   },
   {
-    path: "operations/masters/storage-location/user",
+    path: "operations/organization/storage-location/user",
     app: "master-storage-locations",
   },
   {
@@ -232,7 +232,7 @@ export const MANUAL_PAGES: readonly ManualPageSource[] = [
     app: "master-regrind-items",
   },
   {
-    path: "operations/masters/own-company/user",
+    path: "operations/organization/own-company/user",
     app: "master-own-companies",
   },
   // ── システム ────────────────────────────────────────────────────────────
@@ -241,26 +241,26 @@ export const MANUAL_PAGES: readonly ManualPageSource[] = [
   { path: "operations/system/file-management/user", app: "file-management" },
   { path: "operations/system/activity-log/user", app: "activity-log" },
   { path: "operations/system/login-history/user", app: "login-history" },
-  { path: "operations/system/kiosk-card/user", app: "kiosk-cards" },
-  { path: "operations/system/kiosk-device/user", app: "kiosk-devices" },
-  { path: "operations/system/kiosk-settings/user", app: "kiosk-settings" },
+  { path: "operations/kiosk/kiosk-card/user", app: "kiosk-cards" },
+  { path: "operations/kiosk/kiosk-device/user", app: "kiosk-devices" },
+  { path: "operations/kiosk/kiosk-settings/user", app: "kiosk-settings" },
   { path: "operations/system/link-management/user", app: "links" },
-  { path: "operations/system/order-intake/user", app: "order-intake" },
+  { path: "operations/integrations/order-intake/user", app: "order-intake" },
   {
     path: "operations/system/privileged-access/user",
     app: "privileged-access",
   },
-  { path: "operations/system/external-api/user", app: "api-clients" },
-  { path: "operations/system/accounting/user", app: "accounting" },
+  { path: "operations/integrations/external-api/user", app: "api-clients" },
+  { path: "operations/integrations/accounting/user", app: "accounting" },
   {
-    path: "operations/system/ai-provider/user",
+    path: "operations/integrations/ai-provider/user",
     app: "ai-provider",
   },
   {
-    path: "operations/system/notification-email/user",
+    path: "operations/configuration/notification-email/user",
     app: "notification-email",
   },
-  { path: "operations/system/portal/user", app: "portal-admin" },
+  { path: "operations/integrations/portal/user", app: "portal-admin" },
   // ── キオスク（現場のタブレット。nextjs-web のアプリ一覧には無い）───────────
   // ログイン画面。QRカードと PIN があれば入れる — 権限の話ではない。
   // ただしログインしたあとに並ぶアプリはどれも指示書（work_order）の権限が要る
@@ -339,7 +339,7 @@ const PHRASES: Record<Locale, Phrases> = {
       "見るだけなら「閲覧」で足ります。追加・変更・削除の操作がある画面では、その操作にあたる権限がそれぞれ必要です。",
     approvalHeading: "### 承認が要る操作",
     approvalIntro:
-      "次の操作は権限を持っているだけでは行えません。**特権アクセス（SY0G）で申請し、別の人の承認を受けた期間だけ**行えます。",
+      "次の操作は権限を持っているだけでは行えません。**特権アクセス（ZU21）で申請し、別の人の承認を受けた期間だけ**行えます。",
     approvalTableHead:
       "| 操作 | 必要な権限 | 何ができるようになるか |\n| --- | --- | --- |",
     roleNote:
@@ -364,7 +364,7 @@ const PHRASES: Record<Locale, Phrases> = {
       "Viewing only needs *View*. Where a screen offers adding, changing or deleting, each of those needs its matching permission.",
     approvalHeading: "### Operations that need approval",
     approvalIntro:
-      "Holding the permission is not enough for the operations below. You **request them in Privileged Access (SY0G) and may act only for the window someone else approves**.",
+      "Holding the permission is not enough for the operations below. You **request them in Privileged Access (ZU21) and may act only for the window someone else approves**.",
     approvalTableHead:
       "| Operation | Permission | What it unlocks |\n| --- | --- | --- |",
     roleNote:
@@ -385,7 +385,7 @@ const PHRASES: Record<Locale, Phrases> = {
       "仅查看有「查看」即可。画面中若有新增、变更或删除的操作，则分别需要对应的权限。",
     approvalHeading: "### 需要批准的操作",
     approvalIntro:
-      "下列操作仅有权限还不够。需**在特权访问（SY0G）中提出申请，并只在他人批准的时间段内执行**。",
+      "下列操作仅有权限还不够。需**在特权访问（ZU21）中提出申请，并只在他人批准的时间段内执行**。",
     approvalTableHead: "| 操作 | 所需权限 | 可以做什么 |\n| --- | --- | --- |",
     roleNote: "权限通过角色授予。若不足，请与管理员联系。",
     more: "权限的整体说明请参见「[权限与角色](../../../permissions)」。",
@@ -528,10 +528,10 @@ const REFERENCE: Record<Locale, ReferencePhrases> = {
       "権限は性格ごとに 4 つに分かれます。どれを持っているかは「[自分の権限](/profile/permissions)」で確かめられます。",
     approvalHeading: "## 承認できるかどうかは、権限では決まりません",
     approvalBody:
-      "書類を承認できる人は、権限ではなく**承認設定（MS0B）**で決まります。仕組みと設定のしかたは「[承認設定](operations/masters/approval-setting/user)」にまとまっているので、そちらを見てください。",
+      "書類を承認できる人は、権限ではなく**承認設定（CA11）**で決まります。仕組みと設定のしかたは「[承認設定](operations/configuration/approval-setting/user)」にまとまっているので、そちらを見てください。",
     privilegedHeading: "## 特権操作 — 権限だけでは行えないもの",
     privilegedBody:
-      "端末の PIN を見る、QR カードを発行する、ログイン履歴の中身を開く——こうした操作は、権限を持っていても**そのままでは行えません**。特権アクセス（`SY0G`）で理由を書いて申請し、別の人の承認を受けた期間だけ行えます。\n\n持ち時間は承認された時点ではなく、**最初にその操作をした時点から**減りはじめます。詳しくは「[特権アクセス](operations/system/privileged-access/user)」を参照してください。",
+      "端末の PIN を見る、QR カードを発行する、ログイン履歴の中身を開く——こうした操作は、権限を持っていても**そのままでは行えません**。特権アクセス（`ZU21`）で理由を書いて申請し、別の人の承認を受けた期間だけ行えます。\n\n持ち時間は承認された時点ではなく、**最初にその操作をした時点から**減りはじめます。詳しくは「[特権アクセス](operations/system/privileged-access/user)」を参照してください。",
     listHeading: "## 権限の一覧",
     listTableHead: "| 権限 | コード | できること |\n| --- | --- | --- |",
   },
@@ -562,11 +562,11 @@ const REFERENCE: Record<Locale, ReferencePhrases> = {
       "Permissions fall into four kinds. To see which you hold, open [My permissions](/profile/permissions).",
     approvalHeading: "## Permissions do not decide who may approve",
     approvalBody:
-      "Who may approve a document is decided by **承認設定 (MS0B)**, not by permissions. How it works and how to set it up is covered in [Approval settings](operations/masters/approval-setting/user).",
+      "Who may approve a document is decided by **承認設定 (CA11)**, not by permissions. How it works and how to set it up is covered in [Approval settings](operations/configuration/approval-setting/user).",
     privilegedHeading:
       "## Privileged operations — permission alone is not enough",
     privilegedBody:
-      "Revealing a device PIN, issuing a QR card, opening the details of a login record: holding the permission **does not let you do these**. You request them in Privileged Access (`SY0G`) with a reason, and may act only for the window someone else approves.\n\nThe clock starts when you **first perform the operation**, not when it is approved. See [Privileged Access](operations/system/privileged-access/user).",
+      "Revealing a device PIN, issuing a QR card, opening the details of a login record: holding the permission **does not let you do these**. You request them in Privileged Access (`ZU21`) with a reason, and may act only for the window someone else approves.\n\nThe clock starts when you **first perform the operation**, not when it is approved. See [Privileged Access](operations/system/privileged-access/user).",
     listHeading: "## All permissions",
     listTableHead:
       "| Permission | Code | What it covers |\n| --- | --- | --- |",
@@ -597,10 +597,10 @@ const REFERENCE: Record<Locale, ReferencePhrases> = {
       "权限按性质分为四类。想确认自己持有哪些，请打开「[我的权限](/profile/permissions)」。",
     approvalHeading: "## 能否审批不由权限决定",
     approvalBody:
-      "谁可以审批单据由**审批设置（MS0B）**决定，而非权限。其机制与设置方法请参见「[审批设置](operations/masters/approval-setting/user)」。",
+      "谁可以审批单据由**审批设置（CA11）**决定，而非权限。其机制与设置方法请参见「[审批设置](operations/configuration/approval-setting/user)」。",
     privilegedHeading: "## 特权操作 — 仅有权限还不够",
     privilegedBody:
-      "查看终端 PIN、发放二维码卡、打开登录记录的明细——即使拥有权限也**不能直接执行**。需在特权访问（`SY0G`）中写明理由提出申请，并只在他人批准的时间段内执行。\n\n时间不是从批准时开始，而是从**第一次执行该操作时**开始减少。详见「[特权访问](operations/system/privileged-access/user)」。",
+      "查看终端 PIN、发放二维码卡、打开登录记录的明细——即使拥有权限也**不能直接执行**。需在特权访问（`ZU21`）中写明理由提出申请，并只在他人批准的时间段内执行。\n\n时间不是从批准时开始，而是从**第一次执行该操作时**开始减少。详见「[特权访问](operations/system/privileged-access/user)」。",
     listHeading: "## 权限一览",
     listTableHead: "| 权限 | 代码 | 可以做什么 |\n| --- | --- | --- |",
   },

@@ -7,7 +7,7 @@
  * ステートレスで、以後のリクエストは Cookie 検証のみ。
  *
  * MAC の入力には端末行の **fingerprint（束縛済み鍵の SHA-256）** を含める。
- * deviceId と期限だけだと、SY09 で鍵をリセットしても手元の 12h Cookie は
+ * deviceId と期限だけだと、KD11 で鍵をリセットしても手元の 12h Cookie は
  * そのまま通ってしまい、「鍵を無効にした」が Cookie の寿命ぶん遅れる。
  * fingerprint が変われば（リセット = null / 再束縛 = 別の値）古い Cookie は
  * 落ち、端末は再アテスト（TOFU で再束縛）を踏む。

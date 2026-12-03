@@ -6,6 +6,7 @@ import {
   AppFlagsProvider,
 } from "@/components/layout/AppFlags";
 import { DashboardShell } from "@/components/layout/AppShell";
+import { ColorSchemeBootstrap } from "@/components/layout/ColorSchemeBootstrap";
 import { DisplayPreferencesStyle } from "@/components/layout/DisplayPreferencesStyle";
 import { DocCompanyProvider } from "@/components/layout/DocCompanyProvider";
 import { NavigationGuardProvider } from "@/components/layout/NavigationGuard";
@@ -104,6 +105,8 @@ export default async function DashboardLayout({
         当てると最初の描画だけ既定の大きさになり、画面が跳ねる。
       */}
       <DisplayPreferencesStyle prefs={prefs} />
+      {/* 配色（ライト / ダーク / システムに従う）。描画前に DB の値を当てる。 */}
+      <ColorSchemeBootstrap scheme={prefs.colorScheme} />
       {/*
         文言（next-intl）と日時整形（PreferencesProvider）の 2 段。どちらも
         同じ app.users の設定を見る（src/i18n/request.ts / getCurrentPreferences）。

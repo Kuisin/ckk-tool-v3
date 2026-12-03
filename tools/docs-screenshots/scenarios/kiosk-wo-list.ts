@@ -70,9 +70,9 @@ export const kioskWoList: Scenario = {
       caption: "共有端末のアプリ一覧から「指示書一覧」を開く — 端末の拠点（本社工場）の 承認済み・進行中 だけが並ぶ",
       run: async (s) => {
         kiosk = await s.openKiosk("/");
-        await kiosk.getByRole("button", { name: "指示書一覧", exact: true }).waitFor({ state: "visible", timeout: 20_000 });
+        await kiosk.getByRole("button", { name: /^指示書一覧/ }).waitFor({ state: "visible", timeout: 20_000 });
         await s.shot("共有端末のアプリ一覧 — 「指示書一覧」がある", kiosk);
-        await kiosk.getByRole("button", { name: "指示書一覧", exact: true }).click();
+        await kiosk.getByRole("button", { name: /^指示書一覧/ }).click();
         await kiosk.waitForURL(/\/wo-list$/, { timeout: 20_000 });
         await kiosk.getByRole("heading", { name: "指示書一覧" }).waitFor({ state: "visible" });
         await kiosk.getByRole("button", { name: /^指示書 #9001/ }).waitFor({ state: "visible", timeout: 20_000 });

@@ -90,7 +90,7 @@ describe("extractLinkCode", () => {
   it("URL 形式（?code=）からも取り出せる", () => {
     expect(
       extractLinkCode(
-        `https://app.example.jp/settings/kiosk-devices/displays?code=${CODE}`,
+        `https://app.example.jp/kiosk/devices/displays?code=${CODE}`,
       ),
     ).toBe(CODE);
   });
@@ -98,7 +98,7 @@ describe("extractLinkCode", () => {
   it("URL のダッシュ区切りコードも正規化する", () => {
     expect(
       extractLinkCode(
-        "https://app.example.jp/settings/kiosk-devices/displays?code=ABCD-EFGH-JKLM",
+        "https://app.example.jp/kiosk/devices/displays?code=ABCD-EFGH-JKLM",
       ),
     ).toBe(CODE);
   });

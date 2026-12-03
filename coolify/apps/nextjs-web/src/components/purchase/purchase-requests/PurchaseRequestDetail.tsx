@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PurchaseRequestDetail — 購買依頼 詳細 (PU21, design.md §8.2)。
+ * PurchaseRequestDetail — 購買依頼 詳細 (PR13, design.md §8.2)。
  *
  * 最上部の ActionCard（いまやること — 権限で色が変わる）+ SummaryGrid +
  * 手続き状況（ProcedurePanel — 依頼→承認→発注書へ変換、素材発注書 →）
@@ -9,7 +9,7 @@
  *
  * 状態別アクション:
  *   DRAFT / REJECTED: 承認依頼 + 編集 / キャンセル
- *   REQUESTED: 承認 / 差し戻し（理由必須 → REJECTED）— 段数は承認設定 MS0B
+ *   REQUESTED: 承認 / 差し戻し（理由必須 → REJECTED）— 段数は承認設定 CA11
  *   APPROVED: 発注書へ変換（仕入先を指定 → 発注書 DRAFT を生成）/ キャンセル
  *   ORDERED: 変換先の発注書へのリンク表示
  */
@@ -276,7 +276,7 @@ export function PurchaseRequestDetail({
    */
   let actionCard: ReactNode = null;
   if (canRequestApproval(rq) || rq.status === "REQUESTED") {
-    // 依頼・承認・差し戻しは 4 書類共通のカードに任せる（段数は承認設定 MS0B）
+    // 依頼・承認・差し戻しは 4 書類共通のカードに任せる（段数は承認設定 CA11）
     actionCard = (
       <ApprovalActionCard
         approval={approval}

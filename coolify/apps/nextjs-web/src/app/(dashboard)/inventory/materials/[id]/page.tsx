@@ -5,7 +5,7 @@ import { fetchMaterialInventoryDetail } from "../data";
 
 export const dynamic = "force-dynamic";
 
-/** 素材在庫 詳細 (PD25). URL id = material_inventory.id (uuid). */
+/** 素材在庫 詳細 (IS11). URL id = material_inventory.id (uuid). */
 export default async function ProductionInventoryMaterialsDetailPage({
   params,
 }: {

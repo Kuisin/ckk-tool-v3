@@ -3,7 +3,7 @@ title: "Purchase Request — User Manual"
 description: "An app for asking your company to buy a material. After your manager approves it, it turns into a purchase order."
 screenshots: [purchase-request-list-01, purchase-request-new-01, purchase-request-detail-02, purchase-request-detail-01, purchase-request-convert-01]
 ---
-This app is for making a **購買依頼** (purchase request) — a way of asking your company to buy a material for you. The operation code is `PU01`.
+This app is for making a **購買依頼** (purchase request) — a way of asking your company to buy a material for you. The operation code is `PR11`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 
@@ -29,7 +29,7 @@ This app is for making a **購買依頼** (purchase request) — a way of asking
 ## Before you start
 
 - The **material you want must be registered in the [material master](/manual/en/operations/masters/material/user)**. You cannot choose a material that is not registered.
-- If you want to name a receiving place, that **[site](/manual/en/operations/masters/plant/user) must be registered**.
+- If you want to name a receiving place, that **[site](/manual/en/operations/organization/plant/user) must be registered**.
 - You need purchasing permission to create and edit requests. If the buttons do not appear, please ask the person in charge at your company.
 
 ## The order in which a request moves along
@@ -63,7 +63,7 @@ When you open the app, you see a list of the purchase requests made so far.
 - **状態** (status) … a coloured badge shows the current situation. Grey is 「下書き」 (draft), yellow is 「承認依頼中」 (pending approval), blue is 「承認済」 (approved), purple is 「発注済」 (ordered), and red is 「差し戻し」 (sent back) or 「キャンセル」 (cancelled).
 - **主要素材** (main material) … the material on the first line. If there are more lines, it adds something like 「他 2 件」 (2 more).
 - Type a request number, a requester, or a material code into the search box at the top to narrow down the list.
-- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the request number ([company badge](/manual/en/operations/masters/own-company/user#company-badge)).
+- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the request number ([company badge](/manual/en/operations/organization/own-company/user#company-badge)).
 - The 「状態」 (status) box on the right lets you show only the ones pending approval.
 - Click a row to open the detail screen for that request.
 
@@ -92,9 +92,9 @@ Once you have checked the content, ask your manager to look at it.
 1. Open the request screen.
 2. Press 「**承認依頼**」 (Request approval) on the 「**承認依頼が必要です**」 (approval request needed) card near the top of the screen.
 
-The status changes to 「**承認依頼中**」 (pending approval), and the request reaches the person who approves it. The same request also appears on the [pending list](/manual/en/operations/general/my-tasks/user) (`CM01`) screen.
+The status changes to 「**承認依頼中**」 (pending approval), and the request reaches the person who approves it. The same request also appears on the [pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) screen.
 
-> ⚠️ The approval steps are decided in [approval settings](/manual/en/operations/masters/approval-setting/user) (`MS0B`). If the purchase request approval flow has no steps, you cannot request approval (a message such as "the approval flow is not configured" is shown). Ask an administrator to set up the approval settings.
+> ⚠️ The approval steps are decided in [approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`). If the purchase request approval flow has no steps, you cannot request approval (a message such as "the approval flow is not configured" is shown). Ask an administrator to set up the approval settings.
 
 > 💡 If "use approval" is turned off for purchase requests in the approval settings, pressing 「**承認依頼**」 (Request approval) makes the request 「**承認済**」 (approved) straight away (the message 「**承認なしで承認済にしました**」 (approved without approval) is shown). You can then convert it to a purchase order.
 

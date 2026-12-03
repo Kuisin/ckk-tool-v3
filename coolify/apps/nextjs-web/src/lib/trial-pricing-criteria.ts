@@ -30,7 +30,7 @@ export const TRIAL_TOOL_TYPES: ToolType[] = ["ROUND_BAR", "CYLINDER", "OH"];
 
 // ── 工具種（管理者定義）─────────────────────────────────────────────────────
 //
-// 工具種は SY02 工具種管理で追加/削除できる（trial_pricing.tool_types）。
+// 工具種は CP11 工具種管理で追加/削除できる（trial_pricing.tool_types）。
 // 組み込み 3 種は削除不可（フォームの入力分岐・レガシー互換の基盤）。カスタム種の
 // 計算入力は丸棒系（参照単価ベース）で、適用する計算基準は基準側の toolTypes
 // （適用工具種）で決まる。
@@ -198,7 +198,7 @@ export interface CustomInputOption {
  * - `estimate` … editable per estimate (appears in the 価格試算 form; default is the
  *                initial value).
  * - `global`   … fixed global constant; hidden from the estimate form, always uses
- *                `default`. Edited only in the SY02 custom-values admin list.
+ *                `default`. Edited only in the CP11 custom-values admin list.
  */
 export type CustomInputScope = "estimate" | "global";
 

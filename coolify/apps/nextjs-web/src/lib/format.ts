@@ -126,7 +126,7 @@ function zonedMidnightToUtc(
 
 /**
  * 表示タイムゾーンでの「その暦日」を UTC の半開区間 `[gte, lt)` にする
- * （SY07 操作履歴などの日付範囲フィルタ用）。`day` は `"YYYY-MM-DD"`。
+ * （ZL11 操作履歴などの日付範囲フィルタ用）。`day` は `"YYYY-MM-DD"`。
  *
  * `created_at` は DB に UTC で入っており、`time_zone` は「読み替え」だけの
  * 設定（このファイル冒頭の注記）。それでも日付フィルタ自体は利用者の

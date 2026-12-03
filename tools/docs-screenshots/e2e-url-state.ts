@@ -158,7 +158,7 @@ async function main(): Promise<void> {
     check("詳細にタブが 2 枚以上ある", false, tabCount);
   }
 
-  // ── 6. server モード（SY07 操作履歴）────────────────────────────────
+  // ── 6. server モード（ZL11 操作履歴）────────────────────────────────
   await page.goto(`${APP_URL}/settings/activity`, { waitUntil: "networkidle" });
   let rsc = 0;
   page.on("request", (r) => {

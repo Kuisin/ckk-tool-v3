@@ -1,13 +1,13 @@
 "use server";
 
 /**
- * Server Actions — 注文明細 (app.order_lines, SA05).
+ * Server Actions — 注文明細 (app.order_lines, SO21).
  *
- * この画面は**実行専用**。明細の作成・編集は注文請書 (SA04) の明細エディタが
+ * この画面は**実行専用**。明細の作成・編集は注文請書 (SO11) の明細エディタが
  * 唯一の入口で、確定（承認 → 確定）後は変更不可
  * （判定は lib/order-line-core.ts に集約）。ここに残るのは在庫照合だけ —
  * **明細単位のキャンセルは廃止**。キャンセルは注文請書ごと依頼して承認を
- * 通す（SA24 の「キャンセル依頼」→ lib/order-acceptance-cancel.ts）。
+ * 通す（SO13 の「キャンセル依頼」→ lib/order-acceptance-cancel.ts）。
  *
  * 明細番号 ORD-FFFF-NNNNN-NN と参照 line_ref は、枝番が入った時点で DB が導出する。
  */

@@ -17,7 +17,7 @@
  * （＝本人の識別子）まで。
  *
  * ■ アドレスは伏せない
- * SY0H の一覧はアドレスをマスクして出すが、あれは**他社の窓口が何十行も並ぶ
+ * XP11 の一覧はアドレスをマスクして出すが、あれは**他社の窓口が何十行も並ぶ
  * 画面**での配慮。この紙は本人宛の 1 枚で、載っているのは本人のアドレスだから
  * 伏せる意味が無い（伏せると「どのアドレスで登録されているか」という、案内で
  * 一番聞かれることに答えられない）。
@@ -28,7 +28,7 @@ import "server-only";
 import { prisma } from "./db";
 import { type LocalizedTextInput, localized } from "./format";
 import { type Locale, normalizeLocale } from "./i18n";
-import { appBaseUrl } from "./mailer";
+import { portalBaseUrl } from "./mailer";
 import { isLivePortalGrant } from "./portal-access-core";
 import {
   type PortalGuideScope,
@@ -182,7 +182,7 @@ async function scopeOf(account: AccountRow): Promise<PortalGuideScope> {
 }
 
 async function pageOf(account: AccountRow): Promise<PortalGuidePage> {
-  const base = appBaseUrl();
+  const base = portalBaseUrl();
   const [scope, rep] = await Promise.all([
     scopeOf(account),
     salesRepFor(account.bpId),

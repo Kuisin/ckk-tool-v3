@@ -1,9 +1,8 @@
-/** Inline script for root layout — avoids React 19 client-component `<script>` warning. */
-export const MANTINE_COLOR_SCHEME_SCRIPT = `
-try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "light";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-`.trim();
+import { colorSchemeScript } from "./color-scheme-core";
+
+/**
+ * Inline script for root layout — avoids React 19 client-component `<script>` warning.
+ * Applies the last-known color scheme from localStorage before first paint
+ * (印刷用の画面はライト固定 — lib/color-scheme-core.ts)。
+ */
+export const MANTINE_COLOR_SCHEME_SCRIPT = colorSchemeScript();

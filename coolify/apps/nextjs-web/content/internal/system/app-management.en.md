@@ -1,8 +1,8 @@
 ---
-title: "App Management — User Manual"
-description: "Operation code SY05. Turns each app's visibility ON/OFF per environment (dev = staging / main = production). A single…"
+title: "Apps — User Manual"
+description: "Operation code ZA11. Turns each app's visibility ON/OFF per environment (dev = staging / main = production). A single…"
 ---
-Operation code **SY05**. Turns each app's visibility ON/OFF per environment (**dev** = staging / **main** = production). A single switch publishes or hides an app.
+Operation code **ZA11**. Turns each app's visibility ON/OFF per environment (**dev** = staging / **main** = production). A single switch publishes or hides an app.
 
 > This app requires **system permission** (update permission for toggling). Changes take effect immediately for every user.
 
@@ -14,7 +14,7 @@ Operation code **SY05**. Turns each app's visibility ON/OFF per environment (**d
 
 ## Opening it
 
-- Home (System) → **アプリ管理 (App Management)**, or type `SY05` in the search box.
+- Home (System) → **アプリ (Apps)**, or type `ZA11` in the search box.
 
 ## How the environments work
 
@@ -39,7 +39,7 @@ In other words, **turning the main switch ON is the production release itself**.
 
 On the dev screen, apps whose **main row in the dev DB** is OFF (including no row) get an orange 「**DEV**」 badge on their home-screen card (a not-yet-released marker). On the dev screen, the main switch only decides whether this badge is shown.
 
-**Apps that belong to an in-development feature (`src/config/dev-features.json`) stay hidden regardless of the switch.** Currently 「取引先ポータル」 (Partner portal, SY0H) and 「API クライアント」 (API clients, SY0I) are dev-only — turning their main switch ON does not show them in production (opening them there needs a PR and a deploy).
+**Apps that belong to an in-development feature (`src/config/dev-features.json`) stay hidden regardless of the switch.** Currently 「取引先ポータル」 (Partner portal, XP11) and 「API クライアント」 (API clients, XA11) are dev-only — turning their main switch ON does not show them in production (opening them there needs a PR and a deploy).
 
 ## What happens when an app is OFF
 
@@ -51,18 +51,22 @@ On the dev screen, apps whose **main row in the dev DB** is OFF (including no ro
 
 - **Category** — a badge: General / Sales / Purchasing / Production / Inventory / Shipping / Billing / Master data / Documents / System.
 - **App** — the app name.
-- **Operation code** — the jump code such as `SA02` (monospace).
+- **Operation code** — the jump code such as `SP21` (monospace).
 - **dev (staging)** / **main (production)** — the per-environment visibility switches.
 
 Toggling shows an "Enabled / Disabled" notification and takes effect right away. On failure the switch reverts and an error is shown.
 
+**The main (production) switch asks for confirmation first.** Pressing it opens "Publish to production? / Unpublish from production?", showing the app, what will happen, and whether this screen affects production at all. It switches only when you press "Publish / Unpublish"; Cancel changes nothing. The dev (staging) switch toggles without confirmation.
+
+Above the list are **this screen's environment**, the **number of apps published in production** and the **number shown in dev**, and the current environment's column header is marked "This environment". "Production status" filters the list to published or unpublished apps.
+
 ## Change records
 
-Every ON/OFF operation is written to the audit log. In the [Activity Log](/admin-manual/en/system/activity-log) (target "アプリ管理 / App Management") you can see who toggled which app, in which environment, and when.
+Every ON/OFF operation is written to the audit log. In the [Activity Log](/admin-manual/en/system/activity-log) (target "アプリ / Apps") you can see who toggled which app, in which environment, and when.
 
 ## FAQ
 
 - **Release a new app to production** — once it is verified on dev, turn its **main (production)** switch ON **on the production screen**.
 - **Temporarily hide an app for maintenance** — switch it OFF in the relevant environment. Data is kept; switch it back ON to resume.
 - **Add an app to the list** — the list is generated from the app registry built into the system; adding one requires a development change.
-- Per-user permissions can be reviewed in [User Management](/admin-manual/en/system/user-management).
+- Per-user permissions can be reviewed in [Users](/admin-manual/en/system/user-management).

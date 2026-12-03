@@ -1,7 +1,7 @@
 // 会計文書 (_specs/tables.md §9 会計連携): 転記した仕訳の永続化。
 //
 // これまでは `GET /api/export/accounting` を叩くたび `lib/accounting-export-core.ts`
-// が税区分マスタ・取引先マスタ・SY0J 設定から**その場で**仕訳行を計算していた —
+// が税区分マスタ・取引先マスタ・XC11 設定から**その場で**仕訳行を計算していた —
 // 何も DB に残らず、`invoices.accounting_exported_at` にタイムスタンプが立つだけ
 // だった。これだと発行後にマスタや設定を直してから `force=1` で出し直すと、
 // **同じ請求書番号のまま中身が変わった CSV** が出てしまう（すでに会計ソフトへ
@@ -23,7 +23,7 @@ enum AccountingDocumentStatus {
 }
 
 /// 会計文書（BKPF 相当）。請求書 1 通の転記の記録 — 転記した瞬間に固定し、以後
-/// マスタ（税区分・取引先の科目コード・SY0J 設定）が変わっても中身は動かない。
+/// マスタ（税区分・取引先の科目コード・XC11 設定）が変わっても中身は動かない。
 model AccountingDocument {
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   /// 発行元の自社法人（番号設計 PR-B）。作成時に lib/doc-company.ts が決め、
@@ -53,7 +53,7 @@ model AccountingDocument {
   status AccountingDocumentStatus @default(POSTED)
   /// 仕訳日付 = 発行日（JST 暦日）。
   postingDate DateTime @map("posting_date") @db.Date
-  /// どの SY0J 設定版で組んだか — `getAccountingSettingsRevision()` が返す
+  /// どの XC11 設定版で組んだか — `getAccountingSettingsRevision()` が返す
   /// 値（accounting.* 設定のうち最後に変更された行の updated_at の ISO 文字列。
   /// 設定を一度も変えていなければ null）。マスタが後で変わっても「あの時点
   /// ではこの設定だった」を読める。

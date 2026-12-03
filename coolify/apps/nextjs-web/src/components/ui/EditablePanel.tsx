@@ -53,7 +53,7 @@ export function EditablePanel({
   const [, startTransition] = useTransition();
   // 閲覧へ戻すのは**新しい値が届いてから**。`view` はサーバーが描いた値なので、
   // 保存直後にすぐ閉じると、router.refresh() が戻るまで一瞬だけ古い値が出ていた
-  // （SY0J 会計連携）。refresh と閉じる操作を同じ遷移に入れると、React は新しい
+  // （XC11 会計連携）。refresh と閉じる操作を同じ遷移に入れると、React は新しい
   // 値が描けるまで編集側を出したままにし、両方を一緒に切り替える。キャンセルでも
   // 同じ道を通る — 他の人の変更も拾える、の副作用しかない。
   const close = () =>

@@ -335,14 +335,14 @@ export interface CreateVersionInput {
   /** 対象製品（品目, items.id）。 */
   itemId: number;
   customerBpId: string | null;
-  /** この版を成果物とする設計依頼 (SA06)。null = 依頼を経ない登録。 */
+  /** この版を成果物とする設計依頼 (WD11)。null = 依頼を経ない登録。 */
   designRequestId?: string | null;
   spec: VersionSpecColumns;
   uploads: VersionUploads;
 }
 
 /**
- * 版を 1 つ下書きで作る（設計図 PD16 の登録口）。
+ * 版を 1 つ下書きで作る（設計図 WD22 の登録口）。
  *
  * designRequestId を渡せばその依頼の成果物として、渡さなければ手動登録
  * （図面だけ先に出来ている・既存図面を取り込む）として作る。

@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 請求書 (app.invoices, BL01).
+ * Server Actions — 請求書 (app.invoices, BI11).
  *
  * 請求書の作成は締日処理 (closings/actions.ts) / 手動請求 (new/actions.ts) が
  * 担うため、ここはステータス遷移 + 承認 + 一括操作のみ:
@@ -16,7 +16,7 @@
  *                        は利用者が issueInvoice を押す（自動発行しない）。
  *   `invoice_payments` — 入金前承認。承認完了が**そのまま入金済みへ**進める
  *                        （work_order_flow_changes と同じ「承認で適用」の形）。
- * どちらも **承認設定 (MS0B) に段が 1 つも無ければ素通し**（既存の規約）。
+ * どちらも **承認設定 (CA11) に段が 1 つも無ければ素通し**（既存の規約）。
  *
  * 会計連携 CSV エクスポート（accountingExportedAt の記録）は app/api/export/accounting。
  */
@@ -660,7 +660,7 @@ export async function reverseAccountingDocument(
   );
   if (result.ok) {
     revalidatePath(BASE_PATH);
-    revalidatePath("/settings/accounting/documents");
+    revalidatePath("/integration/accounting/documents");
   }
   return result;
 }

@@ -8,7 +8,7 @@
  *            （content は lib/design-program-changes-core programContentSchema）
  *   file   … content.file = "new" のときのプログラム本体
  *
- * 承認設定（MS0B）の「加工プログラムの変更」に段があれば保留して承認依頼、
+ * 承認設定（CA11）の「加工プログラムの変更」に段があれば保留して承認依頼、
  * 無ければその場で当てる（lib/design-programs requestProgramChange）。
  * 図面の版の確定とは独立 — 確定した版でも申請できる。
  * ファイルを含むので Server Action にしない（本文 1MB の上限 — app CLAUDE.md）。

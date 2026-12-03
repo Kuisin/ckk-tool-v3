@@ -95,7 +95,7 @@ export async function touchDeviceActivity(deviceId: string): Promise<void> {
 /**
  * WS 接続中の端末の lastActivity をまとめて刻む（30s ごとのハートビート）。
  * これにより「WS 接続中 ⇒ last_activity_at は 30s 以内」が保証され、
- * 5分窓の判定（SY09 のフォールバック含む）がソケットの有無を知らずに済む。
+ * 5分窓の判定（KD11 のフォールバック含む）がソケットの有無を知らずに済む。
  *
  * **ACTIVE 以外は刻まない。** 取り消し・無効化の合図（subscribeKioskEvents）を
  * 取りこぼしてソケットが残っても、止めた端末の活動時刻が伸び続けて

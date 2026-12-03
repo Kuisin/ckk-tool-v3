@@ -7,7 +7,7 @@
  * （社外の主体を正直に表現できない）。専用の表に分ける。
  *
  * ■ 社内の読み取りと違って全閲覧を残す
- * SY07 の原則は「書類ごとの閲覧はゲートしない・横断検索だけゲートする」だが、
+ * ZL11 の原則は「書類ごとの閲覧はゲートしない・横断検索だけゲートする」だが、
  * 社外アクセスでは「誰が何を見たか」こそが問い。保持期間は 400 日
  * （portal-cron.sql。login_attempts の失敗側と同じ）。
  */
@@ -45,6 +45,10 @@ export async function recordPortalAccess(input: {
         ipAddress: input.ipAddress ?? null,
         userAgent: input.userAgent?.slice(0, 512) ?? null,
       },
+      // 社外向けポータルの DB ロールはこの表を「書くだけ」（読めるのは id だけ —
+      // shared-db/sql/grants.sql）。全列を返させると RETURNING で落ち、下の catch が
+      // 黙って飲むので、記録が 1 行も残らなくなる。
+      select: { id: true },
     });
   } catch {
     // 記録の失敗で画面を落とさない（login_attempts と同じ割り切り）。

@@ -35,7 +35,7 @@ export type DisplayAuth = {
   plantId: number | null;
   /** 表示倍率（%）。画面の大きさに合わせる微調整。 */
   scalePercent: number;
-  /** 盤面自身の表示言語（未設定 = 既定言語 ja）。SY09 の編集モーダルで設定。 */
+  /** 盤面自身の表示言語（未設定 = 既定言語 ja）。KD11 の編集モーダルで設定。 */
   locale: string | null;
 };
 

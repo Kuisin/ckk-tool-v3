@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ProductDrawings — ある製品の設計図 (PD26)。系列ごとに版を並べる。
+ * ProductDrawings — ある製品の設計図 (WD23)。系列ごとに版を並べる。
  *
  * 系列（製品 × 受注元）ごとに節を分ける。汎用が先頭で、以降は版数の多い順
  * （lib/design-files-core.ts groupVersionsBySeries — 製品マスタ・一覧と同じ並び）。

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * RegionsPanel.tsx — 地域マスタ（/master/plants/regions）。
+ * RegionsPanel.tsx — 地域マスタ（/org/plants/regions）。
  *
  * 地域 = REGION スコープ権限の実体（plants.region_id が参照）。拠点一覧から
  * リンクされるサブページで、一覧 + モーダルでの追加・編集を 1 画面で行う。
@@ -19,7 +19,7 @@ import {
   deleteRegion,
   setRegionActive,
   updateRegion,
-} from "@/app/(dashboard)/master/plants/actions";
+} from "@/app/(dashboard)/org/plants/actions";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import { CreateButton, GhostButton } from "@/components/ui/buttons";
 import { DocNumber } from "@/components/ui/DocNumber";
@@ -200,7 +200,7 @@ export function RegionsPanel({ rows }: { rows: RegionRow[] }) {
       }
       breadcrumbs={[
         tr("common.masterData"),
-        { label: tr("common.plants"), href: "/master/plants" },
+        { label: tr("common.plants"), href: "/org/plants" },
         tr("common.region"),
       ]}
       title={tr("common.region")}

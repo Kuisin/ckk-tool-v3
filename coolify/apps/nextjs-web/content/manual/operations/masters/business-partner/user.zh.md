@@ -3,7 +3,7 @@ title: "业务伙伴 — 操作手册"
 description: "把有业务往来的公司统一登记在一起的台账。先登记公司，再给它加上「ロール」（角色：客户・最终需求方・供应商/外协厂），该公司就会出现在对应单据的选项中。"
 screenshots: [master-bp-list-01, master-bp-new-01, master-bp-roles-01, master-bp-new-customer-01, master-bp-new-vendor-01, master-bp-vendor-list-01, master-bp-detail-01, master-bp-vendor-detail-01, master-bp-branches-01, master-bp-branch-new-01, master-bp-deactivate-01]
 ---
-这是把有业务往来的公司 **统一登记在一起的台账**。操作码是 `MS01`。
+这是把有业务往来的公司 **统一登记在一起的台账**。操作码是 `MB11`。
 
 以前分成「顧客」（客户）、「最終需要家」（最终需求方）、「外注企業」（外协企业）3 个应用，现在合并成这一个 **取引先**（业务伙伴）应用了。同一家公司不需要再登记 3 次。
 
@@ -137,7 +137,7 @@ flowchart TD
 
 接着还会出现下面 2 个区域。
 
-- 「**会計連携**」（会计对接）… 填写交给会计软件的分录 CSV 中使用的「**売掛金 科目コード**」（应收账款 科目代码）和「**補助科目コード（得意先）**」（辅助科目代码・客户）。具体数值请向财务确认。留空则按[会计对接](/manual/zh/operations/system/accounting/user)的默认设置。
+- 「**会計連携**」（会计对接）… 填写交给会计软件的分录 CSV 中使用的「**売掛金 科目コード**」（应收账款 科目代码）和「**補助科目コード（得意先）**」（辅助科目代码・客户）。具体数值请向财务确认。留空则按[会计对接](/manual/zh/operations/integrations/accounting/user)的默认设置。
 - 「**営業担当**」（销售负责人）… 登记负责该客户的本公司销售人员。步骤如下。
   1. 点击「**営業担当を追加**」（添加销售负责人）。
   2. 在出现的栏中，选择负责的员工。
@@ -402,7 +402,7 @@ flowchart TD
 
 ### 应收账款 科目代码 / 辅助科目代码（客户） [#field-receivable-account]
 
-从请款单导出给会计软件的分录 CSV 时使用的代码。最多 16 位半角英文数字，留空也能保存。应收账款科目代码留空时，使用[会计对接](/manual/zh/operations/system/accounting/user)的默认设置。辅助科目代码是会计软件一侧的客户编号，与公司内部的客户代码不是同一个东西。
+从请款单导出给会计软件的分录 CSV 时使用的代码。最多 16 位半角英文数字，留空也能保存。应收账款科目代码留空时，使用[会计对接](/manual/zh/operations/integrations/accounting/user)的默认设置。辅助科目代码是会计软件一侧的客户编号，与公司内部的客户代码不是同一个东西。
 
 ### 销售负责人 [#field-sales-reps]
 

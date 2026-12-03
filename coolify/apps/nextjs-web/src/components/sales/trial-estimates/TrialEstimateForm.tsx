@@ -118,7 +118,7 @@ export function TrialEstimateForm({
   settings: TrialPricingSettings;
   /** 初期材種構成の仕入実績＋ポリシー参照価格（サーバー取得）. */
   initialPricing: MaterialPricing;
-  /** 数量スケール（SY02）。見積単価から数量ごとの単価の見込みを出す。 */
+  /** 数量スケール（CP11）。見積単価から数量ごとの単価の見込みを出す。 */
   scalePreset: ScalePresetRow[];
   source?: TrialEstimateRecord | null;
   /** 原価合計・粗利を見せるか（権限 estimate_cost — lib/estimate-cost.ts）。 */
@@ -219,7 +219,7 @@ export function TrialEstimateForm({
   // （customValues）を使用。数量スケール（×倍率）は価格表側で管理するため、
   // 価格試算はこの1点の基準単価だけを算出する。
 
-  // ── カスタム入力項目（管理者が価格試算計算 SY02 で定義）───────────────────────
+  // ── カスタム入力項目（管理者が価格試算設定 CP11 で定義）───────────────────────
   const [customValues, setCustomValues] = useState<
     Record<string, number | boolean | string>
   >(() => {

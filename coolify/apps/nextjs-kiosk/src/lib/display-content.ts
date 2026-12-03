@@ -14,7 +14,7 @@
  *
  * ★ バリデーションメッセージは呼び出し側から渡す関数 `t` で解決する
  *   （twin file は next-intl（web）もキオスクの辞書（kiosk）も読み込めない）。
- *   実際に文言を読むのは web の保存フォーム（settings/kiosk-devices/
+ *   実際に文言を読むのは web の保存フォーム（kiosk/devices/
  *   displays/actions.ts）だけ——kiosk の parseDisplayContent は成否しか
  *   見ないので、そちら側は素通しの t で十分。
  */

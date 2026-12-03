@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ProductDetail.tsx — 製品 詳細 (MS24, design.md §8.2).
+ * ProductDetail.tsx — 製品 詳細 (MP13, design.md §8.2).
  *
  * Ported from design-preview (designs/master/products/detail.tsx) and backed
  * by server data. 関連タブはこの製品の価格表エントリ。設計図・在庫・受注は
@@ -72,7 +72,7 @@ export interface ProductDetailData {
   lengthMm: number | null;
   unit: string;
   /**
-   * 課税区分（税区分マスタ MS0F）の表示名。null = 既定に従う。
+   * 課税区分（税区分マスタ CT11）の表示名。null = 既定に従う。
    * 取引先に課税区分が入っていればそちらが勝つので、ここは「この製品そのものの
    * 区分」でしかない（判定は lib/tax-rate.ts resolveLineTax）。
    */
@@ -122,9 +122,9 @@ export function ProductDetail({
   itemDefs = [],
 }: {
   record: ProductDetailData;
-  /** 製品種別 (SY04) — 仕様の表示に使う。 */
+  /** 製品種別 (MP34) — 仕様の表示に使う。 */
   productTypes?: ResolvedProductType[];
-  /** 製品項目 (SY03) — 仕様の表示に使う。 */
+  /** 製品項目 (MP31) — 仕様の表示に使う。 */
   itemDefs?: ProductItemDef[];
   auditEntries: AuditEntry[];
   /** 顧客専用の製品コード（顧客品番タブ）。 */
@@ -135,7 +135,7 @@ export function ProductDetail({
   routes: RouteView[];
   /**
    * この製品の設計図（版一覧）— 関連タブ。**表示だけ**で、登録・編集・削除は
-   * 設計図 (PD06) が持つ。
+   * 設計図 (WD21) が持つ。
    */
   designFiles?: ProductDesignFile[];
   /** この製品に紐づく設計依頼 — 関連タブ。 */
@@ -184,7 +184,9 @@ export function ProductDetail({
               label: tr("common.raiseADesignRequest"),
               icon: <IconRuler2 size={14} />,
               onClick: () =>
-                router.push(`/sales/design-requests/new?item=${record.id}`),
+                router.push(
+                  `/production/design-requests/new?item=${record.id}`,
+                ),
             },
             {
               label: tr("common.duplicate"),
@@ -360,7 +362,7 @@ export function ProductDetail({
         <Tabs.Panel pt="md" value="related">
           <Stack gap="lg">
             {/* 設計図 — 系列（製品 × 受注元）ごとに分けて出す（読み取り専用。
-                登録・編集は 設計図 PD06）。版の差し替えは「新しい版を作る」
+                登録・編集は 設計図 WD21）。版の差し替えは「新しい版を作る」
                 操作だけで、過去の版は書き換えない（何を見て作ったかを
                 追えるようにするため）。 */}
             <ProductDesignFiles files={designFiles} itemId={record.id} />
@@ -370,7 +372,7 @@ export function ProductDetail({
                 {tr("common.designRequest")}
               </Text>
               <DesignRequestLinks
-                createHref={`/sales/design-requests/new?item=${record.id}`}
+                createHref={`/production/design-requests/new?item=${record.id}`}
                 links={designRequests}
               />
             </Stack>

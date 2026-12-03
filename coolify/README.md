@@ -155,6 +155,7 @@ promotion 後 — dev へのマージで ingress や監視が再起動しない�
 |---|---|---|---|
 | `nextjs-web-dev` / `-main` | dev / main | リポジトリ root（pnpm workspace） | app-dev / app.ckk-tool.co.jp |
 | `nextjs-kiosk-dev` / `-main` | dev / main | リポジトリ root | ckk-kiosk-dev / ckk-kiosk.kai-lab.net（**キオスクのみ kai-lab 継続** — 将来 LAN 専用にするため） |
+| `nextjs-portal-dev` / `-main` | dev / main | リポジトリ root | app-ex-dev / app-ex.ckk-tool.co.jp（**取引先ポータル — 社外に出る唯一の業務アプリ**。ソースは nextjs-web、ポータル以外のルートを外してビルド。DB ロール `portal`） |
 | `admintools-dev` / `-main` | dev / main | `apps/admintools/` | 内部のみ |
 | `po-extract-dev` / `-main` | dev / main | `apps/po-extract/` | 内部のみ（alias 有り） |
 | `ckk-db-dev` / `ckk-db-main` | dev / main | `ckk-db/` | 内部のみ（alias 有り）**業務 DB 本体** |
@@ -227,6 +228,7 @@ ollama は 1 プロセスで 1 枚しか使わないので**カードごとに 1
 | `monitoring` | grafana, prometheus, loki, alloy, node-exporter, cadvisor, gpu-exporter | メトリクス・ログ・アラート |
 | `db-backup` | db-backup, aux-backup, logical-dump, offsite-backup, restore-agent, seaweed-backup | バックアップ一式（`db-backup/README.md`） |
 | `portainer` | portainer | コンテナ GUI |
+| `gh-runner-dev` / `gh-runner-main`（`apps/gh-runner`）| gh-runner-<env>-1 / -2 / -3 | GitHub Actions のセルフホストランナー、環境ごとに 3 台。dev へ入る PR は dev の組、main へ入る PR（昇格）は main の組が走らせる。privileged（中に Docker を持つ）で、ホストの docker.sock も `coolify` 網も渡していない。GitHub から繋ぎに来る口は無い。データは `/data/gh-runner/<env>/<n>/`（`apps/gh-runner/README.md`）|
 | `weblate` | weblate, weblate-db, weblate-cache | 翻訳の管理画面（`messages/*.json` を訳す。`weblate/README.md`）|
 | `coolify` | coolify, db, redis, realtime, sentinel | アプリのビルド・デプロイ基盤 |
 
@@ -302,6 +304,7 @@ Coolify が git から直接建てるので、サーバー側に対応ディレ�
 |---|---|
 | `apps/nextjs-web/` | `nextjs-web-dev` / `-main`（リポジトリ root が build context） |
 | `apps/nextjs-kiosk/` | `nextjs-kiosk-dev` / `-main`（同上） |
+| `apps/nextjs-portal/` | `nextjs-portal-dev` / `-main`（Dockerfile と手順書だけ。ソースは `apps/nextjs-web/`） |
 | `apps/admintools/` | `admintools-dev` / `-main` |
 | `apps/po-extract/` | `po-extract-dev` / `-main`（旧 `ai-stack/extractor/`） |
 | `apps/intake-gateway/` | `intake-gateway` — 注文請書のメール取込（**common / main に 1 つだけ**）。IMAP で受信箱を巡回し、添付を**本番の**取込フォルダへ直接書く。DB にも nextjs-web にも繋がない（隔離） |

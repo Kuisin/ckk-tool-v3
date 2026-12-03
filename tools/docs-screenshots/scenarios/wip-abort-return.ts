@@ -159,14 +159,14 @@ export const wipAbortReturn: Scenario = {
           row,
         );
         await s.shot("仕掛品タブ（打ち切りで戻した品）");
-        // 未処理指示書（PD05）: 打ち切った 50 本ぶんが未手配に戻っている（受注 150 − 手配済 60 = 90）。
+        // 未処理指示書（WO21）: 打ち切った 50 本ぶんが未手配に戻っている（受注 150 − 手配済 60 = 90）。
         await s.goto("/production/pending-work-orders");
         const pending = (await p.locator("table tbody tr", { hasText: "ORD-2026-00003-01" }).first().innerText().catch(() => "")).replace(/\s+/g, " ");
         s.check("未処理指示書の未手配に、この明細が 受注 150 / 手配済 60 / 未手配 90 で出る", /150\D+60\D+90/.test(pending), pending);
       },
     },
     {
-      caption: "指示書の一覧（PD02）と注文明細の指示書タブ — 打ち切った指示書は詳細と同じく「キャンセル」+「打ち切り」で並び、ただのキャンセルと見分けが付く",
+      caption: "指示書の一覧（WO11）と注文明細の指示書タブ — 打ち切った指示書は詳細と同じく「キャンセル」+「打ち切り」で並び、ただのキャンセルと見分けが付く",
       run: async (s) => {
         const p = s.page;
         // 見比べるために、下書きの #9003 を普通にキャンセルした状態にしておく（準備）。

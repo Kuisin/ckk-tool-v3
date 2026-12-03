@@ -61,7 +61,7 @@ export type MovementCause =
   | "STOCK_RESERVATION"
   | "RESERVATION_RELEASE"
   | "ADJUSTMENT"
-  /// 手動入出庫（ST06）。業務としてどの型かは movementTypeId が持つ。
+  /// 手動入出庫（IM12）。業務としてどの型かは movementTypeId が持つ。
   | "MANUAL"
   /// 外注へ出した / 外注から戻った（預け在庫の増減）。
   | "OUTSOURCE_ISSUE"
@@ -86,7 +86,7 @@ export interface MovementInit {
   sourceId?: string | null;
   plantId?: number | null;
   /**
-   * 手動入出庫（ST06）で選んだ移動タイプ。自動生成の伝票では省く。
+   * 手動入出庫（IM12）で選んだ移動タイプ。自動生成の伝票では省く。
    * **cause と役割が違う** — cause は「どの処理が起こしたか」、移動タイプは
    * 業務としてどの型か（利用者が増やせる番号）。
    */
@@ -272,10 +272,10 @@ async function itemLabel(tx: Tx, itemId: number): Promise<string> {
  * 在庫バケットの取得 or 作成（品目 × 拠点 × 保管場所 × 棚 × ロット × 半製品）。
  *
  * **保管場所・棚の既定は「未割当」（null）** — 指示書完了・入荷のような
- * システム入庫は必ず未割当へ入り、場所への配置は在庫移動（ST01）で行う、
+ * システム入庫は必ず未割当へ入り、場所への配置は在庫移動（IS11）で行う、
  * という元からの約束。引数を省けば従来どおり。
  *
- * ただし**人が場所を指定して動かす経路（手動入出庫 ST06）は渡してくる**。
+ * ただし**人が場所を指定して動かす経路（手動入出庫 IM12）は渡してくる**。
  * そこで落とすと、利用者が選んだ棚が黙って無視されて未割当に積まれる
  * （画面は成功と言い、在庫は違う場所に出る）ので、受け取れるようにしてある。
  *
@@ -1882,7 +1882,7 @@ async function settleWorkOrderTx(
 
 /** 台帳が足りない 1 行ぶん（確認ダイアログと、出荷後の警告の材料）。 */
 export interface ShipShortage {
-  /** 品目の内部 id。画面から 在庫・所要量 (ST03) へ飛ぶのに使う。 */
+  /** 品目の内部 id。画面から 在庫・所要量 (IS21) へ飛ぶのに使う。 */
   itemId: number;
   /** 品目コード（PRD-… / 素材コード）。画面にはこれを出す。 */
   item: string;

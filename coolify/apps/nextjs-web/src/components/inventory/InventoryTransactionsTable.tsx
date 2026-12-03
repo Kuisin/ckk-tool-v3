@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * InventoryTransactionsTable — 在庫取引履歴テーブル（PD24/PD25 共通）。
+ * InventoryTransactionsTable — 在庫取引履歴テーブル（IS11/IS11 共通）。
  *
  * 列: 日時 / 種別（IN=緑 入庫・OUT=赤 出庫・RESERVE=橙・RELEASE=灰・
- * ADJUST=紫）/ 数量 / 伝票番号（入出庫伝票 ST04 へのリンク）/
+ * ADJUST=紫）/ 数量 / 伝票番号（入出庫伝票 IM11 へのリンク）/
  * 参照（DOR-・指示書番号などを mono 表示）/ 備考。
  */
 

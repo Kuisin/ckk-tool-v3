@@ -18,7 +18,7 @@ import { DocNumber } from "@/components/ui/DocNumber";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import type { DesignRequestLink } from "./model";
 
-const BASE_PATH = "/sales/design-requests";
+const BASE_PATH = "/production/design-requests";
 
 export function DesignRequestLinks({
   links,
@@ -26,7 +26,7 @@ export function DesignRequestLinks({
   createDisabledReason,
 }: {
   links: DesignRequestLink[];
-  /** 起票リンク（`/sales/design-requests/new?...`）。省略すると起票導線を出さない。 */
+  /** 起票リンク（`/production/design-requests/new?...`）。省略すると起票導線を出さない。 */
   createHref?: string;
   /** 起票できない理由（あると起票ボタンの代わりに文言を出す）。 */
   createDisabledReason?: string;

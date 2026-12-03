@@ -20,6 +20,7 @@
  */
 
 import {
+  Anchor,
   Box,
   Divider,
   Stack,
@@ -112,15 +113,26 @@ export function PortalList<T>({
         </Table.Tr>
       </Table.Thead>
       <Table.Tbody>
-        {rows.map((row) => (
-          <Table.Tr key={rowKey(row)}>
-            {columns.map((c) => (
-              <Table.Td key={c.key} ta={c.align ?? "left"}>
-                {c.render(row)}
-              </Table.Td>
-            ))}
-          </Table.Tr>
-        ))}
+        {rows.map((row) => {
+          const to = href?.(row) ?? null;
+          return (
+            <Table.Tr key={rowKey(row)}>
+              {columns.map((c, index) => (
+                <Table.Td key={c.key} ta={c.align ?? "left"}>
+                  {/* 行き先は先頭の列（番号）に付ける。以前はモバイルの行にしか
+                      リンクが無く、PC では一覧から詳細を開けなかった。 */}
+                  {index === 0 && to ? (
+                    <Anchor component={Link} href={to} underline="hover">
+                      {c.render(row)}
+                    </Anchor>
+                  ) : (
+                    c.render(row)
+                  )}
+                </Table.Td>
+              ))}
+            </Table.Tr>
+          );
+        })}
       </Table.Tbody>
     </Table>
   );

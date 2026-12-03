@@ -1,5 +1,5 @@
 /**
- * File API — SeaweedFS 上のファイル管理 (SY06)。
+ * File API — SeaweedFS 上のファイル (ZF11)。
  *
  *   GET    /api/admin/files            → list objects（アクセス可能分のみ）
  *   POST   /api/admin/files            → upload (multipart: file[, prefix])
@@ -25,7 +25,7 @@ import {
   storageReachable,
 } from "@/lib/storage";
 
-/** SY06 のアップロード上限（20 MB — 証憑の MAX_ATTACHMENT_BYTES と同じ）。 */
+/** ZF11 のアップロード上限（20 MB — 証憑の MAX_ATTACHMENT_BYTES と同じ）。 */
 const MAX_ADMIN_UPLOAD_BYTES = 20 * 1024 * 1024;
 
 export const dynamic = "force-dynamic";

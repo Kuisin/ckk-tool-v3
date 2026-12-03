@@ -5,7 +5,7 @@
  * Keeps the extractor server-side (the browser never talks to it directly).
  * `PO_EXTRACT_URL` points at the extractor; in the deployed stack `nextjs-web`
  * is attached to the `ai-stack` network and reaches it at http://po-extract:8000.
- * Which model actually runs is decided per request by the SY0E settings, passed
+ * Which model actually runs is decided per request by the XI11 settings, passed
  * along in the `X-AI-Config` header (absent = the local ollama default).
  */
 

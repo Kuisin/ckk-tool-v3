@@ -2,7 +2,7 @@
 title: "Stock Overview — User Manual"
 description: "See what is at each location (site, storage location, shelf) and how much, product and material together in one table."
 ---
-See what is where and how much, **product and material together in one table**. The operation code is `ST02`.
+See what is where and how much, **product and material together in one table**. The operation code is `IS14`.
 
 > ⚠️ This app is currently available **only in the test environment**. The screens and the steps may change before it becomes available for real work.
 
@@ -15,7 +15,7 @@ See what is where and how much, **product and material together in one table**. 
 - Hide rows with zero stock to see only what actually exists.
 - Search by item name or item code.
 
-This app is **a view of "what is where" from the location's side**. To see "is there enough of this item" from the item's side, use [Stock Requirements](/manual/en/operations/inventory/stock-requirements/user) (ST03). To move stock in detail, or to see product, WIP and location separately, use [Inventory Management](/manual/en/operations/inventory/inventory-management/user) (ST01). These three all look at the same stock, just from different directions.
+This app is **a view of "what is where" from the location's side**. To see "is there enough of this item" from the item's side, use [Stock Requirements](/manual/en/operations/inventory/stock-requirements/user) (IS21). To move stock in detail, or to see product, WIP and location separately, use [Stock ledger](/manual/en/operations/inventory/inventory-management/user) (IS11). These three all look at the same stock, just from different directions.
 
 ## Terms used on this page
 
@@ -47,7 +47,7 @@ The 「**在庫ゼロを隠す**」(hide zero stock) switch is **on** by default
 
 Below the list, a summary shows the row count, item count, and site count shown. When there are too many rows and the list is **capped at 1000 rows**, an orange notice says so — add more filters to reduce the count.
 
-This app has no detail screen and no create screen — it is **a view-only list**. To move stock, use [Inventory Management](/manual/en/operations/inventory/inventory-management/user) (ST01) or [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (ST06).
+This app has no detail screen and no create screen — it is **a view-only list**. To move stock, use [Stock ledger](/manual/en/operations/inventory/inventory-management/user) (IS11) or [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (IM12).
 
 Using this app requires the inventory permission.
 
@@ -60,13 +60,13 @@ A. If "在庫ゼロを隠す" (hide zero stock) is on, locations with zero on ha
 A. Add more filters (site / storage location / item type / search) to reduce the count. This list has no pagination — it is designed to always be narrowed with filters instead.
 
 **Q. The on-hand quantity is a red negative number.**
-A. This happens when more is shipped than the ledger held. The shipment itself is recorded, and the missing amount is kept on the [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (ST04) slip as 「在庫不足のまま出庫」 (issued while stock was short). Count again with a [Stock Take](/manual/en/operations/inventory/stock-takes/user) (ST05), or record the receipt that was forgotten with a [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (ST06), and it returns to zero or above.
+A. This happens when more is shipped than the ledger held. The shipment itself is recorded, and the missing amount is kept on the [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (IM11) slip as 「在庫不足のまま出庫」 (issued while stock was short). Count again with a [Stock Take](/manual/en/operations/inventory/stock-takes/user) (IC11), or record the receipt that was forgotten with a [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (IM12), and it returns to zero or above.
 
 **Q. I want to transfer stock from here.**
-A. You cannot transfer from this app. Use the matching row in [Inventory Management](/manual/en/operations/inventory/inventory-management/user) (ST01), or [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (ST06).
+A. You cannot transfer from this app. Use the matching row in [Stock ledger](/manual/en/operations/inventory/inventory-management/user) (IS11), or [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (IM12).
 
-**Q. The same stock also shows in [Inventory Management](/manual/en/operations/inventory/inventory-management/user) (ST01). Which one is correct?**
-A. Both are correct — they just show the same stock from a different direction. Use this app when you want a quick count across locations; use ST01 when you want to look at product, material and WIP separately in detail.
+**Q. The same stock also shows in [Stock ledger](/manual/en/operations/inventory/inventory-management/user) (IS11). Which one is correct?**
+A. Both are correct — they just show the same stock from a different direction. Use this app when you want a quick count across locations; use IS11 when you want to look at product, material and WIP separately in detail.
 
 <!-- permissions:start -->
 ## Permissions required

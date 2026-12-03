@@ -1,5 +1,5 @@
 /**
- * markdown-safety.test.ts — 社内文書 (CM03) の描画から生 HTML への口が
+ * markdown-safety.test.ts — 社内文書 (GD11) の描画から生 HTML への口が
  * 開いていないことを固定する。
  *
  * react-markdown は既定で生 HTML を描画しない。このリポジトリには HTML

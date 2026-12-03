@@ -18,7 +18,7 @@ import { responseInScope } from "@/lib/share-grants-core";
 
 export const dynamic = "force-dynamic";
 
-/** 回答の集計（CM02）。全回答を読む画面なので、閲覧権限が要る。 */
+/** 回答の集計（GF11）。全回答を読む画面なので、閲覧権限が要る。 */
 export default async function FormSummaryPage({
   params,
   searchParams,

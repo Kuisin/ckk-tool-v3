@@ -11,7 +11,7 @@ import "server-only";
  *
  * ここは接続先（PO_EXTRACT_URL）と `/generate` の呼び出しだけを持つ。
  *
- * **どのモデルを使うかは呼び出しごとに決まる** — 管理画面（SY0E）の設定を
+ * **どのモデルを使うかは呼び出しごとに決まる** — 管理画面（XI11）の設定を
  * `ai-provider.ts` が復号し、`X-AI-Config` ヘッダに載せて渡す。設定が既定
  * （ローカル ollama）ならヘッダは付かず、po-extract は env どおりに動く。
  * 環境ごとに別インスタンス（po-extract-dev / po-extract-main）が立っており、

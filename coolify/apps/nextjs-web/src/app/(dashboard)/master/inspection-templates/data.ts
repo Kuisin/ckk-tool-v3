@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * data.ts — 検査表テンプレートの読み取りヘルパ (MS09)。
+ * data.ts — 検査表テンプレートの読み取りヘルパ (MQ11)。
  * inspection_template_items の Json カラムを型別フィールドへ分解して
  * クライアント行 / inspection-core spec に変換する。
  */
@@ -16,7 +16,7 @@ import {
   parseStringArray,
 } from "@/lib/inspection-core";
 
-/** 検査承認グループの選択肢（承認設定 MS0B の approval_groups。有効のみ）。 */
+/** 検査承認グループの選択肢（承認設定 CA11 の approval_groups。有効のみ）。 */
 export async function fetchApprovalGroupOptions(): Promise<
   { value: string; label: string }[]
 > {

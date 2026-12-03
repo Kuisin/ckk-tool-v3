@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * form-completion.ts — 申請・報告（フォーム CM02 の REQUEST）が完了したときの
+ * form-completion.ts — 申請・報告（フォーム GF11 の REQUEST）が完了したときの
  * 通知。server-only.
  *
  * 完了の定義は `isCompletedRequest`（lib/form-schema.ts）が唯一の判定元 —
@@ -13,7 +13,7 @@ import "server-only";
  * 効くので「拠点 A の回答が完了したときだけ拠点 A の課長へ」が 1 行で書ける。
  *
  * 届けた記録は form_completion_notices に残す。notifications 行（ベル・メール・
- * プッシュ）は対象書類を指す列を持たないので、CM01「完了した申請」の一覧と
+ * プッシュ）は対象書類を指す列を持たないので、GT11「完了した申請」の一覧と
  * 未読の印はこちらの表だけを読む。1 回答 1 人 1 行の unique が二重送信の
  * 最終防衛線で、**新しく作れた行の相手にだけ**通知を送る。
  */

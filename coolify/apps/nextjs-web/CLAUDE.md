@@ -149,7 +149,7 @@ consumed as TS source via `transpilePackages`).
   食い違う。`next/dynamic` + `ssr:false` で読み込み、React Flow の帰属表示は
   `proOptions={{ hideAttribution: true }}` で隠す（MIT の範囲内。ただし作者は
   有償 Pro を求めている）。キオスクには入れない（フロー図が無い）。
-- **一般カテゴリ（CM02 フォーム / CM03 社内文書）** — `react-markdown` + `remark-gfm`
+- **一般カテゴリ（GF11 フォーム / GD11 社内文書）** — `react-markdown` + `remark-gfm`
   (MIT)、`diff`（jsdiff, BSD-3）、`@dnd-kit/core` + `@dnd-kit/sortable` +
   `@dnd-kit/utilities` (MIT)。いずれも完全固定。
   - `react-markdown` + `remark-gfm` … 社内文書の描画
@@ -243,9 +243,9 @@ extracts the popup's initial state, dropping `en` when it's just the auto-fill
 duplicate of `ja` (so a record nobody translated doesn't look pre-translated).
 Migrated: products / materials / material types / process steps / inspection
 templates / defect types / approval groups / plants / business partners /
-work locations / storage locations / approval-flow step names (both MS0B's
-default flow + conditional rules, and CM02 forms' per-form flow) / regions /
-kiosk device names (SY09) — the last four didn't use `@mantine/form`, so
+work locations / storage locations / approval-flow step names (both CA11's
+default flow + conditional rules, and GF11 forms' per-form flow) / regions /
+kiosk device names (KD11) — the last four didn't use `@mantine/form`, so
 `LocalizedTextInput`'s `jaProps`/`translationsProps` take raw `{value,
 onChange}` there instead of `form.getInputProps(...)`; placed inside a
 horizontal `Group` (desktop row layouts), it needs a `<Box flex={1} miw={0}>`
@@ -283,15 +283,16 @@ inside the Server Action / route handler, not only in the UI.
 - **Generic settings store**: everything configurable persists to the ONE table
   `app.system_settings` (key→JSON) via `lib/app-config.ts`
   (`readConfigNamespace`/`writeConfigValues`) — **no schema change per setting**.
-  Each app has a typed adapter: `lib/system-settings.ts` (価格試算/SY02),
-  `lib/product-settings.ts` (製品項目/種別 SY03/SY04). Namespaces are
+  Each app has a typed adapter: `lib/system-settings.ts` (価格試算/CP11),
+  `lib/product-settings.ts` (製品項目/種別 MP31/MP34). Namespaces are
   `"<ns>.<field>"`.
 - **App on/off**: `feature_flags` table via `lib/app-flags.ts`. On `main`, an app
   shows only with an explicit `app:<key>:main` = true row
   (`../../shared-db/sql/feature-flags-seed.sql`); `dev` shows all by default.
-- **Registries** (keep in sync when adding an app): `lib/app-list.ts` (launcher +
-  home), `lib/operation-codes.ts` (`{CAT}{MODE}{IDX}` jump codes),
-  `lib/icons.ts` (name→Tabler icon).
+- **Registries** (when adding an app): `lib/app-list.ts` (launcher + home +
+  **the operation code** — 2 letters + 2 digits, `_specs/operation-code.md`) and
+  `lib/icons.ts` (name→Tabler icon). `lib/operation-codes.ts` is derived from the
+  app list — do not add codes there.
 
 ## Docs system (`/manual` public + `/admin-manual` auth) — fumadocs
 
@@ -376,7 +377,8 @@ links from rotting (`docs:lint` is not in CI).
 
 Per-user display settings live on **`app.users`** — `locale` (shared with the
 kiosk, which writes the same column) plus `date_format` / `time_format` /
-`time_zone` / `text_scale` / `bold_text` (the last two are web-only). Edited at
+`time_zone` / `text_scale` / `bold_text` / `font_family` / `color_scheme` (all but the
+first four are web-only). Edited at
 `/profile/preferences`; read via `lib/user-preferences.ts`
 (`getCurrentPreferences()`, `cache()`d per request). Timestamps stay **UTC in
 the DB** — `time_zone` only changes how they are read back for display.
@@ -400,6 +402,19 @@ the DB** — `time_zone` only changes how they are read back for display.
 - 太字は Mantine の太さ変数ごと 1 段上げる（400→500 / 600→700）。`fw={500}` の
   ようなインライン指定に CSS は勝てないので、本文を 600 まで上げると強調のほうが
   細く見える。理由は `BOLD_TEXT_WEIGHTS` のコメント。
+
+**配色（ライト / ダーク / 端末の設定に合わせる）.** `color_scheme` は
+`light`（既定 = 従来どおり）/ `dark` / `auto`。当て方は Mantine の仕組みに
+そのまま乗せる — html の `data-mantine-color-scheme` 属性 + localStorage
+`mantine-color-scheme-value`（globals.css の dark 規則と Tailwind `dark:` も同じ
+属性を見る）。`<head>` のスクリプトが localStorage で、ダッシュボードの
+`ColorSchemeBootstrap` が DB の値で、どちらも**描画前に**当てる。保存後の
+切り替えは `ColorSchemeSync`。**印刷用の画面（URL が `/print` で終わる）は常に
+ライト**（`providers.tsx` の `forceColorScheme`、起動スクリプトも同じ規則 —
+`lib/color-scheme-core.ts`）。PDF は設定を読まない。**色は `gray.0` / `blue.0`
+のような固定の淡色で塗らない** — ダークでは明るい帯になる。
+`var(--mantine-color-default-hover)` / `var(--mantine-color-blue-light)` のような
+配色に追従する変数を使う。
 
 **UI strings — `next-intl`, without i18n routing.** The language comes from the
 user's DB setting, not the URL. `src/i18n/request.ts` (`getRequestConfig`) reads

@@ -4,7 +4,7 @@ import { fetchInvoices } from "./data";
 
 export const dynamic = "force-dynamic";
 
-/** 請求書 一覧 (BL01). */
+/** 請求書 一覧 (BI11). */
 export default async function BillingInvoicesPage() {
   const denied = await requireAppRead("invoices");
   if (denied) return denied;

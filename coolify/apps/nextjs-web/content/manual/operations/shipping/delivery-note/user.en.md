@@ -3,7 +3,7 @@ title: "Delivery Note — User Manual"
 description: "Review the delivery note that is created automatically when a delivery order is confirmed, turn it into a PDF, and print it."
 screenshots: [delivery-note-list-01, delivery-note-detail-noprice-01, delivery-note-detail-01, delivery-note-pdf-01]
 ---
-This app is for reviewing the **delivery note** (納品書) that goes together with the products you ship (it is created automatically when a delivery order is confirmed, and is **already issued** at that moment). The operation code is `SH02`.
+This app is for reviewing the **delivery note** (納品書) that goes together with the products you ship (it is created automatically when a delivery order is confirmed, and is **already issued** at that moment). The operation code is `DN11`.
 
 > ⚠️ This app is still being prepared. Screens and steps may change before it is fully released.
 
@@ -39,7 +39,7 @@ When you open the app, you see a list of the delivery notes made so far.
 - **状態 (Status)** … Blue is 「発行済」 (Issued), green is 「納品済」 (Delivered). An automatically created delivery note starts as "Issued".
 - In the search box at the top you can type a delivery number, a delivery order number, or the name of the receiver or the end user to narrow the list.
 - The list shows **delivery notes sent from the site you belong to** and **delivery notes you made yourself**.
-- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the delivery note number ([company badge](/manual/en/operations/masters/own-company/user#company-badge)).
+- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the delivery note number ([company badge](/manual/en/operations/organization/own-company/user#company-badge)).
 - Click a row to open the detail screen for that delivery note.
 
 ## How a delivery note gets made
@@ -104,7 +104,7 @@ By the way, this delivery note's number appears later as the "source" on the lin
 
 ## Printing (PDF)
 
-The PDF is available from the moment the delivery note is created. The issuer block (company name, address, phone number and registration number) prints the details of the same [own company](/manual/en/operations/masters/own-company/user) as the underlying delivery order.
+The PDF is available from the moment the delivery note is created. The issuer block (company name, address, phone number and registration number) prints the details of the same [own company](/manual/en/operations/organization/own-company/user) as the underlying delivery order.
 
 - The 「**PDF**」 tab shows the PDF right on the screen. To make it again, press 「**再生成**」 (Regenerate).
 - Choose 「**PDFをダウンロード**」 (Download PDF) from the 「**…**」 button (the three dots) at the top right of the screen to save it as a file. Print from there.

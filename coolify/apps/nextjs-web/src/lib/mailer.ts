@@ -97,6 +97,22 @@ export function appBaseUrl(): string {
 }
 
 /**
+ * 取引先ポータル（社外向け）のベース URL — 案内・書類リンク・確認コードのメールに
+ * 載せる。
+ *
+ * ポータルは社内アプリとは別のホスト（app-ex.ckk-tool.co.jp）で動く別のイメージ
+ * なので、社内アプリのベース URL とは別に持つ。社内アプリ（リンクを発行する側）と
+ * ポータル（自分の URL を案内する側）の両方に同じ `PORTAL_BASE_URL` を入れる。
+ * 未設定なら環境から決める。
+ */
+export function portalBaseUrl(): string {
+  if (process.env.PORTAL_BASE_URL) return process.env.PORTAL_BASE_URL;
+  return process.env.APP_ENV === "main"
+    ? "https://app-ex.ckk-tool.co.jp"
+    : "https://app-ex-dev.ckk-tool.co.jp";
+}
+
+/**
  * 通知メール（タイトル + 本文 + アプリ内リンクボタン）を組み立てて送信。
  *
  * linkPath は通知から呼ばれる場合 `/notifications/<id>/open` の中継 URL

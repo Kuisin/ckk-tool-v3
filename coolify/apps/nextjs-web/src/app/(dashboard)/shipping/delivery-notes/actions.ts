@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 納品書 (app.delivery_notes, SH02).
+ * Server Actions — 納品書 (app.delivery_notes, DN11).
  *
  * **作成はここには無い。** 出荷書の確定 (DRAFT → CONFIRMED) 時に
  * shipping/delivery-orders/actions.ts の confirmDeliveryOrder が自動で作る

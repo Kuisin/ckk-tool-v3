@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * users-admin.ts — ユーザー管理（SY01）のデータ取得。server-only・読み取り専用。
+ * users-admin.ts — ユーザー（ZU11）のデータ取得。server-only・読み取り専用。
  *
  * app.users + ロール割当（user_role_relation）+ 実効権限（user_permissions
  * ビュー — 集約済み・最上位スコープのみ）を提供する。閲覧は RBAC
@@ -297,7 +297,7 @@ export async function getBootstrapAdminSnapshot(): Promise<{
  * `SELECT (user_id = ${id}) … GROUP BY (user_id = ${id})` は SQL 上
  * `$1` と `$2` になり、PostgreSQL から見て「同じ式」ではなくなる。結果
  * `column "user_permissions.user_id" must appear in the GROUP BY clause`
- * で**必ず**失敗する（SY01 の詳細画面が常に 500 になっていた原因）。
+ * で**必ず**失敗する（ZU11 の詳細画面が常に 500 になっていた原因）。
  * 集計は FILTER で 1 行に畳んで、GROUP BY 自体を無くしてある。
  */
 export async function getAdminCoverage(targetUserId: string): Promise<{

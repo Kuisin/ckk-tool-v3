@@ -43,7 +43,7 @@ App env vars (`DATABASE_URL`, `GOTENBERG_URL`, `SEAWEED_FILER_URL`,
 `PO_EXTRACT_URL`, `NEXT_PUBLIC_APP_VERSION`) are managed in Coolify, not compose.
 
 `SETTINGS_ENCRYPTION_KEY` — AES-256-GCM key for secrets stored in
-`app.system_settings` (today: the AI provider API token set in SY0E). Generate
+`app.system_settings` (today: the AI provider API token set in XI11). Generate
 one **per environment** with `openssl rand -base64 32`; never share it between
 dev and main. Unlike most env vars here this one does **not** degrade quietly:
 with it unset the app refuses to save a token at all, because the alternatives

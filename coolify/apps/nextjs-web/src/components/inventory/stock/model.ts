@@ -1,17 +1,17 @@
 /**
- * model.ts — 在庫一覧 (ST02) view-model types + pure ラベル定義。
+ * model.ts — 保管場所別在庫 (IS14) view-model types + pure ラベル定義。
  *
  * Model (app.item_inventory — 製品在庫・素材在庫を統合した鏡テーブル。
  * shared-db/prisma/schema/inventory.prisma 参照):
  *   「この拠点・この棚に何があるか」を **場所起点** で答える読み取り専用の一覧。
- *   品目 1 つを時系列で追う 在庫・所要量 (ST03) とは見る向きが逆の別アプリ
- *   — ここから ST03 への遷移リンクは作らない（design.md 冒頭の Purpose 参照）。
+ *   品目 1 つを時系列で追う 在庫・所要量 (IS21) とは見る向きが逆の別アプリ
+ *   — ここから IS21 への遷移リンクは作らない（design.md 冒頭の Purpose 参照）。
  *
  * Decimal 列（quantity / reservedQuantity）はサーバー境界で Number() 済み。
  * ここは pure / client-safe のみ。
  */
 
-/** 一覧 (ST02) の1行 = item_inventory の1バケット。 */
+/** 一覧 (IS14) の1行 = item_inventory の1バケット。 */
 export interface StockOverviewRow {
   /** item_inventory.id（uuid）。 */
   id: string;

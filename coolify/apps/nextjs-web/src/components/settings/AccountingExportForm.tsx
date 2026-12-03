@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * AccountingExportForm — 会計連携（SY0J）の設定。
+ * AccountingExportForm — 会計連携（XC11）の設定。
  *
  * 画面の軸は 4 つ:
  *   ① 出力形式（文字コード・改行・日付・囲み方・ファイル名）
@@ -41,7 +41,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
-import { updateAccountingSettings } from "@/app/(dashboard)/settings/accounting/actions";
+import { updateAccountingSettings } from "@/app/(dashboard)/integration/accounting/actions";
 import { GhostButton } from "@/components/ui/buttons";
 import { EditablePanel } from "@/components/ui/EditablePanel";
 import { FieldValue } from "@/components/ui/FieldValue";

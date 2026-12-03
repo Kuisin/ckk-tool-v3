@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * 自社法人の画像 API（MS0I）の本体 — 社印・ロゴの 2 本のルートが共有する。
+ * 自社法人の画像 API（OC11）の本体 — 社印・ロゴの 2 本のルートが共有する。
  *
  *   GET    /api/master/own-companies/{id}/{seal|logo}  → 画像（詳細画面のプレビュー）
  *   POST   /api/master/own-companies/{id}/{seal|logo}  → 差し替え（multipart: file）
@@ -34,8 +34,8 @@ function parseId(raw: string): number | null {
 }
 
 function revalidate(id: number) {
-  revalidatePath("/master/own-companies");
-  revalidatePath(`/master/own-companies/${id}`);
+  revalidatePath("/org/own-companies");
+  revalidatePath(`/org/own-companies/${id}`);
 }
 
 export async function getOwnCompanyImage(

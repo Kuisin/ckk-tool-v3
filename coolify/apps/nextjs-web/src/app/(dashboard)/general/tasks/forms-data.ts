@@ -1,5 +1,5 @@
 /**
- * forms-data.ts — 未処理一覧 (CM01) のフォームセクションのデータソース。
+ * forms-data.ts — 未処理一覧 (GT11) のフォームセクションのデータソース。
  *
  * 2 つ出す:
  *   - 未回答のフォーム … 自分に共有されていて（回答できて）、まだ出していない、
@@ -183,7 +183,7 @@ export async function fetchFormTasks(): Promise<FormTasks> {
 
     return { pending, mine };
   } catch {
-    // CM01 はホームの次によく開く画面 — フォームが読めなくても他は出す。
+    // GT11 はホームの次によく開く画面 — フォームが読めなくても他は出す。
     return { pending: [], mine: [] };
   }
 }

@@ -4,7 +4,7 @@
  * Server Actions — バグ報告（ヘッダーのバグ報告ボタン）。
  *
  * 報告 = audit_logs（tableName "system"、recordId "bug-report:<uuid>"）への
- * 1 行。afterData.note が操作履歴（SY07 /settings/activity）の「変更内容」に
+ * 1 行。afterData.note が操作履歴（ZL11 /settings/activity）の「変更内容」に
  * 表示され、afterData.bugReport に診断情報（ページ・環境・コンソールログ）を
  * 丸ごと保持する。専用テーブルは持たない（共有機能と同じ設計）。
  * 併せて system:ADMIN 保持者へ SYSTEM 通知を送る（ベル / プッシュ / メール）。

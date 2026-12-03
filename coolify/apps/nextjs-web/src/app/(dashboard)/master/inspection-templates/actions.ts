@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 検査表テンプレート (MS09).
+ * Server Actions — 検査表テンプレート (MQ11).
  *
  * テンプレート本体の CRUD と、検査項目（inspection_template_items）の
  * インライン追加・編集・削除（design.md §13.4 — 項目に個別ページは持たない）。
@@ -95,7 +95,7 @@ function refineSampling(tr: Tr) {
   };
 }
 
-/** 検査承認の宛先検証（グループとカスタムは同時に設定しない — CM02 フォームの
+/** 検査承認の宛先検証（グループとカスタムは同時に設定しない — GF11 フォームの
  * 承認フロー段と同じ約束。両方未設定は「誰でも承認できる」として許可）。 */
 function refineApprovalTarget(tr: Tr) {
   return (

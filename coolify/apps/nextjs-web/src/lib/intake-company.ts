@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * intake-company.ts — 取込口ごとの自社法人（SY0C）。server-only.
+ * intake-company.ts — 取込口ごとの自社法人（XO11）。server-only.
  *
  * 利用者の決定: 注文書の取込口（取込フォルダ / メールアドレス / 外部連携の
  * トークン）は、それぞれ 1 つの自社法人に結び付く。取込で作る注文請書（IMPORT）

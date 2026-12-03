@@ -30,3 +30,16 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<EO
   CREATE ROLE studio_ro   LOGIN PASSWORD '${STUDIO_RO_DB_PASSWORD}';
   CREATE ROLE backup      REPLICATION LOGIN PASSWORD '${BACKUP_DB_PASSWORD}';
 EOSQL
+
+# アプリごとの最小権限ロール（共有端末・社外向けポータル）。パスワードが
+# 渡されたときだけ LOGIN で作る — 無ければ shared-db/sql/grants.sql が NOLOGIN の
+# 受け皿を作り、あとから coolify/platform/add-db-app-roles.sh がログインを開ける。
+# （必須にしないのは、既存の環境の env にこの 2 つが無いため。）
+if [ -n "${KIOSK_DB_PASSWORD:-}" ]; then
+  psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
+    -c "CREATE ROLE kiosk LOGIN PASSWORD '${KIOSK_DB_PASSWORD}'"
+fi
+if [ -n "${PORTAL_DB_PASSWORD:-}" ]; then
+  psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
+    -c "CREATE ROLE portal LOGIN PASSWORD '${PORTAL_DB_PASSWORD}'"
+fi

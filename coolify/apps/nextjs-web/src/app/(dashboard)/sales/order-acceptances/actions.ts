@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 注文請書 intake (app.order_acceptances, SA04)。
+ * Server Actions — 注文請書 intake (app.order_acceptances, SO11)。
  *
  * ライフサイクル遷移:
  *   IMPORT（抽出失敗）→ 再抽出（retryExtraction — lib/intake の抽出キューへ積む）
@@ -164,7 +164,7 @@ function itemInputSchema(tr: Tr) {
     endUserBpId: z.string().nullable().optional(),
     // 担当拠点（任意）
     assignedPlantId: z.number().int().positive().nullable().optional(),
-    // 出荷作業場所（作業場所マスタ MS0D。任意）
+    // 出荷作業場所（作業場所マスタ OL11。任意）
     shippingWorkLocationId: z.number().int().positive().nullable().optional(),
   });
 }
@@ -784,7 +784,7 @@ export async function submitForApproval(
     // もう一度依頼を押せば状態が追いつく。
     // 独自値（価格表どおりでない単価 — 上書き・確認済みの差異・価格表なし・
     // 数量段階なし）が 1 行でもあれば、独自値の追加承認の段を後ろに足す
-    // （承認設定 MS0B。段が無ければ何も足さない）。
+    // （承認設定 CA11。段が無ければ何も足さない）。
     const customValueLines = customValueSummary(priceCheck, tr);
     const started = await startApprovalFlow({
       targetType: "order_acceptances",
@@ -1407,7 +1407,7 @@ export async function recreateFromCancelledAcceptance(
 // ── 注文請書キャンセル（承認フロー） ────────────────────────────────────────
 //
 // 確定済み（COMPLETED）の注文請書は明細単位ではキャンセルできない。
-// キャンセルは注文請書ごと依頼し、承認設定（MS0B）の「注文請書キャンセル」
+// キャンセルは注文請書ごと依頼し、承認設定（CA11）の「注文請書キャンセル」
 // フローを通す（1 段も無ければ即適用）。対象は依頼行
 // （order_acceptance_cancel_requests の id）。実体は lib/order-acceptance-cancel.ts。
 

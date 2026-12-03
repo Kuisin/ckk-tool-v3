@@ -28,7 +28,7 @@ export const DOC_REF_SEP = "/";
 /** URL 形の区切り。 */
 export const DOC_URL_SEP = "~";
 
-/** 法人コードに使えない文字（区切りと紛れる）。MS0I の入力検証が使う。 */
+/** 法人コードに使えない文字（区切りと紛れる）。OC11 の入力検証が使う。 */
 export const OWN_COMPANY_CODE_FORBIDDEN = /[/~\s]/;
 
 export interface DocRefParts {

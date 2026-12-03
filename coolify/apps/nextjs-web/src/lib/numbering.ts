@@ -24,13 +24,13 @@ import { prisma } from "./db";
 
 const SEQUENCES = {
   PRODUCT: { prefix: "PRD", digits: 4 },
-  // 再研磨品目 (MS0H)。製品と同じ items 表に載るが、売る**役務**なので
+  // 再研磨品目 (MP21)。製品と同じ items 表に載るが、売る**役務**なので
   // 番号を分ける — 一覧・注文請書・請求書で「これは研ぎ直しだ」と
   // コードだけで読めるようにするため。
   REGRIND_ITEM: { prefix: "RGD", digits: 4 },
-  // フォーム回答 (CM02)。承認依頼・監査・添付はこの番号で紐づく。
+  // フォーム回答 (GF11)。承認依頼・監査・添付はこの番号で紐づく。
   FORM_RESPONSE: { prefix: "FRM", digits: 5 },
-  // 社内文書 (CM03)。DC02「管理マニュアル」とは無関係（あちらはファイル）。
+  // 社内文書 (GD11)。HM21「管理マニュアル」とは無関係（あちらはファイル）。
   INTERNAL_PAGE: { prefix: "DOC", digits: 5 },
 } as const;
 

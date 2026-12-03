@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DesignRequestTable — 設計依頼書 一覧 (SA06, design.md §8.1 / §14).
+ * DesignRequestTable — 設計依頼書 一覧 (WD11, design.md §8.1 / §14).
  *
  * Columns: 依頼番号 / 区分 / 製品 / 担当者 / 希望納期 / 状態 / 更新日。
  * フィルタ: 検索（番号・製品・依頼内容・担当者）+ 区分 + 担当者 + 状態。
@@ -38,7 +38,7 @@ import {
   type DesignRequest,
 } from "./model";
 
-const BASE_PATH = "/sales/design-requests";
+const BASE_PATH = "/production/design-requests";
 
 /**
  * 希望納期を過ぎているか — **未完了のものだけ**。完了・キャンセル済みまで

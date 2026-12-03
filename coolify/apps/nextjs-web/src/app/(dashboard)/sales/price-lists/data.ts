@@ -72,7 +72,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
  * ピッカー（`searchPriceListItemOptions`）とは既に噛み合っていたので、
  * 読み出し側だけが取り残されていた形。
  *
- * 価格試算 (SA01) 側はこれまでどおり製品だけ — あちらは製品の原価を積む道具で、
+ * 価格試算 (SP11) 側はこれまでどおり製品だけ — あちらは製品の原価を積む道具で、
  * 役務は対象外。だから共通の関数を広げず、価格表専用にここへ置く。
  */
 export async function fetchPriceListItemOptions(): Promise<

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * OwnCompanyModals.tsx — 自社法人の削除 / 有効・無効切替ポップアップ (MS0I).
+ * OwnCompanyModals.tsx — 自社法人の削除 / 有効・無効切替ポップアップ (OC11).
  *
  * 既定の法人は削除も無効化もできない（サーバー側でも拒否する）。コードは
  * 作成後不変なので複製モーダルは持たない。
@@ -13,7 +13,7 @@ import { useTransition } from "react";
 import {
   deleteOwnCompany,
   setOwnCompanyActive,
-} from "@/app/(dashboard)/master/own-companies/actions";
+} from "@/app/(dashboard)/org/own-companies/actions";
 import { ConfirmModal, type ModalBaseProps } from "@/components/ui/modals";
 
 export interface OwnCompanyModalTarget {

@@ -31,7 +31,7 @@ import {
   createVerifyLink,
   type PortalLinkInput,
   revokeLink,
-} from "@/app/(dashboard)/settings/portal/actions";
+} from "@/app/(dashboard)/integration/portal/actions";
 import type { PortalDocumentType } from "@/lib/portal-documents-core";
 import type { PortalLinkRow } from "@/lib/portal-links";
 

@@ -91,7 +91,7 @@ export async function resolveSalesRepId(
 
 /**
  * 営業担当の候補として選べるユーザー — 有効な社員アカウント。
- * 顧客マスタ（MS01）の担当一覧エディタが使う。
+ * 顧客マスタ（MB11）の担当一覧エディタが使う。
  */
 export async function listSalesRepCandidates(): Promise<SalesRepOption[]> {
   const rows = await prisma.user.findMany({

@@ -1,4 +1,4 @@
-// Business flow §3 Design — from design request (SA06) to confirming a drawing version (PD06) and its use on work orders.
+// Business flow §3 Design — from design request (WD11) to confirming a drawing version (WD21) and its use on work orders.
 // ja / zh have the same structure. Change all three files together.
 
 /title/
@@ -97,42 +97,42 @@ icon: #circle-x;
 /prop/
 
 <APP_SA03>
-label: SA03;
+label: SQ11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA05>
-label: SA05;
+label: SO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA06>
-label: SA06;
+label: WD11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_CM01>
-label: CM01;
+label: GT11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD06>
-label: PD06;
+label: WD21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD02>
-label: PD02;
+label: WO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -199,7 +199,7 @@ desc: A request number (DSG-) is assigned and it becomes Draft. The assignee is 
 [role_sales: Request approval] <block_apply>
 label: Approval request;
 props: APP_SA06;
-desc: It becomes Pending approval and the first-step approvers in Approval settings (MS0B) are notified. With approval turned off, it is Not started at once.;
+desc: It becomes Pending approval and the first-step approvers in Approval settings (CA11) are notified. With approval turned off, it is Not started at once.;
 if (Decision) is (Send back) than #red
   [role_appr: Send back] <block_reject>
   label: Sent back;

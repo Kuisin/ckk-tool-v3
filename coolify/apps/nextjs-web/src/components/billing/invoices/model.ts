@@ -1,20 +1,20 @@
 /**
- * model.ts — 請求書 (BL01) view-model types + pure helpers.
+ * model.ts — 請求書 (BI11) view-model types + pure helpers.
  *
  * Model (app.invoices):
  *   請求書番号 INV-FFFF-NNNNN は DB が払い出す（法人 × 会計年度の連番）。
  *   画面では id（法人コード + 番号 `CKK~INV-2026-00001`）で持ち、URL id を兼ねる。
  *   表示するときは `<DocNumber>` / `docNo()` で番号だけにする（lib/doc-number.ts）。
- *   請求書は締日処理 (BL02, closingKind=SCHEDULED) の締めか、手動請求
- *   (BL11, closingKind=MANUAL) から作成される。明細は出荷書（DISPATCH ×
- *   SHIPPED）由来のほか、**下書きの間だけ**料金マスタから手動で足せる
+ *   請求書は締日処理 (BC11, closingKind=SCHEDULED) の締めか、手動請求
+ *   (BI12, closingKind=MANUAL) から作成される。明細は出荷書（DISPATCH ×
+ *   SHIPPED）由来のほか、**下書きの間だけ**料金項目から手動で足せる
  *   （§9 更新 — isManualCharge が立つ行）。
  *
  * ステータス遷移: DRAFT →(発行)→ ISSUED →(送付)→ SENT →(入金)→ PAID。
  * **承認は 2 か所** — 追加費用ありの発行前（DRAFT, approvalStatus）と、
  * 入金前（SENT, 同じ approvalStatus 列）。2 つの関門は同時に開かないので
  * （invoice.status が「いまどちらの関門か」を語る）、列は 1 組で足りる。
- * 承認設定 (MS0B) に段が 1 つも無ければ、どちらも素通し（従来どおり）。
+ * 承認設定 (CA11) に段が 1 つも無ければ、どちらも素通し（従来どおり）。
  *
  * Decimal 列はサーバー境界で Number() 済み。日付は ISO 文字列。
  * ここは pure / client-safe のみ。
@@ -43,13 +43,13 @@ export interface InvoiceItem {
   /** 由来の納品書の id（`CKK~DRN-2026-00001`。未発行時は null）。 */
   deliveryNoteNumber: string | null;
   /**
-   * 手動で足した追加費用の行か（料金マスタ MS0G 由来・出荷書に紐づかない）。
+   * 手動で足した追加費用の行か（料金項目 MC11 由来・出荷書に紐づかない）。
    * この行が 1 つでもある請求書は発行に承認が要る（§9）。
    */
   isManualCharge: boolean;
-  /** 由来の料金マスタ項目 id（手動費用のときだけ）。 */
+  /** 由来の料金項目項目 id（手動費用のときだけ）。 */
   chargeItemId: number | null;
-  /** 料金マスタの**現在の**表示名（手動費用のときだけ。編集モーダルの選択肢用）。 */
+  /** 料金項目の**現在の**表示名（手動費用のときだけ。編集モーダルの選択肢用）。 */
   chargeItemLabel: string | null;
 }
 
@@ -170,7 +170,7 @@ export function canMarkSent(inv: Pick<Invoice, "status">) {
 
 /**
  * 「入金」ボタンを出せるか — 送付済みのみ。実際に入金済みになるか
- * 承認依頼が立つだけかは、承認設定 (MS0B) の入金前承認フローの有無で
+ * 承認依頼が立つだけかは、承認設定 (CA11) の入金前承認フローの有無で
  * サーバーが決める（未設定 = 即・入金済み）。
  */
 export function canMarkPaid(inv: Pick<Invoice, "status">) {

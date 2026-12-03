@@ -4,7 +4,7 @@
  * DisplayPreferencesForm — 表示設定（/profile/preferences、本人のみ）。
  *
  * 言語 / 日付形式 / 時刻形式 / タイムゾーン / 文字の大きさ / 文字を太くする /
- * 書体、を選ぶ。選んだ内容は保存前にプレビューへ即反映する（設定名だけでは
+ * 書体 / 配色（ライト・ダーク・端末の設定に合わせる）、を選ぶ。選んだ内容は保存前にプレビューへ即反映する（設定名だけでは
  * 結果が想像しにくいため）。**書体は PDF には効かない** — 帳票は常に埋め込み
  * Noto Sans JP（lib/pdf.ts）。
  *
@@ -25,6 +25,7 @@
 
 import {
   Badge,
+  Center,
   Divider,
   Group,
   Paper,
@@ -35,16 +36,19 @@ import {
   Switch,
   Text,
   Title,
+  useMantineColorScheme,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
+import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { NextIntlClientProvider, useTranslations } from "next-intl";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { saveDisplayPreferences } from "@/app/(dashboard)/profile/preferences/actions";
 import { EditablePanel } from "@/components/ui/EditablePanel";
 import { FieldValue } from "@/components/ui/FieldValue";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { FormActions, SummaryGrid } from "@/components/ui/shells";
+import { COLOR_SCHEMES, type ColorSchemePref } from "@/lib/color-scheme-core";
 import { createFormatters } from "@/lib/format";
 import { LOCALE_LABELS, LOCALES } from "@/lib/i18n";
 import {
@@ -86,6 +90,19 @@ const FONT_FAMILY_LABEL_KEYS = {
   noto: "fontFamilyNoto",
   system: "fontFamilySystem",
 } as const satisfies Record<FontFamilyPref, string>;
+
+/** 配色 → 文言キーとアイコン。 */
+const COLOR_SCHEME_LABEL_KEYS = {
+  light: "colorSchemeLight",
+  dark: "colorSchemeDark",
+  auto: "colorSchemeAuto",
+} as const satisfies Record<ColorSchemePref, string>;
+
+const COLOR_SCHEME_ICONS = {
+  light: IconSun,
+  dark: IconMoon,
+  auto: IconDeviceDesktop,
+} as const satisfies Record<ColorSchemePref, typeof IconSun>;
 
 /**
  * 表示設定の編集フォーム（EditablePanel の edit）。選択中の言語で
@@ -170,6 +187,22 @@ function PreferencesEditorBody({
       for (const name of Object.keys(vars)) root.style.removeProperty(name);
     };
   }, [prefs]);
+  /**
+   * 配色も画面全体へ即反映する（Mantine の setColorScheme — html の属性と
+   * localStorage を書き換える）。片付けで保存済みの値へ戻すので、保存せずに
+   * 離れれば元どおり。保存に成功したら戻す先を新しい値へ差し替える
+   * （ColorSchemeSync との順序に依らず、保存した配色で終わる）。
+   */
+  const { setColorScheme } = useMantineColorScheme();
+  const savedColorScheme = useRef(prefs.colorScheme);
+  useEffect(() => {
+    setColorScheme(prefs.colorScheme);
+  }, [prefs.colorScheme, setColorScheme]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: アンマウント時に 1 回だけ戻す
+  useEffect(() => {
+    const saved = savedColorScheme.current;
+    return () => setColorScheme(saved);
+  }, []);
   const timeZoneOptions = useMemo(
     () => COMMON_TIME_ZONES.map((tz) => ({ value: tz, label: tz })),
     [],
@@ -198,6 +231,8 @@ function PreferencesEditorBody({
           : { title: tc("error"), message: result.error, color: "red" },
       );
       if (result.ok) {
+        // 片付けで戻す先を保存した値にする（戻すと一瞬だけ前の配色が出る）。
+        savedColorScheme.current = prefs.colorScheme;
         router.refresh();
         onSaved();
       }
@@ -259,6 +294,33 @@ function PreferencesEditorBody({
             value={prefs.timeFormat}
           />
         </SimpleGrid>
+      </Paper>
+
+      {/* 配色。保存前から画面全体がその配色になる。 */}
+      <Paper p="md" radius="md" shadow="xs">
+        <Title mb="xs" order={5}>
+          {t("colorScheme")}
+        </Title>
+        <Text c="dimmed" mb="sm" size="sm">
+          {t("colorSchemeHelp")}
+        </Text>
+        <SegmentedControl
+          data={COLOR_SCHEMES.map((scheme) => {
+            const Icon = COLOR_SCHEME_ICONS[scheme];
+            return {
+              value: scheme,
+              label: (
+                <Center style={{ gap: 6 }}>
+                  <Icon size={16} />
+                  <span>{t(COLOR_SCHEME_LABEL_KEYS[scheme])}</span>
+                </Center>
+              ),
+            };
+          })}
+          fullWidth
+          onChange={(value) => set("colorScheme", value as ColorSchemePref)}
+          value={prefs.colorScheme}
+        />
       </Paper>
 
       {/*
@@ -397,6 +459,10 @@ function DisplayPreferencesView({ prefs }: { prefs: DisplayPreferences }) {
       <FieldValue
         label={t("fontFamily")}
         value={t(FONT_FAMILY_LABEL_KEYS[prefs.fontFamily])}
+      />
+      <FieldValue
+        label={t("colorScheme")}
+        value={t(COLOR_SCHEME_LABEL_KEYS[prefs.colorScheme])}
       />
     </SummaryGrid>
   );

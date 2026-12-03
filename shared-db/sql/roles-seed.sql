@@ -10,14 +10,14 @@
 -- 前提: rbac-seed.sql（permissions 29 コード — 2026-11 時点 + admin/staff ロール）適用済み。
 -- 本番ではここで定義するロールを実ユーザーへ割り当てる（user_role_relation）。
 -- 承認は権限アクションでは管理しない — APPROVE グラントは全廃（rbac-seed.sql が
--- 削除する）。承認できる人は承認設定（MS0B）の承認グループ所属だけが決め、
+-- 削除する）。承認できる人は承認設定（CA11）の承認グループ所属だけが決め、
 -- RBAC 側の要件はその書類の READ / UPDATE（閲覧または編集）のみ。
 --
 -- 管理系コードは業務ロールに配らない:
---   system — システム設定（SY02–SY05 / SY0B / SY0C / SY0E / SY0F / SY0J）。admin のみ。
---            SY01 ユーザー管理の入口は user_admin、SY07 / SY0D は personal_data。
---   kiosk  — 共有端末の管理（SY09 / SY0A）。admin のみ（CLAUDE.md「admin-only」）。
---            SY08 QRカード管理の入口は kiosk_card。
+--   system — システム設定（CP11–ZA11 / ZK11 / XO11 / XI11 / CN11 / XC11）。admin のみ。
+--            ZU11 ユーザー管理の入口は user_admin、ZL11 / ZL14 は personal_data。
+--   kiosk  — 共有端末の管理（KD11 / KD14）。admin のみ（CLAUDE.md「admin-only」）。
+--            KC11 QRカード管理の入口は kiosk_card。
 --            以前は「system 以外の全コード READ」の一括付与に kiosk が混ざり、
 --            管理職・部門長・閲覧ロールに QRカード/端末管理の READ が付いていた。
 --   kiosk_secret / kiosk_device / kiosk_card / personal_data / user_admin
@@ -27,10 +27,10 @@
 --            特権操作は専用ロール（privileged_operator / privileged_approver）
 --            だけが持つ。権限コードを追加するときは、この 7 箇所の除外リストを
 --            必ず見直すこと。
---   admin_manual は一括付与の対象（DC02 管理マニュアルは管理職も読む）。
+--   admin_manual は一括付与の対象（HM21 管理マニュアルは管理職も読む）。
 --
 -- マトリクス（R=READ C=CREATE U=UPDATE D=DELETE E=EXPORT）:
---   manager    : 全業務 R+E（承認者・閲覧横断 — 承認の可否は MS0B のグループ所属）
+--   manager    : 全業務 R+E（承認者・閲覧横断 — 承認の可否は CA11 のグループ所属）
 --   sales (営業メンバー)  : 見積(quote)/価格表(price_list)/受注請書(order_acceptance)/
 --                           設計依頼(design_request) C·R·U（自分=OWN）+ マスタ R
 --   purchasing : 購買依頼・発注/入荷/外注 RCUDE、在庫 R、他 R
@@ -94,7 +94,7 @@ WHERE role_id IN (
 -- グラントは migration 20260919090000 が入れており、ここで消すと承認者が
 -- 空になって申請が誰にも決裁できなくなる。
 
--- manager: 全業務コード（system 以外）に R + E（承認は MS0B のグループ所属で）
+-- manager: 全業務コード（system 以外）に R + E（承認は CA11 のグループ所属で）
 INSERT INTO app.role_permission_relation (role_id, permission_code, action, scope)
 SELECT r.id, p.code, a.action::app."ACTION", 'ALL'::app."SCOPE"
 FROM app.roles r
@@ -118,8 +118,8 @@ ON CONFLICT DO NOTHING;
 --   (order_acceptance)・設計依頼(design_request) を作成・閲覧・編集（scope OWN）。
 --   参照マスタは全件 READ。他者データ・削除・承認・エクスポートは不可。
 --
---   販売カテゴリの 6 アプリ（SA01 試算 / SA02 価格表 / SA03 見積書 / SA04 受注請書 /
---   SA05 受注明細 / SA06 設計依頼書）は 4 コードで賄われる。以前は本番公開分
+--   販売カテゴリの 6 アプリ（SP11 試算 / SP21 価格表 / SQ11 見積書 / SO11 受注請書 /
+--   SO21 受注明細 / WD11 設計依頼書）は 4 コードで賄われる。以前は本番公開分
 --   （試算・価格表・見積書）に合わせて quote+price_list だけを配っていたが、
 --   受注請書・受注明細・設計依頼書が実装済みの今は、営業ロールがそれらを
 --   まったく使えない状態になっていた。**本番での見え方は feature_flags が
@@ -168,13 +168,13 @@ CROSS JOIN (VALUES
   ('inventory','READ'),('inventory','CREATE'),('inventory','UPDATE'),('inventory','EXPORT'),
   ('outsource_order','READ'),('outsource_order','UPDATE'),
   ('material_receipt','READ'),('purchase_order','READ'),
-  -- 注文明細（SA05）は order_acceptance 権限。在庫照合・キャンセルに UPDATE が要る。
+  -- 注文明細（SO21）は order_acceptance 権限。在庫照合・キャンセルに UPDATE が要る。
   ('order_acceptance','READ'),('order_acceptance','UPDATE'),
   ('delivery_order','READ'),
-  -- 設計依頼（SA06）— 図面を作るのは製造なので、担当者として着手・完了できる必要がある。
+  -- 設計依頼（WD11）— 図面を作るのは製造なので、担当者として着手・完了できる必要がある。
   -- これが無いと「担当に指定されました」の通知を開いた先が 403 になる。
   ('design_request','READ'),('design_request','UPDATE'),
-  -- 設計図（PD06）— 版を登録するのは製造。DELETE は配らない（版は履歴）。
+  -- 設計図（WD21）— 版を登録するのは製造。DELETE は配らない（版は履歴）。
   ('design_file','READ'),('design_file','CREATE'),('design_file','UPDATE'),
   ('master','READ'),('approve','READ')
 ) AS g(code, action)
@@ -188,7 +188,7 @@ SELECT r.id, g.code, g.action::app."ACTION",
 FROM app.roles r
 CROSS JOIN (VALUES
   ('work_order','READ'),('work_order','UPDATE'),
-  -- 注文明細（SA05）の参照。旧 work_order 権限で見えていたぶんを引き継ぐ。
+  -- 注文明細（SO21）の参照。旧 work_order 権限で見えていたぶんを引き継ぐ。
   ('order_acceptance','READ'),
   ('inventory','READ'),('master','READ'),('approve','READ'),
   -- 検査は図面と突き合わせる

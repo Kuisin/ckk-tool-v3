@@ -3,7 +3,7 @@ title: "Material Type — User Manual"
 description: "A ledger for the kinds of material. Once you register whose material it is and what kind it is, you can choose it in products, materials and trial estimates."
 screenshots: [master-material-type-list-01, master-material-type-new-01, master-material-type-detail-01, master-material-type-prices-01]
 ---
-This is a ledger for the kinds of material. The operation code is `MS05`.
+This is a ledger for the kinds of material. The operation code is `MM21`.
 
 Here you register "whose material it is and what kind it is". **If a material type is not registered, you cannot set the material for a [Product](/manual/en/operations/masters/product/user) or a [Material](/manual/en/operations/masters/material/user).** You also cannot work out the material cost in a [Trial Estimate](/manual/en/operations/sales/trial-estimate/user).
 

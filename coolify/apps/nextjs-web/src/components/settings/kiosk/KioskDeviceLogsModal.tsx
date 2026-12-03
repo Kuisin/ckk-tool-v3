@@ -21,7 +21,7 @@ import {
 import { IconHistory } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
-import { fetchDeviceSessions } from "@/app/(dashboard)/settings/kiosk-devices/actions";
+import { fetchDeviceSessions } from "@/app/(dashboard)/kiosk/devices/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { SecondaryButton } from "@/components/ui/buttons";
 import { EmptyState } from "@/components/ui/EmptyState";

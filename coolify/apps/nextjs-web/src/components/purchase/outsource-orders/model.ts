@@ -1,12 +1,12 @@
 /**
- * model.ts — 外注依頼 (PU04) view-model types。
+ * model.ts — 外注依頼 (PS11) view-model types。
  *
  * 外注依頼は指示書の外注工程（work_order_steps.execution_location = OUTSOURCE）
  * の読み取り専用ビュー。依頼番号（OUT-…）だけを表 outsource_orders が持つ。
  * pure / client-safe のみ。
  */
 
-/** 一覧 (PU04) の1行 = 指示書の外注工程。 */
+/** 一覧 (PS11) の1行 = 指示書の外注工程。 */
 export interface OutsourceStepRow {
   /** 工程ステップ uuid — 行クリックで工程実行画面へ。 */
   stepId: string;

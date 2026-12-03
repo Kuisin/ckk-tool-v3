@@ -12,7 +12,12 @@ import { fetchQuote } from "@/app/(dashboard)/sales/quotes/data";
 import { quoteTotals } from "@/components/sales/quotes/model";
 import { requirePermissionResponse } from "@/lib/authz";
 import { docNo } from "@/lib/doc-number";
-import { isIssued, notIssuedResponse, pdfStorageKey } from "@/lib/document-pdf";
+import {
+  isIssued,
+  linkStoredPdf,
+  notIssuedResponse,
+  pdfStorageKey,
+} from "@/lib/document-pdf";
 import { documentFormatters } from "@/lib/format";
 import { normalizeLocale } from "@/lib/i18n";
 import { issuerForQuote, ownCompanyLogo } from "@/lib/own-companies";
@@ -74,6 +79,12 @@ export async function GET(request: Request): Promise<Response> {
   if (!force) {
     const cached = await getObject(storageKey);
     if (cached) {
+      await linkStoredPdf(
+        "quote",
+        quote.quoteNumber,
+        storageKey,
+        cached.byteLength,
+      );
       return new Response(cached, {
         status: 200,
         headers: pdfHeaders(quote.quoteNumber, download),
@@ -97,7 +108,7 @@ export async function GET(request: Request): Promise<Response> {
     tax: yen(b.taxAmount),
   }));
 
-  // 発行元（自社法人 MS0I）= 見積書が持つ法人。見積書は拠点を持たないので、
+  // 発行元（自社法人 OC11）= 見積書が持つ法人。見積書は拠点を持たないので、
   // 法人は作成時の「発行会社」で決まり、以後は変わらない（own_company_id）。
   const { issuer, company } = await issuerForQuote(key, lang);
   // 見出しのロゴもその法人のもの（他の法人の書類に CKK のマークを刷らない）。
@@ -168,7 +179,8 @@ export async function GET(request: Request): Promise<Response> {
   // Persist to SeaweedFS for later view/download (best-effort; non-blocking on failure).
   if (!(await putObject(storageKey, pdf, "application/pdf"))) {
     console.warn(`[pdf/quote] storage write failed for ${storageKey}`);
-  }
+  } else
+    await linkStoredPdf("quote", quote.quoteNumber, storageKey, pdf.byteLength);
 
   return new Response(pdf, {
     status: 200,

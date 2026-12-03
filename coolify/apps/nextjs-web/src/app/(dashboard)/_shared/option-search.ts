@@ -18,7 +18,7 @@
  * `productId` → `itemId` へ改めてある — **旧 id と品目 id はどちらも number
  * なので、取り違えても型では止まらない**。名前だけが防ぎになる。
  *
- * CM02 フォームの「業務データ検索」（`components/forms/lookup-dispatch.ts`）も
+ * GF11 フォームの「業務データ検索」（`components/forms/lookup-dispatch.ts`）も
  * 品目 — 保存済みの回答が持っていた旧 id は migration
  * `20261101090000_items_stage3_matching_forms` で書き換えてある。
  */
@@ -56,7 +56,7 @@ const BUSINESS_DOC_CODES = [
   "delivery_note",
   "invoice",
   "billing_closing",
-  // CM02 フォームの「業務データ検索」項目（components/forms/lookup-dispatch.ts）
+  // GF11 フォームの「業務データ検索」項目（components/forms/lookup-dispatch.ts）
   "form",
 ] as const;
 /** 製品・素材・材種・工程・拠点・場所 — 参照マスタ一般。 */
@@ -197,7 +197,7 @@ export async function searchProductItemOptions(
 }
 
 /**
- * 価格表 (SA02) が作れる品目 — **製品（他社製品を除く）と再研磨品目**。
+ * 価格表 (SP21) が作れる品目 — **製品（他社製品を除く）と再研磨品目**。
  *
  * 価格表は**売り物にだけ**作る。他社製品は預かるだけ、素材は買うものなので、
  * どちらも出さない — 出すと選べてしまい、保存の段になって初めて断られる
@@ -666,7 +666,7 @@ export async function searchProcessStepOptions(
  *
  * 拠点は件数が少ないので、これまでは各ドメインが全件を props で配っていた
  * （production/work-orders/data.ts と sales/order-acceptances/data.ts に同じ
- * fetchPlantOptions が二重にある）。フォーム (CM02) の業務データ項目は
+ * fetchPlantOptions が二重にある）。フォーム (GF11) の業務データ項目は
  * SearchSelect 経由で引くので、共通の検索版をここに置く。
  */
 export async function searchPlantOptions(
@@ -906,7 +906,7 @@ export async function searchAllocatableOrderLineOptions(
 }
 
 /**
- * 素材（品目）検索 — 購買（PU01〜PU03）・指示書の使用素材ピッカー用。
+ * 素材（品目）検索 — 購買（PR11〜PO21）・指示書の使用素材ピッカー用。
  * value = **items.id**（品目統合 第 2 段 B — material_purchase_order_items /
  * material_receipts / purchase_request_items / work_orders.material_item_id
  * が指す先）。旧 `searchMaterialOptions`（materials.id）とは値の意味が違うので
@@ -1013,7 +1013,7 @@ async function itemIdsByKeyword(q: string, limit: number): Promise<number[]> {
 }
 
 /**
- * 品目（製品 + 素材の統合マスタ）— 手動入出庫 (ST06) の品目ピッカー用。
+ * 品目（製品 + 素材の統合マスタ）— 手動入出庫 (IM12) の品目ピッカー用。
  *
  * value は **`<itemType>:<items.id>`**（例 `PRODUCT:123`）。id そのものは
  * 製品・素材を通じて一意（items.id は共有シーケンス）だが、向き（kind バッジ）を

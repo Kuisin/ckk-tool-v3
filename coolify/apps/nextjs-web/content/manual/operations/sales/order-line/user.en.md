@@ -3,7 +3,7 @@ title: "Order Lines — User Guide"
 description: "Track each confirmed order line across all order acceptances, reserve stock, and follow production and shipping progress."
 screenshots: [order-line-list-01, order-line-detail-01]
 ---
-When an order acceptance is confirmed, each of its detail rows becomes an **order line**. This app lists those order lines across all order acceptances so you can follow **how far stock reservation, production and shipping have progressed**. The operation code is `SA05`.
+When an order acceptance is confirmed, each of its detail rows becomes an **order line**. This app lists those order lines across all order acceptances so you can follow **how far stock reservation, production and shipping have progressed**. The operation code is `SO21`.
 
 > ⚠️ This app is still in preview. Screens and steps may change.
 
@@ -103,7 +103,7 @@ At the bottom are the tabs「**概要**」(Overview — notes),「**指示書**�
 
 A card appears at the top of the screen. While unallocated pieces remain it says「**次のステップ: 指示書の作成**」(next step: create a work order); once allocation is done and unshipped pieces remain it says「**次のステップ: 出荷書の作成**」(next step: create a delivery order). Pressing「**指示書を作成**」(Create work order) or「**出荷書を作成**」(Create delivery order) on the card opens the [work order](/manual/en/operations/production/work-order/user) or [delivery order](/manual/en/operations/shipping/delivery-order/user) creation screen with this order line already selected.
 
-The three-dot "**…**" menu at the top right always lists「**指示書を作成**」(Create work order),「**出荷書を作成**」(Create delivery order) and「**設計依頼を起票**」(Raise a design request). Actions you cannot use right now are grayed out, with the reason shown (for example「注文請書の確定後に作成できます」— available once the order acceptance is confirmed).「設計依頼を起票」opens the [design request](/manual/en/operations/sales/design-request/user) form with this order line filled in.
+The three-dot "**…**" menu at the top right always lists「**指示書を作成**」(Create work order),「**出荷書を作成**」(Create delivery order) and「**設計依頼を起票**」(Raise a design request). Actions you cannot use right now are grayed out, with the reason shown (for example「注文請書の確定後に作成できます」— available once the order acceptance is confirmed).「設計依頼を起票」opens the [design request](/manual/en/operations/production/design-request/user) form with this order line filled in.
 
 ### Check the marking number [#marking-number]
 
@@ -143,7 +143,7 @@ As shipping progresses the status moves automatically to 一部出荷 (Partially
 
 ### See design requests
 
-The「設計」(Design) tab lists the [design requests](/manual/en/operations/sales/design-request/user) raised from this order line. You can raise a new one from here too.
+The「設計」(Design) tab lists the [design requests](/manual/en/operations/production/design-request/user) raised from this order line. You can raise a new one from here too.
 
 ### When you need to cancel
 
@@ -190,7 +190,7 @@ It needs the same permission as order acceptances (`order_acceptance`). Contact 
 - [Order acceptance](/manual/en/operations/sales/order-acceptance/user) — where order lines are created and edited
 - [Work order](/manual/en/operations/production/work-order/user) — production
 - [Delivery order](/manual/en/operations/shipping/delivery-order/user) — shipping
-- [Design request](/manual/en/operations/sales/design-request/user) — asking for a drawing
+- [Design request](/manual/en/operations/production/design-request/user) — asking for a drawing
 - [Inventory](/manual/en/operations/inventory/inventory-management/user) — stock and reservations
 
 <!-- permissions:start -->

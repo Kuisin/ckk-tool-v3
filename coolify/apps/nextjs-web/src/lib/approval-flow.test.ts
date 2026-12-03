@@ -216,14 +216,14 @@ describe("validateFlowSteps — カスタム段（承認者を直接指名）", 
     ]);
   });
 
-  it("カスタムを許さない場面（MS0B）の文言は変わらない", () => {
+  it("カスタムを許さない場面（CA11）の文言は変わらない", () => {
     expect(validateFlowSteps([step()], false, tr)).toEqual([
       "1 段目: 承認グループを選択してください",
     ]);
   });
 
   it("カスタムを許さない場面では承認者が渡っても通さない", () => {
-    // MS0B の共通フローはカスタムを持てない — 誤って渡っても宛先なし扱い。
+    // CA11 の共通フローはカスタムを持てない — 誤って渡っても宛先なし扱い。
     expect(
       validateFlowSteps([step({ approverUserIds: ["u1"] })], false, tr),
     ).toEqual(["1 段目: 承認グループを選択してください"]);

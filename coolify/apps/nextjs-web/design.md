@@ -96,7 +96,7 @@ table per screen (page/size/sort in the URL); never on a sub-table in a detail t
   以前は表示が 3 通りに割れ、`approvalStepDescription` が 4 ファイルに重複して
   いた。前後関係は `sourceGroups`（前の書類から）/ `handoffGroups`（次の書類へ）で
   渡す。承認段は `approvalStage()` を使い、文言は `lib/approval-flow.ts` の
-  `approvalStepDescription` が唯一の定義（段数は承認設定 MS0B が決めるため）。
+  `approvalStepDescription` が唯一の定義（段数は承認設定 CA11 が決めるため）。
   段は **`procedureStages(defs, current, { stopped })`**（`lib/procedure-stage.ts`）
   で組み立て、各段が `done` / `current` / `pending` / `skipped` を名乗る。
   `current` は**いま留まっている段の index**で「済んだ段の数」ではない —

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 認証イベント記録（app.login_attempts / SY0D ログイン履歴）の env を
+# 認証イベント記録（app.login_attempts / ZL14 ログイン履歴）の env を
 # 4 アプリへ入れる（冪等）。
 # Run ON docker-mac-pro:  bash ~/stacks/coolify/add-security-envs.sh
 # (or from the workstation: ssh 192.168.50.15 'bash ~/stacks/coolify/add-security-envs.sh')
@@ -17,7 +17,7 @@
 #                          （UI にもそう出る）。未設定なら判定は UNKNOWN。
 #   TRUSTED_PROXY_HOPS     x-forwarded-for で自分の前に居るプロキシの数。
 #                          まず 0（右端＝最も近いプロキシが観測した値）で入れ、
-#                          SY0D に溜まる ip_chain を見てから調整する。
+#                          ZL14 に溜まる ip_chain を見てから調整する。
 #                          **左端は絶対に採らない** — クライアントが自由に書ける。
 #
 # どれも未設定でアプリが落ちることは無い（機能が劣化するだけ）。
@@ -81,6 +81,6 @@ echo
 echo "done. 反映するには再デプロイ:"
 echo "  ./deploy.sh dev / ./deploy.sh main / ./deploy.sh kiosk-dev / ./deploy.sh kiosk-main"
 echo
-echo "入れたあと SY0D（ログイン履歴）で確認すること:"
+echo "入れたあと ZL14（ログイン履歴）で確認すること:"
 echo "  - ip_chain を見て TRUSTED_PROXY_HOPS が妥当か（右端が本当のクライアントか）"
 echo "  - 社内からのログインが「会社（社内NW）」になるか"

@@ -15,7 +15,12 @@ import { fetchInvoiceForDocument } from "@/app/(dashboard)/billing/invoices/data
 import { resolveTaxBuckets } from "@/components/billing/invoices/model";
 import { requirePermissionResponse } from "@/lib/authz";
 import { docNo } from "@/lib/doc-number";
-import { isIssued, notIssuedResponse, pdfStorageKey } from "@/lib/document-pdf";
+import {
+  isIssued,
+  linkStoredPdf,
+  notIssuedResponse,
+  pdfStorageKey,
+} from "@/lib/document-pdf";
 import { documentFormatters, escapeHtml } from "@/lib/format";
 import { normalizeLocale } from "@/lib/i18n";
 import {
@@ -82,6 +87,12 @@ export async function GET(request: Request): Promise<Response> {
   if (!force) {
     const cached = await getObject(storageKey);
     if (cached) {
+      await linkStoredPdf(
+        "invoice",
+        invoice.invoiceNumber,
+        storageKey,
+        cached.byteLength,
+      );
       return new Response(cached, {
         status: 200,
         headers: pdfHeaders(invoice.invoiceNumber, download),
@@ -96,7 +107,7 @@ export async function GET(request: Request): Promise<Response> {
   // 宛先メタ: 支店 + ご担当者。
   const metaLines = [pdfAttnLine(lang, invoice.customerBranchName)];
 
-  // 発行元（自社法人 MS0I）— 作成時に焼いたスナップショット。null はこの列が
+  // 発行元（自社法人 OC11）— 作成時に焼いたスナップショット。null はこの列が
   // できる前の請求書で、既定の法人として刷る（従来どおり）。
   const { issuer, company } = await issuerForCompanyId(
     invoice.ownCompanyId,
@@ -167,7 +178,13 @@ export async function GET(request: Request): Promise<Response> {
   // Persist to SeaweedFS for later view/download (best-effort; non-blocking on failure).
   if (!(await putObject(storageKey, pdf, "application/pdf"))) {
     console.warn(`[pdf/invoice] storage write failed for ${storageKey}`);
-  }
+  } else
+    await linkStoredPdf(
+      "invoice",
+      invoice.invoiceNumber,
+      storageKey,
+      pdf.byteLength,
+    );
 
   return new Response(pdf, {
     status: 200,

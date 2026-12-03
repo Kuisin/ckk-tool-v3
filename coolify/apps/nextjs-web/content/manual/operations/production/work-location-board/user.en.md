@@ -3,7 +3,7 @@ title: "Work Location Board — User Manual"
 description: "An app for checking, for a chosen day, which steps are waiting at which work location (machine), across all work locations at once."
 screenshots: [work-location-board-01]
 ---
-This app lets you check, for a chosen day, **which steps are waiting at which work location (machine)**, across all work locations at once. The operation code is `PD09`.
+This app lets you check, for a chosen day, **which steps are waiting at which work location (machine)**, across all work locations at once. The operation code is `WL11`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 
@@ -21,7 +21,7 @@ This app lets you check, for a chosen day, **which steps are waiting at which wo
 
 ## Words used on this page
 
-- **Work location** … a place where steps are done, such as a machine or an area (registered in the [work location](/manual/en/operations/masters/work-location/user) master).
+- **Work location** … a place where steps are done, such as a machine or an area (registered in the [work location](/manual/en/operations/organization/work-location/user) master).
 - **Work plan** … the plan of who does the step, when, and at which work location. It is entered per step of a [work order](/manual/en/operations/production/work-order/user).
 - **Carried over (持ち越し)** … a step planned for an earlier day that is not finished yet.
 - **In progress here (作業中)** … an in-progress step for which actual work was recorded at that work location.
@@ -29,13 +29,13 @@ This app lets you check, for a chosen day, **which steps are waiting at which wo
 
 ## How to open it
 
-Press **作業場所一覧** (Work location board) under 「生産」 (Production) on the home screen, or type `PD09` in the search box at the top of the screen. You need the work order permission to view it.
+Press **工程一覧** (Step board) under 「生産」 (Production) on the home screen, or type `WL11` in the search box at the top of the screen. You need the work order permission to view it.
 
 ## How to read the screen
 
 When you open it, the list for **today** is shown.
 
-![Work location board screen](../../../assets/screenshots/work-location-board-01.png)
+![Step board screen](../../../assets/screenshots/work-location-board-01.png)
 
 There is one box per work location. The box heading shows the **work location name, group name and code**, and the count for that day (「2 件」). Boxes are ordered as in the work location master (group → work location), and work locations with no step are not shown.
 

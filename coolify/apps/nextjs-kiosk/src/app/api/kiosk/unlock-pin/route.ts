@@ -30,7 +30,7 @@ export async function GET(req: Request) {
   }
   const ctx = attemptContext(req, device.device);
   // **端末 Cookie だけでは渡さない。** この PIN は全端末共通で Android の設定
-  // 画面を開く鍵なので、Web 側（SY09）では承認つきの特権操作にしてある。
+  // 画面を開く鍵なので、Web 側（KD11）では承認つきの特権操作にしてある。
   // 端末側は「専用アプリが端末鍵で署名した証拠（attest Cookie, 12h）」を
   // 持つ相手にだけ渡す。ブラウザでタブレットの Cookie を使い回しても、
   // 盗まれた端末 UUID から H2 の経路でトークンを取っても、ここは通らない。

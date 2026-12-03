@@ -69,6 +69,7 @@ DB_FRESH="ckk-${TAG}-fresh"   PORT_FRESH=$((56000 + SLOT))
 DB_BASE="ckk-${TAG}-base"     PORT_BASE=$((56300 + SLOT))
 DB_APP="ckk-${TAG}-app"       PORT_APP_DB=$((56600 + SLOT))
 APP_PORT=$((3300 + SLOT))
+PORTAL_PORT=$((3600 + SLOT))
 APP_URL="http://localhost:${APP_PORT}"
 AUTH_SECRET="docs-screenshots-fixed-secret-not-production"
 BASE_TREE="${TMPDIR:-/tmp}/ckk-${TAG}-base-tree"
@@ -362,7 +363,7 @@ start_app() {
   cd "$WEB"
   # 本番と同じ TZ（サーバーとブラウザで時刻文字列が割れると hydration #418 が混ざる）
   TZ=Asia/Tokyo NODE_ENV=production AUTH_SECRET="$AUTH_SECRET" AUTH_URL="$APP_URL" \
-    DATABASE_URL="postgresql://postgres:shots@127.0.0.1:${PORT_APP_DB}/ckk" \
+    DATABASE_URL="postgresql://app:shots@127.0.0.1:${PORT_APP_DB}/ckk" \
     nohup pnpm exec next start -p "$APP_PORT" >"$LOG_DIR/app.log" 2>&1 &
   echo $! >"$LOG_DIR/app.pid"
   for _ in $(seq 1 90); do
@@ -391,6 +392,10 @@ if want browser; then
       else
         skip "業務の通し操作" "変更なし（昇格 PR では必ず回る）"
       fi
+      # 社外向けポータル: 同じ DB を使い回し、ポータルの面だけでビルドして
+      # DB ロール portal で起動する（社内アプリの .next は触らない）。
+      step "社外向けポータルの面と DB ロール（pnpm e2e:portal --reuse）" \
+        "cd '$SHOTS' && SHOT_DB_CONTAINER='$DB_APP' SHOT_DB_PORT='$PORT_APP_DB' SHOT_PORTAL_PORT='$PORTAL_PORT' pnpm e2e:portal --reuse"
     fi
     if [ "$KEEP" = true ]; then
       echo "  --keep: アプリ ${APP_URL}（demo1 / demo2026）と DB $DB_APP を残した。"

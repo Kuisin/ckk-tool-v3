@@ -2,7 +2,7 @@
  * 価格試算 engine — base-price sanity. 価格試算は基準単価を 1 点だけ算出する
  * （= roundUp(最低単価 × 補正値, 10円台)）。数量スケール（何本から何倍か）は
  * 価格表の数量段階（price-scale-preset）が持つので、ここには掛け率も基準数量
- * の入力も無い。形状出しの按分本数だけは SY02 の固定値（shapeOutBaseQuantity）。
+ * の入力も無い。形状出しの按分本数だけは CP11 の固定値（shapeOutBaseQuantity）。
  */
 
 import { describe, expect, it } from "vitest";

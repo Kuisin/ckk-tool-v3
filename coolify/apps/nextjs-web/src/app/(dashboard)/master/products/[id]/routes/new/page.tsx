@@ -12,7 +12,7 @@ import { loadCatalog } from "@/lib/workflow";
 
 export const dynamic = "force-dynamic";
 
-/** 製品工程ルート 新規作成 (MS24 工程タブ). URL の id は items.id。 */
+/** 製品工程ルート 新規作成 (MP13 工程タブ). URL の id は items.id。 */
 export default async function ProductRouteNewPage({
   params,
 }: {

@@ -48,7 +48,7 @@ export async function generateMetadata({
   };
 }
 
-/** 指示書 詳細 (PD22). URL id = 指示書番号（通し連番 int = ロット番号）。 */
+/** 指示書 詳細 (WO13). URL id = 指示書番号（通し連番 int = ロット番号）。 */
 export default async function ProductionWorkOrdersDetailPage({
   params,
   searchParams,

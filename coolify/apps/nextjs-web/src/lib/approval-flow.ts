@@ -133,7 +133,7 @@ export function validateFlowSteps(
   steps.forEach((s, i) => {
     if (!s.nameJa.trim()) noName.push(i + 1);
     // カスタムは allowIndividual のときだけ「宛先あり」と認める。共通フロー
-    // （MS0B）に紛れ込んでも、宛先なしとして弾く。**承認者が 0 人のカスタムも
+    // （CA11）に紛れ込んでも、宛先なしとして弾く。**承認者が 0 人のカスタムも
     // 宛先なし** — 誰も押せない段を保存させない。
     if (
       s.groupId == null &&
@@ -206,7 +206,7 @@ export function stepsFromSnapshot(snapshot: unknown): FlowStepSnapshot[] {
 /**
  * 書類ライフサイクルの Stepper に出す「承認」段の説明。
  *
- * 段数は承認設定 (MS0B) が書類種別ごとに決めるので固定の文言にできない。
+ * 段数は承認設定 (CA11) が書類種別ごとに決めるので固定の文言にできない。
  * 進行中は「2/3 部門承認」、それ以外は担当グループ名を出す。
  *
  * 以前は注文請書 / 設計依頼 / 素材発注書 / 購買依頼の 4 画面に**同一の関数が

@@ -69,7 +69,7 @@ const EXCLUDED = [
   /\/mock\.ts$/,
   /\/fixtures\.ts$/,
   /\/display-sample\.ts$/,
-  // AUTO-GENERATED default DATA for admin-editable lookup tables (SY02 —
+  // AUTO-GENERATED default DATA for admin-editable lookup tables (CP11 —
   // LookupTableEditor.tsx lets the admin freely rename `keyColumns`, exactly
   // like renaming a spreadsheet column). These are seed values transcribed
   // from a business Excel file, not fixed code vocabulary — same category as
@@ -77,14 +77,14 @@ const EXCLUDED = [
   // of scope, even when it happens to render as editable text on screen).
   /\/trial-pricing-lookups\.ts$/,
   // Seed defaults for admin-editable 価格試算 criteria/custom-input fields
-  // (name/label/expression — all rewritable via SY02's criterion edit form).
+  // (name/label/expression — all rewritable via CP11's criterion edit form).
   // Same category as trial-pricing-lookups.ts above. Split into its own file
   // specifically because `expression` is a multi-line template literal
   // containing embedded warn(...) messages — a same-line/previous-line
   // `i18n-ignore` comment would land *inside* the expression string and
   // change its behavior, so per-line ignores aren't an option here.
   /\/trial-pricing-criteria-seed\.ts$/,
-  // 検査表テンプレート (MS09) の Excel 取込/書き出し**形式**。列見出し・型/
+  // 検査表テンプレート (MQ11) の Excel 取込/書き出し**形式**。列見出し・型/
   // サンプリング方式などの enum ラベル・真偽の記入例は、取込側の
   // fromLabel()/parseBool() が同じ ja 文字列を読み戻す往復契約そのもの
   // （ファイル自身の doc comment: "Excel には画面と同じ日本語を書いてもらう"）。
@@ -96,14 +96,14 @@ const EXCLUDED = [
   // 会計ソフトの受入フォーマットが期待する固定の日本語語彙で、CSV ヘッダーと
   // 同種の外部フォーマット契約——UI 語彙ではないので言語ごとに変えると取り込め
   // なくなる。しかも**設定の既定値**であって画面に出る文言ではない（見出しは
-  // SY0J 会計連携で環境ごとに書き換える）。
+  // XC11 会計連携で環境ごとに書き換える）。
   /\/accounting-export-core\.ts$/,
   // QRカード印刷シートの CSS（page.tsx から分離）。中身はほぼ全て CSS コメント
   // （日本語の実装メモ）で、1 本の template literal の中にある。CSS コメントは
   // ブラウザにも印刷にも出力されない開発者向け文書——trial-pricing-criteria-seed.ts
   // と同じ理由（開いた template literal の中に i18n-ignore を挟むと CSS 本文へ
   // 混入する）で、ファイルごと除外している。
-  /\/kiosk-cards\/print\/print-styles\.ts$/,
+  /\/kiosk\/cards\/print\/print-styles\.ts$/,
   // 作業場所 QR ラベル印刷シートの CSS。理由は上の kiosk-cards 版と同じ。
   /\/work-locations\/print\/print-styles\.ts$/,
   // 指示書ストリップ印刷面の CSS。理由は上の kiosk-cards 版と同じ。

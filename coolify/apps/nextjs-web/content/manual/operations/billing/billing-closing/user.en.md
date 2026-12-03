@@ -3,7 +3,7 @@ title: "Monthly Billing Close — User Manual"
 description: "Once a month, gather everything sent to each customer and prepare the basis for their invoice."
 screenshots: [billing-closing-list-01, billing-closing-run-01, billing-closing-detail-01, billing-closing-generate-01, billing-closing-processed-01]
 ---
-Once a month, this app gathers "everything sent that month" for each customer and prepares the basis for their [invoice](/manual/en/operations/billing/invoice/user). The operation code is `BL02`.
+Once a month, this app gathers "everything sent that month" for each customer and prepares the basis for their [invoice](/manual/en/operations/billing/invoice/user). The operation code is `BC11`.
 
 > ⚠️ This app is still being prepared. Screens and steps may change before it is fully released.
 
@@ -56,7 +56,7 @@ When you open the app, you see a list of the closes done so far. One row is "one
 - **状態 (Status)** … Grey is 「未処理」 (Not processed — no invoice made yet), blue is 「処理済」 (Processed — invoice made), green is 「エクスポート済」 (Exported — the accounting CSV for its invoice has been exported).
 - **実行区分 (Run type)** … 「手動」 (Manual) is a close run from the screen; 「定期」 (Scheduled) is one made by the daily automatic run.
 - In the search box at the top you can type a customer name to narrow the list.
-- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the customer name ([company badge](/manual/en/operations/masters/own-company/user#company-badge)).
+- If you handle documents of two or more of our companies, a small badge with the company code (for example `TSP`) appears next to the customer name ([company badge](/manual/en/operations/organization/own-company/user#company-badge)).
 - Click a row to open the detail screen for that close.
 
 ## Running the monthly billing close
@@ -133,7 +133,7 @@ This screen has no input boxes. What to close and for which dates follows **the 
 
 ### Close [#field-process]
 
-Gathers what was shipped in the period (「発送」 dispatch delivery orders that became 「出荷済」 shipped) and creates **one invoice per customer.** When two or more companies issue documents ([own companies](/manual/en/operations/masters/own-company/user)) and the shipments of the period span more than one of them, the invoices are split into **one per company** (one invoice can print only one issuer).
+Gathers what was shipped in the period (「発送」 dispatch delivery orders that became 「出荷済」 shipped) and creates **one invoice per customer.** When two or more companies issue documents ([own companies](/manual/en/operations/organization/own-company/user)) and the shipments of the period span more than one of them, the invoices are split into **one per company** (one invoice can print only one issuer).
 
 Before closing, check that every shipment in the period has been recorded. **A shipment added afterwards does not join a closed invoice** — it moves to the next period.
 

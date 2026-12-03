@@ -1,10 +1,10 @@
 ---
-title: "QR Card Management — User Manual"
-description: "Operation code SY08. Issues and manages the QR cards employees use to log in to shared plant-floor tablets (kiosk dev…"
+title: "QR cards — User Manual"
+description: "Operation code KC11. Issues and manages the QR cards employees use to log in to shared plant-floor tablets (kiosk dev…"
 ---
-Operation code **SY08**. Issues and manages the **QR cards** employees use to log in to shared plant-floor tablets (kiosk devices).
+Operation code **KC11**. Issues and manages the **QR cards** employees use to log in to shared plant-floor tablets (kiosk devices).
 
-> The entry permission for this app is the code **`kiosk_card`** (not `kiosk`). Listing and details need only `kiosk_card`. **Suspend / resume need no approval, but they check `kiosk` (Shared device admin) UPDATE rather than `kiosk_card`** (`transitionCard`). **issuing, assigning to a user, revoking, resetting / unlocking the PIN, changing the validity period, changing the concurrent-login limit and printing cards** are privileged operations (`kiosk_card.*`): request them in [Privileged access](/manual/en/operations/system/privileged-access/user) (SY0G) and you can perform them only during the period another person approves (system administrators pass straight through). All operations are recorded in the audit log.
+> The entry permission for this app is the code **`kiosk_card`** (not `kiosk`). Listing and details need only `kiosk_card`. **Suspend / resume need no approval, but they check `kiosk` (Shared device admin) UPDATE rather than `kiosk_card`** (`transitionCard`). **issuing, assigning to a user, revoking, resetting / unlocking the PIN, changing the validity period, changing the concurrent-login limit and printing cards** are privileged operations (`kiosk_card.*`): request them in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21) and you can perform them only during the period another person approves (system administrators pass straight through). All operations are recorded in the audit log.
 
 ## What you can do here
 
@@ -90,5 +90,5 @@ To move a card to a different user, **revoke** the existing card first, then ass
 
 ## Related pages
 
-- Device-side management (linking, activation, floor maps): see [Kiosk Device Management](/admin-manual/en/system/kiosk-devices).
+- Device-side management (linking, activation, floor maps): see [Kiosk Devices](/admin-manual/en/system/kiosk-devices).
 - Initial setup of the tablet itself: see [Kiosk Device Setup](/admin-manual/en/system/kiosk-device-setup).

@@ -1,5 +1,5 @@
 /**
- * model.ts — 手動入出庫 (ST06) の view-model types + pure ヘルパ。
+ * model.ts — 手動入出庫 (IM12) の view-model types + pure ヘルパ。
  *
  * 判定そのもの（どちら側が要るか・検査・計上順）は lib/movement-type-core.ts が
  * 唯一の定義元。ここは画面が必要とする「取得済みの選択肢」の形と、選択肢からの

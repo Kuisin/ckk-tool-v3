@@ -3,7 +3,7 @@ title: "结算处理 — 操作手册"
 description: "每月一次，按客户把「当月发出的部分」汇总起来，做出请款单的基础。"
 screenshots: [billing-closing-list-01, billing-closing-run-01, billing-closing-detail-01, billing-closing-generate-01, billing-closing-processed-01]
 ---
-每月一次，按客户把「当月发出的部分」汇总起来，做出[请款单](/manual/zh/operations/billing/invoice/user)基础的应用。操作代码是 `BL02`。
+每月一次，按客户把「当月发出的部分」汇总起来，做出[请款单](/manual/zh/operations/billing/invoice/user)基础的应用。操作代码是 `BC11`。
 
 > ⚠️ 本应用还在准备中。正式启用之前，界面和步骤可能会有变化。
 
@@ -56,7 +56,7 @@ flowchart TD
 - **状態（状态）** … 灰色是「未処理」（未处理，还没做请款单），蓝色是「処理済」（已处理，已做请款单），绿色是「エクスポート済」（已导出，已导出该请款单的会计对接 CSV）。
 - **実行区分（执行区分）** … 「手動」（手动）是从界面执行的结算，「定期」（定期）是每天早上自动执行做出的结算。
 - 上面的搜索框里可以输入客户名称来筛选。
-- 处理 2 家以上本公司法人单据的人，会在客户名称旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/masters/own-company/user#company-badge)）。
+- 处理 2 家以上本公司法人单据的人，会在客户名称旁看到法人代码的小徽章（例如 `TSP`）（[发行公司徽章](/manual/zh/operations/organization/own-company/user#company-badge)）。
 - 点一行就能打开这次结算的详细界面。
 
 ## 做结算处理
@@ -133,7 +133,7 @@ flowchart TD
 
 ### 结算 [#field-process]
 
-汇总该期间已出货的部分（已变为「出荷済」的「発送」出货单），**按客户各生成 1 份请求书。** 开具单据的公司（[本公司法人](/manual/zh/operations/masters/own-company/user)）有 2 家以上，且该期间的出货跨多家公司时，会 **按公司各分成 1 份**（因为 1 份请款单只能印 1 家开具方）。
+汇总该期间已出货的部分（已变为「出荷済」的「発送」出货单），**按客户各生成 1 份请求书。** 开具单据的公司（[本公司法人](/manual/zh/operations/organization/own-company/user)）有 2 家以上，且该期间的出货跨多家公司时，会 **按公司各分成 1 份**（因为 1 份请款单只能印 1 家开具方）。
 
 结算前请确认该期间的发货是否已全部记录。**事后追加的发货不会计入已结算的请求书** — 将顺延至下一期间。
 

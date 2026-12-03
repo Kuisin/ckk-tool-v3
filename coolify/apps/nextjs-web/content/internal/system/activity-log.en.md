@@ -1,10 +1,10 @@
 ---
 title: "Activity Log — User Manual"
-description: "Operation code SY07. An administrator app that shows the system-wide activity history (audit log) across all apps and…"
+description: "Operation code ZL11. An administrator app that shows the system-wide activity history (audit log) across all apps and…"
 ---
-Operation code **SY07**. An administrator app that shows the system-wide activity history (audit log) across all apps and records — who changed which data, when, and how.
+Operation code **ZL11**. An administrator app that shows the system-wide activity history (audit log) across all apps and records — who changed which data, when, and how.
 
-> The entry permission is **`personal_data`** (not `system`). On top of that, the cross-document search (the list) and the details of one record are the privileged operations `personal_data.activity_search` / `personal_data.activity_detail`, available only during a period requested and approved in [Privileged access](/manual/en/operations/system/privileged-access/user) (SY0G). The per-document History tabs are not gated by this approval. The history is **view only** — nothing can be edited or deleted from this screen.
+> The entry permission is **`personal_data`** (not `system`). On top of that, the cross-document search (the list) and the details of one record are the privileged operations `personal_data.activity_search` / `personal_data.activity_detail`, available only during a period requested and approved in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21). The per-document History tabs are not gated by this approval. The history is **view only** — nothing can be edited or deleted from this screen.
 
 ## What you can do here
 
@@ -14,7 +14,7 @@ Operation code **SY07**. An administrator app that shows the system-wide activit
 
 ## Opening it
 
-- Home (System) → **操作履歴 (Activity Log)**, or type `SY07` in the search box.
+- Home (System) → **操作履歴 (Activity Log)**, or type `ZL11` in the search box.
 
 ## What gets recorded
 
@@ -53,6 +53,6 @@ The list is paged (10 / 20 / 50 / 100 rows, 20 by default) over the full total. 
 
 - **I only want one document's history** — the quickest way is the "History" tab on that document's detail page. On this screen, search by its document number.
 - **Older entries are missing** — set a period with the start/end dates, or page forward.
-- **No login or PDF-download records** — logins are kept in [Login history](/manual/en/operations/system/login-history/user) (SY0D). Document PDF output is not recorded (apart from the View / Export exceptions above).
-- **What is the "App Management" target?** — records of app visibility ON/OFF toggles made in [App Management](/admin-manual/en/system/app-management).
-- For users and permissions, see [User Management](/admin-manual/en/system/user-management).
+- **No login or PDF-download records** — logins are kept in [Login history](/manual/en/operations/system/login-history/user) (ZL14). Document PDF output is not recorded (apart from the View / Export exceptions above).
+- **What is the "Apps" target?** — records of app visibility ON/OFF toggles made in [Apps](/admin-manual/en/system/app-management).
+- For users and permissions, see [Users](/admin-manual/en/system/user-management).

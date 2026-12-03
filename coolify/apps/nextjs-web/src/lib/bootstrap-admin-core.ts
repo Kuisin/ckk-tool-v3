@@ -63,7 +63,7 @@ export function isBootstrapAdmin(username: string): boolean {
 
 /**
  * 初期管理者の「いま何をすべきか」を 1 か所で決める。
- * サーバー側 disableBootstrapAdmin と SY01 の表示が、この結果だけを見る。
+ * サーバー側 disableBootstrapAdmin と ZU11 の表示が、この結果だけを見る。
  */
 export function bootstrapAdminState(
   input: BootstrapAdminInput,

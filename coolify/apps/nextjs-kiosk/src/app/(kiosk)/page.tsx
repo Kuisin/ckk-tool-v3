@@ -25,13 +25,14 @@ export default async function LauncherPage() {
     getKioskAppFlags(),
   ]);
   const m = getMessages(session.locale);
-  // 権限（user_permissions）に加えて SY0A の表示フラグでも絞る
+  // 権限（user_permissions）に加えて KD14 の表示フラグでも絞る
   const apps = visibleApps(codes)
     .filter((app) => isKioskAppEnabled(appFlags, app.key))
     .map((app) => ({
       key: app.key,
       label: m.apps[app.labelKey],
       href: app.href,
+      operationCode: app.operationCode,
     }));
 
   // QR ログイン後はユーザーの言語（users.locale）で描画（ログイン前は日本語固定）

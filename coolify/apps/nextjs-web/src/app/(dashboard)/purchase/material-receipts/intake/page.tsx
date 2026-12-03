@@ -8,13 +8,13 @@ import { fetchPlantOptions, fetchSupplierOptions } from "../data";
 export const dynamic = "force-dynamic";
 
 /**
- * 素材入荷 — 納品書から一括登録 (PU03 の取込口)。
+ * 素材入荷 — 納品書から一括登録 (PO21 の取込口)。
  *
  * 仕入先の納品書（PDF・画像）を po-extract の `/extract/material-delivery`
  * に読ませ、素材と仕入先を突合してから、選んだ行を 1 トランザクションで
  * `material_receipts` に登録する（在庫計上も同じ tx）。
  *
- * OCR は常にローカル、どのモデルで読むかは SY0E の設定で決まる。
+ * OCR は常にローカル、どのモデルで読むかは XI11 の設定で決まる。
  */
 export default async function PurchaseMaterialReceiptsIntakePage() {
   const denied = await requireAppRead("material-receipts");

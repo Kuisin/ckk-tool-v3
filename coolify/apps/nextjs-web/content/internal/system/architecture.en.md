@@ -64,7 +64,7 @@ system ckk "CKK business management system" "Sales, purchasing, production, inve
         component appr "Approval flows" "Steps, conditional flows, custom value approval" "lib"
         component audit "Audit" "audit_logs・login_attempts" "lib"
         component wf "Step and inventory rules" "workflow-core / inventory (same files as shared devices)" "twin"
-        component price "Pricing" "Price list resolution, price estimate engine, tax" "lib"
+        component price "Pricing" "Price list resolution, price estimate settings, tax" "lib"
         component notif "Notifications" "In-app, email digest, push" "lib"
         component rt "Realtime" "LISTEN/NOTIFY → SSE" "lib"
         component jobs "Background jobs" "Intake poller, notification email, closing autorun" "instrumentation.ts"
@@ -174,12 +174,12 @@ The whole system as a single box, with only its users and its connections to out
 | Samba AD / Authentik | Employee identity (AD → employee directory sync) and SSO | Over VPN from `vpn-ldap`. The IdP is on a **separate server** | SSO fails. SSO only completes from the office LAN / VPN — a property of the network, not a bug |
 | Cloudflare | Tunnel for the public hostnames (`app.ckk-tool.co.jp` etc.) and DNS (DNS-01 for certificates) | `cloudflared` opens an outbound tunnel; no inbound port is open | Not reachable from outside. On the LAN it still works through `nginx-proxy` |
 | Sakura mail server | Sending notification mail (`no-reply@`), receiving order mail (`order-intake@`), and creating mailboxes | Sending: `mailrelay` → Sakura (SMTP auth). Receiving: `intake-gateway` polls IMAP. Mailboxes: admintools drives the control panel | Sending is retried by the relay. Received mail piles up and is imported after recovery |
-| External AI provider | The **model** for reading orders / delivery notes and for AI assists (keyword suggestions) | HTTPS from `po-extract`, **only when configured in SY0E**. The default is the local ollama | Irrelevant unless configured. If configured, reading fails and a person enters the data |
+| External AI provider | The **model** for reading orders / delivery notes and for AI assists (keyword suggestions) | HTTPS from `po-extract`, **only when configured in XI11**. The default is the local ollama | Irrelevant unless configured. If configured, reading fails and a person enters the data |
 | Push services | Browser push notifications | nextjs-web sends Web Push (VAPID) | In-app and email notifications still arrive |
 | Exchange-rate API | Conversion rates for the currency master (per 100 JPY) | `fx-rates` fetches daily | The previous rates stay (analysis-only conversion; business does not stop) |
 | King of Time | Attendance data (the labour dashboards in Metabase) | Fetched by `kot-import` | Dashboards go stale |
-| TKC FX4 Cloud | Accounting | **Not connected directly.** A person imports the journal CSV from SY0J | — |
-| n8n and other integrations | External automation that uses business data | `/api/v1` (read API) and outbound webhooks (SY0I) | Only the external side is delayed. Webhooks are retried |
+| TKC FX4 Cloud | Accounting | **Not connected directly.** A person imports the journal CSV from XC11 | — |
+| n8n and other integrations | External automation that uses business data | `/api/v1` (read API) and outbound webhooks (XA11) | Only the external side is delayed. Webhooks are retried |
 | GitHub | Source code and the deploy trigger | Coolify builds automatically on push / merge (SSH deploy key) | No new versions ship; the running version stays |
 
 ## 2. Containers
@@ -191,7 +191,7 @@ What runs on the server (`192.168.50.15`). Level **2** of the overview shows the
 | Container | Role | Environment |
 |---|---|---|
 | `nextjs-web` | The main app. Every category's screens, Server Actions (writes), `/api/*` (PDF, SSE, intake, external API), notifications, background jobs (intake poller, notification email, closing autorun, webhook delivery), the manuals (`/manual`, `/admin-manual`) and the partner portal (`/portal`) | dev / main |
-| `nextjs-kiosk` | Shared devices. QR card + PIN login, step execution, work order scan and work order list. **Owns its own write path** (never calls the main app's internal API). Publishes device presence over WebSocket (watched by SY09 in the main app). Also serves the display boards (`/display`) | dev / main |
+| `nextjs-kiosk` | Shared devices. QR card + PIN login, step execution, work order scan and work order list. **Owns its own write path** (never calls the main app's internal API). Publishes device presence over WebSocket (watched by KD11 in the main app). Also serves the display boards (`/display`) | dev / main |
 | `po-extract` | Document reading (3 stages: OCR → vision → LLM) and the paper-free AI assists `/generate`. Internal only | dev / main |
 | `ckk-db` | PostgreSQL 17. Business data, permission views, audit log, document numbering (triggers), full-text search (PGroonga), database-side scheduled jobs (pg_cron) | dev / main |
 | `seaweedfs` / `gotenberg` | File storage (S3 API) / PDF rendering (HTML → PDF) | dev / main |
@@ -267,15 +267,15 @@ The apps per category and the containers behind them. The source of truth for ap
 
 | Category | Apps (operation code) | Main containers / external services |
 |---|---|---|
-| General | Pending list CM01, Forms CM02, Internal documents CM03 | nextjs-web, ckk-db |
-| Sales | Price estimate SA01, Price list SA02, Quote SA03, Order acceptance SA04, Order line SA05, Design request SA06 | + gotenberg (PDF), po-extract / intake-gateway (order intake) |
-| Purchasing | Purchase request PU01, Material purchase order PU02, Material receipt PU03, Outsource order PU04 | + po-extract (reading quotes and delivery notes) |
-| Production | Work order PD02, Pending work orders PD05, Drawing PD06, Work location board PD09 | + nextjs-kiosk (step execution), seaweedfs (drawings) |
-| Inventory | Inventory ST01, Stock movement ST04, Stocktaking ST05, Manual stock movement ST06 | nextjs-web, nextjs-kiosk |
-| Shipping | Delivery order SH01, Delivery note SH02, Pending shipments SH03 | + gotenberg |
-| Billing | Invoice BL01, Billing closing BL02 | + gotenberg, TKC FX4 Cloud (journal CSV) |
-| Master data | Partners, products, material types, materials, process steps, inspection templates, approval settings, sites, work locations, storage locations, tax categories, charge items, regrind items, own companies (MS01–MS0I) | + fx-rates (currencies) |
-| Documents | Manual DC01, Admin manual DC02 | + manual-videos (videos) |
-| System | Users, permissions, apps, files, activity log, QR cards, devices, order intake, login history, AI provider, notification email, privileged access, partner portal, external API, accounting export (SY01–SY0J) | + vpn-ldap (AD), mailrelay, external AI, push services |
+| General | Pending list GT11, Forms GF11, Internal documents GD11 | nextjs-web, ckk-db |
+| Sales | Price estimate SP11, Price list SP21, Quote SQ11, Order acceptance SO11, Order line SO21, Design request WD11 | + gotenberg (PDF), po-extract / intake-gateway (order intake) |
+| Purchasing | Purchase request PR11, Material purchase order PO11, Material receipt PO21, Outsource order PS11 | + po-extract (reading quotes and delivery notes) |
+| Production | Work order WO11, Pending work orders WO21, Drawing WD21, Step board WL11 | + nextjs-kiosk (step execution), seaweedfs (drawings) |
+| Inventory | Stock ledger IS11, Stock movement IM11, Stocktaking IC11, Manual stock movement IM12 | nextjs-web, nextjs-kiosk |
+| Shipping | Delivery order DO11, Delivery note DN11, Pending shipments DO21 | + gotenberg |
+| Billing | Invoice BI11, Billing closing BC11 | + gotenberg, TKC FX4 Cloud (journal CSV) |
+| Master data | Partners, products, material types, materials, process steps, inspection templates, approval settings, sites, work locations, storage locations, tax categories, charge items, regrind items, own companies (MB11–OC11) | + fx-rates (currencies) |
+| Documents | Manual HM11, Admin manual HM21 | + manual-videos (videos) |
+| System | Users, permissions, apps, files, activity log, QR cards, devices, order intake, login history, AI provider, notification email, privileged access, partner portal, external API, accounting export (ZU11–XC11) | + vpn-ldap (AD), mailrelay, external AI, push services |
 | Shared devices | Step execution, work order scan, work order list | nextjs-kiosk, ckk-db |
 | Analytics | Metabase dashboards, internal AI chat | Metabase, open-webui, kot-import |

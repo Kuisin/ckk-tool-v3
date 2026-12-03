@@ -63,7 +63,7 @@ export async function POST(
   }
 
   // 図面は端末管理・拠点マスタの両方に出る。
-  revalidatePath("/settings/kiosk-devices");
-  revalidatePath("/master/plants");
+  revalidatePath("/kiosk/devices");
+  revalidatePath("/org/plants");
   return NextResponse.json(result);
 }

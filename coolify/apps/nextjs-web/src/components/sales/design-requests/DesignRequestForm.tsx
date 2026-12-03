@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DesignRequestForm — 設計依頼書 新規作成 / 編集 (SA06, design.md §8.3).
+ * DesignRequestForm — 設計依頼書 新規作成 / 編集 (WD11, design.md §8.3).
  *
  * 新規: トリガー SegmentedControl（見積時 / 受注時）→ トリガーに応じて
  * 見積書 Select（サーバー読込の直近見積）/ 注文明細 SearchSelect を切替、
@@ -46,8 +46,8 @@ import {
   createDesignRequest,
   fetchKindContextAction,
   updateDesignRequest,
-} from "@/app/(dashboard)/sales/design-requests/actions";
-import type { QuoteOption } from "@/app/(dashboard)/sales/design-requests/data";
+} from "@/app/(dashboard)/production/design-requests/actions";
+import type { QuoteOption } from "@/app/(dashboard)/production/design-requests/data";
 import { GhostButton } from "@/components/ui/buttons";
 import { FieldValue } from "@/components/ui/FieldValue";
 import { productItemF4 } from "@/components/ui/f4-presets";
@@ -73,7 +73,7 @@ import {
   hasSourceDocument,
 } from "./model";
 
-const BASE_PATH = "/sales/design-requests";
+const BASE_PATH = "/production/design-requests";
 
 const TRIGGERS = ["QUOTE", "SALES_ORDER", "STANDALONE"] as const;
 type Trigger = (typeof TRIGGERS)[number];

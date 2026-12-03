@@ -6,23 +6,23 @@
 
 設計図がない場合に §1 または §3 と並行して起票。
 
-**設計依頼（SA06）と設計図（PD06）は別のアプリ。** 依頼は「図面を作ってほしい」
+**設計依頼（WD11）と設計図（WD21）は別のアプリ。** 依頼は「図面を作ってほしい」
 という起票と、その承認・進捗を持つ。図面そのもの（`design_files` の版）は
-設計図が持ち、**版を登録・編集・削除できるのは設計図だけ**（製品マスタ MS24 と
-設計依頼 SA26 は表示のみ）。依頼を経ない版もあるため、図面の管理を依頼の完了
+設計図が持ち、**版を登録・編集・削除できるのは設計図だけ**（製品マスタ MP13 と
+設計依頼 WD13 は表示のみ）。依頼を経ない版もあるため、図面の管理を依頼の完了
 処理にぶら下げると入口が 2 つある処理の片方だけが正になる。
 
 ### 画面
 
 | パス | 内容 |
 |------|------|
-| `/sales/design-requests` | 設計依頼書一覧 |
-| `/sales/design-requests/new` | 設計依頼書新規作成 |
-| `/sales/design-requests/[id]` | 設計依頼書詳細 |
-| `/sales/design-requests/[id]/edit` | 設計依頼書編集 |
-| `/production/design-files` | 設計図一覧（PD06 — **1 行 = 1 系列**） |
-| `/production/design-files/new` | 版の登録（PD16。`?request=` / `?product=` でプリフィル） |
-| `/production/design-files/[productId]` | 1 製品の全系列（PD26。受注元ごとに節） |
+| `/production/design-requests` | 設計依頼書一覧 |
+| `/production/design-requests/new` | 設計依頼書新規作成 |
+| `/production/design-requests/[id]` | 設計依頼書詳細 |
+| `/production/design-requests/[id]/edit` | 設計依頼書編集 |
+| `/production/design-files` | 設計図一覧（WD21 — **1 行 = 1 系列**） |
+| `/production/design-files/new` | 版の登録（WD22。`?request=` / `?product=` でプリフィル） |
+| `/production/design-files/[productId]` | 1 製品の全系列（WD23。受注元ごとに節） |
 
 ### 主要機能
 
@@ -42,7 +42,7 @@
   残す** — 依頼中に別の改訂が先に完了した、を黙って上書きさせない
 - `desired_at`（希望納期）/ `priority`（NORMAL / HIGH）
 - 承認フロー: `approval_flows.target_type = 'design_requests'`（段構成は承認設定
-  MS0B。条件は **トリガー / 依頼区分 / 優先度** — 「新規は部長承認・改訂は係長」
+  CA11。条件は **トリガー / 依頼区分 / 優先度** — 「新規は部長承認・改訂は係長」
   「急ぎは 1 段」といった分岐が組める）。承認が通ってはじめて着手できる
 - 依頼側の添付（`document_attachments`）は**作業ファイル**（メモ・下書き）で、
   入れられるのは **承認済〜完了前**（`PENDING` / `IN_PROGRESS`）だけ。成果物の
@@ -110,10 +110,10 @@
 
 | パス | 内容 |
 |------|------|
-| `/master/plants` | 拠点一覧 |
-| `/master/plants/new` | 拠点新規作成 |
-| `/master/plants/[id]` | 拠点詳細 |
-| `/master/plants/[id]/edit` | 拠点編集 |
+| `/org/plants` | 拠点一覧 |
+| `/org/plants/new` | 拠点新規作成 |
+| `/org/plants/[id]` | 拠点詳細 |
+| `/org/plants/[id]/edit` | 拠点編集 |
 
 - 拠点（`plants`）は製造・在庫・出荷の拠点。`SCOPE.PLANT` の実体
 - `name` は `{ ja: '', en: '' }` JSON、`code` で一意
@@ -144,8 +144,8 @@
   `roleAssignments: { some: { role, isActive: true } }` で絞る
 - 企業・支店の 2 階層（支店は `parent_id` 子行。BPコードは `親コード-NN`）
 - `name` / `short_name` は `{ ja: '', en: '' }` JSON
-- 旧 `/master/customers` `/master/end-users` `/master/suppliers`（MS01/MS02/MS03）は
-  廃止し、この 1 アプリ（`MS01`）へ 308 リダイレクト。`MS02` / `MS03` は欠番
+- 旧 `/master/customers` `/master/end-users` `/master/suppliers`（MB11/MS02/MS03）は
+  廃止し、この 1 アプリ（`MB11`）へ 308 リダイレクト。`MS02` / `MS03` は欠番
 
 ### 製品マスタ
 

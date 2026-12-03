@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ApprovalFlowRulesSection — 条件付き承認フロー（MS0B）の管理。
+ * ApprovalFlowRulesSection — 条件付き承認フロー（CA11）の管理。
  *
  * 書類種別 1 つの承認フロー編集ページ（ApprovalFlowEditor）の下に置く。
  * ルール = 条件（AND）+ 専用の段構成。上から順（priority 昇順）に評価し、
@@ -44,7 +44,7 @@ import {
   moveApprovalFlowRule,
   saveApprovalFlowRule,
   toggleApprovalFlowRule,
-} from "@/app/(dashboard)/master/approval-settings/actions";
+} from "@/app/(dashboard)/config/approval-settings/actions";
 import { GhostButton } from "@/components/ui/buttons";
 import { ModalShell, openConfirm } from "@/components/ui/modals";
 import { FormSection, LocalizedTextInput } from "@/components/ui/shells";

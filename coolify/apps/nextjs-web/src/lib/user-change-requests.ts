@@ -63,7 +63,7 @@ async function targetName(userId: string): Promise<string | null> {
 
 /**
  * 通知の件名にする「何の依頼か」。方式 B は 1 つの具体的な変更なので、
- * 種類と対象者が分かれば通知としては足りる（中身は SY0G で読む）。
+ * 種類と対象者が分かれば通知としては足りる（中身は ZU21 で読む）。
  */
 async function changeSubject(
   kind: UserChangeKind,
@@ -270,7 +270,7 @@ async function applyUpdatePlants(
  * ロール割当を変更する（= 権限そのものを変える）。
  *
  * ■ 外す側は物理削除ではなく無効化
- * `user_role_relation` は is_active / deactivate_at を持ち、SY01 は「ロール割当
+ * `user_role_relation` は is_active / deactivate_at を持ち、ZU11 は「ロール割当
  * 履歴」として過去の割当も出す。行ごと消すと「いつ誰が外したのか」が消えるので、
  * 外す側は is_active=false + deactivate_at=now に倒す。user_permissions ビューは
  * その 2 列をそのまま見ているので、権限は同じ瞬間に消える。

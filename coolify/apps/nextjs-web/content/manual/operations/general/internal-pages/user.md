@@ -3,7 +3,7 @@ title: "社内文書 — 操作マニュアル"
 description: "手順書や連絡事項を社内で書いて共有するアプリです。版が残り、公開の前にレビューと承認を通せます。"
 screenshots: [internal-pages-list-01, internal-page-detail-01, internal-page-archived-01, internal-page-archive-01]
 ---
-手順書・注意事項・引き継ぎメモなどを **社内向けに書いて共有する** アプリです。操作コードは `CM03` です。
+手順書・注意事項・引き継ぎメモなどを **社内向けに書いて共有する** アプリです。操作コードは `GD11` です。
 
 > ⚠️ このアプリは今のところ **テスト用の環境だけ** で使えます。本番で使えるようになるまでに、画面や手順が変わることがあります。
 
@@ -27,7 +27,7 @@ screenshots: [internal-pages-list-01, internal-page-detail-01, internal-page-arc
 
 - 文書を作るには作成の権限が要ります（持っていないときは「文書を作る」ボタンが出ません）。
 - 一覧には、自分が読める文書だけが出ます。一覧には「タイトル」「状態」（下書き / 公開承認依頼中 / 公開中 / アーカイブ）「公開版」「未解決」（まだ解決していないコメントの数）「更新日」が並びます。
-- 公開に承認を使う場合は、[承認設定](/manual/ja/operations/masters/approval-setting/user)で段を決めておきます。
+- 公開に承認を使う場合は、[承認設定](/manual/ja/operations/configuration/approval-setting/user)で段を決めておきます。
 
 ![社内文書の一覧](../../../assets/screenshots/internal-pages-list-01.png)
 
@@ -77,7 +77,7 @@ screenshots: [internal-pages-list-01, internal-page-detail-01, internal-page-arc
 
 コメントには「**返信**」もできます。コメントは **レビューの画面にだけ** 出ます。公開された文書を読む人には見えません。
 
-自分が作った・直した文書に付いた未解決のコメントは、[未処理一覧](/manual/ja/operations/general/my-tasks/user)（CM01）の「文書のコメント」にも並びます。
+自分が作った・直した文書に付いた未解決のコメントは、[未処理一覧](/manual/ja/operations/general/my-tasks/user)（GT11）の「文書のコメント」にも並びます。
 
 ## 公開する
 
@@ -87,7 +87,7 @@ screenshots: [internal-pages-list-01, internal-page-detail-01, internal-page-arc
 2. 確認の画面が出ます。未解決のコメントがあるときは件数が出ます。そのまま進めることもできます。
 3. 「**申請する**」または「**公開する**」を押します。
 
-承認が要る文書は、状態が「**公開承認依頼中**」になり、承認されると公開版が入れ替わります。承認する人の画面には同じ場所に「承認」「差し戻し」のボタンが出ます。承認を待っている文書は、[未処理一覧](/manual/ja/operations/general/my-tasks/user)（CM01）の「承認依頼中」にも並びます。承認依頼中は本文を直せません。
+承認が要る文書は、状態が「**公開承認依頼中**」になり、承認されると公開版が入れ替わります。承認する人の画面には同じ場所に「承認」「差し戻し」のボタンが出ます。承認を待っている文書は、[未処理一覧](/manual/ja/operations/general/my-tasks/user)（GT11）の「承認依頼中」にも並びます。承認依頼中は本文を直せません。
 
 公開したあとに本文を直すと、「公開版」の横に「**未公開の変更あり**」と出ます。もう一度公開すると、その版に入れ替わります。
 

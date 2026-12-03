@@ -56,7 +56,7 @@ export function TrialEstimateTable({
   canOpenSettings = false,
 }: {
   rows: TrialEstimateRecord[];
-  /** 価格試算計算 (SY02, system 権限) を開けるか — 「設定」ボタンの表示。 */
+  /** 価格試算設定 (CP11, system 権限) を開けるか — 「設定」ボタンの表示。 */
   canOpenSettings?: boolean;
   /** 価格試算エンジンのオプション（係数・カスタム計算）— 画面間で単価を一致させる。 */
   pricingOptions?: TrialPricingOptions;
@@ -190,7 +190,7 @@ export function TrialEstimateTable({
         <Group gap="xs">
           {canOpenSettings && (
             <SecondaryButton
-              href="/settings/trial-pricing-engine"
+              href="/config/trial-pricing-engine"
               leftSection={<IconSettings size={16} />}
             >
               {tr("common.settings")}

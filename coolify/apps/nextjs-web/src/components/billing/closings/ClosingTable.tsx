@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ClosingTable — 締日処理 一覧 (BL02, design.md §8.1 / §14).
+ * ClosingTable — 締日処理 一覧 (BC11, design.md §8.1 / §14).
  *
  * Columns: 顧客 / 締日 / 実行区分 / 合計金額 / 状態 / 処理日。行クリック → 詳細。
  * ヘッダアクション「締日処理を実行」— **指定日**（既定 = 今日）を選んで

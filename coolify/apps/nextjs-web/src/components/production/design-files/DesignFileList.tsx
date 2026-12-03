@@ -3,7 +3,7 @@
 /**
  * DesignFileList — 登録済みの版（design_files）の一覧。
  *
- * 設計依頼 (SA26) の「ファイル」タブと製品マスタ (MS24) の「関連」タブが
+ * 設計依頼 (WD13) の「ファイル」タブと製品マスタ (MP13) の「関連」タブが
  * **同じ表**を出す。片方だけ直して見え方がずれるのを防ぐため 1 つにまとめた。
  * 出す列は渡ってきたデータで決まる — 備考のある行が 1 つでもあれば備考列、
  * `onOpenRequest` が渡っていれば元依頼列。
@@ -42,7 +42,7 @@ import { docNo } from "@/lib/doc-number";
 import type { DesignFileRole } from "./model";
 import { RoleBadge } from "./RoleBadge";
 
-/** 版 1 行。SA26 の DesignRequestFile と MS24 の ProductDesignFile の共通部分。 */
+/** 版 1 行。WD13 の DesignRequestFile と MP13 の ProductDesignFile の共通部分。 */
 export interface DesignFileListRow {
   id: string;
   version: number;
@@ -51,13 +51,13 @@ export interface DesignFileListRow {
   filename: string;
   mimeType: string;
   notes?: string | null;
-  /** 生成元の設計依頼（DSG-…）。手動登録の版や SA26 自身では渡さない。 */
+  /** 生成元の設計依頼（DSG-…）。手動登録の版や WD13 自身では渡さない。 */
   requestNumber?: string | null;
   /** 依頼 id。渡すと「依頼 / 手動」のタグを出す。 */
   designRequestId?: string | null;
   /**
    * 属する版の状態。確定前（下書き・差し戻し）だけ説明の編集・取り外しができる。
-   * 渡さない行（設計依頼 SA26 など読むだけの画面）は操作を出さない。
+   * 渡さない行（設計依頼 WD13 など読むだけの画面）は操作を出さない。
    */
   versionStatus?: DesignVersionStatus;
   createdAt: string;

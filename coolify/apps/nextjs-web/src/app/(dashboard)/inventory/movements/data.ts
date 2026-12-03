@@ -1,5 +1,5 @@
 /**
- * data.ts — 入出庫伝票 (PD07) のサーバーサイド取得・マッピング。
+ * data.ts — 入出庫伝票 (IM11) のサーバーサイド取得・マッピング。
  *
  * inventory_movements は uuid を主キーに、伝票番号 MOV-FFFF-NNNNN を DB が
  * INSERT 時に払い出す（自社法人 × 会計年度）。行は doc_ref で引き、画面の id は
@@ -105,7 +105,7 @@ export interface MovementListResult {
   truncated: boolean;
 }
 
-/** 一覧 (PD07) — 新しい順。スコープ（RBAC）: 拠点 OR 自分の作成分。 */
+/** 一覧 (IM11) — 新しい順。スコープ（RBAC）: 拠点 OR 自分の作成分。 */
 export async function fetchInventoryMovements(): Promise<MovementListResult> {
   const authz = await checkPermission("inventory", "READ");
   if (!authz.ok) return { rows: [], truncated: false };
@@ -125,7 +125,7 @@ export async function fetchInventoryMovements(): Promise<MovementListResult> {
   };
 }
 
-/** 詳細 (PD27) — id = `CKK~MOV-2026-00001`（法人コード付き）。未存在・不正形式は null。 */
+/** 詳細 (IM13) — id = `CKK~MOV-2026-00001`（法人コード付き）。未存在・不正形式は null。 */
 export async function fetchInventoryMovement(
   id: string,
 ): Promise<MovementDetail | null> {

@@ -8,7 +8,7 @@ import { fetchBillingOptions } from "../../_shared/bp-data";
 
 export const dynamic = "force-dynamic";
 
-/** 取引先 新規作成 (MS11). */
+/** 取引先 新規作成 (MB12). */
 export default async function MasterBusinessPartnersNewPage() {
   const denied = await requireAppRead("master-business-partners");
   if (denied) return denied;

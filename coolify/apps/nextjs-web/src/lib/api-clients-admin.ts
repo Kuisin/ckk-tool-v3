@@ -1,5 +1,5 @@
 /**
- * api-clients-admin.ts — SY0I（API クライアント）の読み書き。server-only.
+ * api-clients-admin.ts — XA11（API クライアント）の読み書き。server-only.
  *
  * ここが**唯一の発行口**。だから「有効なトークンは 2 本まで」を DB の制約では
  * なくこの層で守る（部分 unique では N 本を表現できないし、portal-auth.ts が
@@ -148,7 +148,7 @@ export interface CreateApiClientInput {
  *
  * **`isActive` は既定の false のまま**。作っただけでは何も通らない
  * （有効化は特権操作 `api_client.activate`）。ロールもここでは付けない —
- * それは SY01 の変更依頼（`user_admin`）の仕事で、身元を作る人と権限を
+ * それは ZU11 の変更依頼（`user_admin`）の仕事で、身元を作る人と権限を
  * 与える人を分けるための線引き。
  */
 export async function createApiClient(

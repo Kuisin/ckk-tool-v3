@@ -169,20 +169,20 @@ describe("参照ページ「権限とロール」", () => {
   });
 
   /**
-   * 承認の仕組みは MS0B のマニュアルが持つ。ここで二重に説明すると、
+   * 承認の仕組みは CA11 のマニュアルが持つ。ここで二重に説明すると、
    * 直すときに片方だけ古くなる（利用者からの指示）。
    */
-  it("承認は MS0B のマニュアルへ案内するだけで、ここでは説明しない", () => {
+  it("承認は CA11 のマニュアルへ案内するだけで、ここでは説明しない", () => {
     const md = buildPermissionsReferencePage("ja");
-    expect(md).toContain("(operations/masters/approval-setting/user)");
-    // 段・グループ・代理といった MS0B 側の説明を持ち込まない
+    expect(md).toContain("(operations/configuration/approval-setting/user)");
+    // 段・グループ・代理といった CA11 側の説明を持ち込まない
     for (const word of [
       "承認グループに入っている",
       "代理",
       "第一承認",
       "段を",
     ]) {
-      expect(md, `MS0B の説明が混ざっている: ${word}`).not.toContain(word);
+      expect(md, `CA11 の説明が混ざっている: ${word}`).not.toContain(word);
     }
   });
 });
@@ -233,7 +233,7 @@ describe("buildPermissionBlock", () => {
     const cards = page((p) => p.app === "kiosk-cards");
     const md = buildPermissionBlock(cards, "ja");
     expect(md).toContain("### 承認が要る操作");
-    expect(md).toContain("特権アクセス（SY0G）");
+    expect(md).toContain("特権アクセス（ZU21）");
     // 操作 → 必要な権限 → 何ができるか の 3 列
     expect(md).toContain(
       "| カードの発行 | QRカードの発行・PIN（`kiosk_card`）— 作成 |",

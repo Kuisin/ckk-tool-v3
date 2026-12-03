@@ -81,7 +81,7 @@ const RETRY = "自動再試行: "; // i18n-ignore
 
 const MANUAL_HINT_JA =
   "何度も失敗する場合は「手入力に切り替え」で内容を直接入力してください"; // i18n-ignore
-const SY0E_JA = "システム設定 → AI プロバイダ（SY0E）"; // i18n-ignore
+const SY0E_JA = "システム設定 → AI プロバイダ（XI11）"; // i18n-ignore
 
 function manualHint(locale?: Locale): string {
   return t("manualHint", locale, MANUAL_HINT_JA);

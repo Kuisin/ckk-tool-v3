@@ -1,5 +1,5 @@
 /**
- * model.ts — 出荷書 (SH01) view-model types + pure helpers.
+ * model.ts — 出荷書 (DO11) view-model types + pure helpers.
  *
  * Model (app.delivery_orders):
  *   出荷書番号 DOR-FFFF-NNNNN は DB が払い出す（法人 × 会計年度の連番）。

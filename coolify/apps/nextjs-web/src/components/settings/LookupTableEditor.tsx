@@ -57,7 +57,7 @@ import type {
   LookupValueType,
 } from "@/lib/trial-pricing-criteria";
 
-const BASE = "/settings/trial-pricing-engine";
+const BASE = "/config/trial-pricing-engine";
 const LIST = `${BASE}/lookups`;
 
 const safeName = (n: string) =>

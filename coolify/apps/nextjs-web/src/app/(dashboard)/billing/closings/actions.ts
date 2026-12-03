@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Server Actions — 締日処理 (app.billing_closings, BL02).
+ * Server Actions — 締日処理 (app.billing_closings, BC11).
  *
  * runClosing(dateIso): **指定日までに締日が到来し、まだ締めていない顧客
  * すべて**の未請求出荷（SHIPPED × DISPATCH）を集計し、PENDING の

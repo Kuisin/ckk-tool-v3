@@ -9,7 +9,7 @@ hold several roles, in which case their access is the **union** of all of them.
 > This page is written by hand (not generated) from the **live data in the dev
 > database** as of 2026-11-27. For the latest full
 > listing see `_docs/rbac-role-matrix.xlsx`. To check one person's effective
-> permissions, open their detail page in **SY01 User management**.
+> permissions, open their detail page in **ZU11 User management**.
 
 ## Three terms
 
@@ -17,16 +17,16 @@ A permission answers "**who** (role) may do **what** (action) to **which area**
 (permission code)", optionally limited by "**how far**" (scope).
 
 - **Permission code** — one business area. Not necessarily one app (`master`
-  covers all 16 master-data apps; `order_acceptance` covers both SA04 and SA05).
+  covers all 16 master-data apps; `order_acceptance` covers both SO11 and SO21).
 - **Action** — R=read / C=create / U=update / D=delete / E=export / A=approve /
   ◎=ADMIN (every action on that code). **Approving a document is not an action** —
-  who can approve is decided solely by approval-group membership in **MS0B
+  who can approve is decided solely by approval-group membership in **CA11
   approval settings**. A appears only for **privileged-access decisions**
-  (SY0G), on the five privileged codes (`kiosk_secret`, `kiosk_device`,
+  (ZU21), on the five privileged codes (`kiosk_secret`, `kiosk_device`,
   `kiosk_card`, `personal_data`, `user_admin`), `portal_admin` and `api_client`.
 - **Scope** — how far the action reaches. Blank means **ALL** (every row).
   - **OWN** — only rows the user created
-  - **PLANT** — only rows of the user's assigned plants (set in SY01)
+  - **PLANT** — only rows of the user's assigned plants (set in ZU11)
   - **REGION** — only rows in the region of the user's plants
 
 When several roles grant the same code, the **widest scope wins** (PLANT + ALL
@@ -50,7 +50,7 @@ flowchart TD
 | Role | rolename | Purpose |
 |---|---|---|
 | Administrator | `admin` | Everything (it holds `system` ◎, so even codes it has no row for are allowed). The only role that runs privileged operations without an approval |
-| Manager (approver) | `manager` | Read and export across every area + read price-estimate cost (`estimate_cost`) — for cross-department approvers (whether they can approve is decided by MS0B group membership) |
+| Manager (approver) | `manager` | Read and export across every area + read price-estimate cost (`estimate_cost`) — for cross-department approvers (whether they can approve is decided by CA11 group membership) |
 | Sales manager | `sales_manager` | Full control of sales data + read everywhere |
 | Sales | `sales` | Create and edit sales data, **own records only** (OWN) |
 | Sales assistant | `sales_assistant` | Read-only across sales data. No create, edit or approve |
@@ -72,7 +72,7 @@ flowchart TD
 
 System-critical operations are not "you hold the grant, so you may". They are
 **requested, approved by someone else, and usable only for a bounded time**
-(privileged access, SY0G). **Requesting and approving are always separate
+(privileged access, ZU21). **Requesting and approving are always separate
 roles** — so that even when one person holds both, it is visible in the role
 list that they cannot approve their own request.
 
@@ -95,38 +95,38 @@ list that they cannot approve their own request.
 
 | Code | Name | Apps |
 |---|---|---|
-| `price_list` | Price list | SA01 Price estimate / SA02 Price lists |
-| `quote` | Quote | SA03 Quotes |
-| `order_acceptance` | Order acceptance / order lines | SA04 Order acceptances / SA05 Order lines |
-| `design_request` | Design request | SA06 Design requests |
-| `design_file` | Drawing | PD06 Drawings |
-| `purchase_order` | Material purchase / purchase request | PU01 Purchase requests / PU02 Material purchase orders |
-| `material_receipt` | Material receipt | PU03 Material receipts |
-| `outsource_order` | Outsource order | PU04 Outsource orders |
-| `work_order` | Work order | PD02 Work orders / PD05 Pending work orders / PD09 Work location board (also the shared device's step execution and WO scan) |
-| `approve` | Approval | **No app** (formerly PD03). Only decides whether CM01 Pending list shows the approval-request section (CM01 itself needs no permission) |
-| `inventory` | Inventory | The 7 apps of the inventory category — ST01 Inventory / ST02 Stock overview / ST03 Stock / requirements / ST04 Stock movement / ST05 Stocktaking / ST06 Goods movement / ST09 Movement types |
-| `delivery_order` | Delivery order | SH01 Delivery orders / SH03 Pending shipments |
-| `delivery_note` | Delivery note | SH02 Delivery notes |
-| `invoice` | Invoice | BL01 Invoices |
-| `billing_closing` | Billing closing | BL02 Billing closing (the accounting CSV export is E) |
-| `master` | Master data | All 16 master apps, MS01 and MS04–MS0I |
-| `form` | Forms | **The app itself needs no permission** (CM02 opens for anyone). C / U are needed to create or edit a form |
-| `internal_page` | Internal documents | CM03 Internal documents |
-| `admin_manual` | Admin manual | DC02 Admin manual (this page) |
-| `system` | System admin | SY02 Price estimate engine / SY03 Product items / SY04 Product types / SY05 Apps / SY0B Links / SY0C Order intake / SY0E AI provider / SY0F Notification email / SY0J Accounting export |
-| `kiosk` | Shared device admin | SY09 Devices / SY0A Shared device settings |
+| `price_list` | Price list | SP11 Price estimate / SP21 Price lists |
+| `quote` | Quote | SQ11 Quotes |
+| `order_acceptance` | Order acceptance / order lines | SO11 Order acceptances / SO21 Order lines |
+| `design_request` | Design request | WD11 Design requests |
+| `design_file` | Drawing | WD21 Drawings |
+| `purchase_order` | Material purchase / purchase request | PR11 Purchase requests / PO11 Material purchase orders |
+| `material_receipt` | Material receipt | PO21 Material receipts |
+| `outsource_order` | Outsource order | PS11 Outsource orders |
+| `work_order` | Work order | WO11 Work orders / WO21 Pending work orders / WL11 Step board (also the shared device's step execution and WO scan) |
+| `approve` | Approval | **No app** (formerly PD03). Only decides whether GT11 Pending list shows the approval-request section (GT11 itself needs no permission) |
+| `inventory` | Inventory | The 7 apps of the inventory category — IS11 Stock / IS14 Stock by location / IS21 Stock / requirements / IM11 Stock movement / IC11 Stocktaking / IM12 Goods movement / IM21 Movement types |
+| `delivery_order` | Delivery order | DO11 Delivery orders / DO21 Pending shipments |
+| `delivery_note` | Delivery note | DN11 Delivery notes |
+| `invoice` | Invoice | BI11 Invoices |
+| `billing_closing` | Billing closing | BC11 Billing closing (the accounting CSV export is E) |
+| `master` | Master data | All 16 master apps, MB11 and MP11–OC11 |
+| `form` | Forms | **The app itself needs no permission** (GF11 opens for anyone). C / U are needed to create or edit a form |
+| `internal_page` | Internal documents | GD11 Internal documents |
+| `admin_manual` | Admin manual | HM21 Admin manual (this page) |
+| `system` | System admin | CP11 Price estimate settings / MP31 Product fields / MP34 Product types / ZA11 Apps / ZK11 Links / XO11 Order intake / XI11 AI provider / CN11 Notification email / XC11 Accounting export |
+| `kiosk` | Shared device admin | KD11 Devices / KD14 Shared device settings |
 | `kiosk_secret` | Shared device secrets | Revealing the exit PIN, PIN history, device setup code (**privileged**) |
 | `kiosk_device` | Granting device access | Enrolling and revoking devices (**privileged**) |
-| `kiosk_card` | QR card issue / PIN | SY08 QR cards (**privileged**) |
-| `personal_data` | Personal data access | SY07 Activity log / SY0D Login history (**privileged**) |
-| `user_admin` | User and permission changes | SY01 Users (**privileged**) |
-| `portal_admin` | Partner portal admin | SY0H Partner portal |
-| `api_client` | External API client admin | SY0I API clients |
-| `estimate_cost` | Price estimate cost | Not an app but part of SA01 Price estimate — creating and viewing cost estimates, and showing total cost and gross profit. Without it, cost estimates do not exist for you |
+| `kiosk_card` | QR card issue / PIN | KC11 QR cards (**privileged**) |
+| `personal_data` | Personal data access | ZL11 Activity log / ZL14 Login history (**privileged**) |
+| `user_admin` | User and permission changes | ZU11 Users (**privileged**) |
+| `portal_admin` | Partner portal admin | XP11 Partner portal |
+| `api_client` | External API client admin | XA11 API clients |
+| `estimate_cost` | Price estimate cost | Not an app but part of SP11 Price estimate — creating and viewing cost estimates, and showing total cost and gross profit. Without it, cost estimates do not exist for you |
 
-**Some apps need no permission at all**: CM01 Pending list, CM02 Forms
-(the app itself), DC01 Manual, SY06 Files, SY0G Privileged access. They are built
+**Some apps need no permission at all**: GT11 Pending list, GF11 Forms
+(the app itself), HM11 Manual, ZF11 Files, ZU21 Privileged access. They are built
 to show only what concerns you, so the door is left open.
 
 ## Permission matrix
@@ -201,7 +201,7 @@ receives it.
 
 ### Approval is managed by approval groups, not a permission action
 
-Who can approve is managed **only in approval settings (MS0B)**. The RBAC
+Who can approve is managed **only in approval settings (CA11)**. The RBAC
 requirement for pressing approve / reject is simply being able to **read (R) or
 update (U)** the document — there is no approve-action grant for documents (A survives only for
 privileged-access decisions). A user who can open the document and
@@ -211,7 +211,7 @@ This is why assigning a manager role alone does not let someone approve.
 ### "Allowed to" is not "sees it"
 
 This page describes **what a role may do**, not what appears on the home screen.
-Launcher visibility in production is decided separately (SY05 App management /
+Launcher visibility in production is decided separately (ZA11 App management /
 feature flags), so an app can be hidden in production even for someone with the
 permission. In dev everything is shown by default.
 
@@ -219,7 +219,7 @@ permission. In dev everything is shown by default.
 
 The coarse `system` / `kiosk` codes were split into **five privileged codes**
 (`kiosk_secret`, `kiosk_device`, `kiosk_card`, `personal_data`, `user_admin`).
-Holding one is **not enough to act** — the operation has to be requested in SY0G
+Holding one is **not enough to act** — the operation has to be requested in ZU21
 Privileged access and approved by someone else, and it only works for a bounded
 time (the clock starts on **first use**, not on approval).
 
@@ -238,7 +238,7 @@ How a privileged operation becomes runnable, as a diagram:
 flowchart TD
   op["Want to run an operation<br/>on a privileged code"] --> q{"Administrator<br/>(system ◎)?"}
   q -->|"Yes"| by["Runs straight through<br/>audit row has bypass: admin"]
-  q -->|"No"| rq["Request in SY0G<br/>Privileged access"]
+  q -->|"No"| rq["Request in ZU21<br/>Privileged access"]
   rq --> ap["Someone else approves"]
   ap --> use["Works only for the approved period<br/>clock starts on first use"]
 ```
@@ -247,7 +247,7 @@ None of this is granted to business roles: `system`, `kiosk`, the five
 privileged codes, `portal_admin`, `api_client` and `estimate_cost` are all
 excluded from the bulk grants in both seeds.
 
-File management (SY06) **opens for anyone, no permission required**: what is
+File management (ZF11) **opens for anyone, no permission required**: what is
 visible is decided by folder grants (individual) and by the business apps the
 user can read (the PDFs those apps generated), so without either it simply shows
 up empty.
@@ -255,9 +255,9 @@ up empty.
 ## Assigning roles
 
 1. Have the person sign in once via SSO (the first login creates their `app.users` row).
-2. Assign roles in **SY01 User management**. Assign their plants there too — that
+2. Assign roles in **ZU11 User management**. Assign their plants there too — that
    is what PLANT / REGION scopes resolve against.
-3. Approvers must also be added to the relevant **approval group** (MS0B).
+3. Approvers must also be added to the relevant **approval group** (CA11).
 
 ## Changing the permissions themselves
 

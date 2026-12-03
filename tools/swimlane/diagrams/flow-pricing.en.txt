@@ -86,42 +86,42 @@ icon: #circle-x;
 /prop/
 
 <APP_SA01>
-label: SA01;
+label: SP11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA02>
-label: SA02;
+label: SP21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA03>
-label: SA03;
+label: SQ11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA04>
-label: SA04;
+label: SO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA06>
-label: SA06;
+label: WD11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_MS0H>
-label: MS0H;
+label: MP21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;

@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * KioskCardsTable — QRカード管理（SY08, /settings/kiosk-cards）の一覧。
+ * KioskCardsTable — QRカード（KC11, /kiosk/cards）の一覧。
  *
  * キオスクログイン用 QR カードの発行・割当・停止・取り消し・PIN 管理。
  * カード ID は前半をマスクし末尾 8 文字のみ表示（フル ID は印刷シートでのみ
- * QR 化される）。選択 → 印刷で印刷ページ（/settings/kiosk-cards/print —
+ * QR 化される）。選択 → 印刷で印刷ページ（/kiosk/cards/print —
  * A4 名刺用紙 10 面・原寸 91×55mm・十字トンボ）を新規タブに開く。
  */
 
@@ -31,7 +31,7 @@ import {
   revokeCard,
   suspendCard,
   unlockPin,
-} from "@/app/(dashboard)/settings/kiosk-cards/actions";
+} from "@/app/(dashboard)/kiosk/cards/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { CreateButton } from "@/components/ui/buttons";
 import {
@@ -53,7 +53,7 @@ import { openInNewContext } from "@/lib/pwa-display";
 import type { ActionResult } from "@/lib/server-action";
 import { statusOptions } from "@/lib/status-map";
 
-const PRINT_PATH = "/settings/kiosk-cards/print";
+const PRINT_PATH = "/kiosk/cards/print";
 
 /** カード ID の表示: 前半 8 文字をマスクし末尾 8 文字のみ見せる。 */
 export function maskCardId(id: string): string {
@@ -479,7 +479,7 @@ export function KioskCardsTable({
         emptyIcon={<IconQrcode size={28} />}
         emptyMessage={tr("settings.kiosk.thereAreNoQrCards")}
         getRowId={(r) => r.id}
-        onRowClick={(r) => router.push(`/settings/kiosk-cards/${r.id}`)}
+        onRowClick={(r) => router.push(`/kiosk/cards/${r.id}`)}
         renderCard={(r) => (
           <Stack gap={3} style={{ minWidth: 0 }}>
             <Text c="dimmed" ff="mono" size="xs">

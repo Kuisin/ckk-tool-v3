@@ -72,33 +72,35 @@ description: "業務アプリ・共有端末・管理ツール・DB ブラウザ
 | `https://app.ckk-tool.co.jp/admin-manual` | 管理マニュアル（このページ・要ログイン） |
 | `https://app.ckk-tool.co.jp/portal` | 取引先ポータル（**社外の取引先向け**。社員のログインではなく、ポータルアカウントで入る） |
 
-## システム設定の画面（`/settings`）
+## 設定・管理の画面
 
-システムカテゴリのアプリは、どれも業務アプリの `/settings` の下にあります。
-本番なら `https://app.ckk-tool.co.jp`、検証なら `https://app-dev.ckk-tool.co.jp` の
-後ろに付けて開きます。`/settings` だけを開くと、ホームのシステムの欄へ移ります。
+設定と管理のアプリは、カテゴリごとに置き場所が分かれています — 組織は `/org`、
+業務設定は `/config`、連携は `/integration`、共有端末は `/kiosk`、システム管理は
+`/settings` の下です。本番なら `https://app.ckk-tool.co.jp`、検証なら
+`https://app-dev.ckk-tool.co.jp` の後ろに付けて開きます。`/settings` だけを開くと、
+ホームのシステム管理の欄へ移ります。
 
 | パス | 操作コード | アプリ |
 | --- | --- | --- |
-| `/settings/users` | SY01 | ユーザー管理 |
-| `/settings/trial-pricing-engine` | SY02 | 価格試算計算 |
-| `/settings/product-items` | SY03 | 製品項目 |
-| `/settings/product-types` | SY04 | 製品種別 |
-| `/settings/apps` | SY05 | アプリ管理 |
-| `/settings/files` | SY06 | ファイル管理 |
-| `/settings/activity` | SY07 | 操作履歴 |
-| `/settings/kiosk-cards` | SY08 | QRカード管理 |
-| `/settings/kiosk-devices` | SY09 | 端末管理 |
-| `/settings/kiosk` | SY0A | 共有端末設定 |
-| `/settings/links` | SY0B | リンク管理 |
-| `/settings/order-intake` | SY0C | 注文書取込 |
-| `/settings/login-history` | SY0D | ログイン履歴 |
-| `/settings/ai-provider` | SY0E | AI プロバイダ |
-| `/settings/notification-email` | SY0F | 通知メール |
-| `/settings/privileged-access` | SY0G | 特権アクセス |
-| `/settings/portal` | SY0H | 取引先ポータル |
-| `/settings/api-clients` | SY0I | API クライアント |
-| `/settings/accounting` | SY0J | 会計連携 |
+| `/settings/users` | ZU11 | ユーザー |
+| `/config/trial-pricing-engine` | CP11 | 価格試算設定 |
+| `/master/product-items` | MP31 | 製品項目 |
+| `/master/product-types` | MP34 | 製品種別 |
+| `/settings/apps` | ZA11 | アプリ |
+| `/settings/files` | ZF11 | ファイル |
+| `/settings/activity` | ZL11 | 操作履歴 |
+| `/kiosk/cards` | KC11 | QRカード |
+| `/kiosk/devices` | KD11 | 端末 |
+| `/kiosk/settings` | KD14 | 共有端末設定 |
+| `/settings/links` | ZK11 | リンク |
+| `/integration/order-intake` | XO11 | 注文書取込 |
+| `/settings/login-history` | ZL14 | ログイン履歴 |
+| `/integration/ai-provider` | XI11 | AI プロバイダ |
+| `/config/notification-email` | CN11 | 通知メール |
+| `/settings/privileged-access` | ZU21 | 特権アクセス |
+| `/integration/portal` | XP11 | 取引先ポータル |
+| `/integration/api-clients` | XA11 | API クライアント |
+| `/integration/accounting` | XC11 | 会計連携 |
 
 どのアプリにどの権限が要るかは「ロールと権限」のページを見てください。
 

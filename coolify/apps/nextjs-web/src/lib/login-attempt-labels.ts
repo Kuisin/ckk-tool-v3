@@ -3,7 +3,7 @@
  *
  * **web 専用**（`login-attempt-core.ts` は web/kiosk の双子ファイルなので
  * next-intl を読み込めない — キオスクはこれらのラベルを一切表示しない。
- * SY0D（ログイン履歴）の 3 画面だけがここを読む）。
+ * ZL14（ログイン履歴）の 3 画面だけがここを読む）。
  */
 
 import type { Locale } from "./i18n";

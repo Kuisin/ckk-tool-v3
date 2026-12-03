@@ -70,7 +70,7 @@ describe("matchProductName", () => {
     expect(r.candidates[0].confidence).toBe("partial");
   });
 
-  it("**キーワード（MS04 の別名）でも当たる**", () => {
+  it("**キーワード（MP11 の別名）でも当たる**", () => {
     // 相手の呼び方はマスタ名称と違うのが普通。名称に入れられない表記は
     // キーワード欄（products.match_names）に貯め、名称と同じ段で評価する。
     const pool = [

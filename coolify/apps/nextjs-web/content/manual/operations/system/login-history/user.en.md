@@ -3,9 +3,9 @@ title: "Login History — User Guide"
 description: "Look up who signed in, when, from where, and on which device — including the attempts that failed."
 screenshots: [login-history-user-01]
 ---
-This app shows **who signed in, when, from where, and on which device**, together with **the attempts that did not work**. Its operation code is `SY0D`.
+This app shows **who signed in, when, from where, and on which device**, together with **the attempts that did not work**. Its operation code is `ZL14`.
 
-Sign-ins from PCs (Web), from the shared tablets on the floor (shared device), and by outside people entering the [Partner portal](/manual/en/operations/system/portal/user) appear together in the same list.
+Sign-ins from PCs (Web), from the shared tablets on the floor (shared device), and by outside people entering the [Partner portal](/manual/en/operations/integrations/portal/user) appear together in the same list.
 
 This is a view-only app. You cannot correct or erase records from this screen.
 
@@ -27,13 +27,13 @@ This is a view-only app. You cannot correct or erase records from this screen.
 ## Before you start
 
 - You need the **Personal data access** (`personal_data`) permission to open this app. If you cannot open it, please ask your system administrator.
-- The permission alone lets you see the list, but **opening the details of one record needs an approval**. Request "**Login history detail**" in [Privileged access](/manual/en/operations/system/privileged-access/user) (`SY0G`); you can open details only during the period another person approves. After approval, your time starts counting down from the first time you open a detail. Each time you open one, it is recorded as a "view" in the [Activity log](/manual/en/operations/system/activity-log/user).
+- The permission alone lets you see the list, but **opening the details of one record needs an approval**. Request "**Login history detail**" in [Privileged access](/manual/en/operations/system/privileged-access/user) (`ZU21`); you can open details only during the period another person approves. After approval, your time starts counting down from the first time you open a detail. Each time you open one, it is recorded as a "view" in the [Activity log](/manual/en/operations/system/activity-log/user).
 - The records include connection origins and PC characteristics. They exist **so that you can investigate when you need to**, not for routinely watching what people do.
 - Records are removed automatically: **successes after 180 days, failures after 400 days**.
 
 ## Opening the app
 
-On the home screen, under "システム" (System), choose **ログイン履歴** (Login History). Or type `SY0D` into the search box at the top of the screen.
+On the home screen, under "システム" (System), choose **ログイン履歴** (Login history). Or type `ZL14` into the search box at the top of the screen.
 
 ## Device category (company device or not)
 
@@ -95,7 +95,7 @@ The list shows at most the 50 newest matching records. When there are older ones
 
 Use the controls at the top to narrow the range.
 
-1. **User** — type a name or username and pick one person to show only their sign-ins. The chosen person's name stays in the box. When you arrive from the user detail page in [Users](/manual/en/operations/system/user-management/user) (`SY01`), the list is already narrowed to that person.
+1. **User** — type a name or username and pick one person to show only their sign-ins. The chosen person's name stays in the box. When you arrive from the user detail page in [Users](/manual/en/operations/system/user-management/user) (`ZU11`), the list is already narrowed to that person.
 2. **期間** (period) — 24 hours / 7 days / 30 days / 90 days / all. It starts at 7 days.
 3. **結果** (outcome) — failures only, or successes only. When investigating, choosing "失敗" (failure) first makes things much easier to read.
 4. **アプリ** — Web only, shared device only, or partner portal only.
@@ -180,10 +180,10 @@ A. No. It is not collected on routes that skip the sign-in screen, such as retur
 A. "Unmanaged" means "no evidence that this is a company device". It is not a statement that the device is personal. Connecting from outside the office or from another network produces this result.
 
 **Q. I want to know what someone did after signing in.**
-A. This screen only covers the sign-in itself. For what happened afterwards, use [Activity Log](/manual/en/operations/system/activity-log/user) (`SY07`).
+A. This screen only covers the sign-in itself. For what happened afterwards, use [Activity Log](/manual/en/operations/system/activity-log/user) (`ZL11`).
 
 **Q. I only want records from the shared tablets.**
-A. Set "アプリ" to 共有端末 (Shared device). To look at one specific tablet, the device detail page in [Device Management](/manual/en/operations/system/kiosk-device/user) (`SY09`) has an authentication-error list.
+A. Set "アプリ" to 共有端末 (Shared device). To look at one specific tablet, the device detail page in [Devices](/manual/en/operations/kiosk/kiosk-device/user) (`KD11`) has an authentication-error list.
 
 **Q. Older records do not appear.**
 A. Records are removed automatically (successes after 180 days, failures after 400 days). If you need to investigate something older, please ask your system administrator.
@@ -202,7 +202,7 @@ Viewing only needs *View*. Where a screen offers adding, changing or deleting, e
 
 ### Operations that need approval
 
-Holding the permission is not enough for the operations below. You **request them in Privileged Access (SY0G) and may act only for the window someone else approves**.
+Holding the permission is not enough for the operations below. You **request them in Privileged Access (ZU21) and may act only for the window someone else approves**.
 
 | Operation | Permission | What it unlocks |
 | --- | --- | --- |

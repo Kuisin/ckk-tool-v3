@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * FolderGrantsModal — フォルダ単位のアクセス権管理（SY06、system:ADMIN のみ）。
+ * FolderGrantsModal — フォルダ単位のアクセス権管理（ZF11、system:ADMIN のみ）。
  * file_folder_grants の一覧・付与（読み / 読み書き）・削除を行う。
  */
 

@@ -7,7 +7,7 @@
  * 受けるので、そのままでは 1 行も取り込めない。
  *
  * そこで「弥生を FX4 と書き換える」のではなく、**列の並びと文字コードを管理者が
- * 画面（SY0J 会計連携）で決められる**形にした。会計ソフトの受入レイアウト表が
+ * 画面（XC11 会計連携）で決められる**形にした。会計ソフトの受入レイアウト表が
  * 届いたら**設定値を入れるだけ**で済み、次に会計ソフトが替わってもコードは動かない。
  *
  * ★ **仕訳の作り方は旧実装から 1 ミリも変えていない。** 税率ごとの束につき
@@ -18,7 +18,7 @@
  *
  * DB も server-only も参照しないので単体テストできる。読み書きは
  * `accounting-settings.ts`、文字コードは `accounting-encode.ts`、
- * ダウンロードは `app/api/export/accounting/route.ts`、画面は `/settings/accounting`。
+ * ダウンロードは `app/api/export/accounting/route.ts`、画面は `/integration/accounting`。
  */
 
 import { z } from "zod";
@@ -150,7 +150,7 @@ export interface AccountingExportSettings {
  *
  * ★ **これはまだ会計ソフトの正式な受入レイアウトではない。** 受入レイアウト表が
  *   手元に無い段階で決めた「科目コードで出す一般的な形」で、実物が届いたら
- *   SY0J の画面から列と既定コードを入れ替える（コードの変更は要らない）。
+ *   XC11 の画面から列と既定コードを入れ替える（コードの変更は要らない）。
  *   科目コードを空にしてあるのも同じ理由 — 経理が決める値で、環境ごとに違う。
  */
 export const DEFAULT_ACCOUNTING_EXPORT_SETTINGS: AccountingExportSettings = {
@@ -203,11 +203,11 @@ const columnSchema = z
   });
 
 /**
- * 科目コード・消費税コード・部門コードの形（SY0J / MS0F 税区分 / MS01 取引先で
+ * 科目コード・消費税コード・部門コードの形（XC11 / CT11 税区分 / MB11 取引先で
  * 共通）。会計ソフトの受入レイアウトがまだ手元に無いので、TKC 系の「英字を
  * 含むコード」（T10 / C-0001）も通るよう英数字・ハイフン・下線の 16 桁まで。
- * 空欄は「既定に従う」。以前は MS0F / MS01 だけが半角数字 8 桁に絞っていて、
- * SY0J で保存できる値がマスタでは弾かれる、という食い違いがあった。
+ * 空欄は「既定に従う」。以前は CT11 / MB11 だけが半角数字 8 桁に絞っていて、
+ * XC11 で保存できる値がマスタでは弾かれる、という食い違いがあった。
  */
 export const ACCOUNT_CODE_PATTERN = /^[0-9A-Za-z_-]{0,16}$/;
 export const accountCodeSchema = z.string().regex(ACCOUNT_CODE_PATTERN);
@@ -298,7 +298,7 @@ export interface SalesAccountSplit {
  *
  * 科目の決まり方（先に当たったものが勝つ）:
  *   1. 明細の注文種別に `salesAccountByOrderType` の科目がある → その科目
- *   2. 束の税区分の売上高科目（税区分マスタ MS0F）
+ *   2. 束の税区分の売上高科目（税区分マスタ CT11）
  *   3. 設定の既定の売上高科目
  *
  * 種別で科目が決まった明細の金額を抜き出し、**残りを 2→3 の科目へ**まとめる。
@@ -774,7 +774,7 @@ export function conflictingTaxRates(
  * プレビュー用の作り話の請求書（10% と 8% が混ざった 1 通）。
  *
  * 顧客名だけは画面に出る文言なので呼び出し側から渡す（他は番号・金額なので
- * 言語に依らない）。SY0J のプレビュー用。
+ * 言語に依らない）。XC11 のプレビュー用。
  */
 export const accountingPreviewInvoice = (
   customerName: string,

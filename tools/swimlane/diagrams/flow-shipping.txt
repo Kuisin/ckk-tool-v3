@@ -84,56 +84,56 @@ icon: #circle-x;
 /prop/
 
 <APP_SH03>
-label: SH03;
+label: DO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SH01>
-label: SH01;
+label: DO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SH02>
-label: SH02;
+label: DN11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA04>
-label: SA04;
+label: SO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_SA05>
-label: SA05;
+label: SO21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD02>
-label: PD02;
+label: WO11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_CM01>
-label: CM01;
+label: GT11;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST03>
-label: ST03;
+label: IS21;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;
@@ -244,7 +244,7 @@ if (過不足判定) is (許可なく超過) than #red
 elseif (承認が要る) than #orange
   [role_system: 承認依頼を出す] <block_system>
   label: 承認依頼;
-  desc: 取引先の設定で承認が要る過不足のとき、確定の代わりに承認依頼が出る。出荷書は下書きのまま。承認設定（MS0B）に段が無ければ素通しで確定する。;
+  desc: 取引先の設定で承認が要る過不足のとき、確定の代わりに承認依頼が出る。出荷書は下書きのまま。承認設定（CA11）に段が無ければ素通しで確定する。;
   if (承認判断) is (差し戻し) than #red
     [role_ship: 直して確定し直す] <block_reject>
     label: 差し戻し;

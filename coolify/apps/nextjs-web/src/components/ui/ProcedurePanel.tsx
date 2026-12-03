@@ -88,7 +88,7 @@ export interface HandoffGroup {
  * 承認フローの 1 段を作る（承認を持つ書類の共通形）。状態は付けない —
  * 他の段と一緒に `procedureStages()` へ渡す。
  *
- * 承認済みなら承認日、進行中なら「2/3 部門承認」——段数は承認設定 (MS0B) が
+ * 承認済みなら承認日、進行中なら「2/3 部門承認」——段数は承認設定 (CA11) が
  * 決めるので、文言は `approvalStepDescription`（lib/approval-flow.ts）が唯一の
  * 定義。差し戻し中は赤にする（_specs/design.md §9 の REJECTED = red）。
  */

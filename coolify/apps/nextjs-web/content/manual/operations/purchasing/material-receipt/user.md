@@ -3,7 +3,7 @@ title: "素材入荷 — 操作マニュアル"
 description: "素材が届いたことを記録するアプリです。記録すると、その拠点の在庫がその分だけ増えます。"
 screenshots: [material-receipt-list-01, material-receipt-new-01, material-receipt-detail-01, material-receipt-detail-02]
 ---
-素材が届いたことを記録する **素材入荷** のアプリです。操作コードは `PU03` です。
+素材が届いたことを記録する **素材入荷** のアプリです。操作コードは `PO21` です。
 
 > ⚠️ このアプリはまだ準備中のため、本番の画面には出ていないことがあります。見当たらないときは、社内の担当者にご確認ください。
 
@@ -28,7 +28,7 @@ screenshots: [material-receipt-list-01, material-receipt-new-01, material-receip
 ## はじめる前に
 
 - 届いた **素材が[素材マスタ](/manual/ja/operations/masters/material/user)に登録されている** 必要があります。登録されていない素材は選べません。
-- 在庫を増やしたい拠点を選ぶには、その **[拠点](/manual/ja/operations/masters/plant/user)が登録されている** 必要があります。
+- 在庫を増やしたい拠点を選ぶには、その **[拠点](/manual/ja/operations/organization/plant/user)が登録されている** 必要があります。
 - 登録には素材入荷の権限が必要です。ボタンが出ないときは社内の担当者にご確認ください。
 
 > ⚠️ **この画面は、発注書を通さずに買った素材（直接調達）専用です。** 発注書で注文した素材が届いたときは、全部でも一部だけでも、この画面（「新規作成」「納品書から登録」）では登録しないでください。この画面で登録した入荷は**発注書に結び付かない**ため、発注書の残り数量が減らず、あとで「入荷完了」を押すと**同じ素材がもう一度在庫に入ります**。発注した素材は[素材発注書](/manual/ja/operations/purchasing/purchase-order/user)の画面で、全部届いたら「**入荷完了**」、一部だけなら「**分割入荷**」を押してください。入荷の記録は自動でできます。

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * SY0I の「外向き Webhook」— 送信先の一覧・追加・テスト送信・配送履歴。
+ * XA11 の「外向き Webhook」— 送信先の一覧・追加・テスト送信・配送履歴。
  *
  * **署名鍵は作成・再発行の直後に 1 度だけ表示する**（API トークンと同じ扱い）。
  * 設計は `_specs/api.md` §9。
@@ -37,7 +37,7 @@ import {
   rotateWebhookSecretAction,
   setWebhookActiveAction,
   testWebhookAction,
-} from "@/app/(dashboard)/settings/api-clients/webhook-actions";
+} from "@/app/(dashboard)/integration/api-clients/webhook-actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import type { ActionResult } from "@/lib/server-action";
 

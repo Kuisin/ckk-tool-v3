@@ -1,5 +1,5 @@
 /**
- * 再研磨の売上勘定 — 会計連携（SY0J）で注文種別ごとの売上高の科目を決めると、仕訳 CSV の
+ * 再研磨の売上勘定 — 会計連携（XC11）で注文種別ごとの売上高の科目を決めると、仕訳 CSV の
  * 売上行が「再研磨」と「それ以外」に分かれること。科目の優先順は
  *   注文種別の科目 → 税区分マスタの売上高科目 → 既定の売上高科目。
  *
@@ -84,7 +84,7 @@ async function reverse(s: Scn, reason: string): Promise<void> {
 
 /** 会計連携の編集を開く。 */
 async function openSettingsEditor(s: Scn): Promise<void> {
-  await s.goto("/settings/accounting");
+  await s.goto("/integration/accounting");
   await s.click(s.page.getByRole("button", { name: "編集", exact: true }).first());
   await s.see("既定の科目コード");
 }
@@ -131,10 +131,10 @@ export const regrindSalesAccount: Scenario = {
       },
     },
     {
-      caption: "会計連携（SY0J）で再研磨の売上高科目を決める — 科目コードは半角英数字。既定の科目と再研磨の科目を入れて保存する",
+      caption: "会計連携（XC11）で再研磨の売上高科目を決める — 科目コードは半角英数字。既定の科目と再研磨の科目を入れて保存する",
       run: async (s) => {
         const p = s.page;
-        await s.goto("/settings/accounting");
+        await s.goto("/integration/accounting");
         await s.see("注文種別ごとの売上高 科目コード");
         s.check("設定する前は、注文種別の科目は 1 つも保存されていない", ["(未保存)", "{}"].includes(savedByOrderType(s)), savedByOrderType(s));
         await s.shot("設定する前（どの注文種別も「税区分・既定に従う」）");
@@ -187,7 +187,7 @@ export const regrindSalesAccount: Scenario = {
     {
       caption: "税区分マスタに売上高科目（4000）を入れて出し直す — 製品は税区分の科目へ、再研磨は注文種別の科目のまま",
       run: async (s) => {
-        // 税区分マスタ（MS0F）の科目は、この機能の「2 番目の落ち先」。値を入れるのは準備なので SQL で行う。
+        // 税区分マスタ（CT11）の科目は、この機能の「2 番目の落ち先」。値を入れるのは準備なので SQL で行う。
         s.sqlExec("update app.tax_categories set sales_account_code = '4000' where code = 'TAXABLE'");
         const same = await exportCsv(s, "反対仕訳の前 — 出し直しても中身は変わらない", /^会計連携CSV（再ダウンロード）$/);
         s.check("転記済みの文書は、マスタを直しても中身が変わらない（4100 のまま）", creditTotals(same.lines) === "2200=16100 4100=100000 4190=61000", creditTotals(same.lines));
@@ -231,7 +231,7 @@ export const regrindSalesAccount: Scenario = {
         const { csv, lines } = await exportCsv(s, "税区分の科目も外したあとの操作メニュー", /^会計連携CSV$/);
         console.log(csv);
         s.check("貸方: 売上 161,000 が既定の 4100 にまとまる", creditTotals(lines) === "2200=16100 4100=161000", creditTotals(lines));
-        await s.switchUser("admin", "/settings/accounting/documents");
+        await s.switchUser("admin", "/integration/accounting/documents");
         await s.see(/ACC-\d{4}-\d{5}/);
       },
     },

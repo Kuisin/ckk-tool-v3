@@ -49,8 +49,9 @@ migration がテーブルも初期マスタも RBAC もフィーチャーフラ�
 ## 接続
 
 ```
-postgresql://app:<APP_DB_PASSWORD>@ckk-db-dev:5432/ckk     # nextjs-web-dev / kiosk-dev
-postgresql://app:<APP_DB_PASSWORD>@ckk-db-main:5432/ckk    # nextjs-web-main / kiosk-main
+postgresql://app:<APP_DB_PASSWORD>@ckk-db-dev:5432/ckk     # nextjs-web-dev
+postgresql://app:<APP_DB_PASSWORD>@ckk-db-main:5432/ckk    # nextjs-web-main
+postgresql://kiosk:<KIOSK_DB_PASSWORD>@ckk-db-<env>:5432/ckk  # nextjs-kiosk-<env>（最小権限。切り替えは platform/add-db-app-roles.sh）
 postgresql://postgres:<POSTGRES_PASSWORD>@ckk-db-<env>:5432/ckk  # migration / 保守
 ```
 
