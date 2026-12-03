@@ -48,3 +48,6 @@ next-env.d.ts
 /generated/
 /.next-portal/
 /.surface-stash/
+
+# マニュアルの画面イメージはリポジトリに置かない（撮影アプリが撮る — lib/manual-screenshots-core.ts）
+/content/manual/assets/screenshots/

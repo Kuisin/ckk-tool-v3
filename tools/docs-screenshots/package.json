@@ -11,7 +11,6 @@
     "docs:shots:one": "tsx scripts/orchestrate.ts --only",
     "docs:verify": "tsx scripts/orchestrate.ts --verify",
     "docs:lint": "tsx scripts/lint-screenshots.ts",
-    "docs:placeholders": "tsx scripts/placeholders.ts",
     "e2e:pages": "tsx scripts/e2e-pages.ts",
     "e2e:portal": "tsx scripts/e2e-portal.ts",
     "walk:check": "tsx scripts/walkthroughs.ts",

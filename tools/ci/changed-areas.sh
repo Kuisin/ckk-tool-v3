@@ -52,6 +52,9 @@ skip_web() {
     # 動画の登録簿。マニュアル本文の ```video フェンスと突き合わせる単体試験
     # （nextjs-web の manual-videos-content.test.ts）が読むので web を回す。
     tools/docs-screenshots/walkthroughs/*) return 1 ;;
+    # 撮り方の登録簿。マニュアルの画像参照が登録簿の id を指しているかを見る単体試験
+    # （nextjs-web の manual-image-links.test.ts）が読むので web を回す。
+    tools/docs-screenshots/manifest.ts) return 1 ;;
     tools/docs-screenshots/*) return 0 ;; # pages ジョブの持ち物
     tools/ci/python-syntax.py) return 0 ;;
     .github/workflows/nextjs-web-ci.yml) return 1 ;;
