@@ -27,6 +27,7 @@ import "server-only";
 
 import type { PdfFileMeta } from "@/components/ui/PdfAttachmentPanel";
 import { statObject } from "@/lib/storage";
+import { prisma } from "./db";
 import { docRef, parseDocId } from "./doc-ref-core";
 import { label } from "./messages";
 
@@ -87,4 +88,60 @@ export async function storedPdfMeta(key: string): Promise<PdfFileMeta | null> {
   const stat = await statObject(key);
   if (!stat) return null;
   return { sizeBytes: stat.size, generatedAt: stat.mtime };
+}
+
+/** 保管した PDF を書類の行へ結べる書類。 */
+export type StoredPdfKind = "quote" | "invoice" | "deliveryNote";
+
+/**
+ * 保管した PDF（SeaweedFS）を `files` の行にして、書類の `pdf_file_id` へ結ぶ。
+ *
+ * 取引先ポータルが PDF を出すのはこの列からだけ（ポータルの DB ロールは `files` と
+ * 書類の行しか読めず、PDF を自分では作れない — 作るには社内の表を広く読む必要が
+ * あり、それは社外向けのアプリに持たせない）。以前は PDF を保管するだけで列を
+ * 埋めておらず、ポータルには PDF のボタンが一度も出なかった。
+ *
+ * 冪等。`updated_at` は動かさない（PDF を開いただけで「更新日」が変わるのは嘘）ので
+ * 素の UPDATE で書く。失敗しても PDF の表示は止めない。
+ */
+export async function linkStoredPdf(
+  kind: StoredPdfKind,
+  docId: string,
+  storageKey: string,
+  sizeBytes: number,
+): Promise<void> {
+  try {
+    const ref = docStoragePath(docId);
+    const { number } = parseDocId(docId);
+    const existing = await prisma.file.findFirst({
+      where: { storageKey },
+      select: { id: true },
+    });
+    const file =
+      existing ??
+      (await prisma.file.create({
+        data: {
+          storageKey,
+          filename: `${number}.pdf`,
+          mimeType: "application/pdf",
+          sizeBytes: BigInt(sizeBytes),
+        },
+        select: { id: true },
+      }));
+    if (kind === "quote") {
+      await prisma.$executeRaw`
+        UPDATE app.quotes SET pdf_file_id = ${file.id}::uuid
+         WHERE doc_ref = ${ref} AND pdf_file_id IS DISTINCT FROM ${file.id}::uuid`;
+    } else if (kind === "invoice") {
+      await prisma.$executeRaw`
+        UPDATE app.invoices SET pdf_file_id = ${file.id}::uuid
+         WHERE doc_ref = ${ref} AND pdf_file_id IS DISTINCT FROM ${file.id}::uuid`;
+    } else {
+      await prisma.$executeRaw`
+        UPDATE app.delivery_notes SET pdf_file_id = ${file.id}::uuid
+         WHERE doc_ref = ${ref} AND pdf_file_id IS DISTINCT FROM ${file.id}::uuid`;
+    }
+  } catch (e) {
+    console.warn(`[document-pdf] pdf_file_id を結べなかった: ${storageKey}`, e); // i18n-ignore — サーバーログのみ
+  }
 }
