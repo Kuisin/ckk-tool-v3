@@ -60,7 +60,7 @@ PROJECT_UUID=$(api GET /projects | jq -r '.[] | select(.name == "ckk") | .uuid' 
 if [ ! -f "$DB_PW_FILE" ]; then
   : > "$DB_PW_FILE"; chmod 600 "$DB_PW_FILE"
   for env_key in DEV MAIN; do
-    for role in POSTGRES KOT LDAP_SYNC ADMINTOOLS APP KOT_RO METABASE_RO FX STUDIO_RO BACKUP; do
+    for role in POSTGRES KOT LDAP_SYNC ADMINTOOLS APP KOT_RO METABASE_RO FX STUDIO_RO BACKUP KIOSK PORTAL; do
       echo "${env_key}_${role}_PASSWORD=$(openssl rand -hex 24)" >> "$DB_PW_FILE"
     done
   done

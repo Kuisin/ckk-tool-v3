@@ -83,7 +83,7 @@ export const ownCompanyMaster: Scenario = {
         const redBefore = await redToasts();
         s.check("保存の前は、断られたときのエラーの通知が出ている", redBefore >= 1, `${redBefore} 枚`);
         await s.click(p.getByRole("button", { name: "保存", exact: true }));
-        await s.waitForUrl(/\/master\/own-companies\/\d+$/);
+        await s.waitForUrl(/\/org\/own-companies\/\d+$/);
         await s.see(TSP_NAME);
         await s.checkVisible("詳細に登録番号が出る", TSP_REG_NO);
         await s.checkVisible("詳細に会計年度の開始月が出る", "4 月", { exact: true });
@@ -119,7 +119,7 @@ export const ownCompanyMaster: Scenario = {
         await s.fill(month, String(start));
         await s.shot(`開始月を ${start} 月に変える`);
         await s.click(p.getByRole("button", { name: "保存", exact: true }));
-        await s.waitForUrl(/\/master\/own-companies\/\d+$/);
+        await s.waitForUrl(/\/org\/own-companies\/\d+$/);
         await s.checkVisible("詳細の開始月が変わっている", `${start} 月`, { exact: true });
         const saved = s.sql("select fiscal_year_start_month from app.own_companies where code = 'TSP'");
         s.check("DB の開始月も変わっている", saved === String(start), saved);
@@ -134,7 +134,7 @@ export const ownCompanyMaster: Scenario = {
         await s.pick(p.getByRole("combobox", { name: /^自社法人/ }), /^TSP /);
         await s.shot("拠点の自社法人に TSP を選ぶ");
         await s.click(p.getByRole("button", { name: "保存", exact: true }));
-        await s.waitForUrl(/\/master\/plants\/\d+$/);
+        await s.waitForUrl(/\/org\/plants\/\d+$/);
         await s.checkVisible("拠点の詳細に自社法人が出る", new RegExp(TSP_NAME));
         const owner = s.sql(
           "select c.code from app.plants p join app.own_companies c on c.id = p.own_company_id where p.code = 'F02'",

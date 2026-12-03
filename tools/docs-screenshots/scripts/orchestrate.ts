@@ -68,6 +68,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { shots } from "../manifest";
+import { ROLE_LOGIN_SQL, roleDatabaseUrl } from "./db-roles";
 
 const HERE = join(fileURLToPath(import.meta.url), "../..");
 const REPO = resolve(HERE, "../..");
@@ -354,6 +355,11 @@ function seed(): void {
     log(`seed: ${f}`);
     psqlFile(join(SHARED_DB, f));
   }
+  // アプリは本番と同じロール（app / kiosk）で繋ぐ（scripts/db-roles.ts）。
+  // 権限はシードのあと — grants.sql は「いまある表」に付けるので最後に流す。
+  log("grants.sql + app / kiosk ロール");
+  psqlFile(join(SHARED_DB, "sql/grants.sql"));
+  psqlInput(ROLE_LOGIN_SQL);
   log("seeding complete");
 }
 
@@ -400,7 +406,7 @@ async function startKiosk(): Promise<void> {
     cwd: NEXTJS_KIOSK,
     env: {
       ...process.env,
-      DATABASE_URL,
+      DATABASE_URL: roleDatabaseUrl(DATABASE_URL, "kiosk"),
       NODE_ENV: "production",
       PORT: String(KIOSK_PORT),
       KIOSK_WS_SECRET: "docs-screenshots-fixed-ws-secret",
@@ -452,7 +458,7 @@ async function startAppInstance(
     cwd: NEXTJS_WEB,
     env: {
       ...process.env,
-      DATABASE_URL,
+      DATABASE_URL: roleDatabaseUrl(DATABASE_URL, "app"),
       AUTH_SECRET,
       AUTH_URL: url,
       ...(EXTERNAL_DATABASE_URL ? {} : { GOTENBERG_URL }),
