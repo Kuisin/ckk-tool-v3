@@ -58,3 +58,34 @@ export function maskEmail(email: string): string {
   const rest = parts.slice(0, -1).map(head).join(".");
   return `${head(local)}@${rest}.${tld}`;
 }
+
+/**
+ * 確認コードのメールのうち、**自動入力のために形を決めている部分**。
+ *
+ *   件名 … コードを含める（通知・メール一覧に出るので、開かずに読めて、
+ *          iOS が拾う手がかりにもなる）
+ *   本文 … コードを数字だけで 1 行に置く。英語の 1 文を添える（iOS の検出は
+ *          英語の「code」を最もよく拾う。日本語だけのメールでは拾われないことがある）
+ *   末尾 … `@<ホスト名> #<コード>` の 1 行（WebKit の「ドメインに結びついたコード」の
+ *          書式）。このコードはこのホスト名でしか使えない、ということを読む側に伝え、
+ *          対応するブラウザはこのホストのページにだけ自動入力を出す
+ *
+ * 本文の他の部分（言語ごとの文）は呼び出し側（portal-mail.ts）が next-intl で組む。
+ */
+export function otpMailParts(input: { code: string; origin: string }): {
+  subjectSuffix: string;
+  englishLine: string;
+  boundLine: string;
+} {
+  let host = "";
+  try {
+    host = new URL(input.origin).host;
+  } catch {
+    host = "";
+  }
+  return {
+    subjectSuffix: input.code,
+    englishLine: `Your CKK verification code is ${input.code}.`,
+    boundLine: host ? `@${host} #${input.code}` : "",
+  };
+}

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   challengeCodeDeliverable,
+  digitsOnly,
+  generateNumericCode,
   isPortalChallengeUsable,
   isPortalLinkExpiryAllowed,
   isPortalSessionAlive,
@@ -160,5 +162,28 @@ describe("challengeCodeDeliverable", () => {
     expect(
       challengeCodeDeliverable({ accountActive: false, linkId: null }),
     ).toBe(false);
+  });
+});
+
+describe("generateNumericCode", () => {
+  it("数字だけで指定の桁（自動入力が拾える形）", () => {
+    for (let i = 0; i < 200; i++) {
+      expect(generateNumericCode(8)).toMatch(/^[0-9]{8}$/);
+    }
+  });
+  it("偏らない（各桁で 0〜9 がおおむね均等に出る）", () => {
+    const counts = new Array(10).fill(0);
+    for (let i = 0; i < 2000; i++)
+      for (const c of generateNumericCode(8)) counts[Number(c)]++;
+    // 16000 文字 / 10 = 1600 前後。±20% に収まること（偏りの検出には十分）。
+    for (const n of counts)
+      expect(n).toBeGreaterThan(1280), expect(n).toBeLessThan(1920);
+  });
+});
+
+describe("digitsOnly", () => {
+  it("貼り付け・自動入力の区切りを落とす", () => {
+    expect(digitsOnly(" 1234-5678 ")).toBe("12345678");
+    expect(digitsOnly("１２34")).toBe("34");
   });
 });
