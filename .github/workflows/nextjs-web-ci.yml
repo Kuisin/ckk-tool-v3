@@ -19,7 +19,8 @@
 #   1. **下書き PR では回さない。** 「レビュー可能にする」で回りはじめる。
 #   2. **触った場所のジョブだけ回す。** 判定は `changes` ジョブ
 #      （tools/ci/changed-areas.sh — 規則の試験つき）。迷ったら回す側へ倒し、
-#      **main 向け（昇格 PR）とこの CI 自身の変更は常に全部回す**。
+#      **main 向け（昇格 PR）は常に全部回す**。この CI 自身の変更は Playwright の
+#      2 本（pages / walkthroughs）以外を全部回す。
 #   branch protection が無いので、飛ばしたジョブが merge を止めることはない。
 #   push 前に同じものを手元で回すのは tools/ci/local-check.sh。
 

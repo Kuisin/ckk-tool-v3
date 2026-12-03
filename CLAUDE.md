@@ -102,7 +102,8 @@ hand).
 (CI starts on "Ready for review"), and the `changes` job (`tools/ci/changed-areas.sh`,
 tested by `changed-areas.test.sh`) skips jobs whose area the PR didn't touch — e.g.
 docs/manual/spec-only PRs skip the 13-minute page crawl. PRs into `main` (promotion)
-and changes to the CI itself always run everything. When in doubt the rules run the
+always run everything; changes to the CI itself run everything except the two Playwright
+jobs (`pages`, `walkthroughs`), which the promotion PR still runs before production. When in doubt the rules run the
 job. That is why the local run matters: a skipped CI job is not a passed one.
 
 **The heavy CI jobs run on our own server, not on GitHub** — `web`, `kiosk`,

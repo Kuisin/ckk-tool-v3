@@ -7,7 +7,10 @@
 #
 # 迷ったら**回す側**へ倒すのが約束:
 #   - main 向け（dev → main の昇格 PR）は常に全部回す
-#   - この CI 自身（ワークフロー・このスクリプト）を触ったら全部回す
+#   - この CI 自身（ワークフロー・このスクリプト）を触ったら、Playwright の 2 本
+#     （pages 約 13 分・walkthroughs 約 10 分）以外を全部回す。その 2 本は
+#     ブラウザで画面を見るだけでアプリを変えず、CI の書き換えで壊れるとしても
+#     昇格 PR（main 向け = 全部回す）が本番の前に必ず止める
 #   - web / pages は「飛ばしてよいファイルだけ」の PR でだけ飛ばす（除外リスト）。
 #     知らない場所のファイルは回す側に数えられる
 #   - shared-db / python / kiosk / authz-core は対象がはっきりしているので
@@ -35,6 +38,11 @@ web=false pages=false kiosk=false authz=false shared_db=false python=false walkt
 
 all_true() {
   web=true pages=true kiosk=true authz=true shared_db=true python=true walkthroughs=true
+}
+
+# CI 自身を触った dev 向け PR: Playwright の 2 本（pages / walkthroughs）以外を全部。
+ci_changed() {
+  web=true kiosk=true authz=true shared_db=true python=true
 }
 
 # web ジョブ（lint / 単体試験 / 各 gate / i18n / build）を飛ばしてよいファイル。
@@ -82,8 +90,8 @@ else
     [ -z "$f" ] && continue
     case "$f" in
       .github/workflows/nextjs-web-ci.yml | tools/ci/changed-areas.sh | tools/ci/changed-areas.test.sh)
-        all_true
-        break
+        ci_changed
+        continue
         ;;
     esac
     skip_web "$f" || web=true
