@@ -27,7 +27,10 @@ import { shotUrlFor } from "./manual-screenshots-core";
 const APP = resolve(__dirname, "../..");
 const CONTENT = join(APP, "content");
 const PUBLIC = join(APP, "public");
-const SHOT_MANIFEST = resolve(APP, "../../../tools/docs-screenshots/manifest.ts");
+const SHOT_MANIFEST = resolve(
+  APP,
+  "../../../tools/docs-screenshots/manifest.ts",
+);
 
 /** manifest.ts のエントリの id（ファイルを import せずに読む — Playwright の型を引き込まない）。 */
 function manifestIds(): Set<string> {
@@ -53,7 +56,9 @@ function imageRefs(file: string): ImageRef[] {
   // コードブロックの中は例として書かれたもの — 数えない。
   const md = readFileSync(file, "utf8").replace(/^(```|~~~)[\s\S]*?^\1/gm, "");
   const refs: ImageRef[] = [];
-  for (const m of md.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) {
+  for (const m of md.matchAll(
+    /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g,
+  )) {
     refs.push({ file, url: m[1] });
   }
   for (const m of md.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/g)) {
@@ -75,7 +80,9 @@ function frontmatterShots(file: string): string[] {
   }
   const block = fm[1].match(/^screenshots:\s*\n((?:\s*-\s*.+\n?)+)/m);
   return block
-    ? [...block[1].matchAll(/-\s*(.+)/g)].map((m) => m[1].trim().replace(/^["']|["']$/g, ""))
+    ? [...block[1].matchAll(/-\s*(.+)/g)].map((m) =>
+        m[1].trim().replace(/^["']|["']$/g, ""),
+      )
     : [];
 }
 
@@ -97,11 +104,15 @@ describe("マニュアルの画像参照", () => {
       if (!shotUrlFor(url)) continue;
       const name = url.split("/").pop() ?? "";
       const id = name.replace(/(\.en|\.zh)?\.png$/, "");
-      if (!ids.has(id)) bad.push(`${rel(file)}: ${url}（manifest.ts に "${id}" が無い）`);
+      if (!ids.has(id))
+        bad.push(`${rel(file)}: ${url}（manifest.ts に "${id}" が無い）`);
     }
     for (const file of files) {
       for (const id of frontmatterShots(file)) {
-        if (!ids.has(id)) bad.push(`${rel(file)}: frontmatter screenshots "${id}"（manifest.ts に無い）`);
+        if (!ids.has(id))
+          bad.push(
+            `${rel(file)}: frontmatter screenshots "${id}"（manifest.ts に無い）`,
+          );
       }
     }
     expect(bad).toEqual([]);
@@ -109,7 +120,9 @@ describe("マニュアルの画像参照", () => {
 
   it("画面イメージの参照は配る URL に置き換えられる形（assets/screenshots の直下・.png）", () => {
     const bad = refs
-      .filter(({ url }) => /assets\/screenshots\//.test(url) && !shotUrlFor(url))
+      .filter(
+        ({ url }) => /assets\/screenshots\//.test(url) && !shotUrlFor(url),
+      )
       .map(({ file, url }) => `${rel(file)}: ${url}`);
     expect(bad).toEqual([]);
   });
@@ -117,10 +130,16 @@ describe("マニュアルの画像参照", () => {
   it("それ以外の相対パスの画像は、ページの位置から辿ってファイルがある", () => {
     const bad: string[] = [];
     for (const { file, url } of refs) {
-      if (/^(https?:)?\/\//.test(url) || url.startsWith("/") || url.startsWith("data:")) continue;
+      if (
+        /^(https?:)?\/\//.test(url) ||
+        url.startsWith("/") ||
+        url.startsWith("data:")
+      )
+        continue;
       if (shotUrlFor(url)) continue;
       const target = resolve(dirname(file), decodeURI(url.split(/[?#]/)[0]));
-      if (!existsSync(target)) bad.push(`${rel(file)}: ${url}（${rel(target)} が無い）`);
+      if (!existsSync(target))
+        bad.push(`${rel(file)}: ${url}（${rel(target)} が無い）`);
     }
     expect(bad).toEqual([]);
   });
