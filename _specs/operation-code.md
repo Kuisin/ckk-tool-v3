@@ -6,7 +6,7 @@
 実装: `coolify/apps/nextjs-web/src/lib/app-list.ts` — **コードを書く場所はここだけ**。
 `src/lib/operation-codes.ts` は `appList` から新規・詳細のコードを組み立てるだけで、
 アプリのコードを 1 つも持たない。規則は `operation-codes.test.ts` が守る。
-`design-preview/` と `tools/demo-system/` は旧方式のままの複製（参照しない）。
+`tools/demo-system/` は旧方式のままの複製（参照しない）。
 
 ---
 

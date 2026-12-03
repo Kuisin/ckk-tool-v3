@@ -41,13 +41,14 @@ concurrency:
 # 全画面確認と通し操作）は GitHub のホストランナーで走らせない。サーバー
 # （docker-mac-pro）のセルフホストランナーが拾う。**ランナーは環境ごとに 1 組** —
 # dev へ入る PR は `ckk-ci-dev`（Coolify の gh-runner-dev）、main へ入る PR
-# （昇格）は `ckk-ci-main`（gh-runner-main）。下の runs-on の式が PR の向き先
-# （base_ref）で選ぶ。中身は coolify/apps/gh-runner/。軽いジョブ（変更範囲の判定・
+# （昇格）は `ckk-ci-main`（gh-runner-main）。PR の向き先（base_ref）で選ぶ式は
+# `changes` ジョブの出力 `runner` の 1 か所だけ。中身は coolify/apps/gh-runner/。軽いジョブ（変更範囲の判定・
 # 適用済み migration の保護・監査・Python・authz-core）だけが ubuntu-latest。
 #
 # ★ ランナーが止まっていると、重いジョブは**失敗ではなく待ち（queued）のまま**に
 #   なる。チェックが黄色のまま動かないときは gh-runner/README.md「止まっているとき」。
-# ★ 重いジョブを足すときは同じ runs-on を付けること。
+# ★ 重いジョブを足すときは `needs: changes` と
+#   `runs-on: [self-hosted, "${{ needs.changes.outputs.runner }}"]` を付けること。
 
 jobs:
   # どのジョブが要るかを決める（上の「費用を抑える約束」）。下書きでは
@@ -58,6 +59,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      # 重いジョブのランナー（環境ごとに 1 組）。PR の向き先で選ぶ式はここ 1 か所だけ。
+      runner: ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}
       web: ${{ steps.areas.outputs.web }}
       pages: ${{ steps.areas.outputs.pages }}
       kiosk: ${{ steps.areas.outputs.kiosk }}
@@ -118,7 +121,7 @@ jobs:
     name: shared-db — まっさらな DB へ migrate deploy
     needs: changes
     if: needs.changes.outputs.shared_db == 'true'
-    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
+    runs-on: [self-hosted, "${{ needs.changes.outputs.runner }}"]
     timeout-minutes: 15
     services:
       postgres:
@@ -193,7 +196,7 @@ jobs:
     name: shared-db — base のデータ入り DB へ head の migration を当てる
     needs: changes
     if: needs.changes.outputs.shared_db == 'true'
-    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
+    runs-on: [self-hosted, "${{ needs.changes.outputs.runner }}"]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -347,7 +350,7 @@ jobs:
     name: nextjs-web — lint & build (base ${{ github.base_ref }})
     needs: changes
     if: needs.changes.outputs.web == 'true'
-    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
+    runs-on: [self-hosted, "${{ needs.changes.outputs.runner }}"]
     timeout-minutes: 15
     defaults:
       run:
@@ -471,7 +474,7 @@ jobs:
     name: nextjs-web — 全画面の読み込み確認 (Playwright)
     needs: changes
     if: needs.changes.outputs.pages == 'true'
-    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
+    runs-on: [self-hosted, "${{ needs.changes.outputs.runner }}"]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -516,7 +519,7 @@ jobs:
     name: nextjs-portal — 社外向けポータルの面と DB ロール (Playwright)
     needs: changes
     if: needs.changes.outputs.pages == 'true'
-    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
+    runs-on: [self-hosted, "${{ needs.changes.outputs.runner }}"]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -560,7 +563,7 @@ jobs:
     name: nextjs-web — 業務の通し操作 (Playwright)
     needs: changes
     if: needs.changes.outputs.walkthroughs == 'true'
-    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
+    runs-on: [self-hosted, "${{ needs.changes.outputs.runner }}"]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -601,7 +604,7 @@ jobs:
     name: nextjs-kiosk — lint & build (base ${{ github.base_ref }})
     needs: changes
     if: needs.changes.outputs.kiosk == 'true'
-    runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]
+    runs-on: [self-hosted, "${{ needs.changes.outputs.runner }}"]
     timeout-minutes: 15
     defaults:
       run:
