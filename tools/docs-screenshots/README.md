@@ -53,8 +53,18 @@ pnpm exec tsx scripts/orchestrate.ts --only profile-preferences-01 \
 > `pnpm docs:shots` を通しておくこと。過去に order_lines 統合と承認フロー刷新で
 > 両方が同時に腐り、しばらく撮影自体ができなくなっていた。
 
-PNG は `coolify/apps/nextjs-web/content/manual/assets/screenshots/<id>.png` に
-出力され、**マニュアルと一緒にコミットする**。
+**PNG は git に入れない。** 手元では `tools/docs-screenshots/.shots-out/`（`--out` で
+変えられる・.gitignore 済み）に書き出す。環境で配る画像は、デプロイの後で Coolify の
+`manual-screenshots-dev` / `-main` が撮る（`coolify/apps/manual-screenshots/README.md`）。
+マニュアルの本文は従来どおり `./assets/screenshots/<id>.png` と書き、ビルドのときに
+`/manual-media/shots/<id>.png` の URL へ置き換わる（nextjs-web
+`src/lib/remark-manual-screenshots.ts`）。画像がまだ無い環境では「準備中」の代わりの
+画像が出る。撮った画像を手元のマニュアルで見るには、nextjs-web を
+`MANUAL_SHOT_DIR=$PWD/.shots-out` で起動する（`--locales` で撮ると manifest.json も書く）。
+
+以前は PNG をコミットしていたが、撮り直すたびに 80 MB 前後が履歴に積もり、
+2026-12 には履歴の 300 MB 超を占めてデプロイの clone を遅くしていたので、
+履歴ごと消した。
 
 ## 通し確認（smoke-flows.ts）
 
@@ -283,13 +293,15 @@ app :3130）。`--reuse` は起動済みのスタックに対して走らせる�
 2. マニュアルページ（`content/manual/**.md`）に以下を書く:
    - frontmatter: `screenshots: [<id>]`
    - 本文: `![説明](./assets/screenshots/<id>.png)`（ページ位置に応じた相対パス）
-3. `pnpm docs:shots:one -- --only <id>` で撮影。
-4. `pnpm docs:lint` が通ることを確認してコミット。
+3. `pnpm docs:shots:one -- --only <id>` で撮れることを手元で確かめる（PNG は
+   `.shots-out/` に出る。コミットしない）。
+4. `pnpm docs:lint` が通ることを確認してコミット（manifest.ts と本文だけ）。
+5. merge のあと `coolify/platform/deploy.sh manual-screenshots-dev` で環境の画像を
+   撮り直す（manifest.ts の変更で自動でも起動する）。
 
-> 本文の参照とマニフェスト登録はどちらが先でも構いません。撮影前でも
-> `scripts/placeholders.ts` が未撮影 id に一時 PNG を置くため、ビルドは通ります
-> （docs:shots がビルド前に自動実行）。プレースホルダは撮影で上書きされるので、
-> **灰色一色の PNG が残っていたら、その id の撮影が失敗している** サインです。
+> 本文の参照とマニフェスト登録はどちらが先でも構いません。ビルドは画像ファイルを
+> 必要としない（参照は URL に置き換わる）ので、撮る前でもビルドは通り、画面には
+> 「準備中」の代わりの画像が出ます。
 
 ## 開発中の機能を撮る（manifest の `env: "dev"`）
 
@@ -390,8 +402,9 @@ metabase-demo-build.py` の `build_labor_dashboard()`（カード・配置・`LA
   などは実行日で変わる。そういう画面は `clip` で外すか `mask` に領域を入れる。
   `page.clock` はクライアント側の時計しか固定できない（SSR の日付には効かない）
   ことに注意。
-- **検証**: `docs:verify` が撮り直し → コミット済み PNG と pixelmatch。
-  1 枚でも diff ≥ 0.1% なら fail。
+- **検証**: `docs:verify` が撮り直し → 前に撮った PNG（既定は `.shots-out/`、
+  `--against <dir>` で変えられる — サーバーの `~/manual-screenshots/dev` を写して渡す）と
+  pixelmatch。1 枚でも diff ≥ 0.1% なら fail。
 
 ## 既知の制約
 

@@ -4,7 +4,8 @@
  * 失敗（exit 1）:
  *   - マニュアル（frontmatter screenshots / 本文の画像参照）が manifest に
  *     ない id を参照している
- *   - 参照されている id の PNG がディスクにない
+ *   - （`--shots <dir>` を渡したときだけ）参照されている PNG がその置き場にない。
+ *     PNG は git に無い（撮影アプリが撮る）ので、既定ではファイルの有無を見ない
  *   - 本文の ```video フェンスが、動画の登録簿（walkthroughs/index.ts）に無い id を
  *     指している / その動画の載せ先（docPage）ではないページに置かれている
  *     （動画そのものは git に無いので、ファイルの有無は見ない）
@@ -22,7 +23,11 @@ import { walkthroughs } from "../walkthroughs";
 
 const HERE = join(fileURLToPath(import.meta.url), "../..");
 const MANUAL_DIR = resolve(HERE, "../../coolify/apps/nextjs-web/content/manual");
-const SHOT_DIR = join(MANUAL_DIR, "assets/screenshots");
+/** 撮った PNG の置き場（任意）。渡したときだけ PNG の有無も確かめる。 */
+const SHOT_DIR = (() => {
+  const i = process.argv.indexOf("--shots");
+  return i >= 0 ? resolve(process.argv[i + 1]) : null;
+})();
 
 const manifestIds = new Set(shots.map((s) => s.id));
 
@@ -90,7 +95,7 @@ for (const file of walk(MANUAL_DIR)) {
     if (!manifestIds.has(id)) {
       console.error(`✖ ${rel}: unknown screenshot id "${id}" (not in manifest.ts)`);
       errors++;
-    } else if (!existsSync(join(SHOT_DIR, `${id}.png`))) {
+    } else if (SHOT_DIR && !existsSync(join(SHOT_DIR, `${id}.png`))) {
       console.error(`✖ ${rel}: screenshot "${id}" referenced but PNG missing — run docs:shots:one -- --only ${id}`);
       errors++;
     }
@@ -103,7 +108,7 @@ for (const file of walk(MANUAL_DIR)) {
     if (!manifestIds.has(id)) {
       console.error(`✖ ${rel}: unknown screenshot id "${id}" (not in manifest.ts)`);
       errors++;
-    } else if (!existsSync(join(SHOT_DIR, pngFile))) {
+    } else if (SHOT_DIR && !existsSync(join(SHOT_DIR, pngFile))) {
       console.error(
         `✖ ${rel}: screenshot "${pngFile}" referenced but PNG missing — run docs:shots:one -- --only ${id}` +
           (pngFile !== `${id}.png` ? ` --locale ${pngFile.split(".").at(-2)}` : ""),

@@ -38,7 +38,11 @@ import { ZoomableImage } from "./ZoomableImage";
 
 function DocsImage(props: ImgHTMLAttributes<HTMLImageElement>) {
   const { src } = props;
-  const isExternal = typeof src === "string" && /^https?:\/\//.test(src);
+  // 外部 URL と、撮影アプリが配る画面イメージ（/manual-media/ — ビルドに無いので
+  // サイズが分からず、Next の画像最適化も通せない）は素の <img> で出す。
+  const isExternal =
+    typeof src === "string" &&
+    (/^https?:\/\//.test(src) || src.startsWith("/manual-media/"));
   return <ZoomableImage {...props} isExternal={isExternal} />;
 }
 

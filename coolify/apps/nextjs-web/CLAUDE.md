@@ -327,9 +327,15 @@ kinds**: process swimlanes are `tools/swimlane` DSL → build-time SVG under
 (same names as StatusBadge; classDefs are injected), keep the three languages'
 diagrams structurally identical (the test enforces it), and in en/zh keep the
 on-screen Japanese label with the glossary term under it (`"下書き<br/>Draft"`).
-Screenshots:
-`content/manual/assets/screenshots/<id>.png`, captured/linted by
-`tools/docs-screenshots` (see its README).
+Screenshots are **not in git**: the markdown still writes
+`./assets/screenshots/<id>.png`, `lib/remark-manual-screenshots.ts` rewrites that at
+build time to `/manual-media/shots/<id>.png` (it must run before fumadocs'
+remark-image, hence the function form of `remarkPlugins`), and the files are captured
+after deploy by the Coolify app `manual-screenshots-*` into a host dir this app mounts
+read-only (`MANUAL_SHOT_DIR`, allow-list = `manifest.json`; missing → a placeholder
+SVG, never a 404). en/zh fall back to ja. Capture definitions stay in
+`tools/docs-screenshots/manifest.ts` (see its README); a test fails if a PNG is
+committed under `content/manual/assets/screenshots/`.
 
 **Videos** — a ```` ```video ```` fence whose body is a walkthrough id
 (`process-sales`) becomes `<ManualVideo id>` (`lib/remark-manual-video.ts` →

@@ -19,6 +19,8 @@
 #   ./deploy.sh db-migrate-main  apply DB migrations to ckk-db-main (通常は push で自動)
 #   ./deploy.sh manual-videos-dev   マニュアルの動画を録り直す（dev。画面が変わったとき）
 #   ./deploy.sh manual-videos-main  同上・本番
+#   ./deploy.sh manual-screenshots-dev   マニュアルの画面イメージを撮り直す（dev）
+#   ./deploy.sh manual-screenshots-main  同上・本番
 #   ./deploy.sh ckk-db-dev       ⚠ DB コンテナを作り直す（イメージ更新時のみ）
 #   ./deploy.sh ckk-db-main      ⚠ 同上・本番
 #
@@ -29,7 +31,7 @@
 
 set -euo pipefail
 
-USAGE="usage: deploy.sh dev|main|admin-dev|admin-main|kiosk-dev|kiosk-main|portal-dev|portal-main|po-extract-dev|po-extract-main|intake-gateway|kot-import|gh-runner-dev|gh-runner-main|db-migrate-dev|db-migrate-main|manual-videos-dev|manual-videos-main|ckk-db-dev|ckk-db-main [git-sha]"
+USAGE="usage: deploy.sh dev|main|admin-dev|admin-main|kiosk-dev|kiosk-main|portal-dev|portal-main|po-extract-dev|po-extract-main|intake-gateway|kot-import|gh-runner-dev|gh-runner-main|db-migrate-dev|db-migrate-main|manual-videos-dev|manual-videos-main|manual-screenshots-dev|manual-screenshots-main|ckk-db-dev|ckk-db-main [git-sha]"
 TARGET=${1:?$USAGE}
 SHA=${2:-}
 case "$TARGET" in
@@ -49,6 +51,7 @@ case "$TARGET" in
   db-migrate-dev)         APP_NAME=db-migrate-dev ;;
   db-migrate-main)        APP_NAME=db-migrate-main ;;
   manual-videos-dev|manual-videos-main) APP_NAME=$TARGET ;;
+  manual-screenshots-dev|manual-screenshots-main) APP_NAME=$TARGET ;;
   ckk-db-dev|ckk-db-main) APP_NAME=$TARGET ;;
   *) echo "unknown target: $TARGET"; echo "$USAGE"; exit 1 ;;
 esac

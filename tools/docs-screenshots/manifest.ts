@@ -1,7 +1,10 @@
 /**
  * manifest.ts — スクリーンショットの単一の真実源。
  *
- * 各エントリが 1 枚の PNG（content/manual/assets/screenshots/<id>.png）になる。
+ * 各エントリが 1 枚の PNG（<id>.png）になる。PNG は git に入れない — 撮影アプリ
+ * （coolify/apps/manual-screenshots）がホストの置き場に書き、nextjs-web が
+ * /manual-media/shots/<id>.png で配る。本文は従来どおり
+ * `./assets/screenshots/<id>.png` と書く（ビルド時に URL へ置き換わる）。
  * マニュアル側は frontmatter `screenshots: [<id>]` + 本文の相対画像参照で使う
  * （両者は scripts/lint-screenshots.ts が manifest と突き合わせて検証する）。
  *

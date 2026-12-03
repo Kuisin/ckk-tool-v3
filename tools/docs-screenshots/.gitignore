@@ -3,3 +3,6 @@ node_modules/
 .verify-out/
 test-results/
 playwright-report/
+
+# 撮った画面イメージ（git に入れない — coolify/apps/manual-screenshots が撮る）
+.shots-out/
