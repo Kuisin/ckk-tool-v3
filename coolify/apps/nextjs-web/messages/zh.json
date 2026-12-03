@@ -5590,8 +5590,7 @@
       "status": "状况"
     },
     "portalShell": {
-      "cKKPartnerPortal": "CKK 客户门户",
-      "chuetsuToolWorks": "中越工具制作所"
+      "cKKPartnerPortal": "CKK 客户门户"
     },
     "linkActions": {
       "otpInvalid": "验证码不正确或已过期。",

@@ -156,6 +156,9 @@ async function main(): Promise<void> {
     }
     check("書類の一覧に行がある", byType.size > 0, hrefs.slice(0, 5));
     for (const [type, href] of byType) await open(p, href, `書類の詳細（${type}）`);
+    // アカウントでログインした人には一覧へ戻るリンクがある。
+    const back = await p.locator('main a[href="/portal/documents"]').count();
+    check("アカウントの詳細には一覧へ戻るリンクがある", back > 0, back);
   }
   await openFirstDetail(p, "/portal/orders", "/portal/orders/", "注文");
   await openFirstDetail(p, "/portal/forms", "/portal/forms/", "フォーム");
@@ -182,6 +185,14 @@ async function main(): Promise<void> {
     l.url().includes("/portal/documents/quotes/") && !/Application error|Internal Server Error/.test(linkBody),
     l.url(),
   );
+  // 書類リンクのセッションは 1 件だけを見せる — 一覧へ戻るリンクを出さない。
+  const listLinks = await l.locator('main a[href="/portal/documents"]').count();
+  check("書類リンクの詳細に一覧へのリンクが無い", listLinks === 0, listLinks);
+  // フッターは既定の自社法人の名前（固定の文字列ではない）。
+  const company = sql("SELECT name->>'ja' FROM app.own_companies WHERE is_default AND is_active LIMIT 1");
+  const footer = (await l.locator("footer").innerText().catch(() => "")).trim();
+  check("フッターに自社法人の名前が出る", company !== "" && footer.includes(company), { footer, company });
+  check("フッターに仮置きの社名が無い", !footer.includes("中越"), footer);
   const used = Number(sql(`SELECT use_count FROM app.portal_document_links WHERE id = '${LINK_ID}'`));
   console.log(`      書類リンクの利用回数: ${used}`);
   await linkCtx.close();
