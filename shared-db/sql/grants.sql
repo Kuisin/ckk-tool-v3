@@ -260,12 +260,58 @@ GRANT UPDATE (updated_at)    ON app.own_companies TO kiosk;
 GRANT INSERT                 ON app.outsource_orders, app.items, app.wip_states TO kiosk;
 COMMIT;
 
--- ── portal: 取引先ポータル（社外向けアプリ）────────────────────────────────
--- ロールだけ先に用意する。権限は社外向けアプリ（nextjs-portal）と一緒に、
--- そのアプリの問い合わせをこのロールで流す検査と併せて入れる — 使われて
--- いない権限の一覧を推測で書かない。それまでは何も読めず、何も書けない。
+-- ── portal: 取引先ポータル（社外向けアプリ app-ex.ckk-tool.co.jp）──────────
+-- インターネットに出るのはこのロールで繋ぐアプリだけ。**許可リストのみ**:
+-- ここに書いた表・列しか読めず、書けない。既定権限も一括の GRANT も付けない —
+-- 新しい表は、ここに足すまでポータルからは見えない（閉じた側へ倒す）。
+--
+-- 一覧は、ポータルのイメージを実際にこのロールで動かして流れた問い合わせから
+-- 作った（tools/docs-screenshots/e2e-portal.ts が CI で同じことをする）。
+-- ★ ポータルの問い合わせを足したら、ここと ci/sql-tests/role-privileges.sql に
+--   足すこと。足し忘れは e2e-portal が `permission denied` で止める。
+--
+-- 行の絞り込み（この取引先の書類だけ）はアプリの側（lib/portal-access.ts）。
+-- ここで閉じているのは「ポータルに用の無い表」— 社員・権限・設定・原価・
+-- 在庫・製造・監査には一切届かない。
+BEGIN;
 REVOKE ALL ON ALL TABLES    IN SCHEMA app FROM portal;
 REVOKE ALL ON ALL SEQUENCES IN SCHEMA app FROM portal;
+GRANT USAGE ON SCHEMA app TO portal;
+
+-- 自分の認証まわり
+GRANT SELECT                         ON app.portal_accounts, app.portal_grants TO portal;
+GRANT UPDATE (last_login_at, updated_at) ON app.portal_accounts TO portal;
+GRANT SELECT, INSERT, UPDATE         ON app.portal_sessions TO portal;
+GRANT SELECT, INSERT, UPDATE, DELETE ON app.portal_login_challenges, app.portal_rate_limits TO portal;
+GRANT SELECT                         ON app.portal_backup_codes TO portal;
+GRANT UPDATE (used_at, used_ip)      ON app.portal_backup_codes TO portal;
+-- 書類リンク: 読むことと、利用回数を数えることだけ（発行・失効は社内アプリ）。
+GRANT SELECT                         ON app.portal_document_links TO portal;
+GRANT UPDATE (use_count, last_used_at) ON app.portal_document_links TO portal;
+
+-- 記録は書くだけ（RETURNING のため id だけ読める）。
+GRANT INSERT ON app.portal_access_logs, app.login_attempts TO portal;
+GRANT SELECT (id) ON app.portal_access_logs, app.login_attempts TO portal;
+GRANT USAGE ON SEQUENCE app.login_attempts_id_seq TO portal;
+
+-- 取引先に見せる書類（読むだけ）
+GRANT SELECT ON
+  app.business_partners,
+  app.quotes,
+  app.order_acceptances, app.order_lines,
+  app.delivery_orders, app.delivery_order_items,
+  app.delivery_notes, app.delivery_note_items,
+  app.invoices, app.invoice_items,
+  app.items,
+  app.forms, app.form_responses,
+  app.files
+TO portal;
+-- 顧客属性は書類の表示に要る列だけ（与信・科目コード・許容幅は見せない）。
+GRANT SELECT (bp_id, tax_type, tax_category_id, billing_bp_id) ON app.bp_customer_attrs TO portal;
+
+-- /api/health（Coolify のヘルスチェック）がマイグレーションの適用状況を読む。
+GRANT SELECT ON public._prisma_migrations TO portal;
+COMMIT;
 
 -- ── kot_ro: Metabase / reporting (read-only) ─────────────────────────
 GRANT USAGE ON SCHEMA kot, directory TO kot_ro;

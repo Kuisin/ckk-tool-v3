@@ -22,7 +22,7 @@ import { checkPermission, sessionUserId } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { isDevFeatureEnabled } from "@/lib/dev-features";
 import { correlationRef } from "@/lib/login-attempts";
-import { appBaseUrl } from "@/lib/mailer";
+import { portalBaseUrl } from "@/lib/mailer";
 import { PORTAL_DOCUMENT_TYPES } from "@/lib/portal-documents-core";
 import {
   mintPortalLink,
@@ -442,7 +442,7 @@ async function mintLink(
       expiresAt: new Date(Date.now() + v.days * 24 * 60 * 60 * 1000),
       createdBy: actorId,
     },
-    appBaseUrl(),
+    portalBaseUrl(),
   );
   if (!result.ok) return actionError(result.error);
 

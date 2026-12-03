@@ -46,3 +46,5 @@ next-env.d.ts
 
 # prisma (generated from shared-db schema)
 /generated/
+/.next-portal/
+/.surface-stash/

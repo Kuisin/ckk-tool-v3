@@ -34,6 +34,10 @@ import {
  */
 export const getCurrentPreferences = cache(
   async (): Promise<DisplayPreferences> => {
+    // 社外向けポータルのイメージには社員のセッションが無い（Auth.js の秘密も
+    // 渡していない）。auth() を呼ぶと要求のたびに MissingSecret を記録するだけ
+    // なので、呼ばずに既定を返す。ポータルの言語はアカウントの設定が決める。
+    if (process.env.APP_SURFACE === "portal") return DEFAULT_PREFERENCES;
     const session = await auth();
     const username = (session?.user as { username?: string } | undefined)
       ?.username;

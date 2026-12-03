@@ -83,6 +83,9 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  // 社外向けポータルのビルドを社内アプリの .next と並べて置けるように
+  // （tools/ci/local-check.sh の portal 段。Docker のビルドでは使わない）。
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   // Emit a self-contained server bundle (.next/standalone) for a lean Docker image.
   output: "standalone",
   // pnpm workspace: 共有パッケージは TS ソースのまま取り込む（ビルドなし）。

@@ -275,6 +275,10 @@ export async function verifyPortalBackupCode(
 
 async function touchLastLogin(accountId: string): Promise<void> {
   await prisma.portalAccount
-    .update({ where: { id: accountId }, data: { lastLoginAt: new Date() } })
+    .update({
+      where: { id: accountId },
+      data: { lastLoginAt: new Date() },
+      select: { id: true },
+    })
     .catch(() => {});
 }

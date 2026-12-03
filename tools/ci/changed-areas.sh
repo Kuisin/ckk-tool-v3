@@ -47,6 +47,7 @@ skip_web() {
     external/* | design-preview/*) return 0 ;;
     coolify/common/* | coolify/platform/*) return 0 ;;
     coolify/apps/nextjs-web/* | coolify/apps/nextjs-kiosk/*) return 1 ;;
+    coolify/apps/nextjs-portal/*) return 1 ;; # 社外向けポータルのイメージ（ソースは nextjs-web）
     coolify/apps/*) return 0 ;; # Python のサービス等（別ジョブが見る）
     # 動画の登録簿。マニュアル本文の ```video フェンスと突き合わせる単体試験
     # （nextjs-web の manual-videos-content.test.ts）が読むので web を回す。

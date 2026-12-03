@@ -507,6 +507,44 @@ jobs:
           path: /tmp/page-load-report.json
           if-no-files-found: ignore
 
+  # 社外向けポータル（app-ex.ckk-tool.co.jp）— 社内アプリと同じソースから、ポータルの
+  # ルートだけを残して作る別のイメージ（coolify/apps/nextjs-portal/Dockerfile）。
+  # ここでは同じ手順でビルドして、DB ロール `portal`（grants.sql の許可リスト）で
+  # 起動し、(1) 社内のページ・API が入っていないこと (2) 権限の欠けが無いことを見る。
+  # 足りない権限は本番でしか出ない種類の欠陥なので、merge の前にここで踏む。
+  portal:
+    name: nextjs-portal — 社外向けポータルの面と DB ロール (Playwright)
+    needs: changes
+    if: needs.changes.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install (frozen lockfile, workspace root)
+        run: pnpm install --frozen-lockfile
+      - name: Install shared-db（workspace 外 — 自前の lockfile）
+        run: pnpm install --frozen-lockfile --ignore-workspace
+        working-directory: shared-db
+      - name: Install docs-screenshots（workspace 外）+ Chromium
+        run: |
+          pnpm install --frozen-lockfile --ignore-workspace
+          pnpm exec playwright install --with-deps chromium
+        working-directory: tools/docs-screenshots
+      - name: Sync Prisma schema (shared-db) + generate client
+        run: pnpm db:sync-schema && pnpm db:generate
+        working-directory: coolify/apps/nextjs-web
+      - name: Seed → ポータルの面でビルド → portal ロールで起動 → e2e-portal.ts
+        run: pnpm e2e:portal
+        working-directory: tools/docs-screenshots
+
   # 業務の通し操作 — 販売 / 購買 / 生産 / 出荷 / 請求 の流れを、マニュアルのプロセス編と
   # 同じ順に**実際に画面で最後まで行う**（書類を作り、承認し、出荷し、請求書を出す）。
   # 上の pages は「開けるか」しか見ないので、保存が効かない・承認しても次へ進めない、

@@ -28,7 +28,7 @@ import "server-only";
 import { prisma } from "./db";
 import { type LocalizedTextInput, localized } from "./format";
 import { type Locale, normalizeLocale } from "./i18n";
-import { appBaseUrl } from "./mailer";
+import { portalBaseUrl } from "./mailer";
 import { isLivePortalGrant } from "./portal-access-core";
 import {
   type PortalGuideScope,
@@ -182,7 +182,7 @@ async function scopeOf(account: AccountRow): Promise<PortalGuideScope> {
 }
 
 async function pageOf(account: AccountRow): Promise<PortalGuidePage> {
-  const base = appBaseUrl();
+  const base = portalBaseUrl();
   const [scope, rep] = await Promise.all([
     scopeOf(account),
     salesRepFor(account.bpId),
