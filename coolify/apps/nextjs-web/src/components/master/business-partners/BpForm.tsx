@@ -45,7 +45,6 @@ import {
   bankAccountTypeOptions,
   bpRoleLabel,
   deliveryToleranceBasisOptions,
-  invoiceMethodOptions,
   vendorTypeOptions,
 } from "@/lib/enum-labels";
 import { fieldHelp } from "@/lib/field-help";
@@ -68,7 +67,6 @@ function bpFormSchema(tr: ReturnType<typeof useTranslations>) {
         creditLimit: optionalNumber,
         taxCategoryId: z.string().nullable(),
         taxType: z.string(),
-        invoiceMethod: z.string(),
         isConsignment: z.boolean(),
         // 過不足納品（§8）— 幅は空欄可（未設定 = その側を認めない）。
         deliveryToleranceBasis: z.string(),
@@ -172,7 +170,6 @@ export function BpForm({
             ? String(initial.customer.taxCategoryId)
             : null,
         taxType: initial?.customer?.taxType ?? "TAXABLE",
-        invoiceMethod: initial?.customer?.invoiceMethod ?? "EMAIL",
         isConsignment: initial?.customer?.isConsignment ?? false,
         deliveryToleranceBasis:
           initial?.customer?.deliveryToleranceBasis ?? "PERCENT",
@@ -243,9 +240,6 @@ export function BpForm({
             taxType: values.customer.taxType as NonNullable<
               BpInput["customer"]
             >["taxType"],
-            invoiceMethod: values.customer.invoiceMethod as NonNullable<
-              BpInput["customer"]
-            >["invoiceMethod"],
             isConsignment: values.customer.isConsignment,
             deliveryToleranceBasis: values.customer
               .deliveryToleranceBasis as NonNullable<
@@ -443,15 +437,6 @@ export function BpForm({
               }
               placeholder={tr("master.taxCategories.followProduct")}
               {...form.getInputProps("customer.taxCategoryId")}
-            />
-            <Select
-              data={invoiceMethodOptions(locale)}
-              label={
-                <HelpLabel
-                  {...fieldHelp(tr, "businessPartner", "invoiceMethod")}
-                />
-              }
-              {...form.getInputProps("customer.invoiceMethod")}
             />
           </SimpleGrid>
           <Checkbox

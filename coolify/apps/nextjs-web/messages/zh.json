@@ -5549,7 +5549,7 @@
     },
     "portalLinkTerms": {
       "title": "外部访问的有效期限",
-      "partnerTab": "门户",
+      "partnerTab": "单据发送",
       "allDocuments": "所有单据（全局默认）",
       "days": "{days} 天",
       "daysSuffix": " 天",
@@ -8973,17 +8973,6 @@
       "priceListToolOnlyForRegrind": "只有再研磨服务的价格表可以设置适用刀具",
       "priceListToolMustBeProduct": "适用刀具请选择产品（含他社产品）"
     },
-    "quoteMail": {
-      "subject": "报价单 {number}",
-      "salutationCompany": "{company}：",
-      "salutationPerson": "{company}\n{person} 您好：",
-      "body": "感谢您一直以来的关照。\n现发送报价单 {number}，请通过以下链接查阅（可下载 PDF）。",
-      "validUntil": "有效期限：{date}",
-      "closing": "如有任何疑问，请随时与我们联系。\n今后也请多多关照。",
-      "contact": "负责人：{name}",
-      "contactWithEmail": "负责人：{name}（{email}）",
-      "linkNote": "打开链接后，我们会向本邮件地址发送验证码。链接有效期至：{date}"
-    },
     "priceListCompanySync": {
       "sectionTitle": "其他公司的价格表",
       "sectionDescription": "其他开具公司也有同一客户 × 品目（× 刀具）的价格表。价格表按公司分别管理，报价单和订单确认书只使用其开具公司的价格表。",
@@ -9912,7 +9901,8 @@
       "webhook_endpoints": "Webhook 接收地址",
       "own_companies": "本公司法人",
       "machine_models": "机型",
-      "portal_link_terms": "外部访问的默认有效期限"
+      "portal_link_terms": "外部访问的默认有效期限",
+      "bp_document_dispatch_settings": "单据发送方式"
     },
     "change": {
       "pair": "{label}: {before} → {after}",
@@ -10793,10 +10783,6 @@
         "label": "税务类别",
         "summary": "消费税的处理方式，用于请款单和报价单的计算。"
       },
-      "invoiceMethod": {
-        "label": "请款单寄送方式",
-        "summary": "请款单通过邮件、传真、邮寄还是门户方式送达。"
-      },
       "consignment": {
         "label": "委托销售对象",
         "summary": "是否为委托销售对象。仅对进行委托销售的对象开启此项。"
@@ -11540,5 +11526,104 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "tab": "发送",
+    "title": "发送",
+    "method": {
+      "EMAIL": "邮件",
+      "PORTAL": "门户",
+      "POST": "邮寄",
+      "FAX": "传真"
+    },
+    "mode": {
+      "OPTIONAL": "可选",
+      "REQUIRED": "必须发送",
+      "REQUIRED_ON_ISSUE": "发行时必须"
+    },
+    "modeHint": {
+      "OPTIONAL": "发行时选择是否发送（默认不发送）。",
+      "REQUIRED": "发送邮件之前不算已发送。可以在发行之后发送。",
+      "REQUIRED_ON_ISSUE": "与发行同时发送。无法发送时不能发行。"
+    },
+    "mailLabel": {
+      "OPTIONAL": "通过邮件发送",
+      "REQUIRED": "通过邮件发送（必须）",
+      "REQUIRED_ON_ISSUE": "通过邮件发送（发行时必须）"
+    },
+    "block": {
+      "portalDisabled": "此环境未启用客户门户，无法通过邮件和门户发送。",
+      "mailerNotConfigured": "此环境未设置邮件发送。",
+      "noRecipient": "没有收件邮箱。请在业务伙伴的“单据发送”中设置收件人。",
+      "notSelected": "此业务伙伴未设置为以此方式发送。",
+      "notIssued": "只能发送已发行的单据。",
+      "notFound": "未找到单据。",
+      "notVisible": "此单据尚不能发送给外部（或已过期）。",
+      "emailRequired": "此业务伙伴必须通过邮件发送。从“发送”标签页发送邮件后即为已发送。"
+    },
+    "recipientTo": "收件人：{name}（{email}）",
+    "recipientCc": "抄送：{email}",
+    "portalOnIssue": "发行后会在门户上显示（即为已发送）。",
+    "portalNoAccount": "此业务伙伴没有门户账号，即使在门户上显示也没有人查看。",
+    "markNow": {
+      "POST": "标记为已邮寄",
+      "FAX": "标记为已传真"
+    },
+    "markLaterNote": "发送后用“标记为完成”记录。",
+    "issueBlocked": "此业务伙伴要求“发行时必须”发送邮件，但当前无法发送。请先设置收件人再发行。",
+    "markFailed": "无法记录发送",
+    "mailFailedTitle": "无法发送邮件",
+    "mailSent": "已发送至 {emails}",
+    "mailSentTitle": "已发送",
+    "mailPartlyFailed": "无法发送至 {emails}。请稍后从“发送”标签页重新发送。",
+    "marked": "已标记为完成",
+    "noMethods": "此业务伙伴未设置发送方式（可在业务伙伴的“单据发送”中设置）。",
+    "doneAt": "完成 {date}",
+    "notAvailable": "此环境不可用",
+    "notDoneRequired": "未发送",
+    "notDone": "未完成",
+    "resend": "再次通过邮件发送",
+    "sendMail": "通过邮件发送",
+    "markDone": "标记为完成",
+    "openTab": "打开发送",
+    "outstanding": "尚未完成的发送：{methods}",
+    "mailRequiredTitle": "需要通过邮件发送",
+    "outstandingTitle": "仍有未完成的发送",
+    "saveFailed": "无法保存发送方式",
+    "settingIssue": {
+      "noMethod": "请至少选择一种发送方式",
+      "modeWithoutEmail": "只有选择邮件时才能选择邮件模式",
+      "emailWithoutMode": "请选择邮件模式",
+      "forcedNeedsTo": "“必须发送”和“发行时必须”需要收件人（To）",
+      "invalidEmail": "有格式不正确的邮箱地址"
+    },
+    "settings": {
+      "legacyQuotes": "未设置 — 发行时可选择是否通过邮件发送（发送至联系人的地址）。",
+      "legacyOther": "未设置 — 不通过邮件发送。手动标记为已发送。",
+      "inheritedFromParent": "正在使用上级业务伙伴的设置",
+      "methods": "发送方式",
+      "emailMode": "邮件模式",
+      "emailTo": "收件人（To）",
+      "emailToContacts": "联系人的地址（主要联系人 → 其他联系人 → 公司）",
+      "emailCc": "抄送",
+      "openTracking": "打开估计",
+      "openTrackingHint": "在邮件中加入 1×1 的图片，记录被打开的估计。部分邮件软件不会记录或会自动记录，因此仅作为估计使用。",
+      "emailToHintOptional": "留空则发送至联系人的地址。",
+      "emailToHintForced": "必填。只发送到这里填写的地址。",
+      "emailCcHint": "每个地址单独发送一封邮件（链接按地址分别生成）。",
+      "clear": "清除设置（恢复默认处理）"
+    }
+  },
+  "documentMail": {
+    "subject": "{doc} {number} 的发送",
+    "salutationCompany": "{company} 敬启",
+    "salutationPerson": "{company}\n{person} 先生/女士",
+    "body": "承蒙一直以来的关照。\n现发送{doc} {number}。请通过下方链接查看（可下载 PDF）。",
+    "linkNote": "打开链接后，验证码将发送至此邮箱地址。链接有效期：{date}",
+    "validUntil": "报价单有效期：{date}",
+    "dueDate": "付款期日：{date}",
+    "closing": "如有任何疑问，请随时联系我们。\n今后也请多多关照。",
+    "contact": "负责人：{name}",
+    "contactWithEmail": "负责人：{name}（{email}）"
   }
 }

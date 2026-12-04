@@ -115,21 +115,17 @@ Open the PDF tab to view the finished quote, or download it and print it. After 
 
 > 💡 If issuing shows「発行しました（PDF 生成に失敗）」(issued, PDF generation failed), press「**再生成**」(regenerate) on the PDF tab to make it again.
 
-## Notifying the customer by email
+## Sending (email, portal, post, fax)
 
-If you tick「**発行後に顧客へメール送付する**」(email the customer after issuing) on the issue screen, an email is sent to the customer once the quote is issued and its PDF is saved.
+Each partner has its own **sending methods** for quotes (the 「**書類の送付**」 (Send documents) tab in [Business partners](/manual/en/operations/masters/business-partner/user)): any combination of email, portal, post and fax. For a partner with no setting, you can choose to email it when issuing, as before (to the contact's address).
 
-- **The PDF is not attached.** The email contains a **link** to the quote. When the link is opened, a **verification code** is sent to that email address; after entering it, the customer can see the quote and its PDF. Even if the email is forwarded or reaches the wrong person, it cannot be opened without access to the recipient's mailbox.
-- **The link expires at the end of the quote's valid-until date.** Once the quote has expired, the link no longer opens.
-- **The recipient** is chosen automatically: branch first, then head office; the primary contact, then other contacts, then the company email address. The recipient is shown under the checkbox on the issue screen — check it before issuing.
-- The email is written in the customer's **document language** (business partner master). Replies go to the **sales rep**.
-- Who it was sent to is recorded on the「**履歴**」(History) tab. Sent links can be checked and revoked in 「**書類リンク**」 (Document links) below the list in the [Partner portal](/manual/en/operations/integrations/portal/user) (`XP11`). If the quote's detail screen shows the 「**ポータル共有**」 (Portal sharing) tab, you can also check and revoke them there.
-
-To send it later (if you did not, or could not, send it when issuing), choose「**メールで送付**」(Send by email) from the「**…**」menu at the top right (issued quotes within their valid period only).
-
-> ⚠️ It cannot be sent in these cases; the checkbox is cleared and the reason is shown:
-> - No email address is registered for the customer (including branches and contacts) → register one in the [business partner master](/manual/en/operations/masters/business-partner/user).
-> - The partner portal is not enabled in this environment, or email sending is not set up → ask your administrator. Until then, download the PDF and send it yourself.
+- **When issuing**, the issue screen shows a 「**送付**」 (Sending) section where you choose to email it and/or mark post / fax as done.
+- Email works one of three ways per partner: **Optional** (you choose; off by default) / **Required** (sending stays outstanding until the email goes out; you may send it after issuing) / **Required on issue** (sent together with issuing; if it cannot be sent, the document cannot be issued).
+- **The PDF is not attached.** The email contains a **link**. Opening it sends a **verification code** to that address, and the code opens the document and its PDF. Nobody without that mailbox can open it. Each recipient gets their own email and link.
+- The link lasts the **default number of days** set in [Partner portal](/manual/en/operations/integrations/portal/user) and on the partner. A quote link never lasts past the **quote's valid-until date**.
+- **Portal** counts as done as soon as the document is issued (if the partner has no portal account, nobody will see it).
+- To email it later or mark post / fax as done, open the 「**送付**」 (Send) tab on the detail screen. While a required method is outstanding, a card appears at the top of the detail screen.
+- Where the partner portal is not available, email and portal cannot be used (only post and fax).
 
 ## Recording what happens after issuing
 

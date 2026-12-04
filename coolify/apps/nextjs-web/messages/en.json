@@ -5549,7 +5549,7 @@
     },
     "portalLinkTerms": {
       "title": "External access expiry",
-      "partnerTab": "Portal",
+      "partnerTab": "Send documents",
       "allDocuments": "All documents (global default)",
       "days": "{days} days",
       "daysSuffix": " days",
@@ -8973,17 +8973,6 @@
       "priceListToolOnlyForRegrind": "A target tool can be set only on a regrind item’s price list",
       "priceListToolMustBeProduct": "Select a product (including external products) as the target tool"
     },
-    "quoteMail": {
-      "subject": "Quote {number}",
-      "salutationCompany": "Dear {company},",
-      "salutationPerson": "Dear {person} ({company}),",
-      "body": "Thank you for your continued business.\nWe are sending you quote {number}. Please view it at the link below (you can download the PDF there).",
-      "validUntil": "Valid until: {date}",
-      "closing": "If you have any questions, please do not hesitate to contact us.\nKind regards,",
-      "contact": "Contact: {name}",
-      "contactWithEmail": "Contact: {name} ({email})",
-      "linkNote": "When you open the link, a verification code is sent to this email address. The link expires on {date}."
-    },
     "priceListCompanySync": {
       "sectionTitle": "Other companies' price lists",
       "sectionDescription": "Another issuing company has a price list for the same customer and item (and tool). Price lists are kept per company, and quotes and order acceptances use only their issuing company's price list.",
@@ -9912,7 +9901,8 @@
       "webhook_endpoints": "Webhook endpoint",
       "own_companies": "Own companies",
       "machine_models": "Machine models",
-      "portal_link_terms": "Default external access expiry"
+      "portal_link_terms": "Default external access expiry",
+      "bp_document_dispatch_settings": "Document sending settings"
     },
     "change": {
       "pair": "{label}: {before} → {after}",
@@ -10793,10 +10783,6 @@
         "label": "Tax type",
         "summary": "How consumption tax is treated. Used in invoice and quote calculations."
       },
-      "invoiceMethod": {
-        "label": "Invoice delivery method",
-        "summary": "How the invoice is delivered — Email, Fax, Post, or Portal."
-      },
       "consignment": {
         "label": "Consignment partner",
         "summary": "Whether this partner is a consignment sales partner. Turn this on only for partners you do consignment sales with."
@@ -11540,5 +11526,104 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "tab": "Send",
+    "title": "Sending",
+    "method": {
+      "EMAIL": "Email",
+      "PORTAL": "Portal",
+      "POST": "Post",
+      "FAX": "Fax"
+    },
+    "mode": {
+      "OPTIONAL": "Optional",
+      "REQUIRED": "Required",
+      "REQUIRED_ON_ISSUE": "Required on issue"
+    },
+    "modeHint": {
+      "OPTIONAL": "Choose whether to send when issuing (off by default).",
+      "REQUIRED": "The document is not sent until the email goes out. You may send it after issuing.",
+      "REQUIRED_ON_ISSUE": "Sent together with issuing. If it cannot be sent, the document cannot be issued."
+    },
+    "mailLabel": {
+      "OPTIONAL": "Send by email",
+      "REQUIRED": "Send by email (required)",
+      "REQUIRED_ON_ISSUE": "Send by email (required on issue)"
+    },
+    "block": {
+      "portalDisabled": "The partner portal is not enabled in this environment, so email and portal sending are not available.",
+      "mailerNotConfigured": "Email sending is not set up in this environment.",
+      "noRecipient": "There is no recipient email address. Set one under the partner's Send documents tab.",
+      "notSelected": "This partner is not set up to receive documents this way.",
+      "notIssued": "Only issued documents can be sent.",
+      "notFound": "Document not found.",
+      "notVisible": "This document cannot be sent to the partner yet (or it has expired).",
+      "emailRequired": "This partner requires sending by email. Send it from the Send tab and the document becomes sent."
+    },
+    "recipientTo": "To: {name} ({email})",
+    "recipientCc": "CC: {email}",
+    "portalOnIssue": "Issuing publishes it on the portal (that counts as sent).",
+    "portalNoAccount": "This partner has no portal account, so nobody will see it on the portal.",
+    "markNow": {
+      "POST": "Mark as posted",
+      "FAX": "Mark as faxed"
+    },
+    "markLaterNote": "Once sent, record it with Mark as done.",
+    "issueBlocked": "This partner requires email on issue, but it cannot be sent right now. Set a recipient before issuing.",
+    "markFailed": "Could not record the sending",
+    "mailFailedTitle": "Could not send the email",
+    "mailSent": "Sent to {emails}",
+    "mailSentTitle": "Sent",
+    "mailPartlyFailed": "Could not send to {emails}. Try again later from the Send tab.",
+    "marked": "Marked as done",
+    "noMethods": "No sending method is set for this partner (set it under the partner's Send documents tab).",
+    "doneAt": "Done {date}",
+    "notAvailable": "Not available here",
+    "notDoneRequired": "Not sent",
+    "notDone": "Not done",
+    "resend": "Send by email again",
+    "sendMail": "Send by email",
+    "markDone": "Mark as done",
+    "openTab": "Open sending",
+    "outstanding": "Still to do: {methods}",
+    "mailRequiredTitle": "Sending by email is required",
+    "outstandingTitle": "Sending is not finished",
+    "saveFailed": "Could not save the sending settings",
+    "settingIssue": {
+      "noMethod": "Choose at least one sending method",
+      "modeWithoutEmail": "An email mode can only be chosen with Email",
+      "emailWithoutMode": "Choose an email mode",
+      "forcedNeedsTo": "Required and Required on issue need a To address",
+      "invalidEmail": "Some email addresses are not valid"
+    },
+    "settings": {
+      "legacyQuotes": "Not set — you can choose to email it when issuing (to the contact's address).",
+      "legacyOther": "Not set — not sent by email. Mark it as sent by hand.",
+      "inheritedFromParent": "Using the parent partner's setting",
+      "methods": "Sending methods",
+      "emailMode": "Email mode",
+      "emailTo": "To",
+      "emailToContacts": "Contact's address (primary → other contacts → company)",
+      "emailCc": "CC",
+      "openTracking": "Open estimate",
+      "openTrackingHint": "Adds a 1×1 image to the email to record an estimate that it was opened. Some mail apps never record it or record it automatically, so treat it as an estimate only.",
+      "emailToHintOptional": "Leave blank to send to the contact's address.",
+      "emailToHintForced": "Required. Only these addresses receive it.",
+      "emailCcHint": "Each address gets its own email (each with its own link).",
+      "clear": "Clear the setting (back to the default handling)"
+    }
+  },
+  "documentMail": {
+    "subject": "{doc} {number}",
+    "salutationCompany": "Dear {company},",
+    "salutationPerson": "Dear {person} ({company}),",
+    "body": "Thank you for your continued business.\nWe are sending you {doc} {number}. Please view it at the link below (you can download the PDF there).",
+    "linkNote": "When you open the link, a verification code is sent to this email address. The link expires on {date}.",
+    "validUntil": "Quote valid until: {date}",
+    "dueDate": "Payment due: {date}",
+    "closing": "If you have any questions, please do not hesitate to contact us.\nKind regards,",
+    "contact": "Contact: {name}",
+    "contactWithEmail": "Contact: {name} ({email})"
   }
 }

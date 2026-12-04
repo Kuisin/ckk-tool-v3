@@ -101,6 +101,10 @@ import {
 } from "@/components/ui/AttachmentsPanel";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/buttons";
 import { DocNumber } from "@/components/ui/DocNumber";
+import {
+  DispatchActionCard,
+  DocumentDispatchPanel,
+} from "@/components/ui/DocumentDispatch";
 import { FieldValue } from "@/components/ui/FieldValue";
 import { customerF4 } from "@/components/ui/f4-presets";
 import { HelpLabel } from "@/components/ui/HelpLabel";
@@ -901,6 +905,11 @@ export function OrderAcceptanceDetail({
                 {a.status === "DRAFT" && (
                   <IntakeReviewPanel review={a.review} />
                 )}
+                <DispatchActionCard
+                  number={a.number}
+                  onOpen={() => setTab("dispatch")}
+                  type="order_acceptances"
+                />
                 <SummaryGrid>
                   <FieldValue
                     label={tr("common.number")}
@@ -1381,6 +1390,7 @@ export function OrderAcceptanceDetail({
                     {tr("settings.portal.portalSharing")}
                   </Tabs.Tab>
                 )}
+                <Tabs.Tab value="dispatch">{tr("dispatch.tab")}</Tabs.Tab>
                 <Tabs.Tab value="history">{tr("common.history")}</Tabs.Tab>
               </Tabs.List>
 
@@ -1409,6 +1419,13 @@ export function OrderAcceptanceDetail({
                   <PortalShareCard {...portalShare} />
                 </Tabs.Panel>
               )}
+
+              <Tabs.Panel pt="md" value="dispatch">
+                <DocumentDispatchPanel
+                  number={a.number}
+                  type="order_acceptances"
+                />
+              </Tabs.Panel>
 
               <Tabs.Panel pt="md" value="history">
                 <HistoryPanel entries={auditEntries} />

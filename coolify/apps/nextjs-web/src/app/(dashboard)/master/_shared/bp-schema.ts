@@ -107,7 +107,6 @@ export function customerAttrsInput(tr: Tr) {
       taxCategoryId: z.string().nullable().default(null),
       /** 旧・課税区分（enum）。移行期間中だけ二重に書く（§ 移行メモ）。 */
       taxType: z.enum(["TAXABLE", "EXEMPT", "REDUCED"]).default("TAXABLE"),
-      invoiceMethod: z.enum(["EMAIL", "FAX", "POST", "PORTAL"]),
       isConsignment: z.boolean(),
       // ── 過不足納品（§8）──────────────────────────────────────────────────
       // 幅は null = 未設定 = 0（その側の過不足を認めない）。% 基準の不足側だけ
@@ -187,7 +186,6 @@ export function customerAttrsData(
     // 請求は 10%」という食い違いがその期間だけ起きる。区分のコードが enum に無い
     // （管理者が足した区分）ときと「製品に従う」のときは、従来の既定 TAXABLE。
     taxType: legacyTaxType(taxCategoryCode),
-    invoiceMethod: v.invoiceMethod,
     isConsignment: v.isConsignment,
     deliveryToleranceBasis: v.deliveryToleranceBasis,
     deliveryToleranceUnder: v.deliveryToleranceUnder,

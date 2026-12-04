@@ -593,6 +593,14 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 許容の基準 / 許容範囲（過不足の） | Tolerance basis / Tolerance | 允许基准 / 允许范围 |
 | 請求単価 | Billing unit price | 请款单价 |
 | 送料 | Shipping cost | 运费 |
+| 送付（書類を取引先へ出すこと。詳細画面のタブ名） | Send / Sending | 发送 |
+| 書類の送付（取引先の設定タブ） | Send documents | 单据发送 |
+| 送付方法 | Sending methods | 发送方式 |
+| メール / ポータル / 郵送 / FAX（送付方法） | Email / Portal / Post / Fax | 邮件 / 门户 / 邮寄 / 传真 |
+| メールのモード | Email mode | 邮件模式 |
+| 任意 / 送付必須 / 発行時に必須（メールのモード） | Optional / Required / Required on issue | 可选 / 必须发送 / 发行时必须 |
+| 済みにする（郵送・FAX） | Mark as done | 标记为完成 |
+| 開封の目安 | Open estimate | 打开估计 |
 
 ### 3.11 承認
 

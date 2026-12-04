@@ -44,6 +44,7 @@ const POLYMORPHIC_MODELS = [
   "portalDocumentLink",
   "portalAccessLog",
   "inventoryMovement",
+  "documentDispatch",
 ];
 
 /** それらへ書く・参照の列で絞る呼び出し。 */

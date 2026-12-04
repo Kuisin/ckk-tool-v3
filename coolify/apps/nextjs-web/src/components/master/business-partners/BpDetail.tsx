@@ -41,6 +41,10 @@ import {
 import { BpRoleBadges } from "@/components/master/bp/BpRoleBadges";
 import { ContactsTable } from "@/components/master/bp/ContactsTable";
 import {
+  DispatchSettingsPanel,
+  type DispatchSettingsPanelProps,
+} from "@/components/master/business-partners/DispatchSettingsPanel";
+import {
   LinkTermPanel,
   type LinkTermPanelProps,
 } from "@/components/settings/portal/LinkTermPanel";
@@ -59,11 +63,7 @@ import {
 } from "@/components/ui/shells";
 import { useTabParam } from "@/hooks/useUrlState";
 import { useIsMobile } from "@/hooks/useViewport";
-import {
-  BP_ROLE_COLOR,
-  invoiceMethodLabel,
-  vendorTypeLabel,
-} from "@/lib/enum-labels";
+import { BP_ROLE_COLOR, vendorTypeLabel } from "@/lib/enum-labels";
 import { formatMoney } from "@/lib/format";
 import type { Tr } from "@/lib/i18n";
 
@@ -131,11 +131,14 @@ export function BpDetail({
   record,
   auditEntries,
   linkTerms = null,
+  dispatch,
 }: {
   record: BpDetailData;
   auditEntries: AuditEntry[];
   /** 社外アクセスの有効期限の既定。ポータルが無効な環境では null（タブを出さない）。 */
   linkTerms?: LinkTermPanelProps | null;
+  /** 書類種別ごとの送付方法（「書類の送付」タブ）。 */
+  dispatch: DispatchSettingsPanelProps;
 }) {
   const tr = useTranslations();
   const locale = useLocale();
@@ -217,11 +220,9 @@ export function BpDetail({
           <Tabs.Tab value="history">
             {tr("master.businessPartners.quoteAndOrderHistory")}
           </Tabs.Tab>
-          {linkTerms && (
-            <Tabs.Tab value="portal">
-              {tr("settings.portalLinkTerms.partnerTab")}
-            </Tabs.Tab>
-          )}
+          <Tabs.Tab value="dispatch">
+            {tr("settings.portalLinkTerms.partnerTab")}
+          </Tabs.Tab>
           <Tabs.Tab value="audit">{tr("common.history")}</Tabs.Tab>
         </Tabs.List>
 
@@ -277,13 +278,6 @@ export function BpDetail({
                     value={
                       customer.taxCategoryName ??
                       tr("master.taxCategories.followProduct")
-                    }
-                  />
-                  <FieldValue
-                    label={tr("master.businessPartners.invoiceDeliveryMethod")}
-                    value={
-                      invoiceMethodLabel(customer.invoiceMethod, locale) ??
-                      customer.invoiceMethod
                     }
                   />
                 </Group>
@@ -565,11 +559,12 @@ export function BpDetail({
           )}
         </Tabs.Panel>
 
-        {linkTerms && (
-          <Tabs.Panel pt="md" value="portal">
-            <LinkTermPanel {...linkTerms} />
-          </Tabs.Panel>
-        )}
+        <Tabs.Panel pt="md" value="dispatch">
+          <Stack gap="xl">
+            <DispatchSettingsPanel {...dispatch} />
+            {linkTerms && <LinkTermPanel {...linkTerms} />}
+          </Stack>
+        </Tabs.Panel>
 
         <Tabs.Panel pt="md" value="audit">
           <HistoryPanel entries={auditEntries} />

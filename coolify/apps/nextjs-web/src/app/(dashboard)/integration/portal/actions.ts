@@ -23,7 +23,10 @@ import { prisma } from "@/lib/db";
 import { isDevFeatureEnabled } from "@/lib/dev-features";
 import { correlationRef } from "@/lib/login-attempts";
 import { portalBaseUrl } from "@/lib/mailer";
-import { PORTAL_DOCUMENT_TYPES } from "@/lib/portal-documents-core";
+import {
+  PORTAL_DOCUMENT_PERMISSION,
+  PORTAL_DOCUMENT_TYPES,
+} from "@/lib/portal-documents-core";
 import { documentLinkExpiry } from "@/lib/portal-link-terms";
 import {
   mintPortalLink,
@@ -556,9 +559,4 @@ export async function revokeLink(linkId: string): Promise<ActionResult<null>> {
 }
 
 /** 書類の種別 → その書類の権限コード（見えるものしか配らせないため）。 */
-const DOC_PERMISSION: Record<(typeof PORTAL_DOCUMENT_TYPES)[number], string> = {
-  quotes: "quote",
-  order_acceptances: "order_acceptance",
-  delivery_notes: "delivery_note",
-  invoices: "invoice",
-};
+const DOC_PERMISSION = PORTAL_DOCUMENT_PERMISSION;
