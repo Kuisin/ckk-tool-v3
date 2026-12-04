@@ -1,0 +1,129 @@
+# dev への merge ごとに、その merge で入った差分を Claude に脆弱性の観点で読ませ、
+# 見つかったら GitHub の issue（ラベル `security-review`）を立てる。
+#
+# - 対象は **その merge 1 回分の差分だけ**（push の before..after）。リポジトリ全体の
+#   監査ではない。PR 時の quick-review（正しさ中心・低コスト）とは別の目で、
+#   入ってしまった後にもう一度だけ脆弱性に絞って見る。
+# - 何も無ければ何もしない（issue も comment も作らない）。
+# - 同じ指摘の issue が既に開いていれば、新しく立てずにそこへ comment する。
+# - Claude に渡す道具は、差分を読む git と issue の作成・一覧・comment だけ。
+#   コードは書き換えない・push しない・PR を作らない。
+# - docs だけの merge では走らない（paths-ignore — 全ファイルが該当したときだけ飛ぶ）。
+# - 失敗しても dev は赤くならない（push の workflow なので PR を止めない）。
+# - 作る issue の本文に「@claude」を書かせない — 書くと claude.yml が issue の
+#   作成で起動してしまう（prompt で禁止している）。
+
+name: Security review on dev merge
+
+on:
+  push:
+    branches: [dev]
+    paths-ignore:
+      - "_docs/**"
+      - "_specs/**"
+      - "_assets/**"
+      - "**/*.md"
+      - "coolify/apps/nextjs-web/content/**"
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+concurrency:
+  # merge ごとに 1 回ずつ見る。後の merge で前の見張りを取り消さない。
+  group: security-review-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    name: 脆弱性レビュー（Claude）
+    # サーバーのセルフホストランナー（GitHub の時間を使わない）。dev の merge なので ckk-ci-dev。
+    runs-on: [self-hosted, ckk-ci-dev]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 差分の範囲とラベル
+        id: range
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # 新しいブランチの最初の push などで before が無いときは、merge の 1 つ目の親から。
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+             || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BEFORE=$(git rev-parse "${GITHUB_SHA}^1")
+          fi
+          echo "base=$BEFORE" >> "$GITHUB_OUTPUT"
+          echo "files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          # ラベルが無ければ作る（あれば何もしない）。
+          gh label create security-review --color B60205 \
+            --description "dev merge の自動脆弱性レビューが見つけたもの" 2>/dev/null || true
+          {
+            echo "### 対象"
+            echo "\`${BEFORE:0:8}..${GITHUB_SHA:0:8}\` — $(git diff --name-only "$BEFORE" "$GITHUB_SHA" | wc -l | tr -d ' ') ファイル"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Claude で脆弱性を確認
+        uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          claude_args: >-
+            --max-turns 60
+            --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*),Bash(gh issue comment:*)"
+          prompt: |
+            You are doing a security review of ONE merge into the `dev` branch of
+            ${{ github.repository }} (a Next.js manufacturing ERP: nextjs-web, nextjs-kiosk,
+            nextjs-portal, shared-db Prisma/PostgreSQL, Python services under coolify/apps).
+
+            Scope: only the changes in this merge.
+              Commit: ${{ github.sha }}
+              Range:  ${{ steps.range.outputs.base }}..${{ github.sha }} (${{ steps.range.outputs.files }} files)
+            Start with `git log --oneline ${{ steps.range.outputs.base }}..${{ github.sha }}` and
+            `git diff ${{ steps.range.outputs.base }} ${{ github.sha }}`. Read surrounding code
+            (Read/Grep) only as needed to confirm a finding. Read CLAUDE.md for the project's
+            security invariants.
+
+            Look for real, exploitable vulnerabilities introduced or exposed by this diff, e.g.:
+            - Missing or wrong authorization: Server Actions / route handlers / API routes without
+              the permission gate, RBAC decided from a single `user_permissions` row instead of
+              `decide()`, missing row (plant/region) scope, privileged operations without
+              `useElevation`, kiosk writes without `canOperateStep`, portal DTOs leaking fields.
+            - Injection: SQL (raw queries with interpolation), command, path traversal, SSRF
+              (user-controlled URLs fetched server-side), XSS (dangerouslySetInnerHTML, unescaped
+              HTML in PDF templates or emails), unsafe expression evaluation.
+            - Secrets or tokens committed, logged, written to audit_logs, or sent to the client.
+            - Auth/session/cookie/CSRF weaknesses, insecure crypto, open redirects.
+            - New dependencies with known critical issues, or workflow changes that expose secrets
+              (pull_request_target, untrusted input in `run:`).
+
+            Bar: report only findings you are highly confident are real and reachable. No style
+            nits, no hypothetical hardening, no issues a linter already catches. If nothing meets
+            the bar, do nothing and finish with one line "No vulnerabilities found." — do NOT
+            create an issue in that case.
+
+            For each real finding:
+            1. Check for an existing open issue first:
+               `gh issue list --label security-review --state open --limit 100 --json number,title,body`.
+               If one already covers the same problem (same file and same kind of flaw), add a
+               comment there with `gh issue comment <n>` referencing commit ${{ github.sha }}
+               instead of opening a new one.
+            2. Otherwise open one issue per distinct vulnerability:
+               `gh issue create --label security-review --title "<title>" --body "<body>"`
+               - Title (Japanese): `[脆弱性][<重大度>] <短い要約>` where 重大度 is one of
+                 Critical / High / Medium / Low.
+               - Body (Japanese, Markdown) with these sections:
+                 `## 概要`, `## 該当箇所` (path:line, linked as
+                 https://github.com/${{ github.repository }}/blob/${{ github.sha }}/<path>#L<line>),
+                 `## 攻撃の流れ`（具体的な入力 → 結果）, `## 修正案`, and a final line
+                 `検出: dev merge ${{ github.sha }}（自動の脆弱性レビュー）`.
+               - Never write the string "@claude" anywhere in a title, body or comment.
+               - Never paste secret values; refer to them by name and location only.
+
+            Do not modify files, commit, push, or open pull requests.

@@ -363,6 +363,7 @@ Enforcement is `lib/privileged-access.ts`, layered **after** `decide()` (authz-c
 | `gh-runner-dev` | `dev` | — (outbound only) | — (CI runners for PRs into `dev`) |
 | `gh-runner-main` | `main` | — (outbound only) | — (CI runners for PRs into `main`) |
 
+- **Security review on every dev merge**: `security-review-on-merge.yml` (self-hosted `ckk-ci-dev`) has Claude read only that merge's diff for exploitable vulnerabilities and open an issue labelled `security-review` per finding (or comment on an existing open one). No finding = no issue. Docs-only merges are skipped. Issue bodies must never contain `@claude` (it would trigger `claude.yml`).
 - **Deploy status on GitHub**: every push to `dev` / `main` runs `coolify-deploy-status.yml` on the self-hosted runner, which mirrors each Coolify deployment of that commit into GitHub Deployments (`Production – nextjs-web` etc., Vercel-style). Needs the read-only Actions secret `COOLIFY_API_TOKEN` — setup in `coolify/platform/README.md`.
 - Deploy: `coolify/platform/deploy.sh dev` (or `main`, `kiosk-dev`, `kiosk-main`) after pushing; GitHub push auto-deploy activates once Coolify is exposed via the tunnel (see README).
 - **Rollback (main)**: Coolify UI → nextjs-web-main → Deployments → redeploy a previous build, or `deploy.sh main <git-sha>`. Deployment images are kept, so rollback is fast.
