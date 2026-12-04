@@ -28,17 +28,32 @@ export function isPlausibleEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v);
 }
 
+/** ログインの前埋めに使うアカウントごとのランダムな値（portal_accounts.login_hint）。 */
+export function isLoginHint(v: unknown): v is string {
+  return typeof v === "string" && /^[0-9a-f]{32}$/.test(v);
+}
+
 /**
- * ログイン画面の URL に前埋めのアドレスを載せる。
+ * ログイン画面の URL。アカウントが分かっていれば前埋め用の `?a=<login_hint>`
+ * を付ける — **生のメールアドレスは URL に載せない**（アクセスログ・履歴・
+ * 転送先に残るため）。ログイン画面がこの値でアドレスを引いて入力欄を埋める。
  *
- * アドレスが空・形が違うときは**素のログイン URL**を返す（前埋めが無いだけで
+ * 値が空・形が違うときは**素のログイン URL**を返す（前埋めが無いだけで
  * 案内としては成立する）。`base` は末尾のスラッシュを許す。
  */
-export function portalLoginUrl(base: string, email?: string | null): string {
+export function portalLoginUrl(
+  base: string,
+  loginHint?: string | null,
+): string {
   const root = base.replace(/\/+$/, "");
   const url = `${root}/portal/login`;
-  if (!email || !isPlausibleEmail(email)) return url;
-  return `${url}?e=${encodeURIComponent(email.trim())}`;
+  if (!isLoginHint(loginHint)) return url;
+  return `${url}?a=${loginHint}`;
+}
+
+/** 新しい前埋め用の値（アドレスを変えたときに作り直す）。 */
+export function newLoginHint(): string {
+  return crypto.randomUUID().replaceAll("-", "");
 }
 
 /** 案内に載せる付与の最小形（DB の行から必要な分だけ写したもの）。 */

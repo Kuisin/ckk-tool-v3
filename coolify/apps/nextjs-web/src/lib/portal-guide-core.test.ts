@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   isEmptyPortalGuideScope,
+  isLoginHint,
   isPlausibleEmail,
+  newLoginHint,
   portalLoginUrl,
   summarizePortalGuideScope,
 } from "./portal-guide-core";
@@ -44,25 +46,33 @@ describe("portalLoginUrl", () => {
     );
   });
 
-  it("アドレスを前埋めする（URL エンコードする）", () => {
-    expect(portalLoginUrl("https://app.example.jp", "a+b@example.co.jp")).toBe(
-      "https://app.example.jp/portal/login?e=a%2Bb%40example.co.jp",
-    );
+  it("前埋めは生のアドレスではなくランダムな値で載せる", () => {
+    const hint = "0123456789abcdef0123456789abcdef";
+    const url = portalLoginUrl("https://app.example.jp", hint);
+    expect(url).toBe(`https://app.example.jp/portal/login?a=${hint}`);
+    expect(url).not.toContain("@");
   });
 
-  it("アドレスが無い・形が違うときは素のログイン URL", () => {
+  it("値が無い・形が違うときは素のログイン URL（アドレスを渡しても載せない）", () => {
     const plain = "https://app.example.jp/portal/login";
     expect(portalLoginUrl("https://app.example.jp", null)).toBe(plain);
     expect(portalLoginUrl("https://app.example.jp", "")).toBe(plain);
-    expect(portalLoginUrl("https://app.example.jp", "not-an-email")).toBe(
+    expect(portalLoginUrl("https://app.example.jp", "a@example.co.jp")).toBe(
       plain,
     );
+  });
+
+  it("作り直した値は形を満たし、毎回違う", () => {
+    const a = newLoginHint();
+    const b = newLoginHint();
+    expect(isLoginHint(a)).toBe(true);
+    expect(a).not.toBe(b);
   });
 
   it("QR に載せる長さに収まる（自前エンコーダは型番 10 まで）", () => {
     const url = portalLoginUrl(
       "https://app-dev.ckk-tool.co.jp",
-      "purchasing.department@very-long-customer-name.co.jp",
+      newLoginHint(),
     );
     // 型番 10 / 誤り訂正 M のバイトモード容量は 271 バイト。
     expect(new TextEncoder().encode(url).length).toBeLessThan(200);

@@ -28,6 +28,7 @@ import {
   PORTAL_DOCUMENT_PERMISSION,
   PORTAL_DOCUMENT_TYPES,
 } from "@/lib/portal-documents-core";
+import { newLoginHint } from "@/lib/portal-guide-core";
 import { sendPortalInvitation } from "@/lib/portal-invite";
 import { documentLinkExpiry } from "@/lib/portal-link-terms";
 import { mintPortalLink, type PortalLinkPolicy } from "@/lib/portal-links";
@@ -314,7 +315,13 @@ export async function changePortalAccountEmail(
     await prisma.$transaction([
       prisma.portalAccount.update({
         where: { id },
-        data: { email, emailRef: correlationRef(email) ?? "" },
+        // 前埋め用の値も作り直す — 古い案内（QR・メール）を持つ人に、新しい
+        // アドレスを見せないため。
+        data: {
+          email,
+          emailRef: correlationRef(email) ?? "",
+          loginHint: newLoginHint(),
+        },
         select: { id: true },
       }),
       prisma.portalSession.updateMany({

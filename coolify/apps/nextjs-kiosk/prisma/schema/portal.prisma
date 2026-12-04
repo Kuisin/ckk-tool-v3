@@ -47,6 +47,10 @@ model PortalAccount {
   /// HMAC-SHA256(LOGIN_ATTEMPT_PEPPER, email)。ログ・レート制限が生値を持たずに
   /// 相関を取るためのキー（login_attempts.identifier_ref と同じ規約）
   emailRef     String  @map("email_ref") @db.Char(64)
+  /// ご利用案内・案内メールのログイン URL に載せるランダムな値（`?a=`）。
+  /// ログイン画面がこれでアドレスを引いて入力欄を埋める（URL に生のアドレスを
+  /// 載せないため）。資格情報ではない。アドレスを変えたら作り直す
+  loginHint    String  @unique @default(dbgenerated("replace((gen_random_uuid())::text, '-'::text, ''::text)")) @map("login_hint") @db.VarChar(32)
   displayName  String  @map("display_name")
   /// 取引先の担当者マスタへの任意の紐付け（無くても成立する）
   bpContactId  String? @map("bp_contact_id") @db.Uuid
