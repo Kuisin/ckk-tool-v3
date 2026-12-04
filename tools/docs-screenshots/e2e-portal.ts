@@ -129,6 +129,11 @@ async function main(): Promise<void> {
   });
   await a.goto(`${PORTAL}/portal`, { waitUntil: "networkidle" });
   check("未ログインの /portal はログイン画面へ", a.url().includes("/portal/login"), a.url());
+  // ご利用方法はログイン前でも開ける（初めての人がログイン画面から読む）。
+  // 2026-12 に Server Component で `List.Item` を使って 500 になった — 開くまで分からない。
+  await open(a, "/portal/help", "ご利用方法（未ログイン）");
+  check("未ログインのご利用方法はログイン画面へ戻されない", a.url().includes("/portal/help"), a.url());
+  await a.goto(`${PORTAL}/portal/login`, { waitUntil: "networkidle" });
 
   // ── 2. ログインの試行（確認コードの依頼 — 書き込みの経路）──────────────
   const attemptsBefore = Number(sql("SELECT count(*) FROM app.login_attempts WHERE method LIKE 'PORTAL%'"));
@@ -162,6 +167,7 @@ async function main(): Promise<void> {
   }
   await openFirstDetail(p, "/portal/orders", "/portal/orders/", "注文");
   await openFirstDetail(p, "/portal/forms", "/portal/forms/", "フォーム");
+  await open(p, "/portal/help", "ご利用方法");
 
   // ログアウト（セッションの失効 = portal_sessions の UPDATE）
   await p.goto(`${PORTAL}/portal`, { waitUntil: "networkidle" });

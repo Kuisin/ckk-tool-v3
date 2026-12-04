@@ -6,11 +6,15 @@
  * — いちばん読まれるのは初めてログインする前だから（ログイン画面からリンク）。
  * 中身は取引先に見せてよい一般的な説明だけで、データは何も読まない。
  *
+ * **Server Component なので `List.Item` は書かない** — Mantine の部品はここでは
+ * クライアント参照として届き、`List.Item` のような静的プロパティは境界を越えない
+ * （undefined になり 500）。単独で export されている `ListItem` を使う。
+ *
  * 状態のバッジと注文の進捗のラベルは、画面で使っている部品・色をそのまま描く
  * （説明と実物の色が食い違わないように）。文言は messages の portal.help。
  */
 
-import { Card, Group, List, Stack, Text, Title } from "@mantine/core";
+import { Card, Group, List, ListItem, Stack, Text, Title } from "@mantine/core";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { PortalStatusBadge } from "@/components/portal/PortalDocNumber";
@@ -51,9 +55,9 @@ export default async function PortalHelpPage() {
 
       <Section title={t("loginTitle")}>
         <List size="sm" spacing="xs" type="ordered">
-          <List.Item>{t("login1")}</List.Item>
-          <List.Item>{t("login2")}</List.Item>
-          <List.Item>{t("login3")}</List.Item>
+          <ListItem>{t("login1")}</ListItem>
+          <ListItem>{t("login2")}</ListItem>
+          <ListItem>{t("login3")}</ListItem>
         </List>
         <Text c="dimmed" size="xs">
           {t("login4")}
@@ -62,19 +66,19 @@ export default async function PortalHelpPage() {
 
       <Section title={t("pagesTitle")}>
         <List size="sm" spacing="xs">
-          <List.Item>{t("pageHome")}</List.Item>
-          <List.Item>{t("pageDocuments")}</List.Item>
-          <List.Item>{t("pageOrders")}</List.Item>
-          <List.Item>{t("pageForms")}</List.Item>
+          <ListItem>{t("pageHome")}</ListItem>
+          <ListItem>{t("pageDocuments")}</ListItem>
+          <ListItem>{t("pageOrders")}</ListItem>
+          <ListItem>{t("pageForms")}</ListItem>
         </List>
       </Section>
 
       <Section title={t("documentsTitle")}>
         <List size="sm" spacing="xs">
-          <List.Item>{t("docQuote")}</List.Item>
-          <List.Item>{t("docOrderAcceptance")}</List.Item>
-          <List.Item>{t("docDeliveryNote")}</List.Item>
-          <List.Item>{t("docInvoice")}</List.Item>
+          <ListItem>{t("docQuote")}</ListItem>
+          <ListItem>{t("docOrderAcceptance")}</ListItem>
+          <ListItem>{t("docDeliveryNote")}</ListItem>
+          <ListItem>{t("docInvoice")}</ListItem>
         </List>
       </Section>
 
