@@ -50,7 +50,7 @@ The 「**承認フロー**」 (Approval flows) tab shows one card for each type 
 
 > 📷 A screenshot of this screen will be added at the next capture run.
 
-- There are 15 types: **Order acceptance**, **Work order**, **Material purchase order**, **Purchase request**, **Workflow change**, **Order acceptance cancellation request**, **Internal documents**, **Design request**, **Delivery order**, **Stock-take**, **Invoice**, **Invoice payment**, **Drawing version**, **Work order close-out** and **Machining program change**. Some of them go through approval only in particular situations.
+- There are 16 types: **Order acceptance**, **Work order**, **Material purchase order**, **Purchase request**, **Workflow change**, **Order acceptance cancellation request**, **Internal documents**, **Design request**, **Delivery order**, **Stock-take**, **Invoice**, **Invoice payment**, **Drawing version**, **Work order close-out**, **Machining program change** and **External access change**. Some of them go through approval only in particular situations.
   - **Workflow change** … approval for adding, editing or removing step branches on an approved / in-progress work order.
   - **Order acceptance cancellation request** … approval for cancelling a confirmed order acceptance as a whole (there is no per-line cancellation).
   - **Delivery order** … approval only when shipping more or fewer than ordered (a quantity variance). A shipment of exactly the ordered quantity does not go through approval.
@@ -58,10 +58,11 @@ The 「**承認フロー**」 (Approval flows) tab shows one card for each type 
   - **Invoice payment** … approval for marking an invoice as paid.
   - **Work order close-out** … approval for stopping a work order in progress and returning the parts in the flow to stock as WIP.
   - **Machining program change** … approval for adding, editing, versioning, deleting or retiring the machining programs of a drawing version ([drawings](/manual/en/operations/production/design-file/user)).
+  - **External access change** … approval for extending or shortening the expiry of a document link sent to a partner, or deleting the access (the Send tab on the document, [Partner portal](/manual/en/operations/integrations/portal/user)). A deletion stops the link as soon as it is requested; approval makes it final and sending back restores it.
 - **Price lists** and **forms** are not on this tab. Price lists are set in the 「**独自値の追加承認**」 (custom value approval) tab (see [custom value approval](#custom-value-approval)). Approval for a form is set per form, on the [forms](/manual/en/operations/general/forms/user) screen.
 - Each card lists its steps as "1 First approval Plant manager · Any one person". A card with conditional flows shows 「**条件付き N 本**」 (N conditional flows).
 - A document with no steps, which therefore cannot request approval, gets a red line on the left of its card and the note 「**未設定 — この書類は承認依頼を出せません**」 (not set — approval cannot be requested for this document). In that state the request button will not take you anywhere, so set up steps or turn off 「承認を使う」 (use approval) (see [Documents that do not use approval](#approval-policy)).
-- A card for a document that proceeds without approval shows 「**承認なし**」 (no approval). Workflow change, order acceptance cancellation request, delivery order, stock-take, invoice, invoice payment, drawing version, work order close-out and machining program change start with no steps, so they are **applied immediately without approval** (so sites that do not run approvals are not blocked). Set up steps if you want them approved.
+- A card for a document that proceeds without approval shows 「**承認なし**」 (no approval). Workflow change, order acceptance cancellation request, delivery order, stock-take, invoice, invoice payment, drawing version, work order close-out, machining program change and external access change start with no steps, so they are **applied immediately without approval** (so sites that do not run approvals are not blocked). Set up steps if you want them approved.
 - Each card also shows the **permission needed to approve** it — being able to **view or edit** that document (for example, an order acceptance needs read/edit rights for "Order acceptance"). There is no approve-action permission: **who can approve is decided solely by the approval groups on this screen**, and someone who cannot open the document cannot approve even when they are in the group.
 - Every step carries a badge for the people who can approve it right now.
   - **N can approve** (green) … everyone in the step has the permission.
@@ -118,7 +119,7 @@ Each card on the 「承認フロー」 (approval flow) tab has a 「**承認を�
 
 - **When it is off**, pressing 「**承認依頼**」 (request approval) on that document puts it straight into the same state as after approval (approved, etc.). Whatever normally happens on approval — reserving stock, notifying the next step — still happens. The history records 「**承認なし（承認設定で OFF）**」 (no approval — turned off in approval settings).
 - The steps are not deleted. If you turn it back on, the remaining steps are used as they are.
-- A document type whose switch has never been touched **behaves as before** (the card says 「**まだ設定していません（いまの動きを表示しています）**」, not set yet — showing the current behaviour). Until now, some types could not request approval without steps (order acceptance, work order, purchase request, material purchase order, design request, internal documents) and others passed through without approval when there were no steps (delivery quantity variance, invoice, invoice payment, drawing versions, process flow changes, order acceptance cancellation, stock-take, work order close-out, machining program change). Once the switch is changed, the table above applies.
+- A document type whose switch has never been touched **behaves as before** (the card says 「**まだ設定していません（いまの動きを表示しています）**」, not set yet — showing the current behaviour). Until now, some types could not request approval without steps (order acceptance, work order, purchase request, material purchase order, design request, internal documents) and others passed through without approval when there were no steps (delivery quantity variance, invoice, invoice payment, drawing versions, process flow changes, order acceptance cancellation, stock-take, work order close-out, machining program change, external access change). Once the switch is changed, the table above applies.
 - Only people who can edit master data can move the switch. Each change is recorded in the activity log.
 
 > ⚠️ A document already part-way through approval is not stopped by changing the switch. It finishes with the approval it was requested under.
@@ -143,7 +144,7 @@ Set this up in the "**条件付きフロー**" (conditional flows) section of th
   - **Delivery order** … total shipped quantity / ship-from site
   - **Stock-take** … site / number of differences
   - **Invoice** / **Invoice payment** … total amount
-  - **Internal documents** / **Drawing version** / **Machining program change** … no fields can be used as conditions
+  - **Internal documents** / **Drawing version** / **Machining program change** / **External access change** … no fields can be used as conditions
 - Use "**条件付きフローを追加**" to add a rule with its name, conditions and steps. A rule with **no conditions matches every document** (rules below it and the default flow are never reached — mind the order).
 - Use **↑ ↓** to change the evaluation order and the switch to enable / disable a rule.
 - Conditional flows **replace** the default flow; they do not create an approval gate on their own. A document type with no default flow cannot submit approval requests even if rules exist — always configure the default flow too.

@@ -827,7 +827,10 @@
     "selectIssuingCompany": "Select the issuing company",
     "selectIssuingCompanyDesc": "More than one issuing company has a document with this number. Select the issuing company of the document to open.",
     "workOrderAbort": "Work order close-out",
-    "designProgramChange": "Machining program change"
+    "designProgramChange": "Machining program change",
+    "portalLinkChange": "External access change",
+    "reasonRequired": "Enter a reason",
+    "pageRange": "{from}–{to} of {total}"
   },
   "shell": {
     "appsLabel": "Apps",
@@ -1813,7 +1816,7 @@
       },
       "portal_admin": {
         "label": "Partner portal administration",
-        "summary": "Manage the accounts external partners use to view their own documents, and the per-document links. Activating an account, issuing backup codes and minting link-only URLs each need approval."
+        "summary": "Manage the accounts external partners use to view their own documents, and the per-document links. Activating an account, changing its email address, issuing backup codes and minting link-only URLs each need approval."
       },
       "api_client": {
         "label": "API client administration",
@@ -1977,6 +1980,10 @@
         "mint_link_only": {
           "label": "Mint a link-only URL",
           "description": "Creates a document URL anyone holding it can open. Verified links are not gated."
+        },
+        "change_email": {
+          "label": "Change email address",
+          "description": "Changes a partner portal account's email address (where verification codes go). Whoever owns the new address can log in, so it goes through approval."
         }
       },
       "api_client": {
@@ -4937,7 +4944,11 @@
       "nothingHasBeenViewedYet": "Nothing has been viewed yet.",
       "ipAddress": "IP address",
       "documentLinks": "Document links",
-      "documentLinksIntro": "Shows the latest 100 links, including those not tied to an account (issued from a document's Portal sharing or by emailing a quote)."
+      "documentLinksIntro": "Shows the latest 100 links, including those not tied to an account (issued from a document's Portal sharing or by emailing a quote).",
+      "tabAccounts": "Accounts",
+      "tabLinks": "Document links",
+      "tabAnalytics": "Sending analysis",
+      "tabSettings": "Defaults"
     },
     "privileged": {
       "approveTab": "Approve",
@@ -5283,7 +5294,12 @@
       "addGrantFailed": "Could not add the sharing scope",
       "revokeFailed": "Could not revoke it",
       "issueFailed": "Could not issue it",
-      "actorNotIdentified": "Could not identify the operator"
+      "actorNotIdentified": "Could not identify the operator",
+      "documentAlreadyExpired": "This document has already expired, so a link cannot be issued",
+      "updateFailed": "Could not update",
+      "invalidEmail": "The email address is not valid",
+      "sameEmail": "That is the current email address",
+      "emailInUse": "Another portal account already uses this email address"
     },
     "aiProviderActions": {
       "enterModelName": "Enter a model name",
@@ -5391,7 +5407,10 @@
       "theVerificationCodeForWhat": "The verification code for {what} is as follows.",
       "validFor10MinutesEnterIt": "This code is valid for 10 minutes. Enter it on the screen.",
       "ifThisIsUnexpectedDiscard": "If you did not request this, please discard this email.",
-      "doNotShareTheCodeWith": "Do not share this code with anyone."
+      "doNotShareTheCodeWith": "Do not share this code with anyone.",
+      "emailChangedSubject": "[Partner portal] Your email address was changed",
+      "emailChangedBody": "The email address used to log in to the partner portal was changed to {email}. From now on verification codes go to the new address, and this address can no longer log in.",
+      "emailChangedIfNotYou": "If you did not expect this, please contact your sales representative."
     },
     "userSuspensionCore": {
       "youCannotSuspendYourself": "You cannot suspend yourself. Ask another admin to do it.",
@@ -5545,6 +5564,60 @@
       "issueNotInteger": "The start quantity of row {row} must be a whole number of 1 or more",
       "issueNotAscending": "The start quantity of row {row} must be larger than the previous row",
       "issueBadMultiplier": "The multiplier of row {row} must be 0.01 or more"
+    },
+    "portalLinkTerms": {
+      "title": "External access expiry",
+      "partnerTab": "Send documents",
+      "allDocuments": "All documents (global default)",
+      "days": "{days} days",
+      "daysSuffix": " days",
+      "followGlobal": "Use the global default ({days} days)",
+      "followDefault": "Blank = use the document type default",
+      "effectiveDays": "{days} days ({source})",
+      "sourcePartner": "Partner setting",
+      "sourceParent": "Parent partner setting",
+      "sourceDocumentType": "Document type default",
+      "sourceGlobal": "Global default",
+      "defaultIs": "Default {days} days ({source})",
+      "defaultWithCap": "Default {days} days ({source}). It does not extend past the quote's valid-until date {date}",
+      "defaultsDescription": "How long external recipients can open a document through a document link or email, by default. A partner setting (the partner's Portal tab) takes precedence. Up to 180 days. Quotes never extend past their valid-until date; invoices are extended so they stay open until the payment due date.",
+      "partnerDescription": "Expiry for documents sent to this partner. Blank document types use the document type default (Partner portal). A branch without its own setting uses this partner's setting.",
+      "daysOutOfRange": "Enter a whole number of days from 1 to 180",
+      "saveFailed": "Could not save the default expiry"
+    },
+    "portalAccountEdit": {
+      "editName": "Change contact name",
+      "changeEmail": "Change email address",
+      "newEmail": "New email address",
+      "changeEmailHint": "Verification codes will go to the new address. Changing it ends all of this person's sessions and notifies the old address. Needs privileged access (ZU21) approval.",
+      "nameSaved": "Contact name changed",
+      "emailChanged": "Email address changed",
+      "emailChangedNotified": "Email address changed and the old address notified",
+      "needsApproval": "Changing the email address needs privileged access (ZU21) approval"
+    },
+    "portalDisplay": {
+      "title": "How documents appear on the portal",
+      "allDocuments": "All documents (global default)",
+      "statusLabel": "Status",
+      "numberLabel": "Number",
+      "statusShow": "Show",
+      "statusHide": "Hide",
+      "inherit": "Use the setting above",
+      "number": {
+        "INTERNAL": "Our document number",
+        "CUSTOMER_REF": "Customer order ref.",
+        "BOTH": "Document number + customer order ref."
+      },
+      "effective": "{value} ({source})",
+      "sourcePartner": "Partner setting",
+      "sourceParent": "Parent partner setting",
+      "sourceDocumentType": "Document type default",
+      "sourceGlobal": "Global default",
+      "defaultsDescription": "Defaults for whether the partner portal shows a document's status (issued, sent, paid, …) and whether numbers appear as our document number or the partner's own order number. A partner's own setting (the partner's \"Send documents\" tab) takes precedence.",
+      "partnerDescription": "How this partner sees documents on the portal. Fields set to \"Use the setting above\" follow the document type default (Partner portal). A branch uses this partner's setting when it has none of its own.",
+      "customerRefNote": "The partner's order number is the order acceptance's \"Customer order ref.\". Delivery notes and invoices use the numbers of their order acceptances; documents without one (such as quotes) show our document number.",
+      "invalid": "The setting values are invalid",
+      "saveFailed": "Could not save how documents appear"
     }
   },
   "portal": {
@@ -5559,7 +5632,8 @@
       "dueDate": "Payment due",
       "taxAmount": "Tax",
       "noLineItems": "There are no line items.",
-      "priceOmitted": "This delivery note does not show prices."
+      "priceOmitted": "This delivery note does not show prices.",
+      "downloadPdf": "Save the PDF"
     },
     "forms": {
       "thereAreNoResponsesToShow": "There are no responses to show.",
@@ -5612,6 +5686,60 @@
     },
     "nav": {
       "menu": "Menu"
+    },
+    "status": {
+      "issued": "Issued",
+      "confirmed": "Confirmed",
+      "delivered": "Delivered",
+      "sent": "Sent",
+      "paid": "Paid"
+    },
+    "display": {
+      "yourRef": "Your order ref. {ref}"
+    },
+    "help": {
+      "title": "How to use",
+      "navLabel": "How to use",
+      "loginLink": "How to use (first-time users)",
+      "intro": "On the partner portal you can check the documents we send to your company (quotes, order acceptances, delivery notes and invoices) and the progress of your orders at any time.",
+      "loginTitle": "Logging in",
+      "login1": "On the login screen, enter the email address registered with us and press \"Send a verification code\". There is no password.",
+      "login2": "A 6-digit verification code is sent to that address. Enter the code to log in. The code is valid for 10 minutes.",
+      "login3": "If the code does not arrive, please check your spam folder. If it still does not arrive, press \"If you cannot receive the email\" and log in with a backup code your representative gave you (each one works once).",
+      "login4": "Verification codes are sent only to your registered address. Please do not share them with anyone.",
+      "pagesTitle": "Screens",
+      "pageHome": "Home — recent documents and the number of orders in progress.",
+      "pageDocuments": "Documents — a list per document type, in tabs. Open a row to see its lines and PDF.",
+      "pageOrders": "Order progress — the current stage of each order line.",
+      "pageForms": "Forms — any responses (such as surveys) we have asked you for.",
+      "documentsTitle": "Document types",
+      "docQuote": "Quote — our quotation. Quotes past their validity date are no longer shown.",
+      "docOrderAcceptance": "Order acceptance — confirms that we have accepted your order.",
+      "docDeliveryNote": "Delivery note — the details of the goods delivered.",
+      "docInvoice": "Invoice — what we are billing and the payment due date.",
+      "statusTitle": "Document status (badges)",
+      "statusIntro": "Some documents show one of the following statuses next to the number (some documents show none).",
+      "statusIssued": "The document has been issued.",
+      "statusConfirmed": "Acceptance of your order is confirmed (order acceptance).",
+      "statusDelivered": "The goods have been delivered (delivery note).",
+      "statusSent": "The invoice has been sent. We are awaiting payment.",
+      "statusPaid": "We have confirmed your payment.",
+      "numberTitle": "Document numbers",
+      "number1": "Numbers are shown as our document numbers (e.g. INV-2026-00001).",
+      "number2": "Some documents may instead show your own order number, or show it alongside as \"Your order ref.\". Which is used depends on our settings.",
+      "progressTitle": "Order progress (labels)",
+      "progressIntro": "In Order progress, each order line has one of these labels.",
+      "progressRECEIVED": "We have received your order. Production has not started yet.",
+      "progressIN_PRODUCTION": "In production.",
+      "progressREADY": "Finished and being prepared for shipment.",
+      "progressSHIPPED": "Shipped.",
+      "progressDELIVERED": "Delivered.",
+      "progressCANCELLED": "This order line has been cancelled.",
+      "linkTitle": "Document links sent by email",
+      "link1": "When we email you a document, you may receive a link that opens only that one document. Links have an expiry date.",
+      "link2": "For links that require identity verification, a verification code is emailed to you when you open them.",
+      "helpTitle": "If you need help",
+      "help1": "If you cannot log in, cannot find a document, or have a question about its contents, please contact your representative at our company."
     }
   },
   "master": {
@@ -8952,17 +9080,6 @@
       "priceListToolOnlyForRegrind": "A target tool can be set only on a regrind item’s price list",
       "priceListToolMustBeProduct": "Select a product (including external products) as the target tool"
     },
-    "quoteMail": {
-      "subject": "Quote {number}",
-      "salutationCompany": "Dear {company},",
-      "salutationPerson": "Dear {person} ({company}),",
-      "body": "Thank you for your continued business.\nWe are sending you quote {number}. Please view it at the link below (you can download the PDF there).",
-      "validUntil": "Valid until: {date}",
-      "closing": "If you have any questions, please do not hesitate to contact us.\nKind regards,",
-      "contact": "Contact: {name}",
-      "contactWithEmail": "Contact: {name} ({email})",
-      "linkNote": "When you open the link, a verification code is sent to this email address. The link expires on {date}."
-    },
     "priceListCompanySync": {
       "sectionTitle": "Other companies' price lists",
       "sectionDescription": "Another issuing company has a price list for the same customer and item (and tool). Price lists are kept per company, and quotes and order acceptances use only their issuing company's price list.",
@@ -9890,7 +10007,10 @@
       "items": "Items",
       "webhook_endpoints": "Webhook endpoint",
       "own_companies": "Own companies",
-      "machine_models": "Machine models"
+      "machine_models": "Machine models",
+      "portal_link_terms": "Default external access expiry",
+      "bp_document_dispatch_settings": "Document sending settings",
+      "portal_display_settings": "Portal document display"
     },
     "change": {
       "pair": "{label}: {before} → {after}",
@@ -10771,10 +10891,6 @@
         "label": "Tax type",
         "summary": "How consumption tax is treated. Used in invoice and quote calculations."
       },
-      "invoiceMethod": {
-        "label": "Invoice delivery method",
-        "summary": "How the invoice is delivered — Email, Fax, Post, or Portal."
-      },
       "consignment": {
         "label": "Consignment partner",
         "summary": "Whether this partner is a consignment sales partner. Turn this on only for partners you do consignment sales with."
@@ -11517,6 +11633,259 @@
           "finishedLengthInvalid": "Enter a finished length greater than 0"
         }
       }
+    }
+  },
+  "dispatch": {
+    "tab": "Send",
+    "title": "Sending",
+    "method": {
+      "EMAIL": "Email",
+      "PORTAL": "Portal",
+      "POST": "Post",
+      "FAX": "Fax"
+    },
+    "mode": {
+      "OPTIONAL": "Optional",
+      "REQUIRED": "Required",
+      "REQUIRED_ON_ISSUE": "Required on issue"
+    },
+    "modeHint": {
+      "OPTIONAL": "Choose whether to send when issuing (off by default).",
+      "REQUIRED": "The document is not sent until the email goes out. You may send it after issuing.",
+      "REQUIRED_ON_ISSUE": "Sent together with issuing. If it cannot be sent, the document cannot be issued."
+    },
+    "mailLabel": {
+      "OPTIONAL": "Send by email",
+      "REQUIRED": "Send by email (required)",
+      "REQUIRED_ON_ISSUE": "Send by email (required on issue)"
+    },
+    "block": {
+      "portalDisabled": "The partner portal is not enabled in this environment, so email and portal sending are not available.",
+      "mailerNotConfigured": "Email sending is not set up in this environment.",
+      "noRecipient": "There is no recipient email address. Set one under the partner's Send documents tab.",
+      "notSelected": "This partner is not set up to receive documents this way.",
+      "notIssued": "Only issued documents can be sent.",
+      "notFound": "Document not found.",
+      "notVisible": "This document cannot be sent to the partner yet (or it has expired).",
+      "emailRequired": "This partner requires sending by email. Send it from the Send tab and the document becomes sent."
+    },
+    "recipientTo": "To: {name} ({email})",
+    "recipientCc": "CC: {email}",
+    "portalOnIssue": "Issuing publishes it on the portal (that counts as sent).",
+    "portalNoAccount": "This partner has no portal account, so nobody will see it on the portal.",
+    "markNow": {
+      "POST": "Mark as posted",
+      "FAX": "Mark as faxed"
+    },
+    "markLaterNote": "Once sent, record it with Mark as done.",
+    "issueBlocked": "This partner requires email on issue, but it cannot be sent right now. Set a recipient before issuing.",
+    "markFailed": "Could not record the sending",
+    "mailFailedTitle": "Could not send the email",
+    "mailSent": "Sent to {emails}",
+    "mailSentTitle": "Sent",
+    "mailPartlyFailed": "Could not send to {emails}. Try again later from the Send tab.",
+    "marked": "Marked as done",
+    "noMethods": "No sending method is set for this partner (set it under the partner's Send documents tab).",
+    "doneAt": "Done {date}",
+    "notAvailable": "Not available here",
+    "notDoneRequired": "Not sent",
+    "notDone": "Not done",
+    "resend": "Send by email again",
+    "sendMail": "Send by email",
+    "markDone": "Mark as done",
+    "openTab": "Open sending",
+    "outstanding": "Still to do: {methods}",
+    "mailRequiredTitle": "Sending by email is required",
+    "outstandingTitle": "Sending is not finished",
+    "saveFailed": "Could not save the sending settings",
+    "settingIssue": {
+      "noMethod": "Choose at least one sending method",
+      "modeWithoutEmail": "An email mode can only be chosen with Email",
+      "emailWithoutMode": "Choose an email mode",
+      "forcedNeedsTo": "Required and Required on issue need a To address",
+      "invalidEmail": "Some email addresses are not valid"
+    },
+    "settings": {
+      "legacyQuotes": "Not set — you can choose to email it when issuing (to the contact's address).",
+      "legacyOther": "Not set — not sent by email. Mark it as sent by hand.",
+      "inheritedFromParent": "Using the parent partner's setting",
+      "methods": "Sending methods",
+      "emailMode": "Email mode",
+      "emailTo": "To",
+      "emailToContacts": "Contact's address (primary → other contacts → company)",
+      "emailCc": "CC",
+      "openTracking": "Open estimate",
+      "openTrackingHint": "Adds a 1×1 image to the email to record an estimate that it was opened. Some mail apps never record it or record it automatically, so treat it as an estimate only.",
+      "emailToHintOptional": "Leave blank to send to the contact's address.",
+      "emailToHintForced": "Required. Only these addresses receive it.",
+      "emailCcHint": "Each address gets its own email (each with its own link).",
+      "clear": "Clear the setting (back to the default handling)"
+    },
+    "status": {
+      "title": "Sending status",
+      "sent": "Sent",
+      "failed": {
+        "linkFailed": "Could not create the link",
+        "sendFailed": "Could not send",
+        "notAllowlisted": "Not on the recipient allowlist (this environment)"
+      },
+      "openedEstimate": "Opened (estimate) {count}×",
+      "linkRevoked": "Link deleted",
+      "linkExpires": "Link expires {date}",
+      "noEvents": "No activity outside the company yet."
+    },
+    "stage": {
+      "NOT_SENT": "Not sent",
+      "FAILED": "Sending failed",
+      "SENT": "Sent",
+      "OPENED": "Opened (estimate)",
+      "LINK_OPENED": "Link opened",
+      "VERIFIED": "Verified",
+      "VIEWED": "Viewed",
+      "PDF": "PDF opened",
+      "EXPIRED": "Expired unread"
+    },
+    "event": {
+      "VIEW": "Viewed the document",
+      "PDF_VIEW": "Opened the PDF",
+      "DOWNLOAD": "Saved the PDF",
+      "LINK_OPEN": "Opened the link",
+      "OTP_SENT": "Verification code sent",
+      "OTP_FAILED": "Wrong verification code",
+      "OTP_LOCKED": "Verification code attempts exhausted",
+      "VERIFIED": "Verified",
+      "DENIED_EXPIRED": "Tried an expired link",
+      "DENIED_REVOKED": "Tried a deleted link",
+      "DENIED_EXHAUSTED": "Tried a link past its use limit",
+      "MAIL_OPEN": "Opened the email (estimate)",
+      "MAIL_AUTO": "Email image fetched automatically (not counted as opened)"
+    },
+    "analytics": {
+      "title": "Sending analysis",
+      "description": "How far documents sent to partners got, and whether they were read. Counted per document (one document sent to several people counts once), filtered by the date sent. Finer breakdowns are in Metabase under “Document mail deliveries”.",
+      "days": "{days} days",
+      "documentType": "Document type",
+      "partner": "Partner",
+      "documents": "Documents sent",
+      "mailsSent": "Emails sent",
+      "mailsFailed": "Emails not sent",
+      "medianToView": "Time to view (median)",
+      "hours": "{hours} h",
+      "rate": {
+        "opened": "Opened",
+        "linkOpened": "Link opened",
+        "verified": "Verified",
+        "viewed": "Viewed",
+        "pdf": "PDF opened"
+      },
+      "estimate": "(estimate)",
+      "rateNote": "Opened (estimate) may be missed or recorded automatically depending on the mail app. Base decisions on “link opened” and later.",
+      "dueSoonUnviewed": "Invoices due soon but not viewed",
+      "expiredUnread": "Documents that expired unread",
+      "otpTrouble": "Recipients with repeated verification code failures",
+      "otpTroubleRow": "{recipient} ({number}): {count} times",
+      "none": "None",
+      "due": "Due {date}"
+    },
+    "listSeparator": ", ",
+    "notAllowlistedSuffix": " (not sent in this environment — not on the recipient allowlist)"
+  },
+  "documentMail": {
+    "subject": "{doc} {number}",
+    "salutationCompany": "Dear {company},",
+    "salutationPerson": "Dear {person} ({company}),",
+    "body": "Thank you for your continued business.\nWe are sending you {doc} {number}. Please view it at the link below (you can download the PDF there).",
+    "linkNote": "When you open the link, a verification code is sent to this email address. The link expires on {date}.",
+    "validUntil": "Quote valid until: {date}",
+    "dueDate": "Payment due: {date}",
+    "closing": "If you have any questions, please do not hesitate to contact us.\nKind regards,",
+    "contact": "Contact: {name}",
+    "contactWithEmail": "Contact: {name} ({email})"
+  },
+  "portalLinkChange": {
+    "issue": {
+      "alreadyRevoked": "This link has already been revoked.",
+      "alreadyExpired": "This link has already expired (it cannot be extended or shortened; send a new one).",
+      "suspended": "A deletion request is pending for this link.",
+      "expiryRequired": "Choose a new expiry.",
+      "notLonger": "To extend, choose a time after the current expiry.",
+      "notShorter": "To shorten, choose a time before the current expiry.",
+      "inPast": "Choose a time in the future.",
+      "beyondMax": "The expiry can be at most 180 days from now (not even with approval).",
+      "reasonRequired": "Enter a reason."
+    },
+    "alreadyPending": "A request is already pending for this link.",
+    "requestFailed": "Could not submit the request",
+    "onlyRequesterCanCancel": "Only the requester can withdraw it.",
+    "applied": {
+      "EXTEND": "Expiry extended",
+      "SHORTEN": "Expiry shortened",
+      "DELETE": "Access deleted"
+    },
+    "requested": "Request submitted. It takes effect once approved.",
+    "explain": {
+      "EXTEND": "Extends this link's expiry. If approval steps are set up, it takes effect once approved. At most 180 days from now.",
+      "SHORTEN": "Shortens this link's expiry. If approval steps are set up, it takes effect once approved.",
+      "DELETE": "Stops this link from opening the document. The link is stopped as soon as you request it; approval makes the deletion final (sending back or withdrawing restores it). The view log is kept."
+    },
+    "newExpiry": "New expiry",
+    "submit": {
+      "EXTEND": "Extend expiry",
+      "SHORTEN": "Shorten expiry",
+      "DELETE": "Delete access"
+    },
+    "title": {
+      "EXTEND": "Extend expiry",
+      "SHORTEN": "Shorten expiry",
+      "DELETE": "Delete access"
+    },
+    "rejected": "Sent back",
+    "rejectTitle": "Send back the request",
+    "pending": {
+      "EXTEND": "Request to extend the expiry to {date} is pending approval",
+      "SHORTEN": "Request to shorten the expiry to {date} is pending approval",
+      "DELETE": "Deletion request pending approval (the link is stopped)"
+    },
+    "pendingMeta": "{by} · {at} · Reason: {reason}",
+    "approvedStep": "Approved (moved to the next step)",
+    "withdraw": "Withdraw"
+  },
+  "portalInvite": {
+    "button": "Invite email",
+    "confirmTitle": "Send the invitation email",
+    "confirmBody": "Emails {email} how to use the partner portal (the login page URL and how to log in with a verification code). No verification code is included.",
+    "send": "Send",
+    "sentTitle": "Sent",
+    "sent": "Invitation email sent to {email}",
+    "failedTitle": "Could not send the invitation email",
+    "reason": {
+      "notFound": "Account not found.",
+      "inactive": "Only enabled accounts can be sent an invitation. Enable it first.",
+      "portalDisabled": "The partner portal is not enabled in this environment.",
+      "mailerNotConfigured": "Email sending is not set up in this environment.",
+      "notAllowlisted": "This address is not on the recipient allowlist (it is not sent in this environment).",
+      "sendFailed": "Sending failed. Try again later."
+    },
+    "mail": {
+      "subject": "Your partner portal access",
+      "salutation": "Dear {person} ({company}),",
+      "intro": "Thank you for your continued business.\nYou can now view the documents we send you at any time on our partner portal.",
+      "loginHeading": "Login page:",
+      "howToLogin": "Enter this email address on the login page and a 6-digit verification code is sent to it. Enter the code to log in. No password is needed.",
+      "scopeHeading": "What you can see:",
+      "bullet": "- {text}",
+      "listSeparator": ", ",
+      "scope": {
+        "documents": "Documents addressed to your company (quotes, order acceptances, delivery notes, invoices) and order progress",
+        "branches": "Including documents addressed to your branches",
+        "asEndUser": "Including documents where you are the end user or ship-to",
+        "singleDocuments": "{count} document(s) shared with you individually",
+        "forms": "Forms: {names}"
+      },
+      "security": "Verification codes are sent only to this email address. If this email is forwarded, the recipient cannot log in.",
+      "closing": "If you have any questions, please do not hesitate to contact us.\nKind regards,",
+      "contact": "Contact: {name}",
+      "contactWithEmail": "Contact: {name} ({email})"
     }
   }
 }

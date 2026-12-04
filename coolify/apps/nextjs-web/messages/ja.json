@@ -827,7 +827,10 @@
     "selectIssuingCompany": "発行会社を選択",
     "selectIssuingCompanyDesc": "同じ番号の書類が複数の発行会社にあります。開く書類の発行会社を選んでください。",
     "workOrderAbort": "指示書の打ち切り",
-    "designProgramChange": "加工プログラムの変更"
+    "designProgramChange": "加工プログラムの変更",
+    "portalLinkChange": "社外アクセスの変更",
+    "reasonRequired": "理由を入力してください",
+    "pageRange": "{total} 件中 {from}〜{to} 件"
   },
   "shell": {
     "appsLabel": "アプリ",
@@ -1813,7 +1816,7 @@
       },
       "portal_admin": {
         "label": "取引先ポータルの管理",
-        "summary": "社外の人（取引先・需要家）が自社宛の書類を見るためのアカウントと、書類 1 件へのリンクを管理します。有効化・バックアップコードの発行・本人確認なしリンクの発行は、1 件ずつ承認を受けます。"
+        "summary": "社外の人（取引先・需要家）が自社宛の書類を見るためのアカウントと、書類 1 件へのリンクを管理します。有効化・メールアドレスの変更・バックアップコードの発行・本人確認なしリンクの発行は、1 件ずつ承認を受けます。"
       },
       "api_client": {
         "label": "外部 API クライアントの管理",
@@ -1977,6 +1980,10 @@
         "mint_link_only": {
           "label": "本人確認なしリンクの発行",
           "description": "URL を持っていれば誰でも開ける書類リンクを作る。転送されればその相手も開ける（本人確認ありのリンクは対象外）"
+        },
+        "change_email": {
+          "label": "メールアドレスの変更",
+          "description": "取引先ポータルのアカウントのメールアドレス（確認コードの届く先）を変えます。付け替えた先のアドレスの持ち主がログインできるようになるため、承認を通します。"
         }
       },
       "api_client": {
@@ -4937,7 +4944,11 @@
       "nothingHasBeenViewedYet": "まだ何も閲覧されていません。",
       "ipAddress": "IP アドレス",
       "documentLinks": "書類リンク",
-      "documentLinksIntro": "アカウントに紐づかないリンク（書類の「ポータル共有」や見積書のメール送付で発行したもの）も含め、直近 100 件を表示します。"
+      "documentLinksIntro": "アカウントに紐づかないリンク（書類の「ポータル共有」や見積書のメール送付で発行したもの）も含め、直近 100 件を表示します。",
+      "tabAccounts": "アカウント",
+      "tabLinks": "書類リンク",
+      "tabAnalytics": "送付分析",
+      "tabSettings": "既定の設定"
     },
     "privileged": {
       "approveTab": "承認する",
@@ -5283,7 +5294,12 @@
       "addGrantFailed": "共有範囲の追加に失敗しました",
       "revokeFailed": "失効に失敗しました",
       "issueFailed": "発行に失敗しました",
-      "actorNotIdentified": "操作者を特定できません"
+      "actorNotIdentified": "操作者を特定できません",
+      "documentAlreadyExpired": "この書類はすでに期限を過ぎているため、リンクを発行できません",
+      "updateFailed": "更新できませんでした",
+      "invalidEmail": "メールアドレスの形が正しくありません",
+      "sameEmail": "いまと同じメールアドレスです",
+      "emailInUse": "このメールアドレスは別のポータルアカウントが使っています"
     },
     "aiProviderActions": {
       "enterModelName": "モデル名を入力してください",
@@ -5391,7 +5407,10 @@
       "theVerificationCodeForWhat": "{what}の確認コードは次のとおりです。",
       "validFor10MinutesEnterIt": "有効期限は 10 分です。画面に入力してください。",
       "ifThisIsUnexpectedDiscard": "心当たりが無い場合は、このメールを破棄してください。",
-      "doNotShareTheCodeWith": "コードを他人に教えないでください。"
+      "doNotShareTheCodeWith": "コードを他人に教えないでください。",
+      "emailChangedSubject": "【取引先ポータル】メールアドレスが変更されました",
+      "emailChangedBody": "取引先ポータルにログインするメールアドレスが {email} に変更されました。以後、確認コードは新しいアドレスへ届き、このアドレスではログインできません。",
+      "emailChangedIfNotYou": "お心当たりが無い場合は、担当の営業までご連絡ください。"
     },
     "userSuspensionCore": {
       "youCannotSuspendYourself": "自分自身は停止できません。別の管理者に依頼してください。",
@@ -5545,6 +5564,60 @@
       "issueNotInteger": "{row} 行目の開始数量は 1 以上の整数にしてください",
       "issueNotAscending": "{row} 行目の開始数量は、前の行より大きくしてください",
       "issueBadMultiplier": "{row} 行目の倍率は 0.01 以上にしてください"
+    },
+    "portalLinkTerms": {
+      "title": "社外アクセスの有効期限",
+      "partnerTab": "書類の送付",
+      "allDocuments": "すべての書類（全体の既定）",
+      "days": "{days} 日",
+      "daysSuffix": " 日",
+      "followGlobal": "全体の既定に従う（{days} 日）",
+      "followDefault": "空欄 = 書類種別の既定に従う",
+      "effectiveDays": "{days} 日（{source}）",
+      "sourcePartner": "取引先の設定",
+      "sourceParent": "親の取引先の設定",
+      "sourceDocumentType": "書類種別の既定",
+      "sourceGlobal": "全体の既定",
+      "defaultIs": "既定 {days} 日（{source}）",
+      "defaultWithCap": "既定 {days} 日（{source}）。見積書の有効期限 {date} より後には延びません",
+      "defaultsDescription": "書類リンクやメールで社外の人が書類を開ける期間の既定です。取引先ごとの設定（取引先の「ポータル」タブ）があればそちらが優先します。最長 180 日。見積書は有効期限の日を越えず、請求書は支払期日までは開けるように延ばします。",
+      "partnerDescription": "この取引先に送る書類の有効期限です。空欄の書類は書類種別の既定（取引先ポータル）に従います。支店は、支店に設定が無ければこの取引先の設定を使います。",
+      "daysOutOfRange": "日数は 1〜180 の整数で入力してください",
+      "saveFailed": "有効期限の既定を保存できませんでした"
+    },
+    "portalAccountEdit": {
+      "editName": "担当者名を変更",
+      "changeEmail": "メールアドレスを変更",
+      "newEmail": "新しいメールアドレス",
+      "changeEmailHint": "確認コードは新しいアドレスへ届くようになります。変更すると、この方のログイン中のセッションはすべて終わり、古いアドレスへ「変更されました」と知らせます。特権アクセス（ZU21）の承認が要ります。",
+      "nameSaved": "担当者名を変更しました",
+      "emailChanged": "メールアドレスを変更しました",
+      "emailChangedNotified": "メールアドレスを変更し、古いアドレスへ知らせました",
+      "needsApproval": "メールアドレスの変更には特権アクセス（ZU21）の承認が要ります"
+    },
+    "portalDisplay": {
+      "title": "ポータルでの書類の見せ方",
+      "allDocuments": "すべての書類（全体の既定）",
+      "statusLabel": "状態",
+      "numberLabel": "番号",
+      "statusShow": "見せる",
+      "statusHide": "見せない",
+      "inherit": "上の設定に従う",
+      "number": {
+        "INTERNAL": "社内の書類番号",
+        "CUSTOMER_REF": "取引先の注文書番号",
+        "BOTH": "書類番号 + 取引先の注文書番号"
+      },
+      "effective": "{value}（{source}）",
+      "sourcePartner": "取引先の設定",
+      "sourceParent": "親の取引先の設定",
+      "sourceDocumentType": "書類種別の既定",
+      "sourceGlobal": "全体の既定",
+      "defaultsDescription": "取引先ポータルで、書類の状態（発行済・送付済・支払済 など）を見せるかと、番号を社内の書類番号で出すか取引先の注文書番号で出すかの既定です。取引先ごとの設定（取引先の「書類の送付」タブ）があればそちらが優先します。",
+      "partnerDescription": "この取引先がポータルで見る書類の見せ方です。「上の設定に従う」の欄は書類種別の既定（取引先ポータル）に従います。支店は、支店に設定が無ければこの取引先の設定を使います。",
+      "customerRefNote": "取引先の注文書番号は注文請書の「顧客注文書番号」です。納品書・請求書は元の注文請書の番号を使い、番号の無い書類（見積書など）は社内の書類番号で出ます。",
+      "invalid": "設定の値が正しくありません",
+      "saveFailed": "書類の見せ方を保存できませんでした"
     }
   },
   "portal": {
@@ -5559,7 +5632,8 @@
       "dueDate": "支払期限",
       "taxAmount": "消費税",
       "noLineItems": "明細はありません。",
-      "priceOmitted": "この納品書には価格を記載していません。"
+      "priceOmitted": "この納品書には価格を記載していません。",
+      "downloadPdf": "PDF を保存"
     },
     "forms": {
       "thereAreNoResponsesToShow": "表示できる回答はありません。",
@@ -5612,6 +5686,60 @@
     },
     "nav": {
       "menu": "メニュー"
+    },
+    "status": {
+      "issued": "発行済",
+      "confirmed": "確定",
+      "delivered": "納品済",
+      "sent": "送付済",
+      "paid": "支払済"
+    },
+    "display": {
+      "yourRef": "貴社注文番号 {ref}"
+    },
+    "help": {
+      "title": "ご利用方法",
+      "navLabel": "ご利用方法",
+      "loginLink": "ご利用方法（はじめての方へ）",
+      "intro": "取引先ポータルでは、弊社から貴社へお送りする書類（見積書・注文請書・納品書・請求書）と、ご注文の進み具合をいつでもご確認いただけます。",
+      "loginTitle": "ログインのしかた",
+      "login1": "ログイン画面で、弊社にご登録いただいたメールアドレスを入力して「確認コードを送る」を押します。パスワードはありません。",
+      "login2": "そのアドレスに 6 桁の確認コードが届きます。コードを入力するとログインできます。コードの有効期限は 10 分です。",
+      "login3": "コードが届かないときは、迷惑メールのフォルダもご確認ください。それでも届かないときは「メールが受け取れない場合」を押し、弊社の担当者からお渡ししたバックアップコードでログインできます（1 枚につき 1 回だけ使えます）。",
+      "login4": "確認コードはご登録のアドレスにだけ届きます。他の方と共有しないでください。",
+      "pagesTitle": "画面",
+      "pageHome": "ホーム — 最近の書類と、進行中のご注文の件数をまとめて表示します。",
+      "pageDocuments": "書類 — 書類の種類ごとのタブで一覧を表示します。行を押すと明細と PDF を確認できます。",
+      "pageOrders": "注文の進捗 — ご注文の明細ごとに、いまどの段階かを表示します。",
+      "pageForms": "フォーム — 弊社からお願いしている回答（アンケートなど）があれば表示します。",
+      "documentsTitle": "書類の種類",
+      "docQuote": "見積書 — 弊社からのお見積りです。有効期限を過ぎたものは表示されなくなります。",
+      "docOrderAcceptance": "注文請書 — 貴社のご注文を弊社がお引き受けしたことを示す書類です。",
+      "docDeliveryNote": "納品書 — お届けした品物の明細です。",
+      "docInvoice": "請求書 — ご請求の内容と支払期日を記載しています。",
+      "statusTitle": "書類の状態（バッジ）",
+      "statusIntro": "書類によっては、番号の横に次のような状態が表示されます（表示されない書類もあります）。",
+      "statusIssued": "書類を発行しました。",
+      "statusConfirmed": "ご注文のお引き受けが確定しました（注文請書）。",
+      "statusDelivered": "品物をお届けしました（納品書）。",
+      "statusSent": "請求書をお送りしました。お支払いをお待ちしています。",
+      "statusPaid": "お支払いを確認しました。",
+      "numberTitle": "書類の番号",
+      "number1": "番号は弊社の書類番号（例: INV-2026-00001）で表示します。",
+      "number2": "貴社の注文書番号で表示している場合や、「貴社注文番号」として添えて表示している場合があります。どちらで表示するかは弊社の設定によります。",
+      "progressTitle": "注文の進捗（ラベル）",
+      "progressIntro": "「注文の進捗」では、ご注文の明細ごとに次のラベルが付きます。",
+      "progressRECEIVED": "ご注文を承りました。まだ製造に入っていません。",
+      "progressIN_PRODUCTION": "製造しています。",
+      "progressREADY": "完成し、出荷の準備をしています。",
+      "progressSHIPPED": "出荷しました。",
+      "progressDELIVERED": "お届けが済みました。",
+      "progressCANCELLED": "このご注文の明細は取り消されました。",
+      "linkTitle": "メールで届いた書類のリンク",
+      "link1": "弊社から書類をメールでお送りすると、その書類 1 件だけを開けるリンクが届くことがあります。リンクには有効期限があります。",
+      "link2": "本人確認が必要なリンクでは、開くときに確認コードがメールで届きます。",
+      "helpTitle": "お困りのとき",
+      "help1": "ログインできない・書類が見当たらない・内容についてのご質問は、弊社の担当者までお問い合わせください。"
     }
   },
   "master": {
@@ -8952,17 +9080,6 @@
       "priceListToolOnlyForRegrind": "対象工具は再研磨の品目の価格表にだけ設定できます",
       "priceListToolMustBeProduct": "対象工具には製品（他社製品を含む）を選びます"
     },
-    "quoteMail": {
-      "subject": "見積書 {number} のご送付",
-      "salutationCompany": "{company} 御中",
-      "salutationPerson": "{company}\n{person} 様",
-      "body": "平素より大変お世話になっております。\n見積書 {number} をお送りいたします。下記のリンクからご確認ください（PDF をダウンロードできます）。",
-      "validUntil": "有効期限: {date}",
-      "closing": "ご不明な点がございましたら、お気軽にお問い合わせください。\n今後ともよろしくお願い申し上げます。",
-      "contact": "担当: {name}",
-      "contactWithEmail": "担当: {name}（{email}）",
-      "linkNote": "リンクを開くと、このメールアドレス宛てに確認コードをお送りします。リンクの有効期限: {date}"
-    },
     "priceListCompanySync": {
       "sectionTitle": "他社の価格表",
       "sectionDescription": "同じ顧客 × 品目（× 工具）の価格表を、別の発行会社も持っています。価格表は会社ごとに別々で、見積書・注文請書は発行会社の価格表だけを使います。",
@@ -9890,7 +10007,10 @@
       "items": "品目",
       "webhook_endpoints": "Webhook 送信先",
       "own_companies": "自社法人",
-      "machine_models": "機種"
+      "machine_models": "機種",
+      "portal_link_terms": "社外アクセスの有効期限の既定",
+      "bp_document_dispatch_settings": "書類の送付方法",
+      "portal_display_settings": "ポータルでの書類の見せ方"
     },
     "change": {
       "pair": "{label}: {before} → {after}",
@@ -10771,10 +10891,6 @@
         "label": "課税区分",
         "summary": "消費税の扱いです。請求書・見積書の計算に使われます。"
       },
-      "invoiceMethod": {
-        "label": "請求書送付方法",
-        "summary": "請求書をメール・FAX・郵送・ポータルのどれで届けるかです。"
-      },
       "consignment": {
         "label": "委託先",
         "summary": "委託販売の対象かどうかです。委託販売をしている相手にだけ付けます。"
@@ -11517,6 +11633,259 @@
           "finishedLengthInvalid": "仕上がり長は 0 より大きい数値を入力してください"
         }
       }
+    }
+  },
+  "dispatch": {
+    "tab": "送付",
+    "title": "送付",
+    "method": {
+      "EMAIL": "メール",
+      "PORTAL": "ポータル",
+      "POST": "郵送",
+      "FAX": "FAX"
+    },
+    "mode": {
+      "OPTIONAL": "任意",
+      "REQUIRED": "送付必須",
+      "REQUIRED_ON_ISSUE": "発行時に必須"
+    },
+    "modeHint": {
+      "OPTIONAL": "発行するときに送るかを選びます（既定はオフ）。",
+      "REQUIRED": "メールを送るまで送付済みになりません。発行のあとで送ってもかまいません。",
+      "REQUIRED_ON_ISSUE": "発行と同時に送ります。送れないときは発行できません。"
+    },
+    "mailLabel": {
+      "OPTIONAL": "メールで送る",
+      "REQUIRED": "メールで送る（送付必須）",
+      "REQUIRED_ON_ISSUE": "メールで送る（発行時に必須）"
+    },
+    "block": {
+      "portalDisabled": "この環境では取引先ポータルが有効になっていないため、メールとポータルでは送れません。",
+      "mailerNotConfigured": "この環境ではメールの送信口が設定されていません。",
+      "noRecipient": "送付先のメールアドレスがありません。取引先の「書類の送付」で宛先を設定してください。",
+      "notSelected": "この取引先はこの方法で送る設定になっていません。",
+      "notIssued": "発行済みの書類だけ送れます。",
+      "notFound": "書類が見つかりません。",
+      "notVisible": "この書類はまだ社外へ送れる状態ではありません（または期限を過ぎています）。",
+      "emailRequired": "この取引先はメールでの送付が必須です。「送付」タブからメールで送ると送付済みになります。"
+    },
+    "recipientTo": "宛先: {name}（{email}）",
+    "recipientCc": "CC: {email}",
+    "portalOnIssue": "発行するとポータルに出ます（それで送付済み）。",
+    "portalNoAccount": "この取引先にはポータルのアカウントがありません。ポータルに出しても見る人がいません。",
+    "markNow": {
+      "POST": "郵送済みにする",
+      "FAX": "FAX 送信済みにする"
+    },
+    "markLaterNote": "送ったら「済みにする」で記録します。",
+    "issueBlocked": "この取引先はメールが「発行時に必須」ですが、いまは送れません。宛先を設定してから発行してください。",
+    "markFailed": "送付を記録できませんでした",
+    "mailFailedTitle": "メールを送れませんでした",
+    "mailSent": "{emails} へ送りました",
+    "mailSentTitle": "送付しました",
+    "mailPartlyFailed": "{emails} へは送れませんでした。時間をおいて「送付」タブから送り直してください。",
+    "marked": "済みにしました",
+    "noMethods": "この取引先には送付方法が設定されていません（取引先の「書類の送付」で設定できます）。",
+    "doneAt": "済み {date}",
+    "notAvailable": "この環境では使えません",
+    "notDoneRequired": "未送付",
+    "notDone": "未",
+    "resend": "もう一度メールで送る",
+    "sendMail": "メールで送付",
+    "markDone": "済みにする",
+    "openTab": "送付を開く",
+    "outstanding": "まだ済んでいない送付: {methods}",
+    "mailRequiredTitle": "メールでの送付が必要です",
+    "outstandingTitle": "送付が残っています",
+    "saveFailed": "送付方法を保存できませんでした",
+    "settingIssue": {
+      "noMethod": "送付方法を 1 つ以上選んでください",
+      "modeWithoutEmail": "メールを選んだときだけメールのモードを選べます",
+      "emailWithoutMode": "メールのモードを選んでください",
+      "forcedNeedsTo": "「送付必須」「発行時に必須」には宛先（To）が要ります",
+      "invalidEmail": "メールアドレスの形が正しくないものがあります"
+    },
+    "settings": {
+      "legacyQuotes": "設定なし — 発行時にメールで送るかを選べます（担当者のアドレスへ）。",
+      "legacyOther": "設定なし — メールでは送りません。送付済みは手で記録します。",
+      "inheritedFromParent": "親の取引先の設定を使っています",
+      "methods": "送付方法",
+      "emailMode": "メールのモード",
+      "emailTo": "宛先（To）",
+      "emailToContacts": "担当者のアドレス（主担当 → 他の担当 → 会社）",
+      "emailCc": "CC",
+      "openTracking": "開封の目安",
+      "openTrackingHint": "本文に 1×1 の画像を入れ、開かれた目安を記録します。メールソフトによっては記録されない・自動で記録されることがあるため、目安としてだけ使います。",
+      "emailToHintOptional": "空欄なら担当者のアドレスへ送ります。",
+      "emailToHintForced": "必須。ここに書いたアドレスにだけ送ります。",
+      "emailCcHint": "アドレスごとに別のメールで送ります（リンクはアドレスごとに別）。",
+      "clear": "設定を消す（従来の扱いに戻す）"
+    },
+    "status": {
+      "title": "送付状況",
+      "sent": "送信済み",
+      "failed": {
+        "linkFailed": "リンクを作れなかった",
+        "sendFailed": "送信できなかった",
+        "notAllowlisted": "送信先の許可リスト外（この環境）"
+      },
+      "openedEstimate": "開封（推定）{count} 回",
+      "linkRevoked": "リンク削除済み",
+      "linkExpires": "リンクの期限 {date}",
+      "noEvents": "社外での操作はまだありません。"
+    },
+    "stage": {
+      "NOT_SENT": "未送付",
+      "FAILED": "送信失敗",
+      "SENT": "送信済み",
+      "OPENED": "開封（推定）",
+      "LINK_OPENED": "リンクを開いた",
+      "VERIFIED": "本人確認済み",
+      "VIEWED": "閲覧済み",
+      "PDF": "PDF を開いた",
+      "EXPIRED": "読まれないまま期限切れ"
+    },
+    "event": {
+      "VIEW": "書類を見た",
+      "PDF_VIEW": "PDF を開いた",
+      "DOWNLOAD": "PDF を保存した",
+      "LINK_OPEN": "リンクを開いた",
+      "OTP_SENT": "確認コードを送った",
+      "OTP_FAILED": "確認コードを誤った",
+      "OTP_LOCKED": "確認コードの試行が上限に達した",
+      "VERIFIED": "本人確認が通った",
+      "DENIED_EXPIRED": "期限切れのリンクを開こうとした",
+      "DENIED_REVOKED": "削除されたリンクを開こうとした",
+      "DENIED_EXHAUSTED": "使用回数を超えたリンクを開こうとした",
+      "MAIL_OPEN": "メールを開いた（推定）",
+      "MAIL_AUTO": "メールの画像を自動で取得（開封に数えない）"
+    },
+    "analytics": {
+      "title": "送付分析",
+      "description": "取引先へ送った書類が、どこまで届いて読まれているかです。単位は書類（同じ書類を何人に送っても 1 件）で、期間は送った日で絞ります。細かい切り口は Metabase の「書類メールの送付」で見られます。",
+      "days": "{days} 日",
+      "documentType": "書類種別",
+      "partner": "取引先",
+      "documents": "送った書類",
+      "mailsSent": "送ったメール",
+      "mailsFailed": "送れなかったメール",
+      "medianToView": "閲覧までの時間（中央値）",
+      "hours": "{hours} 時間",
+      "rate": {
+        "opened": "開封",
+        "linkOpened": "リンクを開いた",
+        "verified": "本人確認",
+        "viewed": "閲覧",
+        "pdf": "PDF を開いた"
+      },
+      "estimate": "（推定）",
+      "rateNote": "開封（推定）はメールソフトによって記録されなかったり自動で記録されたりします。判断には「リンクを開いた」以降の率を使ってください。",
+      "dueSoonUnviewed": "支払期日が近いのに閲覧されていない請求書",
+      "expiredUnread": "読まれないまま期限が切れた書類",
+      "otpTrouble": "確認コードの失敗が続いている宛先",
+      "otpTroubleRow": "{recipient}（{number}）: {count} 回",
+      "none": "ありません",
+      "due": "期日 {date}"
+    },
+    "listSeparator": "・",
+    "notAllowlistedSuffix": "（この環境では送られません — 送信先の許可リスト外）"
+  },
+  "documentMail": {
+    "subject": "{doc} {number} のご送付",
+    "salutationCompany": "{company} 御中",
+    "salutationPerson": "{company}\n{person} 様",
+    "body": "平素より大変お世話になっております。\n{doc} {number} をお送りいたします。下記のリンクからご確認ください（PDF をダウンロードできます）。",
+    "linkNote": "リンクを開くと、このメールアドレス宛てに確認コードをお送りします。リンクの有効期限: {date}",
+    "validUntil": "見積書の有効期限: {date}",
+    "dueDate": "お支払期日: {date}",
+    "closing": "ご不明な点がございましたら、お気軽にお問い合わせください。\n今後ともよろしくお願い申し上げます。",
+    "contact": "担当: {name}",
+    "contactWithEmail": "担当: {name}（{email}）"
+  },
+  "portalLinkChange": {
+    "issue": {
+      "alreadyRevoked": "このリンクはすでに失効しています。",
+      "alreadyExpired": "このリンクはすでに期限が切れています（延長・短縮はできません。新しく送ってください）。",
+      "suspended": "このリンクは削除の申請中です。",
+      "expiryRequired": "新しい期限を選んでください。",
+      "notLonger": "延長は今の期限より後を選んでください。",
+      "notShorter": "短縮は今の期限より前を選んでください。",
+      "inPast": "期限は今より後を選んでください。",
+      "beyondMax": "期限はいまから 180 日までです（承認があっても延ばせません）。",
+      "reasonRequired": "理由を入力してください。"
+    },
+    "alreadyPending": "このリンクにはすでに申請があります。",
+    "requestFailed": "申請できませんでした",
+    "onlyRequesterCanCancel": "取り下げられるのは申請した本人だけです。",
+    "applied": {
+      "EXTEND": "期限を延ばしました",
+      "SHORTEN": "期限を短くしました",
+      "DELETE": "アクセスを削除しました"
+    },
+    "requested": "申請しました。承認されると反映されます。",
+    "explain": {
+      "EXTEND": "このリンクの期限を延ばします。承認設定に段があれば、承認されたときに反映されます。最長でいまから 180 日です。",
+      "SHORTEN": "このリンクの期限を短くします。承認設定に段があれば、承認されたときに反映されます。",
+      "DELETE": "このリンクで書類を開けないようにします。申請した時点でリンクは止まり、承認で削除が確定します（差し戻し・取り下げで元に戻ります）。閲覧の記録は消えません。"
+    },
+    "newExpiry": "新しい期限",
+    "submit": {
+      "EXTEND": "期限を延ばす",
+      "SHORTEN": "期限を短くする",
+      "DELETE": "アクセスを削除"
+    },
+    "title": {
+      "EXTEND": "期限を延ばす",
+      "SHORTEN": "期限を短くする",
+      "DELETE": "アクセスを削除する"
+    },
+    "rejected": "差し戻しました",
+    "rejectTitle": "申請を差し戻す",
+    "pending": {
+      "EXTEND": "期限を {date} まで延ばす申請が承認待ちです",
+      "SHORTEN": "期限を {date} に短くする申請が承認待ちです",
+      "DELETE": "削除の申請が承認待ちです（リンクは止めてあります）"
+    },
+    "pendingMeta": "{by} · {at} · 理由: {reason}",
+    "approvedStep": "承認しました（次の段へ）",
+    "withdraw": "取り下げる"
+  },
+  "portalInvite": {
+    "button": "案内メール",
+    "confirmTitle": "ご案内メールを送る",
+    "confirmBody": "{email} へ、取引先ポータルの入り方（ログイン画面の URL と、確認コードでの入り方）をメールで送ります。確認コードは載りません。",
+    "send": "送る",
+    "sentTitle": "送りました",
+    "sent": "{email} へご案内メールを送りました",
+    "failedTitle": "ご案内メールを送れませんでした",
+    "reason": {
+      "notFound": "アカウントが見つかりません。",
+      "inactive": "有効なアカウントにだけ送れます。先に「有効にする」で有効にしてください。",
+      "portalDisabled": "この環境では取引先ポータルが有効になっていません。",
+      "mailerNotConfigured": "この環境ではメールの送信口が設定されていません。",
+      "notAllowlisted": "このアドレスは送信先の許可リストにありません（この環境では送られません）。",
+      "sendFailed": "送信に失敗しました。時間をおいて送り直してください。"
+    },
+    "mail": {
+      "subject": "取引先ポータルのご案内",
+      "salutation": "{company}\n{person} 様",
+      "intro": "平素より大変お世話になっております。\n弊社からお送りする書類を、取引先ポータルでいつでもご確認いただけるようになりました。",
+      "loginHeading": "ログイン画面:",
+      "howToLogin": "ログイン画面でこのメールアドレスを入力すると、このアドレス宛てに確認コード（6 桁）が届きます。そのコードを入力するとログインできます。パスワードは不要です。",
+      "scopeHeading": "ご覧いただけるもの:",
+      "bullet": "・{text}",
+      "listSeparator": "、",
+      "scope": {
+        "documents": "貴社宛ての書類（見積書・注文請書・納品書・請求書）と注文の進捗",
+        "branches": "支店宛ての書類も含みます",
+        "asEndUser": "需要家・出荷先としての書類も含みます",
+        "singleDocuments": "個別にお知らせした書類 {count} 件",
+        "forms": "フォーム: {names}"
+      },
+      "security": "確認コードはこのメールアドレスにだけ届きます。このメールを他の方へ転送しても、その方はログインできません。",
+      "closing": "ご不明な点がございましたら、お気軽にお問い合わせください。\n今後ともよろしくお願い申し上げます。",
+      "contact": "担当: {name}",
+      "contactWithEmail": "担当: {name}（{email}）"
     }
   }
 }

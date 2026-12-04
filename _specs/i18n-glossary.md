@@ -302,6 +302,15 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 書類リンク | Document link | 单据链接 | 書類 1 件だけを見せるトークン URL |
 | 本人確認あり / リンクのみ | Verified / Link-only | 需验证 / 仅链接 | 書類リンクの 2 種類（VERIFY / LINK_ONLY） |
 | 共有範囲 | Sharing scope | 共享范围 | portal_grants。どの取引先の書類を見せるか |
+| ご利用方法（取引先向けの説明 /portal/help） | How to use | 使用方法 | ログイン前でも開ける |
+| ポータルでの書類の見せ方 | How documents appear on the portal | 门户中的单据显示方式 | portal_display_settings。状態を見せるか・番号の出し方 |
+| 上の設定に従う | Use the setting above | 按上级设置 | 段のある設定で「この段では決めない」 |
+| 貴社注文番号（ポータルで番号に添える） | Your order ref. | 贵公司订单号 | 中身は注文請書の顧客注文書番号 |
+| 案内メール（ポータルの入り方を送るメール） | Invite email | 邀请邮件 | 確認コードは載せない。有効なアカウントにだけ送れる |
+| 担当者名を変更 / メールアドレスを変更（ポータルアカウント） | Change contact name / Change email address | 更改联系人姓名 / 更改邮箱地址 | メールアドレスの変更は特権操作（portal_admin.change_email） |
+| 社外アクセス | External access | 外部访问 | 書類リンクで社外の人が書類を開けること |
+| 有効期限の既定（社外アクセス） | Default expiry | 默认有效期限 | portal_link_terms。全体 → 書類種別 → 取引先の 3 段 |
+| 全体の既定 / 書類種別の既定 / 取引先の設定 | Global default / Document type default / Partner setting | 全局默认 / 单据类别默认 / 业务伙伴设置 | 有効期限の既定がどの段で決まったか |
 | 営業担当（自社） | Sales rep | 销售负责人 |
 | 部門 | Department | 部门 |
 | 拠点 | Site | 据点 |
@@ -590,6 +599,24 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 許容の基準 / 許容範囲（過不足の） | Tolerance basis / Tolerance | 允许基准 / 允许范围 |
 | 請求単価 | Billing unit price | 请款单价 |
 | 送料 | Shipping cost | 运费 |
+| 送付（書類を取引先へ出すこと。詳細画面のタブ名） | Send / Sending | 发送 |
+| 書類の送付（取引先の設定タブ） | Send documents | 单据发送 |
+| 送付方法 | Sending methods | 发送方式 |
+| メール / ポータル / 郵送 / FAX（送付方法） | Email / Portal / Post / Fax | 邮件 / 门户 / 邮寄 / 传真 |
+| メールのモード | Email mode | 邮件模式 |
+| 任意 / 送付必須 / 発行時に必須（メールのモード） | Optional / Required / Required on issue | 可选 / 必须发送 / 发行时必须 |
+| 済みにする（郵送・FAX） | Mark as done | 标记为完成 |
+| 開封の目安 | Open estimate | 打开估计 |
+| 送付状況 | Sending status | 发送状况 |
+| 開封（推定） | Opened (estimate) | 已打开（估计） |
+| リンクを開いた | Link opened | 已打开链接 |
+| 本人確認済み | Verified | 已验证身份 |
+| 閲覧済み / PDF を開いた / PDF を保存 | Viewed / PDF opened / Save the PDF | 已查看 / 已打开 PDF / 保存 PDF |
+| 読まれないまま期限切れ | Expired unread | 未读即过期 |
+| 社外アクセスの変更（承認設定の書類種別） | External access change | 外部访问的变更 |
+| 期限を延ばす / 期限を短くする / アクセスを削除 | Extend expiry / Shorten expiry / Delete access | 延长期限 / 缩短期限 / 删除访问 |
+| 取り下げる（申請を） | Withdraw | 撤回 |
+| 送付分析 | Sending analysis | 发送分析 |
 
 ### 3.11 承認
 

@@ -23,6 +23,7 @@ import {
   Title,
 } from "@mantine/core";
 import { IconInfoCircle } from "@tabler/icons-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
@@ -224,6 +225,10 @@ export function PortalLoginForm({
           ) : null}
         </Stack>
       </Card>
+      {/* 初めての人がいちばん迷う場所なので、ログイン前に読める説明へ。 */}
+      <Anchor component={Link} href="/portal/help" size="sm" ta="center">
+        {tr("portal.help.loginLink")}
+      </Anchor>
     </Stack>
   );
 }

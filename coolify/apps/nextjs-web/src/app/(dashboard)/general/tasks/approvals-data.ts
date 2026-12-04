@@ -128,7 +128,7 @@ export async function fetchPendingApprovalRequests(): Promise<
   // （行のリンクは中継ページが親へ送るので、欠けているのは表示だけ）。
   const idsOf = (type: string) =>
     requests.filter((r) => r.targetType === type).map((r) => r.targetId);
-  const [flowChanges, aborts, cancelRequests, programChanges] =
+  const [flowChanges, aborts, cancelRequests, programChanges, linkChanges] =
     await Promise.all([
       idsOf("work_order_flow_changes").length
         ? prisma.workOrderFlowChange.findMany({
@@ -165,8 +165,25 @@ export async function fetchPendingApprovalRequests(): Promise<
             },
           })
         : [],
+      // 社外アクセスの変更 — 書類の番号（リンクが指す書類）で出す。
+      idsOf("portal_link_changes").length
+        ? prisma.portalLinkChange.findMany({
+            where: { id: { in: idsOf("portal_link_changes") } },
+            select: {
+              id: true,
+              link: { select: { resourceType: true, resourceId: true } },
+            },
+          })
+        : [],
     ]);
   const parentDocNumbers = new Map<string, string>([
+    ...linkChanges.map(
+      (c) =>
+        [
+          `portal_link_changes:${c.id}`,
+          docDisplayNumber(c.link.resourceType, c.link.resourceId),
+        ] as const,
+    ),
     ...flowChanges.map(
       (c) =>
         [

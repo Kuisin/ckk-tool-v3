@@ -30,10 +30,24 @@ import {
   createLinkOnlyUrl,
   createVerifyLink,
   type PortalLinkInput,
-  revokeLink,
 } from "@/app/(dashboard)/integration/portal/actions";
+import { useFormat } from "@/components/layout/PreferencesProvider";
 import type { PortalDocumentType } from "@/lib/portal-documents-core";
-import type { PortalLinkRow } from "@/lib/portal-links";
+import {
+  LINK_TERM_MAX_DAYS,
+  LINK_TERM_MIN_DAYS,
+  type LinkTermSource,
+} from "@/lib/portal-link-term-core";
+import type { PortalShareProps } from "@/lib/portal-share";
+import { openLinkChangeModal } from "./LinkChangeModal";
+
+/** 既定がどの段で決まったか（portal-link-term-core.ts の LinkTermSource）。 */
+const LINK_TERM_SOURCE_KEY: Record<LinkTermSource, string> = {
+  partner: "settings.portalLinkTerms.sourcePartner",
+  documentType: "settings.portalLinkTerms.sourceDocumentType",
+  global: "settings.portalLinkTerms.sourceGlobal",
+  builtin: "settings.portalLinkTerms.sourceGlobal",
+};
 
 /** 金額が載る書類（LINK_ONLY のとき確認を挟む）。 */
 const MONEY_DOCS: PortalDocumentType[] = ["invoices", "quotes"];
@@ -43,18 +57,17 @@ export function PortalShareCard({
   resourceId,
   links,
   canMintLinkOnly,
-}: {
-  resourceType: PortalDocumentType;
-  resourceId: string;
-  links: PortalLinkRow[];
-  canMintLinkOnly: boolean;
-}) {
+  defaultDays,
+  defaultSource,
+  capAt,
+}: PortalShareProps) {
   const tr = useTranslations();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [policy, setPolicy] = useState<"VERIFY" | "LINK_ONLY">("VERIFY");
   const [email, setEmail] = useState("");
-  const [days, setDays] = useState<number>(30);
+  const [days, setDays] = useState<number>(defaultDays);
+  const fmt = useFormat();
   const [url, setUrl] = useState<string | null>(null);
 
   function notify(res: { ok: boolean; error?: string }, ok: string) {
@@ -152,10 +165,22 @@ export function PortalShareCard({
         ) : null}
 
         <NumberInput
+          description={
+            capAt
+              ? tr("settings.portalLinkTerms.defaultWithCap", {
+                  days: defaultDays,
+                  source: tr(LINK_TERM_SOURCE_KEY[defaultSource]),
+                  date: fmt.date(capAt),
+                })
+              : tr("settings.portalLinkTerms.defaultIs", {
+                  days: defaultDays,
+                  source: tr(LINK_TERM_SOURCE_KEY[defaultSource]),
+                })
+          }
           label={tr("settings.portal.validPeriodDays")}
-          max={180}
-          min={1}
-          onChange={(v) => setDays(Number(v) || 30)}
+          max={LINK_TERM_MAX_DAYS}
+          min={LINK_TERM_MIN_DAYS}
+          onChange={(v) => setDays(Number(v) || defaultDays)}
           value={days}
         />
 
@@ -229,9 +254,14 @@ export function PortalShareCard({
                     color="red"
                     loading={pending}
                     onClick={() =>
-                      start(async () =>
-                        notify(await revokeLink(l.id), tr("common.revoked")),
-                      )
+                      // 失効は削除の申請（理由必須・承認を通す）。
+                      openLinkChangeModal({
+                        tr,
+                        linkId: l.id,
+                        kind: "DELETE",
+                        currentExpiresAt: l.expiresAt,
+                        onDone: () => router.refresh(),
+                      })
                     }
                     size="compact-xs"
                     variant="subtle"

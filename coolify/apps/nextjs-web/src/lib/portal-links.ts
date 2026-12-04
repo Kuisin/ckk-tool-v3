@@ -144,11 +144,25 @@ export interface ResolvedPortalLink {
   /** VERIFY のときの宛先（**マスクして表示する**。生値は画面に出さない）。 */
   boundEmail: string | null;
   portalAccountId: string | null;
+  /** 保存形の参照（`<法人コード>/<番号>`）。送付状況の記録に使う。 */
+  docRef: string;
+}
+
+/** 拒否したが行は在った（期限切れ・失効など）とき — 試行を記録するための材料。 */
+export interface DeniedPortalLinkRef {
+  id: string;
+  resourceType: PortalDocumentType;
+  docRef: string;
 }
 
 export type ResolveResult =
   | { ok: true; link: ResolvedPortalLink }
-  | { ok: false; reason: PortalLinkDenyReason | "NOT_FOUND" };
+  | {
+      ok: false;
+      reason: PortalLinkDenyReason | "NOT_FOUND";
+      /** 行が在ったときだけ（NOT_FOUND では無い）。 */
+      ref?: DeniedPortalLinkRef;
+    };
 
 /**
  * トークンからリンクを引く。**使用回数は増やさない**（解決と消費を分ける）。
@@ -169,6 +183,7 @@ export async function resolvePortalLink(token: string): Promise<ResolveResult> {
         portalAccountId: true,
         expiresAt: true,
         revokedAt: true,
+        suspendedAt: true,
         maxUses: true,
         useCount: true,
         account: { select: { email: true, isActive: true } },
@@ -178,12 +193,17 @@ export async function resolvePortalLink(token: string): Promise<ResolveResult> {
 
   if (!row) return { ok: false, reason: "NOT_FOUND" };
 
+  const ref: DeniedPortalLinkRef = {
+    id: row.id,
+    resourceType: row.resourceType as PortalDocumentType,
+    docRef: row.resourceId,
+  };
   const deny = portalLinkDenyReason(new Date(), row);
-  if (deny) return { ok: false, reason: deny };
+  if (deny) return { ok: false, reason: deny, ref };
 
   // 紐付いたアカウントが無効化されていれば、リンクも通さない。
   if (row.portalAccountId && row.account && !row.account.isActive) {
-    return { ok: false, reason: "REVOKED" };
+    return { ok: false, reason: "REVOKED", ref };
   }
 
   return {
@@ -196,6 +216,7 @@ export async function resolvePortalLink(token: string): Promise<ResolveResult> {
       policy: row.policy as PortalLinkPolicy,
       boundEmail: row.boundEmail ?? row.account?.email ?? null,
       portalAccountId: row.portalAccountId,
+      docRef: row.resourceId,
     },
   };
 }

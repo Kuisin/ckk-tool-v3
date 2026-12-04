@@ -78,11 +78,14 @@ export async function GET(
   });
   if (!file) return new NextResponse("Not found", { status: 404 });
 
+  // `?dl=1` = 保存（添付として返す）、それ以外 = ブラウザで開く。送付状況では
+  // 「PDF を開いた」と「保存した」を分けて見せる。
+  const download = url.searchParams.get("dl") === "1";
   await recordPortalAccess({
     session,
     resourceType: type,
     resourceId: doc.id,
-    action: "DOWNLOAD",
+    action: download ? "DOWNLOAD" : "PDF_VIEW",
     ipAddress: clientIpOf(req),
     userAgent: userAgentOf(req),
   });
@@ -93,7 +96,7 @@ export async function GET(
   return new NextResponse(body, {
     headers: {
       "Content-Type": file.mimeType || "application/pdf",
-      "Content-Disposition": `inline; filename*=UTF-8''${encodeURIComponent(file.filename)}`,
+      "Content-Disposition": `${download ? "attachment" : "inline"}; filename*=UTF-8''${encodeURIComponent(file.filename)}`,
       // 社外向けなので中間キャッシュに置かせない。
       "Cache-Control": "private, no-store",
     },

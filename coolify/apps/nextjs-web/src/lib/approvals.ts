@@ -62,6 +62,7 @@ import { designProgramChangeLabel } from "./design-program-changes-core";
 import { docNumberOf } from "./doc-number";
 import { type LocalizedText, localized } from "./format";
 import { notify, notifyApprovalGroup } from "./notifications";
+import { maskEmail } from "./portal-mail-core";
 
 export type { ApprovalTargetType } from "./approval-targets";
 
@@ -710,6 +711,15 @@ export async function fetchApprovalDocInfo(
       // 条件に使う属性は無い（approvalConditionFields も空）。
       return row ? {} : null;
     }
+    case "portal_link_changes": {
+      if (!UUID_RE.test(targetId)) return null;
+      const row = await prisma.portalLinkChange.findUnique({
+        where: { id: targetId },
+        select: { id: true },
+      });
+      // 条件に使う属性は無い（approvalConditionFields も空）。
+      return row ? {} : null;
+    }
     // 価格表は通常のフローも条件付きフローも持たない（独自値の追加承認だけ）。
     case "price_list_entries":
       return null;
@@ -1069,6 +1079,14 @@ async function targetCreatedAt(
       });
       return row?.requestedAt ?? null;
     }
+    case "portal_link_changes": {
+      if (!UUID_RE.test(targetId)) return null;
+      const row = await prisma.portalLinkChange.findUnique({
+        where: { id: targetId },
+        select: { requestedAt: true },
+      });
+      return row?.requestedAt ?? null;
+    }
     case "price_list_entries": {
       const docRef = await targetDocRef(targetType, targetId);
       if (!docRef) return null;
@@ -1167,6 +1185,26 @@ async function targetDisplayNumber(
       });
       if (!row) return targetId;
       return designProgramChangeLabel(row);
+    }
+    case "portal_link_changes": {
+      // 申請の uuid は人が読む番号ではない — 「書類番号（宛先）」。
+      if (!UUID_RE.test(targetId)) return targetId;
+      const row = await prisma.portalLinkChange.findUnique({
+        where: { id: targetId },
+        select: {
+          link: {
+            select: { resourceType: true, resourceId: true, boundEmail: true },
+          },
+        },
+      });
+      if (!row) return targetId;
+      const number = docDisplayNumber(
+        row.link.resourceType,
+        row.link.resourceId,
+      );
+      return row.link.boundEmail
+        ? `${number}（${maskEmail(row.link.boundEmail)}）`
+        : number;
     }
     default:
       // 番号を持つ書類は法人コードを落として番号だけにする（人が読む姿）。

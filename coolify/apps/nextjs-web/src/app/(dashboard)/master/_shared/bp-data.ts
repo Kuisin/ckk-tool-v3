@@ -229,7 +229,6 @@ export interface CustomerAttrs {
   taxCategoryName: string | null;
   /** 旧・課税区分（enum）。移行期間中だけ残す。 */
   taxType: string;
-  invoiceMethod: string;
   isConsignment: boolean;
   // ── 過不足納品（§8）— 出荷数量が受注数量と違ってよい範囲と承認の要否 ──
   deliveryToleranceBasis: "PERCENT" | "QUANTITY";
@@ -341,7 +340,6 @@ export async function fetchBpDetail(id: string): Promise<BpDetail | null> {
             ? localized(c.taxCategory.name as LocalizedText | null)
             : null,
           taxType: c.taxType,
-          invoiceMethod: c.invoiceMethod,
           isConsignment: c.isConsignment,
           deliveryToleranceBasis: c.deliveryToleranceBasis,
           deliveryToleranceUnder:

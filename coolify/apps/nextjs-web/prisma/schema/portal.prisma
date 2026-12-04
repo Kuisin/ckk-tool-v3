@@ -47,6 +47,10 @@ model PortalAccount {
   /// HMAC-SHA256(LOGIN_ATTEMPT_PEPPER, email)。ログ・レート制限が生値を持たずに
   /// 相関を取るためのキー（login_attempts.identifier_ref と同じ規約）
   emailRef     String  @map("email_ref") @db.Char(64)
+  /// ご利用案内・案内メールのログイン URL に載せるランダムな値（`?a=`）。
+  /// ログイン画面がこれでアドレスを引いて入力欄を埋める（URL に生のアドレスを
+  /// 載せないため）。資格情報ではない。アドレスを変えたら作り直す
+  loginHint    String  @unique @default(dbgenerated("replace((gen_random_uuid())::text, '-'::text, ''::text)")) @map("login_hint") @db.VarChar(32)
   displayName  String  @map("display_name")
   /// 取引先の担当者マスタへの任意の紐付け（無くても成立する）
   bpContactId  String? @map("bp_contact_id") @db.Uuid
@@ -194,6 +198,9 @@ model PortalDocumentLink {
   expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
   revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(6)
   revokedBy  String?   @map("revoked_by") @db.Uuid
+  /// 削除の申請中（承認待ち）。止まっている間は開けない。承認で revoked_at、
+  /// 差し戻し・取り下げで null に戻る（portal_link_changes）
+  suspendedAt DateTime? @map("suspended_at") @db.Timestamptz(6)
   lastUsedAt DateTime? @map("last_used_at") @db.Timestamptz(6)
   createdBy  String?   @map("created_by") @db.Uuid
   createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
@@ -205,6 +212,8 @@ model PortalDocumentLink {
   sessions   PortalSession[]
   challenges PortalLoginChallenge[]
   accessLogs PortalAccessLog[]
+  deliveries DocumentMailDelivery[]
+  changes    PortalLinkChange[]
 
   @@index([resourceType, resourceId])
   @@index([expiresAt])
@@ -315,13 +324,135 @@ model PortalAccessLog {
   ipAddress String?  @map("ip_address") @db.Inet
   userAgent String?  @map("user_agent") @db.VarChar(512)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  /// 開封の目安（MAIL_OPEN / MAIL_AUTO）のとき、どの送付か
+  deliveryId String? @map("delivery_id") @db.Uuid
 
-  account PortalAccount?      @relation(fields: [portalAccountId], references: [id], onDelete: SetNull)
-  link    PortalDocumentLink? @relation(fields: [linkId], references: [id], onDelete: SetNull)
+  account  PortalAccount?          @relation(fields: [portalAccountId], references: [id], onDelete: SetNull)
+  link     PortalDocumentLink?     @relation(fields: [linkId], references: [id], onDelete: SetNull)
+  delivery DocumentMailDelivery?   @relation(fields: [deliveryId], references: [id], onDelete: SetNull)
 
   @@index([portalAccountId, createdAt(sort: Desc)])
   @@index([resourceType, resourceId, createdAt(sort: Desc)])
   @@index([createdAt(sort: Desc)])
+  @@index([deliveryId])
   @@map("portal_access_logs")
+  @@schema("app")
+}
+
+/// 社外アクセス（書類リンク）の有効期限の既定。1 行 = 1 つの既定。
+///
+///   resource_type null + bp_id null … 全体の既定（必ず 1 行）
+///   resource_type あり + bp_id null … 書類種別の既定
+///   resource_type あり + bp_id あり … 取引先 × 書類種別の既定
+///
+/// 取引先だけ（書類種別なし）の行は作らない（CHECK）。一意キーは
+/// NULLS NOT DISTINCT（migration で張る）。解決の唯一の定義は nextjs-web の
+/// lib/portal-link-term-core.ts resolveLinkTermDays — 具体的なほうが勝つ。
+/// 上限 180 日（PORTAL_LINK_MAX_TTL_MS）は既定でも超えられない（CHECK）。
+model PortalLinkTerm {
+  id           Int      @id @default(autoincrement())
+  /// PORTAL_DOCUMENT_TYPES のいずれか。null = すべての書類
+  resourceType String?  @map("resource_type") @db.VarChar(32)
+  /// null = すべての取引先。取引先を消すと行も消える（既定は取引先の付属物）
+  bpId         String?  @map("bp_id") @db.Uuid
+  days         Int
+  updatedBy    String?  @map("updated_by") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  bp            BusinessPartner? @relation("PortalLinkTermBp", fields: [bpId], references: [id], onDelete: Cascade)
+  updatedByUser User?            @relation("PortalLinkTermUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@unique([resourceType, bpId], map: "portal_link_terms_scope_key")
+  @@index([bpId])
+  @@map("portal_link_terms")
+  @@schema("app")
+}
+
+/// 取引先ポータルでの書類の見せ方（_specs/feature/06-document-dispatch.md §6）。
+/// 全体 → 書類種別 → 書類種別 × 取引先 の 3 段。列ごとに null = 上の段に従う。
+/// 解決は nextjs-web lib/portal-display-core.ts。
+model PortalDisplaySetting {
+  id            Int      @id @default(autoincrement())
+  /// PORTAL_DOCUMENT_TYPES のいずれか。null = すべての書類
+  resourceType  String?  @map("resource_type") @db.VarChar(32)
+  /// null = すべての取引先。取引先を消すと行も消える
+  bpId          String?  @map("bp_id") @db.Uuid
+  /// 書類の状態を取引先に見せるか。null = 上の段に従う
+  showStatus    Boolean? @map("show_status")
+  /// INTERNAL | CUSTOMER_REF | BOTH。null = 上の段に従う
+  numberDisplay String?  @map("number_display") @db.VarChar(16)
+  updatedBy     String?  @map("updated_by") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  bp            BusinessPartner? @relation("PortalDisplaySettingBp", fields: [bpId], references: [id], onDelete: Cascade)
+  updatedByUser User?            @relation("PortalDisplaySettingUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@unique([resourceType, bpId], map: "portal_display_settings_scope_key")
+  @@index([bpId])
+  @@map("portal_display_settings")
+  @@schema("app")
+}
+
+/// 書類メール 1 通 = 1 行（_specs/feature/06-document-dispatch.md §3）。
+/// 宛先は生のまま残さない（マスク + HMAC の相関キー）。開封の目安は送付ごとの
+/// ランダムなトークンで引き、DB はハッシュだけ持つ。書類は多態参照で、書類の
+/// 削除は purge_document_children が掃除する。
+model DocumentMailDelivery {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  resourceType    String    @map("resource_type") @db.VarChar(32)
+  resourceId      String    @map("resource_id")
+  linkId          String?   @map("link_id") @db.Uuid
+  recipientMasked String    @map("recipient_masked") @db.VarChar(254)
+  /// HMAC(pepper, アドレス)。pepper が無い環境では null
+  recipientRef    String?   @map("recipient_ref") @db.Char(64)
+  isCc            Boolean   @default(false) @map("is_cc")
+  /// SENT | FAILED
+  status          String    @db.VarChar(8)
+  failureReason   String?   @map("failure_reason") @db.VarChar(32)
+  openTokenHash   String?   @unique @map("open_token_hash") @db.Char(64)
+  openCount       Int       @default(0) @map("open_count")
+  lastOpenedAt    DateTime? @map("last_opened_at") @db.Timestamptz(6)
+  sentBy          String?   @map("sent_by") @db.Uuid
+  sentAt          DateTime  @default(now()) @map("sent_at") @db.Timestamptz(6)
+
+  link       PortalDocumentLink? @relation(fields: [linkId], references: [id], onDelete: SetNull)
+  sentByUser User?               @relation("DocumentMailDeliverySentBy", fields: [sentBy], references: [id], onDelete: SetNull)
+  accessLogs PortalAccessLog[]
+
+  @@index([resourceType, resourceId], map: "document_mail_deliveries_resource_idx")
+  @@index([sentAt], map: "document_mail_deliveries_sent_at_idx")
+  @@map("document_mail_deliveries")
+  @@schema("app")
+}
+
+/// 社外アクセス（書類リンク）の有効期限の変更・削除の申請（§4）。
+/// 承認設定（CA11）の portal_link_changes に段が無ければ申請と同時に当てる。
+/// 規則は nextjs-web の lib/portal-link-changes-core.ts。
+model PortalLinkChange {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  linkId            String    @map("link_id") @db.Uuid
+  /// EXTEND | SHORTEN | DELETE
+  kind              String    @db.VarChar(8)
+  previousExpiresAt DateTime  @map("previous_expires_at") @db.Timestamptz(6)
+  newExpiresAt      DateTime? @map("new_expires_at") @db.Timestamptz(6)
+  reason            String
+  /// PENDING | APPLIED | REJECTED | CANCELLED | FAILED
+  status            String    @default("PENDING") @db.VarChar(12)
+  /// 承認されたが前提が崩れていて当てられなかった理由
+  error             String?
+  requestedBy       String?   @map("requested_by") @db.Uuid
+  requestedAt       DateTime  @default(now()) @map("requested_at") @db.Timestamptz(6)
+  resolvedBy        String?   @map("resolved_by") @db.Uuid
+  resolvedAt        DateTime? @map("resolved_at") @db.Timestamptz(6)
+  appliedAt         DateTime? @map("applied_at") @db.Timestamptz(6)
+
+  link            PortalDocumentLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  requestedByUser User?              @relation("PortalLinkChangeRequestedBy", fields: [requestedBy], references: [id], onDelete: SetNull)
+  resolvedByUser  User?              @relation("PortalLinkChangeResolvedBy", fields: [resolvedBy], references: [id], onDelete: SetNull)
+
+  @@index([linkId])
+  @@map("portal_link_changes")
   @@schema("app")
 }

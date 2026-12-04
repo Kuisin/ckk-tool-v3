@@ -41,6 +41,7 @@ export const APPROVAL_TARGET_TYPES = [
   "price_list_entries",
   "work_order_aborts",
   "design_program_changes",
+  "portal_link_changes",
 ] as const;
 
 export type ApprovalTargetType = (typeof APPROVAL_TARGET_TYPES)[number];
@@ -277,6 +278,16 @@ export const APPROVAL_TARGET: Record<ApprovalTargetType, ApprovalTargetMeta> = {
     appKey: "design-files",
     approvePermission: "design_file",
   },
+  // 社外アクセス（書類リンク）の期限の延長・短縮・削除 — 対象は申請（uuid）。
+  // 人が見たいのは書類の「送付」タブなので、中継ページで読み替えて 302 する。
+  // 段が 1 つも無ければ申請と同時に当たる。削除は申請の時点でリンクを止める。
+  portal_link_changes: {
+    label: label("common.portalLinkChange", "ja"),
+    color: "teal",
+    href: (id) => `/integration/portal/link-changes/${id}`,
+    appKey: "portal-admin",
+    approvePermission: "portal_admin",
+  },
   // 価格表は**独自値があるときだけ**承認を通る（価格試算から引き継いでいない
   // 基準単価・段階単価の上書き）。通常のフローは持たない。承認待ちの価格表は
   // 価格の解決に使われない。
@@ -312,6 +323,7 @@ const TARGET_LABEL_KEY: Record<ApprovalTargetType, string> = {
   price_list_entries: "common.priceList",
   work_order_aborts: "common.workOrderAbort",
   design_program_changes: "common.designProgramChange",
+  portal_link_changes: "common.portalLinkChange",
 };
 
 /**

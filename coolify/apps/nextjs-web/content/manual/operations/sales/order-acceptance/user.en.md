@@ -236,6 +236,20 @@ Lines cannot be edited once confirmed, so to change the contents you cancel the 
 
 A **new draft** is made that carries over the customer and the lines (unit prices, the override mark and delivery included). Unit prices are copied as they are, not looked up again in the price list. Line branch numbers, lot numbers and the imported order file are not carried over. The two stay linked as「作り直し元」(recreated from) and「作り直し先」(recreated as).
 
+## Sending (email, portal, post, fax)
+
+Each partner has its own **sending methods** for order acceptances (the 「**書類の送付**」 (Send documents) tab in [Business partners](/manual/en/operations/masters/business-partner/user)): any combination of email, portal, post and fax. For a partner with no setting, it is not sent by email.
+
+- Order acceptances have no Issue step. **Approval** counts as issuing — portal is done at that point. Send the email from the 「**送付**」 (Send) tab (Required on issue behaves like Required).
+- Email works one of three ways per partner: **Optional** (you choose; off by default) / **Required** (sending stays outstanding until the email goes out; you may send it after issuing) / **Required on issue** (sent together with issuing; if it cannot be sent, the document cannot be issued).
+- **The PDF is not attached.** The email contains a **link**. Opening it sends a **verification code** to that address, and the code opens the document and its PDF. Nobody without that mailbox can open it. Each recipient gets their own email and link.
+- The link lasts the **default number of days** set in [Partner portal](/manual/en/operations/integrations/portal/user) and on the partner. 
+- **Portal** counts as done as soon as the document is issued (if the partner has no portal account, nobody will see it).
+- To email it later or mark post / fax as done, open the 「**送付**」 (Send) tab on the detail screen. While a required method is outstanding, a card appears at the top of the detail screen.
+- 「**送付状況**」 (Sending status) on the Send tab lists who was emailed and what happened next, with times: email opened (estimate), link opened, verified, document viewed, PDF opened / saved, attempts on an expired link, and so on. **Opened (estimate)** may be missed or recorded automatically depending on the mail app, so base decisions on “link opened” and later.
+- To **extend or shorten a sent link's expiry or delete the access**, use the buttons on the email's row in the 「**送付**」 (Send) tab (a reason is required; it goes through approval if 「**社外アクセスの変更**」 (External access change) has steps). A deletion stops the link as soon as it is requested.
+- Where the partner portal is not available, email and portal cannot be used (only post and fax).
+
 ## Input fields
 
 Every field on the order acceptance screen. What the AI read from the order lands in these fields too, so this is also **where you correct the reading**. The **?** next to a field in the app links straight to its description here.

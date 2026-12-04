@@ -410,6 +410,21 @@ export const PRIVILEGED_OPERATIONS: readonly PrivilegedOperation[] = [
     ),
     appKey: "portal-admin",
   },
+  // メールアドレスの変更 — 確認コードの届く先を変える操作。別のアドレスへ
+  // 付け替えればそのアドレスの持ち主がアカウントを乗っ取れるので、有効化と
+  // 同じ重さで承認を通す（担当者名の変更は素の portal_admin で足りる）。
+  {
+    key: "portal_admin.change_email",
+    code: "portal_admin",
+    action: "UPDATE",
+    label: localizedLabel(
+      "privilegedOp.PRIVILEGED_OPERATIONS.portal_admin.change_email.label",
+    ),
+    description: localizedLabel(
+      "privilegedOp.PRIVILEGED_OPERATIONS.portal_admin.change_email.description",
+    ),
+    appKey: "portal-admin",
+  },
   {
     key: "portal_admin.issue_backup_codes",
     code: "portal_admin",

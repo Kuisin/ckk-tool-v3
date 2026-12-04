@@ -8,6 +8,7 @@
 
 import { Group, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
+import { PortalDocNumber } from "@/components/portal/PortalDocNumber";
 import {
   PortalList,
   type PortalListColumn,
@@ -37,9 +38,11 @@ export function PortalDocumentLinks({
       key: "number",
       header: tr("common.documentNumber"),
       render: (d) => (
-        <Text ff="monospace" size="sm">
-          {d.number}
-        </Text>
+        <PortalDocNumber
+          displayNumber={d.displayNumber}
+          portalStatus={d.portalStatus}
+          subNumber={d.subNumber}
+        />
       ),
     },
     {
@@ -67,9 +70,12 @@ export function PortalDocumentLinks({
       mobile={(d) => (
         <Group align="flex-start" justify="space-between" wrap="nowrap">
           <div style={{ minWidth: 0 }}>
-            <Text ff="monospace" fw={600} size="sm">
-              {d.number}
-            </Text>
+            <PortalDocNumber
+              displayNumber={d.displayNumber}
+              portalStatus={d.portalStatus}
+              strong
+              subNumber={d.subNumber}
+            />
             <Text c="dimmed" size="xs">
               {portalDocumentLabel(d.type, tr)}
               {d.issuedOn ? ` · ${d.issuedOn.slice(0, 10)}` : ""}

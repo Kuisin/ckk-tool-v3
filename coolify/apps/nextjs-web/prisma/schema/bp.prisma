@@ -93,6 +93,9 @@ model BusinessPartner {
   // 取引先ポータル（社外向け）
   portalAccounts  PortalAccount[]    @relation("PortalAccountBp")
   portalGrants    PortalGrant[]      @relation("PortalGrantBp")
+  portalLinkTerms PortalLinkTerm[]   @relation("PortalLinkTermBp")
+  portalDisplaySettings PortalDisplaySetting[] @relation("PortalDisplaySettingBp")
+  documentDispatchSettings BpDocumentDispatchSetting[] @relation("BpDocumentDispatchBp")
 
   estimates        Estimate[]       @relation("EstimateCustomer")
   priceListEntries PriceListEntry[] @relation("PriceListEntryCustomer")
@@ -294,5 +297,66 @@ model BpContact {
   // /api/v1 の差分同期（keyset）用。先頭列が順序キーであること。
   @@index([updatedAt, id])
   @@map("bp_contacts")
+  @@schema("app")
+}
+
+/// 書類のメール送付モード（EMAIL を送付方法に選んだときだけ）。
+/// 「送らない」は値ではなく EMAIL を選ばないこと（_specs/feature/06-document-dispatch.md §2）。
+enum DocumentEmailMode {
+  /// 任意 — 発行時に送るかを人が選ぶ
+  OPTIONAL
+  /// 送付必須 — 送るまで送付済みにならない。発行のあとで送ってもよい
+  REQUIRED
+  /// 発行時に必須 — 送れないなら発行できない
+  REQUIRED_ON_ISSUE
+
+  @@map("DOCUMENT_EMAIL_MODE")
+  @@schema("app")
+}
+
+/// 取引先 × 書類種別の送付方法。bp_customer_attrs.invoice_method（単一値）を
+/// 置き換える。行が無い組は従来どおり（見積書は任意メール・他はメールなし）。
+/// 支店に行が無ければ親の取引先の行を使う。決まりの唯一の定義は nextjs-web の
+/// lib/document-dispatch-core.ts。
+model BpDocumentDispatchSetting {
+  bpId             String              @map("bp_id") @db.Uuid
+  /// PORTAL_DOCUMENT_TYPES のいずれか（CHECK）
+  resourceType     String              @map("resource_type") @db.VarChar(32)
+  /// 1 つ以上（CHECK）
+  methods          InvoiceMethod[]
+  /// EMAIL を含むときだけ入る（CHECK）
+  emailMode        DocumentEmailMode?  @map("email_mode")
+  /// 書類専用の宛先。強制の 2 モードでは 1 件以上（CHECK）
+  emailTo          String[]            @default([]) @map("email_to")
+  emailCc          String[]            @default([]) @map("email_cc")
+  /// 開封の目安（トラッキング画像）を本文に入れるか
+  mailOpenTracking Boolean             @default(true) @map("mail_open_tracking")
+  updatedBy        String?             @map("updated_by") @db.Uuid
+  createdAt        DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  bp            BusinessPartner @relation("BpDocumentDispatchBp", fields: [bpId], references: [id], onDelete: Cascade)
+  updatedByUser User?           @relation("BpDocumentDispatchUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@id([bpId, resourceType])
+  @@map("bp_document_dispatch_settings")
+  @@schema("app")
+}
+
+/// 書類 × 送付方法の「済んだ」記録。書類は多態参照（resource_id =
+/// `<法人コード>/<番号>`）で、書類の削除は purge_document_children が掃除する。
+model DocumentDispatch {
+  id           String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  resourceType String        @map("resource_type") @db.VarChar(32)
+  resourceId   String        @map("resource_id")
+  method       InvoiceMethod
+  doneAt       DateTime      @default(now()) @map("done_at") @db.Timestamptz(6)
+  doneBy       String?       @map("done_by") @db.Uuid
+  note         String?
+
+  doneByUser User? @relation("DocumentDispatchDoneBy", fields: [doneBy], references: [id], onDelete: SetNull)
+
+  @@unique([resourceType, resourceId, method], map: "document_dispatches_resource_method_key")
+  @@map("document_dispatches")
   @@schema("app")
 }

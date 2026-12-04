@@ -231,7 +231,6 @@ export const FIELD_HELP = {
     paymentTerms: {},
     creditLimit: {},
     taxType: {},
-    invoiceMethod: {},
     consignment: {},
     vendorType: {},
     leadTime: {},

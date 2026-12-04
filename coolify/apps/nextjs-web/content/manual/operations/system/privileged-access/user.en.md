@@ -20,7 +20,7 @@ A request is made for one of the following six "permissions". Within it, you cho
 - **端末アクセスの付与** (Granting device access) … creating, linking, enabling, stopping and revoking shared devices and displays, and so on ([Devices](/manual/en/operations/kiosk/kiosk-device/user)).
 - **QRカードの発行・PIN** (QR card issue and PIN) … issuing, assigning and revoking QR cards, resetting PINs, printing card sheets, and so on ([QR cards](/manual/en/operations/kiosk/kiosk-card/user)).
 - **個人データの閲覧** (Personal data access) … the detail of a login record, and the cross-document search and detail of the activity log ([Login History](/manual/en/operations/system/login-history/user), [Activity Log](/manual/en/operations/system/activity-log/user)).
-- **取引先ポータルの管理** (Partner portal administration) … activating a portal account, issuing backup codes, issuing a link without identity check ([Partner portal](/manual/en/operations/integrations/portal/user)).
+- **取引先ポータルの管理** (Partner portal administration) … activating a portal account, changing its email address, issuing backup codes, issuing a link without identity check ([Partner portal](/manual/en/operations/integrations/portal/user)).
 - **外部 API クライアントの管理** (External API client administration) … issuing an API token, activating an API client, managing outbound webhooks ([External API](/manual/en/operations/integrations/external-api/user)).
 
 The request screen lists only the permissions you can request. If there are none, 「**申請できる特権操作がありません。**」 (There are no privileged operations you can request) is shown.

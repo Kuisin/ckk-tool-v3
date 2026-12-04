@@ -19,7 +19,7 @@
  */
 
 import { Anchor, Group, Stack, Text, Title } from "@mantine/core";
-import { IconFileTypePdf } from "@tabler/icons-react";
+import { IconDownload, IconFileTypePdf } from "@tabler/icons-react";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -30,6 +30,7 @@ import {
   PortalLineItems,
   PortalRelatedDocuments,
 } from "@/components/portal/PortalDetail";
+import { PortalDocNumber } from "@/components/portal/PortalDocNumber";
 import { formatMoney } from "@/lib/format";
 import { recordPortalAccess } from "@/lib/portal-access-log";
 import {
@@ -153,9 +154,13 @@ export default async function PortalDocumentPage({
 
       <Stack gap={4}>
         <Title order={3}>{portalDocumentLabel(type, tr)}</Title>
-        <Text c="dimmed" ff="monospace" size="sm">
-          {doc.number}
-        </Text>
+        {/* 番号は取引先向けの出し方（lib/portal-display-core.ts）。状態も
+            見せる設定のときだけバッジが付く。 */}
+        <PortalDocNumber
+          displayNumber={doc.displayNumber}
+          portalStatus={doc.portalStatus}
+          subNumber={doc.subNumber}
+        />
       </Stack>
 
       <PortalFacts>
@@ -218,17 +223,29 @@ export default async function PortalDocumentPage({
       </PortalFacts>
 
       {doc.hasPdf && doc.pdfFileId ? (
-        <Anchor
-          href={`/portal/api/file/${doc.pdfFileId}?doc=${type}&no=${encodeURIComponent(doc.id)}`}
-          size="sm"
-          target="_blank"
-          w="fit-content"
-        >
-          <Group gap={4} wrap="nowrap">
-            <IconFileTypePdf size={14} />
-            {tr("common.openThePdf")}
-          </Group>
-        </Anchor>
+        <Group gap="lg">
+          <Anchor
+            href={`/portal/api/file/${doc.pdfFileId}?doc=${type}&no=${encodeURIComponent(doc.id)}`}
+            size="sm"
+            target="_blank"
+            w="fit-content"
+          >
+            <Group gap={4} wrap="nowrap">
+              <IconFileTypePdf size={14} />
+              {tr("common.openThePdf")}
+            </Group>
+          </Anchor>
+          <Anchor
+            href={`/portal/api/file/${doc.pdfFileId}?doc=${type}&no=${encodeURIComponent(doc.id)}&dl=1`}
+            size="sm"
+            w="fit-content"
+          >
+            <Group gap={4} wrap="nowrap">
+              <IconDownload size={14} />
+              {tr("portal.documents.downloadPdf")}
+            </Group>
+          </Anchor>
+        </Group>
       ) : null}
 
       <Stack gap="xs">

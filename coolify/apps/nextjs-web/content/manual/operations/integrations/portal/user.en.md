@@ -27,15 +27,17 @@ Manage the entrance through which a business partner's contact person can **view
 
 ## Reading the screen
 
-The list shows, for each account, 「取引先」 (Business partner), 「担当者」 (Contact), 「メール」 (Email), 「状態」 (Status), 「最終ログイン」 (Last login) and 「操作」 (Actions).
+The screen has four tabs: 「**アカウント**」 (Accounts), 「**書類リンク**」 (Document links), 「**送付分析**」 (Sending analysis) and 「**既定の設定**」 (Defaults). At smartphone width the tabs become a drop-down. Accounts and document links show page controls below when they do not fit on one page.
+
+In the Accounts tab, the list shows, for each account, 「取引先」 (Business partner), 「担当者」 (Contact), 「メール」 (Email), 「状態」 (Status), 「最終ログイン」 (Last login) and 「操作」 (Actions).
 
 - **Email** … personal data of someone outside the company, so part of it is hidden.
 - **Status** … 「有効」 (Enabled) or 「無効」 (Disabled).
 - **Actions** … the buttons 「有効にする」 (Enable), 「無効にする」 (Disable), 「案内」 (Guide) and 「バックアップコード」 (Backup code).
 
-Below the list is 「**書類リンク**」 (Document links). It shows the issued document links, newest first, up to 100 — including links not tied to any account (those issued from a document's 「ポータル共有」 (Portal sharing) or by emailing a quote).
+The 「**書類リンク**」 (Document links) tab shows the issued document links, newest first, up to 100 — including links not tied to any account (those issued from a document's 「ポータル共有」 (Portal sharing) or by emailing a quote).
 
-![Partner portal list (accounts and document links)](../../../assets/screenshots/portal-list-01.png)
+![Partner portal list (Accounts tab)](../../../assets/screenshots/portal-list-01.png)
 
 Press the contact person's name to open their detail screen. There you can check three things: 「**共有範囲**」 (Sharing scope), 「**発行済みのリンク**」 (Issued links) and 「**閲覧記録**」 (View log).
 
@@ -64,6 +66,19 @@ flowchart TD
   s --> v
 ```
 
+## Editing an account (contact name, email address)
+
+Use the two buttons on the card at the top of the detail screen.
+
+- 「**担当者名を変更**」 (Change contact name) … changes only the displayed name. No approval needed.
+- 「**メールアドレスを変更**」 (Change email address) … use when the contact's address changes. Enter the new address and a reason, then press it.
+  - Verification codes then go to the new address. Whoever owns that address can log in, so it **needs [privileged access](/manual/en/operations/system/privileged-access/user) (ZU21) approval** (like enabling an account).
+  - Changing it **ends all of that person's sessions** and invalidates unused verification codes. Ask them to log in again with the new address.
+  - **The old address is told “your email address was changed”** (so a hijack does not go unnoticed). The change goes through even if that notice cannot be sent.
+  - You cannot change it to an address another portal account already uses.
+  - Document links tied to this person send codes to the new address. Links issued to a specific address keep that address.
+  - The change is recorded in the audit log (addresses masked).
+
 ## Deciding the sharing scope
 
 One sharing scope is added for the business partner you choose when creating the account. At that point there are two options.
@@ -77,6 +92,15 @@ You can check the current scope under 「**共有範囲**」 (Sharing scope) on 
 
 > 💡 There is no button for adding a sharing scope later. To change the scope, create the account again.
 
+## Sending the invitation email
+
+Instead of the printed guide you can email the same content. Press 「**案内メール**」 (Invite email) on the person's row in the list or on the detail screen, check the (masked) address, and press 「**送る**」 (Send).
+
+- The email has the login page URL (it opens with the email address filled in), how to log in with a verification code, what they can see, and the sales rep's contact. **No verification code is included.** If it is forwarded, only the owner of the address can log in.
+- It is written in the partner's **document language**. Replies go to the sales rep.
+- It can be sent **only to enabled accounts**. No approval is needed (sending it grants no one any access).
+- Sending is recorded in the audit log.
+
 ## Handing over the user guide PDF
 
 A sheet that tells the contact person how to get into the portal. It has a QR code that opens the login screen. The guide is produced in the business partner's language.
@@ -88,6 +112,8 @@ You can also produce it from the detail screen: 「**この方の案内 PDF**」
 
 - A guide can be produced **only for enabled accounts**. While disabled, the 「案内」 button is not shown.
 - The guide does not contain verification codes or backup codes.
+- Opening the QR code or the email link fills in the email address on the login screen. The URL carries a **random value per account**, not the email address itself. Changing the address regenerates the value, so an older guide's QR code no longer shows the new address (it still opens the login screen).
+- Partners have their own explanation at 「**ご利用方法**」 (How to use, `/portal/help`) in the portal, linked below the login screen so it can be read before logging in. It explains the document types, the status badges and the order progress labels.
 
 ## Showing a single document only (document link)
 
@@ -112,7 +138,7 @@ The 「**ポータル共有**」 (Portal sharing) tab appears only when all thre
 1. On the document's detail screen, open the 「**ポータル共有**」 (Portal sharing) tab.
 2. Choose 「**本人確認あり（推奨）**」 (With identity check (recommended)) or 「**リンクのみ**」 (Link-only). 「リンクのみ」 can be chosen only while you have privileged-access (ZU21) approval.
 3. For a verified link, enter the 「**送信先メールアドレス**」 (Recipient email address). The verification code goes only to this address.
-4. Enter the 「**有効期間（日）**」 (Valid period (days)).
+4. Check the 「**有効期間（日）**」 (Valid period (days)). It starts with the **default number of days**, and the line under the field says which setting decided it (partner setting / document type default / global default). Change it if needed (up to 180 days). For a quote, the link never extends past the **quote's valid-until date**, whatever you enter.
 5. Press 「**リンクを発行**」 (Issue a link).
 6. Copy the URL shown with 「**発行しました。この URL をお渡しください。**」 (Issued. Hand over this URL.) and give it to the recipient.
 
@@ -120,15 +146,75 @@ Issued links are listed under 「**発行済みのリンク**」 (Issued links) 
 
 ![The 「ポータル共有」 (Portal sharing) tab on an invoice detail screen](../../../assets/screenshots/portal-share-01.png)
 
-### Revoking a link
+### Revoking a link (deleting access)
 
-You can 「**失効**」 (Revoke) a link from any of these places:
+You can 「**失効**」 (revoke) a link from any of the following. A reason is required.
 
-- 「**書類リンク**」 (Document links) below the XP11 list (every link appears here, including those not tied to an account)
-- 「**発行済みのリンク**」 (Issued links) on the 「**ポータル共有**」 (Portal sharing) tab of the document's detail screen
+- The 「**書類リンク**」 (Document links) tab on XP11 (every link, including links not tied to an account, appears here)
+- 「**発行済みのリンク**」 (Issued links) on the 「**ポータル共有**」 (Portal sharing) tab, and the 「**送付**」 (Send) tab, of a document's detail screen
 - 「**発行済みのリンク**」 (Issued links) on a portal account's detail screen (only links tied to that person)
 
-When you revoke a link, **any session opened through that link ends too**. A revoked link is marked 「**失効済み**」 (Revoked).
+Revoking is **a request to delete access**. If 「**社外アクセスの変更**」 (External access change) has steps in [Approval settings](/manual/en/operations/configuration/approval-setting/user), it goes through approval (with no steps it is revoked at once).
+
+- **The link stops as soon as you request it** (it no longer opens, and sessions opened with it stop working). If you notice a mis-sent email, you can stop it without waiting for approval.
+- Once approved, the revocation is final and the link is marked 「**失効済み**」 (revoked). Sending back or withdrawing restores it.
+- The view log is kept.
+
+From a document's 「**送付**」 (Send) tab the same request can also **extend or shorten the expiry** (extension is at most 180 days from now, even with approval).
+
+## Setting the default expiry
+
+How long external recipients can open a document through a document link or email starts from a **default number of days**. There are three levels, and **the more specific one wins**.
+
+| Level | Where it is set |
+|---|---|
+| Partner × document type | The 「**ポータル**」 (Portal) tab on the business partner (MB11) detail screen. A branch without its own setting uses its parent partner's |
+| Document type | 「**社外アクセスの有効期限**」 (External access expiry) on this screen |
+| Global | 「**すべての書類（全体の既定）**」 (All documents (global default)) in the same panel |
+
+1. In 「**社外アクセスの有効期限**」 (External access expiry) on the 「**既定の設定**」 (Defaults) tab, press 「**編集**」 (Edit).
+2. Enter the days for 「**すべての書類（全体の既定）**」 (All documents (global default)) — required.
+3. Enter the days for each document type. **Leave a type blank to use the global default.**
+4. Press 「**保存**」 (Save).
+
+- Days range from 1 to 180.
+- A **quote** link never extends past the quote's valid-until date, however long the default (so no link can open an expired quote).
+- An **invoice** link is extended so it stays open until the payment due date, however short the default (so it does not close before payment). It is not extended when the person issuing it chose a shorter period themselves.
+- Changing a default **does not change links that were already issued**.
+
+## Choosing how documents appear (status and number)
+
+You can decide two things about the documents a partner sees on the partner portal:
+
+- **Status** — whether a document shows a badge such as Issued, Sent or Paid. Only the partner-facing statuses are shown; internal intermediate states such as Draft or Importing never appear (an order acceptance shows Confirmed whether it is approved, expanded or archived).
+- **Number** — whether the number is shown as **our document number**, the **partner's order number** (the order acceptance's 「顧客注文書番号」, Customer order ref.), or **both**. Delivery notes and invoices use the numbers of the order acceptances they came from; a document covering several orders lists them. Documents without a partner number (such as quotes) show our document number.
+
+The defaults have the same three levels as the expiry, and **the more specific level wins**. Status and number fall back **separately** (a partner setting can decide only the number and leave the status to the document type default).
+
+| Level | Where it is set |
+|---|---|
+| Partner × document type | The 「**書類の送付**」 (Send documents) tab on the business partner (MB11) detail screen. A branch with no setting uses its parent partner's |
+| Document type | 「**ポータルでの書類の見せ方**」 (How documents appear on the portal) on this screen |
+| All | 「**すべての書類（全体の既定）**」 (All documents) in 「**ポータルでの書類の見せ方**」 on this screen |
+
+1. In 「**ポータルでの書類の見せ方**」 on the 「**既定の設定**」 (Defaults) tab, press 「**編集**」 (Edit).
+2. Choose the Status and Number for 「**すべての書類（全体の既定）**」.
+3. Choose them per document type. 「**上の設定に従う**」 (Use the setting above) follows the global default.
+4. Press 「**保存**」 (Save).
+
+- The initial default is "do not show status, our document number" — the same as before this feature.
+- Changes apply the next time the partner opens the portal. Numbers in PDFs, emails and internal screens do not change.
+
+## Sending analysis
+
+The 「**送付分析**」 (Sending analysis) tab shows how far documents sent to partners got and whether they were read. It counts **documents** (one document sent to several people counts once) and filters the period (30, 90 or 365 days) by **the date sent**. You can also filter by document type and partner.
+
+- Documents sent, emails sent, emails not sent, and the median time to view
+- The rates of opened (estimate), link opened, verified, viewed and PDF opened. **Opened (estimate) depends on the mail app and can be wrong**, so base decisions on “link opened” and later
+- **Invoices due soon but not viewed** and **documents that expired unread** (each number links to the document's Send tab)
+- **Recipients with repeated verification code failures** (3 or more — to check mis-sent emails or abuse)
+
+For finer breakdowns use 「**書類メールの送付**」 (Document mail deliveries) and 「**書類メールの社外での出来事**」 (Document mail events) in Metabase (recipients are masked; no IP or browser).
 
 ## Backup codes
 
@@ -176,6 +262,7 @@ Holding the permission is not enough for the operations below. You **request the
 | Operation | Permission | What it unlocks |
 | --- | --- | --- |
 | Activate a portal account | Partner portal administration（`portal_admin`）— Update | Gives an external person a standing login to their own documents. |
+| Change email address | Partner portal administration（`portal_admin`）— Update | Changes a partner portal account's email address (where verification codes go). Whoever owns the new address can log in, so it goes through approval. |
 | Issue backup codes | Partner portal administration（`portal_admin`）— Update | Prints one-time codes that bypass e-mail possession. The paper is the key. |
 | Mint a link-only URL | Partner portal administration（`portal_admin`）— Create | Creates a document URL anyone holding it can open. Verified links are not gated. |
 

@@ -165,6 +165,7 @@ export function approvalConditionFields(
     design_versions: [],
     // 加工プログラムの変更 — 条件に使う属性は今のところ無い。
     design_program_changes: [],
+    portal_link_changes: [],
     // 価格表は通常のフローを持たない（独自値の追加承認だけ）— 条件付きフローも無い。
     price_list_entries: [],
     // フォーム申請 (GF11)。どのフォームの申請かで承認者を変えたい、が一番効くので

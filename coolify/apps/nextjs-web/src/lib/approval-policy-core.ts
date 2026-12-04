@@ -50,6 +50,8 @@ export const LEGACY_EMPTY: Record<
   work_order_aborts: "skip",
   // 加工プログラムの変更 — 段が無ければ申請と同時に当たる（同上）。
   design_program_changes: "skip",
+  // 社外アクセスの変更 — 段が無ければ申請と同時に当たる（同上）。
+  portal_link_changes: "skip",
 };
 
 export function resolveApprovalNeed(input: {

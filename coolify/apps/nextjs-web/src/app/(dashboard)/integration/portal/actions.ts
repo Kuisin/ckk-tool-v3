@@ -21,14 +21,18 @@ import { recordAudit } from "@/lib/audit";
 import { checkPermission, sessionUserId } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { isDevFeatureEnabled } from "@/lib/dev-features";
+import { ensureDocumentPdf } from "@/lib/document-pdf-ensure";
 import { correlationRef } from "@/lib/login-attempts";
 import { portalBaseUrl } from "@/lib/mailer";
-import { PORTAL_DOCUMENT_TYPES } from "@/lib/portal-documents-core";
 import {
-  mintPortalLink,
-  type PortalLinkPolicy,
-  revokePortalLink,
-} from "@/lib/portal-links";
+  PORTAL_DOCUMENT_PERMISSION,
+  PORTAL_DOCUMENT_TYPES,
+} from "@/lib/portal-documents-core";
+import { newLoginHint } from "@/lib/portal-guide-core";
+import { sendPortalInvitation } from "@/lib/portal-invite";
+import { documentLinkExpiry } from "@/lib/portal-link-terms";
+import { mintPortalLink, type PortalLinkPolicy } from "@/lib/portal-links";
+import { sendPortalEmailChangedMail } from "@/lib/portal-mail";
 import { maskEmail } from "@/lib/portal-mail-core";
 import { issuePortalBackupCodes, normalizePortalEmail } from "@/lib/portal-otp";
 import { elevationAuditNote, useElevation } from "@/lib/privileged-access";
@@ -219,6 +223,165 @@ export async function deactivatePortalAccount(
   }
 }
 
+/** 担当者名を直す（承認は要らない — 誰がログインできるかは変わらない）。 */
+export async function updatePortalAccountName(
+  id: string,
+  displayName: string,
+): Promise<ActionResult<null>> {
+  const tr = await getTranslations();
+  const off = featureOff(tr);
+  if (off) return actionError(off);
+  const authz = await checkPermission("portal_admin", "UPDATE");
+  if (!authz.ok) return actionError(authz.error);
+  const name = displayName.trim();
+  if (!name || name.length > 200) {
+    return actionError(tr("settings.portalActions.enterDisplayName"));
+  }
+  try {
+    const before = await prisma.portalAccount.findUnique({
+      where: { id },
+      select: { displayName: true },
+    });
+    if (!before) return actionError(tr("common.targetRecordNotFound"));
+    await prisma.portalAccount.update({
+      where: { id },
+      data: { displayName: name },
+      select: { id: true },
+    });
+    await recordAudit({
+      action: "UPDATE",
+      tableName: "portal_accounts",
+      recordId: id,
+      before: { displayName: before.displayName },
+      after: { displayName: name },
+    });
+    revalidatePortal();
+    return actionOk(null);
+  } catch (e) {
+    return actionError(
+      prismaErrorMessage(e, tr("settings.portalActions.updateFailed"), tr),
+    );
+  }
+}
+
+/**
+ * メールアドレスを変える — **承認が要る**（portal_admin.change_email）。
+ * 確認コードの届く先が変わる = アカウントを渡すのと同じなので、有効化と同じ重さ。
+ *
+ * 変えたら:
+ *   - そのアカウントのセッションをすべて切る（古いアドレスで入った人を残さない）
+ *   - 使われていない確認コードを捨てる（古いアドレスへ送ったコードで入らせない）
+ *   - **古いアドレスへ「変更された」と知らせる**（乗っ取りに気づけるように。
+ *     送れなくても変更は止めない — 許可リスト外の dev など）
+ * アカウントに紐づく書類リンクは新しいアドレスへ確認コードを送る（宛先を
+ * 固定して発行したリンクは、その固定したアドレスのまま）。
+ */
+export async function changePortalAccountEmail(
+  id: string,
+  newEmail: string,
+  reason: string,
+): Promise<ActionResult<{ notified: boolean }>> {
+  const tr = await getTranslations();
+  const off = featureOff(tr);
+  if (off) return actionError(off);
+  const authz = await checkPermission("portal_admin", "UPDATE");
+  if (!authz.ok) return actionError(authz.error);
+  const parsedEmail = z.string().trim().email().max(254).safeParse(newEmail);
+  if (!parsedEmail.success) {
+    return actionError(tr("settings.portalActions.invalidEmail"));
+  }
+  if (!reason.trim()) return actionError(tr("common.reasonRequired"));
+  const email = normalizePortalEmail(parsedEmail.data);
+  const current = await prisma.portalAccount.findUnique({
+    where: { id },
+    select: { email: true, displayName: true, locale: true },
+  });
+  if (!current) return actionError(tr("common.targetRecordNotFound"));
+  if (current.email === email) {
+    return actionError(tr("settings.portalActions.sameEmail"));
+  }
+  const taken = await prisma.portalAccount.findUnique({
+    where: { email },
+    select: { id: true },
+  });
+  if (taken) return actionError(tr("settings.portalActions.emailInUse"));
+
+  // 機能が無効な環境・入力の誤りで承認を消費しないよう、確かめてから使う。
+  // biome-ignore lint/correctness/useHookAtTopLevel: React フックではないため
+  const gate = await useElevation("portal_admin.change_email");
+  if (!gate.ok) return actionError(gate.error);
+  try {
+    const now = new Date();
+    await prisma.$transaction([
+      prisma.portalAccount.update({
+        where: { id },
+        // 前埋め用の値も作り直す — 古い案内（QR・メール）を持つ人に、新しい
+        // アドレスを見せないため。
+        data: {
+          email,
+          emailRef: correlationRef(email) ?? "",
+          loginHint: newLoginHint(),
+        },
+        select: { id: true },
+      }),
+      prisma.portalSession.updateMany({
+        where: { portalAccountId: id, revokedAt: null },
+        data: { revokedAt: now },
+      }),
+      prisma.portalLoginChallenge.deleteMany({
+        where: { portalAccountId: id, consumedAt: null },
+      }),
+    ]);
+    const notified = await sendPortalEmailChangedMail({
+      to: current.email,
+      newEmailMasked: maskEmail(email),
+    });
+    await recordAudit({
+      action: "UPDATE",
+      tableName: "portal_accounts",
+      recordId: id,
+      // **アドレスの生値は監査に残さない**（マスクだけ）。
+      before: { email: maskEmail(current.email) },
+      after: {
+        email: maskEmail(email),
+        reason: reason.trim(),
+        oldAddressNotified: notified === "SENT",
+        ...elevationAuditNote(gate, "portal_admin.change_email"),
+      },
+    });
+    revalidatePortal();
+    return actionOk({ notified: notified === "SENT" });
+  } catch (e) {
+    return actionError(
+      prismaErrorMessage(e, tr("settings.portalActions.updateFailed"), tr),
+    );
+  }
+}
+
+/**
+ * ご案内メールを送る（ログイン画面の URL と入り方。確認コードは載せない）。
+ * 承認は要らない — 送り先は登録済みのアドレスで、送っても誰のアクセスも
+ * 増えない（有効化は別の操作で、承認を通している）。
+ */
+export async function sendPortalInvite(
+  id: string,
+): Promise<ActionResult<{ to: string }>> {
+  const tr = await getTranslations();
+  const off = featureOff(tr);
+  if (off) return actionError(off);
+  const authz = await checkPermission("portal_admin", "UPDATE");
+  if (!authz.ok) return actionError(authz.error);
+  const r = await sendPortalInvitation(id);
+  if (!r.ok) return actionError(tr(`portalInvite.reason.${r.reason}`));
+  await recordAudit({
+    action: "UPDATE",
+    tableName: "portal_accounts",
+    recordId: id,
+    after: { invitationSentTo: maskEmail(r.to) },
+  });
+  return actionOk({ to: maskEmail(r.to) });
+}
+
 function grantSchema(tr: Awaited<ReturnType<typeof getTranslations>>) {
   return z.object({
     portalAccountId: z.string().uuid(),
@@ -404,48 +567,6 @@ export async function createLinkOnlyUrl(
   );
 }
 
-/** PDF を持つ書類の PDF ルート（社内アプリの表示と同じもの）。 */
-const PDF_ROUTE: Partial<
-  Record<
-    (typeof PORTAL_DOCUMENT_TYPES)[number],
-    () => Promise<{ GET: (request: Request) => Promise<Response> }>
-  >
-> = {
-  quotes: () => import("@/app/api/pdf/quote/route"),
-  invoices: () => import("@/app/api/pdf/invoice/route"),
-  delivery_notes: () => import("@/app/api/pdf/delivery-note/route"),
-};
-
-/**
- * 書類の PDF を作って保管する（もうあれば何もしない）。
- *
- * 社内アプリの PDF ルートをそのまま呼ぶ — 作り方を 2 か所に持たないため。権限も
- * ルートの側で見る（発行する人がその書類を読めること）。**失敗してもリンクの
- * 発行は止めない**: 下書きで PDF が無い・レンダラが落ちている、のどちらでも
- * 書類の中身はポータルで読める。
- */
-async function ensureDocumentPdf(
-  type: (typeof PORTAL_DOCUMENT_TYPES)[number],
-  resourceId: string,
-): Promise<void> {
-  const load = PDF_ROUTE[type];
-  if (!load) return;
-  try {
-    const { GET } = await load();
-    const res = await GET(
-      new Request(
-        `http://internal/api/pdf?id=${encodeURIComponent(resourceId)}`,
-      ),
-    );
-    if (!res.ok) {
-      console.warn(`[portal] PDF を用意できなかった（${type} ${res.status}）`); // i18n-ignore — サーバーログのみ
-    }
-    await res.arrayBuffer().catch(() => undefined);
-  } catch (e) {
-    console.warn(`[portal] PDF を用意できなかった（${type}）`, e); // i18n-ignore — サーバーログのみ
-  }
-}
-
 /** 発行の本体（ゲートは呼び出し側が済ませている）。 */
 async function mintLink(
   input: PortalLinkInput,
@@ -476,6 +597,18 @@ async function mintLink(
   // 保管済みの PDF を渡すだけで、自分では作れない（lib/document-pdf.ts linkStoredPdf）。
   await ensureDocumentPdf(v.resourceType, v.resourceId);
 
+  // 日数は発行する人が決める（上限 180 日 — linkSchema）。書類固有の上限
+  // （見積書の有効期限の日の終わり）は越えさせない — portal-link-terms.ts。
+  const expiresAt = await documentLinkExpiry(
+    v.resourceType,
+    v.resourceId,
+    v.days,
+  );
+  if (!expiresAt) return actionError(tr("common.targetRecordNotFound"));
+  if (expiresAt <= new Date()) {
+    return actionError(tr("settings.portalActions.documentAlreadyExpired"));
+  }
+
   const result = await mintPortalLink(
     {
       resourceType: v.resourceType,
@@ -485,7 +618,7 @@ async function mintLink(
       boundEmail: v.boundEmail ?? null,
       label: v.label ?? null,
       maxUses: v.maxUses ?? null,
-      expiresAt: new Date(Date.now() + v.days * 24 * 60 * 60 * 1000),
+      expiresAt,
       createdBy: actorId,
     },
     portalBaseUrl(),
@@ -514,38 +647,5 @@ async function mintLink(
   });
 }
 
-/** リンクを失効させる（承認不要）。 */
-export async function revokeLink(linkId: string): Promise<ActionResult<null>> {
-  const tr = await getTranslations();
-  const off = featureOff(tr);
-  if (off) return actionError(off);
-  const authz = await checkPermission("portal_admin", "UPDATE");
-  if (!authz.ok) return actionError(authz.error);
-  const actorId = await sessionUserId();
-  if (!actorId) {
-    return actionError(tr("settings.portalActions.actorNotIdentified"));
-  }
-  try {
-    await revokePortalLink(linkId, actorId);
-    await recordAudit({
-      action: "UPDATE",
-      tableName: "portal_document_links",
-      recordId: linkId,
-      after: { revoked: true },
-    });
-    revalidatePortal();
-    return actionOk(null);
-  } catch (e) {
-    return actionError(
-      prismaErrorMessage(e, tr("settings.portalActions.revokeFailed"), tr),
-    );
-  }
-}
-
 /** 書類の種別 → その書類の権限コード（見えるものしか配らせないため）。 */
-const DOC_PERMISSION: Record<(typeof PORTAL_DOCUMENT_TYPES)[number], string> = {
-  quotes: "quote",
-  order_acceptances: "order_acceptance",
-  delivery_notes: "delivery_note",
-  invoices: "invoice",
-};
+const DOC_PERMISSION = PORTAL_DOCUMENT_PERMISSION;

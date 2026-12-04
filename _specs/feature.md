@@ -27,6 +27,7 @@
 - `_specs/feature/03-shipping-billing.md` — §8 出荷・納品、§9 会計・請求
 - `_specs/feature/04-design-and-master-management.md` — §10 設計依頼、マスタ管理
 - `_specs/feature/05-cross-cutting-and-appendix.md` — 横断的機能、採番ルール、実装優先順位、関連ドキュメント、Side Systems
+- `_specs/feature/06-document-dispatch.md` — 書類の送付（メール・ポータル・郵送・FAX）、社外アクセスの有効期限・削除の承認、送付状況と分析
 
 ## 参考ドキュメント
 

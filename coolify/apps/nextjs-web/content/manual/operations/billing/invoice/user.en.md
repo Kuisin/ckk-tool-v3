@@ -105,7 +105,7 @@ Today's date is recorded as the **発行日 (issue date)**.
 
 ![Sent check window](../../../assets/screenshots/invoice-sent-01.png)
 
-> ⚠️ The app does not send email or faxes to the customer. 「送付済みにする」 (Mark as sent) only records that it was sent and when. Send the PDF yourself.
+> 💡 「送付済みにする」 (Mark as sent) only records that it was sent and when. For sending by email, post or fax, see Sending below.
 
 ### 3. When you have confirmed the payment
 
@@ -161,6 +161,22 @@ Use this to bill on the spot without waiting for the cut-off date.
 
 A draft invoice is made. From there it works the same as an invoice made by billing closing. If a selected shipment has already been used on another invoice, you are asked to choose again.
 
+## Sending (email, portal, post, fax)
+
+Each partner has its own **sending methods** for invoices (the 「**書類の送付**」 (Send documents) tab in [Business partners](/manual/en/operations/masters/business-partner/user)): any combination of email, portal, post and fax. For a partner with no setting, it is not sent by email; record it with 「**送付済みにする**」 (Mark as sent) as before.
+
+- **When issuing**, the issue screen shows a 「**送付**」 (Sending) section where you choose to email it and/or mark post / fax as done. In bulk issue, only partners with Required on issue are emailed automatically.
+- Email works one of three ways per partner: **Optional** (you choose; off by default) / **Required** (sending stays outstanding until the email goes out; you may send it after issuing) / **Required on issue** (sent together with issuing; if it cannot be sent, the document cannot be issued).
+- **The PDF is not attached.** The email contains a **link**. Opening it sends a **verification code** to that address, and the code opens the document and its PDF. Nobody without that mailbox can open it. Each recipient gets their own email and link.
+- The link lasts the **default number of days** set in [Partner portal](/manual/en/operations/integrations/portal/user) and on the partner. When sent with the default period, an invoice link is extended so it stays open until the **payment due date**.
+- **Portal** counts as done as soon as the document is issued (if the partner has no portal account, nobody will see it).
+- To email it later or mark post / fax as done, open the 「**送付**」 (Send) tab on the detail screen. While a required method is outstanding, a card appears at the top of the detail screen.
+- 「**送付状況**」 (Sending status) on the Send tab lists who was emailed and what happened next, with times: email opened (estimate), link opened, verified, document viewed, PDF opened / saved, attempts on an expired link, and so on. **Opened (estimate)** may be missed or recorded automatically depending on the mail app, so base decisions on “link opened” and later.
+- To **extend or shorten a sent link's expiry or delete the access**, use the buttons on the email's row in the 「**送付**」 (Send) tab (a reason is required; it goes through approval if 「**社外アクセスの変更**」 (External access change) has steps). A deletion stops the link as soon as it is requested.
+- Where the partner portal is not available, email and portal cannot be used (only post and fax).
+
+**Once every required method is done, the invoice becomes Sent automatically** (optional email does not count). For partners that require email, 「送付済みにする」 (Mark as sent) is not available — the invoice becomes Sent only when the email goes out. For partners with no required method, press Mark as sent as before.
+
 ## Input fields
 
 Invoices are **created by the closing run (or Manual invoice)**, so product amounts and lines are never typed by hand. The only thing you can add by hand is 「**追加料金**」 (Extra charges, in the Overview tab) while the invoice is a draft.
@@ -197,7 +213,7 @@ A. Invoice lines cannot be fixed directly (while it is a draft, you can only add
 A. The invoice has extra charges, so it needs approval before issuing. Once approved, press 「発行」 (Issue) again.
 
 **Q. I pressed 「送付済みにする」 (Mark as sent), but the customer did not get an email.**
-A. The app does not send email; it only records that it was sent. Download the PDF and send it to the customer.
+A. Mark as sent only records that it was sent; it does not send email. To email it, use 「**メールで送付**」 (Send by email) on the 「**送付**」 (Send) tab (shown when Email is selected under the partner's Send documents tab).
 
 **Q. I get 「下書きの請求書のみ発行できます」 (Only draft invoices can be issued).**
 A. That invoice has already been issued. Close the screen and open it again to see where it stands now.

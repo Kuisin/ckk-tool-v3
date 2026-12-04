@@ -52,6 +52,12 @@ const VISIBLE_STATUS: Record<PortalDocumentType, readonly string[]> = {
 };
 
 /**
+ * 試験用の写し（portal-display-core.test.ts が「ポータルに出る状態はすべて
+ * 社外向けの状態に畳める」を確かめる — 見せる状態を足したら畳み方も足す）。
+ */
+export const VISIBLE_STATUS_FOR_TEST = VISIBLE_STATUS;
+
+/**
  * その状態の書類を社外へ見せてよいか。リンクを発行しても開けない書類
  * （下書きなど）に「ポータル共有」を出さないために使う。見積書の期限切れは
  * 状態ではないので、ここでは判定しない。
@@ -79,6 +85,31 @@ export function portalDocumentLabel(
 ): string {
   return tr(PORTAL_DOCUMENT_LABEL_KEY[type]);
 }
+
+/** 書類ごとの権限コード（その書類を読める・直せる人だけが配れる・送れる）。 */
+export const PORTAL_DOCUMENT_PERMISSION: Record<PortalDocumentType, string> = {
+  quotes: "quote",
+  order_acceptances: "order_acceptance",
+  delivery_notes: "delivery_note",
+  invoices: "invoice",
+};
+
+/** 書類の詳細画面のパス（社内アプリ）と、そのアプリの key（app-list.ts）。 */
+export const PORTAL_DOCUMENT_DETAIL: Record<
+  PortalDocumentType,
+  { path: string; appKey: string }
+> = {
+  quotes: { path: "/sales/quotes", appKey: "quotes" },
+  order_acceptances: {
+    path: "/sales/order-acceptances",
+    appKey: "order-acceptances",
+  },
+  delivery_notes: {
+    path: "/shipping/delivery-notes",
+    appKey: "delivery-notes",
+  },
+  invoices: { path: "/billing/invoices", appKey: "invoices" },
+};
 
 /** 書類番号のプレフィクス（doc-number.ts の DocPrefix に対応）。 */
 export const PORTAL_DOCUMENT_PREFIX: Record<

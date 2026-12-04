@@ -20,7 +20,7 @@ PIN やカードは、それ自体が鍵です。鍵を見られる人を増や�
 - **端末アクセスの付与** … 共有端末やディスプレイの登録・リンク・有効化・停止・取り消しなど（[端末](/manual/ja/operations/kiosk/kiosk-device/user)）。
 - **QRカードの発行・PIN** … QRカードの発行・割り当て・失効・PIN のリセット・台紙の印刷など（[QRカード](/manual/ja/operations/kiosk/kiosk-card/user)）。
 - **個人データの閲覧** … ログイン履歴の詳細、操作履歴の横断検索と詳細（[ログイン履歴](/manual/ja/operations/system/login-history/user)・[操作履歴](/manual/ja/operations/system/activity-log/user)）。
-- **取引先ポータルの管理** … ポータルアカウントの有効化、バックアップコードの発行、本人確認なしリンクの発行（[取引先ポータル](/manual/ja/operations/integrations/portal/user)）。
+- **取引先ポータルの管理** … ポータルアカウントの有効化、メールアドレスの変更、バックアップコードの発行、本人確認なしリンクの発行（[取引先ポータル](/manual/ja/operations/integrations/portal/user)）。
 - **外部 API クライアントの管理** … API トークンの発行、API クライアントの有効化、外向き Webhook の管理（[外部 API](/manual/ja/operations/integrations/external-api/user)）。
 
 申請の画面に出るのは、あなたが申請できる権限だけです。1 つも無いときは「**申請できる特権操作がありません。**」と出ます。

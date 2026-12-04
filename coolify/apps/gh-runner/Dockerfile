@@ -18,6 +18,16 @@ RUN apt-get update \
       postgresql-client \
  && rm -rf /var/lib/apt/lists/*
 
+# GitHub CLI（gh）。ジョブが issue / ラベル / PR を扱う（security-review-on-merge.yml など）。
+# GitHub のホストランナーには最初から入っているが、このイメージには無かった。
+ARG GH_VERSION=2.106.1
+RUN arch="$(dpkg --print-architecture)"; \
+    curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${arch}.tar.gz" \
+      | tar xz -C /tmp \
+ && install -m 0755 "/tmp/gh_${GH_VERSION}_linux_${arch}/bin/gh" /usr/local/bin/gh \
+ && rm -rf "/tmp/gh_${GH_VERSION}_linux_${arch}" \
+ && gh --version
+
 WORKDIR /actions-runner
 RUN arch="$(dpkg --print-architecture)"; \
     case "$arch" in amd64) a=x64 ;; arm64) a=arm64 ;; *) echo "unsupported: $arch"; exit 1 ;; esac; \

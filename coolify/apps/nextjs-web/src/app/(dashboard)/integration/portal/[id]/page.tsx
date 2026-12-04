@@ -23,10 +23,12 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PortalAccountDetailView } from "@/components/settings/portal/PortalAccountDetailView";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { checkPermission } from "@/lib/authz";
 import { requireAppRead } from "@/lib/authz-page";
 import { isDevFeatureEnabled } from "@/lib/dev-features";
 import { getPortalAccount } from "@/lib/portal-admin";
 import { listPortalLinks } from "@/lib/portal-links";
+import { peekElevation } from "@/lib/privileged-access";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +46,12 @@ export default async function PortalAccountPage({
   const account = await getPortalAccount(id);
   if (!account) notFound();
 
-  const links = await listPortalLinks({ portalAccountId: id });
+  const [links, authz, changeEmail] = await Promise.all([
+    listPortalLinks({ portalAccountId: id }),
+    checkPermission("portal_admin", "UPDATE"),
+    // **peek** — 画面を開いただけで特権アクセスの持ち時間を動かさない。
+    peekElevation("portal_admin.change_email"),
+  ]);
 
   return (
     <Stack gap="md">
@@ -58,6 +65,8 @@ export default async function PortalAccountPage({
       />
       <PortalAccountDetailView
         account={account}
+        canChangeEmail={changeEmail.allowed}
+        canEdit={authz.ok}
         links={links.map((l) => ({
           ...l,
           expiresAt: l.expiresAt.toISOString(),

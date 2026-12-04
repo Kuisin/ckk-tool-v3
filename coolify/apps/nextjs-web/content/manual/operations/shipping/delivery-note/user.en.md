@@ -115,6 +115,20 @@ The PDF is available from the moment the delivery note is created. The issuer bl
 
 > ⚠️ There is no delete action for delivery notes. Once made, a delivery note cannot be removed or edited, so please check the previewed count, recipients and price setting carefully **before confirming the delivery order**.
 
+## Sending (email, portal, post, fax)
+
+Each partner has its own **sending methods** for delivery notes (the 「**書類の送付**」 (Send documents) tab in [Business partners](/manual/en/operations/masters/business-partner/user)): any combination of email, portal, post and fax. For a partner with no setting, it is not sent by email.
+
+- **When issuing**, the issue screen shows a 「**送付**」 (Sending) section where you choose to email it and/or mark post / fax as done.
+- Email works one of three ways per partner: **Optional** (you choose; off by default) / **Required** (sending stays outstanding until the email goes out; you may send it after issuing) / **Required on issue** (sent together with issuing; if it cannot be sent, the document cannot be issued).
+- **The PDF is not attached.** The email contains a **link**. Opening it sends a **verification code** to that address, and the code opens the document and its PDF. Nobody without that mailbox can open it. Each recipient gets their own email and link.
+- The link lasts the **default number of days** set in [Partner portal](/manual/en/operations/integrations/portal/user) and on the partner. 
+- **Portal** counts as done as soon as the document is issued (if the partner has no portal account, nobody will see it).
+- To email it later or mark post / fax as done, open the 「**送付**」 (Send) tab on the detail screen. While a required method is outstanding, a card appears at the top of the detail screen.
+- 「**送付状況**」 (Sending status) on the Send tab lists who was emailed and what happened next, with times: email opened (estimate), link opened, verified, document viewed, PDF opened / saved, attempts on an expired link, and so on. **Opened (estimate)** may be missed or recorded automatically depending on the mail app, so base decisions on “link opened” and later.
+- To **extend or shorten a sent link's expiry or delete the access**, use the buttons on the email's row in the 「**送付**」 (Send) tab (a reason is required; it goes through approval if 「**社外アクセスの変更**」 (External access change) has steps). A deletion stops the link as soon as it is requested.
+- Where the partner portal is not available, email and portal cannot be used (only post and fax).
+
 ## Input fields
 
 Every field shown on the delivery note screen. All of them are carried over from the delivery order and the order acceptance and cannot be changed here. The **?** next to a field in the app links straight to its description here.

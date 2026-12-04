@@ -256,6 +256,47 @@ The person you set as the main contact gets a 「**主担当**」 (Primary conta
 
 The BP code of a branch is added automatically. It is the number of the head office with a sub-number after it (for example `BP-00001-01`).
 
+## Choosing how documents are sent (Send documents)
+
+Decide, per document (quotes, order acceptances, delivery notes, invoices), **how documents are sent** to this partner, on the 「**書類の送付**」 (Send documents) tab of the detail screen.
+
+1. Open the 「**書類の送付**」 (Send documents) tab. The current setting is shown for each document.
+2. Press 「**編集**」 (Edit) on the document you want to change.
+3. Choose the 「**送付方法**」 (Sending methods): one or more of email, portal, post and fax.
+4. If you choose email, also set:
+   - 「**メールのモード**」 (Email mode) … **Optional** (choose when issuing; off by default) / **Required** (sending stays outstanding until the email goes out) / **Required on issue** (sent together with issuing; if it cannot be sent, the document cannot be issued)
+   - 「**宛先（To）**」 (To) … Addresses just for this document. Optional mode allows it blank — then it goes to the contact's address (primary → other contacts → company). Required and Required on issue need it.
+   - 「**CC**」 … Extra addresses. Each address gets its own email (its own link).
+   - 「**開封の目安**」 (Open estimate) … Adds a tiny image to record an estimate that the email was opened. Some mail apps never record it or record it automatically, so treat it as an estimate only.
+5. Press 「**保存**」 (Save).
+
+- Clearing the setting (「**設定を消す**」 (Clear the setting)) falls back to the parent partner's setting, or if none, the default handling (quotes can be emailed when issuing; other documents are not emailed).
+- A branch without its own setting uses this (parent) partner's setting.
+- Only people with the **Update** permission for business partners can change it.
+- The former “Invoice delivery method” now lives here (the sending methods for invoices).
+
+### External access expiry
+
+Below on the same tab is 「**社外アクセスの有効期限**」 (External access expiry), shown only where the partner portal is available: how long external recipients can open documents sent to this partner through a document link or email.
+
+1. Press 「**編集**」 (Edit) and enter days per document (1–180). **Leave a document blank to use the document type default** (set in Partner portal, XP11).
+2. Press 「**保存**」 (Save).
+
+- A branch without its own setting uses this (parent) partner's setting.
+- Only people with the **Update** permission for partner portal administration can change it.
+- Changing a default does not change links that were already issued.
+
+### How documents appear on the portal
+
+Below on the same tab is 「**ポータルでの書類の見せ方**」 (How documents appear on the portal), shown only where the partner portal is available. It decides whether the documents this partner sees on the portal show their status (Issued, Paid, …) and whether numbers appear as our document number or the partner's order number.
+
+1. Press 「**編集**」 (Edit) and choose the Status and Number per document. 「**上の設定に従う**」 (Use the setting above) follows the document type default (set in Partner portal XP11).
+2. Press 「**保存**」 (Save).
+
+- The view shows the value actually in effect and which level it comes from (partner setting / document type default / global default).
+- A branch with no setting uses this (parent) partner's setting.
+- Only people with **Update** on partner portal administration can change it.
+
 ## What to do with a company you stopped working with
 
 Even after business with a company ends, **please do not delete it**. Past quotes, purchase orders and delivery notes point to that company. Set it to "Inactive" instead.
@@ -354,7 +395,6 @@ Notes. Writing down why something was decided, or anything to watch out for, hel
 | [Closing day / payment terms / payment day](#field-payment-terms) | Optional | The payment agreement |
 | [Credit limit](#field-credit-limit) | Optional | How much may be on account |
 | [Tax treatment](#field-tax-type) | Optional | How tax is handled |
-| [Invoice delivery method](#field-invoice-method) | Optional | How invoices reach them |
 | [Consignment](#field-consignment) | — | Whether consignment applies |
 | [Tolerance basis](#field-tolerance-basis) | Optional | Measure the variance in percent or in quantity |
 | [Under-delivery tolerance / Over-delivery tolerance](#field-tolerance-range) | Optional | How far the delivered quantity may vary from the order |
@@ -379,10 +419,6 @@ A guide to how much may be outstanding on account.
 How consumption tax is handled; used when calculating invoices and quotes.
 
 **Empty = follow the product.** The tax category on the product master decides. Set a value here and every document for this partner uses it, whatever the product says.
-
-### Invoice delivery method [#field-invoice-method]
-
-Whether invoices go by email, fax, post or portal.
 
 ### Consignment [#field-consignment]
 
