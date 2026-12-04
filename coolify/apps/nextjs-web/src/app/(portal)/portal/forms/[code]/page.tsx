@@ -10,6 +10,7 @@ import { Stack, Title } from "@mantine/core";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { PortalBackLink } from "@/components/portal/PortalDetail";
 import { PortalFormResponseTable } from "@/components/portal/PortalFormResponseTable";
 import { recordPortalAccess } from "@/lib/portal-access-log";
 import { listPortalFormResponses } from "@/lib/portal-forms";
@@ -44,6 +45,7 @@ export default async function PortalFormPage({
 
   return (
     <Stack gap="md">
+      <PortalBackLink href="/portal/forms" label={tr("common.forms")} />
       <Title order={3}>{tr("common.formResponses")}</Title>
       <PortalFormResponseTable code={decoded} rows={rows} />
     </Stack>

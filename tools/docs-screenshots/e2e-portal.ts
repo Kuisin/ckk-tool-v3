@@ -61,6 +61,12 @@ function check(name: string, ok: boolean, detail?: unknown): void {
   if (!ok) failures.push(name);
 }
 
+/**
+ * 書類の一覧へ戻る導線。書類の詳細からは開いていた種別のタブへ戻る
+ * （`/portal/documents?tab=<種別>`）ので、素の一覧 URL と両方を数える。
+ */
+const LIST_LINK = 'main a[href="/portal/documents"], main a[href^="/portal/documents?tab="]';
+
 /** 下ごしらえ: ログイン済みのセッションと、開ける書類リンクを 1 本ずつ。 */
 function prepare(): void {
   sql(`
@@ -162,7 +168,7 @@ async function main(): Promise<void> {
     check("書類の一覧に行がある", byType.size > 0, hrefs.slice(0, 5));
     for (const [type, href] of byType) await open(p, href, `書類の詳細（${type}）`);
     // アカウントでログインした人には一覧へ戻るリンクがある。
-    const back = await p.locator('main a[href="/portal/documents"]').count();
+    const back = await p.locator(LIST_LINK).count();
     check("アカウントの詳細には一覧へ戻るリンクがある", back > 0, back);
   }
   await openFirstDetail(p, "/portal/orders", "/portal/orders/", "注文");
@@ -192,7 +198,7 @@ async function main(): Promise<void> {
     l.url(),
   );
   // 書類リンクのセッションは 1 件だけを見せる — 一覧へ戻るリンクを出さない。
-  const listLinks = await l.locator('main a[href="/portal/documents"]').count();
+  const listLinks = await l.locator(LIST_LINK).count();
   check("書類リンクの詳細に一覧へのリンクが無い", listLinks === 0, listLinks);
   // フッターは既定の自社法人の名前（固定の文字列ではない）。
   const company = sql("SELECT name->>'ja' FROM app.own_companies WHERE is_default AND is_active LIMIT 1");

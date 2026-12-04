@@ -81,7 +81,7 @@ export default async function PortalDocumentPage({
       <Stack gap="md">
         {gate.session.accountId ? (
           <PortalBackLink
-            href="/portal/documents"
+            href={`/portal/documents?tab=${type}`}
             label={tr("portal.documents.document")}
           />
         ) : null}
@@ -147,7 +147,7 @@ export default async function PortalDocumentPage({
           一覧はアカウントでログインした人だけのもの。 */}
       {gate.session.accountId ? (
         <PortalBackLink
-          href="/portal/documents"
+          href={`/portal/documents?tab=${type}`}
           label={tr("portal.documents.document")}
         />
       ) : null}

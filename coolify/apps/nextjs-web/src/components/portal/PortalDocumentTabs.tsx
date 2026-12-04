@@ -34,12 +34,19 @@ function href(type: PortalDocumentType, id: string): string {
 
 export function PortalDocumentTabs({
   groups,
+  initialTab = null,
 }: {
   groups: { type: PortalDocumentType; items: PortalDocumentListItem[] }[];
+  /** 書類の詳細から戻ってきたときの種別（`?tab=`）。知らない値は無視する。 */
+  initialTab?: string | null;
 }) {
   const tr = useTranslations();
-  // 中身のあるタブを最初に開く（空のタブで迎えない）。
-  const first = groups.find((g) => g.items.length > 0)?.type ?? groups[0]?.type;
+  // 戻ってきたならそのタブ、そうでなければ中身のあるタブを最初に開く
+  // （空のタブで迎えない）。
+  const first =
+    groups.find((g) => g.type === initialTab)?.type ??
+    groups.find((g) => g.items.length > 0)?.type ??
+    groups[0]?.type;
 
   const columns: PortalListColumn<PortalDocumentListItem>[] = [
     {
