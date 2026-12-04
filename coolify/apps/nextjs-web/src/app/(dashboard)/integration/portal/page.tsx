@@ -10,6 +10,7 @@
 import { Stack } from "@mantine/core";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { DispatchAnalyticsPanel } from "@/components/settings/portal/DispatchAnalyticsPanel";
 import { LinkTermPanel } from "@/components/settings/portal/LinkTermPanel";
 import { PortalAccountsTable } from "@/components/settings/portal/PortalAccountsTable";
 import { PortalLinksPanel } from "@/components/settings/portal/PortalLinksPanel";
@@ -69,6 +70,7 @@ export default async function PortalAdminPage() {
           createdAt: l.createdAt.toISOString(),
         }))}
       />
+      <DispatchAnalyticsPanel />
       <LinkTermPanel
         byType={linkTerms.byType}
         canEdit={canEditTerms.ok}

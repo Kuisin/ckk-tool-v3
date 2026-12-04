@@ -11653,6 +11653,33 @@
       "MAIL_OPEN": "Opened the email (estimate)",
       "MAIL_AUTO": "Email image fetched automatically (not counted as opened)"
     },
+    "analytics": {
+      "title": "Sending analysis",
+      "description": "How far documents sent to partners got, and whether they were read. Counted per document (one document sent to several people counts once), filtered by the date sent. Finer breakdowns are in Metabase under “Document mail deliveries”.",
+      "days": "{days} days",
+      "documentType": "Document type",
+      "partner": "Partner",
+      "documents": "Documents sent",
+      "mailsSent": "Emails sent",
+      "mailsFailed": "Emails not sent",
+      "medianToView": "Time to view (median)",
+      "hours": "{hours} h",
+      "rate": {
+        "opened": "Opened",
+        "linkOpened": "Link opened",
+        "verified": "Verified",
+        "viewed": "Viewed",
+        "pdf": "PDF opened"
+      },
+      "estimate": "(estimate)",
+      "rateNote": "Opened (estimate) may be missed or recorded automatically depending on the mail app. Base decisions on “link opened” and later.",
+      "dueSoonUnviewed": "Invoices due soon but not viewed",
+      "expiredUnread": "Documents that expired unread",
+      "otpTrouble": "Recipients with repeated verification code failures",
+      "otpTroubleRow": "{recipient} ({number}): {count} times",
+      "none": "None",
+      "due": "Due {date}"
+    },
     "listSeparator": ", "
   },
   "documentMail": {

@@ -11653,6 +11653,33 @@
       "MAIL_OPEN": "メールを開いた（推定）",
       "MAIL_AUTO": "メールの画像を自動で取得（開封に数えない）"
     },
+    "analytics": {
+      "title": "送付分析",
+      "description": "取引先へ送った書類が、どこまで届いて読まれているかです。単位は書類（同じ書類を何人に送っても 1 件）で、期間は送った日で絞ります。細かい切り口は Metabase の「書類メールの送付」で見られます。",
+      "days": "{days} 日",
+      "documentType": "書類種別",
+      "partner": "取引先",
+      "documents": "送った書類",
+      "mailsSent": "送ったメール",
+      "mailsFailed": "送れなかったメール",
+      "medianToView": "閲覧までの時間（中央値）",
+      "hours": "{hours} 時間",
+      "rate": {
+        "opened": "開封",
+        "linkOpened": "リンクを開いた",
+        "verified": "本人確認",
+        "viewed": "閲覧",
+        "pdf": "PDF を開いた"
+      },
+      "estimate": "（推定）",
+      "rateNote": "開封（推定）はメールソフトによって記録されなかったり自動で記録されたりします。判断には「リンクを開いた」以降の率を使ってください。",
+      "dueSoonUnviewed": "支払期日が近いのに閲覧されていない請求書",
+      "expiredUnread": "読まれないまま期限が切れた書類",
+      "otpTrouble": "確認コードの失敗が続いている宛先",
+      "otpTroubleRow": "{recipient}（{number}）: {count} 回",
+      "none": "ありません",
+      "due": "期日 {date}"
+    },
     "listSeparator": "・"
   },
   "documentMail": {
