@@ -4,7 +4,7 @@
 //   = manufacturer(1) + grade(2, メーカー内) + shape(1) + kind(4, メーカー×材種×形状内連番)
 // 素材コード: [材種コード]-[A-C][0-9]{3}-[0-9]{3} 例: B01B0001-A083-330
 //   = 材種 + surface_finish(1) + diameter(3 = 径mm×10) + length(3 = 全長mm)
-// 採番表 ver1.2 のマスタ値は migration でシード、追加は 素材コード構成 画面 (OS11)。
+// 採番表 ver1.2 のマスタ値は migration でシード、追加は 採番構成 画面 (OS11)。
 // レガシー取込の材種 (uuid5 id・フリーテキスト) は構成コード NULL の「未変換」
 // プレースホルダとして共存する。
 
@@ -199,7 +199,7 @@ model Currency {
   @@schema("app")
 }
 
-// ─── 料金項目（送料などの追加項目） ────────────────────────────────────────
+// ─── 料金マスタ（送料などの追加項目） ────────────────────────────────────────
 //
 // 製品の代金以外に請求するもの — 送料・梱包費・特急料金・型費など。これまで
 // 表す場所が無く、備考に書いて人が請求書へ足すか、単価に混ぜて誤魔化すしか
@@ -247,7 +247,7 @@ model ChargeItem {
   taxCategory         TaxCategory?          @relation("ChargeItemTaxCategory", fields: [taxCategoryId], references: [id], onDelete: Restrict)
   workOrderCharges    WorkOrderCharge[]
   deliveryOrderCharges DeliveryOrderCharge[]
-  /// 請求書へ手動で足した追加費用（下書きのみ・料金項目からだけ選べる）。
+  /// 請求書へ手動で足した追加費用（下書きのみ・料金マスタからだけ選べる）。
   invoiceItems        InvoiceItem[]
 
   @@index([isActive, sortOrder])

@@ -273,6 +273,15 @@ export const IGNORED_REFERENCES: ReadonlyArray<
     field: "customerBpId",
     reason: "pair-only mapping (CASCADE); has no value without either side",
   },
+  {
+    // 取引先ごとの社外アクセス有効期限の既定（CASCADE）。取引先の付属設定で、
+    // 取引先が無くなれば意味を失う。**削除を止めない** — 既定を 1 件設定した
+    // だけの取引先を消せなくなるのは本末転倒。
+    target: "BusinessPartner",
+    model: "PortalLinkTerm",
+    field: "bpId",
+    reason: "own setting rows (CASCADE); has no value without the partner",
+  },
 ];
 
 export interface MasterReferenceCount {

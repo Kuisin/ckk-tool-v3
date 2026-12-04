@@ -137,23 +137,3 @@ export function buildQuoteMail(
     text: lines.join("\n"),
   };
 }
-
-/**
- * メールに載せる書類リンクの有効期限 = **見積書の有効期限の日の終わり（JST）**。
- * 期限の過ぎた見積書を開けるリンクを残さないため。ポータルの上限（maxTtlMs）を
- * 超えるときは上限の 1 分手前で切る（上限ちょうどは発行側が拒む）。
- * 有効期限の無い見積書は上限まで。
- */
-export function quoteLinkExpiry(
-  validUntil: Date | null,
-  now: Date,
-  maxTtlMs: number,
-): Date {
-  const cap = new Date(now.getTime() + maxTtlMs - 60_000);
-  if (!validUntil) return cap;
-  // validUntil は日付列（UTC 0 時）。JST 23:59:59 = その日の UTC 14:59:59。
-  const endOfDayJst = new Date(
-    validUntil.getTime() + (15 * 60 * 60 - 1) * 1000,
-  );
-  return endOfDayJst < cap ? endOfDayJst : cap;
-}

@@ -197,6 +197,7 @@ model User {
   portalGrantsCreated    PortalGrant[]        @relation("PortalGrantCreatedBy")
   portalGrantsRevoked    PortalGrant[]        @relation("PortalGrantRevokedBy")
   portalLinksCreated     PortalDocumentLink[] @relation("PortalLinkCreatedBy")
+  portalLinkTermsUpdated PortalLinkTerm[]     @relation("PortalLinkTermUpdatedBy")
   portalLinksRevoked     PortalDocumentLink[] @relation("PortalLinkRevokedBy")
   portalBackupCodes      PortalBackupCode[]   @relation("PortalBackupCodeIssuedBy")
   userDevices   UserDevice[]   @relation("UserDeviceUser")

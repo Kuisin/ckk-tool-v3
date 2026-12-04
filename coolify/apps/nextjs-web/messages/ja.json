@@ -5283,7 +5283,8 @@
       "addGrantFailed": "共有範囲の追加に失敗しました",
       "revokeFailed": "失効に失敗しました",
       "issueFailed": "発行に失敗しました",
-      "actorNotIdentified": "操作者を特定できません"
+      "actorNotIdentified": "操作者を特定できません",
+      "documentAlreadyExpired": "この書類はすでに期限を過ぎているため、リンクを発行できません"
     },
     "aiProviderActions": {
       "enterModelName": "モデル名を入力してください",
@@ -5545,6 +5546,26 @@
       "issueNotInteger": "{row} 行目の開始数量は 1 以上の整数にしてください",
       "issueNotAscending": "{row} 行目の開始数量は、前の行より大きくしてください",
       "issueBadMultiplier": "{row} 行目の倍率は 0.01 以上にしてください"
+    },
+    "portalLinkTerms": {
+      "title": "社外アクセスの有効期限",
+      "partnerTab": "ポータル",
+      "allDocuments": "すべての書類（全体の既定）",
+      "days": "{days} 日",
+      "daysSuffix": " 日",
+      "followGlobal": "全体の既定に従う（{days} 日）",
+      "followDefault": "空欄 = 書類種別の既定に従う",
+      "effectiveDays": "{days} 日（{source}）",
+      "sourcePartner": "取引先の設定",
+      "sourceParent": "親の取引先の設定",
+      "sourceDocumentType": "書類種別の既定",
+      "sourceGlobal": "全体の既定",
+      "defaultIs": "既定 {days} 日（{source}）",
+      "defaultWithCap": "既定 {days} 日（{source}）。見積書の有効期限 {date} より後には延びません",
+      "defaultsDescription": "書類リンクやメールで社外の人が書類を開ける期間の既定です。取引先ごとの設定（取引先の「ポータル」タブ）があればそちらが優先します。最長 180 日。見積書は有効期限の日を越えず、請求書は支払期日までは開けるように延ばします。",
+      "partnerDescription": "この取引先に送る書類の有効期限です。空欄の書類は書類種別の既定（取引先ポータル）に従います。支店は、支店に設定が無ければこの取引先の設定を使います。",
+      "daysOutOfRange": "日数は 1〜180 の整数で入力してください",
+      "saveFailed": "有効期限の既定を保存できませんでした"
     }
   },
   "portal": {
@@ -9890,7 +9911,8 @@
       "items": "品目",
       "webhook_endpoints": "Webhook 送信先",
       "own_companies": "自社法人",
-      "machine_models": "機種"
+      "machine_models": "機種",
+      "portal_link_terms": "社外アクセスの有効期限の既定"
     },
     "change": {
       "pair": "{label}: {before} → {after}",

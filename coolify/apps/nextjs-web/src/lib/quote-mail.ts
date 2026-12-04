@@ -11,8 +11,9 @@
  *     開くとそのアドレスへ確認コードが届く。転送・誤送信されても、宛先の
  *     受信箱を持たない人には開けない（lib/portal-links.ts）。本人確認なし
  *     （LINK_ONLY）は特権操作なので、ここからは発行しない。
- *   - 有効期限は**見積書の有効期限の日の終わり**まで（ポータルの上限 180 日で
- *     切る）。期限の過ぎた見積書を開けるリンクを残さない。
+ *   - 有効期限は**既定の日数**（全体 → 書類種別 → 取引先 — portal-link-terms.ts）
+ *     と**見積書の有効期限の日の終わり**の早いほう。期限の過ぎた見積書を開ける
+ *     リンクを残さない。
  *   - 生のトークンは URL（＝メール本文）にしか存在しない。DB はハッシュだけ、
  *     監査にもトークン・URL は残さない。
  *   - 取消は XP11（取引先ポータル）の書類リンク一覧から行える。
@@ -31,7 +32,7 @@ import { createFormatters, localized } from "./format";
 import { normalizeLocale } from "./i18n";
 import { isMailerConfigured, portalBaseUrl, sendMail } from "./mailer";
 import { label } from "./messages";
-import { PORTAL_LINK_MAX_TTL_MS } from "./portal-auth-core";
+import { resolveDocumentLinkDefault } from "./portal-link-terms";
 import { mintPortalLink, revokePortalLink } from "./portal-links";
 import { maskEmail } from "./portal-mail-core";
 import { normalizePortalEmail } from "./portal-otp";
@@ -40,7 +41,6 @@ import {
   type MailPartyCandidate,
   pickQuoteRecipient,
   type QuoteMailRecipient,
-  quoteLinkExpiry,
 } from "./quote-mail-core";
 import { DEFAULT_PREFERENCES } from "./user-preferences-core";
 
@@ -141,12 +141,12 @@ export async function sendQuoteMail(
 
   const quoteNumber = formatQuoteNumber(key);
   const { locale, recipient } = plan;
+  // 有効期限は既定（全体 → 書類種別 → 取引先 — portal-link-terms.ts）と
+  // 見積書の有効期限の日の終わりの早いほう。期限の過ぎた見積書は送らない。
   const now = new Date();
-  const expiresAt = quoteLinkExpiry(
-    quote.validUntil,
-    now,
-    PORTAL_LINK_MAX_TTL_MS,
-  );
+  const term = await resolveDocumentLinkDefault("quotes", key.docRef, now);
+  if (!term) return { ok: false, reason: "notFound" };
+  const expiresAt = term.expiresAt;
   if (expiresAt <= now) return { ok: false, reason: "notIssued" };
 
   const minted = await mintPortalLink(

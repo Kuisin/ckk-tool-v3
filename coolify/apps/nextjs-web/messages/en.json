@@ -5283,7 +5283,8 @@
       "addGrantFailed": "Could not add the sharing scope",
       "revokeFailed": "Could not revoke it",
       "issueFailed": "Could not issue it",
-      "actorNotIdentified": "Could not identify the operator"
+      "actorNotIdentified": "Could not identify the operator",
+      "documentAlreadyExpired": "This document has already expired, so a link cannot be issued"
     },
     "aiProviderActions": {
       "enterModelName": "Enter a model name",
@@ -5545,6 +5546,26 @@
       "issueNotInteger": "The start quantity of row {row} must be a whole number of 1 or more",
       "issueNotAscending": "The start quantity of row {row} must be larger than the previous row",
       "issueBadMultiplier": "The multiplier of row {row} must be 0.01 or more"
+    },
+    "portalLinkTerms": {
+      "title": "External access expiry",
+      "partnerTab": "Portal",
+      "allDocuments": "All documents (global default)",
+      "days": "{days} days",
+      "daysSuffix": " days",
+      "followGlobal": "Use the global default ({days} days)",
+      "followDefault": "Blank = use the document type default",
+      "effectiveDays": "{days} days ({source})",
+      "sourcePartner": "Partner setting",
+      "sourceParent": "Parent partner setting",
+      "sourceDocumentType": "Document type default",
+      "sourceGlobal": "Global default",
+      "defaultIs": "Default {days} days ({source})",
+      "defaultWithCap": "Default {days} days ({source}). It does not extend past the quote's valid-until date {date}",
+      "defaultsDescription": "How long external recipients can open a document through a document link or email, by default. A partner setting (the partner's Portal tab) takes precedence. Up to 180 days. Quotes never extend past their valid-until date; invoices are extended so they stay open until the payment due date.",
+      "partnerDescription": "Expiry for documents sent to this partner. Blank document types use the document type default (Partner portal). A branch without its own setting uses this partner's setting.",
+      "daysOutOfRange": "Enter a whole number of days from 1 to 180",
+      "saveFailed": "Could not save the default expiry"
     }
   },
   "portal": {
@@ -9890,7 +9911,8 @@
       "items": "Items",
       "webhook_endpoints": "Webhook endpoint",
       "own_companies": "Own companies",
-      "machine_models": "Machine models"
+      "machine_models": "Machine models",
+      "portal_link_terms": "Default external access expiry"
     },
     "change": {
       "pair": "{label}: {before} → {after}",

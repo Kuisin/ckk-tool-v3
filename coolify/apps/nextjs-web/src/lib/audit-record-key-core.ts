@@ -96,6 +96,8 @@ export const AUDIT_KEY_SHAPES: Record<string, AuditKeyShapeKind> = {
   api_client_tokens: "identity",
   portal_grants: "identity",
   portal_document_links: "identity",
+  // 有効期限の既定。record_id は "defaults"（全体・書類種別）か取引先の uuid
+  portal_link_terms: "identity",
   portal_backup_codes: "identity",
   kiosk_floor_maps: "identity",
   product_inventory: "identity",

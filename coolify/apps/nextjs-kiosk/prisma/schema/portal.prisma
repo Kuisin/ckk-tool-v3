@@ -325,3 +325,33 @@ model PortalAccessLog {
   @@map("portal_access_logs")
   @@schema("app")
 }
+
+/// 社外アクセス（書類リンク）の有効期限の既定。1 行 = 1 つの既定。
+///
+///   resource_type null + bp_id null … 全体の既定（必ず 1 行）
+///   resource_type あり + bp_id null … 書類種別の既定
+///   resource_type あり + bp_id あり … 取引先 × 書類種別の既定
+///
+/// 取引先だけ（書類種別なし）の行は作らない（CHECK）。一意キーは
+/// NULLS NOT DISTINCT（migration で張る）。解決の唯一の定義は nextjs-web の
+/// lib/portal-link-term-core.ts resolveLinkTermDays — 具体的なほうが勝つ。
+/// 上限 180 日（PORTAL_LINK_MAX_TTL_MS）は既定でも超えられない（CHECK）。
+model PortalLinkTerm {
+  id           Int      @id @default(autoincrement())
+  /// PORTAL_DOCUMENT_TYPES のいずれか。null = すべての書類
+  resourceType String?  @map("resource_type") @db.VarChar(32)
+  /// null = すべての取引先。取引先を消すと行も消える（既定は取引先の付属物）
+  bpId         String?  @map("bp_id") @db.Uuid
+  days         Int
+  updatedBy    String?  @map("updated_by") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  bp            BusinessPartner? @relation("PortalLinkTermBp", fields: [bpId], references: [id], onDelete: Cascade)
+  updatedByUser User?            @relation("PortalLinkTermUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@unique([resourceType, bpId], map: "portal_link_terms_scope_key")
+  @@index([bpId])
+  @@map("portal_link_terms")
+  @@schema("app")
+}

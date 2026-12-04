@@ -112,7 +112,7 @@ The 「**ポータル共有**」 (Portal sharing) tab appears only when all thre
 1. On the document's detail screen, open the 「**ポータル共有**」 (Portal sharing) tab.
 2. Choose 「**本人確認あり（推奨）**」 (With identity check (recommended)) or 「**リンクのみ**」 (Link-only). 「リンクのみ」 can be chosen only while you have privileged-access (ZU21) approval.
 3. For a verified link, enter the 「**送信先メールアドレス**」 (Recipient email address). The verification code goes only to this address.
-4. Enter the 「**有効期間（日）**」 (Valid period (days)).
+4. Check the 「**有効期間（日）**」 (Valid period (days)). It starts with the **default number of days**, and the line under the field says which setting decided it (partner setting / document type default / global default). Change it if needed (up to 180 days). For a quote, the link never extends past the **quote's valid-until date**, whatever you enter.
 5. Press 「**リンクを発行**」 (Issue a link).
 6. Copy the URL shown with 「**発行しました。この URL をお渡しください。**」 (Issued. Hand over this URL.) and give it to the recipient.
 
@@ -129,6 +129,26 @@ You can 「**失効**」 (Revoke) a link from any of these places:
 - 「**発行済みのリンク**」 (Issued links) on a portal account's detail screen (only links tied to that person)
 
 When you revoke a link, **any session opened through that link ends too**. A revoked link is marked 「**失効済み**」 (Revoked).
+
+## Setting the default expiry
+
+How long external recipients can open a document through a document link or email starts from a **default number of days**. There are three levels, and **the more specific one wins**.
+
+| Level | Where it is set |
+|---|---|
+| Partner × document type | The 「**ポータル**」 (Portal) tab on the business partner (MB11) detail screen. A branch without its own setting uses its parent partner's |
+| Document type | 「**社外アクセスの有効期限**」 (External access expiry) on this screen |
+| Global | 「**すべての書類（全体の既定）**」 (All documents (global default)) in the same panel |
+
+1. In 「**社外アクセスの有効期限**」 (External access expiry) under the list, press 「**編集**」 (Edit).
+2. Enter the days for 「**すべての書類（全体の既定）**」 (All documents (global default)) — required.
+3. Enter the days for each document type. **Leave a type blank to use the global default.**
+4. Press 「**保存**」 (Save).
+
+- Days range from 1 to 180.
+- A **quote** link never extends past the quote's valid-until date, however long the default (so no link can open an expired quote).
+- An **invoice** link is extended so it stays open until the payment due date, however short the default (so it does not close before payment). It is not extended when the person issuing it chose a shorter period themselves.
+- Changing a default **does not change links that were already issued**.
 
 ## Backup codes
 
