@@ -29,10 +29,7 @@ import {
   PORTAL_DOCUMENT_TYPES,
 } from "@/lib/portal-documents-core";
 import { documentLinkExpiry } from "@/lib/portal-link-terms";
-import {
-  mintPortalLink,
-  type PortalLinkPolicy,
-} from "@/lib/portal-links";
+import { mintPortalLink, type PortalLinkPolicy } from "@/lib/portal-links";
 import { maskEmail } from "@/lib/portal-mail-core";
 import { issuePortalBackupCodes, normalizePortalEmail } from "@/lib/portal-otp";
 import { elevationAuditNote, useElevation } from "@/lib/privileged-access";
