@@ -79,11 +79,17 @@ function isActive(pathname: string, href: string): boolean {
 export function PortalShell({
   children,
   companyName,
+  account = null,
   nav = false,
 }: {
   children: ReactNode;
   /** フッターに出す自社の名前（既定の自社法人 — lib/portal-company.ts）。 */
   companyName: string;
+  /**
+   * ログイン中の取引先と担当者（lib/portal-profile.ts）。画面上部とメニューに
+   * 出して、いまどの会社として見ているかを常に分かるようにする。
+   */
+  account?: { companyName: string; displayName: string } | null;
   /** 行き先とログアウトを出すか（= 通常ログインのセッションがあるか）。 */
   nav?: boolean;
 }) {
@@ -138,8 +144,25 @@ export function PortalShell({
           </Group>
 
           {nav ? (
-            <Group gap={4} visibleFrom="sm" wrap="nowrap">
+            <Group
+              gap={4}
+              style={{ minWidth: 0 }}
+              visibleFrom="sm"
+              wrap="nowrap"
+            >
               {links}
+              {account ? (
+                <Text
+                  c="dimmed"
+                  maw={240}
+                  px="xs"
+                  size="xs"
+                  title={`${account.companyName} ${account.displayName}`}
+                  truncate
+                >
+                  {account.companyName} / {account.displayName}
+                </Text>
+              ) : null}
               <PortalLogoutButton compact />
             </Group>
           ) : null}
@@ -156,6 +179,16 @@ export function PortalShell({
           title={tr("portal.nav.menu")}
         >
           <Stack gap={4}>
+            {account ? (
+              <Stack gap={0} mb="xs" px="xs">
+                <Text fw={600} size="sm">
+                  {account.companyName}
+                </Text>
+                <Text c="dimmed" size="xs">
+                  {tr("portal.home.greeting", { name: account.displayName })}
+                </Text>
+              </Stack>
+            ) : null}
             {links}
             <Divider my="xs" />
             <PortalLogoutButton />
