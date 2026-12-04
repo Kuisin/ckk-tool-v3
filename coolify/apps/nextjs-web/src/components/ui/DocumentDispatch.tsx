@@ -35,7 +35,15 @@ import {
   previewDispatch,
   sendDocumentEmail,
 } from "@/app/(dashboard)/_shared/dispatch-actions";
+import {
+  approvePortalLinkChange,
+  cancelPortalLinkChange,
+} from "@/app/(dashboard)/integration/portal/link-change-actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
+import {
+  openLinkChangeModal,
+  openRejectLinkChangeModal,
+} from "@/components/settings/portal/LinkChangeModal";
 import { ActionCard } from "@/components/ui/ActionCard";
 import { SecondaryButton } from "@/components/ui/buttons";
 import { DISPATCH_STAGE_COLOR } from "@/lib/dispatch-status-core";
@@ -459,10 +467,12 @@ export function DispatchTimelineView({
   const fmt = useFormat();
   const [data, setData] = useState<DispatchTimeline | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     let alive = true;
     void refreshKey;
+    void reload;
     void listDispatchTimeline(type, number).then((r) => {
       if (!alive) return;
       if (r.ok) setData(r.data);
@@ -471,7 +481,7 @@ export function DispatchTimelineView({
     return () => {
       alive = false;
     };
-  }, [type, number, refreshKey]);
+  }, [type, number, refreshKey, reload]);
 
   if (error) return <Text c="red">{error}</Text>;
   if (!data) return <Loader size="sm" />;
@@ -525,6 +535,12 @@ export function DispatchTimelineView({
                       : ""}
                 </Text>
               </Group>
+              <LinkControls
+                canApprove={data.canApprove}
+                canRequest={data.canRequest}
+                delivery={d}
+                onChanged={() => setReload((k) => k + 1)}
+              />
             </Paper>
           ))}
         </Stack>
@@ -555,5 +571,159 @@ export function DispatchTimelineView({
         </Timeline>
       )}
     </Stack>
+  );
+}
+
+type DeliveryRow = DispatchTimeline["deliveries"][number];
+
+/**
+ * 1 通ぶんのリンクの操作（§4）— 期限の延長・短縮・削除の申請と、進行中の
+ * 申請の承認・差し戻し・取り下げ。出し分けは画面だけで、判定はサーバー。
+ */
+function LinkControls({
+  delivery: d,
+  canRequest,
+  canApprove,
+  onChanged,
+}: {
+  delivery: DeliveryRow;
+  canRequest: boolean;
+  canApprove: boolean;
+  onChanged: () => void;
+}) {
+  const tr = useTranslations();
+  const fmt = useFormat();
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  if (d.status !== "SENT" || !d.linkId || d.linkRevokedAt) return null;
+  const done = () => {
+    onChanged();
+    router.refresh();
+  };
+  const change = d.pendingChange;
+  if (change) {
+    return (
+      <Alert
+        color={change.kind === "DELETE" ? "red" : "yellow"}
+        mt="xs"
+        variant="light"
+      >
+        <Stack gap={4}>
+          <Text size="sm">
+            {change.newExpiresAt
+              ? tr(`portalLinkChange.pending.${change.kind}`, {
+                  date: fmt.dateTime(change.newExpiresAt),
+                })
+              : tr("portalLinkChange.pending.DELETE")}
+          </Text>
+          <Text c="dimmed" size="xs">
+            {tr("portalLinkChange.pendingMeta", {
+              by: change.requestedBy ?? "—",
+              at: fmt.dateTime(change.requestedAt),
+              reason: change.reason,
+            })}
+          </Text>
+          <Group gap="xs" mt={4}>
+            {canApprove && (
+              <>
+                <SecondaryButton
+                  color="green"
+                  loading={pending}
+                  onClick={() =>
+                    start(async () => {
+                      const r = await approvePortalLinkChange(change.id);
+                      notifications.show(
+                        r.ok
+                          ? {
+                              color: "green",
+                              title: tr("common.completed"),
+                              message: r.data.completed
+                                ? tr(`portalLinkChange.applied.${change.kind}`)
+                                : tr("portalLinkChange.approvedStep"),
+                            }
+                          : {
+                              color: "red",
+                              title: tr("common.error2"),
+                              message: r.error,
+                            },
+                      );
+                      done();
+                    })
+                  }
+                  size="compact-sm"
+                >
+                  {tr("common.approve")}
+                </SecondaryButton>
+                <SecondaryButton
+                  color="red"
+                  onClick={() =>
+                    openRejectLinkChangeModal({
+                      tr,
+                      changeId: change.id,
+                      onDone: done,
+                    })
+                  }
+                  size="compact-sm"
+                >
+                  {tr("common.sendBack")}
+                </SecondaryButton>
+              </>
+            )}
+            {canRequest && (
+              <SecondaryButton
+                loading={pending}
+                onClick={() =>
+                  start(async () => {
+                    const r = await cancelPortalLinkChange(change.id);
+                    if (!r.ok) {
+                      notifications.show({
+                        color: "red",
+                        title: tr("common.error2"),
+                        message: r.error,
+                      });
+                    }
+                    done();
+                  })
+                }
+                size="compact-sm"
+              >
+                {tr("portalLinkChange.withdraw")}
+              </SecondaryButton>
+            )}
+          </Group>
+        </Stack>
+      </Alert>
+    );
+  }
+  if (!canRequest || !d.linkExpiresAt) return null;
+  const expired = new Date(d.linkExpiresAt) <= new Date();
+  const open = (kind: "EXTEND" | "SHORTEN" | "DELETE") =>
+    openLinkChangeModal({
+      tr,
+      linkId: d.linkId as string,
+      kind,
+      currentExpiresAt: d.linkExpiresAt as string,
+      onDone: done,
+    });
+  return (
+    <Group gap="xs" mt="xs">
+      {!expired && (
+        <>
+          <SecondaryButton onClick={() => open("EXTEND")} size="compact-sm">
+            {tr("portalLinkChange.submit.EXTEND")}
+          </SecondaryButton>
+          <SecondaryButton onClick={() => open("SHORTEN")} size="compact-sm">
+            {tr("portalLinkChange.submit.SHORTEN")}
+          </SecondaryButton>
+        </>
+      )}
+      <SecondaryButton
+        color="red"
+        onClick={() => open("DELETE")}
+        size="compact-sm"
+      >
+        {tr("portalLinkChange.submit.DELETE")}
+      </SecondaryButton>
+    </Group>
   );
 }

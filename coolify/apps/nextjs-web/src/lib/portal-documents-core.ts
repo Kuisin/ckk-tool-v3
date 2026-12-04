@@ -88,6 +88,23 @@ export const PORTAL_DOCUMENT_PERMISSION: Record<PortalDocumentType, string> = {
   invoices: "invoice",
 };
 
+/** 書類の詳細画面のパス（社内アプリ）と、そのアプリの key（app-list.ts）。 */
+export const PORTAL_DOCUMENT_DETAIL: Record<
+  PortalDocumentType,
+  { path: string; appKey: string }
+> = {
+  quotes: { path: "/sales/quotes", appKey: "quotes" },
+  order_acceptances: {
+    path: "/sales/order-acceptances",
+    appKey: "order-acceptances",
+  },
+  delivery_notes: {
+    path: "/shipping/delivery-notes",
+    appKey: "delivery-notes",
+  },
+  invoices: { path: "/billing/invoices", appKey: "invoices" },
+};
+
 /** 書類番号のプレフィクス（doc-number.ts の DocPrefix に対応）。 */
 export const PORTAL_DOCUMENT_PREFIX: Record<
   PortalDocumentType,

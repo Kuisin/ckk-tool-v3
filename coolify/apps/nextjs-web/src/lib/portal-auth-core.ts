@@ -87,11 +87,13 @@ export function portalLinkDenyReason(
   link: {
     expiresAt: Date;
     revokedAt: Date | null;
+    /** 削除の申請中（承認待ち）— 止まっている間は失効と同じに扱う。 */
+    suspendedAt?: Date | null;
     maxUses: number | null;
     useCount: number;
   },
 ): PortalLinkDenyReason {
-  if (link.revokedAt) return "REVOKED";
+  if (link.revokedAt || link.suspendedAt) return "REVOKED";
   if (now.getTime() >= link.expiresAt.getTime()) return "EXPIRED";
   if (link.maxUses !== null && link.useCount >= link.maxUses)
     return "EXHAUSTED";

@@ -183,6 +183,7 @@ export async function resolvePortalLink(token: string): Promise<ResolveResult> {
         portalAccountId: true,
         expiresAt: true,
         revokedAt: true,
+        suspendedAt: true,
         maxUses: true,
         useCount: true,
         account: { select: { email: true, isActive: true } },

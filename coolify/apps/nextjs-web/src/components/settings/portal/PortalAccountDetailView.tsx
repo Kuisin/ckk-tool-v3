@@ -26,14 +26,12 @@ import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useTransition } from "react";
-import {
-  revokeLink,
-  revokePortalGrant,
-} from "@/app/(dashboard)/integration/portal/actions";
+import { revokePortalGrant } from "@/app/(dashboard)/integration/portal/actions";
 import { PortalGuideButton } from "@/components/settings/portal/PortalGuideButton";
 import { DangerButton } from "@/components/ui/buttons";
 import { useIsMobile } from "@/hooks/useViewport";
 import type { PortalAccountDetail } from "@/lib/portal-admin";
+import { openLinkChangeModal } from "./LinkChangeModal";
 
 /** リンク行。日付は page.tsx が ISO 文字列に落として渡す。 */
 export interface PortalLinkView {
@@ -289,10 +287,13 @@ export function PortalAccountDetailView({
                   <DangerButton
                     loading={pending}
                     onClick={() =>
-                      confirmRevoke(
-                        tr("settings.portal.revokingTheLinkClosesTheSession"),
-                        () => revokeLink(l.id),
-                      )
+                      // 失効は削除の申請（理由必須・承認を通す）。
+                      openLinkChangeModal({
+                        tr,
+                        linkId: l.id,
+                        kind: "DELETE",
+                        currentExpiresAt: l.expiresAt,
+                      })
                     }
                     size="compact-sm"
                     variant="outline"

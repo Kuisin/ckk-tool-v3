@@ -19,6 +19,7 @@
 import "server-only";
 
 import { recordAudit } from "./audit";
+import { checkApprovalDocAccess, checkPermission } from "./authz";
 import { prisma } from "./db";
 import { isDevFeatureEnabled } from "./dev-features";
 import {
@@ -50,6 +51,7 @@ import { isMailerConfigured, portalBaseUrl, sendMail } from "./mailer";
 import { label } from "./messages";
 import {
   isPortalVisibleStatus,
+  PORTAL_DOCUMENT_PERMISSION,
   type PortalDocumentType,
   portalDocumentLabel,
 } from "./portal-documents-core";
@@ -699,6 +701,10 @@ export async function sendDocumentMail(
 
 export interface DispatchTimeline {
   stage: DispatchStage;
+  /** 社外アクセスの変更を承認できる人か（ボタンの出し分けだけ。判定はサーバー）。 */
+  canApprove: boolean;
+  /** 期限の変更・削除を申請できる人か。 */
+  canRequest: boolean;
   deliveries: {
     id: string;
     recipient: string;
@@ -711,6 +717,17 @@ export interface DispatchTimeline {
     linkId: string | null;
     linkExpiresAt: string | null;
     linkRevokedAt: string | null;
+    /** 削除の申請中で止めてある。 */
+    linkSuspended: boolean;
+    /** 進行中の期限の変更・削除の申請（§4）。 */
+    pendingChange: {
+      id: string;
+      kind: string;
+      newExpiresAt: string | null;
+      reason: string;
+      requestedBy: string | null;
+      requestedAt: string;
+    } | null;
   }[];
   events: {
     at: string;
@@ -745,7 +762,25 @@ export async function loadDispatchTimeline(
         openCount: true,
         linkId: true,
         sentByUser: { select: { displayName: true } },
-        link: { select: { expiresAt: true, revokedAt: true } },
+        link: {
+          select: {
+            expiresAt: true,
+            revokedAt: true,
+            suspendedAt: true,
+            changes: {
+              where: { status: "PENDING" },
+              take: 1,
+              select: {
+                id: true,
+                kind: true,
+                newExpiresAt: true,
+                reason: true,
+                requestedAt: true,
+                requestedByUser: { select: { displayName: true } },
+              },
+            },
+          },
+        },
       },
     }),
     prisma.portalAccessLog.findMany({
@@ -771,7 +806,14 @@ export async function loadDispatchTimeline(
       (d) => !d.link || d.link.revokedAt != null || d.link.expiresAt <= now,
     );
   const byDelivery = new Map(deliveries.map((d) => [d.id, d.recipientMasked]));
+  const [approver, docEditor, portalAdmin] = await Promise.all([
+    checkApprovalDocAccess("portal_admin"),
+    checkPermission(PORTAL_DOCUMENT_PERMISSION[type], "UPDATE"),
+    checkPermission("portal_admin", "UPDATE"),
+  ]);
   return {
+    canApprove: approver.ok,
+    canRequest: docEditor.ok || portalAdmin.ok,
     stage: dispatchStage({
       deliveries,
       actions: logs.map((l) => l.action),
@@ -789,6 +831,17 @@ export async function loadDispatchTimeline(
       linkId: d.linkId,
       linkExpiresAt: d.link?.expiresAt.toISOString() ?? null,
       linkRevokedAt: d.link?.revokedAt?.toISOString() ?? null,
+      linkSuspended: d.link?.suspendedAt != null,
+      pendingChange: d.link?.changes[0]
+        ? {
+            id: d.link.changes[0].id,
+            kind: d.link.changes[0].kind,
+            newExpiresAt: d.link.changes[0].newExpiresAt?.toISOString() ?? null,
+            reason: d.link.changes[0].reason,
+            requestedBy: d.link.changes[0].requestedByUser?.displayName ?? null,
+            requestedAt: d.link.changes[0].requestedAt.toISOString(),
+          }
+        : null,
     })),
     events: logs.map((l) => ({
       at: l.createdAt.toISOString(),

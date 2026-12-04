@@ -194,6 +194,9 @@ model PortalDocumentLink {
   expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
   revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(6)
   revokedBy  String?   @map("revoked_by") @db.Uuid
+  /// 削除の申請中（承認待ち）。止まっている間は開けない。承認で revoked_at、
+  /// 差し戻し・取り下げで null に戻る（portal_link_changes）
+  suspendedAt DateTime? @map("suspended_at") @db.Timestamptz(6)
   lastUsedAt DateTime? @map("last_used_at") @db.Timestamptz(6)
   createdBy  String?   @map("created_by") @db.Uuid
   createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
@@ -206,6 +209,7 @@ model PortalDocumentLink {
   challenges PortalLoginChallenge[]
   accessLogs PortalAccessLog[]
   deliveries DocumentMailDelivery[]
+  changes    PortalLinkChange[]
 
   @@index([resourceType, resourceId])
   @@index([expiresAt])
@@ -390,5 +394,35 @@ model DocumentMailDelivery {
   @@index([resourceType, resourceId], map: "document_mail_deliveries_resource_idx")
   @@index([sentAt], map: "document_mail_deliveries_sent_at_idx")
   @@map("document_mail_deliveries")
+  @@schema("app")
+}
+
+/// 社外アクセス（書類リンク）の有効期限の変更・削除の申請（§4）。
+/// 承認設定（CA11）の portal_link_changes に段が無ければ申請と同時に当てる。
+/// 規則は nextjs-web の lib/portal-link-changes-core.ts。
+model PortalLinkChange {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  linkId            String    @map("link_id") @db.Uuid
+  /// EXTEND | SHORTEN | DELETE
+  kind              String    @db.VarChar(8)
+  previousExpiresAt DateTime  @map("previous_expires_at") @db.Timestamptz(6)
+  newExpiresAt      DateTime? @map("new_expires_at") @db.Timestamptz(6)
+  reason            String
+  /// PENDING | APPLIED | REJECTED | CANCELLED | FAILED
+  status            String    @default("PENDING") @db.VarChar(12)
+  /// 承認されたが前提が崩れていて当てられなかった理由
+  error             String?
+  requestedBy       String?   @map("requested_by") @db.Uuid
+  requestedAt       DateTime  @default(now()) @map("requested_at") @db.Timestamptz(6)
+  resolvedBy        String?   @map("resolved_by") @db.Uuid
+  resolvedAt        DateTime? @map("resolved_at") @db.Timestamptz(6)
+  appliedAt         DateTime? @map("applied_at") @db.Timestamptz(6)
+
+  link            PortalDocumentLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  requestedByUser User?              @relation("PortalLinkChangeRequestedBy", fields: [requestedBy], references: [id], onDelete: SetNull)
+  resolvedByUser  User?              @relation("PortalLinkChangeResolvedBy", fields: [resolvedBy], references: [id], onDelete: SetNull)
+
+  @@index([linkId])
+  @@map("portal_link_changes")
   @@schema("app")
 }
