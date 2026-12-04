@@ -9,7 +9,7 @@
 | `gh-runner-main` | `main` | `ckk-ci-main` | **main へ入る PR**（dev → main の昇格）|
 
 どちらを使うかはワークフローが PR の向き先で選ぶ
-（`runs-on: [self-hosted, "ckk-ci-${{ github.base_ref == 'main' && 'main' || 'dev' }}"]`）。
+（`runs-on: [self-hosted, "${{ needs.changes.outputs.runner }}"]` — 式は `changes` ジョブの出力 `runner` 1 か所）。
 ランナー自身を直した変更も、アプリと同じ道を通る — dev の組で確かめてから、
 昇格で main の組に入る。
 
