@@ -827,7 +827,8 @@
     "selectIssuingCompany": "発行会社を選択",
     "selectIssuingCompanyDesc": "同じ番号の書類が複数の発行会社にあります。開く書類の発行会社を選んでください。",
     "workOrderAbort": "指示書の打ち切り",
-    "designProgramChange": "加工プログラムの変更"
+    "designProgramChange": "加工プログラムの変更",
+    "portalLinkChange": "社外アクセスの変更"
   },
   "shell": {
     "appsLabel": "アプリ",
@@ -11665,5 +11666,53 @@
     "closing": "ご不明な点がございましたら、お気軽にお問い合わせください。\n今後ともよろしくお願い申し上げます。",
     "contact": "担当: {name}",
     "contactWithEmail": "担当: {name}（{email}）"
+  },
+  "portalLinkChange": {
+    "issue": {
+      "alreadyRevoked": "このリンクはすでに失効しています。",
+      "alreadyExpired": "このリンクはすでに期限が切れています（延長・短縮はできません。新しく送ってください）。",
+      "suspended": "このリンクは削除の申請中です。",
+      "expiryRequired": "新しい期限を選んでください。",
+      "notLonger": "延長は今の期限より後を選んでください。",
+      "notShorter": "短縮は今の期限より前を選んでください。",
+      "inPast": "期限は今より後を選んでください。",
+      "beyondMax": "期限はいまから 180 日までです（承認があっても延ばせません）。",
+      "reasonRequired": "理由を入力してください。"
+    },
+    "alreadyPending": "このリンクにはすでに申請があります。",
+    "requestFailed": "申請できませんでした",
+    "onlyRequesterCanCancel": "取り下げられるのは申請した本人だけです。",
+    "applied": {
+      "EXTEND": "期限を延ばしました",
+      "SHORTEN": "期限を短くしました",
+      "DELETE": "アクセスを削除しました"
+    },
+    "requested": "申請しました。承認されると反映されます。",
+    "explain": {
+      "EXTEND": "このリンクの期限を延ばします。承認設定に段があれば、承認されたときに反映されます。最長でいまから 180 日です。",
+      "SHORTEN": "このリンクの期限を短くします。承認設定に段があれば、承認されたときに反映されます。",
+      "DELETE": "このリンクで書類を開けないようにします。申請した時点でリンクは止まり、承認で削除が確定します（差し戻し・取り下げで元に戻ります）。閲覧の記録は消えません。"
+    },
+    "newExpiry": "新しい期限",
+    "submit": {
+      "EXTEND": "期限を延ばす",
+      "SHORTEN": "期限を短くする",
+      "DELETE": "アクセスを削除"
+    },
+    "title": {
+      "EXTEND": "期限を延ばす",
+      "SHORTEN": "期限を短くする",
+      "DELETE": "アクセスを削除する"
+    },
+    "rejected": "差し戻しました",
+    "rejectTitle": "申請を差し戻す",
+    "pending": {
+      "EXTEND": "期限を {date} まで延ばす申請が承認待ちです",
+      "SHORTEN": "期限を {date} に短くする申請が承認待ちです",
+      "DELETE": "削除の申請が承認待ちです（リンクは止めてあります）"
+    },
+    "pendingMeta": "{by} · {at} · 理由: {reason}",
+    "approvedStep": "承認しました（次の段へ）",
+    "withdraw": "取り下げる"
   }
 }

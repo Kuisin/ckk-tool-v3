@@ -29,11 +29,7 @@ import {
   PORTAL_DOCUMENT_TYPES,
 } from "@/lib/portal-documents-core";
 import { documentLinkExpiry } from "@/lib/portal-link-terms";
-import {
-  mintPortalLink,
-  type PortalLinkPolicy,
-  revokePortalLink,
-} from "@/lib/portal-links";
+import { mintPortalLink, type PortalLinkPolicy } from "@/lib/portal-links";
 import { maskEmail } from "@/lib/portal-mail-core";
 import { issuePortalBackupCodes, normalizePortalEmail } from "@/lib/portal-otp";
 import { elevationAuditNote, useElevation } from "@/lib/privileged-access";
@@ -487,34 +483,6 @@ async function mintLink(
     url: result.link.url,
     expiresAt: result.link.expiresAt.toISOString(),
   });
-}
-
-/** リンクを失効させる（承認不要）。 */
-export async function revokeLink(linkId: string): Promise<ActionResult<null>> {
-  const tr = await getTranslations();
-  const off = featureOff(tr);
-  if (off) return actionError(off);
-  const authz = await checkPermission("portal_admin", "UPDATE");
-  if (!authz.ok) return actionError(authz.error);
-  const actorId = await sessionUserId();
-  if (!actorId) {
-    return actionError(tr("settings.portalActions.actorNotIdentified"));
-  }
-  try {
-    await revokePortalLink(linkId, actorId);
-    await recordAudit({
-      action: "UPDATE",
-      tableName: "portal_document_links",
-      recordId: linkId,
-      after: { revoked: true },
-    });
-    revalidatePortal();
-    return actionOk(null);
-  } catch (e) {
-    return actionError(
-      prismaErrorMessage(e, tr("settings.portalActions.revokeFailed"), tr),
-    );
-  }
 }
 
 /** 書類の種別 → その書類の権限コード（見えるものしか配らせないため）。 */

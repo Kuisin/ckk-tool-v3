@@ -199,7 +199,7 @@ REVOKE SELECT ON
   app.portal_accounts, app.portal_grants, app.portal_sessions, app.portal_login_challenges,
   app.portal_backup_codes, app.portal_rate_limits, app.portal_document_links, app.portal_access_logs,
   app.portal_link_terms, app.bp_document_dispatch_settings, app.document_dispatches,
-  app.document_mail_deliveries,
+  app.document_mail_deliveries, app.portal_link_changes,
   app.push_subscriptions, app.kiosk_unlock_pins,
   -- 個人データ・特権の申請
   app.login_attempts, app.user_devices,

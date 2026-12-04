@@ -827,7 +827,8 @@
     "selectIssuingCompany": "Select the issuing company",
     "selectIssuingCompanyDesc": "More than one issuing company has a document with this number. Select the issuing company of the document to open.",
     "workOrderAbort": "Work order close-out",
-    "designProgramChange": "Machining program change"
+    "designProgramChange": "Machining program change",
+    "portalLinkChange": "External access change"
   },
   "shell": {
     "appsLabel": "Apps",
@@ -11665,5 +11666,53 @@
     "closing": "If you have any questions, please do not hesitate to contact us.\nKind regards,",
     "contact": "Contact: {name}",
     "contactWithEmail": "Contact: {name} ({email})"
+  },
+  "portalLinkChange": {
+    "issue": {
+      "alreadyRevoked": "This link has already been revoked.",
+      "alreadyExpired": "This link has already expired (it cannot be extended or shortened; send a new one).",
+      "suspended": "A deletion request is pending for this link.",
+      "expiryRequired": "Choose a new expiry.",
+      "notLonger": "To extend, choose a time after the current expiry.",
+      "notShorter": "To shorten, choose a time before the current expiry.",
+      "inPast": "Choose a time in the future.",
+      "beyondMax": "The expiry can be at most 180 days from now (not even with approval).",
+      "reasonRequired": "Enter a reason."
+    },
+    "alreadyPending": "A request is already pending for this link.",
+    "requestFailed": "Could not submit the request",
+    "onlyRequesterCanCancel": "Only the requester can withdraw it.",
+    "applied": {
+      "EXTEND": "Expiry extended",
+      "SHORTEN": "Expiry shortened",
+      "DELETE": "Access deleted"
+    },
+    "requested": "Request submitted. It takes effect once approved.",
+    "explain": {
+      "EXTEND": "Extends this link's expiry. If approval steps are set up, it takes effect once approved. At most 180 days from now.",
+      "SHORTEN": "Shortens this link's expiry. If approval steps are set up, it takes effect once approved.",
+      "DELETE": "Stops this link from opening the document. The link is stopped as soon as you request it; approval makes the deletion final (sending back or withdrawing restores it). The view log is kept."
+    },
+    "newExpiry": "New expiry",
+    "submit": {
+      "EXTEND": "Extend expiry",
+      "SHORTEN": "Shorten expiry",
+      "DELETE": "Delete access"
+    },
+    "title": {
+      "EXTEND": "Extend expiry",
+      "SHORTEN": "Shorten expiry",
+      "DELETE": "Delete access"
+    },
+    "rejected": "Sent back",
+    "rejectTitle": "Send back the request",
+    "pending": {
+      "EXTEND": "Request to extend the expiry to {date} is pending approval",
+      "SHORTEN": "Request to shorten the expiry to {date} is pending approval",
+      "DELETE": "Deletion request pending approval (the link is stopped)"
+    },
+    "pendingMeta": "{by} · {at} · Reason: {reason}",
+    "approvedStep": "Approved (moved to the next step)",
+    "withdraw": "Withdraw"
   }
 }

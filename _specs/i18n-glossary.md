@@ -607,6 +607,9 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 本人確認済み | Verified | 已验证身份 |
 | 閲覧済み / PDF を開いた / PDF を保存 | Viewed / PDF opened / Save the PDF | 已查看 / 已打开 PDF / 保存 PDF |
 | 読まれないまま期限切れ | Expired unread | 未读即过期 |
+| 社外アクセスの変更（承認設定の書類種別） | External access change | 外部访问的变更 |
+| 期限を延ばす / 期限を短くする / アクセスを削除 | Extend expiry / Shorten expiry / Delete access | 延长期限 / 缩短期限 / 删除访问 |
+| 取り下げる（申請を） | Withdraw | 撤回 |
 
 ### 3.11 承認
 

@@ -827,7 +827,8 @@
     "selectIssuingCompany": "选择开具公司",
     "selectIssuingCompanyDesc": "多家开具公司存在相同编号的单据。请选择要打开的单据的开具公司。",
     "workOrderAbort": "工单中止",
-    "designProgramChange": "加工程序变更"
+    "designProgramChange": "加工程序变更",
+    "portalLinkChange": "外部访问的变更"
   },
   "shell": {
     "appsLabel": "应用",
@@ -11665,5 +11666,53 @@
     "closing": "如有任何疑问，请随时联系我们。\n今后也请多多关照。",
     "contact": "负责人：{name}",
     "contactWithEmail": "负责人：{name}（{email}）"
+  },
+  "portalLinkChange": {
+    "issue": {
+      "alreadyRevoked": "此链接已作废。",
+      "alreadyExpired": "此链接已过期（不能延长或缩短，请重新发送）。",
+      "suspended": "此链接的删除申请正在审批中。",
+      "expiryRequired": "请选择新的期限。",
+      "notLonger": "延长时请选择晚于当前期限的时间。",
+      "notShorter": "缩短时请选择早于当前期限的时间。",
+      "inPast": "请选择将来的时间。",
+      "beyondMax": "期限最长为从现在起 180 天（即使批准也不能超过）。",
+      "reasonRequired": "请输入理由。"
+    },
+    "alreadyPending": "此链接已有申请。",
+    "requestFailed": "无法提交申请",
+    "onlyRequesterCanCancel": "只有申请人本人可以撤回。",
+    "applied": {
+      "EXTEND": "已延长期限",
+      "SHORTEN": "已缩短期限",
+      "DELETE": "已删除访问"
+    },
+    "requested": "已提交申请。批准后生效。",
+    "explain": {
+      "EXTEND": "延长此链接的期限。若设置了审批步骤，批准后生效。最长为从现在起 180 天。",
+      "SHORTEN": "缩短此链接的期限。若设置了审批步骤，批准后生效。",
+      "DELETE": "使此链接无法再打开单据。提交申请时链接即被停用，批准后删除生效（退回或撤回则恢复）。查看记录不会被删除。"
+    },
+    "newExpiry": "新的期限",
+    "submit": {
+      "EXTEND": "延长期限",
+      "SHORTEN": "缩短期限",
+      "DELETE": "删除访问"
+    },
+    "title": {
+      "EXTEND": "延长期限",
+      "SHORTEN": "缩短期限",
+      "DELETE": "删除访问"
+    },
+    "rejected": "已退回",
+    "rejectTitle": "退回申请",
+    "pending": {
+      "EXTEND": "将期限延长至 {date} 的申请正在等待批准",
+      "SHORTEN": "将期限缩短至 {date} 的申请正在等待批准",
+      "DELETE": "删除申请正在等待批准（链接已停用）"
+    },
+    "pendingMeta": "{by} · {at} · 理由：{reason}",
+    "approvedStep": "已批准（进入下一步）",
+    "withdraw": "撤回"
   }
 }

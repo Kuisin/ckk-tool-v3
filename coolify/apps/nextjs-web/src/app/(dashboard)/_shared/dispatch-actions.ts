@@ -31,6 +31,7 @@ import {
 } from "@/lib/document-dispatch-core";
 import {
   isPortalVisibleStatus,
+  PORTAL_DOCUMENT_DETAIL,
   PORTAL_DOCUMENT_PERMISSION,
   PORTAL_DOCUMENT_TYPES,
   type PortalDocumentType,
@@ -41,12 +42,9 @@ const typeSchema = z.enum(PORTAL_DOCUMENT_TYPES);
 const numberSchema = z.string().trim().min(3).max(80);
 
 /** 詳細画面のパス（再描画用）。 */
-const DETAIL_PATH: Record<PortalDocumentType, string> = {
-  quotes: "/sales/quotes",
-  order_acceptances: "/sales/order-acceptances",
-  delivery_notes: "/shipping/delivery-notes",
-  invoices: "/billing/invoices",
-};
+const DETAIL_PATH = Object.fromEntries(
+  PORTAL_DOCUMENT_TYPES.map((t) => [t, PORTAL_DOCUMENT_DETAIL[t].path]),
+) as Record<PortalDocumentType, string>;
 
 export interface DispatchMethodView {
   method: DispatchMethod;
