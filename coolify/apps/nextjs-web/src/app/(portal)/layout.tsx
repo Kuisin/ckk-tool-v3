@@ -26,6 +26,7 @@ import { PortalShell } from "@/components/portal/PortalShell";
 import { getPortalSession } from "@/lib/portal-auth";
 import { portalCompanyName } from "@/lib/portal-company";
 import { requirePortalFeature } from "@/lib/portal-page";
+import { portalProfile } from "@/lib/portal-profile";
 
 export const metadata: Metadata = {
   // 社外向けだが検索には出さない（/f/<code> や /l/<code> と同じ扱い）。
@@ -39,9 +40,16 @@ export default async function PortalLayout({
 }) {
   requirePortalFeature();
   const session = await getPortalSession();
-  const company = await portalCompanyName();
+  const [company, profile] = await Promise.all([
+    portalCompanyName(),
+    portalProfile(session),
+  ]);
   return (
-    <PortalShell companyName={company} nav={!!session?.accountId}>
+    <PortalShell
+      account={profile}
+      companyName={company}
+      nav={!!session?.accountId}
+    >
       {children}
     </PortalShell>
   );

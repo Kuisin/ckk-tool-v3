@@ -157,6 +157,11 @@ async function main(): Promise<void> {
   const p = await ctx.newPage();
   p.on("pageerror", (e) => pageErrors.push(String(e)));
   await open(p, "/portal", "ホーム");
+  // どの会社として入っているかが出る（担当者名だけにしない）。
+  const bpName = sql(`SELECT bp.name->>'ja' FROM app.portal_accounts a JOIN app.business_partners bp ON bp.id = a.bp_id WHERE a.id = '${ACCOUNT_ID}'`);
+  const homeText = await p.locator("main").innerText();
+  check("ホームに取引先の会社名が出る", bpName !== "" && homeText.includes(bpName), bpName);
+  check("ホームにログインのメールアドレスが出る", homeText.includes(ACCOUNT_EMAIL), ACCOUNT_EMAIL);
   check("ログイン済みならログイン画面へ戻されない", !p.url().includes("/portal/login"), p.url());
   if (await open(p, "/portal/documents", "書類の一覧")) {
     const hrefs = await p.locator('a[href^="/portal/documents/"]').evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
