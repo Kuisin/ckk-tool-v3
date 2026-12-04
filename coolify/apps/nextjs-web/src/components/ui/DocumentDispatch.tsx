@@ -96,10 +96,12 @@ function methodLabel(m: DispatchMethod, tr: Tr): string {
 function recipientsText(preview: DispatchPreview, tr: Tr): string | undefined {
   if (preview.mail.recipients.length === 0) return undefined;
   return preview.mail.recipients
-    .map((r) =>
-      r.cc
-        ? tr("dispatch.recipientCc", { email: r.email })
-        : tr("dispatch.recipientTo", { name: r.name, email: r.email }),
+    .map(
+      (r) =>
+        (r.cc
+          ? tr("dispatch.recipientCc", { email: r.email })
+          : tr("dispatch.recipientTo", { name: r.name, email: r.email })) +
+        (r.allowed ? "" : tr("dispatch.notAllowlistedSuffix")),
     )
     .join(" / ");
 }

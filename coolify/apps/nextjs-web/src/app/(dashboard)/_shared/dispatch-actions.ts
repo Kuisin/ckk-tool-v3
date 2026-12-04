@@ -36,6 +36,7 @@ import {
   PORTAL_DOCUMENT_TYPES,
   type PortalDocumentType,
 } from "@/lib/portal-documents-core";
+import { isMailAllowlisted } from "@/lib/portal-mail-core";
 import { type ActionResult, actionError, actionOk } from "@/lib/server-action";
 
 const typeSchema = z.enum(PORTAL_DOCUMENT_TYPES);
@@ -65,7 +66,13 @@ export interface DispatchPreview {
     blocked: MailBlock | null;
     blockIssue: boolean;
     mode: string | null;
-    recipients: { email: string; name: string; cc: boolean }[];
+    /** allowed = false: 送信先の許可リストに無く、この環境では送られない。 */
+    recipients: {
+      email: string;
+      name: string;
+      cc: boolean;
+      allowed: boolean;
+    }[];
   };
   /** 取引先の設定が無く従来の振る舞いで補っているか。 */
   legacy: boolean;
@@ -123,6 +130,7 @@ export async function previewDispatch(
         email: r.email,
         name: r.displayName,
         cc: r.cc,
+        allowed: isMailAllowlisted(r.email, process.env.PORTAL_MAIL_ALLOWLIST),
       })),
     },
     legacy: plan.setting.legacy,

@@ -57,7 +57,7 @@ import {
 } from "./portal-documents-core";
 import { resolveDocumentLinkDefault } from "./portal-link-terms";
 import { mintPortalLink, revokePortalLink } from "./portal-links";
-import { maskEmail } from "./portal-mail-core";
+import { isMailAllowlisted, maskEmail } from "./portal-mail-core";
 import { normalizePortalEmail } from "./portal-otp";
 import { mintToken } from "./token-core";
 import { DEFAULT_PREFERENCES } from "./user-preferences-core";
@@ -454,7 +454,7 @@ export interface MailSendResult {
   email: string;
   cc: boolean;
   ok: boolean;
-  reason?: "linkFailed" | "sendFailed";
+  reason?: "linkFailed" | "sendFailed" | "notAllowlisted";
   linkId?: string;
 }
 
@@ -482,7 +482,7 @@ async function recordDelivery(
   linkId: string | null,
   openTokenHash: string | null,
   actorId: string,
-  failure: "linkFailed" | "sendFailed" | null,
+  failure: "linkFailed" | "sendFailed" | "notAllowlisted" | null,
 ): Promise<void> {
   const email = normalizePortalEmail(r.email);
   await prisma.documentMailDelivery.create({
@@ -569,6 +569,28 @@ export async function sendDocumentMail(
   const results: MailSendResult[] = [];
 
   for (const r of plan.recipients) {
+    // 送信先の許可リスト（PORTAL_MAIL_ALLOWLIST）— 確認コードのメールと同じ安全弁。
+    // dev の DB には実在の取引先が入っているので、検証中に本物の顧客へ送らない。
+    // 許可されていない宛先へ送っても、リンクを開くための確認コードが届かない
+    // （portal-mail.ts が止める）ので、どのみち開けないリンクになる。
+    if (!isMailAllowlisted(r.email, process.env.PORTAL_MAIL_ALLOWLIST)) {
+      await recordDelivery(
+        type,
+        plan.docRef,
+        r,
+        null,
+        null,
+        actorId,
+        "notAllowlisted",
+      );
+      results.push({
+        email: r.email,
+        cc: r.cc,
+        ok: false,
+        reason: "notAllowlisted",
+      });
+      continue;
+    }
     const minted = await mintPortalLink(
       {
         resourceType: type,

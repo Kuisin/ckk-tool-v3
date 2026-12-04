@@ -1328,4 +1328,59 @@ WHERE r.status <> 'DRAFT'
   -- 表示専用の項目は値を持たない
   AND fld.field_type <> 'related';
 
+
+-- ─── 書類メールの送付（_specs/feature/06-document-dispatch.md §3・§5） ───────
+--
+-- 1 行 = メール 1 通。宛先はマスク済みの表示だけ（相関キー・開封のトークンは
+-- 出さない）。first_* は社外での最初の出来事の時刻 — 開封（推定）は送付の行に、
+-- それ以外はリンクに結びつく。段（stage）の決め方は nextjs-web の
+-- lib/dispatch-status-core.ts dispatchStage と同じ順序（ここは書類ではなく 1 通ごと）。
+DROP VIEW IF EXISTS analytics.v_document_mail_deliveries CASCADE;
+CREATE VIEW analytics.v_document_mail_deliveries WITH (security_invoker = true) AS
+SELECT
+  d.id,
+  d.resource_type                          AS document_type,
+  split_part(d.resource_id, '/', 2)        AS document_number,
+  split_part(d.resource_id, '/', 1)        AS company_code,
+  d.recipient_masked,
+  d.is_cc,
+  d.status,
+  d.failure_reason,
+  d.sent_at,
+  u.display_name                           AS sent_by_name,
+  d.open_count,
+  (SELECT min(l.created_at) FROM app.portal_access_logs l
+    WHERE l.delivery_id = d.id AND l.action = 'MAIL_OPEN')                         AS first_mail_open_at,
+  (SELECT min(l.created_at) FROM app.portal_access_logs l
+    WHERE l.link_id = d.link_id AND l.action IN ('LINK_OPEN', 'OTP_SENT'))        AS first_link_open_at,
+  (SELECT min(l.created_at) FROM app.portal_access_logs l
+    WHERE l.link_id = d.link_id AND l.action = 'VERIFIED')                        AS first_verified_at,
+  (SELECT min(l.created_at) FROM app.portal_access_logs l
+    WHERE l.link_id = d.link_id AND l.action = 'VIEW')                            AS first_view_at,
+  (SELECT min(l.created_at) FROM app.portal_access_logs l
+    WHERE l.link_id = d.link_id AND l.action IN ('PDF_VIEW', 'DOWNLOAD'))         AS first_pdf_at,
+  (SELECT count(*) FROM app.portal_access_logs l
+    WHERE l.link_id = d.link_id AND l.action IN ('OTP_FAILED', 'OTP_LOCKED'))     AS otp_failures,
+  (SELECT count(*) FROM app.portal_access_logs l
+    WHERE l.link_id = d.link_id
+      AND l.action IN ('DENIED_EXPIRED', 'DENIED_REVOKED', 'DENIED_EXHAUSTED'))   AS denied_attempts
+FROM app.document_mail_deliveries d
+LEFT JOIN app.users u ON u.id = d.sent_by;
+
+-- 1 行 = 社外での出来事 1 件（書類単位で集計するため）。IP・ブラウザ・
+-- アカウントは出さない。
+DROP VIEW IF EXISTS analytics.v_document_mail_events CASCADE;
+CREATE VIEW analytics.v_document_mail_events WITH (security_invoker = true) AS
+SELECT
+  l.id,
+  l.created_at                       AS occurred_at,
+  l.action,
+  l.resource_type                    AS document_type,
+  split_part(l.resource_id, '/', 2)  AS document_number,
+  split_part(l.resource_id, '/', 1)  AS company_code,
+  l.delivery_id,
+  l.link_id
+FROM app.portal_access_logs l
+WHERE l.resource_type IN ('quotes', 'order_acceptances', 'delivery_notes', 'invoices');
+
 COMMIT;

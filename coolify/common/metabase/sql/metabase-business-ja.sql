@@ -623,7 +623,9 @@ m(tbl, ja) AS (VALUES
   ('v_invoices_disp', '請求書(表示通貨別)'),
   ('v_forms', 'フォーム'),
   ('v_form_responses', 'フォーム回答'),
-  ('v_form_answers', 'フォーム回答明細')
+  ('v_form_answers', 'フォーム回答明細'),
+  ('v_document_mail_deliveries', '書類メールの送付'),
+  ('v_document_mail_events', '書類メールの社外での出来事')
 )
 UPDATE metabase_table t SET display_name = m.ja
 FROM m, target
@@ -1050,6 +1052,23 @@ m(col, ja) AS (VALUES
   ('pattern', 'パターン'),
   ('plain_text', '本文'),
   ('memo_id', 'メモ'),
+  ('document_type', '書類種別'),
+  ('document_number', '書類番号'),
+  ('recipient_masked', '宛先（伏せ字）'),
+  ('is_cc', 'CC'),
+  ('failure_reason', '失敗の理由'),
+  ('sent_by_name', '送付者'),
+  ('open_count', '開封（推定）回数'),
+  ('first_mail_open_at', '最初の開封（推定）'),
+  ('first_link_open_at', '最初にリンクを開いた日時'),
+  ('first_verified_at', '最初の本人確認'),
+  ('first_view_at', '最初の閲覧'),
+  ('first_pdf_at', '最初に PDF を開いた日時'),
+  ('otp_failures', '確認コードの失敗回数'),
+  ('denied_attempts', '使えないリンクへの試行回数'),
+  ('occurred_at', '発生日時'),
+  ('delivery_id', '送付 ID'),
+  ('link_id', 'リンク ID'),
   ('estimate_no', '価格試算番号'),
   ('price_list_no', '価格表番号'),
   ('quote_no', '見積番号'),

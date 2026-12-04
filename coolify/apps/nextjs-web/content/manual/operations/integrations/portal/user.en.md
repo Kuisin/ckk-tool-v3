@@ -156,6 +156,17 @@ How long external recipients can open a document through a document link or emai
 - An **invoice** link is extended so it stays open until the payment due date, however short the default (so it does not close before payment). It is not extended when the person issuing it chose a shorter period themselves.
 - Changing a default **does not change links that were already issued**.
 
+## Sending analysis
+
+「**送付分析**」 (Sending analysis) under the list shows how far documents sent to partners got and whether they were read. It counts **documents** (one document sent to several people counts once) and filters the period (30, 90 or 365 days) by **the date sent**. You can also filter by document type and partner.
+
+- Documents sent, emails sent, emails not sent, and the median time to view
+- The rates of opened (estimate), link opened, verified, viewed and PDF opened. **Opened (estimate) depends on the mail app and can be wrong**, so base decisions on “link opened” and later
+- **Invoices due soon but not viewed** and **documents that expired unread** (each number links to the document's Send tab)
+- **Recipients with repeated verification code failures** (3 or more — to check mis-sent emails or abuse)
+
+For finer breakdowns use 「**書類メールの送付**」 (Document mail deliveries) and 「**書類メールの社外での出来事**」 (Document mail events) in Metabase (recipients are masked; no IP or browser).
+
 ## Backup codes
 
 For a contact person who cannot receive email, you can issue one-time codes (issuing them requires approval).
