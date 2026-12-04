@@ -97,3 +97,16 @@ pnpm exec tsx scripts/orchestrate.ts --locales ja,en,zh   # manifest.json も書
 bash ~/stacks/coolify/add-manual-screenshot-apps.sh     # サーバーで（冪等）
 ./deploy.sh manual-screenshots-dev && ./deploy.sh dev   # 撮る → 読む側のマウントを効かせる
 ```
+
+## 進み具合を見る
+
+Coolify のデプロイ画面（Deployments → いま走っているもの）に、15 秒ごとに次のような行が出る:
+
+```
+Healthcheck logs: 1 回目: 123/285 件（失敗 1） | 直前: [shots] capturing all manifest entries (ja) | 経過 6分12秒
+```
+
+コンテナの出力はデプロイログに流れないので、イメージの HEALTHCHECK が
+`tools/docs-screenshots/scripts/recorder-progress.sh` で撮影の出力（`/tmp/recorder.log`）を
+読んで 1 行にまとめている。止まったときは `失敗: …`（どの id か・どの段か）が出る。
+

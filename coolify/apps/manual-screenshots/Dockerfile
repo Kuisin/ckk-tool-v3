@@ -106,8 +106,10 @@ RUN chmod +x /usr/local/bin/manual-screenshots-entrypoint
 # 撮影が最後まで通ったときだけ healthy（entrypoint が /tmp/shots-ok を置く）。
 # 300 枚近くを撮るので 20〜30 分かかる: 30s + 15s × 240 = 約 60 分まで待つ。
 # 途中で落ちたときは entrypoint が非 0 で終了するので、上限を待たずにデプロイが失敗になる。
+# ヘルスチェックの出力は Coolify のデプロイログに「Healthcheck logs: …」として毎回載る。
+# そこへ進み具合（何回目・何件済み・失敗・経過）を 1 行で出す（recorder-progress.sh）。
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=240 \
-  CMD test -f /tmp/shots-ok || exit 1
+  CMD /repo/tools/docs-screenshots/scripts/recorder-progress.sh /tmp/recorder.log /tmp/shots-ok /tmp/shots-failed
 
 # ベースイメージの ENTRYPOINT（postgres を起動するもの）は使わない —
 # こちらの entrypoint が必要なときに自分で呼ぶ。
