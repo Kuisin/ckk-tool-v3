@@ -98,6 +98,7 @@ const ACCOUNT_SELECT = {
   id: true,
   displayName: true,
   email: true,
+  loginHint: true,
   isActive: true,
   bpId: true,
   bp: {
@@ -125,6 +126,7 @@ type AccountRow = {
   id: string;
   displayName: string;
   email: string;
+  loginHint: string;
   isActive: boolean;
   bpId: string;
   bp: {
@@ -193,7 +195,8 @@ async function pageOf(account: AccountRow): Promise<PortalGuidePage> {
     contactName: account.displayName,
     email: account.email,
     loginUrl: portalLoginUrl(base),
-    qrUrl: portalLoginUrl(base, account.email),
+    // 生のアドレスではなくアカウントごとのランダムな値を載せる（URL に残らない）。
+    qrUrl: portalLoginUrl(base, account.loginHint),
     scope,
     salesRepName: rep?.name ?? null,
     salesRepEmail: rep?.email ?? null,

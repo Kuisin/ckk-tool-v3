@@ -112,6 +112,8 @@ You can also produce it from the detail screen: 「**この方の案内 PDF**」
 
 - A guide can be produced **only for enabled accounts**. While disabled, the 「案内」 button is not shown.
 - The guide does not contain verification codes or backup codes.
+- Opening the QR code or the email link fills in the email address on the login screen. The URL carries a **random value per account**, not the email address itself. Changing the address regenerates the value, so an older guide's QR code no longer shows the new address (it still opens the login screen).
+- Partners have their own explanation at 「**ご利用方法**」 (How to use, `/portal/help`) in the portal, linked below the login screen so it can be read before logging in. It explains the document types, the status badges and the order progress labels.
 
 ## Showing a single document only (document link)
 
