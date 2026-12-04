@@ -44,6 +44,19 @@ jobs:
         with:
           fetch-depth: 0
 
+      # セルフホストランナーのイメージに gh が入る前（または古いイメージ）でも動くように。
+      # 入っていれば何もしない。版は coolify/apps/gh-runner/Dockerfile の GH_VERSION と揃える。
+      - name: gh CLI
+        env:
+          GH_VERSION: "2.106.1"
+        run: |
+          if command -v gh > /dev/null; then gh --version | head -1; exit 0; fi
+          arch="$(dpkg --print-architecture)"
+          curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${arch}.tar.gz" \
+            | tar xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gh_${GH_VERSION}_linux_${arch}/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/gh_${GH_VERSION}_linux_${arch}/bin/gh" --version | head -1
+
       - name: 差分の範囲とラベル
         id: range
         env:
