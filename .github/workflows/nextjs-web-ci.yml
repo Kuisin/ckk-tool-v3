@@ -80,6 +80,9 @@ jobs:
       # 通る）ので、手元の pnpm check が壊れていても CI は気づかない。ここで止める。
       - name: シェルスクリプトの変数（macOS bash 3.2 で落ちる書き方）
         run: bash tools/ci/shell-vars-check.sh
+      # dev / main への push で Coolify のデプロイ状態を GitHub へ写す道具（coolify-deploy-status.yml）。
+      - name: デプロイ状態の写し方の試験
+        run: node --test tools/ci/coolify-deploy-status.test.mjs
       - name: 判定
         id: areas
         run: |
