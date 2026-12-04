@@ -282,6 +282,13 @@ export const IGNORED_REFERENCES: ReadonlyArray<
     field: "bpId",
     reason: "own setting rows (CASCADE); has no value without the partner",
   },
+  {
+    // 取引先 × 書類種別の送付方法（CASCADE）。取引先の付属設定。
+    target: "BusinessPartner",
+    model: "BpDocumentDispatchSetting",
+    field: "bpId",
+    reason: "own setting rows (CASCADE); has no value without the partner",
+  },
 ];
 
 export interface MasterReferenceCount {

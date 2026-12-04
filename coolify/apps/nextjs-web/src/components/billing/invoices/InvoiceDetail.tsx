@@ -58,6 +58,14 @@ import { PortalShareCard } from "@/components/settings/portal/PortalShareCard";
 import { AppTabs } from "@/components/ui/AppTabs";
 import { PrimaryButton } from "@/components/ui/buttons";
 import { DocNumber } from "@/components/ui/DocNumber";
+import {
+  DispatchActionCard,
+  type DispatchChoice,
+  DispatchSection,
+  DocumentDispatchPanel,
+  NO_DISPATCH,
+  runDispatchAfterIssue,
+} from "@/components/ui/DocumentDispatch";
 import { FieldValue } from "@/components/ui/FieldValue";
 import { HistoryPanel } from "@/components/ui/HistoryPanel";
 import { MemoPanel } from "@/components/ui/MemoPanel";
@@ -143,6 +151,8 @@ export function InvoiceDetail({
   const [tab, setTab] = useTabParam("overview");
   const [isPending, startTransition] = useTransition();
   const [issueOpen, setIssueOpen] = useState(false);
+  const [issueDispatch, setIssueDispatch] =
+    useState<DispatchChoice>(NO_DISPATCH);
   const [sentOpen, setSentOpen] = useState(false);
   const [paidOpen, setPaidOpen] = useState(false);
   // 反対仕訳 — 対象の会計文書番号（null = モーダルを閉じている）。
@@ -328,10 +338,13 @@ export function InvoiceDetail({
     doneTitle: string,
     doneMessage: string,
     requestedTitle: string,
+    afterDone?: () => Promise<void>,
   ) => {
     startTransition(async () => {
       const result = await action();
       if (result.ok) {
+        // 発行が通ったら（承認依頼になったときは除く）選んだ送付を行う。
+        if (!result.data.requested && afterDone) await afterDone();
         notifications.show({
           title: result.data.requested ? requestedTitle : doneTitle,
           message: result.data.requested
@@ -475,6 +488,11 @@ export function InvoiceDetail({
         onReject={rejectInvoiceApproval}
       />
 
+      <DispatchActionCard
+        number={invoice.invoiceNumber}
+        onOpen={() => setTab("dispatch")}
+        type="invoices"
+      />
       <SummaryGrid>
         <FieldValue
           label={tr("common.invoiceNumber")}
@@ -727,6 +745,7 @@ export function InvoiceDetail({
               {tr("settings.portal.portalSharing")}
             </Tabs.Tab>
           )}
+          <Tabs.Tab value="dispatch">{tr("dispatch.tab")}</Tabs.Tab>
           <Tabs.Tab value="history">{tr("common.history")}</Tabs.Tab>
         </Tabs.List>
 
@@ -827,20 +846,26 @@ export function InvoiceDetail({
           </Tabs.Panel>
         )}
 
+        <Tabs.Panel pt="md" value="dispatch">
+          <DocumentDispatchPanel
+            number={invoice.invoiceNumber}
+            type="invoices"
+          />
+        </Tabs.Panel>
+
         <Tabs.Panel pt="md" value="history">
           <HistoryPanel entries={auditEntries} />
         </Tabs.Panel>
       </AppTabs>
 
-      <ConfirmModal
+      <ModalShell
         confirmColor="blue"
+        confirmDisabled={issueDispatch.blockIssue}
         confirmLabel={tr("common.issue")}
         loading={isPending}
-        message={tr("billing.invoiceDetail.confirmIssueMessage", {
-          invoiceNumber: docNo(invoice.invoiceNumber),
-        })}
         onClose={() => setIssueOpen(false)}
-        onConfirm={() =>
+        onConfirm={() => {
+          setIssueOpen(false);
           runIssueOrPaid(
             () => issueInvoice(invoice.invoiceNumber),
             tr("common.issued"),
@@ -848,11 +873,33 @@ export function InvoiceDetail({
               invoiceNumber: docNo(invoice.invoiceNumber),
             }),
             tr("billing.invoicesActions.approvalRequested"),
-          )
-        }
+            () =>
+              runDispatchAfterIssue(
+                "invoices",
+                invoice.invoiceNumber,
+                issueDispatch,
+                tr,
+              ),
+          );
+        }}
         opened={issueOpen}
+        size="sm"
         title={tr("common.confirmIssue")}
-      />
+      >
+        <Stack gap="sm">
+          <Text size="sm">
+            {tr("billing.invoiceDetail.confirmIssueMessage", {
+              invoiceNumber: docNo(invoice.invoiceNumber),
+            })}
+          </Text>
+          <DispatchSection
+            number={invoice.invoiceNumber}
+            onChange={setIssueDispatch}
+            opened={issueOpen}
+            type="invoices"
+          />
+        </Stack>
+      </ModalShell>
       <ConfirmModal
         confirmColor="blue"
         confirmLabel={tr("billing.invoices.markAsSent")}

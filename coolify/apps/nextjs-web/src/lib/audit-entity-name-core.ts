@@ -87,6 +87,7 @@ export const AUDIT_HAS_ENTITY_NAME: Record<string, boolean> = {
   user_change_requests: false, // 変更依頼行（targetUserId はあるが自表の名前ではない）
   portal_grants: false, // 共有範囲の付与行
   portal_backup_codes: false, // 発番順の使い捨てコード
+  bp_document_dispatch_settings: false, // 取引先 × 書類種別の設定行
   portal_link_terms: false, // 有効期限の既定（"defaults" か取引先 uuid ごとのまとまり）
   product_inventory: false, // 在庫数量行
   material_inventory: false, // 在庫数量行

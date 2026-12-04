@@ -31,6 +31,7 @@ import {
   formatProductNumber,
   parseDocKey,
 } from "@/lib/doc-number";
+import { issueBlockReason, onIssued } from "@/lib/document-dispatch";
 import { type LocalizedText, localized } from "@/lib/format";
 import {
   type ActionResult,
@@ -457,6 +458,9 @@ export async function issueDeliveryNote(number: string): Promise<ActionResult> {
         tr("shipping.deliveryNoteActions.deliveryOrderNotShipped"),
       );
     }
+    // メールが「発行時に必須」なのに送れない取引先は発行させない。
+    const blocked = await issueBlockReason("delivery_notes", key.docRef);
+    if (blocked) return actionError(tr(blocked));
     const updated = await prisma.deliveryNote.updateMany({
       where: { docRef: key.docRef, status: "DRAFT" },
       data: { status: "ISSUED" },
@@ -471,6 +475,7 @@ export async function issueDeliveryNote(number: string): Promise<ActionResult> {
       before: { status: "DRAFT" },
       after: { status: "ISSUED" },
     });
+    await onIssued("delivery_notes", key.docRef, authz.userId);
     revalidate(number);
     return actionOk();
   } catch (e) {

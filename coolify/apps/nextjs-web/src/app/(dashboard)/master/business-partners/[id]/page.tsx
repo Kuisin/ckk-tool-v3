@@ -5,6 +5,7 @@ import { fetchAuditEntries } from "@/lib/audit";
 import { checkPermission } from "@/lib/authz";
 import { requireAppRead } from "@/lib/authz-page";
 import { isDevFeatureEnabled } from "@/lib/dev-features";
+import { loadPartnerDispatchSettings } from "@/lib/document-dispatch-settings";
 import { loadPartnerLinkTerms } from "@/lib/portal-link-terms";
 import { fetchBpDetail } from "../../_shared/bp-data";
 
@@ -21,13 +22,16 @@ export default async function MasterBusinessPartnersDetailPage({
   const { id } = await params;
   const record = await fetchBpDetail(id);
   if (!record) notFound();
-  const [auditEntries, linkTerms] = await Promise.all([
+  const [auditEntries, linkTerms, dispatch, canEditMaster] = await Promise.all([
     fetchAuditEntries("business_partners", id),
     loadLinkTermsProps(id),
+    loadPartnerDispatchSettings(id),
+    checkPermission("master", "UPDATE"),
   ]);
   return (
     <BpDetail
       auditEntries={auditEntries}
+      dispatch={{ bpId: id, canEdit: canEditMaster.ok, ...dispatch }}
       linkTerms={linkTerms}
       record={record}
     />

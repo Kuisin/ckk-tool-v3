@@ -5549,7 +5549,7 @@
     },
     "portalLinkTerms": {
       "title": "社外アクセスの有効期限",
-      "partnerTab": "ポータル",
+      "partnerTab": "書類の送付",
       "allDocuments": "すべての書類（全体の既定）",
       "days": "{days} 日",
       "daysSuffix": " 日",
@@ -8973,17 +8973,6 @@
       "priceListToolOnlyForRegrind": "対象工具は再研磨の品目の価格表にだけ設定できます",
       "priceListToolMustBeProduct": "対象工具には製品（他社製品を含む）を選びます"
     },
-    "quoteMail": {
-      "subject": "見積書 {number} のご送付",
-      "salutationCompany": "{company} 御中",
-      "salutationPerson": "{company}\n{person} 様",
-      "body": "平素より大変お世話になっております。\n見積書 {number} をお送りいたします。下記のリンクからご確認ください（PDF をダウンロードできます）。",
-      "validUntil": "有効期限: {date}",
-      "closing": "ご不明な点がございましたら、お気軽にお問い合わせください。\n今後ともよろしくお願い申し上げます。",
-      "contact": "担当: {name}",
-      "contactWithEmail": "担当: {name}（{email}）",
-      "linkNote": "リンクを開くと、このメールアドレス宛てに確認コードをお送りします。リンクの有効期限: {date}"
-    },
     "priceListCompanySync": {
       "sectionTitle": "他社の価格表",
       "sectionDescription": "同じ顧客 × 品目（× 工具）の価格表を、別の発行会社も持っています。価格表は会社ごとに別々で、見積書・注文請書は発行会社の価格表だけを使います。",
@@ -9912,7 +9901,8 @@
       "webhook_endpoints": "Webhook 送信先",
       "own_companies": "自社法人",
       "machine_models": "機種",
-      "portal_link_terms": "社外アクセスの有効期限の既定"
+      "portal_link_terms": "社外アクセスの有効期限の既定",
+      "bp_document_dispatch_settings": "書類の送付方法"
     },
     "change": {
       "pair": "{label}: {before} → {after}",
@@ -10793,10 +10783,6 @@
         "label": "課税区分",
         "summary": "消費税の扱いです。請求書・見積書の計算に使われます。"
       },
-      "invoiceMethod": {
-        "label": "請求書送付方法",
-        "summary": "請求書をメール・FAX・郵送・ポータルのどれで届けるかです。"
-      },
       "consignment": {
         "label": "委託先",
         "summary": "委託販売の対象かどうかです。委託販売をしている相手にだけ付けます。"
@@ -11540,5 +11526,105 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "tab": "送付",
+    "title": "送付",
+    "method": {
+      "EMAIL": "メール",
+      "PORTAL": "ポータル",
+      "POST": "郵送",
+      "FAX": "FAX"
+    },
+    "mode": {
+      "OPTIONAL": "任意",
+      "REQUIRED": "送付必須",
+      "REQUIRED_ON_ISSUE": "発行時に必須"
+    },
+    "modeHint": {
+      "OPTIONAL": "発行するときに送るかを選びます（既定はオフ）。",
+      "REQUIRED": "メールを送るまで送付済みになりません。発行のあとで送ってもかまいません。",
+      "REQUIRED_ON_ISSUE": "発行と同時に送ります。送れないときは発行できません。"
+    },
+    "mailLabel": {
+      "OPTIONAL": "メールで送る",
+      "REQUIRED": "メールで送る（送付必須）",
+      "REQUIRED_ON_ISSUE": "メールで送る（発行時に必須）"
+    },
+    "block": {
+      "portalDisabled": "この環境では取引先ポータルが有効になっていないため、メールとポータルでは送れません。",
+      "mailerNotConfigured": "この環境ではメールの送信口が設定されていません。",
+      "noRecipient": "送付先のメールアドレスがありません。取引先の「書類の送付」で宛先を設定してください。",
+      "notSelected": "この取引先はこの方法で送る設定になっていません。",
+      "notIssued": "発行済みの書類だけ送れます。",
+      "notFound": "書類が見つかりません。",
+      "notVisible": "この書類はまだ社外へ送れる状態ではありません（または期限を過ぎています）。",
+      "emailRequired": "この取引先はメールでの送付が必須です。「送付」タブからメールで送ると送付済みになります。"
+    },
+    "recipientTo": "宛先: {name}（{email}）",
+    "recipientCc": "CC: {email}",
+    "portalOnIssue": "発行するとポータルに出ます（それで送付済み）。",
+    "portalNoAccount": "この取引先にはポータルのアカウントがありません。ポータルに出しても見る人がいません。",
+    "markNow": {
+      "POST": "郵送済みにする",
+      "FAX": "FAX 送信済みにする"
+    },
+    "markLaterNote": "送ったら「済みにする」で記録します。",
+    "issueBlocked": "この取引先はメールが「発行時に必須」ですが、いまは送れません。宛先を設定してから発行してください。",
+    "markFailed": "送付を記録できませんでした",
+    "mailFailedTitle": "メールを送れませんでした",
+    "mailSent": "{emails} へ送りました",
+    "mailSentTitle": "送付しました",
+    "mailPartlyFailed": "{emails} へは送れませんでした。時間をおいて「送付」タブから送り直してください。",
+    "marked": "済みにしました",
+    "noMethods": "この取引先には送付方法が設定されていません（取引先の「書類の送付」で設定できます）。",
+    "doneAt": "済み {date}",
+    "notAvailable": "この環境では使えません",
+    "notDoneRequired": "未送付",
+    "notDone": "未",
+    "resend": "もう一度メールで送る",
+    "sendMail": "メールで送付",
+    "markDone": "済みにする",
+    "openTab": "送付を開く",
+    "outstanding": "まだ済んでいない送付: {methods}",
+    "mailRequiredTitle": "メールでの送付が必要です",
+    "outstandingTitle": "送付が残っています",
+    "saveFailed": "送付方法を保存できませんでした",
+    "settingIssue": {
+      "noMethod": "送付方法を 1 つ以上選んでください",
+      "modeWithoutEmail": "メールを選んだときだけメールのモードを選べます",
+      "emailWithoutMode": "メールのモードを選んでください",
+      "forcedNeedsTo": "「送付必須」「発行時に必須」には宛先（To）が要ります",
+      "invalidEmail": "メールアドレスの形が正しくないものがあります"
+    },
+    "settings": {
+      "legacyQuotes": "設定なし — 発行時にメールで送るかを選べます（担当者のアドレスへ）。",
+      "legacyOther": "設定なし — メールでは送りません。送付済みは手で記録します。",
+      "inheritedFromParent": "親の取引先の設定を使っています",
+      "methods": "送付方法",
+      "emailMode": "メールのモード",
+      "emailTo": "宛先（To）",
+      "emailToContacts": "担当者のアドレス（主担当 → 他の担当 → 会社）",
+      "emailCc": "CC",
+      "openTracking": "開封の目安",
+      "openTrackingHint": "本文に 1×1 の画像を入れ、開かれた目安を記録します。メールソフトによっては記録されない・自動で記録されることがあるため、目安としてだけ使います。",
+      "emailToHintOptional": "空欄なら担当者のアドレスへ送ります。",
+      "emailToHintForced": "必須。ここに書いたアドレスにだけ送ります。",
+      "emailCcHint": "アドレスごとに別のメールで送ります（リンクはアドレスごとに別）。",
+      "clear": "設定を消す（従来の扱いに戻す）"
+    },
+    "listSeparator": "・"
+  },
+  "documentMail": {
+    "subject": "{doc} {number} のご送付",
+    "salutationCompany": "{company} 御中",
+    "salutationPerson": "{company}\n{person} 様",
+    "body": "平素より大変お世話になっております。\n{doc} {number} をお送りいたします。下記のリンクからご確認ください（PDF をダウンロードできます）。",
+    "linkNote": "リンクを開くと、このメールアドレス宛てに確認コードをお送りします。リンクの有効期限: {date}",
+    "validUntil": "見積書の有効期限: {date}",
+    "dueDate": "お支払期日: {date}",
+    "closing": "ご不明な点がございましたら、お気軽にお問い合わせください。\n今後ともよろしくお願い申し上げます。",
+    "contact": "担当: {name}",
+    "contactWithEmail": "担当: {name}（{email}）"
   }
 }

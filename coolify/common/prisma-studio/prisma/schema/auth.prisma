@@ -198,6 +198,8 @@ model User {
   portalGrantsRevoked    PortalGrant[]        @relation("PortalGrantRevokedBy")
   portalLinksCreated     PortalDocumentLink[] @relation("PortalLinkCreatedBy")
   portalLinkTermsUpdated PortalLinkTerm[]     @relation("PortalLinkTermUpdatedBy")
+  documentDispatchSettingsUpdated BpDocumentDispatchSetting[] @relation("BpDocumentDispatchUpdatedBy")
+  documentDispatchesDone          DocumentDispatch[]          @relation("DocumentDispatchDoneBy")
   portalLinksRevoked     PortalDocumentLink[] @relation("PortalLinkRevokedBy")
   portalBackupCodes      PortalBackupCode[]   @relation("PortalBackupCodeIssuedBy")
   userDevices   UserDevice[]   @relation("UserDeviceUser")

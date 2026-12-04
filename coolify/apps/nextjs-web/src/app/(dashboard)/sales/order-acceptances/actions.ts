@@ -42,6 +42,7 @@ import {
   parseDocKey,
 } from "@/lib/doc-number";
 import { resolveDocId } from "@/lib/doc-ref";
+import { onIssued } from "@/lib/document-dispatch";
 import { enqueueExtraction } from "@/lib/intake";
 import { normalizeExtraction } from "@/lib/intake-core";
 import { aliasLearnings } from "@/lib/match-alias-core";
@@ -865,6 +866,10 @@ async function applyFinalApproval(
     before: { status: from },
     after: { status: "APPROVED", ...(extraAfter ?? {}) },
   });
+  // 注文請書は承認で社外に出せる状態になる — ここが「発行」に当たる
+  // （ポータルに出たら PORTAL は済み。lib/document-dispatch.ts onIssued）。
+  const actorId = await getCurrentActorId();
+  if (actorId) await onIssued("order_acceptances", key.docRef, actorId);
   revalidate(number);
   return true;
 }

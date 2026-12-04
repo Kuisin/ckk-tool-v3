@@ -80,6 +80,14 @@ export function portalDocumentLabel(
   return tr(PORTAL_DOCUMENT_LABEL_KEY[type]);
 }
 
+/** 書類ごとの権限コード（その書類を読める・直せる人だけが配れる・送れる）。 */
+export const PORTAL_DOCUMENT_PERMISSION: Record<PortalDocumentType, string> = {
+  quotes: "quote",
+  order_acceptances: "order_acceptance",
+  delivery_notes: "delivery_note",
+  invoices: "invoice",
+};
+
 /** 書類番号のプレフィクス（doc-number.ts の DocPrefix に対応）。 */
 export const PORTAL_DOCUMENT_PREFIX: Record<
   PortalDocumentType,

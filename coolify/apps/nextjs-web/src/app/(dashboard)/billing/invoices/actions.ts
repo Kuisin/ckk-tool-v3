@@ -35,6 +35,12 @@ import { checkApprovalDocAccess, checkPermission } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { type DocKey, parseDocKey } from "@/lib/doc-number";
 import {
+  issueBlockReason,
+  onIssued,
+  planDispatch,
+} from "@/lib/document-dispatch";
+import { canMarkSentManually } from "@/lib/document-dispatch-core";
+import {
   type ActionResult,
   actionError,
   actionOk,
@@ -147,6 +153,11 @@ export async function issueInvoice(
     if (!row) {
       return actionError(tr("billing.invoicesActions.onlyDraftCanIssue"));
     }
+    // メールが「発行時に必須」なのに送れない取引先は発行させない
+    // （lib/document-dispatch-core.ts issueMailPolicy）。承認依頼より先に見る —
+    // 承認を通しても発行できないので、依頼を作らせない。
+    const blocked = await issueBlockReason("invoices", key.docRef);
+    if (blocked) return actionError(tr(blocked));
     const gate = await guardIssueApproval(number, key, row, authz.userId, tr);
     if (gate) return gate;
 
@@ -164,6 +175,8 @@ export async function issueInvoice(
       before: { status: "DRAFT" },
       after: { status: "ISSUED" },
     });
+    // ポータルに出たら PORTAL は済み。必要な方法がすべて済めば送付済みへ。
+    await onIssued("invoices", key.docRef, authz.userId);
     revalidate(number);
     return actionOk({ requested: false });
   } catch (e) {
@@ -181,6 +194,11 @@ export async function markSent(number: string): Promise<ActionResult> {
   const authz = await checkPermission("invoice", "UPDATE");
   if (!authz.ok) return actionError(authz.error);
   try {
+    // メールが強制されている取引先は、メールが送れたときだけ送付済みになる。
+    const plan = await planDispatch("invoices", key.docRef);
+    if (plan && !canMarkSentManually(plan.setting, plan.env)) {
+      return actionError(tr("dispatch.block.emailRequired"));
+    }
     const updated = await prisma.invoice.updateMany({
       where: { docRef: key.docRef, status: "ISSUED" },
       data: { status: "SENT", sentAt: new Date() },

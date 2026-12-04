@@ -47,10 +47,18 @@ import { PortalShareCard } from "@/components/settings/portal/PortalShareCard";
 import { AppTabs } from "@/components/ui/AppTabs";
 import { PrimaryButton } from "@/components/ui/buttons";
 import { DocNumber } from "@/components/ui/DocNumber";
+import {
+  DispatchActionCard,
+  type DispatchChoice,
+  DispatchSection,
+  DocumentDispatchPanel,
+  NO_DISPATCH,
+  runDispatchAfterIssue,
+} from "@/components/ui/DocumentDispatch";
 import { FieldValue } from "@/components/ui/FieldValue";
 import { HistoryPanel } from "@/components/ui/HistoryPanel";
 import { MoneyText } from "@/components/ui/MoneyText";
-import { ConfirmModal } from "@/components/ui/modals";
+import { ConfirmModal, ModalShell } from "@/components/ui/modals";
 import {
   PdfAttachmentPanel,
   type PdfFileMeta,
@@ -103,6 +111,8 @@ export function DeliveryNoteDetail({
   const [tab, setTab] = useTabParam("overview");
   const [isPending, startTransition] = useTransition();
   const [issueOpen, setIssueOpen] = useState(false);
+  const [issueDispatch, setIssueDispatch] =
+    useState<DispatchChoice>(NO_DISPATCH);
   const [deliverOpen, setDeliverOpen] = useState(false);
 
   // 小計 / 税率ごとの消費税 / 合計（税込）。価格記載なしの納品書では null。
@@ -254,10 +264,12 @@ export function DeliveryNoteDetail({
     action: () => Promise<ActionResult>,
     successTitle: string,
     successMessage: string,
+    afterDone?: () => Promise<void>,
   ) => {
     startTransition(async () => {
       const result = await action();
       if (result.ok) {
+        if (afterDone) await afterDone();
         notifications.show({
           title: successTitle,
           message: successMessage,
@@ -352,6 +364,11 @@ export function DeliveryNoteDetail({
           {tr("shipping.deliveryNotes.directToUserPriceWarning")}
         </Alert>
       )}
+      <DispatchActionCard
+        number={note.deliveryNumber}
+        onOpen={() => setTab("dispatch")}
+        type="delivery_notes"
+      />
       <SummaryGrid>
         <FieldValue
           label={tr("common.deliveryNoteNumber")}
@@ -555,6 +572,7 @@ export function DeliveryNoteDetail({
               {tr("settings.portal.portalSharing")}
             </Tabs.Tab>
           )}
+          <Tabs.Tab value="dispatch">{tr("dispatch.tab")}</Tabs.Tab>
           <Tabs.Tab value="history">{tr("common.history")}</Tabs.Tab>
         </Tabs.List>
 
@@ -599,31 +617,59 @@ export function DeliveryNoteDetail({
           </Tabs.Panel>
         )}
 
+        <Tabs.Panel pt="md" value="dispatch">
+          <DocumentDispatchPanel
+            number={note.deliveryNumber}
+            type="delivery_notes"
+          />
+        </Tabs.Panel>
+
         <Tabs.Panel pt="md" value="history">
           <HistoryPanel entries={auditEntries} />
         </Tabs.Panel>
       </AppTabs>
 
-      <ConfirmModal
+      <ModalShell
         confirmColor="blue"
+        confirmDisabled={issueDispatch.blockIssue}
         confirmLabel={tr("common.issue")}
         loading={isPending}
-        message={tr("shipping.deliveryNotes.confirmIssueBody", {
-          number: docNo(note.deliveryNumber),
-        })}
         onClose={() => setIssueOpen(false)}
-        onConfirm={() =>
+        onConfirm={() => {
+          setIssueOpen(false);
           run(
             () => issueDeliveryNote(note.deliveryNumber),
             tr("common.issued"),
             tr("shipping.deliveryNotes.issuedBody", {
               number: docNo(note.deliveryNumber),
             }),
-          )
-        }
+            () =>
+              runDispatchAfterIssue(
+                "delivery_notes",
+                note.deliveryNumber,
+                issueDispatch,
+                tr,
+              ),
+          );
+        }}
         opened={issueOpen}
+        size="sm"
         title={tr("common.confirmIssue")}
-      />
+      >
+        <Stack gap="sm">
+          <Text size="sm">
+            {tr("shipping.deliveryNotes.confirmIssueBody", {
+              number: docNo(note.deliveryNumber),
+            })}
+          </Text>
+          <DispatchSection
+            number={note.deliveryNumber}
+            onChange={setIssueDispatch}
+            opened={issueOpen}
+            type="delivery_notes"
+          />
+        </Stack>
+      </ModalShell>
       <ConfirmModal
         confirmColor="blue"
         confirmLabel={tr("shipping.deliveryNotes.markAsDelivered")}

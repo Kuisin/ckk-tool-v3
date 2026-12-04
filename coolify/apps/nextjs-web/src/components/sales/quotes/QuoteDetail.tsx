@@ -13,7 +13,6 @@
  */
 
 import { Anchor, Badge, Stack, Table, Tabs, Text } from "@mantine/core";
-import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import {
   IconCopy,
@@ -25,11 +24,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import {
-  emailQuote,
-  issueQuote,
-  previewQuoteMail,
-} from "@/app/(dashboard)/sales/quotes/actions";
+import { issueQuote } from "@/app/(dashboard)/sales/quotes/actions";
 import { taxBucketLabel } from "@/components/billing/invoices/model";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { DesignRequestLinks } from "@/components/sales/design-requests/DesignRequestLinks";
@@ -39,6 +34,10 @@ import { PortalShareCard } from "@/components/settings/portal/PortalShareCard";
 import { AppTabs } from "@/components/ui/AppTabs";
 import { PrimaryButton } from "@/components/ui/buttons";
 import { DocNumber } from "@/components/ui/DocNumber";
+import {
+  DispatchActionCard,
+  DocumentDispatchPanel,
+} from "@/components/ui/DocumentDispatch";
 import { FieldValue } from "@/components/ui/FieldValue";
 import { HistoryPanel } from "@/components/ui/HistoryPanel";
 import { MemoPanel } from "@/components/ui/MemoPanel";
@@ -234,61 +233,6 @@ export function QuoteDetail({
     }
   };
 
-  // 「メールで送付」— 宛先を確かめてから送る（宛先は lib/quote-mail-core.ts）。
-  const confirmEmail = async () => {
-    const preview = await previewQuoteMail(quote.quoteNumber);
-    if (!preview.ok) {
-      notifications.show({
-        title: tr("sales.issueQuoteModal.mailFailed"),
-        message: preview.error,
-        color: "orange",
-      });
-      return;
-    }
-    if ("reason" in preview.data) {
-      notifications.show({
-        title: tr("sales.issueQuoteModal.mailFailed"),
-        message: preview.data.reason,
-        color: "orange",
-      });
-      return;
-    }
-    const { email } = preview.data;
-    modals.openConfirmModal({
-      title: tr("sales.issueQuoteModal.resend"),
-      children: (
-        <Text size="sm">
-          {tr("sales.issueQuoteModal.resendConfirm", {
-            number: docNo(quote.quoteNumber),
-            email,
-          })}
-        </Text>
-      ),
-      labels: {
-        confirm: tr("sales.issueQuoteModal.resend"),
-        cancel: tr("common.cancel"),
-      },
-      onConfirm: async () => {
-        const r = await emailQuote(quote.quoteNumber);
-        notifications.show(
-          r.ok
-            ? {
-                title: tr("sales.issueQuoteModal.mailSentTitle"),
-                message: tr("sales.issueQuoteModal.mailSent", {
-                  email: r.data.to,
-                }),
-                color: "green",
-              }
-            : {
-                title: tr("sales.issueQuoteModal.mailFailed"),
-                message: r.error,
-                color: "red",
-              },
-        );
-      },
-    });
-  };
-
   return (
     <DetailShell
       actions={
@@ -319,9 +263,9 @@ export function QuoteDetail({
             ...(status === "ISSUED" && !isExpired
               ? [
                   {
-                    label: tr("sales.issueQuoteModal.resend"),
+                    label: tr("dispatch.sendMail"),
                     icon: <IconMail size={14} />,
-                    onClick: () => void confirmEmail(),
+                    onClick: () => setTab("dispatch"),
                   },
                 ]
               : []),
@@ -364,6 +308,11 @@ export function QuoteDetail({
       title={docNo(quote.quoteNumber)}
       updatedAt={fmt.dateTime(quote.updatedAt)}
     >
+      <DispatchActionCard
+        number={quote.quoteNumber}
+        onOpen={() => setTab("dispatch")}
+        type="quotes"
+      />
       <SummaryGrid>
         <FieldValue label={tr("common.customer")} value={quote.customerName} />
         <FieldValue
@@ -411,6 +360,7 @@ export function QuoteDetail({
               {tr("settings.portal.portalSharing")}
             </Tabs.Tab>
           )}
+          <Tabs.Tab value="dispatch">{tr("dispatch.tab")}</Tabs.Tab>
           <Tabs.Tab value="history">{tr("common.history")}</Tabs.Tab>
         </Tabs.List>
 
@@ -700,6 +650,10 @@ export function QuoteDetail({
             <PortalShareCard {...portalShare} />
           </Tabs.Panel>
         )}
+
+        <Tabs.Panel pt="md" value="dispatch">
+          <DocumentDispatchPanel number={quote.quoteNumber} type="quotes" />
+        </Tabs.Panel>
 
         <Tabs.Panel pt="md" value="history">
           <HistoryPanel entries={auditEntries} />
