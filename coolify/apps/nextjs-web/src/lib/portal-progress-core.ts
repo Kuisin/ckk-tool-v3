@@ -17,6 +17,7 @@
  */
 
 import type { Tr } from "./i18n";
+import type { PortalStatus } from "./portal-display-core";
 import type { PortalDocumentType } from "./portal-documents-core";
 
 /** 社外に見せる進捗。**工程の粒度は出さない**（どこの誰が何をしたかは社内の話）。 */
@@ -133,6 +134,19 @@ export interface PortalDocumentDto {
   id: string;
   /** 表示番号（QOT-… / ORD-… / DRN-… / INV-…）。法人コードは付けない。 */
   number: string;
+  /**
+   * 取引先に見せる番号。設定（lib/portal-display-core.ts）によっては取引先の
+   * 注文書番号。画面の見出し・一覧はこちらを出す。
+   */
+  displayNumber: string;
+  /** 添える番号（「両方」のときの取引先の注文書番号）。無ければ null。 */
+  subNumber: string | null;
+  /**
+   * 社外向けに畳んだ状態（lib/portal-display-core.ts portalStatusOf）。生の状態
+   * （IMPORT / PRICE_DIFF …）ではない — だから `status` と名付けない。
+   * 見せない設定なら null。
+   */
+  portalStatus: PortalStatus | null;
   issuedOn: string | null;
   /** 合計金額。納品書は include_price=false なら null にすること。 */
   totalAmount: string | null;
@@ -141,10 +155,13 @@ export interface PortalDocumentDto {
 }
 
 export const PORTAL_DOCUMENT_DTO_KEYS: readonly (keyof PortalDocumentDto)[] = [
+  "displayNumber",
   "hasPdf",
   "id",
   "issuedOn",
   "number",
+  "portalStatus",
+  "subNumber",
   "totalAmount",
 ];
 
@@ -184,11 +201,13 @@ export interface PortalRelatedDocumentDto {
   /** リンク用の id（`CKK~INV-2026-00001`）。表示には number を使う。 */
   id: string;
   number: string;
+  /** 取引先に見せる番号（PortalDocumentDto.displayNumber と同じ決め方）。 */
+  displayNumber: string;
   issuedOn: string | null;
 }
 
 export const PORTAL_RELATED_DOCUMENT_DTO_KEYS: readonly (keyof PortalRelatedDocumentDto)[] =
-  ["id", "issuedOn", "number", "type"];
+  ["displayNumber", "id", "issuedOn", "number", "type"];
 
 export interface PortalDocumentDetailDto extends PortalDocumentDto {
   type: PortalDocumentType;
@@ -235,6 +254,7 @@ export const PORTAL_DOCUMENT_DETAIL_DTO_KEYS: readonly (keyof PortalDocumentDeta
     "currency",
     "customerOrderRef",
     "deliveredOn",
+    "displayNumber",
     "dueDate",
     "hasPdf",
     "id",
@@ -243,8 +263,10 @@ export const PORTAL_DOCUMENT_DETAIL_DTO_KEYS: readonly (keyof PortalDocumentDeta
     "number",
     "orderedOn",
     "pdfFileId",
+    "portalStatus",
     "related",
     "showsPrices",
+    "subNumber",
     "subtotal",
     "taxAmount",
     "totalAmount",

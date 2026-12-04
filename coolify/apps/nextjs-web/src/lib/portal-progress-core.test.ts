@@ -111,6 +111,9 @@ describe("社外へ出す DTO のキー集合", () => {
     const dto: PortalDocumentDto = {
       id: "CKK~INV-2026-00001",
       number: "INV-2026-00001",
+      displayNumber: "PO-12345",
+      subNumber: null,
+      portalStatus: "sent",
       issuedOn: "2026/09/01",
       totalAmount: "10000",
       hasPdf: true,
@@ -167,6 +170,9 @@ describe("社外へ出す DTO のキー集合", () => {
     const dto: PortalDocumentDto = {
       id: "CKK~QOT-2026-00001",
       number: "QOT-2026-00001",
+      displayNumber: "QOT-2026-00001",
+      subNumber: null,
+      portalStatus: null,
       issuedOn: null,
       totalAmount: null,
       hasPdf: false,
@@ -182,6 +188,9 @@ describe("社外へ出す DTO のキー集合", () => {
       type: "invoices",
       id: "CKK~INV-2026-00001",
       number: "INV-2026-00001",
+      displayNumber: "INV-2026-00001",
+      subNumber: "PO-12345",
+      portalStatus: "paid",
       issuedOn: "2026-09-01",
       totalAmount: "10000",
       hasPdf: true,
@@ -225,6 +234,7 @@ describe("社外へ出す DTO のキー集合", () => {
       type: "invoices",
       id: "CKK~INV-2026-00001",
       number: "INV-2026-00001",
+      displayNumber: "INV-2026-00001",
       issuedOn: "2026-09-01",
     };
     expect(Object.keys(dto).sort()).toEqual([

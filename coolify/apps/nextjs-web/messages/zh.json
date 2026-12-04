@@ -5589,6 +5589,30 @@
       "emailChanged": "已更改邮箱地址",
       "emailChangedNotified": "已更改邮箱地址并通知了旧地址",
       "needsApproval": "更改邮箱地址需要特权访问（ZU21）的批准"
+    },
+    "portalDisplay": {
+      "title": "门户中的单据显示方式",
+      "allDocuments": "所有单据（全局默认）",
+      "statusLabel": "状态",
+      "numberLabel": "编号",
+      "statusShow": "显示",
+      "statusHide": "不显示",
+      "inherit": "按上级设置",
+      "number": {
+        "INTERNAL": "本公司单据编号",
+        "CUSTOMER_REF": "客户订单号",
+        "BOTH": "单据编号 + 客户订单号"
+      },
+      "effective": "{value}（{source}）",
+      "sourcePartner": "业务伙伴的设置",
+      "sourceParent": "上级业务伙伴的设置",
+      "sourceDocumentType": "单据类别的默认",
+      "sourceGlobal": "全局默认",
+      "defaultsDescription": "客户门户中是否显示单据状态（已发行・已寄送・已付款 等），以及编号显示为本公司单据编号还是客户订单号的默认设置。如业务伙伴有自己的设置（业务伙伴的“单据发送”标签），以其为准。",
+      "partnerDescription": "此业务伙伴在门户中看到的单据显示方式。设为“按上级设置”的项目按单据类别的默认（客户门户）。分公司没有自己的设置时使用此业务伙伴的设置。",
+      "customerRefNote": "客户订单号是订单确认书的“客户订单号”。送货单・请款单使用其来源订单确认书的编号；没有该编号的单据（如报价单）显示本公司单据编号。",
+      "invalid": "设置值不正确",
+      "saveFailed": "无法保存单据显示方式"
     }
   },
   "portal": {
@@ -5657,6 +5681,16 @@
     },
     "nav": {
       "menu": "菜单"
+    },
+    "status": {
+      "issued": "已发行",
+      "confirmed": "已确定",
+      "delivered": "已交货",
+      "sent": "已寄送",
+      "paid": "已付款"
+    },
+    "display": {
+      "yourRef": "贵公司订单号 {ref}"
     }
   },
   "master": {
@@ -9926,7 +9960,8 @@
       "own_companies": "本公司法人",
       "machine_models": "机型",
       "portal_link_terms": "外部访问的默认有效期限",
-      "bp_document_dispatch_settings": "单据发送方式"
+      "bp_document_dispatch_settings": "单据发送方式",
+      "portal_display_settings": "门户单据显示方式"
     },
     "change": {
       "pair": "{label}: {before} → {after}",

@@ -199,7 +199,7 @@ REVOKE SELECT ON
   app.portal_accounts, app.portal_grants, app.portal_sessions, app.portal_login_challenges,
   app.portal_backup_codes, app.portal_rate_limits, app.portal_document_links, app.portal_access_logs,
   app.portal_link_terms, app.bp_document_dispatch_settings, app.document_dispatches,
-  app.document_mail_deliveries, app.portal_link_changes,
+  app.document_mail_deliveries, app.portal_link_changes, app.portal_display_settings,
   app.push_subscriptions, app.kiosk_unlock_pins,
   -- 個人データ・特権の申請
   app.login_attempts, app.user_devices,
@@ -296,6 +296,9 @@ GRANT UPDATE (use_count, last_used_at) ON app.portal_document_links TO portal;
 GRANT SELECT (id, resource_type, resource_id, link_id, open_token_hash, sent_at, last_opened_at, open_count)
   ON app.document_mail_deliveries TO portal;
 GRANT UPDATE (open_count, last_opened_at) ON app.document_mail_deliveries TO portal;
+-- 書類の見せ方（状態を出すか・番号の出し方 — lib/portal-display.ts）。読むだけ。
+GRANT SELECT (resource_type, bp_id, show_status, number_display)
+  ON app.portal_display_settings TO portal;
 
 -- 記録は書くだけ（RETURNING のため id だけ読める）。
 GRANT INSERT ON app.portal_access_logs, app.login_attempts TO portal;

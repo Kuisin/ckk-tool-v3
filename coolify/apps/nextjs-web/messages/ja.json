@@ -5589,6 +5589,30 @@
       "emailChanged": "メールアドレスを変更しました",
       "emailChangedNotified": "メールアドレスを変更し、古いアドレスへ知らせました",
       "needsApproval": "メールアドレスの変更には特権アクセス（ZU21）の承認が要ります"
+    },
+    "portalDisplay": {
+      "title": "ポータルでの書類の見せ方",
+      "allDocuments": "すべての書類（全体の既定）",
+      "statusLabel": "状態",
+      "numberLabel": "番号",
+      "statusShow": "見せる",
+      "statusHide": "見せない",
+      "inherit": "上の設定に従う",
+      "number": {
+        "INTERNAL": "社内の書類番号",
+        "CUSTOMER_REF": "取引先の注文書番号",
+        "BOTH": "書類番号 + 取引先の注文書番号"
+      },
+      "effective": "{value}（{source}）",
+      "sourcePartner": "取引先の設定",
+      "sourceParent": "親の取引先の設定",
+      "sourceDocumentType": "書類種別の既定",
+      "sourceGlobal": "全体の既定",
+      "defaultsDescription": "取引先ポータルで、書類の状態（発行済・送付済・支払済 など）を見せるかと、番号を社内の書類番号で出すか取引先の注文書番号で出すかの既定です。取引先ごとの設定（取引先の「書類の送付」タブ）があればそちらが優先します。",
+      "partnerDescription": "この取引先がポータルで見る書類の見せ方です。「上の設定に従う」の欄は書類種別の既定（取引先ポータル）に従います。支店は、支店に設定が無ければこの取引先の設定を使います。",
+      "customerRefNote": "取引先の注文書番号は注文請書の「顧客注文書番号」です。納品書・請求書は元の注文請書の番号を使い、番号の無い書類（見積書など）は社内の書類番号で出ます。",
+      "invalid": "設定の値が正しくありません",
+      "saveFailed": "書類の見せ方を保存できませんでした"
     }
   },
   "portal": {
@@ -5657,6 +5681,16 @@
     },
     "nav": {
       "menu": "メニュー"
+    },
+    "status": {
+      "issued": "発行済",
+      "confirmed": "確定",
+      "delivered": "納品済",
+      "sent": "送付済",
+      "paid": "支払済"
+    },
+    "display": {
+      "yourRef": "貴社注文番号 {ref}"
     }
   },
   "master": {
@@ -9926,7 +9960,8 @@
       "own_companies": "自社法人",
       "machine_models": "機種",
       "portal_link_terms": "社外アクセスの有効期限の既定",
-      "bp_document_dispatch_settings": "書類の送付方法"
+      "bp_document_dispatch_settings": "書類の送付方法",
+      "portal_display_settings": "ポータルでの書類の見せ方"
     },
     "change": {
       "pair": "{label}: {before} → {after}",

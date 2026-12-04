@@ -45,6 +45,10 @@ import {
   type DispatchSettingsPanelProps,
 } from "@/components/master/business-partners/DispatchSettingsPanel";
 import {
+  DisplaySettingsPanel,
+  type DisplaySettingsPanelProps,
+} from "@/components/settings/portal/DisplaySettingsPanel";
+import {
   LinkTermPanel,
   type LinkTermPanelProps,
 } from "@/components/settings/portal/LinkTermPanel";
@@ -131,12 +135,15 @@ export function BpDetail({
   record,
   auditEntries,
   linkTerms = null,
+  portalDisplay = null,
   dispatch,
 }: {
   record: BpDetailData;
   auditEntries: AuditEntry[];
   /** 社外アクセスの有効期限の既定。ポータルが無効な環境では null（タブを出さない）。 */
   linkTerms?: LinkTermPanelProps | null;
+  /** ポータルでの書類の見せ方。ポータルが無効な環境では null。 */
+  portalDisplay?: DisplaySettingsPanelProps | null;
   /** 書類種別ごとの送付方法（「書類の送付」タブ）。 */
   dispatch: DispatchSettingsPanelProps;
 }) {
@@ -563,6 +570,7 @@ export function BpDetail({
           <Stack gap="xl">
             <DispatchSettingsPanel {...dispatch} />
             {linkTerms && <LinkTermPanel {...linkTerms} />}
+            {portalDisplay && <DisplaySettingsPanel {...portalDisplay} />}
           </Stack>
         </Tabs.Panel>
 

@@ -94,6 +94,7 @@ model BusinessPartner {
   portalAccounts  PortalAccount[]    @relation("PortalAccountBp")
   portalGrants    PortalGrant[]      @relation("PortalGrantBp")
   portalLinkTerms PortalLinkTerm[]   @relation("PortalLinkTermBp")
+  portalDisplaySettings PortalDisplaySetting[] @relation("PortalDisplaySettingBp")
   documentDispatchSettings BpDocumentDispatchSetting[] @relation("BpDocumentDispatchBp")
 
   estimates        Estimate[]       @relation("EstimateCustomer")

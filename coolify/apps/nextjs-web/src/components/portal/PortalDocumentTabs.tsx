@@ -10,6 +10,7 @@
 
 import { Badge, Tabs, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
+import { PortalDocNumber } from "@/components/portal/PortalDocNumber";
 import {
   PortalList,
   type PortalListColumn,
@@ -24,7 +25,8 @@ import {
 
 /**
  * リンクは id（`CKK~QOT-2026-00001`）で張る。番号は自社法人ごとの連番で、
- * 番号だけでは書類が決まらない。画面に出すのは番号（`number`）だけ。
+ * 番号だけでは書類が決まらない。画面に出すのは `displayNumber`（設定によっては
+ * 取引先の注文書番号 — lib/portal-display-core.ts）。
  */
 function href(type: PortalDocumentType, id: string): string {
   return `/portal/documents/${type}/${encodeURIComponent(id)}`;
@@ -44,9 +46,11 @@ export function PortalDocumentTabs({
       key: "number",
       header: tr("common.documentNumber"),
       render: (d) => (
-        <Text ff="monospace" size="sm">
-          {d.number}
-        </Text>
+        <PortalDocNumber
+          displayNumber={d.displayNumber}
+          portalStatus={d.portalStatus}
+          subNumber={d.subNumber}
+        />
       ),
     },
     {
@@ -96,9 +100,12 @@ export function PortalDocumentTabs({
             href={(d) => href(g.type, d.id)}
             mobile={(d) => (
               <>
-                <Text ff="monospace" fw={600} size="sm">
-                  {d.number}
-                </Text>
+                <PortalDocNumber
+                  displayNumber={d.displayNumber}
+                  portalStatus={d.portalStatus}
+                  strong
+                  subNumber={d.subNumber}
+                />
                 <Text c="dimmed" size="xs">
                   {d.issuedOn?.slice(0, 10) ?? "—"}
                   {d.totalAmount

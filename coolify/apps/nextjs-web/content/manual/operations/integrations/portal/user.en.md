@@ -169,6 +169,29 @@ How long external recipients can open a document through a document link or emai
 - An **invoice** link is extended so it stays open until the payment due date, however short the default (so it does not close before payment). It is not extended when the person issuing it chose a shorter period themselves.
 - Changing a default **does not change links that were already issued**.
 
+## Choosing how documents appear (status and number)
+
+You can decide two things about the documents a partner sees on the partner portal:
+
+- **Status** — whether a document shows a badge such as Issued, Sent or Paid. Only the partner-facing statuses are shown; internal intermediate states such as Draft or Importing never appear (an order acceptance shows Confirmed whether it is approved, expanded or archived).
+- **Number** — whether the number is shown as **our document number**, the **partner's order number** (the order acceptance's 「顧客注文書番号」, Customer order ref.), or **both**. Delivery notes and invoices use the numbers of the order acceptances they came from; a document covering several orders lists them. Documents without a partner number (such as quotes) show our document number.
+
+The defaults have the same three levels as the expiry, and **the more specific level wins**. Status and number fall back **separately** (a partner setting can decide only the number and leave the status to the document type default).
+
+| Level | Where it is set |
+|---|---|
+| Partner × document type | The 「**書類の送付**」 (Send documents) tab on the business partner (MB11) detail screen. A branch with no setting uses its parent partner's |
+| Document type | 「**ポータルでの書類の見せ方**」 (How documents appear on the portal) on this screen |
+| All | 「**すべての書類（全体の既定）**」 (All documents) in 「**ポータルでの書類の見せ方**」 on this screen |
+
+1. In 「**ポータルでの書類の見せ方**」 below the list, press 「**編集**」 (Edit).
+2. Choose the Status and Number for 「**すべての書類（全体の既定）**」.
+3. Choose them per document type. 「**上の設定に従う**」 (Use the setting above) follows the global default.
+4. Press 「**保存**」 (Save).
+
+- The initial default is "do not show status, our document number" — the same as before this feature.
+- Changes apply the next time the partner opens the portal. Numbers in PDFs, emails and internal screens do not change.
+
 ## Sending analysis
 
 「**送付分析**」 (Sending analysis) under the list shows how far documents sent to partners got and whether they were read. It counts **documents** (one document sent to several people counts once) and filters the period (30, 90 or 365 days) by **the date sent**. You can also filter by document type and partner.

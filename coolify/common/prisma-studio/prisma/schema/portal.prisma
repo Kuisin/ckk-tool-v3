@@ -365,6 +365,32 @@ model PortalLinkTerm {
   @@schema("app")
 }
 
+/// 取引先ポータルでの書類の見せ方（_specs/feature/06-document-dispatch.md §6）。
+/// 全体 → 書類種別 → 書類種別 × 取引先 の 3 段。列ごとに null = 上の段に従う。
+/// 解決は nextjs-web lib/portal-display-core.ts。
+model PortalDisplaySetting {
+  id            Int      @id @default(autoincrement())
+  /// PORTAL_DOCUMENT_TYPES のいずれか。null = すべての書類
+  resourceType  String?  @map("resource_type") @db.VarChar(32)
+  /// null = すべての取引先。取引先を消すと行も消える
+  bpId          String?  @map("bp_id") @db.Uuid
+  /// 書類の状態を取引先に見せるか。null = 上の段に従う
+  showStatus    Boolean? @map("show_status")
+  /// INTERNAL | CUSTOMER_REF | BOTH。null = 上の段に従う
+  numberDisplay String?  @map("number_display") @db.VarChar(16)
+  updatedBy     String?  @map("updated_by") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  bp            BusinessPartner? @relation("PortalDisplaySettingBp", fields: [bpId], references: [id], onDelete: Cascade)
+  updatedByUser User?            @relation("PortalDisplaySettingUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@unique([resourceType, bpId], map: "portal_display_settings_scope_key")
+  @@index([bpId])
+  @@map("portal_display_settings")
+  @@schema("app")
+}
+
 /// 書類メール 1 通 = 1 行（_specs/feature/06-document-dispatch.md §3）。
 /// 宛先は生のまま残さない（マスク + HMAC の相関キー）。開封の目安は送付ごとの
 /// ランダムなトークンで引き、DB はハッシュだけ持つ。書類は多態参照で、書類の

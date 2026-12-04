@@ -191,7 +191,7 @@ export function PortalRelatedDocuments({
                 {portalDocumentLabel(r.type, tr)}
               </Text>
               <Text ff="monospace" size="sm">
-                {r.number}
+                {r.displayNumber}
               </Text>
               {r.issuedOn ? (
                 <Text c="dimmed" size="xs">
