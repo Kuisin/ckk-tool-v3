@@ -3,7 +3,6 @@ import {
   buildQuoteMail,
   type MailPartyCandidate,
   pickQuoteRecipient,
-  quoteLinkExpiry,
 } from "./quote-mail-core";
 
 const party = (over: Partial<MailPartyCandidate> = {}): MailPartyCandidate => ({
@@ -156,44 +155,5 @@ describe("buildQuoteMail", () => {
     expect(m.text.split("\n")[0]).toBe('salutationCompany{"company":"本社"}');
     expect(m.text).not.toContain("validUntil");
     expect(m.text).not.toContain("contact");
-  });
-});
-
-describe("quoteLinkExpiry", () => {
-  const DAY = 24 * 60 * 60 * 1000;
-  const now = new Date("2026-11-23T03:00:00Z");
-
-  it("見積書の有効期限の日の JST 23:59:59 まで", () => {
-    expect(
-      quoteLinkExpiry(
-        new Date("2026-12-31T00:00:00Z"),
-        now,
-        180 * DAY,
-      ).toISOString(),
-    ).toBe("2026-12-31T14:59:59.000Z");
-  });
-
-  it("ポータルの上限を超えるなら上限の 1 分手前で切る", () => {
-    const r = quoteLinkExpiry(new Date("2027-12-31T00:00:00Z"), now, 180 * DAY);
-    expect(r.getTime()).toBe(now.getTime() + 180 * DAY - 60_000);
-  });
-
-  it("有効期限が無ければ上限まで", () => {
-    expect(quoteLinkExpiry(null, now, 30 * DAY).getTime()).toBe(
-      now.getTime() + 30 * DAY - 60_000,
-    );
-  });
-
-  it("期限が今日なら今日の終わり（過ぎていれば過去 — 呼び出し側が送らない）", () => {
-    expect(
-      quoteLinkExpiry(
-        new Date("2026-11-23T00:00:00Z"),
-        now,
-        180 * DAY,
-      ).toISOString(),
-    ).toBe("2026-11-23T14:59:59.000Z");
-    expect(
-      quoteLinkExpiry(new Date("2026-11-22T00:00:00Z"), now, 180 * DAY) < now,
-    ).toBe(true);
   });
 });

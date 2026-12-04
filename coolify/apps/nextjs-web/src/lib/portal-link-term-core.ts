@@ -70,21 +70,38 @@ export function resolveLinkTermDays(
 }
 
 /**
- * 既定の日数から有効期限を出す。`cap`（書類固有の上限 — 見積書の有効期限の
- * 日の終わりなど）があれば早いほう。発行側が上限ちょうどを拒むので、日数で
- * 決まるときは 1 分手前にする（quoteLinkExpiry と同じ扱い）。
+ * 既定の日数から有効期限を出す。書類固有の制約を 2 つ受ける:
+ *
+ *   - `cap`   … これより後には延ばさない（見積書の有効期限の日の終わり —
+ *               期限の過ぎた見積書を開けるリンクを残さない）
+ *   - `floor` … これより前には切らない（請求書の支払期日の日の終わり —
+ *               支払う前に請求書が開けなくなるのを防ぐ）
+ *
+ * cap が floor より優先（開けてはいけない書類を開けるほうが害が大きい）。
+ * どちらにしてもリンクの上限（180 日）は超えない。発行側が上限ちょうどを拒む
+ * ので、日数や上限で決まるときは 1 分手前にする（quoteLinkExpiry と同じ扱い）。
  */
 export function linkExpiryFromTerm(
   now: Date,
   days: number,
-  cap?: Date | null,
+  limits: { cap?: Date | null; floor?: Date | null } = {},
 ): Date {
   const clamped = Math.min(
     Math.max(days, LINK_TERM_MIN_DAYS),
     LINK_TERM_MAX_DAYS,
   );
-  const byTerm = new Date(now.getTime() + clamped * DAY_MS - 60_000);
-  return cap && cap < byTerm ? cap : byTerm;
+  const hardMax = now.getTime() + LINK_TERM_MAX_DAYS * DAY_MS - 60_000;
+  let at = now.getTime() + clamped * DAY_MS - 60_000;
+  if (limits.floor && limits.floor.getTime() > at) {
+    at = Math.min(limits.floor.getTime(), hardMax);
+  }
+  if (limits.cap && limits.cap.getTime() < at) at = limits.cap.getTime();
+  return new Date(at);
+}
+
+/** 日付列（UTC 0 時に入っている暦日）の JST 23:59:59。 */
+export function endOfJstDay(date: Date): Date {
+  return new Date(date.getTime() + (15 * 60 * 60 - 1) * 1000);
 }
 
 /**

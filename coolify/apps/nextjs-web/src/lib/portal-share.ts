@@ -21,6 +21,11 @@ import {
   isPortalVisibleStatus,
   type PortalDocumentType,
 } from "./portal-documents-core";
+import {
+  LINK_TERM_BUILTIN_DAYS,
+  type LinkTermSource,
+} from "./portal-link-term-core";
+import { resolveDocumentLinkDefault } from "./portal-link-terms";
 import { listPortalLinks, type PortalLinkRow } from "./portal-links";
 import { peekElevation } from "./privileged-access";
 
@@ -30,6 +35,14 @@ export interface PortalShareProps {
   resourceId: string;
   links: PortalLinkRow[];
   canMintLinkOnly: boolean;
+  /**
+   * 有効期限の既定（全体 → 書類種別 → 取引先 — portal-link-terms.ts）。
+   * 発行欄の初期値。`capAt` は書類固有の上限（見積書の有効期限の日の終わり、
+   * ISO）— これより後には延ばせないことを画面に出す。
+   */
+  defaultDays: number;
+  defaultSource: LinkTermSource;
+  capAt: string | null;
 }
 
 export async function loadPortalShare(
@@ -41,14 +54,18 @@ export async function loadPortalShare(
   if (!isPortalVisibleStatus(resourceType, status)) return null;
   const authz = await checkPermission("portal_admin", "CREATE");
   if (!authz.ok) return null;
-  const [links, linkOnly] = await Promise.all([
+  const [links, linkOnly, term] = await Promise.all([
     listPortalLinks({ resourceType, resourceId }),
     peekElevation("portal_admin.mint_link_only"),
+    resolveDocumentLinkDefault(resourceType, resourceId),
   ]);
   return {
     resourceType,
     resourceId,
     links,
     canMintLinkOnly: linkOnly.allowed,
+    defaultDays: term?.days ?? LINK_TERM_BUILTIN_DAYS,
+    defaultSource: term?.source ?? "builtin",
+    capAt: term?.cap?.toISOString() ?? null,
   };
 }

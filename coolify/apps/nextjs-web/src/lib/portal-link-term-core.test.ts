@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   DAY_MS,
+  endOfJstDay,
   isRequestedDaysAllowed,
   type LinkTermRow,
   linkExpiryFromTerm,
@@ -80,13 +81,37 @@ describe("linkExpiryFromTerm", () => {
 
   it("書類固有の上限が早ければそちら", () => {
     const cap = new Date("2026-12-10T14:59:59Z");
-    expect(linkExpiryFromTerm(now, 30, cap)).toEqual(cap);
+    expect(linkExpiryFromTerm(now, 30, { cap })).toEqual(cap);
   });
 
   it("上限が遅ければ日数", () => {
     const cap = new Date("2027-12-10T00:00:00Z");
-    expect(linkExpiryFromTerm(now, 7, cap).getTime()).toBe(
+    expect(linkExpiryFromTerm(now, 7, { cap }).getTime()).toBe(
       now.getTime() + 7 * DAY_MS - 60_000,
+    );
+  });
+
+  it("支払期日が遅ければそこまで延ばす", () => {
+    const floor = new Date("2027-02-28T14:59:59Z");
+    expect(linkExpiryFromTerm(now, 30, { floor })).toEqual(floor);
+  });
+
+  it("支払期日で延ばしても 180 日は超えない", () => {
+    const floor = new Date("2028-01-01T00:00:00Z");
+    expect(linkExpiryFromTerm(now, 30, { floor }).getTime()).toBe(
+      now.getTime() + 180 * DAY_MS - 60_000,
+    );
+  });
+
+  it("cap は floor より優先", () => {
+    const cap = new Date("2026-12-10T14:59:59Z");
+    const floor = new Date("2027-02-28T14:59:59Z");
+    expect(linkExpiryFromTerm(now, 30, { cap, floor })).toEqual(cap);
+  });
+
+  it("endOfJstDay は JST の 23:59:59", () => {
+    expect(endOfJstDay(new Date("2026-12-31T00:00:00Z")).toISOString()).toBe(
+      "2026-12-31T14:59:59.000Z",
     );
   });
 

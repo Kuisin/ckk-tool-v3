@@ -5283,7 +5283,8 @@
       "addGrantFailed": "添加共享范围失败",
       "revokeFailed": "失效处理失败",
       "issueFailed": "发行失败",
-      "actorNotIdentified": "无法识别操作人"
+      "actorNotIdentified": "无法识别操作人",
+      "documentAlreadyExpired": "此单据已过期，无法签发链接"
     },
     "aiProviderActions": {
       "enterModelName": "请输入模型名称",
@@ -5545,6 +5546,26 @@
       "issueNotInteger": "第 {row} 行的起始数量必须是 1 以上的整数",
       "issueNotAscending": "第 {row} 行的起始数量必须大于上一行",
       "issueBadMultiplier": "第 {row} 行的系数必须为 0.01 以上"
+    },
+    "portalLinkTerms": {
+      "title": "外部访问的有效期限",
+      "partnerTab": "门户",
+      "allDocuments": "所有单据（全局默认）",
+      "days": "{days} 天",
+      "daysSuffix": " 天",
+      "followGlobal": "按全局默认（{days} 天）",
+      "followDefault": "留空 = 按单据类别默认",
+      "effectiveDays": "{days} 天（{source}）",
+      "sourcePartner": "业务伙伴设置",
+      "sourceParent": "上级业务伙伴设置",
+      "sourceDocumentType": "单据类别默认",
+      "sourceGlobal": "全局默认",
+      "defaultIs": "默认 {days} 天（{source}）",
+      "defaultWithCap": "默认 {days} 天（{source}）。不会超过报价单的有效期 {date}",
+      "defaultsDescription": "外部人员通过单据链接或邮件打开单据的默认期限。若有业务伙伴设置（业务伙伴的“门户”标签页）则优先。最长 180 天。报价单不会超过其有效期；请款单会延长至付款期日为止。",
+      "partnerDescription": "发送给此业务伙伴的单据的有效期限。留空的单据按单据类别默认（客户门户）。分公司若无自身设置，则使用此业务伙伴的设置。",
+      "daysOutOfRange": "请输入 1 至 180 的整数天数",
+      "saveFailed": "无法保存默认有效期限"
     }
   },
   "portal": {

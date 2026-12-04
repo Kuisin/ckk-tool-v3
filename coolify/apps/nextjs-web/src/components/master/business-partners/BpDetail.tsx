@@ -40,6 +40,10 @@ import {
 } from "@/components/master/bp/BpModals";
 import { BpRoleBadges } from "@/components/master/bp/BpRoleBadges";
 import { ContactsTable } from "@/components/master/bp/ContactsTable";
+import {
+  LinkTermPanel,
+  type LinkTermPanelProps,
+} from "@/components/settings/portal/LinkTermPanel";
 import { ActiveBadge } from "@/components/ui/ActiveBadge";
 import { AppTabs } from "@/components/ui/AppTabs";
 import { GhostButton } from "@/components/ui/buttons";
@@ -126,9 +130,12 @@ function OverviewSection({
 export function BpDetail({
   record,
   auditEntries,
+  linkTerms = null,
 }: {
   record: BpDetailData;
   auditEntries: AuditEntry[];
+  /** 社外アクセスの有効期限の既定。ポータルが無効な環境では null（タブを出さない）。 */
+  linkTerms?: LinkTermPanelProps | null;
 }) {
   const tr = useTranslations();
   const locale = useLocale();
@@ -210,6 +217,11 @@ export function BpDetail({
           <Tabs.Tab value="history">
             {tr("master.businessPartners.quoteAndOrderHistory")}
           </Tabs.Tab>
+          {linkTerms && (
+            <Tabs.Tab value="portal">
+              {tr("settings.portalLinkTerms.partnerTab")}
+            </Tabs.Tab>
+          )}
           <Tabs.Tab value="audit">{tr("common.history")}</Tabs.Tab>
         </Tabs.List>
 
@@ -552,6 +564,12 @@ export function BpDetail({
             </Table>
           )}
         </Tabs.Panel>
+
+        {linkTerms && (
+          <Tabs.Panel pt="md" value="portal">
+            <LinkTermPanel {...linkTerms} />
+          </Tabs.Panel>
+        )}
 
         <Tabs.Panel pt="md" value="audit">
           <HistoryPanel entries={auditEntries} />

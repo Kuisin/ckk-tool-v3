@@ -24,6 +24,7 @@ import { isDevFeatureEnabled } from "@/lib/dev-features";
 import { correlationRef } from "@/lib/login-attempts";
 import { portalBaseUrl } from "@/lib/mailer";
 import { PORTAL_DOCUMENT_TYPES } from "@/lib/portal-documents-core";
+import { documentLinkExpiry } from "@/lib/portal-link-terms";
 import {
   mintPortalLink,
   type PortalLinkPolicy,
@@ -476,6 +477,18 @@ async function mintLink(
   // 保管済みの PDF を渡すだけで、自分では作れない（lib/document-pdf.ts linkStoredPdf）。
   await ensureDocumentPdf(v.resourceType, v.resourceId);
 
+  // 日数は発行する人が決める（上限 180 日 — linkSchema）。書類固有の上限
+  // （見積書の有効期限の日の終わり）は越えさせない — portal-link-terms.ts。
+  const expiresAt = await documentLinkExpiry(
+    v.resourceType,
+    v.resourceId,
+    v.days,
+  );
+  if (!expiresAt) return actionError(tr("common.targetRecordNotFound"));
+  if (expiresAt <= new Date()) {
+    return actionError(tr("settings.portalActions.documentAlreadyExpired"));
+  }
+
   const result = await mintPortalLink(
     {
       resourceType: v.resourceType,
@@ -485,7 +498,7 @@ async function mintLink(
       boundEmail: v.boundEmail ?? null,
       label: v.label ?? null,
       maxUses: v.maxUses ?? null,
-      expiresAt: new Date(Date.now() + v.days * 24 * 60 * 60 * 1000),
+      expiresAt,
       createdBy: actorId,
     },
     portalBaseUrl(),

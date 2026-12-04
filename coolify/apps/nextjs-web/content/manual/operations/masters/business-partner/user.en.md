@@ -256,6 +256,18 @@ The person you set as the main contact gets a 「**主担当**」 (Primary conta
 
 The BP code of a branch is added automatically. It is the number of the head office with a sub-number after it (for example `BP-00001-01`).
 
+## Setting the portal expiry
+
+How long external recipients can open documents sent to this partner (quotes, order acceptances, delivery notes, invoices) through a document link or email. The 「**ポータル**」 (Portal) tab appears only where the partner portal is available.
+
+1. Open the 「**ポータル**」 (Portal) tab on the detail screen. For each document it shows the number of days actually used and which setting decided it.
+2. Press 「**編集**」 (Edit) and enter days per document (1–180). **Leave a document blank to use the document type default** (set in Partner portal, XP11).
+3. Press 「**保存**」 (Save).
+
+- A branch without its own setting uses this (parent) partner's setting.
+- Only people with the **Update** permission for partner portal administration can change it.
+- Changing a default does not change links that were already issued.
+
 ## What to do with a company you stopped working with
 
 Even after business with a company ends, **please do not delete it**. Past quotes, purchase orders and delivery notes point to that company. Set it to "Inactive" instead.
