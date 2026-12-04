@@ -21,6 +21,7 @@ import {
   Paper,
   Stack,
   Text,
+  Timeline,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconMailForward, IconSend } from "@tabler/icons-react";
@@ -29,6 +30,7 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState, useTransition } from "react";
 import {
   type DispatchPreview,
+  listDispatchTimeline,
   markDispatched,
   previewDispatch,
   sendDocumentEmail,
@@ -36,6 +38,8 @@ import {
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { ActionCard } from "@/components/ui/ActionCard";
 import { SecondaryButton } from "@/components/ui/buttons";
+import { DISPATCH_STAGE_COLOR } from "@/lib/dispatch-status-core";
+import type { DispatchTimeline } from "@/lib/document-dispatch";
 import type { DispatchMethod } from "@/lib/document-dispatch-core";
 import type { PortalDocumentType } from "@/lib/portal-documents-core";
 
@@ -268,12 +272,14 @@ export function DocumentDispatchPanel({
   const router = useRouter();
   const { preview, error, reload } = usePreview(type, number);
   const [pending, start] = useTransition();
+  const [refreshKey, setRefreshKey] = useState(0);
 
   if (error) return <Text c="red">{error}</Text>;
   if (!preview) return <Loader size="sm" />;
 
   const after = () => {
     reload();
+    setRefreshKey((k) => k + 1);
     router.refresh();
   };
   const sendMail = () =>
@@ -302,9 +308,16 @@ export function DocumentDispatchPanel({
 
   if (preview.methods.length === 0) {
     return (
-      <Text c="dimmed" size="sm">
-        {tr("dispatch.noMethods")}
-      </Text>
+      <Stack gap="md">
+        <Text c="dimmed" size="sm">
+          {tr("dispatch.noMethods")}
+        </Text>
+        <DispatchTimelineView
+          number={number}
+          refreshKey={refreshKey}
+          type={type}
+        />
+      </Stack>
     );
   }
 
@@ -375,6 +388,11 @@ export function DocumentDispatchPanel({
           </Group>
         </Paper>
       ))}
+      <DispatchTimelineView
+        number={number}
+        refreshKey={refreshKey}
+        type={type}
+      />
     </Stack>
   );
 }
@@ -420,5 +438,122 @@ export function DispatchActionCard({
       }
       tone={forcedMail ? "alert" : "action"}
     />
+  );
+}
+
+/**
+ * 送付状況（§3）— メール 1 通ごとの記録と、社外での出来事の時系列。
+ * 段（バッジ）は lib/dispatch-status-core.ts dispatchStage がサーバーで出した値。
+ * 開封は常に「推定」と出す（メールソフト次第でどちらにも外れる）。
+ */
+export function DispatchTimelineView({
+  type,
+  number,
+  refreshKey,
+}: {
+  type: PortalDocumentType;
+  number: string;
+  refreshKey?: number;
+}) {
+  const tr = useTranslations();
+  const fmt = useFormat();
+  const [data, setData] = useState<DispatchTimeline | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void refreshKey;
+    void listDispatchTimeline(type, number).then((r) => {
+      if (!alive) return;
+      if (r.ok) setData(r.data);
+      else setError(r.error);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [type, number, refreshKey]);
+
+  if (error) return <Text c="red">{error}</Text>;
+  if (!data) return <Loader size="sm" />;
+
+  return (
+    <Stack gap="sm">
+      <Group gap="xs">
+        <Text fw={600} size="sm">
+          {tr("dispatch.status.title")}
+        </Text>
+        <Badge color={DISPATCH_STAGE_COLOR[data.stage]} variant="light">
+          {tr(`dispatch.stage.${data.stage}`)}
+        </Badge>
+      </Group>
+      {data.deliveries.length > 0 && (
+        <Stack gap={4}>
+          {data.deliveries.map((d) => (
+            <Paper key={d.id} p="xs" radius="sm" withBorder>
+              <Group gap="xs" justify="space-between" wrap="wrap">
+                <Group gap="xs" miw={0} wrap="wrap">
+                  <Badge
+                    color={d.status === "SENT" ? "blue" : "red"}
+                    variant="light"
+                  >
+                    {d.status === "SENT"
+                      ? tr("dispatch.status.sent")
+                      : tr(
+                          `dispatch.status.failed.${d.failureReason ?? "sendFailed"}`,
+                        )}
+                  </Badge>
+                  <Text size="sm">
+                    {d.cc
+                      ? tr("dispatch.recipientCc", { email: d.recipient })
+                      : d.recipient}
+                  </Text>
+                  {d.openCount > 0 && (
+                    <Badge color="gray" variant="outline">
+                      {tr("dispatch.status.openedEstimate", {
+                        count: d.openCount,
+                      })}
+                    </Badge>
+                  )}
+                </Group>
+                <Text c="dimmed" size="xs">
+                  {fmt.dateTime(d.sentAt)}
+                  {d.sentBy ? ` · ${d.sentBy}` : ""}
+                  {d.linkRevokedAt
+                    ? ` · ${tr("dispatch.status.linkRevoked")}`
+                    : d.linkExpiresAt
+                      ? ` · ${tr("dispatch.status.linkExpires", { date: fmt.dateTime(d.linkExpiresAt) })}`
+                      : ""}
+                </Text>
+              </Group>
+            </Paper>
+          ))}
+        </Stack>
+      )}
+      {data.events.length === 0 ? (
+        <Text c="dimmed" size="xs">
+          {tr("dispatch.status.noEvents")}
+        </Text>
+      ) : (
+        <Timeline bulletSize={14} lineWidth={2}>
+          {data.events.map((e, i) => (
+            <Timeline.Item
+              key={`${e.at}-${i}`}
+              title={<Text size="sm">{tr(`dispatch.event.${e.action}`)}</Text>}
+            >
+              <Text c="dimmed" size="xs">
+                {fmt.dateTime(e.at)}
+                {e.recipient ? ` · ${e.recipient}` : ""}
+                {e.ip ? ` · ${e.ip}` : ""}
+              </Text>
+              {e.userAgent && (
+                <Text c="dimmed" lineClamp={1} size="xs">
+                  {e.userAgent}
+                </Text>
+              )}
+            </Timeline.Item>
+          ))}
+        </Timeline>
+      )}
+    </Stack>
   );
 }

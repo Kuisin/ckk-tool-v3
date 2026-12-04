@@ -5580,7 +5580,8 @@
       "dueDate": "支払期限",
       "taxAmount": "消費税",
       "noLineItems": "明細はありません。",
-      "priceOmitted": "この納品書には価格を記載していません。"
+      "priceOmitted": "この納品書には価格を記載していません。",
+      "downloadPdf": "PDF を保存"
     },
     "forms": {
       "thereAreNoResponsesToShow": "表示できる回答はありません。",
@@ -11612,6 +11613,44 @@
       "emailToHintForced": "必須。ここに書いたアドレスにだけ送ります。",
       "emailCcHint": "アドレスごとに別のメールで送ります（リンクはアドレスごとに別）。",
       "clear": "設定を消す（従来の扱いに戻す）"
+    },
+    "status": {
+      "title": "送付状況",
+      "sent": "送信済み",
+      "failed": {
+        "linkFailed": "リンクを作れなかった",
+        "sendFailed": "送信できなかった"
+      },
+      "openedEstimate": "開封（推定）{count} 回",
+      "linkRevoked": "リンク削除済み",
+      "linkExpires": "リンクの期限 {date}",
+      "noEvents": "社外での操作はまだありません。"
+    },
+    "stage": {
+      "NOT_SENT": "未送付",
+      "FAILED": "送信失敗",
+      "SENT": "送信済み",
+      "OPENED": "開封（推定）",
+      "LINK_OPENED": "リンクを開いた",
+      "VERIFIED": "本人確認済み",
+      "VIEWED": "閲覧済み",
+      "PDF": "PDF を開いた",
+      "EXPIRED": "読まれないまま期限切れ"
+    },
+    "event": {
+      "VIEW": "書類を見た",
+      "PDF_VIEW": "PDF を開いた",
+      "DOWNLOAD": "PDF を保存した",
+      "LINK_OPEN": "リンクを開いた",
+      "OTP_SENT": "確認コードを送った",
+      "OTP_FAILED": "確認コードを誤った",
+      "OTP_LOCKED": "確認コードの試行が上限に達した",
+      "VERIFIED": "本人確認が通った",
+      "DENIED_EXPIRED": "期限切れのリンクを開こうとした",
+      "DENIED_REVOKED": "削除されたリンクを開こうとした",
+      "DENIED_EXHAUSTED": "使用回数を超えたリンクを開こうとした",
+      "MAIL_OPEN": "メールを開いた（推定）",
+      "MAIL_AUTO": "メールの画像を自動で取得（開封に数えない）"
     },
     "listSeparator": "・"
   },

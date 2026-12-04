@@ -205,6 +205,7 @@ model PortalDocumentLink {
   sessions   PortalSession[]
   challenges PortalLoginChallenge[]
   accessLogs PortalAccessLog[]
+  deliveries DocumentMailDelivery[]
 
   @@index([resourceType, resourceId])
   @@index([expiresAt])
@@ -315,13 +316,17 @@ model PortalAccessLog {
   ipAddress String?  @map("ip_address") @db.Inet
   userAgent String?  @map("user_agent") @db.VarChar(512)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  /// 開封の目安（MAIL_OPEN / MAIL_AUTO）のとき、どの送付か
+  deliveryId String? @map("delivery_id") @db.Uuid
 
-  account PortalAccount?      @relation(fields: [portalAccountId], references: [id], onDelete: SetNull)
-  link    PortalDocumentLink? @relation(fields: [linkId], references: [id], onDelete: SetNull)
+  account  PortalAccount?          @relation(fields: [portalAccountId], references: [id], onDelete: SetNull)
+  link     PortalDocumentLink?     @relation(fields: [linkId], references: [id], onDelete: SetNull)
+  delivery DocumentMailDelivery?   @relation(fields: [deliveryId], references: [id], onDelete: SetNull)
 
   @@index([portalAccountId, createdAt(sort: Desc)])
   @@index([resourceType, resourceId, createdAt(sort: Desc)])
   @@index([createdAt(sort: Desc)])
+  @@index([deliveryId])
   @@map("portal_access_logs")
   @@schema("app")
 }
@@ -353,5 +358,37 @@ model PortalLinkTerm {
   @@unique([resourceType, bpId], map: "portal_link_terms_scope_key")
   @@index([bpId])
   @@map("portal_link_terms")
+  @@schema("app")
+}
+
+/// 書類メール 1 通 = 1 行（_specs/feature/06-document-dispatch.md §3）。
+/// 宛先は生のまま残さない（マスク + HMAC の相関キー）。開封の目安は送付ごとの
+/// ランダムなトークンで引き、DB はハッシュだけ持つ。書類は多態参照で、書類の
+/// 削除は purge_document_children が掃除する。
+model DocumentMailDelivery {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  resourceType    String    @map("resource_type") @db.VarChar(32)
+  resourceId      String    @map("resource_id")
+  linkId          String?   @map("link_id") @db.Uuid
+  recipientMasked String    @map("recipient_masked") @db.VarChar(254)
+  /// HMAC(pepper, アドレス)。pepper が無い環境では null
+  recipientRef    String?   @map("recipient_ref") @db.Char(64)
+  isCc            Boolean   @default(false) @map("is_cc")
+  /// SENT | FAILED
+  status          String    @db.VarChar(8)
+  failureReason   String?   @map("failure_reason") @db.VarChar(32)
+  openTokenHash   String?   @unique @map("open_token_hash") @db.Char(64)
+  openCount       Int       @default(0) @map("open_count")
+  lastOpenedAt    DateTime? @map("last_opened_at") @db.Timestamptz(6)
+  sentBy          String?   @map("sent_by") @db.Uuid
+  sentAt          DateTime  @default(now()) @map("sent_at") @db.Timestamptz(6)
+
+  link       PortalDocumentLink? @relation(fields: [linkId], references: [id], onDelete: SetNull)
+  sentByUser User?               @relation("DocumentMailDeliverySentBy", fields: [sentBy], references: [id], onDelete: SetNull)
+  accessLogs PortalAccessLog[]
+
+  @@index([resourceType, resourceId], map: "document_mail_deliveries_resource_idx")
+  @@index([sentAt], map: "document_mail_deliveries_sent_at_idx")
+  @@map("document_mail_deliveries")
   @@schema("app")
 }

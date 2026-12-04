@@ -125,6 +125,7 @@ Each partner has its own **sending methods** for delivery notes (the 「**書類
 - The link lasts the **default number of days** set in [Partner portal](/manual/en/operations/integrations/portal/user) and on the partner. 
 - **Portal** counts as done as soon as the document is issued (if the partner has no portal account, nobody will see it).
 - To email it later or mark post / fax as done, open the 「**送付**」 (Send) tab on the detail screen. While a required method is outstanding, a card appears at the top of the detail screen.
+- 「**送付状況**」 (Sending status) on the Send tab lists who was emailed and what happened next, with times: email opened (estimate), link opened, verified, document viewed, PDF opened / saved, attempts on an expired link, and so on. **Opened (estimate)** may be missed or recorded automatically depending on the mail app, so base decisions on “link opened” and later.
 - Where the partner portal is not available, email and portal cannot be used (only post and fax).
 
 ## Input fields

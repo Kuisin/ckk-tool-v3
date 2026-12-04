@@ -601,6 +601,12 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 任意 / 送付必須 / 発行時に必須（メールのモード） | Optional / Required / Required on issue | 可选 / 必须发送 / 发行时必须 |
 | 済みにする（郵送・FAX） | Mark as done | 标记为完成 |
 | 開封の目安 | Open estimate | 打开估计 |
+| 送付状況 | Sending status | 发送状况 |
+| 開封（推定） | Opened (estimate) | 已打开（估计） |
+| リンクを開いた | Link opened | 已打开链接 |
+| 本人確認済み | Verified | 已验证身份 |
+| 閲覧済み / PDF を開いた / PDF を保存 | Viewed / PDF opened / Save the PDF | 已查看 / 已打开 PDF / 保存 PDF |
+| 読まれないまま期限切れ | Expired unread | 未读即过期 |
 
 ### 3.11 承認
 

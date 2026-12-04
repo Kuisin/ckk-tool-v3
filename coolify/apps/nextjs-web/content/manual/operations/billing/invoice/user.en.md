@@ -171,6 +171,7 @@ Each partner has its own **sending methods** for invoices (the 「**書類の送
 - The link lasts the **default number of days** set in [Partner portal](/manual/en/operations/integrations/portal/user) and on the partner. When sent with the default period, an invoice link is extended so it stays open until the **payment due date**.
 - **Portal** counts as done as soon as the document is issued (if the partner has no portal account, nobody will see it).
 - To email it later or mark post / fax as done, open the 「**送付**」 (Send) tab on the detail screen. While a required method is outstanding, a card appears at the top of the detail screen.
+- 「**送付状況**」 (Sending status) on the Send tab lists who was emailed and what happened next, with times: email opened (estimate), link opened, verified, document viewed, PDF opened / saved, attempts on an expired link, and so on. **Opened (estimate)** may be missed or recorded automatically depending on the mail app, so base decisions on “link opened” and later.
 - Where the partner portal is not available, email and portal cannot be used (only post and fax).
 
 **Once every required method is done, the invoice becomes Sent automatically** (optional email does not count). For partners that require email, 「送付済みにする」 (Mark as sent) is not available — the invoice becomes Sent only when the email goes out. For partners with no required method, press Mark as sent as before.

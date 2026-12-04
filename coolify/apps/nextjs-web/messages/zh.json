@@ -5580,7 +5580,8 @@
       "dueDate": "付款期限",
       "taxAmount": "税额",
       "noLineItems": "没有明细。",
-      "priceOmitted": "本送货单不显示价格。"
+      "priceOmitted": "本送货单不显示价格。",
+      "downloadPdf": "保存 PDF"
     },
     "forms": {
       "thereAreNoResponsesToShow": "没有可显示的回答。",
@@ -11612,6 +11613,44 @@
       "emailToHintForced": "必填。只发送到这里填写的地址。",
       "emailCcHint": "每个地址单独发送一封邮件（链接按地址分别生成）。",
       "clear": "清除设置（恢复默认处理）"
+    },
+    "status": {
+      "title": "发送状况",
+      "sent": "已发送",
+      "failed": {
+        "linkFailed": "无法生成链接",
+        "sendFailed": "发送失败"
+      },
+      "openedEstimate": "打开（估计）{count} 次",
+      "linkRevoked": "链接已删除",
+      "linkExpires": "链接期限 {date}",
+      "noEvents": "外部尚无操作。"
+    },
+    "stage": {
+      "NOT_SENT": "未发送",
+      "FAILED": "发送失败",
+      "SENT": "已发送",
+      "OPENED": "已打开（估计）",
+      "LINK_OPENED": "已打开链接",
+      "VERIFIED": "已验证身份",
+      "VIEWED": "已查看",
+      "PDF": "已打开 PDF",
+      "EXPIRED": "未读即过期"
+    },
+    "event": {
+      "VIEW": "查看了单据",
+      "PDF_VIEW": "打开了 PDF",
+      "DOWNLOAD": "保存了 PDF",
+      "LINK_OPEN": "打开了链接",
+      "OTP_SENT": "已发送验证码",
+      "OTP_FAILED": "验证码错误",
+      "OTP_LOCKED": "验证码尝试次数已达上限",
+      "VERIFIED": "身份验证通过",
+      "DENIED_EXPIRED": "尝试打开已过期的链接",
+      "DENIED_REVOKED": "尝试打开已删除的链接",
+      "DENIED_EXHAUSTED": "尝试打开超过使用次数的链接",
+      "MAIL_OPEN": "打开了邮件（估计）",
+      "MAIL_AUTO": "邮件图片被自动获取（不计为打开）"
     },
     "listSeparator": "、"
   },

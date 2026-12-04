@@ -21,6 +21,11 @@ import "server-only";
 import { recordAudit } from "./audit";
 import { prisma } from "./db";
 import { isDevFeatureEnabled } from "./dev-features";
+import {
+  type DispatchStage,
+  dispatchStage,
+  maskIp,
+} from "./dispatch-status-core";
 import { docDisplayId, toDocRef } from "./doc-ref";
 import { parseDocRef } from "./doc-ref-core";
 import {
@@ -40,6 +45,7 @@ import { buildDocumentMail } from "./document-mail-core";
 import { ensureDocumentPdf } from "./document-pdf-ensure";
 import { createFormatters, localized } from "./format";
 import { type Locale, normalizeLocale } from "./i18n";
+import { correlationRef } from "./login-attempts";
 import { isMailerConfigured, portalBaseUrl, sendMail } from "./mailer";
 import { label } from "./messages";
 import {
@@ -51,6 +57,7 @@ import { resolveDocumentLinkDefault } from "./portal-link-terms";
 import { mintPortalLink, revokePortalLink } from "./portal-links";
 import { maskEmail } from "./portal-mail-core";
 import { normalizePortalEmail } from "./portal-otp";
+import { mintToken } from "./token-core";
 import { DEFAULT_PREFERENCES } from "./user-preferences-core";
 
 export function dispatchEnv(): DispatchEnv {
@@ -440,7 +447,7 @@ export async function onIssued(
 
 // ── メール ──────────────────────────────────────────────────────────────────
 
-/** 宛先ごとの結果（PR 3 で送付の記録 document_mail_deliveries にも書く）。 */
+/** 宛先ごとの結果（同じものを document_mail_deliveries にも残す）。 */
 export interface MailSendResult {
   email: string;
   cc: boolean;
@@ -461,6 +468,37 @@ export type DocumentMailOutcome =
         | "mailerNotConfigured"
         | "noRecipient";
     };
+
+/**
+ * メール 1 通の記録（送付状況・分析が読む）。宛先は生のまま残さない —
+ * 表示用のマスクと、同じアドレスを束ねるための相関キー（HMAC）だけ。
+ */
+async function recordDelivery(
+  type: PortalDocumentType,
+  docRef: string,
+  r: MailRecipient,
+  linkId: string | null,
+  openTokenHash: string | null,
+  actorId: string,
+  failure: "linkFailed" | "sendFailed" | null,
+): Promise<void> {
+  const email = normalizePortalEmail(r.email);
+  await prisma.documentMailDelivery.create({
+    data: {
+      resourceType: type,
+      resourceId: docRef,
+      linkId,
+      recipientMasked: maskEmail(email),
+      recipientRef: correlationRef(email),
+      isCc: r.cc,
+      status: failure ? "FAILED" : "SENT",
+      failureReason: failure,
+      openTokenHash,
+      sentBy: actorId,
+    },
+    select: { id: true },
+  });
+}
 
 /** 本文の書類ごとの追記（見積書の有効期限・請求書の支払期日）。 */
 function extraLines(
@@ -542,6 +580,15 @@ export async function sendDocumentMail(
       portalBaseUrl(),
     );
     if (!minted.ok) {
+      await recordDelivery(
+        type,
+        plan.docRef,
+        r,
+        null,
+        null,
+        actorId,
+        "linkFailed",
+      );
       results.push({
         email: r.email,
         cc: r.cc,
@@ -550,6 +597,9 @@ export async function sendDocumentMail(
       });
       continue;
     }
+    // 開封の目安（取引先ごとに止められる）。トークンは送付ごとに新しく作り、
+    // DB にはハッシュだけを残す（app/(portal)/portal/m/[token]/route.ts）。
+    const open = plan.setting.mailOpenTracking ? mintToken() : null;
     const mail = buildDocumentMail(
       {
         docLabel,
@@ -563,6 +613,9 @@ export async function sendDocumentMail(
         salesRepEmail: facts.salesRep?.email ?? null,
       },
       t,
+      open
+        ? `${portalBaseUrl().replace(/\/$/, "")}/portal/m/${open.raw}`
+        : null,
     );
     const sent = await sendMail({
       to: r.email,
@@ -574,6 +627,15 @@ export async function sendDocumentMail(
     });
     if (!sent) {
       await revokePortalLink(minted.link.id, actorId);
+      await recordDelivery(
+        type,
+        plan.docRef,
+        r,
+        minted.link.id,
+        null,
+        actorId,
+        "sendFailed",
+      );
       results.push({
         email: r.email,
         cc: r.cc,
@@ -582,6 +644,15 @@ export async function sendDocumentMail(
       });
       continue;
     }
+    await recordDelivery(
+      type,
+      plan.docRef,
+      r,
+      minted.link.id,
+      open?.hash ?? null,
+      actorId,
+      null,
+    );
     results.push({
       email: r.email,
       cc: r.cc,
@@ -622,4 +693,111 @@ export async function sendDocumentMail(
     await applyInvoiceSent(plan.docRef, plan.number);
   }
   return { ok: true, results, emailDone };
+}
+
+// ── 送付状況（書類の「送付」タブ — §3） ─────────────────────────────────────
+
+export interface DispatchTimeline {
+  stage: DispatchStage;
+  deliveries: {
+    id: string;
+    recipient: string;
+    cc: boolean;
+    status: string;
+    failureReason: string | null;
+    sentAt: string;
+    sentBy: string | null;
+    openCount: number;
+    linkId: string | null;
+    linkExpiresAt: string | null;
+    linkRevokedAt: string | null;
+  }[];
+  events: {
+    at: string;
+    action: string;
+    ip: string | null;
+    userAgent: string | null;
+    /** どの送付・リンクの出来事か（マスクした宛先）。 */
+    recipient: string | null;
+  }[];
+}
+
+/** 画面に出す出来事の上限（それより古いものは分析で見る）。 */
+const TIMELINE_LIMIT = 200;
+
+export async function loadDispatchTimeline(
+  type: PortalDocumentType,
+  resourceId: string,
+): Promise<DispatchTimeline | null> {
+  const docRef = await toDocRef(type, resourceId);
+  if (!docRef) return null;
+  const [deliveries, logs] = await Promise.all([
+    prisma.documentMailDelivery.findMany({
+      where: { resourceType: type, resourceId: docRef },
+      orderBy: { sentAt: "desc" },
+      select: {
+        id: true,
+        recipientMasked: true,
+        isCc: true,
+        status: true,
+        failureReason: true,
+        sentAt: true,
+        openCount: true,
+        linkId: true,
+        sentByUser: { select: { displayName: true } },
+        link: { select: { expiresAt: true, revokedAt: true } },
+      },
+    }),
+    prisma.portalAccessLog.findMany({
+      where: { resourceType: type, resourceId: docRef },
+      orderBy: { createdAt: "desc" },
+      take: TIMELINE_LIMIT,
+      select: {
+        createdAt: true,
+        action: true,
+        ipAddress: true,
+        userAgent: true,
+        linkId: true,
+        deliveryId: true,
+        link: { select: { boundEmail: true } },
+      },
+    }),
+  ]);
+  const now = new Date();
+  const sentLinks = deliveries.filter((d) => d.status === "SENT");
+  const allLinksDead =
+    sentLinks.length > 0 &&
+    sentLinks.every(
+      (d) => !d.link || d.link.revokedAt != null || d.link.expiresAt <= now,
+    );
+  const byDelivery = new Map(deliveries.map((d) => [d.id, d.recipientMasked]));
+  return {
+    stage: dispatchStage({
+      deliveries,
+      actions: logs.map((l) => l.action),
+      allLinksDead,
+    }),
+    deliveries: deliveries.map((d) => ({
+      id: d.id,
+      recipient: d.recipientMasked,
+      cc: d.isCc,
+      status: d.status,
+      failureReason: d.failureReason,
+      sentAt: d.sentAt.toISOString(),
+      sentBy: d.sentByUser?.displayName ?? null,
+      openCount: d.openCount,
+      linkId: d.linkId,
+      linkExpiresAt: d.link?.expiresAt.toISOString() ?? null,
+      linkRevokedAt: d.link?.revokedAt?.toISOString() ?? null,
+    })),
+    events: logs.map((l) => ({
+      at: l.createdAt.toISOString(),
+      action: l.action,
+      ip: maskIp(l.ipAddress),
+      userAgent: l.userAgent?.slice(0, 120) ?? null,
+      recipient:
+        (l.deliveryId ? byDelivery.get(l.deliveryId) : null) ??
+        (l.link?.boundEmail ? maskEmail(l.link.boundEmail) : null),
+    })),
+  };
 }

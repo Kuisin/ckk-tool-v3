@@ -200,6 +200,7 @@ model User {
   portalLinkTermsUpdated PortalLinkTerm[]     @relation("PortalLinkTermUpdatedBy")
   documentDispatchSettingsUpdated BpDocumentDispatchSetting[] @relation("BpDocumentDispatchUpdatedBy")
   documentDispatchesDone          DocumentDispatch[]          @relation("DocumentDispatchDoneBy")
+  documentMailDeliveriesSent      DocumentMailDelivery[]      @relation("DocumentMailDeliverySentBy")
   portalLinksRevoked     PortalDocumentLink[] @relation("PortalLinkRevokedBy")
   portalBackupCodes      PortalBackupCode[]   @relation("PortalBackupCodeIssuedBy")
   userDevices   UserDevice[]   @relation("UserDeviceUser")
