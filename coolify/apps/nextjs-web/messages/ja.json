@@ -11612,7 +11612,8 @@
       "emailToHintForced": "必須。ここに書いたアドレスにだけ送ります。",
       "emailCcHint": "アドレスごとに別のメールで送ります（リンクはアドレスごとに別）。",
       "clear": "設定を消す（従来の扱いに戻す）"
-    }
+    },
+    "listSeparator": "・"
   },
   "documentMail": {
     "subject": "{doc} {number} のご送付",

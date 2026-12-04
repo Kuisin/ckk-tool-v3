@@ -408,7 +408,9 @@ export function DispatchActionCard({
         </SecondaryButton>
       }
       description={tr("dispatch.outstanding", {
-        methods: preview.outstanding.map((m) => methodLabel(m, tr)).join("・"),
+        methods: preview.outstanding
+          .map((m) => methodLabel(m, tr))
+          .join(tr("dispatch.listSeparator")),
       })}
       icon={<IconSend size={18} />}
       title={

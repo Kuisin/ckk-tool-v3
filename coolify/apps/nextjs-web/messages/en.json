@@ -11612,7 +11612,8 @@
       "emailToHintForced": "Required. Only these addresses receive it.",
       "emailCcHint": "Each address gets its own email (each with its own link).",
       "clear": "Clear the setting (back to the default handling)"
-    }
+    },
+    "listSeparator": ", "
   },
   "documentMail": {
     "subject": "{doc} {number}",

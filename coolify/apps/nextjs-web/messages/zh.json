@@ -11612,7 +11612,8 @@
       "emailToHintForced": "必填。只发送到这里填写的地址。",
       "emailCcHint": "每个地址单独发送一封邮件（链接按地址分别生成）。",
       "clear": "清除设置（恢复默认处理）"
-    }
+    },
+    "listSeparator": "、"
   },
   "documentMail": {
     "subject": "{doc} {number} 的发送",
