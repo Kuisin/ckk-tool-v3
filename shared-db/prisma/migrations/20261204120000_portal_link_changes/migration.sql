@@ -58,6 +58,7 @@ CREATE TRIGGER purge_children_after_delete AFTER DELETE ON "app"."portal_link_ch
   FOR EACH ROW EXECUTE FUNCTION "app".purge_document_children('portal_link_changes', 'col', 'id');
 
 -- ─── 承認フローの対象に「社外アクセスの変更」を足す ──────────────────────
+-- allow-destructive: CHECK を落として値を 1 つ足して張り直すだけ。旧アプリは新しい値を書かないので、張り直した後も旧アプリの書き込みはすべて通る（加工プログラムの変更・指示書の打ち切りと同じ手順）。
 ALTER TABLE "app"."approval_flows" DROP CONSTRAINT IF EXISTS "approval_flows_target_type_check";
 ALTER TABLE "app"."approval_flows" ADD CONSTRAINT "approval_flows_target_type_check"
   CHECK (target_type = ANY (ARRAY[
