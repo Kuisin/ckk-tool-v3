@@ -52,6 +52,32 @@ promotion PR is merged.
 Locally you still prune yourself: `git fetch --prune`, then
 `git branch -d <branch>` (or `git branch -vv | grep ': gone]'` to find them all).
 
+## コミット・PR の書き方（dev へ入れるもの — required）
+
+**dev → main の昇格 PR の本文は、dev へ入った PR とコミットから機械的に作られる**
+（`.github/workflows/promotion-pr.yml` → `tools/ci/promotion-pr-body.sh`。**AI は使わない**
+— 要約に書いていない変更が混ざらず、同じ履歴からは同じ本文が出る）。そのスクリプトが
+読むのは次の 2 つだけなので、**dev 向けのコミットと PR はこの形で書くこと**。書かなければ
+昇格 PR には題名しか出ない。
+
+- **PR 題名 = Conventional Commits**: `type(scope): 何が変わるか`。`type` は
+  `feat` / `fix` / `perf` / `refactor` / `docs` / `test` / `ci` / `build` / `chore` の
+  どれか（昇格 PR はこれで節を分ける。それ以外は「その他」に落ちる）。`scope` は
+  アプリや領域（`portal` / `kiosk` / `db` / `billing` …）。題名は**結果**を書く
+  （「〜を直した」ではなく「〜が届くように」）。
+- **PR 本文の先頭に `## 変更点`** を置き、**最上位の箇条書き 1 行 = 変更 1 つ**で書く。
+  昇格 PR はこの節の最上位の `- ` 行だけを引用する（PR ごとに最大 8 行。入れ子・段落・
+  コードブロックは引用されない）。各行は**利用者や運用担当が読んで分かる言葉で、
+  何がどう変わるか**を書く — ファイル名や関数名の羅列にしない（それは後ろの節へ）。
+  画面・権限・DB・デプロイ手順に効く変更は必ず 1 行にする。
+- 本文の残りは `## なぜ`（背景）、`## 確認`（`pnpm check` の結果など）。詳細な実装の
+  説明はここ。`.github/pull_request_template.md` がこの形。
+- **コミットも同じ規約**: 件名 `type(scope): 要約`（1 行・72 文字目安）、本文に「なぜ」。
+  1 コミット = 1 つの変更（「Always commit per feature」）。「wip」「fix」だけの件名は
+  作らない — PR を通らずに dev へ入ったコミットは件名がそのまま昇格 PR に並ぶ。
+- 英語の既存見出し（`## What changes` / `## Changes`）も読めるが、新しく書くときは
+  `## 変更点`。
+
 ## Project Overview
 
 Manufacturing Company Business Management System — a Next.js fullstack monolith covering sales, purchasing, production, shipping, billing, and master data. Specs live in `_specs/`; implementation follows those documents.
