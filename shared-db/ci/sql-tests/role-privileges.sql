@@ -99,6 +99,7 @@ DECLARE
     'document_mail_deliveries.open_token_hash:SELECT', 'document_mail_deliveries.sent_at:SELECT',
     'document_mail_deliveries.last_opened_at:SELECT', 'document_mail_deliveries.open_count:SELECT',
     'document_mail_deliveries.open_count:UPDATE', 'document_mail_deliveries.last_opened_at:UPDATE',
+    'portal_display_settings.id:SELECT',
     'portal_display_settings.resource_type:SELECT', 'portal_display_settings.bp_id:SELECT',
     'portal_display_settings.show_status:SELECT', 'portal_display_settings.number_display:SELECT',
     'portal_access_logs.id:SELECT', 'login_attempts.id:SELECT',

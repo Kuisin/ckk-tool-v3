@@ -297,7 +297,8 @@ GRANT SELECT (id, resource_type, resource_id, link_id, open_token_hash, sent_at,
   ON app.document_mail_deliveries TO portal;
 GRANT UPDATE (open_count, last_opened_at) ON app.document_mail_deliveries TO portal;
 -- 書類の見せ方（状態を出すか・番号の出し方 — lib/portal-display.ts）。読むだけ。
-GRANT SELECT (resource_type, bp_id, show_status, number_display)
+-- id も要る: Prisma は select に無くても主キーを読みに行く（無いと permission denied）。
+GRANT SELECT (id, resource_type, bp_id, show_status, number_display)
   ON app.portal_display_settings TO portal;
 
 -- 記録は書くだけ（RETURNING のため id だけ読める）。

@@ -32,14 +32,17 @@ import {
 
 /** 1 リクエストで何度呼んでも 1 回だけ読む（一覧 + 関連書類で重ねて使うため）。 */
 export const loadDisplayRows = cache(async (): Promise<DisplayRow[]> => {
-  return prisma.portalDisplaySetting.findMany({
+  const rows = await prisma.portalDisplaySetting.findMany({
+    // id は主キーで、portal ロールにも読ませてある（grants.sql）。
     select: {
+      id: true,
       resourceType: true,
       bpId: true,
       showStatus: true,
       numberDisplay: true,
     },
   });
+  return rows.map(({ id: _id, ...r }) => r);
 });
 
 /** 見せ方を決める書類 1 件の材料。 */
