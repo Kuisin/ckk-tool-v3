@@ -22,7 +22,6 @@ import {
   Stack,
   Table,
   Text,
-  Title,
 } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -117,7 +116,7 @@ export function DispatchAnalyticsPanel() {
 
   return (
     <Stack gap="md">
-      <Title order={5}>{tr("dispatch.analytics.title")}</Title>
+      {/* 見出しはタブ（XP11「送付分析」）が兼ねる。 */}
       <Text c="dimmed" size="xs">
         {tr("dispatch.analytics.description")}
       </Text>

@@ -829,7 +829,8 @@
     "workOrderAbort": "指示書の打ち切り",
     "designProgramChange": "加工プログラムの変更",
     "portalLinkChange": "社外アクセスの変更",
-    "reasonRequired": "理由を入力してください"
+    "reasonRequired": "理由を入力してください",
+    "pageRange": "{total} 件中 {from}〜{to} 件"
   },
   "shell": {
     "appsLabel": "アプリ",
@@ -4943,7 +4944,11 @@
       "nothingHasBeenViewedYet": "まだ何も閲覧されていません。",
       "ipAddress": "IP アドレス",
       "documentLinks": "書類リンク",
-      "documentLinksIntro": "アカウントに紐づかないリンク（書類の「ポータル共有」や見積書のメール送付で発行したもの）も含め、直近 100 件を表示します。"
+      "documentLinksIntro": "アカウントに紐づかないリンク（書類の「ポータル共有」や見積書のメール送付で発行したもの）も含め、直近 100 件を表示します。",
+      "tabAccounts": "アカウント",
+      "tabLinks": "書類リンク",
+      "tabAnalytics": "送付分析",
+      "tabSettings": "既定の設定"
     },
     "privileged": {
       "approveTab": "承認する",

@@ -11,10 +11,11 @@
  * 置く操作は失効だけ（アクセスを減らす操作。承認は要らない）。
  */
 
-import { Badge, Card, Group, Stack, Text, Title } from "@mantine/core";
+import { Badge, Card, Group, Stack, Text } from "@mantine/core";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { DangerButton } from "@/components/ui/buttons";
+import { PagedFooter, usePaged } from "@/components/ui/ClientPagination";
 import { docNo } from "@/lib/doc-number";
 import {
   isPortalDocumentType,
@@ -26,6 +27,7 @@ import type { PortalLinkView } from "./PortalAccountDetailView";
 export function PortalLinksPanel({ links }: { links: PortalLinkView[] }) {
   const tr = useTranslations();
   const router = useRouter();
+  const paged = usePaged(links, 10);
 
   // 失効は削除の申請（理由必須・承認を通す。段が無ければその場で失効）。
   function revoke(id: string, expiresAt: string) {
@@ -40,7 +42,7 @@ export function PortalLinksPanel({ links }: { links: PortalLinkView[] }) {
 
   return (
     <Stack gap="xs">
-      <Title order={5}>{tr("settings.portal.documentLinks")}</Title>
+      {/* 見出しはタブ（XP11「書類リンク」）が兼ねる。 */}
       <Text c="dimmed" size="xs">
         {tr("settings.portal.documentLinksIntro")}
       </Text>
@@ -50,7 +52,7 @@ export function PortalLinksPanel({ links }: { links: PortalLinkView[] }) {
         </Text>
       ) : (
         <Stack gap="xs">
-          {links.map((l) => (
+          {paged.pageRows.map((l) => (
             <Card key={l.id} padding="sm" radius="md" withBorder>
               <Group gap="sm" justify="space-between" wrap="wrap">
                 <Stack gap={2} style={{ minWidth: 0 }}>
@@ -98,6 +100,7 @@ export function PortalLinksPanel({ links }: { links: PortalLinkView[] }) {
               </Group>
             </Card>
           ))}
+          <PagedFooter paged={paged} />
         </Stack>
       )}
     </Stack>

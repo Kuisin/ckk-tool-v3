@@ -829,7 +829,8 @@
     "workOrderAbort": "工单中止",
     "designProgramChange": "加工程序变更",
     "portalLinkChange": "外部访问的变更",
-    "reasonRequired": "请输入理由"
+    "reasonRequired": "请输入理由",
+    "pageRange": "共 {total} 条，第 {from}〜{to} 条"
   },
   "shell": {
     "appsLabel": "应用",
@@ -4943,7 +4944,11 @@
       "nothingHasBeenViewedYet": "尚未浏览任何内容。",
       "ipAddress": "IP 地址",
       "documentLinks": "单据链接",
-      "documentLinksIntro": "显示最近 100 条链接，包括未关联账号的链接（从单据的“门户共享”或报价单邮件发送中发行的链接）。"
+      "documentLinksIntro": "显示最近 100 条链接，包括未关联账号的链接（从单据的“门户共享”或报价单邮件发送中发行的链接）。",
+      "tabAccounts": "账号",
+      "tabLinks": "单据链接",
+      "tabAnalytics": "发送分析",
+      "tabSettings": "默认设置"
     },
     "privileged": {
       "approveTab": "批准",
