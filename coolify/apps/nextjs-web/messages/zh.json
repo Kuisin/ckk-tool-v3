@@ -5661,7 +5661,8 @@
     },
     "portalOrderTable": {
       "orderNumber": "订单编号",
-      "status": "状况"
+      "status": "状况",
+      "lineCount": "明细 {count} 项"
     },
     "portalShell": {
       "cKKPartnerPortal": "CKK 客户门户"
@@ -5675,7 +5676,8 @@
       "issueMessage": "如果您输入的邮箱地址已注册，验证码已发送。请在 10 分钟内输入。如未收到，请检查垃圾邮件文件夹，并联系您的销售负责人。"
     },
     "common": {
-      "relatedDocuments": "关联单据"
+      "relatedDocuments": "关联单据",
+      "backTo": "返回{label}"
     },
     "home": {
       "greeting": "{name} 您好",
@@ -5715,7 +5717,7 @@
       "colDescription": "内容",
       "pageHome": "显示最近开具的单据和进行中的订单件数。",
       "pageDocuments": "按单据种类显示列表。点击各行可查看明细并下载 PDF。",
-      "pageOrders": "按订单明细显示当前的进度。",
+      "pageOrders": "按订单（订单确认书）分组，显示各明细当前的进度。",
       "pageForms": "如有我司请您回答的问卷等，会在此显示。",
       "documentsTitle": "单据种类",
       "colDocument": "单据",
@@ -5747,7 +5749,8 @@
       "link1": "我司通过邮件发送单据时，可能会附上仅能查看该单据的链接。链接有有效期。",
       "link2": "需要身份验证的链接，打开时会向您登记的邮箱地址发送验证码。",
       "helpTitle": "联系我们",
-      "help1": "如无法登录、找不到单据，或对单据内容有疑问，请联系我司负责人。"
+      "help1": "如无法登录、找不到单据，或对单据内容有疑问，请联系我司负责人。",
+      "loginScreen": "登录画面"
     }
   },
   "master": {

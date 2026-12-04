@@ -16,7 +16,11 @@ import { requirePortalView } from "@/lib/portal-page";
 
 export const dynamic = "force-dynamic";
 
-export default async function PortalDocumentsPage() {
+export default async function PortalDocumentsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string | string[] }>;
+}) {
   const tr = await getTranslations();
   const gate = await requirePortalView();
   if (!gate.ok) return gate.view;
@@ -31,7 +35,11 @@ export default async function PortalDocumentsPage() {
   return (
     <Stack gap="md">
       <Title order={3}>{tr("portal.documents.document")}</Title>
-      <PortalDocumentTabs groups={groups} />
+      {/* 書類の詳細の「戻る」は ?tab=<種別> で来る — 開いていたタブへ戻す。 */}
+      <PortalDocumentTabs
+        groups={groups}
+        initialTab={[(await searchParams).tab].flat()[0] ?? null}
+      />
     </Stack>
   );
 }

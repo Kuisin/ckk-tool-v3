@@ -7,12 +7,32 @@
  * データは何も読まない。本文は PortalHelp（クライアント部品）。
  */
 
+import { Stack } from "@mantine/core";
+import { getTranslations } from "next-intl/server";
+import { PortalBackLink } from "@/components/portal/PortalDetail";
 import { PortalHelp } from "@/components/portal/PortalHelp";
+import { getPortalSession } from "@/lib/portal-auth";
 import { requirePortalFeature } from "@/lib/portal-page";
 
 export const dynamic = "force-dynamic";
 
-export default function PortalHelpPage() {
+export default async function PortalHelpPage() {
   requirePortalFeature();
-  return <PortalHelp />;
+  const tr = await getTranslations();
+  // 戻り先: ログイン済みならホーム、まだならログイン画面（ここへはログイン画面の
+  // リンクから来ることが多い）。
+  const session = await getPortalSession();
+  return (
+    <Stack gap="md">
+      {session?.accountId ? (
+        <PortalBackLink href="/portal" label={tr("shell.home")} />
+      ) : (
+        <PortalBackLink
+          href="/portal/login"
+          label={tr("portal.help.loginScreen")}
+        />
+      )}
+      <PortalHelp />
+    </Stack>
+  );
 }

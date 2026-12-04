@@ -5661,7 +5661,8 @@
     },
     "portalOrderTable": {
       "orderNumber": "Order number",
-      "status": "Status"
+      "status": "Status",
+      "lineCount": "Lines: {count}"
     },
     "portalShell": {
       "cKKPartnerPortal": "CKK partner portal"
@@ -5675,7 +5676,8 @@
       "issueMessage": "If the email address you entered is registered, a verification code has been sent. Enter it within 10 minutes. If it does not arrive, check your spam folder and contact your sales representative."
     },
     "common": {
-      "relatedDocuments": "Related documents"
+      "relatedDocuments": "Related documents",
+      "backTo": "Back to {label}"
     },
     "home": {
       "greeting": "Hello, {name}",
@@ -5715,7 +5717,7 @@
       "colDescription": "Description",
       "pageHome": "Recently issued documents and the number of orders in progress.",
       "pageDocuments": "A list for each document type. Press a row to see its lines and download the PDF.",
-      "pageOrders": "The current progress of each order line.",
+      "pageOrders": "The current progress of each line, grouped by order (order acceptance).",
       "pageForms": "Shown when we have asked you to respond to a survey or similar form.",
       "documentsTitle": "Document types",
       "colDocument": "Document",
@@ -5747,7 +5749,8 @@
       "link1": "When we send a document by email, we may include a link that opens only that document. Links have an expiry date.",
       "link2": "For links that require identity verification, we send a verification code to your registered address when you open them.",
       "helpTitle": "Contact",
-      "help1": "If you cannot log in, cannot find a document, or have a question about a document, please contact your representative."
+      "help1": "If you cannot log in, cannot find a document, or have a question about a document, please contact your representative.",
+      "loginScreen": "the login screen"
     }
   },
   "master": {

@@ -13,6 +13,7 @@
 
 import {
   Anchor,
+  Button,
   Card,
   Group,
   SimpleGrid,
@@ -43,13 +44,19 @@ export function PortalBackLink({
   href: string;
   label: string;
 }) {
+  const tr = useTranslations();
+  // 以前は小さな文字リンクで、戻れることに気づかれにくかった。ボタンにする。
   return (
-    <Anchor component={Link} href={href} size="sm" w="fit-content">
-      <Group gap={2} wrap="nowrap">
-        <IconChevronLeft size={14} />
-        {label}
-      </Group>
-    </Anchor>
+    <Button
+      component={Link}
+      href={href}
+      leftSection={<IconChevronLeft size={16} />}
+      size="sm"
+      variant="default"
+      w="fit-content"
+    >
+      {tr("portal.common.backTo", { label })}
+    </Button>
   );
 }
 
