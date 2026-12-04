@@ -28,6 +28,7 @@ import {
   PORTAL_DOCUMENT_PERMISSION,
   PORTAL_DOCUMENT_TYPES,
 } from "@/lib/portal-documents-core";
+import { sendPortalInvitation } from "@/lib/portal-invite";
 import { documentLinkExpiry } from "@/lib/portal-link-terms";
 import { mintPortalLink, type PortalLinkPolicy } from "@/lib/portal-links";
 import { sendPortalEmailChangedMail } from "@/lib/portal-mail";
@@ -348,6 +349,30 @@ export async function changePortalAccountEmail(
       prismaErrorMessage(e, tr("settings.portalActions.updateFailed"), tr),
     );
   }
+}
+
+/**
+ * ご案内メールを送る（ログイン画面の URL と入り方。確認コードは載せない）。
+ * 承認は要らない — 送り先は登録済みのアドレスで、送っても誰のアクセスも
+ * 増えない（有効化は別の操作で、承認を通している）。
+ */
+export async function sendPortalInvite(
+  id: string,
+): Promise<ActionResult<{ to: string }>> {
+  const tr = await getTranslations();
+  const off = featureOff(tr);
+  if (off) return actionError(off);
+  const authz = await checkPermission("portal_admin", "UPDATE");
+  if (!authz.ok) return actionError(authz.error);
+  const r = await sendPortalInvitation(id);
+  if (!r.ok) return actionError(tr(`portalInvite.reason.${r.reason}`));
+  await recordAudit({
+    action: "UPDATE",
+    tableName: "portal_accounts",
+    recordId: id,
+    after: { invitationSentTo: maskEmail(r.to) },
+  });
+  return actionOk({ to: maskEmail(r.to) });
 }
 
 function grantSchema(tr: Awaited<ReturnType<typeof getTranslations>>) {

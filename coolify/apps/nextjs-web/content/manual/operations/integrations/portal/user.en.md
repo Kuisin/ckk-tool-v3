@@ -90,6 +90,15 @@ You can check the current scope under 「**共有範囲**」 (Sharing scope) on 
 
 > 💡 There is no button for adding a sharing scope later. To change the scope, create the account again.
 
+## Sending the invitation email
+
+Instead of the printed guide you can email the same content. Press 「**案内メール**」 (Invite email) on the person's row in the list or on the detail screen, check the (masked) address, and press 「**送る**」 (Send).
+
+- The email has the login page URL (it opens with the email address filled in), how to log in with a verification code, what they can see, and the sales rep's contact. **No verification code is included.** If it is forwarded, only the owner of the address can log in.
+- It is written in the partner's **document language**. Replies go to the sales rep.
+- It can be sent **only to enabled accounts**. No approval is needed (sending it grants no one any access).
+- Sending is recorded in the audit log.
+
 ## Handing over the user guide PDF
 
 A sheet that tells the contact person how to get into the portal. It has a QR code that opens the login screen. The guide is produced in the business partner's language.

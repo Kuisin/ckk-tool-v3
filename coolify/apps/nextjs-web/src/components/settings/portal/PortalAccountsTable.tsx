@@ -10,10 +10,12 @@ import {
   Alert,
   Anchor,
   Badge,
+  Box,
   Button,
   Card,
   Checkbox,
   Code,
+  Divider,
   Group,
   Modal,
   Select,
@@ -36,6 +38,8 @@ import {
   issueBackupCodes,
 } from "@/app/(dashboard)/integration/portal/actions";
 import { PortalGuideButton } from "@/components/settings/portal/PortalGuideButton";
+import { PortalInviteButton } from "@/components/settings/portal/PortalInviteButton";
+import { useIsMobile } from "@/hooks/useViewport";
 import type { PortalAccountRow } from "@/lib/portal-admin";
 
 type Option = { value: string; label: string };
@@ -52,6 +56,7 @@ export function PortalAccountsTable({
   canIssueBackup?: boolean;
 }) {
   const tr = useTranslations();
+  const isMobile = useIsMobile();
   const [pending, start] = useTransition();
   const [creating, setCreating] = useState(false);
   const [bpId, setBpId] = useState<string | null>(null);
@@ -97,10 +102,94 @@ export function PortalAccountsTable({
     });
   }
 
+  // 行の操作（表と、狭い画面の 1 行 = 1 ブロックで同じものを出す）。
+  const renderActions = (a: PortalAccountRow) => (
+    <Group gap="xs" wrap="wrap">
+      {a.isActive ? (
+        <Button
+          loading={pending}
+          onClick={() =>
+            start(async () =>
+              notify(
+                await deactivatePortalAccount(
+                  a.id,
+                  tr("settings.portal.disabledFromTheAdminScreen"),
+                ),
+                tr("settings.portal.disabled"),
+              ),
+            )
+          }
+          size="compact-xs"
+          variant="default"
+        >
+          {tr("settings.portal.disable")}
+        </Button>
+      ) : (
+        <Button
+          disabled={!canActivate}
+          loading={pending}
+          onClick={() =>
+            start(async () =>
+              notify(
+                await activatePortalAccount(a.id),
+                tr("settings.portal.enabled"),
+              ),
+            )
+          }
+          size="compact-xs"
+          title={
+            canActivate
+              ? undefined
+              : tr(
+                  "settings.portal.enablingRequiresPrivilegedAccessSy0gApproval",
+                )
+          }
+        >
+          {tr("settings.portal.enable")}
+        </Button>
+      )}
+      {a.isActive ? (
+        <PortalInviteButton
+          accountId={a.id}
+          compact
+          maskedEmail={a.maskedEmail}
+        />
+      ) : null}
+      {a.isActive ? (
+        <PortalGuideButton
+          accountId={a.id}
+          compact
+          label={tr("settings.portalGuide.guide")}
+        />
+      ) : null}
+      <Button
+        disabled={!canIssueBackup}
+        loading={pending}
+        onClick={() =>
+          start(async () => {
+            const res = await issueBackupCodes(a.id);
+            if (res.ok) setIssued(res.data.codes);
+            notify(res, tr("settings.portal.aBackupCodeWasIssued"));
+          })
+        }
+        size="compact-xs"
+        title={
+          canIssueBackup
+            ? undefined
+            : tr("settings.portal.issuingRequiresPrivilegedAccessSy0gApproval")
+        }
+        variant="default"
+      >
+        {tr("common.backupCode")}
+      </Button>
+    </Group>
+  );
+
   return (
     <Stack gap="md">
       <Group justify="flex-end">
         <Button
+          fullWidth={isMobile}
           leftSection={<IconPlus size={14} />}
           onClick={() => setCreating(true)}
         >
@@ -108,153 +197,132 @@ export function PortalAccountsTable({
         </Button>
       </Group>
 
-      <Card padding="md" radius="md" withBorder>
-        <Table highlightOnHover striped withTableBorder>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>{tr("common.businessPartners")}</Table.Th>
-              <Table.Th>{tr("common.assignee")}</Table.Th>
-              <Table.Th>{tr("common.email")}</Table.Th>
-              <Table.Th>{tr("common.status")}</Table.Th>
-              <Table.Th>{tr("common.lastLogin")}</Table.Th>
-              <Table.Th>{tr("common.actions")}</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {accounts.length === 0 ? (
-              <Table.Tr>
-                <Table.Td colSpan={6}>
-                  <Text c="dimmed" size="sm">
-                    {tr("settings.portal.thereAreNoAccountsYet")}
-                  </Text>
-                </Table.Td>
-              </Table.Tr>
-            ) : (
-              accounts.map((a) => (
-                <Table.Tr key={a.id}>
-                  <Table.Td>
-                    <Text size="sm">{a.bpName}</Text>
-                  </Table.Td>
-                  <Table.Td>
-                    {/* 共有範囲・閲覧記録・発行済みリンクは詳細で読む。 */}
-                    <Anchor
-                      component={Link}
-                      href={`/integration/portal/${a.id}`}
-                      size="sm"
+      {isMobile ? (
+        <Card padding="sm" radius="md" withBorder>
+          {accounts.length === 0 ? (
+            <Text c="dimmed" size="sm">
+              {tr("settings.portal.thereAreNoAccountsYet")}
+            </Text>
+          ) : (
+            <Stack gap={0}>
+              {accounts.map((a, idx) => (
+                <Box key={a.id}>
+                  {idx > 0 && <Divider />}
+                  <Stack gap={6} py="sm">
+                    <Group
+                      align="flex-start"
+                      gap="sm"
+                      justify="space-between"
+                      wrap="nowrap"
                     >
-                      {a.displayName}
-                    </Anchor>
-                  </Table.Td>
-                  <Table.Td>
-                    <Text c="dimmed" ff="monospace" size="xs">
-                      {a.maskedEmail}
-                    </Text>
-                  </Table.Td>
-                  <Table.Td>
-                    <Badge
-                      color={a.isActive ? "green" : "gray"}
-                      size="sm"
-                      variant="light"
-                    >
-                      {a.isActive
-                        ? tr("common.enabled")
-                        : tr("common.disabled3")}
-                    </Badge>
-                  </Table.Td>
-                  <Table.Td>
-                    <Text c="dimmed" size="xs">
-                      {a.lastLoginAt?.slice(0, 10) ?? "—"}
-                    </Text>
-                  </Table.Td>
-                  <Table.Td>
-                    <Group gap="xs">
-                      {a.isActive ? (
-                        <Button
-                          loading={pending}
-                          onClick={() =>
-                            start(async () =>
-                              notify(
-                                await deactivatePortalAccount(
-                                  a.id,
-                                  tr(
-                                    "settings.portal.disabledFromTheAdminScreen",
-                                  ),
-                                ),
-                                tr("settings.portal.disabled"),
-                              ),
-                            )
-                          }
-                          size="compact-xs"
-                          variant="default"
+                      <Stack gap={2} style={{ minWidth: 0 }}>
+                        <Anchor
+                          component={Link}
+                          fw={600}
+                          href={`/integration/portal/${a.id}`}
+                          size="sm"
                         >
-                          {tr("settings.portal.disable")}
-                        </Button>
-                      ) : (
-                        <Button
-                          disabled={!canActivate}
-                          loading={pending}
-                          onClick={() =>
-                            start(async () =>
-                              notify(
-                                await activatePortalAccount(a.id),
-                                tr("settings.portal.enabled"),
-                              ),
-                            )
-                          }
-                          size="compact-xs"
-                          title={
-                            canActivate
-                              ? undefined
-                              : tr(
-                                  "settings.portal.enablingRequiresPrivilegedAccessSy0gApproval",
-                                )
-                          }
+                          {a.displayName}
+                        </Anchor>
+                        <Text c="dimmed" size="xs" truncate>
+                          {a.bpName}
+                        </Text>
+                        <Text c="dimmed" ff="monospace" size="xs" truncate>
+                          {a.maskedEmail}
+                        </Text>
+                      </Stack>
+                      <Stack align="flex-end" gap={4} style={{ flexShrink: 0 }}>
+                        <Badge
+                          color={a.isActive ? "green" : "gray"}
+                          size="sm"
+                          variant="light"
                         >
-                          {tr("settings.portal.enable")}
-                        </Button>
-                      )}
-                      {a.isActive ? (
-                        <PortalGuideButton
-                          accountId={a.id}
-                          compact
-                          label={tr("settings.portalGuide.guide")}
-                        />
-                      ) : null}
-                      <Button
-                        disabled={!canIssueBackup}
-                        loading={pending}
-                        onClick={() =>
-                          start(async () => {
-                            const res = await issueBackupCodes(a.id);
-                            if (res.ok) setIssued(res.data.codes);
-                            notify(
-                              res,
-                              tr("settings.portal.aBackupCodeWasIssued"),
-                            );
-                          })
-                        }
-                        size="compact-xs"
-                        title={
-                          canIssueBackup
-                            ? undefined
-                            : tr(
-                                "settings.portal.issuingRequiresPrivilegedAccessSy0gApproval",
-                              )
-                        }
-                        variant="default"
-                      >
-                        {tr("common.backupCode")}
-                      </Button>
+                          {a.isActive
+                            ? tr("common.enabled")
+                            : tr("common.disabled3")}
+                        </Badge>
+                        <Text c="dimmed" size="xs">
+                          {a.lastLoginAt?.slice(0, 10) ?? "—"}
+                        </Text>
+                      </Stack>
                     </Group>
+                    {renderActions(a)}
+                  </Stack>
+                </Box>
+              ))}
+            </Stack>
+          )}
+        </Card>
+      ) : (
+        <Card padding="md" radius="md" withBorder>
+          <Table highlightOnHover striped withTableBorder>
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>{tr("common.businessPartners")}</Table.Th>
+                <Table.Th>{tr("common.assignee")}</Table.Th>
+                <Table.Th>{tr("common.email")}</Table.Th>
+                <Table.Th>{tr("common.status")}</Table.Th>
+                <Table.Th>{tr("common.lastLogin")}</Table.Th>
+                <Table.Th>{tr("common.actions")}</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {accounts.length === 0 ? (
+                <Table.Tr>
+                  <Table.Td colSpan={6}>
+                    <Text c="dimmed" size="sm">
+                      {tr("settings.portal.thereAreNoAccountsYet")}
+                    </Text>
                   </Table.Td>
                 </Table.Tr>
-              ))
-            )}
-          </Table.Tbody>
-        </Table>
-      </Card>
+              ) : (
+                accounts.map((a) => (
+                  <Table.Tr key={a.id}>
+                    <Table.Td>
+                      <Text size="sm">{a.bpName}</Text>
+                    </Table.Td>
+                    <Table.Td>
+                      {/* 共有範囲・閲覧記録・発行済みリンクは詳細で読む。 */}
+                      <Anchor
+                        component={Link}
+                        href={`/integration/portal/${a.id}`}
+                        size="sm"
+                      >
+                        {a.displayName}
+                      </Anchor>
+                    </Table.Td>
+                    <Table.Td>
+                      <Text c="dimmed" ff="monospace" size="xs">
+                        {a.maskedEmail}
+                      </Text>
+                    </Table.Td>
+                    <Table.Td>
+                      <Badge
+                        color={a.isActive ? "green" : "gray"}
+                        size="sm"
+                        variant="light"
+                      >
+                        {a.isActive
+                          ? tr("common.enabled")
+                          : tr("common.disabled3")}
+                      </Badge>
+                    </Table.Td>
+                    <Table.Td>
+                      <Text c="dimmed" size="xs">
+                        {a.lastLoginAt?.slice(0, 10) ?? "—"}
+                      </Text>
+                    </Table.Td>
+                    <Table.Td>{renderActions(a)}</Table.Td>
+                  </Table.Tr>
+                ))
+              )}
+            </Table.Tbody>
+          </Table>
+        </Card>
+      )}
 
       <Modal
+        fullScreen={isMobile}
         onClose={() => setCreating(false)}
         opened={creating}
         title={tr("settings.portal.createAPortalAccount")}
