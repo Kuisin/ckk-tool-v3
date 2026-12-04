@@ -8,7 +8,7 @@
 #                                                   app-dev.ckk-tool.co.jp = legacy alias)
 #   app.ckk-tool.co.jp      -> http://web-main:3000   (nextjs-web main/production app
 #                                                   via relay -> Coolify :3005)
-#   app-ex-dev.ckk-tool.co.jp -> http://portal:3000      (取引先ポータル dev — 社外向け。
+#   app-ex-dev.ckk-tool.co.jp -> http://portal-dev:3000  (取引先ポータル dev — 社外向け。
 #   app-ex.ckk-tool.co.jp     -> http://portal-main:3000  ポータルしか入っていない別イメージ。
 #                                                   **最終形ではトンネルに出す業務アプリは
 #                                                   この 2 つだけ** — app / app-dev は外して

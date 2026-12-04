@@ -65,10 +65,10 @@ set_env() { # app_name key value — 既にあれば値を更新する
   uuid=$(api GET /applications | jq -r ".[] | select(.name == \"$app\") | .uuid" | head -1)
   [ -n "$uuid" ] || { echo "!! app not found: $app"; return 1; }
   if api GET "/applications/$uuid/envs" | jq -e ".[] | select(.key == \"$key\")" >/dev/null; then
-    api PATCH "/applications/$uuid/envs" -d "{\"key\": \"$key\", \"value\": \"$value\"}" >/dev/null
+    api PATCH "/applications/$uuid/envs" -d "{\"key\": \"$key\", \"value\": \"$value\", \"is_buildtime\": false}" >/dev/null
     echo "$app: $key updated (redeploy to apply)"
   else
-    api POST "/applications/$uuid/envs" -d "{\"key\": \"$key\", \"value\": \"$value\"}" >/dev/null
+    api POST "/applications/$uuid/envs" -d "{\"key\": \"$key\", \"value\": \"$value\", \"is_buildtime\": false}" >/dev/null
     echo "$app: $key added (redeploy to apply)"
   fi
 }

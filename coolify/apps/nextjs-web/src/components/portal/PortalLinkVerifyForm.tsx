@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Stack, Text, TextInput } from "@mantine/core";
+import { Alert, Button, Stack, Text } from "@mantine/core";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
@@ -8,6 +8,7 @@ import {
   requestLinkOtp,
   verifyLinkOtp,
 } from "@/app/(portal)/portal/d/[token]/actions";
+import { OtpCodeInput } from "./OtpCodeInput";
 
 export function PortalLinkVerifyForm({ token }: { token: string }) {
   const tr = useTranslations();
@@ -31,13 +32,13 @@ export function PortalLinkVerifyForm({ token }: { token: string }) {
     });
   }
 
-  function verify() {
+  function verify(value: string = code) {
     setError(null);
     start(async () => {
       const fd = new FormData();
       fd.set("token", token);
       fd.set("challengeRef", challengeRef ?? "");
-      fd.set("code", code);
+      fd.set("code", value);
       const res = await verifyLinkOtp(fd);
       if (res.ok) {
         router.replace(res.href);
@@ -66,15 +67,13 @@ export function PortalLinkVerifyForm({ token }: { token: string }) {
         </Button>
       ) : (
         <>
-          <TextInput
-            autoComplete="one-time-code"
-            autoFocus
-            label={tr("common.verificationCode")}
-            onChange={(e) => setCode(e.currentTarget.value)}
-            placeholder="ABCD-EFGH"
+          <OtpCodeInput
+            disabled={pending}
+            onChange={setCode}
+            onComplete={verify}
             value={code}
           />
-          <Button fullWidth loading={pending} onClick={verify}>
+          <Button fullWidth loading={pending} onClick={() => verify()}>
             {tr("portal.portalLinkVerifyForm.openTheDocument")}
           </Button>
         </>

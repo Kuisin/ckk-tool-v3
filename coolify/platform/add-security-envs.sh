@@ -61,7 +61,7 @@ add_env_if_missing() { # app_name key value
   if api GET "/applications/$uuid/envs" | jq -e ".[] | select(.key == \"$key\")" >/dev/null; then
     echo "$app: $key already set"
   else
-    api POST "/applications/$uuid/envs" -d "{\"key\": \"$key\", \"value\": \"$value\"}" >/dev/null \
+    api POST "/applications/$uuid/envs" -d "{\"key\": \"$key\", \"value\": \"$value\", \"is_buildtime\": false}" >/dev/null \
       && echo "$app: $key added (redeploy to apply)"
   fi
 }

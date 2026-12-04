@@ -52,6 +52,32 @@ promotion PR is merged.
 Locally you still prune yourself: `git fetch --prune`, then
 `git branch -d <branch>` (or `git branch -vv | grep ': gone]'` to find them all).
 
+## コミット・PR の書き方（dev へ入れるもの — required）
+
+**dev → main の昇格 PR の本文は、dev へ入った PR とコミットから機械的に作られる**
+（`.github/workflows/promotion-pr.yml` → `tools/ci/promotion-pr-body.sh`。**AI は使わない**
+— 要約に書いていない変更が混ざらず、同じ履歴からは同じ本文が出る）。そのスクリプトが
+読むのは次の 2 つだけなので、**dev 向けのコミットと PR はこの形で書くこと**。書かなければ
+昇格 PR には題名しか出ない。
+
+- **PR 題名 = Conventional Commits**: `type(scope): 何が変わるか`。`type` は
+  `feat` / `fix` / `perf` / `refactor` / `docs` / `test` / `ci` / `build` / `chore` の
+  どれか（昇格 PR はこれで節を分ける。それ以外は「その他」に落ちる）。`scope` は
+  アプリや領域（`portal` / `kiosk` / `db` / `billing` …）。題名は**結果**を書く
+  （「〜を直した」ではなく「〜が届くように」）。
+- **PR 本文の先頭に `## 変更点`** を置き、**最上位の箇条書き 1 行 = 変更 1 つ**で書く。
+  昇格 PR はこの節の最上位の `- ` 行だけを引用する（PR ごとに最大 8 行。入れ子・段落・
+  コードブロックは引用されない）。各行は**利用者や運用担当が読んで分かる言葉で、
+  何がどう変わるか**を書く — ファイル名や関数名の羅列にしない（それは後ろの節へ）。
+  画面・権限・DB・デプロイ手順に効く変更は必ず 1 行にする。
+- 本文の残りは `## なぜ`（背景）、`## 確認`（`pnpm check` の結果など）。詳細な実装の
+  説明はここ。`.github/pull_request_template.md` がこの形。
+- **コミットも同じ規約**: 件名 `type(scope): 要約`（1 行・72 文字目安）、本文に「なぜ」。
+  1 コミット = 1 つの変更（「Always commit per feature」）。「wip」「fix」だけの件名は
+  作らない — PR を通らずに dev へ入ったコミットは件名がそのまま昇格 PR に並ぶ。
+- 英語の既存見出し（`## What changes` / `## Changes`）も読めるが、新しく書くときは
+  `## 変更点`。
+
 ## Project Overview
 
 Manufacturing Company Business Management System — a Next.js fullstack monolith covering sales, purchasing, production, shipping, billing, and master data. Specs live in `_specs/`; implementation follows those documents.
@@ -102,7 +128,8 @@ hand).
 (CI starts on "Ready for review"), and the `changes` job (`tools/ci/changed-areas.sh`,
 tested by `changed-areas.test.sh`) skips jobs whose area the PR didn't touch — e.g.
 docs/manual/spec-only PRs skip the 13-minute page crawl. PRs into `main` (promotion)
-and changes to the CI itself always run everything. When in doubt the rules run the
+always run everything; changes to the CI itself run everything except the two Playwright
+jobs (`pages`, `walkthroughs`), which the promotion PR still runs before production. When in doubt the rules run the
 job. That is why the local run matters: a skipped CI job is not a passed one.
 
 **The heavy CI jobs run on our own server, not on GitHub** — `web`, `kiosk`,
@@ -327,7 +354,7 @@ Enforcement is `lib/privileged-access.ts`, layered **after** `decide()` (authz-c
 | `nextjs-web-main` | `main` | `:3005` | `app.ckk-tool.co.jp` |
 | `nextjs-kiosk-dev` | `dev` | `:3006` | `ckk-kiosk-dev.kai-lab.net` |
 | `nextjs-kiosk-main` | `main` | `:3007` | `ckk-kiosk.kai-lab.net` |
-| `nextjs-portal-dev` | `dev` | `:3008` | `app-ex-dev.ckk-tool.co.jp` (alias `portal:3000`) |
+| `nextjs-portal-dev` | `dev` | `:3008` | `app-ex-dev.ckk-tool.co.jp` (alias `portal-dev:3000`) |
 | `nextjs-portal-main` | `main` | `:3009` | `app-ex.ckk-tool.co.jp` (alias `portal-main:3000`) |
 | `po-extract-dev` | `dev` | — (internal) | — (alias `po-extract-dev:8000`) |
 | `po-extract-main` | `main` | — (internal) | — (alias `po-extract-main:8000`) |
@@ -342,6 +369,8 @@ Enforcement is `lib/privileged-access.ts`, layered **after** `decide()` (authz-c
 - Coolify apps run on the external `coolify` docker network; everything they need (`ckk-db-*`, `gotenberg-*`, `seaweedfs-*`, `ollama`) is on it. App env vars are managed in Coolify (not compose).
 - **Coolify renames named volumes** to `<appUUID>_<name>` even when the compose declares `external: true` — so a named volume cannot be shared between apps, and a redeploy can silently come up on an empty one. Anything with data that must survive uses a **host bind mount** instead: `/data/ckk-secrets`, `/data/seaweed-dev`, `/data/seaweed-main`, `/data/ollama`, `/data/open-webui`. Bind mounts pass through Coolify unchanged.
 - dev and production share **nothing**: separate DB, object storage and PDF renderer (`ckk-db-dev`/`-main`, `seaweedfs-dev`/`-main`, `gotenberg-dev`/`-main`). The one accepted exception is `ollama` (a single GPU set).
+
+**Manual screenshots are captured on the server, never committed** (removed from git *and history* 2026-12 — they were 300 MB of it and slowed every Coolify clone). Same shape as the videos below: the Coolify apps `manual-screenshots-dev` / `-main` (`coolify/apps/manual-screenshots/`, registered by `coolify/platform/add-manual-screenshot-apps.sh`) build nextjs-web + nextjs-kiosk into an image with a throwaway Postgres, run `tools/docs-screenshots/scripts/orchestrate.ts --no-build --locales ja,en,zh`, and write `<id>.png` + `manifest.json` to `~/manual-screenshots/{dev,main}`; nextjs-web mounts that read-only (`MANUAL_SHOT_DIR`) and serves `/manual-media/shots/<file>`. They are **split from the app deploy** (watch paths = `manifest.ts` / `screenshots.spec.ts` / `playwright.config.ts` / `orchestrate.ts` / the app dir), so re-capture after a visible UI change with `coolify/platform/deploy.sh manual-screenshots-dev`. A shot that fails keeps its previous image (unlike videos, the rest are still swapped in) and the deployment is marked failed. Shots of things outside nextjs-web (the Metabase dashboards) are taken by hand with `scripts/metabase-demo-shots.sh` and copied to `~/manual-screenshots/<env>/external/`; the recorder carries them over every run. **Do not commit PNGs under `content/manual/assets/screenshots/`** — `.gitignore` and `manual-screenshots-core.test.ts` both stop it.
 
 **Manual videos (業務の通し操作の動画) are recorded on deploy, never committed.** The five process pages (`/manual/<lang>/process/{sales,purchasing,production,shipping,billing}`) each carry a walkthrough video. The scripts live in `tools/docs-screenshots/walkthroughs/` and **one script is both the test and the recording**: `pnpm walk:check` (no pacing) is the CI job `walkthroughs` — it **always runs on the `dev`→`main` promotion PR**, and on dev PRs only when the walkthroughs or a demo seed changed — and `pnpm docs:videos` (paced, cursor + red outline + captions) is what the Coolify apps `manual-videos-dev` / `-main` run at container start. Those apps are **split from the app deploy** (watch paths = the walkthrough scripts + `coolify/apps/manual-videos/**` only, the same idea as `db-migrate`), so an ordinary app push builds nothing extra; after a visible UI change, re-record by hand with `coolify/platform/deploy.sh manual-videos-dev`. The recorder is one container holding a **throwaway Postgres of its own** (it is given no business-DB URL), a prebuilt nextjs-web and Chromium; it writes `<id>.webm` / `.vtt` / `.jpg` + `manifest.json` to a host bind mount (`~/manual-videos/{dev,main}`) **only when every walkthrough passed** — a failure fails the deployment and leaves the previous videos in place. nextjs-web mounts the same directory read-only (`MANUAL_VIDEO_DIR=/data/manual-videos`) and serves it at the public `/manual-media/<file>` (allow-list = ids in `manifest.json` × known extensions; `Range` supported). The page embeds a ```` ```video ```` fence (→ `components/docs/ManualVideo.tsx`), which asks for the manifest at view time and **renders nothing when there is no video** — local dev, CI and an environment without the recorder all read exactly as before. Registration: `coolify/platform/add-manual-video-apps.sh`. Walkthrough rules (UI only — no SQL shortcuts; requester `demo2` ≠ approver `demo_shot`; dates relative to today) are in `tools/docs-screenshots/README.md`.
 

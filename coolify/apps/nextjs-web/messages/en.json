@@ -5387,7 +5387,7 @@
     "portalMail": {
       "viewingContext": "Viewing \"{context}\"",
       "login": "Login",
-      "ckkVerificationCode": "[CKK] Verification code",
+      "verificationCodeSubject": "[CKK] Verification code {code}",
       "theVerificationCodeForWhat": "The verification code for {what} is as follows.",
       "validFor10MinutesEnterIt": "This code is valid for 10 minutes. Enter it on the screen.",
       "ifThisIsUnexpectedDiscard": "If you did not request this, please discard this email.",
@@ -5590,8 +5590,7 @@
       "status": "Status"
     },
     "portalShell": {
-      "cKKPartnerPortal": "CKK partner portal",
-      "chuetsuToolWorks": "Chuetsu Tool Works"
+      "cKKPartnerPortal": "CKK partner portal"
     },
     "linkActions": {
       "otpInvalid": "The verification code is incorrect or has expired.",

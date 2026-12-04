@@ -3,7 +3,7 @@
 # Run ON docker-mac-pro:  bash ~/stacks/coolify/add-portal-apps.sh [dev|main|all]
 #
 # 作るもの:
-#   nextjs-portal-dev   branch dev   host :3008   env development  別名 portal
+#   nextjs-portal-dev   branch dev   host :3008   env development  別名 portal-dev
 #   nextjs-portal-main  branch main  host :3009   env production   別名 portal-main
 #
 # ソースは nextjs-web と同じで、Dockerfile だけが違う
@@ -20,7 +20,7 @@
 #   2. add-db-app-roles.sh を流してある（portal ロールのパスワードと LOGIN）
 #
 # このスクリプトがやらないこと（人が決める・外から見える変更）:
-#   - Cloudflare Tunnel の公開ホスト名（app-ex-dev / app-ex → http://portal:3000 /
+#   - Cloudflare Tunnel の公開ホスト名（app-ex-dev / app-ex → http://portal-dev:3000 /
 #     http://portal-main:3000）。手順は coolify/apps/nextjs-portal/README.md
 #   - app.ckk-tool.co.jp / app-dev を Tunnel から外すこと（同上）
 #
@@ -67,7 +67,9 @@ web_env() { # web_app_name key
 
 set_env() { # uuid app_name key value — 既にあれば値を更新する
   local uuid=$1 app=$2 key=$3 value=$4 body
-  body=$(jq -n --arg k "$key" --arg v "$value" '{key: $k, value: $v}')
+  # 実行時だけ（is_buildtime=false）— ビルド時にすると Coolify が値を Dockerfile の
+  # ARG に書いてデプロイログとイメージの履歴に残す（secure-envs.sh）。
+  body=$(jq -n --arg k "$key" --arg v "$value" '{key: $k, value: $v, is_buildtime: false}')
   if api GET "/applications/$uuid/envs" | jq -e ".[] | select(.key == \"$key\")" >/dev/null; then
     api PATCH "/applications/$uuid/envs" -d "$body" >/dev/null && echo "  $app: $key updated"
   else
@@ -148,10 +150,10 @@ create_portal() { # env_lower ENV_UPPER branch host_port coolify_env alias publi
 }
 
 case "$TARGET" in
-  dev) create_portal dev DEV dev 3008 development portal "https://app-ex-dev.ckk-tool.co.jp" ;;
+  dev) create_portal dev DEV dev 3008 development portal-dev "https://app-ex-dev.ckk-tool.co.jp" ;;
   main) create_portal main MAIN main 3009 production portal-main "https://app-ex.ckk-tool.co.jp" ;;
   all)
-    create_portal dev DEV dev 3008 development portal "https://app-ex-dev.ckk-tool.co.jp"
+    create_portal dev DEV dev 3008 development portal-dev "https://app-ex-dev.ckk-tool.co.jp"
     create_portal main MAIN main 3009 production portal-main "https://app-ex.ckk-tool.co.jp"
     ;;
   *)

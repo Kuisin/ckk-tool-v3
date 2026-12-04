@@ -48,7 +48,7 @@
 #      kot.v_labor, mirroring the live ones (names, joins, aggregations,
 #      layout, and the 3 filters 期間 / 会社 / 時間のグルーピング).
 #   7. Captures all 5 dashboards full-page with Playwright
-#      (capture-metabase-shots.mjs) into content/manual/assets/screenshots/.
+#      (capture-metabase-shots.mjs) into $SHOT_DEST (default .shots-out/ — not in git).
 #   8. Tears down every local container/network. Nothing persists except the
 #      PNGs and this script.
 #
@@ -76,7 +76,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."   # tools/docs-screenshots/
 
 REPO_ROOT="$(cd ../.. && pwd)"
-SHOT_DEST="$REPO_ROOT/coolify/apps/nextjs-web/content/manual/assets/screenshots"
+# 画面イメージは git に入れない。既定は撮影の置き場（tools/docs-screenshots/.shots-out）。
+# サーバーで配るには撮影アプリの置き場（~/manual-screenshots/<env>/external/）へ写す —
+# 撮影アプリは毎回 external/ の PNG を引き継いで manifest.json に載せる
+# （coolify/apps/manual-screenshots/README.md「nextjs-web の外の画面」）:
+#   scp .shots-out/analytics-*.png 192.168.50.15:manual-screenshots/dev/external/
+SHOT_DEST="${SHOT_DEST:-$REPO_ROOT/tools/docs-screenshots/.shots-out}"
 # Every container/network/port is overridable — other worktrees run
 # `pnpm docs:shots` with the same defaults and `docker rm` each other's
 # containers otherwise (see repo memory "throwaway DB name collision").

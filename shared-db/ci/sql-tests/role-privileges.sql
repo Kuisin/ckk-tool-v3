@@ -93,6 +93,8 @@ DECLARE
     'portal_backup_codes.used_at:UPDATE', 'portal_backup_codes.used_ip:UPDATE',
     'portal_document_links.use_count:UPDATE', 'portal_document_links.last_used_at:UPDATE',
     'portal_access_logs.id:SELECT', 'login_attempts.id:SELECT',
+    'own_companies.id:SELECT', 'own_companies.name:SELECT',
+    'own_companies.is_default:SELECT', 'own_companies.is_active:SELECT',
     'bp_customer_attrs.bp_id:SELECT', 'bp_customer_attrs.tax_type:SELECT',
     'bp_customer_attrs.tax_category_id:SELECT', 'bp_customer_attrs.billing_bp_id:SELECT'
   ];

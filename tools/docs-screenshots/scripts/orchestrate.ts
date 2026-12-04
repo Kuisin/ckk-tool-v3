@@ -63,7 +63,15 @@
  */
 
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,7 +83,19 @@ const REPO = resolve(HERE, "../..");
 const SHARED_DB = join(REPO, "shared-db");
 const NEXTJS_WEB = join(REPO, "coolify/apps/nextjs-web");
 const NEXTJS_KIOSK = join(REPO, "coolify/apps/nextjs-kiosk");
-const SHOT_DIR = join(NEXTJS_WEB, "content/manual/assets/screenshots");
+/**
+ * 撮った PNG の置き場。**リポジトリの中ではない** — 画面イメージは git に入れない
+ * （撮影はデプロイの後で Coolify の manual-screenshots アプリが行う —
+ * coolify/apps/manual-screenshots）。手元では `.shots-out/`（.gitignore 済み）に書き、
+ * `--out <dir>` で変えられる。マニュアルの画面で見たいときは nextjs-web を
+ * `MANUAL_SHOT_DIR=<この置き場>` で起動する（manifest.json もここに書く）。
+ */
+const SHOT_DIR = resolve(
+  (() => {
+    const i = process.argv.indexOf("--out");
+    return i >= 0 ? process.argv[i + 1] : undefined;
+  })() ?? join(HERE, ".shots-out"),
+);
 
 const DB_PORT = Number(process.env.SHOT_DB_PORT ?? 55432);
 const APP_PORT = Number(process.env.SHOT_APP_PORT ?? 3100);
@@ -176,10 +196,10 @@ if (!LOCALES.includes(LOCALE)) {
  * 撮影用ユーザー（demo_shot / admin 撮影用の demo1）の表示言語を切り替える。
  * DB が起動していればいつでも呼べる（アプリの再起動は不要）。
  */
-function setLocale(): void {
-  log(`locale: ${LOCALE} (demo_shot, demo1)`);
+function setLocale(locale: Locale = LOCALE): void {
+  log(`locale: ${locale} (demo_shot, demo1)`);
   psqlInput(
-    `UPDATE app.users SET locale = '${LOCALE}' WHERE username IN ('demo_shot', 'demo1');`,
+    `UPDATE app.users SET locale = '${locale}' WHERE username IN ('demo_shot', 'demo1');`,
   );
 }
 
@@ -366,13 +386,8 @@ function seed(): void {
 // ── 3. app build + start ─────────────────────────────────────────────────────
 
 function buildApp(): void {
-  // 新規撮影を足した初回は「本文が参照 / PNG は未撮影」でビルドが落ちるため、
-  // 先に不足分のプレースホルダを置く（撮影で実物に上書きされる）。
-  log("placeholders for uncaptured shots");
-  execFileSync("pnpm", ["exec", "tsx", "scripts/placeholders.ts"], {
-    cwd: HERE,
-    stdio: "inherit",
-  });
+  // 画面イメージはビルドに入らない（本文の参照は /manual-media/shots/ の URL に
+  // 置き換わる）ので、以前のような「未撮影のプレースホルダを先に置く」手当ては要らない。
   // マニュアルの生成物（.source）を先に作る（まっさらなチェックアウトでは無いまま
   // next build が落ちることがある — scripts/scenarios.ts と同じ手当て）。
   execFileSync("pnpm", ["exec", "fumadocs-mdx"], { cwd: NEXTJS_WEB, stdio: "inherit" });
@@ -409,6 +424,11 @@ async function startKiosk(): Promise<void> {
       DATABASE_URL: roleDatabaseUrl(DATABASE_URL, "kiosk"),
       NODE_ENV: "production",
       PORT: String(KIOSK_PORT),
+      // キオスクのサーバーは HOSTNAME で待ち受ける。コンテナの中では Docker が
+      // HOSTNAME にコンテナ ID を入れるので、そのままだとコンテナの IP でだけ
+      // 待ち受け、下の localhost への確認が届かない（撮影アプリで実際に落ちた —
+      // 手元の Mac では HOSTNAME が無いので起きない）。
+      HOSTNAME: "0.0.0.0",
       KIOSK_WS_SECRET: "docs-screenshots-fixed-ws-secret",
     },
     stdio: "inherit",
@@ -461,7 +481,13 @@ async function startAppInstance(
       DATABASE_URL: roleDatabaseUrl(DATABASE_URL, "app"),
       AUTH_SECRET,
       AUTH_URL: url,
-      ...(EXTERNAL_DATABASE_URL ? {} : { GOTENBERG_URL }),
+      // 外部 DB モード（撮影アプリの中）では、PDF レンダラは env で渡された隣の
+      // サービス（gotenberg-dev など）を使う。
+      ...(EXTERNAL_DATABASE_URL
+        ? process.env.GOTENBERG_URL
+          ? { GOTENBERG_URL: process.env.GOTENBERG_URL }
+          : {}
+        : { GOTENBERG_URL }),
       NODE_ENV: "production",
       APP_ENV: appEnv,
       // 外向き Webhook（XA11）は署名鍵を暗号化して保管する鍵が無いと「暗号鍵が
@@ -521,8 +547,17 @@ function stopApp(): void {
 
 // ── 4. capture / verify / lint ───────────────────────────────────────────────
 
-function capture(outDir?: string): void {
-  const only = flagValue("--only");
+/**
+ * 1 回の撮影。`locale` / `onlyIds` を渡さなければ従来どおり（--locale / --only）。
+ * `tolerant` なら失敗しても投げずに false を返す — 撮影アプリは撮れた分だけでも
+ * 入れ替え、失敗はデプロイの失敗として見せる（scripts/publish-shots.ts）。
+ */
+function capture(
+  outDir?: string,
+  opts: { locale?: Locale; onlyIds?: string[]; tolerant?: boolean } = {},
+): boolean {
+  const locale = opts.locale ?? LOCALE;
+  const only = opts.onlyIds ? opts.onlyIds.join(",") : flagValue("--only");
   const pwArgs = ["exec", "playwright", "test"];
   // Playwright の -g はテスト名だけでなく前置き（プロジェクト名 › ファイル名 ›）
   // を含めた文字列に当たるため、`^id$` だと 1 件も一致しない（--only が黙って
@@ -535,7 +570,8 @@ function capture(outDir?: string): void {
     const pattern = ids.length > 1 ? `(${ids.join("|")})$` : `${ids[0]}$`;
     pwArgs.push("-g", pattern);
   }
-  log(only ? `capturing only: ${only}` : "capturing all manifest entries");
+  log(only ? `capturing only (${locale}): ${only}` : `capturing all manifest entries (${locale})`);
+  try {
   execFileSync("pnpm", pwArgs, {
     cwd: HERE,
     env: {
@@ -543,28 +579,105 @@ function capture(outDir?: string): void {
       APP_URL,
       DEV_APP_URL,
       KIOSK_URL,
-      SHOT_LOCALE: LOCALE,
-      ...(outDir ? { PW_OUT_DIR: outDir } : {}),
+      SHOT_LOCALE: locale,
+      PW_OUT_DIR: outDir ?? SHOT_DIR,
     },
     stdio: "inherit",
   });
+  } catch (e) {
+    if (!opts.tolerant) throw e;
+    log(`!! capture failed (${locale}) — keeping what was captured`);
+    return false;
+  }
+  return true;
 }
 
 async function verify(): Promise<void> {
+  // 比べる相手は前に撮った PNG の置き場（リポジトリには無い）。既定は --out と同じ
+  // 置き場 = 手元で前回撮ったもの。サーバーで撮ったものと比べたいときは
+  // ~/manual-screenshots/dev を手元へ写して --against に渡す。
+  const baseline = resolve(flagValue("--against") ?? SHOT_DIR);
   const tmp = mkdtempSync(join(tmpdir(), "ckk-shots-verify-"));
   capture(tmp);
-  log("comparing against committed PNGs (threshold 0.1%)");
-  execFileSync("pnpm", ["exec", "tsx", "scripts/verify-diff.ts", SHOT_DIR, tmp], {
+  log(`comparing against ${baseline} (threshold 0.1%)`);
+  execFileSync("pnpm", ["exec", "tsx", "scripts/verify-diff.ts", baseline, tmp], {
     cwd: HERE,
     stdio: "inherit",
   });
 }
 
 function lint(): void {
-  execFileSync("pnpm", ["exec", "tsx", "scripts/lint-screenshots.ts"], {
+  execFileSync("pnpm", ["exec", "tsx", "scripts/lint-screenshots.ts", "--shots", SHOT_DIR], {
     cwd: HERE,
     stdio: "inherit",
   });
+}
+
+/**
+ * 本文（ja / en / zh の .md）が `<id>.<locale>.png` で参照している id。en / zh の
+ * 画面イメージはまだ一部しか無いので、言語ごとに撮るのはこの分だけ（無いものは
+ * 配る側が ja へ落とす — lib/manual-screenshots-core.ts resolveShot）。
+ */
+function idsReferencedFor(locale: Locale): string[] {
+  const root = join(NEXTJS_WEB, "content/manual");
+  const ids = new Set<string>();
+  const visit = (dir: string) => {
+    for (const name of readdirSync(dir)) {
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) visit(p);
+      else if (/\.mdx?$/.test(name)) {
+        const md = readFileSync(p, "utf8");
+        const re = new RegExp(`assets/screenshots/([A-Za-z0-9_-]+)\\.${locale}\\.png`, "g");
+        for (const m of md.matchAll(re)) ids.add(m[1]);
+      }
+    }
+  };
+  visit(root);
+  return [...ids].sort();
+}
+
+/** --locales ja,en,zh: 言語ごとに撮って manifest.json を書く。失敗があれば最後に投げる。 */
+function captureLocales(): void {
+  const wanted = (flagValue("--locales") ?? "ja")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean) as Locale[];
+  for (const l of wanted) {
+    if (!LOCALES.includes(l)) throw new Error(`--locales: unknown locale "${l}"`);
+  }
+  mkdirSync(SHOT_DIR, { recursive: true });
+  const failed: string[] = [];
+  for (const l of wanted) {
+    const onlyIds = l === "ja" ? undefined : idsReferencedFor(l);
+    if (onlyIds && onlyIds.length === 0) continue;
+    setLocale(l);
+    if (!capture(SHOT_DIR, { locale: l, onlyIds, tolerant: true })) failed.push(l);
+  }
+  setLocale("ja");
+  writeShotManifest(SHOT_DIR);
+  if (failed.length > 0) {
+    throw new Error(`capture failed for: ${failed.join(", ")} (撮れた分は ${SHOT_DIR} に残した)`);
+  }
+}
+
+/** 置き場の PNG の一覧を manifest.json に書く（nextjs-web が配ってよい名前の一覧）。 */
+function writeShotManifest(dir: string): void {
+  const files = readdirSync(dir)
+    .filter((f) => /^[A-Za-z0-9][A-Za-z0-9_-]{0,95}(\.(en|zh))?\.png$/.test(f))
+    .sort();
+  writeFileSync(
+    join(dir, "manifest.json"),
+    `${JSON.stringify(
+      {
+        commit: process.env.SHOT_COMMIT ?? process.env.SOURCE_COMMIT ?? null,
+        capturedAt: new Date().toISOString(),
+        files,
+      },
+      null,
+      2,
+    )}\n`,
+  );
+  log(`manifest.json: ${files.length} files`);
 }
 
 // ── main ─────────────────────────────────────────────────────────────────────
@@ -603,17 +716,22 @@ async function main(): Promise<void> {
     await startDb();
     seed();
     setLocale();
-    buildApp();
+    // --no-build: アプリはビルド済み（撮影アプリのイメージの中で作ってある）。
+    if (!flag("--no-build")) buildApp();
     startGotenberg();
     await startApp();
     // キオスク（現場タブレット）マニュアル用。--no-kiosk で省略できる
     // （web だけ撮り直したいときはビルド 1 本ぶん速い）。
     if (!flag("--no-kiosk")) {
-      buildKiosk();
+      if (!flag("--no-build")) buildKiosk();
       await startKiosk();
     }
     if (flag("--verify")) await verify();
-    else {
+    else if (flagValue("--locales")) {
+      // 撮影アプリの流れ: ja は全部、en / zh は本文が言語つきで参照している
+      // 分だけ撮り、置き場に manifest.json を書く（配る側の許可リスト）。
+      captureLocales();
+    } else {
       capture();
       lint();
     }

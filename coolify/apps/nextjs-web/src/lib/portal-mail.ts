@@ -17,11 +17,10 @@
 import "server-only";
 
 import { getTranslations } from "next-intl/server";
-import { formatCode } from "./crockford";
 import { isDevFeatureEnabled } from "./dev-features";
 import { escapeHtml } from "./format";
-import { isMailerConfigured, sendMail } from "./mailer";
-import { isMailAllowlisted } from "./portal-mail-core";
+import { isMailerConfigured, portalBaseUrl, sendMail } from "./mailer";
+import { isMailAllowlisted, otpMailParts } from "./portal-mail-core";
 
 export type PortalMailResult = "SENT" | "FAILED" | "BLOCKED_DEV";
 
@@ -57,29 +56,38 @@ export async function sendPortalOtpMail(input: {
     return "FAILED";
   }
 
-  const pretty = formatCode(input.code);
+  // 自動入力（iOS の「メールから」など）のために、コードは数字のまま区切らずに出し、
+  // 件名にも入れる。形の決め事は otpMailParts（portal-mail-core.ts）にまとめてある。
+  const code = input.code;
+  const parts = otpMailParts({ code, origin: portalBaseUrl() });
   const what = input.context
     ? tr("settings.portalMail.viewingContext", { context: input.context })
     : tr("settings.portalMail.login");
-  const subject = tr("settings.portalMail.ckkVerificationCode");
+  const subject = tr("settings.portalMail.verificationCodeSubject", {
+    code: parts.subjectSuffix,
+  });
 
   const text = [
     tr("settings.portalMail.theVerificationCodeForWhat", { what }),
     "",
-    `    ${pretty}`,
+    `    ${code}`,
+    "",
+    parts.englishLine,
     "",
     tr("settings.portalMail.validFor10MinutesEnterIt"),
     "",
     tr("settings.portalMail.ifThisIsUnexpectedDiscard"),
     tr("settings.portalMail.doNotShareTheCodeWith"),
+    ...(parts.boundLine ? ["", parts.boundLine] : []),
   ].join("\n");
 
   const html = `<div style="font-family:'Noto Sans JP',system-ui,sans-serif;max-width:560px">
   <p>${escapeHtml(tr("settings.portalMail.theVerificationCodeForWhat", { what }))}</p>
-  <p style="font-size:28px;font-weight:700;letter-spacing:.15em;margin:24px 0;color:#228be6">${escapeHtml(pretty)}</p>
+  <p style="font-size:28px;font-weight:700;letter-spacing:.15em;margin:24px 0;color:#228be6">${escapeHtml(code)}</p>
+  <p>${escapeHtml(parts.englishLine)}</p>
   <p>${escapeHtml(tr("settings.portalMail.validFor10MinutesEnterIt"))}</p>
   <hr style="border:none;border-top:1px solid #dee2e6;margin:24px 0">
-  <p style="font-size:12px;color:#868e96">${escapeHtml(tr("settings.portalMail.ifThisIsUnexpectedDiscard"))} ${escapeHtml(tr("settings.portalMail.doNotShareTheCodeWith"))}</p>
+  <p style="font-size:12px;color:#868e96">${escapeHtml(tr("settings.portalMail.ifThisIsUnexpectedDiscard"))} ${escapeHtml(tr("settings.portalMail.doNotShareTheCodeWith"))}</p>${parts.boundLine ? `\n  <p style="font-size:12px;color:#adb5bd">${escapeHtml(parts.boundLine)}</p>` : ""}
 </div>`;
 
   const ok = await sendMail({ to: input.to, subject, text, html });

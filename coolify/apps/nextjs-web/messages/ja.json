@@ -5387,7 +5387,7 @@
     "portalMail": {
       "viewingContext": "「{context}」の閲覧",
       "login": "ログイン",
-      "ckkVerificationCode": "【CKK】確認コード",
+      "verificationCodeSubject": "【CKK】確認コード {code}",
       "theVerificationCodeForWhat": "{what}の確認コードは次のとおりです。",
       "validFor10MinutesEnterIt": "有効期限は 10 分です。画面に入力してください。",
       "ifThisIsUnexpectedDiscard": "心当たりが無い場合は、このメールを破棄してください。",
@@ -5590,8 +5590,7 @@
       "status": "状況"
     },
     "portalShell": {
-      "cKKPartnerPortal": "CKK 取引先ポータル",
-      "chuetsuToolWorks": "中越工具製作所"
+      "cKKPartnerPortal": "CKK 取引先ポータル"
     },
     "linkActions": {
       "otpInvalid": "確認コードが正しくないか、有効期限が切れています。",

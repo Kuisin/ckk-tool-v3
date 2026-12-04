@@ -30,6 +30,8 @@ import { prisma } from "./db";
 import { correlationRef } from "./login-attempts";
 import { hashPassword, verifyPassword } from "./password";
 import {
+  challengeCodeDeliverable,
+  generateNumericCode,
   isPortalChallengeUsable,
   PORTAL_BACKUP_CODE_COUNT,
   PORTAL_BACKUP_CODE_LENGTH,
@@ -94,8 +96,18 @@ export async function issuePortalChallenge(input: {
     .catch(() => null);
 
   const live = account?.isActive === true;
+  // 書類リンクから来た依頼は、宛先が**リンクに束縛されたアドレス**（発行した社員が
+  // 決めたもの）で、訪問者の入力ではない。アカウントが無くても本物のコードを送る —
+  // 以前はアカウントの無い宛先をデコイとして扱っていたため、アドレスだけに束縛した
+  // リンクでは確認コードが一度も届かなかった。存在の秘匿（デコイ）が要るのは、
+  // 訪問者がアドレスを打ち込むログイン画面のほうだけ。
+  const deliverable = challengeCodeDeliverable({
+    accountActive: live,
+    linkId: input.linkId ?? null,
+  });
   // デコイでも本物と同じ仕事をする（scrypt のコストまで込みで揃える）。
-  const code = generateCode(PORTAL_OTP_LENGTH);
+  // 数字だけ（自動入力のため — generateNumericCode のコメント）。
+  const code = generateNumericCode(PORTAL_OTP_LENGTH);
   const challengeRef = mintChallengeRef();
   // デコイでも本物と同じ scrypt を回す（応答時間で存在を漏らさない）
   const codeHash = await hashPassword(code);
@@ -119,7 +131,7 @@ export async function issuePortalChallenge(input: {
 
   return {
     challengeRef,
-    code: live ? code : null,
+    code: deliverable ? code : null,
     accountId: live ? account.id : null,
     email: live ? (account.email ?? email) : null,
   };

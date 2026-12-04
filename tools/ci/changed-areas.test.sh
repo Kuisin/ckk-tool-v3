@@ -26,8 +26,16 @@ expect "昇格 PR（main 向け）は全部回す" main \
   "web=true pages=true kiosk=true authz=true shared_db=true python=true" \
   _docs/notes.md
 
-expect "CI 自身を触ったら全部回す" dev \
-  "web=true pages=true kiosk=true authz=true shared_db=true python=true walkthroughs=true" \
+expect "CI 自身を触ったら Playwright の 2 本以外を全部回す" dev \
+  "web=true pages=false kiosk=true authz=true shared_db=true python=true walkthroughs=false" \
+  .github/workflows/nextjs-web-ci.yml
+
+expect "CI 自身 + アプリのコードなら pages も回す" dev \
+  "web=true pages=true kiosk=true walkthroughs=false" \
+  tools/ci/changed-areas.sh coolify/apps/nextjs-web/src/components/ui/SearchSelect.tsx
+
+expect "CI 自身を触った昇格 PR は全部回す" main \
+  "pages=true walkthroughs=true" \
   .github/workflows/nextjs-web-ci.yml
 
 expect "昇格 PR は通し操作も必ず回す（本番へ上げる前の検査）" main \

@@ -1,7 +1,8 @@
 /**
  * screenshots.spec.ts — manifest の各エントリを 1 テスト = 1 PNG として撮影。
  *
- * 出力先は既定で content/manual/assets/screenshots（コミット対象）。
+ * 出力先は既定で .shots-out/（git に入れない — 撮影はデプロイの後で
+ * coolify/apps/manual-screenshots が行い、nextjs-web が /manual-media/shots で配る）。
  * docs:verify は PW_OUT_DIR を一時ディレクトリに向けて撮り直し、コミット済み
  * PNG と pixelmatch で比較する。--only <id> は orchestrate が -g に変換。
  *
@@ -29,12 +30,11 @@ import { gotoDoc } from "./doc-number";
 import { currentLocale } from "./i18n-text";
 import { shots } from "./manifest";
 
+// 画面イメージは git に入れない — 既定の置き場は .shots-out/（.gitignore 済み）。
+// 撮影アプリ（coolify/apps/manual-screenshots）は PW_OUT_DIR でホストの置き場を指す。
 const OUT_DIR = resolve(
   process.env.PW_OUT_DIR ??
-    join(
-      dirname(fileURLToPath(import.meta.url)),
-      "../../coolify/apps/nextjs-web/content/manual/assets/screenshots",
-    ),
+    join(dirname(fileURLToPath(import.meta.url)), ".shots-out"),
 );
 
 const LOCALE = currentLocale();

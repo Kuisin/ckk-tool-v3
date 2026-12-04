@@ -24,6 +24,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PortalShell } from "@/components/portal/PortalShell";
 import { getPortalSession } from "@/lib/portal-auth";
+import { portalCompanyName } from "@/lib/portal-company";
 import { requirePortalFeature } from "@/lib/portal-page";
 
 export const metadata: Metadata = {
@@ -38,5 +39,10 @@ export default async function PortalLayout({
 }) {
   requirePortalFeature();
   const session = await getPortalSession();
-  return <PortalShell nav={!!session?.accountId}>{children}</PortalShell>;
+  const company = await portalCompanyName();
+  return (
+    <PortalShell companyName={company} nav={!!session?.accountId}>
+      {children}
+    </PortalShell>
+  );
 }

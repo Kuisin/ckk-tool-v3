@@ -8,23 +8,11 @@ name: Claude Code Review
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
-    # Optional: Only run on specific file changes
-    # paths:
-    #   - "src/**/*.ts"
-    #   - "src/**/*.tsx"
-    #   - "src/**/*.js"
-    #   - "src/**/*.jsx"
 
 jobs:
   quick-review:
     # 下書きでは回さない（nextjs-web CI と同じ約束）。「レビュー可能にする」で回る。
     if: github.event.pull_request.base.ref != 'main' && github.event.pull_request.draft == false
-    # Optional: Filter by PR author
-    # if: |
-    #   github.event.pull_request.user.login == 'external-contributor' ||
-    #   github.event.pull_request.user.login == 'new-developer' ||
-    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'
-
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -62,8 +50,6 @@ jobs:
           # 必ず落ちる**（119 ファイルの PR #840 が error_max_turns で 2 回連続失敗）。
           # レビューが要るのは差分が大きいときなので、そこで打ち切られては意味が無い。
           claude_args: '--max-turns 40'
-          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
-          # or https://code.claude.com/docs/en/cli-reference for available options
 
   # 昇格 PR は promotion-pr.yml が github-actions[bot] として作るので、
   # `opened` の actor は必ず Bot になる。claude-code-action は既定で
@@ -99,6 +85,4 @@ jobs:
           # このリポジトリ自身の workflow が作る昇格 PR だけを許可する。
           # '*' にしない（外部 App に prompt を握られる余地を残さないため）。
           allowed_bots: 'github-actions'
-          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
-          # or https://code.claude.com/docs/en/cli-reference for available options
 

@@ -35,6 +35,12 @@ const ACCOUNT_EMAIL = "tanaka@demo-shoji.example";
 const SESSION_TOKEN = "e2e-portal-session-token-0001";
 const LINK_TOKEN = "e2e-portal-link-token-0001";
 const LINK_ID = "c9a00000-0000-4000-8000-0000000000e1";
+/** 本人確認ありのリンク。宛先は**アカウントの無いアドレス**（社員がアドレスだけを指定して発行した形）。 */
+const VERIFY_TOKEN = "e2e-portal-verify-token-0001";
+const VERIFY_LINK_ID = "c9a00000-0000-4000-8000-0000000000e2";
+const VERIFY_EMAIL = "no-account@example.test";
+/** 送られたメールの書き留め（scripts/e2e-portal.ts の受け口）。無ければ本人確認の流れは飛ばす。 */
+const MAIL_FILE = process.env.PORTAL_MAIL_FILE;
 
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -59,7 +65,7 @@ function check(name: string, ok: boolean, detail?: unknown): void {
 function prepare(): void {
   sql(`
     DELETE FROM app.portal_sessions WHERE id IN ('${sha256(SESSION_TOKEN)}');
-    DELETE FROM app.portal_document_links WHERE id = '${LINK_ID}';
+    DELETE FROM app.portal_document_links WHERE id IN ('${LINK_ID}', '${VERIFY_LINK_ID}');
     INSERT INTO app.portal_sessions (id, portal_account_id, method, expires_at, last_activity_at)
     VALUES ('${sha256(SESSION_TOKEN)}', '${ACCOUNT_ID}', 'PORTAL_OTP', now() + interval '1 hour', now());
     INSERT INTO app.portal_document_links (id, token_hash, resource_type, resource_id, policy, label, use_count, expires_at, created_by, created_at)
@@ -67,6 +73,10 @@ function prepare(): void {
            (SELECT id FROM app.users WHERE username = 'demo1'), now()
       FROM app.quotes q WHERE q.status = 'ISSUED'
      ORDER BY EXISTS (SELECT 1 FROM app.quote_items i WHERE i.quote_id = q.id) DESC, q.created_at LIMIT 1;
+    INSERT INTO app.portal_document_links (id, token_hash, resource_type, resource_id, policy, bound_email, label, use_count, expires_at, created_by, created_at)
+    SELECT '${VERIFY_LINK_ID}', '${sha256(VERIFY_TOKEN)}', 'invoices', i.doc_ref, 'VERIFY', '${VERIFY_EMAIL}', 'e2e verify', 0, now() + interval '1 hour',
+           (SELECT id FROM app.users WHERE username = 'demo1'), now()
+      FROM app.invoices i WHERE i.status IN ('ISSUED', 'SENT', 'PAID') ORDER BY i.created_at LIMIT 1;
   `);
 }
 
@@ -146,6 +156,9 @@ async function main(): Promise<void> {
     }
     check("書類の一覧に行がある", byType.size > 0, hrefs.slice(0, 5));
     for (const [type, href] of byType) await open(p, href, `書類の詳細（${type}）`);
+    // アカウントでログインした人には一覧へ戻るリンクがある。
+    const back = await p.locator('main a[href="/portal/documents"]').count();
+    check("アカウントの詳細には一覧へ戻るリンクがある", back > 0, back);
   }
   await openFirstDetail(p, "/portal/orders", "/portal/orders/", "注文");
   await openFirstDetail(p, "/portal/forms", "/portal/forms/", "フォーム");
@@ -172,9 +185,77 @@ async function main(): Promise<void> {
     l.url().includes("/portal/documents/quotes/") && !/Application error|Internal Server Error/.test(linkBody),
     l.url(),
   );
+  // 書類リンクのセッションは 1 件だけを見せる — 一覧へ戻るリンクを出さない。
+  const listLinks = await l.locator('main a[href="/portal/documents"]').count();
+  check("書類リンクの詳細に一覧へのリンクが無い", listLinks === 0, listLinks);
+  // フッターは既定の自社法人の名前（固定の文字列ではない）。
+  const company = sql("SELECT name->>'ja' FROM app.own_companies WHERE is_default AND is_active LIMIT 1");
+  const footer = (await l.locator("footer").innerText().catch(() => "")).trim();
+  check("フッターに自社法人の名前が出る", company !== "" && footer.includes(company), { footer, company });
+  check("フッターに仮置きの社名が無い", !footer.includes("中越"), footer);
   const used = Number(sql(`SELECT use_count FROM app.portal_document_links WHERE id = '${LINK_ID}'`));
   console.log(`      書類リンクの利用回数: ${used}`);
   await linkCtx.close();
+
+  // ── 4b. 書類リンク（本人確認あり・アカウントの無いアドレス）──────────────
+  // 確認コードが**実際に送られ**、それで書類が開くこと。以前はアカウントの無い宛先を
+  // デコイ扱いにしていて、コードが 1 通も送られていなかった（画面は「送りました」）。
+  if (MAIL_FILE) {
+    const vCtx = await browser.newContext({ locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const v = await vCtx.newPage();
+    v.on("pageerror", (e) => pageErrors.push(String(e)));
+    await open(v, `/portal/d/${VERIFY_TOKEN}`, "本人確認ありの書類リンク");
+    const before = readFileSync(MAIL_FILE, "utf8").split("\n").filter(Boolean).length;
+    await v.getByRole("button", { name: "確認コードを送る" }).click();
+    await v.getByLabel("確認コード").waitFor({ state: "visible", timeout: 20_000 });
+    let code: string | null = null;
+    let mailSubject = "";
+    let mailText = "";
+    for (let i = 0; i < 20 && !code; i++) {
+      const mails = readFileSync(MAIL_FILE, "utf8").split("\n").filter(Boolean).slice(before);
+      for (const raw of mails) {
+        const m = JSON.parse(raw) as { to: string; text: string };
+        if (m.to !== VERIFY_EMAIL) continue;
+        // コードは数字 8 桁だけの行（書類番号 INV-2026-00001 の数字を拾わない）。
+        code = /^\s*([0-9]{8})\s*$/m.exec(m.text)?.[1] ?? null;
+        mailSubject = (m as { subject?: string }).subject ?? "";
+        mailText = m.text;
+      }
+      if (!code) await new Promise((r) => setTimeout(r, 500));
+    }
+    check("確認コードのメールが束縛アドレスへ送られる", code !== null, readFileSync(MAIL_FILE, "utf8").slice(-300));
+    if (code) {
+      // 自動入力（iOS の「メールから」など）が拾える形になっていること。
+      check("件名にコードが入っている", mailSubject.includes(code), mailSubject);
+      check("本文に英語の 1 文がある", mailText.includes(`Your CKK verification code is ${code}.`), mailText.slice(0, 200));
+      check(
+        "本文の末尾がホスト名に結びついた書式（@host #code）",
+        mailText.trimEnd().endsWith(`@${new URL(PORTAL).host} #${code}`),
+        mailText.slice(-80),
+      );
+      const input = v.getByLabel("確認コード");
+      const attrs = await input.evaluate((el) => ({
+        autocomplete: el.getAttribute("autocomplete"),
+        inputmode: el.getAttribute("inputmode"),
+      }));
+      check(
+        "入力欄が自動入力に対応（autocomplete=one-time-code・inputmode=numeric）",
+        attrs.autocomplete === "one-time-code" && attrs.inputmode === "numeric",
+        attrs,
+      );
+      // 自動入力と同じく、値が一度に入る。**ボタンを押さずに**開くこと（桁が揃えば送る）。
+      await input.fill(code);
+      await v.waitForURL(/\/portal\/documents\/invoices\//, { timeout: 20_000 }).catch(() => undefined);
+      const opened = v.url().includes("/portal/documents/invoices/");
+      check("コードを入れると請求書が開く", opened, {
+        url: v.url(),
+        page: opened ? undefined : (await v.locator("body").innerText()).slice(0, 300),
+      });
+    }
+    await vCtx.close();
+  } else {
+    console.log("SKIP  本人確認ありの書類リンク — メールの受け口が無い（PORTAL_MAIL_FILE）");
+  }
 
   // ── 5. 記録が残っている ────────────────────────────────────────────────
   const attemptsAfter = Number(sql("SELECT count(*) FROM app.login_attempts WHERE method LIKE 'PORTAL%'"));

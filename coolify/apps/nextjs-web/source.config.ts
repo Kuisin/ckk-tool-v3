@@ -18,6 +18,7 @@ import {
 } from "fumadocs-mdx/config";
 import { z } from "zod";
 import { remarkC4 } from "./src/lib/remark-c4";
+import { remarkManualScreenshots } from "./src/lib/remark-manual-screenshots";
 import { remarkManualVideo } from "./src/lib/remark-manual-video";
 
 export const manual = defineDocs({
@@ -71,6 +72,19 @@ export default defineConfig({
      * `<C4Diagram source="…" />` に置き換える（components/docs/C4Diagram.tsx —
      * 段の切り替えと、箱を押して中を開く / 閉じる）。
      */
-    remarkPlugins: [remarkMdxMermaid, remarkManualVideo, remarkC4],
+    /**
+     * 画面イメージ（`./assets/screenshots/<id>.png`）を /manual-media/shots/ の <img> に
+     * 置き換える（src/lib/remark-manual-screenshots.ts）。画像はリポジトリに無く、
+     * デプロイの後で撮影アプリが撮る。**既定のプラグインより前**に置く必要がある —
+     * 後ろだと remark-image が先に相対パスを import しようとしてビルドが落ちる。
+     * そのため配列ではなく関数の形で渡している（v = 既定 + 下の 3 つの位置）。
+     */
+    remarkPlugins: (v) => [
+      remarkManualScreenshots,
+      ...v,
+      remarkMdxMermaid,
+      remarkManualVideo,
+      remarkC4,
+    ],
   },
 });
