@@ -54,6 +54,7 @@ DECLARE
     'webhook_endpoints', 'webhook_deliveries',
     'portal_accounts', 'portal_grants', 'portal_sessions', 'portal_login_challenges',
     'portal_backup_codes', 'portal_rate_limits', 'portal_document_links', 'portal_access_logs',
+    'portal_link_terms',
     'push_subscriptions', 'kiosk_unlock_pins',
     'user_devices',
     'privileged_access_requests', 'privileged_access_request_operations', 'user_change_requests',
