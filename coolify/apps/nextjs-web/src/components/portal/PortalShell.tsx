@@ -39,6 +39,7 @@ import { useDisclosure } from "@mantine/hooks";
 import {
   IconFileDescription,
   IconForms,
+  IconHelp,
   IconHome,
   IconProgress,
 } from "@tabler/icons-react";
@@ -67,6 +68,7 @@ const NAV: NavItem[] = [
     icon: IconProgress,
   },
   { href: "/portal/forms", labelKey: "common.forms", icon: IconForms },
+  { href: "/portal/help", labelKey: "portal.help.navLabel", icon: IconHelp },
 ];
 
 /** ホームだけは完全一致（`/portal` は全ページの接頭辞なので前方一致だと常に当たる）。 */
