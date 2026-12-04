@@ -11800,5 +11800,43 @@
     "pendingMeta": "{by} · {at} · Reason: {reason}",
     "approvedStep": "Approved (moved to the next step)",
     "withdraw": "Withdraw"
+  },
+  "portalInvite": {
+    "button": "Invite email",
+    "confirmTitle": "Send the invitation email",
+    "confirmBody": "Emails {email} how to use the partner portal (the login page URL and how to log in with a verification code). No verification code is included.",
+    "send": "Send",
+    "sentTitle": "Sent",
+    "sent": "Invitation email sent to {email}",
+    "failedTitle": "Could not send the invitation email",
+    "reason": {
+      "notFound": "Account not found.",
+      "inactive": "Only enabled accounts can be sent an invitation. Enable it first.",
+      "portalDisabled": "The partner portal is not enabled in this environment.",
+      "mailerNotConfigured": "Email sending is not set up in this environment.",
+      "notAllowlisted": "This address is not on the recipient allowlist (it is not sent in this environment).",
+      "sendFailed": "Sending failed. Try again later."
+    },
+    "mail": {
+      "subject": "Your partner portal access",
+      "salutation": "Dear {person} ({company}),",
+      "intro": "Thank you for your continued business.\nYou can now view the documents we send you at any time on our partner portal.",
+      "loginHeading": "Login page:",
+      "howToLogin": "Enter this email address on the login page and a 6-digit verification code is sent to it. Enter the code to log in. No password is needed.",
+      "scopeHeading": "What you can see:",
+      "bullet": "- {text}",
+      "listSeparator": ", ",
+      "scope": {
+        "documents": "Documents addressed to your company (quotes, order acceptances, delivery notes, invoices) and order progress",
+        "branches": "Including documents addressed to your branches",
+        "asEndUser": "Including documents where you are the end user or ship-to",
+        "singleDocuments": "{count} document(s) shared with you individually",
+        "forms": "Forms: {names}"
+      },
+      "security": "Verification codes are sent only to this email address. If this email is forwarded, the recipient cannot log in.",
+      "closing": "If you have any questions, please do not hesitate to contact us.\nKind regards,",
+      "contact": "Contact: {name}",
+      "contactWithEmail": "Contact: {name} ({email})"
+    }
   }
 }

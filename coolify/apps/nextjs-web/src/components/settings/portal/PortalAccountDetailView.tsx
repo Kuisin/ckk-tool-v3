@@ -31,8 +31,13 @@ import { PortalGuideButton } from "@/components/settings/portal/PortalGuideButto
 import { DangerButton } from "@/components/ui/buttons";
 import { useIsMobile } from "@/hooks/useViewport";
 import type { PortalAccountDetail } from "@/lib/portal-admin";
+import {
+  isPortalDocumentType,
+  portalDocumentLabel,
+} from "@/lib/portal-documents-core";
 import { openLinkChangeModal } from "./LinkChangeModal";
 import { PortalAccountEditButtons } from "./PortalAccountEditButtons";
+import { PortalInviteButton } from "./PortalInviteButton";
 
 /** リンク行。日付は page.tsx が ISO 文字列に落として渡す。 */
 export interface PortalLinkView {
@@ -114,6 +119,11 @@ export function PortalAccountDetailView({
   const tr = useTranslations();
   const isMobile = useIsMobile();
   const [pending, start] = useTransition();
+  // 記録の種別と出来事は読める名前で出す（送付状況と同じ語 — dispatch.event）。
+  const docTypeLabel = (t: string) =>
+    isPortalDocumentType(t) ? portalDocumentLabel(t, tr) : t;
+  const actionLabel = (a: string) =>
+    tr.has(`dispatch.event.${a}`) ? tr(`dispatch.event.${a}`) : a;
 
   function run(action: () => Promise<{ ok: boolean; error?: string }>) {
     start(async () => {
@@ -164,6 +174,12 @@ export function PortalAccountDetailView({
             bpId={account.bpId}
             label={tr("settings.portalGuide.guideForAllContacts")}
           />
+          {canEdit && (
+            <PortalInviteButton
+              accountId={account.id}
+              maskedEmail={account.maskedEmail}
+            />
+          )}
         </Group>
       ) : null}
 
@@ -336,7 +352,7 @@ export function PortalAccountDetailView({
                     {a.resourceId}
                   </Text>
                   <Text c="dimmed" size="xs">
-                    {`${a.resourceType} · ${a.action} · ${minute(a.createdAt)}`}
+                    {`${docTypeLabel(a.resourceType)} · ${actionLabel(a.action)} · ${minute(a.createdAt)}`}
                   </Text>
                   <Text c="dimmed" size="xs">
                     {a.ipAddress ?? "—"}
@@ -364,7 +380,7 @@ export function PortalAccountDetailView({
                   </Table.Td>
                   <Table.Td>
                     <Text c="dimmed" size="sm">
-                      {a.resourceType}
+                      {docTypeLabel(a.resourceType)}
                     </Text>
                   </Table.Td>
                   <Table.Td>
@@ -373,7 +389,7 @@ export function PortalAccountDetailView({
                     </Text>
                   </Table.Td>
                   <Table.Td>
-                    <Text size="sm">{a.action}</Text>
+                    <Text size="sm">{actionLabel(a.action)}</Text>
                   </Table.Td>
                   <Table.Td>
                     <Text c="dimmed" ff="monospace" size="sm">

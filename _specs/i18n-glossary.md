@@ -305,6 +305,7 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | ポータルでの書類の見せ方 | How documents appear on the portal | 门户中的单据显示方式 | portal_display_settings。状態を見せるか・番号の出し方 |
 | 上の設定に従う | Use the setting above | 按上级设置 | 段のある設定で「この段では決めない」 |
 | 貴社注文番号（ポータルで番号に添える） | Your order ref. | 贵公司订单号 | 中身は注文請書の顧客注文書番号 |
+| 案内メール（ポータルの入り方を送るメール） | Invite email | 邀请邮件 | 確認コードは載せない。有効なアカウントにだけ送れる |
 | 担当者名を変更 / メールアドレスを変更（ポータルアカウント） | Change contact name / Change email address | 更改联系人姓名 / 更改邮箱地址 | メールアドレスの変更は特権操作（portal_admin.change_email） |
 | 社外アクセス | External access | 外部访问 | 書類リンクで社外の人が書類を開けること |
 | 有効期限の既定（社外アクセス） | Default expiry | 默认有效期限 | portal_link_terms。全体 → 書類種別 → 取引先の 3 段 |

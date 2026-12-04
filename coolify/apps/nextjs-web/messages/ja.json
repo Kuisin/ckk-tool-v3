@@ -11800,5 +11800,43 @@
     "pendingMeta": "{by} · {at} · 理由: {reason}",
     "approvedStep": "承認しました（次の段へ）",
     "withdraw": "取り下げる"
+  },
+  "portalInvite": {
+    "button": "案内メール",
+    "confirmTitle": "ご案内メールを送る",
+    "confirmBody": "{email} へ、取引先ポータルの入り方（ログイン画面の URL と、確認コードでの入り方）をメールで送ります。確認コードは載りません。",
+    "send": "送る",
+    "sentTitle": "送りました",
+    "sent": "{email} へご案内メールを送りました",
+    "failedTitle": "ご案内メールを送れませんでした",
+    "reason": {
+      "notFound": "アカウントが見つかりません。",
+      "inactive": "有効なアカウントにだけ送れます。先に「有効にする」で有効にしてください。",
+      "portalDisabled": "この環境では取引先ポータルが有効になっていません。",
+      "mailerNotConfigured": "この環境ではメールの送信口が設定されていません。",
+      "notAllowlisted": "このアドレスは送信先の許可リストにありません（この環境では送られません）。",
+      "sendFailed": "送信に失敗しました。時間をおいて送り直してください。"
+    },
+    "mail": {
+      "subject": "取引先ポータルのご案内",
+      "salutation": "{company}\n{person} 様",
+      "intro": "平素より大変お世話になっております。\n弊社からお送りする書類を、取引先ポータルでいつでもご確認いただけるようになりました。",
+      "loginHeading": "ログイン画面:",
+      "howToLogin": "ログイン画面でこのメールアドレスを入力すると、このアドレス宛てに確認コード（6 桁）が届きます。そのコードを入力するとログインできます。パスワードは不要です。",
+      "scopeHeading": "ご覧いただけるもの:",
+      "bullet": "・{text}",
+      "listSeparator": "、",
+      "scope": {
+        "documents": "貴社宛ての書類（見積書・注文請書・納品書・請求書）と注文の進捗",
+        "branches": "支店宛ての書類も含みます",
+        "asEndUser": "需要家・出荷先としての書類も含みます",
+        "singleDocuments": "個別にお知らせした書類 {count} 件",
+        "forms": "フォーム: {names}"
+      },
+      "security": "確認コードはこのメールアドレスにだけ届きます。このメールを他の方へ転送しても、その方はログインできません。",
+      "closing": "ご不明な点がございましたら、お気軽にお問い合わせください。\n今後ともよろしくお願い申し上げます。",
+      "contact": "担当: {name}",
+      "contactWithEmail": "担当: {name}（{email}）"
+    }
   }
 }
