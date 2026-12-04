@@ -12,6 +12,7 @@
   "pnpm": {
     "overrides": {
       "sharp": ">=0.35.5",
+      "dompurify": ">=3.5.0",
       "source-map-js": ">=1.2.2",
       "postcss": ">=8.5.26",
       "mysql2": ">=3.22.0",
