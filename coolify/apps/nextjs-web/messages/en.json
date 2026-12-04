@@ -9911,7 +9911,8 @@
       "items": "Items",
       "webhook_endpoints": "Webhook endpoint",
       "own_companies": "Own companies",
-      "machine_models": "Machine models"
+      "machine_models": "Machine models",
+      "portal_link_terms": "Default external access expiry"
     },
     "change": {
       "pair": "{label}: {before} → {after}",
