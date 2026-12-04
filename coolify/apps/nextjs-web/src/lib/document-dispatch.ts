@@ -21,7 +21,7 @@ import "server-only";
 import { recordAudit } from "./audit";
 import { prisma } from "./db";
 import { isDevFeatureEnabled } from "./dev-features";
-import { toDocRef } from "./doc-ref";
+import { docDisplayId, toDocRef } from "./doc-ref";
 import { parseDocRef } from "./doc-ref-core";
 import {
   type DispatchEnv,
@@ -37,6 +37,7 @@ import {
   resolveRecipients,
 } from "./document-dispatch-core";
 import { buildDocumentMail } from "./document-mail-core";
+import { ensureDocumentPdf } from "./document-pdf-ensure";
 import { createFormatters, localized } from "./format";
 import { type Locale, normalizeLocale } from "./i18n";
 import { isMailerConfigured, portalBaseUrl, sendMail } from "./mailer";
@@ -512,6 +513,9 @@ export async function sendDocumentMail(
 
   const facts = await loadFacts(type, plan.docRef);
   if (!facts) return { ok: false, reason: "notFound" };
+  // 取引先がリンクを開いたときに PDF があるように、先に作って保管する。
+  // PDF ルートは URL の形（`CKK~INV-…`）で受ける。
+  await ensureDocumentPdf(type, docDisplayId(type, plan.docRef));
   const term = await resolveDocumentLinkDefault(type, plan.docRef);
   if (!term || term.expiresAt <= new Date()) {
     return { ok: false, reason: "notVisible" };

@@ -21,6 +21,7 @@ import { recordAudit } from "@/lib/audit";
 import { checkPermission, sessionUserId } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { isDevFeatureEnabled } from "@/lib/dev-features";
+import { ensureDocumentPdf } from "@/lib/document-pdf-ensure";
 import { correlationRef } from "@/lib/login-attempts";
 import { portalBaseUrl } from "@/lib/mailer";
 import {
@@ -406,48 +407,6 @@ export async function createLinkOnlyUrl(
     "LINK_ONLY",
     elevationAuditNote(gate, "portal_admin.mint_link_only"),
   );
-}
-
-/** PDF を持つ書類の PDF ルート（社内アプリの表示と同じもの）。 */
-const PDF_ROUTE: Partial<
-  Record<
-    (typeof PORTAL_DOCUMENT_TYPES)[number],
-    () => Promise<{ GET: (request: Request) => Promise<Response> }>
-  >
-> = {
-  quotes: () => import("@/app/api/pdf/quote/route"),
-  invoices: () => import("@/app/api/pdf/invoice/route"),
-  delivery_notes: () => import("@/app/api/pdf/delivery-note/route"),
-};
-
-/**
- * 書類の PDF を作って保管する（もうあれば何もしない）。
- *
- * 社内アプリの PDF ルートをそのまま呼ぶ — 作り方を 2 か所に持たないため。権限も
- * ルートの側で見る（発行する人がその書類を読めること）。**失敗してもリンクの
- * 発行は止めない**: 下書きで PDF が無い・レンダラが落ちている、のどちらでも
- * 書類の中身はポータルで読める。
- */
-async function ensureDocumentPdf(
-  type: (typeof PORTAL_DOCUMENT_TYPES)[number],
-  resourceId: string,
-): Promise<void> {
-  const load = PDF_ROUTE[type];
-  if (!load) return;
-  try {
-    const { GET } = await load();
-    const res = await GET(
-      new Request(
-        `http://internal/api/pdf?id=${encodeURIComponent(resourceId)}`,
-      ),
-    );
-    if (!res.ok) {
-      console.warn(`[portal] PDF を用意できなかった（${type} ${res.status}）`); // i18n-ignore — サーバーログのみ
-    }
-    await res.arrayBuffer().catch(() => undefined);
-  } catch (e) {
-    console.warn(`[portal] PDF を用意できなかった（${type}）`, e); // i18n-ignore — サーバーログのみ
-  }
 }
 
 /** 発行の本体（ゲートは呼び出し側が済ませている）。 */
