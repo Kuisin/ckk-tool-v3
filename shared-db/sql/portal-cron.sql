@@ -25,6 +25,7 @@ SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'portal_session_clea
 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'portal_rate_limit_cleanup';
 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'portal_link_retention';
 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'portal_access_log_retention';
+SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'document_mail_delivery_retention';
 
 -- ─── 生きた資格情報の残骸（短命）──────────────────────────────────────────
 --
@@ -67,4 +68,10 @@ $job$);
 SELECT cron.schedule('portal_access_log_retention', '35 18 * * *', $job$
   DELETE FROM app.portal_access_logs
    WHERE created_at < now() - interval '400 days'
+$job$);
+
+-- 書類メールの送付記録。閲覧記録と同じ 400 日（送付状況・分析が読む）。
+SELECT cron.schedule('document_mail_delivery_retention', '40 18 * * *', $job$
+  DELETE FROM app.document_mail_deliveries
+   WHERE sent_at < now() - interval '400 days'
 $job$);

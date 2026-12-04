@@ -16,6 +16,7 @@ import { resolveDeviceContext } from "@/lib/device-signals";
 import { docNo } from "@/lib/doc-number";
 import type { LoginFailureReason } from "@/lib/login-attempt-core";
 import { recordLoginAttempt } from "@/lib/login-attempts";
+import { recordLinkEvent } from "@/lib/portal-access-log";
 import { createPortalSession } from "@/lib/portal-auth";
 import { consumePortalLink, resolvePortalLink } from "@/lib/portal-links";
 import { sendPortalOtpMail } from "@/lib/portal-mail";
@@ -85,6 +86,17 @@ export async function requestLinkOtp(
       // 社外へ出るメールの文面 — 番号だけ（法人コードは見せない）。
       context: docNo(resolved.link.resourceId),
     });
+    if (sent === "SENT") {
+      void recordLinkEvent({
+        linkId: resolved.link.id,
+        resourceType: resolved.link.resourceType,
+        docRef: resolved.link.docRef,
+        action: "OTP_SENT",
+        portalAccountId: resolved.link.portalAccountId,
+        ipAddress: ip,
+        userAgent,
+      });
+    }
     if (sent !== "SENT") {
       void recordLoginAttempt({
         outcome: "FAILURE",
@@ -142,6 +154,19 @@ export async function verifyLinkOtp(
       reason,
       device,
     });
+    // 送付状況に「確認コードを誤った / 上限に達した」を残す（リンクが引けるときだけ）。
+    const failedLink = await resolvePortalLink(token.data);
+    if (failedLink.ok) {
+      void recordLinkEvent({
+        linkId: failedLink.link.id,
+        resourceType: failedLink.link.resourceType,
+        docRef: failedLink.link.docRef,
+        action: result.failure === "ATTEMPTS" ? "OTP_LOCKED" : "OTP_FAILED",
+        portalAccountId: failedLink.link.portalAccountId,
+        ipAddress: ip,
+        userAgent,
+      });
+    }
     return { ok: false, error: verifyError };
   }
 
@@ -166,6 +191,15 @@ export async function verifyLinkOtp(
     method: "PORTAL_LINK",
     portalAccountId: resolved.link.portalAccountId,
     device,
+  });
+  void recordLinkEvent({
+    linkId: resolved.link.id,
+    resourceType: resolved.link.resourceType,
+    docRef: resolved.link.docRef,
+    action: "VERIFIED",
+    portalAccountId: resolved.link.portalAccountId,
+    ipAddress: ip,
+    userAgent,
   });
 
   return {
@@ -222,6 +256,15 @@ export async function openLinkOnly(
     method: "PORTAL_LINK",
     portalAccountId: resolved.link.portalAccountId,
     device,
+  });
+  void recordLinkEvent({
+    linkId: resolved.link.id,
+    resourceType: resolved.link.resourceType,
+    docRef: resolved.link.docRef,
+    action: "VERIFIED",
+    portalAccountId: resolved.link.portalAccountId,
+    ipAddress: ip,
+    userAgent,
   });
   return {
     ok: true,

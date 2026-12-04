@@ -19,7 +19,7 @@
  */
 
 import { Anchor, Group, Stack, Text, Title } from "@mantine/core";
-import { IconFileTypePdf } from "@tabler/icons-react";
+import { IconDownload, IconFileTypePdf } from "@tabler/icons-react";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -218,17 +218,29 @@ export default async function PortalDocumentPage({
       </PortalFacts>
 
       {doc.hasPdf && doc.pdfFileId ? (
-        <Anchor
-          href={`/portal/api/file/${doc.pdfFileId}?doc=${type}&no=${encodeURIComponent(doc.id)}`}
-          size="sm"
-          target="_blank"
-          w="fit-content"
-        >
-          <Group gap={4} wrap="nowrap">
-            <IconFileTypePdf size={14} />
-            {tr("common.openThePdf")}
-          </Group>
-        </Anchor>
+        <Group gap="lg">
+          <Anchor
+            href={`/portal/api/file/${doc.pdfFileId}?doc=${type}&no=${encodeURIComponent(doc.id)}`}
+            size="sm"
+            target="_blank"
+            w="fit-content"
+          >
+            <Group gap={4} wrap="nowrap">
+              <IconFileTypePdf size={14} />
+              {tr("common.openThePdf")}
+            </Group>
+          </Anchor>
+          <Anchor
+            href={`/portal/api/file/${doc.pdfFileId}?doc=${type}&no=${encodeURIComponent(doc.id)}&dl=1`}
+            size="sm"
+            w="fit-content"
+          >
+            <Group gap={4} wrap="nowrap">
+              <IconDownload size={14} />
+              {tr("portal.documents.downloadPdf")}
+            </Group>
+          </Anchor>
+        </Group>
       ) : null}
 
       <Stack gap="xs">

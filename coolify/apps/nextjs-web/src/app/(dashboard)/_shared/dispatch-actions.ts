@@ -15,6 +15,8 @@ import { recordAudit } from "@/lib/audit";
 import { checkPermission } from "@/lib/authz";
 import {
   applyInvoiceSent,
+  type DispatchTimeline,
+  loadDispatchTimeline,
   type MailSendResult,
   planDispatch,
   recordDispatch,
@@ -191,4 +193,17 @@ export async function markDispatched(
   revalidatePath(`${DETAIL_PATH[g.type]}/${g.number}`);
   revalidatePath(DETAIL_PATH[g.type]);
   return actionOk({ sent });
+}
+
+/** 書類の送付状況（メール 1 通ごとの記録と、社外での出来事）。 */
+export async function listDispatchTimeline(
+  type: string,
+  number: string,
+): Promise<ActionResult<DispatchTimeline>> {
+  const tr = await getTranslations();
+  const g = await gate(type, number, "READ");
+  if (!g.ok) return actionError(g.error);
+  const t = await loadDispatchTimeline(g.type, g.number);
+  if (!t) return actionError(tr("common.targetRecordNotFound"));
+  return actionOk(t);
 }

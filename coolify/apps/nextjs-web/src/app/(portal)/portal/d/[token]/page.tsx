@@ -20,6 +20,7 @@ import { resolveDeviceContext } from "@/lib/device-signals";
 import type { Tr } from "@/lib/i18n";
 import type { LoginFailureReason } from "@/lib/login-attempt-core";
 import { recordLoginAttempt } from "@/lib/login-attempts";
+import { recordLinkEvent } from "@/lib/portal-access-log";
 import { resolvePortalLink } from "@/lib/portal-links";
 import { maskEmail } from "@/lib/portal-mail-core";
 import { requirePortalFeature } from "@/lib/portal-page";
@@ -58,6 +59,23 @@ export default async function PortalLinkPage({
   if (!resolved.ok) {
     // 形式不正も含めて 1 失敗として数える（形をタダで探らせない）。
     await recordPortalLimitFailure("LINK_RESOLVE", token);
+    // 行は在ったが使えない（期限切れ・失効・回数切れ）— 送付状況に試行を残す。
+    // レート制限（LINK_RESOLVE）の内側なので、同じトークンで洪水にはならない。
+    if (resolved.ref && resolved.reason !== "NOT_FOUND") {
+      void recordLinkEvent({
+        linkId: resolved.ref.id,
+        resourceType: resolved.ref.resourceType,
+        docRef: resolved.ref.docRef,
+        action:
+          resolved.reason === "EXPIRED"
+            ? "DENIED_EXPIRED"
+            : resolved.reason === "EXHAUSTED"
+              ? "DENIED_EXHAUSTED"
+              : "DENIED_REVOKED",
+        ipAddress: device.ip,
+        userAgent: device.userAgent,
+      });
+    }
     void recordLoginAttempt({
       outcome: "FAILURE",
       method: "PORTAL_LINK",
@@ -68,6 +86,15 @@ export default async function PortalLinkPage({
   }
 
   const link = resolved.link;
+  void recordLinkEvent({
+    linkId: link.id,
+    resourceType: link.resourceType,
+    docRef: link.docRef,
+    action: "LINK_OPEN",
+    portalAccountId: link.portalAccountId,
+    ipAddress: device.ip,
+    userAgent: device.userAgent,
+  });
 
   if (link.policy === "LINK_ONLY") {
     // セッションはここでは作れない（Cookie を書けるのは Server Action だけ）。

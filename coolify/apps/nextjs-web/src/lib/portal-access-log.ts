@@ -19,7 +19,32 @@ import { prisma } from "./db";
 import type { PortalAccessResourceType } from "./portal-access-core";
 import type { PortalSession } from "./portal-auth";
 
-export type PortalAccessAction = "VIEW" | "DOWNLOAD";
+/**
+ * 記録する出来事（action — VARCHAR(16)）。送付状況（書類の「送付」タブ）と分析が読む。
+ *
+ *   VIEW / PDF_VIEW / DOWNLOAD … 書類の画面を見た / PDF を開いた / 保存した
+ *   LINK_OPEN        … 書類リンクを開いた（本人確認の前。メールの安全確認が
+ *                      先読みしただけでも数えうる — 目安）
+ *   OTP_SENT / OTP_FAILED / OTP_LOCKED … 確認コードを送った / 違った / 試行の上限
+ *   VERIFIED         … 本人確認が通った（リンクのみのリンクは開いた時点）
+ *   DENIED_EXPIRED / DENIED_REVOKED / DENIED_EXHAUSTED … 使えないリンクを開こうとした
+ *   MAIL_OPEN        … メールの開封の目安（1×1 の画像）
+ *   MAIL_AUTO        … 同じ画像の自動取得（送信直後 — 受信側の先読み）。開封に数えない
+ */
+export type PortalAccessAction =
+  | "VIEW"
+  | "PDF_VIEW"
+  | "DOWNLOAD"
+  | "LINK_OPEN"
+  | "OTP_SENT"
+  | "OTP_FAILED"
+  | "OTP_LOCKED"
+  | "VERIFIED"
+  | "DENIED_EXPIRED"
+  | "DENIED_REVOKED"
+  | "DENIED_EXHAUSTED"
+  | "MAIL_OPEN"
+  | "MAIL_AUTO";
 
 /** 1 件残す。**失敗しても呼び出し側に伝播させない**（閲覧を止めない）。 */
 export async function recordPortalAccess(input: {
@@ -52,5 +77,98 @@ export async function recordPortalAccess(input: {
     });
   } catch {
     // 記録の失敗で画面を落とさない（login_attempts と同じ割り切り）。
+  }
+}
+
+/**
+ * 書類リンクに結びつく出来事を 1 件残す（リンクを開いた・確認コード・拒否など）。
+ * 書類は保存形の参照（docRef）で受ける — リンクの行が持っている値そのもの。
+ * **失敗しても呼び出し側に伝播させない**。
+ */
+export async function recordLinkEvent(input: {
+  linkId: string;
+  resourceType: string;
+  docRef: string;
+  action: PortalAccessAction;
+  portalAccountId?: string | null;
+  ipAddress?: string | null;
+  userAgent?: string | null;
+}): Promise<void> {
+  try {
+    await prisma.portalAccessLog.create({
+      data: {
+        portalAccountId: input.portalAccountId ?? null,
+        linkId: input.linkId,
+        resourceType: input.resourceType,
+        resourceId: input.docRef,
+        action: input.action,
+        ipAddress: input.ipAddress ?? null,
+        userAgent: input.userAgent?.slice(0, 512) ?? null,
+      },
+      select: { id: true },
+    });
+  } catch {
+    // 記録の失敗で画面を落とさない。
+  }
+}
+
+/** 送信直後のこの時間内の取得は、受信側の自動取得（先読み）とみなす。 */
+const MAIL_AUTO_WINDOW_MS = 60_000;
+/** 同じ送付の開封はこの間隔に 1 回だけ記録する（洪水で表を膨らませない）。 */
+const MAIL_OPEN_MIN_INTERVAL_MS = 60_000;
+
+/**
+ * 開封の目安（/portal/m/<トークン>）。トークンのハッシュで送付を引き、記録する。
+ * 引けなくても何も返さない（呼び出し側は常に同じ画像を返す — 存在を漏らさない）。
+ */
+export async function recordMailOpen(input: {
+  tokenHash: string;
+  ipAddress?: string | null;
+  userAgent?: string | null;
+}): Promise<void> {
+  try {
+    const d = await prisma.documentMailDelivery.findUnique({
+      where: { openTokenHash: input.tokenHash },
+      select: {
+        id: true,
+        resourceType: true,
+        resourceId: true,
+        linkId: true,
+        sentAt: true,
+      },
+    });
+    if (!d) return;
+    const now = new Date();
+    // 条件付き UPDATE で間隔を守る（読んでから書く隙間を作らない）。
+    const bumped = await prisma.documentMailDelivery.updateMany({
+      where: {
+        id: d.id,
+        OR: [
+          { lastOpenedAt: null },
+          {
+            lastOpenedAt: {
+              lt: new Date(now.getTime() - MAIL_OPEN_MIN_INTERVAL_MS),
+            },
+          },
+        ],
+      },
+      data: { lastOpenedAt: now, openCount: { increment: 1 } },
+    });
+    if (bumped.count === 0) return;
+    const auto = now.getTime() - d.sentAt.getTime() < MAIL_AUTO_WINDOW_MS;
+    await prisma.portalAccessLog.create({
+      data: {
+        linkId: d.linkId,
+        deliveryId: d.id,
+        resourceType: d.resourceType,
+        resourceId: d.resourceId,
+        action: auto ? "MAIL_AUTO" : "MAIL_OPEN",
+        ipAddress: input.ipAddress ?? null,
+        userAgent: input.userAgent?.slice(0, 512) ?? null,
+      },
+      select: { id: true },
+    });
+  } catch {
+    // 記録の失敗で画像の応答を変えない。
   }
 }

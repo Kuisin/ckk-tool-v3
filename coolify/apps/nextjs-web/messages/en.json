@@ -5580,7 +5580,8 @@
       "dueDate": "Payment due",
       "taxAmount": "Tax",
       "noLineItems": "There are no line items.",
-      "priceOmitted": "This delivery note does not show prices."
+      "priceOmitted": "This delivery note does not show prices.",
+      "downloadPdf": "Save the PDF"
     },
     "forms": {
       "thereAreNoResponsesToShow": "There are no responses to show.",
@@ -11612,6 +11613,44 @@
       "emailToHintForced": "Required. Only these addresses receive it.",
       "emailCcHint": "Each address gets its own email (each with its own link).",
       "clear": "Clear the setting (back to the default handling)"
+    },
+    "status": {
+      "title": "Sending status",
+      "sent": "Sent",
+      "failed": {
+        "linkFailed": "Could not create the link",
+        "sendFailed": "Could not send"
+      },
+      "openedEstimate": "Opened (estimate) {count}×",
+      "linkRevoked": "Link deleted",
+      "linkExpires": "Link expires {date}",
+      "noEvents": "No activity outside the company yet."
+    },
+    "stage": {
+      "NOT_SENT": "Not sent",
+      "FAILED": "Sending failed",
+      "SENT": "Sent",
+      "OPENED": "Opened (estimate)",
+      "LINK_OPENED": "Link opened",
+      "VERIFIED": "Verified",
+      "VIEWED": "Viewed",
+      "PDF": "PDF opened",
+      "EXPIRED": "Expired unread"
+    },
+    "event": {
+      "VIEW": "Viewed the document",
+      "PDF_VIEW": "Opened the PDF",
+      "DOWNLOAD": "Saved the PDF",
+      "LINK_OPEN": "Opened the link",
+      "OTP_SENT": "Verification code sent",
+      "OTP_FAILED": "Wrong verification code",
+      "OTP_LOCKED": "Verification code attempts exhausted",
+      "VERIFIED": "Verified",
+      "DENIED_EXPIRED": "Tried an expired link",
+      "DENIED_REVOKED": "Tried a deleted link",
+      "DENIED_EXHAUSTED": "Tried a link past its use limit",
+      "MAIL_OPEN": "Opened the email (estimate)",
+      "MAIL_AUTO": "Email image fetched automatically (not counted as opened)"
     },
     "listSeparator": ", "
   },

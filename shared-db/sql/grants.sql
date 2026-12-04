@@ -199,6 +199,7 @@ REVOKE SELECT ON
   app.portal_accounts, app.portal_grants, app.portal_sessions, app.portal_login_challenges,
   app.portal_backup_codes, app.portal_rate_limits, app.portal_document_links, app.portal_access_logs,
   app.portal_link_terms, app.bp_document_dispatch_settings, app.document_dispatches,
+  app.document_mail_deliveries,
   app.push_subscriptions, app.kiosk_unlock_pins,
   -- 個人データ・特権の申請
   app.login_attempts, app.user_devices,
@@ -289,6 +290,12 @@ GRANT UPDATE (used_at, used_ip)      ON app.portal_backup_codes TO portal;
 -- 書類リンク: 読むことと、利用回数を数えることだけ（発行・失効は社内アプリ）。
 GRANT SELECT                         ON app.portal_document_links TO portal;
 GRANT UPDATE (use_count, last_used_at) ON app.portal_document_links TO portal;
+-- 書類メールの開封の目安（/portal/m/<トークン>）: トークンのハッシュで送付を引き、
+-- 開封の回数と時刻だけを更新する。宛先（マスク・相関キー）は読ませない。
+-- open_count を読めるのは `open_count = open_count + 1` に SELECT が要るため。
+GRANT SELECT (id, resource_type, resource_id, link_id, open_token_hash, sent_at, last_opened_at, open_count)
+  ON app.document_mail_deliveries TO portal;
+GRANT UPDATE (open_count, last_opened_at) ON app.document_mail_deliveries TO portal;
 
 -- 記録は書くだけ（RETURNING のため id だけ読める）。
 GRANT INSERT ON app.portal_access_logs, app.login_attempts TO portal;
@@ -420,6 +427,9 @@ REVOKE SELECT ON app.portal_rate_limits      FROM metabase_ro;  -- 相関キー�
 REVOKE SELECT ON app.portal_document_links   FROM metabase_ro;  -- トークンハッシュ + 束縛アドレス
 -- 社外の個人が「いつ何を見たか」と送信元 IP。login_attempts と同じ扱い。
 REVOKE SELECT ON app.portal_access_logs      FROM metabase_ro;
+-- 書類メールの送付記録: 開封の目安のトークンのハッシュを持つ。分析は
+-- analytics のビュー（宛先・トークンを出さない）から読む。
+REVOKE SELECT ON app.document_mail_deliveries FROM metabase_ro;
 
 -- portal_grants は「どの取引先に何を見せているか」で、BI で見て意味がある
 -- （共有範囲の棚卸し）。秘密を持たないので列の制限はしない。
