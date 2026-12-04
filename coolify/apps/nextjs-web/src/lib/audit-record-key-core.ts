@@ -98,6 +98,8 @@ export const AUDIT_KEY_SHAPES: Record<string, AuditKeyShapeKind> = {
   portal_document_links: "identity",
   // 有効期限の既定。record_id は "defaults"（全体・書類種別）か取引先の uuid
   portal_link_terms: "identity",
+  // 書類の見せ方。record_id は "defaults"（全体・書類種別）か取引先の uuid
+  portal_display_settings: "identity",
   // 取引先 × 書類種別の送付方法。record_id は "<bpId>:<書類種別>"
   bp_document_dispatch_settings: "identity",
   portal_backup_codes: "identity",

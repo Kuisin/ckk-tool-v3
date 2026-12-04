@@ -52,6 +52,12 @@ const VISIBLE_STATUS: Record<PortalDocumentType, readonly string[]> = {
 };
 
 /**
+ * 試験用の写し（portal-display-core.test.ts が「ポータルに出る状態はすべて
+ * 社外向けの状態に畳める」を確かめる — 見せる状態を足したら畳み方も足す）。
+ */
+export const VISIBLE_STATUS_FOR_TEST = VISIBLE_STATUS;
+
+/**
  * その状態の書類を社外へ見せてよいか。リンクを発行しても開けない書類
  * （下書きなど）に「ポータル共有」を出さないために使う。見積書の期限切れは
  * 状態ではないので、ここでは判定しない。

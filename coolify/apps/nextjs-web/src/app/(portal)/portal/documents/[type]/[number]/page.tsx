@@ -30,6 +30,7 @@ import {
   PortalLineItems,
   PortalRelatedDocuments,
 } from "@/components/portal/PortalDetail";
+import { PortalDocNumber } from "@/components/portal/PortalDocNumber";
 import { formatMoney } from "@/lib/format";
 import { recordPortalAccess } from "@/lib/portal-access-log";
 import {
@@ -153,9 +154,13 @@ export default async function PortalDocumentPage({
 
       <Stack gap={4}>
         <Title order={3}>{portalDocumentLabel(type, tr)}</Title>
-        <Text c="dimmed" ff="monospace" size="sm">
-          {doc.number}
-        </Text>
+        {/* 番号は取引先向けの出し方（lib/portal-display-core.ts）。状態も
+            見せる設定のときだけバッジが付く。 */}
+        <PortalDocNumber
+          displayNumber={doc.displayNumber}
+          portalStatus={doc.portalStatus}
+          subNumber={doc.subNumber}
+        />
       </Stack>
 
       <PortalFacts>

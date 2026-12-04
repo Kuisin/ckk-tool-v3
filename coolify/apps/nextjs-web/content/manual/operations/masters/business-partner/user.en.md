@@ -286,6 +286,17 @@ Below on the same tab is 「**社外アクセスの有効期限**」 (External a
 - Only people with the **Update** permission for partner portal administration can change it.
 - Changing a default does not change links that were already issued.
 
+### How documents appear on the portal
+
+Below on the same tab is 「**ポータルでの書類の見せ方**」 (How documents appear on the portal), shown only where the partner portal is available. It decides whether the documents this partner sees on the portal show their status (Issued, Paid, …) and whether numbers appear as our document number or the partner's order number.
+
+1. Press 「**編集**」 (Edit) and choose the Status and Number per document. 「**上の設定に従う**」 (Use the setting above) follows the document type default (set in Partner portal XP11).
+2. Press 「**保存**」 (Save).
+
+- The view shows the value actually in effect and which level it comes from (partner setting / document type default / global default).
+- A branch with no setting uses this (parent) partner's setting.
+- Only people with **Update** on partner portal administration can change it.
+
 ## What to do with a company you stopped working with
 
 Even after business with a company ends, **please do not delete it**. Past quotes, purchase orders and delivery notes point to that company. Set it to "Inactive" instead.

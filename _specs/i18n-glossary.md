@@ -302,6 +302,9 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 書類リンク | Document link | 单据链接 | 書類 1 件だけを見せるトークン URL |
 | 本人確認あり / リンクのみ | Verified / Link-only | 需验证 / 仅链接 | 書類リンクの 2 種類（VERIFY / LINK_ONLY） |
 | 共有範囲 | Sharing scope | 共享范围 | portal_grants。どの取引先の書類を見せるか |
+| ポータルでの書類の見せ方 | How documents appear on the portal | 门户中的单据显示方式 | portal_display_settings。状態を見せるか・番号の出し方 |
+| 上の設定に従う | Use the setting above | 按上级设置 | 段のある設定で「この段では決めない」 |
+| 貴社注文番号（ポータルで番号に添える） | Your order ref. | 贵公司订单号 | 中身は注文請書の顧客注文書番号 |
 | 案内メール（ポータルの入り方を送るメール） | Invite email | 邀请邮件 | 確認コードは載せない。有効なアカウントにだけ送れる |
 | 担当者名を変更 / メールアドレスを変更（ポータルアカウント） | Change contact name / Change email address | 更改联系人姓名 / 更改邮箱地址 | メールアドレスの変更は特権操作（portal_admin.change_email） |
 | 社外アクセス | External access | 外部访问 | 書類リンクで社外の人が書類を開けること |

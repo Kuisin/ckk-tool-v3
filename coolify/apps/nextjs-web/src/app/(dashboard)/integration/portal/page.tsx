@@ -11,6 +11,7 @@ import { Stack } from "@mantine/core";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { DispatchAnalyticsPanel } from "@/components/settings/portal/DispatchAnalyticsPanel";
+import { DisplaySettingsPanel } from "@/components/settings/portal/DisplaySettingsPanel";
 import { LinkTermPanel } from "@/components/settings/portal/LinkTermPanel";
 import { PortalAccountsTable } from "@/components/settings/portal/PortalAccountsTable";
 import { PortalLinksPanel } from "@/components/settings/portal/PortalLinksPanel";
@@ -19,6 +20,7 @@ import { checkPermission } from "@/lib/authz";
 import { requireAppRead } from "@/lib/authz-page";
 import { isDevFeatureEnabled } from "@/lib/dev-features";
 import { listPortalAccounts, listPortalBpOptions } from "@/lib/portal-admin";
+import { loadDisplayDefaults } from "@/lib/portal-display";
 import { loadLinkTermDefaults } from "@/lib/portal-link-terms";
 import { listPortalLinks } from "@/lib/portal-links";
 import { peekElevations } from "@/lib/privileged-access";
@@ -33,21 +35,29 @@ export default async function PortalAdminPage() {
   // クライアント表示の速路なので、サーバー側でも見る）。
   if (!isDevFeatureEnabled("portal")) notFound();
 
-  const [accounts, bpOptions, links, elevations, linkTerms, canEditTerms] =
-    await Promise.all([
-      listPortalAccounts(),
-      listPortalBpOptions(),
-      // アカウントを問わず全件（見積書メールなど、アカウントに紐づかないリンクの
-      // 唯一の失効口）。
-      listPortalLinks({}),
-      // **peek** — 画面を開いただけで持ち時間を動かさない（ボタンの活性を描くだけ）。
-      peekElevations([
-        "portal_admin.activate_account",
-        "portal_admin.issue_backup_codes",
-      ]),
-      loadLinkTermDefaults(),
-      checkPermission("portal_admin", "UPDATE"),
-    ]);
+  const [
+    accounts,
+    bpOptions,
+    links,
+    elevations,
+    linkTerms,
+    canEditTerms,
+    display,
+  ] = await Promise.all([
+    listPortalAccounts(),
+    listPortalBpOptions(),
+    // アカウントを問わず全件（見積書メールなど、アカウントに紐づかないリンクの
+    // 唯一の失効口）。
+    listPortalLinks({}),
+    // **peek** — 画面を開いただけで持ち時間を動かさない（ボタンの活性を描くだけ）。
+    peekElevations([
+      "portal_admin.activate_account",
+      "portal_admin.issue_backup_codes",
+    ]),
+    loadLinkTermDefaults(),
+    checkPermission("portal_admin", "UPDATE"),
+    loadDisplayDefaults(),
+  ]);
 
   return (
     <Stack gap="md">
@@ -75,6 +85,15 @@ export default async function PortalAdminPage() {
         byType={linkTerms.byType}
         canEdit={canEditTerms.ok}
         global={linkTerms.global}
+        kind="defaults"
+      />
+      <DisplaySettingsPanel
+        byType={display.byType}
+        canEdit={canEditTerms.ok}
+        global={{
+          showStatus: display.global.showStatus ?? false,
+          numberDisplay: display.global.numberDisplay ?? "INTERNAL",
+        }}
         kind="defaults"
       />
     </Stack>

@@ -5589,6 +5589,30 @@
       "emailChanged": "Email address changed",
       "emailChangedNotified": "Email address changed and the old address notified",
       "needsApproval": "Changing the email address needs privileged access (ZU21) approval"
+    },
+    "portalDisplay": {
+      "title": "How documents appear on the portal",
+      "allDocuments": "All documents (global default)",
+      "statusLabel": "Status",
+      "numberLabel": "Number",
+      "statusShow": "Show",
+      "statusHide": "Hide",
+      "inherit": "Use the setting above",
+      "number": {
+        "INTERNAL": "Our document number",
+        "CUSTOMER_REF": "Customer order ref.",
+        "BOTH": "Document number + customer order ref."
+      },
+      "effective": "{value} ({source})",
+      "sourcePartner": "Partner setting",
+      "sourceParent": "Parent partner setting",
+      "sourceDocumentType": "Document type default",
+      "sourceGlobal": "Global default",
+      "defaultsDescription": "Defaults for whether the partner portal shows a document's status (issued, sent, paid, …) and whether numbers appear as our document number or the partner's own order number. A partner's own setting (the partner's \"Send documents\" tab) takes precedence.",
+      "partnerDescription": "How this partner sees documents on the portal. Fields set to \"Use the setting above\" follow the document type default (Partner portal). A branch uses this partner's setting when it has none of its own.",
+      "customerRefNote": "The partner's order number is the order acceptance's \"Customer order ref.\". Delivery notes and invoices use the numbers of their order acceptances; documents without one (such as quotes) show our document number.",
+      "invalid": "The setting values are invalid",
+      "saveFailed": "Could not save how documents appear"
     }
   },
   "portal": {
@@ -5657,6 +5681,16 @@
     },
     "nav": {
       "menu": "Menu"
+    },
+    "status": {
+      "issued": "Issued",
+      "confirmed": "Confirmed",
+      "delivered": "Delivered",
+      "sent": "Sent",
+      "paid": "Paid"
+    },
+    "display": {
+      "yourRef": "Your order ref. {ref}"
     }
   },
   "master": {
@@ -9926,7 +9960,8 @@
       "own_companies": "Own companies",
       "machine_models": "Machine models",
       "portal_link_terms": "Default external access expiry",
-      "bp_document_dispatch_settings": "Document sending settings"
+      "bp_document_dispatch_settings": "Document sending settings",
+      "portal_display_settings": "Portal document display"
     },
     "change": {
       "pair": "{label}: {before} → {after}",

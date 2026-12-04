@@ -28,6 +28,7 @@ import { type LocalizedTextInput, localized } from "./format";
 import { portalAccessFor, portalScopeFor } from "./portal-access";
 import type { PortalResourceType, PortalTarget } from "./portal-access-core";
 import type { PortalSession } from "./portal-auth";
+import { applyPortalDisplay, type DisplayTarget } from "./portal-display";
 // 種別とラベルは client-safe なほうに置いてある（このファイルは server-only なので
 // クライアント部品から値を import できない）。
 import {
@@ -112,6 +113,31 @@ export interface PortalDocumentListItem extends PortalDocumentDto {
   type: PortalDocumentType;
 }
 
+/** 表示の欄（番号の出し方・状態）を当てる前の一覧の行。 */
+type RawListItem = Omit<
+  PortalDocumentListItem,
+  "displayNumber" | "subNumber" | "portalStatus"
+>;
+
+/**
+ * 一覧の行に見せ方（lib/portal-display-core.ts — 番号の出し方・状態）を当てる。
+ * 設定は取引先ごとに違い得るので、行ごとに宛先の取引先を渡す。
+ */
+async function withDisplay(
+  rows: readonly { item: RawListItem; target: DisplayTarget }[],
+): Promise<PortalDocumentListItem[]> {
+  const display = await applyPortalDisplay(rows.map((r) => r.target));
+  return rows.map(({ item, target }) => {
+    const d = display.get(target.docRef);
+    return {
+      ...item,
+      displayNumber: d?.displayNumber ?? item.number,
+      subNumber: d?.subNumber ?? null,
+      portalStatus: d?.status ?? null,
+    };
+  });
+}
+
 /** 新しい順（会計年度 → 連番）。複数の自社法人の書類は混ざってよい。 */
 const NEWEST_FIRST = [
   { fiscalYear: "desc" as const },
@@ -154,18 +180,32 @@ export async function listPortalDocuments(
           docRef: true,
           createdAt: true,
           pdfFileId: true,
+          status: true,
+          customerBpId: true,
+          customerBranchBpId: true,
         },
         orderBy: NEWEST_FIRST,
         take: 200,
       });
-      return rows.map((r) => ({
-        type,
-        id: docIdOf(r),
-        number: docNumberOf(r),
-        issuedOn: iso(r.createdAt),
-        totalAmount: null, // 見積の合計は明細の集計。一覧では出さない。
-        hasPdf: r.pdfFileId != null,
-      }));
+      return withDisplay(
+        rows.map((r) => ({
+          item: {
+            type,
+            id: docIdOf(r),
+            number: docNumberOf(r),
+            issuedOn: iso(r.createdAt),
+            totalAmount: null, // 見積の合計は明細の集計。一覧では出さない。
+            hasPdf: r.pdfFileId != null,
+          },
+          target: {
+            type,
+            docRef: r.docRef,
+            number: docNumberOf(r),
+            status: r.status,
+            bpIds: [r.customerBranchBpId, r.customerBpId],
+          },
+        })),
+      );
     }
 
     case "order_acceptances": {
@@ -193,18 +233,35 @@ export async function listPortalDocuments(
               : []),
           ],
         },
-        select: { docRef: true, createdAt: true },
+        select: {
+          docRef: true,
+          createdAt: true,
+          status: true,
+          customerBpId: true,
+          customerBranchBpId: true,
+        },
         orderBy: NEWEST_FIRST,
         take: 200,
       });
-      return rows.map((r) => ({
-        type,
-        id: docIdOf(r),
-        number: docNumberOf(r),
-        issuedOn: iso(r.createdAt),
-        totalAmount: null,
-        hasPdf: false,
-      }));
+      return withDisplay(
+        rows.map((r) => ({
+          item: {
+            type,
+            id: docIdOf(r),
+            number: docNumberOf(r),
+            issuedOn: iso(r.createdAt),
+            totalAmount: null,
+            hasPdf: false,
+          },
+          target: {
+            type,
+            docRef: r.docRef,
+            number: docNumberOf(r),
+            status: r.status,
+            bpIds: [r.customerBranchBpId, r.customerBpId],
+          },
+        })),
+      );
     }
 
     case "delivery_notes": {
@@ -224,19 +281,33 @@ export async function listPortalDocuments(
           deliveredAt: true,
           createdAt: true,
           pdfFileId: true,
+          status: true,
+          recipientBpId: true,
+          recipientBranchBpId: true,
         },
         orderBy: NEWEST_FIRST,
         take: 200,
       });
-      return rows.map((r) => ({
-        type,
-        id: docIdOf(r),
-        number: docNumberOf(r),
-        issuedOn: iso(r.deliveredAt ?? r.createdAt),
-        // 金額は include_price に従う（詳細で出す。一覧では出さない）。
-        totalAmount: null,
-        hasPdf: r.pdfFileId != null,
-      }));
+      return withDisplay(
+        rows.map((r) => ({
+          item: {
+            type,
+            id: docIdOf(r),
+            number: docNumberOf(r),
+            issuedOn: iso(r.deliveredAt ?? r.createdAt),
+            // 金額は include_price に従う（詳細で出す。一覧では出さない）。
+            totalAmount: null,
+            hasPdf: r.pdfFileId != null,
+          },
+          target: {
+            type,
+            docRef: r.docRef,
+            number: docNumberOf(r),
+            status: r.status,
+            bpIds: [r.recipientBranchBpId, r.recipientBpId],
+          },
+        })),
+      );
     }
 
     case "invoices": {
@@ -254,18 +325,32 @@ export async function listPortalDocuments(
           createdAt: true,
           totalAmount: true,
           pdfFileId: true,
+          status: true,
+          customerBpId: true,
+          customerBranchBpId: true,
         },
         orderBy: NEWEST_FIRST,
         take: 200,
       });
-      return rows.map((r) => ({
-        type,
-        id: docIdOf(r),
-        number: docNumberOf(r),
-        issuedOn: iso(r.issuedAt ?? r.createdAt),
-        totalAmount: money(r.totalAmount),
-        hasPdf: r.pdfFileId != null,
-      }));
+      return withDisplay(
+        rows.map((r) => ({
+          item: {
+            type,
+            id: docIdOf(r),
+            number: docNumberOf(r),
+            issuedOn: iso(r.issuedAt ?? r.createdAt),
+            totalAmount: money(r.totalAmount),
+            hasPdf: r.pdfFileId != null,
+          },
+          target: {
+            type,
+            docRef: r.docRef,
+            number: docNumberOf(r),
+            status: r.status,
+            bpIds: [r.customerBranchBpId, r.customerBpId],
+          },
+        })),
+      );
     }
   }
 }
@@ -278,6 +363,24 @@ export async function portalTargetOf(
   type: PortalDocumentType,
   docKey: DocKey,
 ): Promise<PortalTarget | null> {
+  return (await loadPortalTarget(type, docKey))?.target ?? null;
+}
+
+/**
+ * portalTargetOf の中身 + 見せ方に要る材料（生の状態と、宛先の取引先を
+ * 支店から順に）。認可の判定（target）と表示の材料を 1 回で引く。
+ */
+async function loadPortalTarget(
+  type: PortalDocumentType,
+  docKey: DocKey,
+): Promise<{ target: PortalTarget; display: DisplayTarget } | null> {
+  const display = (status: string, bpIds: (string | null)[]) => ({
+    type,
+    docRef: docKey.docRef,
+    number: docNumberOf(docKey),
+    status,
+    bpIds,
+  });
   // id は番号（人が読む業務キー）、ref は法人コード付きの参照 — 付与・リンクの
   // resource_id とは ref で突き合わせる（番号だけでは比べない）。
   const id = docNumberOf(docKey);
@@ -306,13 +409,16 @@ export async function portalTargetOf(
         return null;
       }
       return {
-        type,
-        id,
-        ref,
-        customerBpIds: [r.customerBpId, r.customerBranchBpId].filter(
-          (v): v is string => !!v,
-        ),
-        endUserBpIds: [],
+        target: {
+          type,
+          id,
+          ref,
+          customerBpIds: [r.customerBpId, r.customerBranchBpId].filter(
+            (v): v is string => !!v,
+          ),
+          endUserBpIds: [],
+        },
+        display: display(r.status, [r.customerBranchBpId, r.customerBpId]),
       };
     }
     case "order_acceptances": {
@@ -329,19 +435,22 @@ export async function portalTargetOf(
       if (!r || !VISIBLE_ACCEPTANCE_STATUS.includes(r.status as never))
         return null;
       return {
-        type,
-        id,
-        ref,
-        customerBpIds: [r.customerBpId, r.customerBranchBpId].filter(
-          (v): v is string => !!v,
-        ),
-        endUserBpIds: [
-          ...new Set(
-            r.items
-              .flatMap((it) => [it.endUserBpId, it.shipToBpId])
-              .filter((v): v is string => !!v),
+        target: {
+          type,
+          id,
+          ref,
+          customerBpIds: [r.customerBpId, r.customerBranchBpId].filter(
+            (v): v is string => !!v,
           ),
-        ],
+          endUserBpIds: [
+            ...new Set(
+              r.items
+                .flatMap((it) => [it.endUserBpId, it.shipToBpId])
+                .filter((v): v is string => !!v),
+            ),
+          ],
+        },
+        display: display(r.status, [r.customerBranchBpId, r.customerBpId]),
       };
     }
     case "delivery_notes": {
@@ -357,13 +466,16 @@ export async function portalTargetOf(
       if (!r || !VISIBLE_DELIVERY_NOTE_STATUS.includes(r.status as never))
         return null;
       return {
-        type,
-        id,
-        ref,
-        customerBpIds: [r.recipientBpId, r.recipientBranchBpId].filter(
-          (v): v is string => !!v,
-        ),
-        endUserBpIds: [r.endUserBpId].filter((v): v is string => !!v),
+        target: {
+          type,
+          id,
+          ref,
+          customerBpIds: [r.recipientBpId, r.recipientBranchBpId].filter(
+            (v): v is string => !!v,
+          ),
+          endUserBpIds: [r.endUserBpId].filter((v): v is string => !!v),
+        },
+        display: display(r.status, [r.recipientBranchBpId, r.recipientBpId]),
       };
     }
     case "invoices": {
@@ -374,13 +486,16 @@ export async function portalTargetOf(
       if (!r || !VISIBLE_INVOICE_STATUS.includes(r.status as never))
         return null;
       return {
-        type,
-        id,
-        ref,
-        customerBpIds: [r.customerBpId, r.customerBranchBpId].filter(
-          (v): v is string => !!v,
-        ),
-        endUserBpIds: [],
+        target: {
+          type,
+          id,
+          ref,
+          customerBpIds: [r.customerBpId, r.customerBranchBpId].filter(
+            (v): v is string => !!v,
+          ),
+          endUserBpIds: [],
+        },
+        display: display(r.status, [r.customerBranchBpId, r.customerBpId]),
       };
     }
   }
@@ -429,19 +544,22 @@ export async function visiblePortalRelated(
 
   const resolved = await Promise.all(
     unique.map(async (r) => {
-      const target = await portalTargetOf(r.type, r);
-      if (!target) return null;
-      const access = await portalAccessFor(session, target);
+      const loaded = await loadPortalTarget(r.type, r);
+      if (!loaded) return null;
+      const access = await portalAccessFor(session, loaded.target);
       if (!access.canView) return null;
-      return {
-        type: r.type,
-        id: docIdOf(r),
-        number: docNumberOf(r),
-        issuedOn: r.issuedOn,
-      };
+      return { ref: r, display: loaded.display };
     }),
   );
-  return resolved.filter((r): r is PortalRelatedDocumentDto => r !== null);
+  const visible = resolved.filter((r) => r !== null);
+  const display = await applyPortalDisplay(visible.map((v) => v.display));
+  return visible.map(({ ref: r }) => ({
+    type: r.type,
+    id: docIdOf(r),
+    number: docNumberOf(r),
+    displayNumber: display.get(r.docRef)?.displayNumber ?? docNumberOf(r),
+    issuedOn: r.issuedOn,
+  }));
 }
 
 /** 明細の見出し。製品マスタに突合済みならその名称、未突合なら注文書の品名。 */
@@ -466,16 +584,20 @@ export async function getPortalDocument(
   type: PortalDocumentType,
   docKey: DocKey,
 ): Promise<PortalDocumentDetail | null> {
-  const target = await portalTargetOf(type, docKey);
-  if (!target) return null;
-  const access = await portalAccessFor(session, target);
+  const loaded = await loadPortalTarget(type, docKey);
+  if (!loaded) return null;
+  const access = await portalAccessFor(session, loaded.target);
   if (!access.canView) return null;
+  const shown = (await applyPortalDisplay([loaded.display])).get(docKey.docRef);
 
   const key = { docRef: docKey.docRef };
   const base = {
     type,
     id: docIdOf(docKey),
     number: docNumberOf(docKey),
+    displayNumber: shown?.displayNumber ?? docNumberOf(docKey),
+    subNumber: shown?.subNumber ?? null,
+    portalStatus: shown?.status ?? null,
     showsPrices: true,
     validUntil: null,
     customerOrderRef: null,
