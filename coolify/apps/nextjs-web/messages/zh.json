@@ -11765,5 +11765,43 @@
     "pendingMeta": "{by} · {at} · 理由：{reason}",
     "approvedStep": "已批准（进入下一步）",
     "withdraw": "撤回"
+  },
+  "portalInvite": {
+    "button": "邀请邮件",
+    "confirmTitle": "发送客户门户说明邮件",
+    "confirmBody": "将通过邮件向 {email} 发送客户门户的使用方法（登录画面的 URL 和用验证码登录的方法）。邮件中不包含验证码。",
+    "send": "发送",
+    "sentTitle": "已发送",
+    "sent": "已向 {email} 发送说明邮件",
+    "failedTitle": "无法发送说明邮件",
+    "reason": {
+      "notFound": "未找到账号。",
+      "inactive": "只能向已启用的账号发送。请先启用。",
+      "portalDisabled": "此环境未启用客户门户。",
+      "mailerNotConfigured": "此环境未设置邮件发送。",
+      "notAllowlisted": "此地址不在收件人允许列表中（此环境不会发送）。",
+      "sendFailed": "发送失败。请稍后重试。"
+    },
+    "mail": {
+      "subject": "客户门户使用说明",
+      "salutation": "{company}\n{person} 先生/女士",
+      "intro": "承蒙一直以来的关照。\n现在可以随时在客户门户上查看我司发送的单据。",
+      "loginHeading": "登录画面：",
+      "howToLogin": "在登录画面输入此邮箱地址后，验证码（6 位）将发送至此地址。输入验证码即可登录。无需密码。",
+      "scopeHeading": "可查看的内容：",
+      "bullet": "・{text}",
+      "listSeparator": "、",
+      "scope": {
+        "documents": "发给贵公司的单据（报价单・订单确认书・送货单・请款单）及订单进度",
+        "branches": "包括发给分公司的单据",
+        "asEndUser": "包括作为最终用户・收货方的单据",
+        "singleDocuments": "单独告知的单据 {count} 件",
+        "forms": "表单：{names}"
+      },
+      "security": "验证码只会发送至此邮箱地址。即使转发此邮件，对方也无法登录。",
+      "closing": "如有任何疑问，请随时联系我们。\n今后也请多多关照。",
+      "contact": "负责人：{name}",
+      "contactWithEmail": "负责人：{name}（{email}）"
+    }
   }
 }
