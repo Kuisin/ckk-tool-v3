@@ -11620,7 +11620,8 @@
       "sent": "送信済み",
       "failed": {
         "linkFailed": "リンクを作れなかった",
-        "sendFailed": "送信できなかった"
+        "sendFailed": "送信できなかった",
+        "notAllowlisted": "送信先の許可リスト外（この環境）"
       },
       "openedEstimate": "開封（推定）{count} 回",
       "linkRevoked": "リンク削除済み",
@@ -11680,7 +11681,8 @@
       "none": "ありません",
       "due": "期日 {date}"
     },
-    "listSeparator": "・"
+    "listSeparator": "・",
+    "notAllowlistedSuffix": "（この環境では送られません — 送信先の許可リスト外）"
   },
   "documentMail": {
     "subject": "{doc} {number} のご送付",

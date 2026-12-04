@@ -11620,7 +11620,8 @@
       "sent": "Sent",
       "failed": {
         "linkFailed": "Could not create the link",
-        "sendFailed": "Could not send"
+        "sendFailed": "Could not send",
+        "notAllowlisted": "Not on the recipient allowlist (this environment)"
       },
       "openedEstimate": "Opened (estimate) {count}×",
       "linkRevoked": "Link deleted",
@@ -11680,7 +11681,8 @@
       "none": "None",
       "due": "Due {date}"
     },
-    "listSeparator": ", "
+    "listSeparator": ", ",
+    "notAllowlistedSuffix": " (not sent in this environment — not on the recipient allowlist)"
   },
   "documentMail": {
     "subject": "{doc} {number}",

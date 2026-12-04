@@ -11620,7 +11620,8 @@
       "sent": "已发送",
       "failed": {
         "linkFailed": "无法生成链接",
-        "sendFailed": "发送失败"
+        "sendFailed": "发送失败",
+        "notAllowlisted": "不在收件人允许列表中（此环境）"
       },
       "openedEstimate": "打开（估计）{count} 次",
       "linkRevoked": "链接已删除",
@@ -11680,7 +11681,8 @@
       "none": "无",
       "due": "期日 {date}"
     },
-    "listSeparator": "、"
+    "listSeparator": "、",
+    "notAllowlistedSuffix": "（此环境不会发送——不在收件人允许列表中）"
   },
   "documentMail": {
     "subject": "{doc} {number} 的发送",
