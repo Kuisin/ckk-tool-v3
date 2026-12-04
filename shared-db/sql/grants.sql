@@ -199,7 +199,7 @@ REVOKE SELECT ON
   app.portal_accounts, app.portal_grants, app.portal_sessions, app.portal_login_challenges,
   app.portal_backup_codes, app.portal_rate_limits, app.portal_document_links, app.portal_access_logs,
   app.portal_link_terms, app.bp_document_dispatch_settings, app.document_dispatches,
-  app.document_mail_deliveries,
+  app.document_mail_deliveries, app.portal_link_changes,
   app.push_subscriptions, app.kiosk_unlock_pins,
   -- 個人データ・特権の申請
   app.login_attempts, app.user_devices,
@@ -427,9 +427,17 @@ REVOKE SELECT ON app.portal_rate_limits      FROM metabase_ro;  -- 相関キー�
 REVOKE SELECT ON app.portal_document_links   FROM metabase_ro;  -- トークンハッシュ + 束縛アドレス
 -- 社外の個人が「いつ何を見たか」と送信元 IP。login_attempts と同じ扱い。
 REVOKE SELECT ON app.portal_access_logs      FROM metabase_ro;
--- 書類メールの送付記録: 開封の目安のトークンのハッシュを持つ。分析は
--- analytics のビュー（宛先・トークンを出さない）から読む。
+-- 書類メールの送付記録: 開封の目安のトークンのハッシュと宛先の相関キーは出さない。
+-- 分析（analytics.v_document_mail_*）が要る列だけを列単位で戻す — ビューは
+-- security_invoker なので、ここで戻した列しか読めない。
 REVOKE SELECT ON app.document_mail_deliveries FROM metabase_ro;
+GRANT SELECT (id, resource_type, resource_id, link_id, recipient_masked, is_cc, status,
+              failure_reason, open_count, last_opened_at, sent_by, sent_at)
+  ON app.document_mail_deliveries TO metabase_ro;
+-- 閲覧記録は表ごと外したまま、送付の分析に要る列だけ戻す（IP・ブラウザ・
+-- アカウントは出さない）。
+GRANT SELECT (id, link_id, delivery_id, resource_type, resource_id, action, created_at)
+  ON app.portal_access_logs TO metabase_ro;
 
 -- portal_grants は「どの取引先に何を見せているか」で、BI で見て意味がある
 -- （共有範囲の棚卸し）。秘密を持たないので列の制限はしない。

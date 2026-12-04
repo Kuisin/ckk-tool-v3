@@ -828,6 +828,7 @@
     "selectIssuingCompanyDesc": "同じ番号の書類が複数の発行会社にあります。開く書類の発行会社を選んでください。",
     "workOrderAbort": "指示書の打ち切り",
     "designProgramChange": "加工プログラムの変更",
+    "portalLinkChange": "社外アクセスの変更",
     "reasonRequired": "理由を入力してください"
   },
   "shell": {
@@ -11641,7 +11642,8 @@
       "sent": "送信済み",
       "failed": {
         "linkFailed": "リンクを作れなかった",
-        "sendFailed": "送信できなかった"
+        "sendFailed": "送信できなかった",
+        "notAllowlisted": "送信先の許可リスト外（この環境）"
       },
       "openedEstimate": "開封（推定）{count} 回",
       "linkRevoked": "リンク削除済み",
@@ -11674,7 +11676,35 @@
       "MAIL_OPEN": "メールを開いた（推定）",
       "MAIL_AUTO": "メールの画像を自動で取得（開封に数えない）"
     },
-    "listSeparator": "・"
+    "analytics": {
+      "title": "送付分析",
+      "description": "取引先へ送った書類が、どこまで届いて読まれているかです。単位は書類（同じ書類を何人に送っても 1 件）で、期間は送った日で絞ります。細かい切り口は Metabase の「書類メールの送付」で見られます。",
+      "days": "{days} 日",
+      "documentType": "書類種別",
+      "partner": "取引先",
+      "documents": "送った書類",
+      "mailsSent": "送ったメール",
+      "mailsFailed": "送れなかったメール",
+      "medianToView": "閲覧までの時間（中央値）",
+      "hours": "{hours} 時間",
+      "rate": {
+        "opened": "開封",
+        "linkOpened": "リンクを開いた",
+        "verified": "本人確認",
+        "viewed": "閲覧",
+        "pdf": "PDF を開いた"
+      },
+      "estimate": "（推定）",
+      "rateNote": "開封（推定）はメールソフトによって記録されなかったり自動で記録されたりします。判断には「リンクを開いた」以降の率を使ってください。",
+      "dueSoonUnviewed": "支払期日が近いのに閲覧されていない請求書",
+      "expiredUnread": "読まれないまま期限が切れた書類",
+      "otpTrouble": "確認コードの失敗が続いている宛先",
+      "otpTroubleRow": "{recipient}（{number}）: {count} 回",
+      "none": "ありません",
+      "due": "期日 {date}"
+    },
+    "listSeparator": "・",
+    "notAllowlistedSuffix": "（この環境では送られません — 送信先の許可リスト外）"
   },
   "documentMail": {
     "subject": "{doc} {number} のご送付",
@@ -11687,5 +11717,53 @@
     "closing": "ご不明な点がございましたら、お気軽にお問い合わせください。\n今後ともよろしくお願い申し上げます。",
     "contact": "担当: {name}",
     "contactWithEmail": "担当: {name}（{email}）"
+  },
+  "portalLinkChange": {
+    "issue": {
+      "alreadyRevoked": "このリンクはすでに失効しています。",
+      "alreadyExpired": "このリンクはすでに期限が切れています（延長・短縮はできません。新しく送ってください）。",
+      "suspended": "このリンクは削除の申請中です。",
+      "expiryRequired": "新しい期限を選んでください。",
+      "notLonger": "延長は今の期限より後を選んでください。",
+      "notShorter": "短縮は今の期限より前を選んでください。",
+      "inPast": "期限は今より後を選んでください。",
+      "beyondMax": "期限はいまから 180 日までです（承認があっても延ばせません）。",
+      "reasonRequired": "理由を入力してください。"
+    },
+    "alreadyPending": "このリンクにはすでに申請があります。",
+    "requestFailed": "申請できませんでした",
+    "onlyRequesterCanCancel": "取り下げられるのは申請した本人だけです。",
+    "applied": {
+      "EXTEND": "期限を延ばしました",
+      "SHORTEN": "期限を短くしました",
+      "DELETE": "アクセスを削除しました"
+    },
+    "requested": "申請しました。承認されると反映されます。",
+    "explain": {
+      "EXTEND": "このリンクの期限を延ばします。承認設定に段があれば、承認されたときに反映されます。最長でいまから 180 日です。",
+      "SHORTEN": "このリンクの期限を短くします。承認設定に段があれば、承認されたときに反映されます。",
+      "DELETE": "このリンクで書類を開けないようにします。申請した時点でリンクは止まり、承認で削除が確定します（差し戻し・取り下げで元に戻ります）。閲覧の記録は消えません。"
+    },
+    "newExpiry": "新しい期限",
+    "submit": {
+      "EXTEND": "期限を延ばす",
+      "SHORTEN": "期限を短くする",
+      "DELETE": "アクセスを削除"
+    },
+    "title": {
+      "EXTEND": "期限を延ばす",
+      "SHORTEN": "期限を短くする",
+      "DELETE": "アクセスを削除する"
+    },
+    "rejected": "差し戻しました",
+    "rejectTitle": "申請を差し戻す",
+    "pending": {
+      "EXTEND": "期限を {date} まで延ばす申請が承認待ちです",
+      "SHORTEN": "期限を {date} に短くする申請が承認待ちです",
+      "DELETE": "削除の申請が承認待ちです（リンクは止めてあります）"
+    },
+    "pendingMeta": "{by} · {at} · 理由: {reason}",
+    "approvedStep": "承認しました（次の段へ）",
+    "withdraw": "取り下げる"
   }
 }

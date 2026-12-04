@@ -828,6 +828,7 @@
     "selectIssuingCompanyDesc": "More than one issuing company has a document with this number. Select the issuing company of the document to open.",
     "workOrderAbort": "Work order close-out",
     "designProgramChange": "Machining program change",
+    "portalLinkChange": "External access change",
     "reasonRequired": "Enter a reason"
   },
   "shell": {
@@ -11641,7 +11642,8 @@
       "sent": "Sent",
       "failed": {
         "linkFailed": "Could not create the link",
-        "sendFailed": "Could not send"
+        "sendFailed": "Could not send",
+        "notAllowlisted": "Not on the recipient allowlist (this environment)"
       },
       "openedEstimate": "Opened (estimate) {count}×",
       "linkRevoked": "Link deleted",
@@ -11674,7 +11676,35 @@
       "MAIL_OPEN": "Opened the email (estimate)",
       "MAIL_AUTO": "Email image fetched automatically (not counted as opened)"
     },
-    "listSeparator": ", "
+    "analytics": {
+      "title": "Sending analysis",
+      "description": "How far documents sent to partners got, and whether they were read. Counted per document (one document sent to several people counts once), filtered by the date sent. Finer breakdowns are in Metabase under “Document mail deliveries”.",
+      "days": "{days} days",
+      "documentType": "Document type",
+      "partner": "Partner",
+      "documents": "Documents sent",
+      "mailsSent": "Emails sent",
+      "mailsFailed": "Emails not sent",
+      "medianToView": "Time to view (median)",
+      "hours": "{hours} h",
+      "rate": {
+        "opened": "Opened",
+        "linkOpened": "Link opened",
+        "verified": "Verified",
+        "viewed": "Viewed",
+        "pdf": "PDF opened"
+      },
+      "estimate": "(estimate)",
+      "rateNote": "Opened (estimate) may be missed or recorded automatically depending on the mail app. Base decisions on “link opened” and later.",
+      "dueSoonUnviewed": "Invoices due soon but not viewed",
+      "expiredUnread": "Documents that expired unread",
+      "otpTrouble": "Recipients with repeated verification code failures",
+      "otpTroubleRow": "{recipient} ({number}): {count} times",
+      "none": "None",
+      "due": "Due {date}"
+    },
+    "listSeparator": ", ",
+    "notAllowlistedSuffix": " (not sent in this environment — not on the recipient allowlist)"
   },
   "documentMail": {
     "subject": "{doc} {number}",
@@ -11687,5 +11717,53 @@
     "closing": "If you have any questions, please do not hesitate to contact us.\nKind regards,",
     "contact": "Contact: {name}",
     "contactWithEmail": "Contact: {name} ({email})"
+  },
+  "portalLinkChange": {
+    "issue": {
+      "alreadyRevoked": "This link has already been revoked.",
+      "alreadyExpired": "This link has already expired (it cannot be extended or shortened; send a new one).",
+      "suspended": "A deletion request is pending for this link.",
+      "expiryRequired": "Choose a new expiry.",
+      "notLonger": "To extend, choose a time after the current expiry.",
+      "notShorter": "To shorten, choose a time before the current expiry.",
+      "inPast": "Choose a time in the future.",
+      "beyondMax": "The expiry can be at most 180 days from now (not even with approval).",
+      "reasonRequired": "Enter a reason."
+    },
+    "alreadyPending": "A request is already pending for this link.",
+    "requestFailed": "Could not submit the request",
+    "onlyRequesterCanCancel": "Only the requester can withdraw it.",
+    "applied": {
+      "EXTEND": "Expiry extended",
+      "SHORTEN": "Expiry shortened",
+      "DELETE": "Access deleted"
+    },
+    "requested": "Request submitted. It takes effect once approved.",
+    "explain": {
+      "EXTEND": "Extends this link's expiry. If approval steps are set up, it takes effect once approved. At most 180 days from now.",
+      "SHORTEN": "Shortens this link's expiry. If approval steps are set up, it takes effect once approved.",
+      "DELETE": "Stops this link from opening the document. The link is stopped as soon as you request it; approval makes the deletion final (sending back or withdrawing restores it). The view log is kept."
+    },
+    "newExpiry": "New expiry",
+    "submit": {
+      "EXTEND": "Extend expiry",
+      "SHORTEN": "Shorten expiry",
+      "DELETE": "Delete access"
+    },
+    "title": {
+      "EXTEND": "Extend expiry",
+      "SHORTEN": "Shorten expiry",
+      "DELETE": "Delete access"
+    },
+    "rejected": "Sent back",
+    "rejectTitle": "Send back the request",
+    "pending": {
+      "EXTEND": "Request to extend the expiry to {date} is pending approval",
+      "SHORTEN": "Request to shorten the expiry to {date} is pending approval",
+      "DELETE": "Deletion request pending approval (the link is stopped)"
+    },
+    "pendingMeta": "{by} · {at} · Reason: {reason}",
+    "approvedStep": "Approved (moved to the next step)",
+    "withdraw": "Withdraw"
   }
 }

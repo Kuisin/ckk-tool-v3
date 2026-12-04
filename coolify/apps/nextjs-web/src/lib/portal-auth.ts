@@ -148,7 +148,9 @@ export async function getPortalSession(): Promise<PortalSession | null> {
       account: {
         select: { id: true, displayName: true, locale: true, isActive: true },
       },
-      link: { select: { id: true, label: true, revokedAt: true } },
+      link: {
+        select: { id: true, label: true, revokedAt: true, suspendedAt: true },
+      },
     },
   });
   if (!row) return null;
@@ -162,7 +164,8 @@ export async function getPortalSession(): Promise<PortalSession | null> {
   // アカウントを無効にしたら、生きているセッションも即座に効かなくなる。
   if (row.portalAccountId && !row.account?.isActive) return null;
   // リンクを失効させたら、そのリンクで開いたセッションも終わる。
-  if (row.linkId && row.link?.revokedAt) return null;
+  // 失効・削除の申請中（止めてある）リンクのセッションは使えない。
+  if (row.linkId && (row.link?.revokedAt || row.link?.suspendedAt)) return null;
 
   return {
     sessionId: row.id,

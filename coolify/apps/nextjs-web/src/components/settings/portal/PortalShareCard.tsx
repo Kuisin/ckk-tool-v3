@@ -30,7 +30,6 @@ import {
   createLinkOnlyUrl,
   createVerifyLink,
   type PortalLinkInput,
-  revokeLink,
 } from "@/app/(dashboard)/integration/portal/actions";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import type { PortalDocumentType } from "@/lib/portal-documents-core";
@@ -40,6 +39,7 @@ import {
   type LinkTermSource,
 } from "@/lib/portal-link-term-core";
 import type { PortalShareProps } from "@/lib/portal-share";
+import { openLinkChangeModal } from "./LinkChangeModal";
 
 /** 既定がどの段で決まったか（portal-link-term-core.ts の LinkTermSource）。 */
 const LINK_TERM_SOURCE_KEY: Record<LinkTermSource, string> = {
@@ -254,9 +254,14 @@ export function PortalShareCard({
                     color="red"
                     loading={pending}
                     onClick={() =>
-                      start(async () =>
-                        notify(await revokeLink(l.id), tr("common.revoked")),
-                      )
+                      // 失効は削除の申請（理由必須・承認を通す）。
+                      openLinkChangeModal({
+                        tr,
+                        linkId: l.id,
+                        kind: "DELETE",
+                        currentExpiresAt: l.expiresAt,
+                        onDone: () => router.refresh(),
+                      })
                     }
                     size="compact-xs"
                     variant="subtle"

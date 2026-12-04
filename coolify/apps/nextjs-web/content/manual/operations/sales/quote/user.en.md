@@ -126,6 +126,7 @@ Each partner has its own **sending methods** for quotes (the 「**書類の送�
 - **Portal** counts as done as soon as the document is issued (if the partner has no portal account, nobody will see it).
 - To email it later or mark post / fax as done, open the 「**送付**」 (Send) tab on the detail screen. While a required method is outstanding, a card appears at the top of the detail screen.
 - 「**送付状況**」 (Sending status) on the Send tab lists who was emailed and what happened next, with times: email opened (estimate), link opened, verified, document viewed, PDF opened / saved, attempts on an expired link, and so on. **Opened (estimate)** may be missed or recorded automatically depending on the mail app, so base decisions on “link opened” and later.
+- To **extend or shorten a sent link's expiry or delete the access**, use the buttons on the email's row in the 「**送付**」 (Send) tab (a reason is required; it goes through approval if 「**社外アクセスの変更**」 (External access change) has steps). A deletion stops the link as soon as it is requested.
 - Where the partner portal is not available, email and portal cannot be used (only post and fax).
 
 ## Recording what happens after issuing

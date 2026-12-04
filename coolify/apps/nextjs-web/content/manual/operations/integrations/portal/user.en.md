@@ -133,15 +133,21 @@ Issued links are listed under 「**発行済みのリンク**」 (Issued links) 
 
 ![The 「ポータル共有」 (Portal sharing) tab on an invoice detail screen](../../../assets/screenshots/portal-share-01.png)
 
-### Revoking a link
+### Revoking a link (deleting access)
 
-You can 「**失効**」 (Revoke) a link from any of these places:
+You can 「**失効**」 (revoke) a link from any of the following. A reason is required.
 
-- 「**書類リンク**」 (Document links) below the XP11 list (every link appears here, including those not tied to an account)
-- 「**発行済みのリンク**」 (Issued links) on the 「**ポータル共有**」 (Portal sharing) tab of the document's detail screen
+- 「**書類リンク**」 (Document links) under the XP11 list (every link, including links not tied to an account, appears here)
+- 「**発行済みのリンク**」 (Issued links) on the 「**ポータル共有**」 (Portal sharing) tab, and the 「**送付**」 (Send) tab, of a document's detail screen
 - 「**発行済みのリンク**」 (Issued links) on a portal account's detail screen (only links tied to that person)
 
-When you revoke a link, **any session opened through that link ends too**. A revoked link is marked 「**失効済み**」 (Revoked).
+Revoking is **a request to delete access**. If 「**社外アクセスの変更**」 (External access change) has steps in [Approval settings](/manual/en/operations/configuration/approval-setting/user), it goes through approval (with no steps it is revoked at once).
+
+- **The link stops as soon as you request it** (it no longer opens, and sessions opened with it stop working). If you notice a mis-sent email, you can stop it without waiting for approval.
+- Once approved, the revocation is final and the link is marked 「**失効済み**」 (revoked). Sending back or withdrawing restores it.
+- The view log is kept.
+
+From a document's 「**送付**」 (Send) tab the same request can also **extend or shorten the expiry** (extension is at most 180 days from now, even with approval).
 
 ## Setting the default expiry
 
@@ -162,6 +168,17 @@ How long external recipients can open a document through a document link or emai
 - A **quote** link never extends past the quote's valid-until date, however long the default (so no link can open an expired quote).
 - An **invoice** link is extended so it stays open until the payment due date, however short the default (so it does not close before payment). It is not extended when the person issuing it chose a shorter period themselves.
 - Changing a default **does not change links that were already issued**.
+
+## Sending analysis
+
+「**送付分析**」 (Sending analysis) under the list shows how far documents sent to partners got and whether they were read. It counts **documents** (one document sent to several people counts once) and filters the period (30, 90 or 365 days) by **the date sent**. You can also filter by document type and partner.
+
+- Documents sent, emails sent, emails not sent, and the median time to view
+- The rates of opened (estimate), link opened, verified, viewed and PDF opened. **Opened (estimate) depends on the mail app and can be wrong**, so base decisions on “link opened” and later
+- **Invoices due soon but not viewed** and **documents that expired unread** (each number links to the document's Send tab)
+- **Recipients with repeated verification code failures** (3 or more — to check mis-sent emails or abuse)
+
+For finer breakdowns use 「**書類メールの送付**」 (Document mail deliveries) and 「**書類メールの社外での出来事**」 (Document mail events) in Metabase (recipients are masked; no IP or browser).
 
 ## Backup codes
 
