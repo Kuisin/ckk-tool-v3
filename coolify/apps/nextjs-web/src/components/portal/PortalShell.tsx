@@ -119,7 +119,7 @@ export function PortalShell({
   });
 
   return (
-    <AppShell footer={{ height: 40 }} header={{ height: 56 }} padding="md">
+    <AppShell header={{ height: 56 }} padding="md">
       <AppShell.Header>
         <Group gap="sm" h="100%" justify="space-between" px="md" wrap="nowrap">
           <Group gap="xs" style={{ minWidth: 0 }} wrap="nowrap">
@@ -163,19 +163,29 @@ export function PortalShell({
         </Drawer>
       ) : null}
 
-      <AppShell.Main>
-        <Container px={0} size="md">
+      {/* フッターは**画面に固定しない**（以前は AppShell.Footer で下端に固定して
+          いた）。固定すると、スマートフォンのブラウザのツールバーやホーム
+          インジケーターと重なって本文の最後の行が隠れることがあった。本文の
+          後ろに置き、最後までスクロールしたときにだけ見える形にする。 */}
+      <AppShell.Main style={{ display: "flex", flexDirection: "column" }}>
+        <Container px={0} size="md" style={{ flex: 1 }} w="100%">
           {children}
         </Container>
-      </AppShell.Main>
-
-      <AppShell.Footer>
-        <Group gap="lg" h="100%" justify="center" px="md">
+        <Group
+          justify="center"
+          mt="xl"
+          pt="md"
+          style={{
+            borderTop: "1px solid var(--mantine-color-default-border)",
+            // iPhone のホームインジケーターの分だけ下を空ける。
+            paddingBottom: "env(safe-area-inset-bottom, 0px)",
+          }}
+        >
           <Text c="dimmed" size="xs">
             {companyName}
           </Text>
         </Group>
-      </AppShell.Footer>
+      </AppShell.Main>
     </AppShell>
   );
 }
