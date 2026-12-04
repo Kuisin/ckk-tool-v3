@@ -20,7 +20,7 @@ PIN 和卡片本身就是钥匙。能看到钥匙的人越多，就越难弄清�
 - **端末アクセスの付与**（授予终端访问）… 共用终端和显示屏的创建・关联・启用・停止・撤销等（[终端](/manual/zh/operations/kiosk/kiosk-device/user)）。
 - **QRカードの発行・PIN**（二维码卡发放・PIN）… 二维码卡的发放・分配・失效、PIN 重置、台纸打印等（[二维码卡](/manual/zh/operations/kiosk/kiosk-card/user)）。
 - **個人データの閲覧**（个人数据查看）… 登录历史的明细，操作历史的跨单据检索与明细（[登录历史](/manual/zh/operations/system/login-history/user)・[操作历史](/manual/zh/operations/system/activity-log/user)）。
-- **取引先ポータルの管理**（客户门户管理）… 启用门户账号、发放备用码、发放无需验证的链接（[客户门户](/manual/zh/operations/integrations/portal/user)）。
+- **取引先ポータルの管理**（客户门户管理）… 启用门户账号、更改其邮箱地址、发放备用码、发放无需验证的链接（[客户门户](/manual/zh/operations/integrations/portal/user)）。
 - **外部 API クライアントの管理**（外部 API 客户端管理）… 签发 API 令牌、启用 API 客户端、管理外发 Webhook（[外部 API](/manual/zh/operations/integrations/external-api/user)）。
 
 申请画面只列出你可以申请的权限。一项都没有时，会显示「**申請できる特権操作がありません。**」（没有可以申请的特权操作）。

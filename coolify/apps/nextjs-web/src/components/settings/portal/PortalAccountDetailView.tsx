@@ -34,6 +34,7 @@ import { PortalGuideButton } from "@/components/settings/portal/PortalGuideButto
 import { DangerButton } from "@/components/ui/buttons";
 import { useIsMobile } from "@/hooks/useViewport";
 import type { PortalAccountDetail } from "@/lib/portal-admin";
+import { PortalAccountEditButtons } from "./PortalAccountEditButtons";
 
 /** リンク行。日付は page.tsx が ISO 文字列に落として渡す。 */
 export interface PortalLinkView {
@@ -102,9 +103,15 @@ function Section({
 export function PortalAccountDetailView({
   account,
   links,
+  canEdit = false,
+  canChangeEmail = false,
 }: {
   account: PortalAccountDetail;
   links: PortalLinkView[];
+  /** 担当者名・メールアドレスを直せるか（portal_admin:UPDATE）。 */
+  canEdit?: boolean;
+  /** メールアドレスの変更の承認を持っているか（説明の出し分けだけ）。 */
+  canChangeEmail?: boolean;
 }) {
   const tr = useTranslations();
   const isMobile = useIsMobile();
@@ -193,6 +200,13 @@ export function PortalAccountDetailView({
             value={day(account.createdAt)}
           />
         </SimpleGrid>
+        {canEdit && (
+          <PortalAccountEditButtons
+            accountId={account.id}
+            canChangeEmail={canChangeEmail}
+            displayName={account.displayName}
+          />
+        )}
       </Card>
 
       <Section

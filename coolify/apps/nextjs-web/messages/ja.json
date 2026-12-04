@@ -827,7 +827,8 @@
     "selectIssuingCompany": "発行会社を選択",
     "selectIssuingCompanyDesc": "同じ番号の書類が複数の発行会社にあります。開く書類の発行会社を選んでください。",
     "workOrderAbort": "指示書の打ち切り",
-    "designProgramChange": "加工プログラムの変更"
+    "designProgramChange": "加工プログラムの変更",
+    "reasonRequired": "理由を入力してください"
   },
   "shell": {
     "appsLabel": "アプリ",
@@ -1813,7 +1814,7 @@
       },
       "portal_admin": {
         "label": "取引先ポータルの管理",
-        "summary": "社外の人（取引先・需要家）が自社宛の書類を見るためのアカウントと、書類 1 件へのリンクを管理します。有効化・バックアップコードの発行・本人確認なしリンクの発行は、1 件ずつ承認を受けます。"
+        "summary": "社外の人（取引先・需要家）が自社宛の書類を見るためのアカウントと、書類 1 件へのリンクを管理します。有効化・メールアドレスの変更・バックアップコードの発行・本人確認なしリンクの発行は、1 件ずつ承認を受けます。"
       },
       "api_client": {
         "label": "外部 API クライアントの管理",
@@ -1977,6 +1978,10 @@
         "mint_link_only": {
           "label": "本人確認なしリンクの発行",
           "description": "URL を持っていれば誰でも開ける書類リンクを作る。転送されればその相手も開ける（本人確認ありのリンクは対象外）"
+        },
+        "change_email": {
+          "label": "メールアドレスの変更",
+          "description": "取引先ポータルのアカウントのメールアドレス（確認コードの届く先）を変えます。付け替えた先のアドレスの持ち主がログインできるようになるため、承認を通します。"
         }
       },
       "api_client": {
@@ -5284,7 +5289,11 @@
       "revokeFailed": "失効に失敗しました",
       "issueFailed": "発行に失敗しました",
       "actorNotIdentified": "操作者を特定できません",
-      "documentAlreadyExpired": "この書類はすでに期限を過ぎているため、リンクを発行できません"
+      "documentAlreadyExpired": "この書類はすでに期限を過ぎているため、リンクを発行できません",
+      "updateFailed": "更新できませんでした",
+      "invalidEmail": "メールアドレスの形が正しくありません",
+      "sameEmail": "いまと同じメールアドレスです",
+      "emailInUse": "このメールアドレスは別のポータルアカウントが使っています"
     },
     "aiProviderActions": {
       "enterModelName": "モデル名を入力してください",
@@ -5392,7 +5401,10 @@
       "theVerificationCodeForWhat": "{what}の確認コードは次のとおりです。",
       "validFor10MinutesEnterIt": "有効期限は 10 分です。画面に入力してください。",
       "ifThisIsUnexpectedDiscard": "心当たりが無い場合は、このメールを破棄してください。",
-      "doNotShareTheCodeWith": "コードを他人に教えないでください。"
+      "doNotShareTheCodeWith": "コードを他人に教えないでください。",
+      "emailChangedSubject": "【取引先ポータル】メールアドレスが変更されました",
+      "emailChangedBody": "取引先ポータルにログインするメールアドレスが {email} に変更されました。以後、確認コードは新しいアドレスへ届き、このアドレスではログインできません。",
+      "emailChangedIfNotYou": "お心当たりが無い場合は、担当の営業までご連絡ください。"
     },
     "userSuspensionCore": {
       "youCannotSuspendYourself": "自分自身は停止できません。別の管理者に依頼してください。",
@@ -5566,6 +5578,16 @@
       "partnerDescription": "この取引先に送る書類の有効期限です。空欄の書類は書類種別の既定（取引先ポータル）に従います。支店は、支店に設定が無ければこの取引先の設定を使います。",
       "daysOutOfRange": "日数は 1〜180 の整数で入力してください",
       "saveFailed": "有効期限の既定を保存できませんでした"
+    },
+    "portalAccountEdit": {
+      "editName": "担当者名を変更",
+      "changeEmail": "メールアドレスを変更",
+      "newEmail": "新しいメールアドレス",
+      "changeEmailHint": "確認コードは新しいアドレスへ届くようになります。変更すると、この方のログイン中のセッションはすべて終わり、古いアドレスへ「変更されました」と知らせます。特権アクセス（ZU21）の承認が要ります。",
+      "nameSaved": "担当者名を変更しました",
+      "emailChanged": "メールアドレスを変更しました",
+      "emailChangedNotified": "メールアドレスを変更し、古いアドレスへ知らせました",
+      "needsApproval": "メールアドレスの変更には特権アクセス（ZU21）の承認が要ります"
     }
   },
   "portal": {

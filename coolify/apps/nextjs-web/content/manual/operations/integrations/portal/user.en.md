@@ -64,6 +64,19 @@ flowchart TD
   s --> v
 ```
 
+## Editing an account (contact name, email address)
+
+Use the two buttons on the card at the top of the detail screen.
+
+- 「**担当者名を変更**」 (Change contact name) … changes only the displayed name. No approval needed.
+- 「**メールアドレスを変更**」 (Change email address) … use when the contact's address changes. Enter the new address and a reason, then press it.
+  - Verification codes then go to the new address. Whoever owns that address can log in, so it **needs [privileged access](/manual/en/operations/system/privileged-access/user) (ZU21) approval** (like enabling an account).
+  - Changing it **ends all of that person's sessions** and invalidates unused verification codes. Ask them to log in again with the new address.
+  - **The old address is told “your email address was changed”** (so a hijack does not go unnoticed). The change goes through even if that notice cannot be sent.
+  - You cannot change it to an address another portal account already uses.
+  - Document links tied to this person send codes to the new address. Links issued to a specific address keep that address.
+  - The change is recorded in the audit log (addresses masked).
+
 ## Deciding the sharing scope
 
 One sharing scope is added for the business partner you choose when creating the account. At that point there are two options.
@@ -196,6 +209,7 @@ Holding the permission is not enough for the operations below. You **request the
 | Operation | Permission | What it unlocks |
 | --- | --- | --- |
 | Activate a portal account | Partner portal administration（`portal_admin`）— Update | Gives an external person a standing login to their own documents. |
+| Change email address | Partner portal administration（`portal_admin`）— Update | Changes a partner portal account's email address (where verification codes go). Whoever owns the new address can log in, so it goes through approval. |
 | Issue backup codes | Partner portal administration（`portal_admin`）— Update | Prints one-time codes that bypass e-mail possession. The paper is the key. |
 | Mint a link-only URL | Partner portal administration（`portal_admin`）— Create | Creates a document URL anyone holding it can open. Verified links are not gated. |
 

@@ -34,6 +34,7 @@ import {
   type PortalLinkPolicy,
   revokePortalLink,
 } from "@/lib/portal-links";
+import { sendPortalEmailChangedMail } from "@/lib/portal-mail";
 import { maskEmail } from "@/lib/portal-mail-core";
 import { issuePortalBackupCodes, normalizePortalEmail } from "@/lib/portal-otp";
 import { elevationAuditNote, useElevation } from "@/lib/privileged-access";
@@ -220,6 +221,135 @@ export async function deactivatePortalAccount(
   } catch (e) {
     return actionError(
       prismaErrorMessage(e, tr("settings.portalActions.deactivateFailed"), tr),
+    );
+  }
+}
+
+/** 担当者名を直す（承認は要らない — 誰がログインできるかは変わらない）。 */
+export async function updatePortalAccountName(
+  id: string,
+  displayName: string,
+): Promise<ActionResult<null>> {
+  const tr = await getTranslations();
+  const off = featureOff(tr);
+  if (off) return actionError(off);
+  const authz = await checkPermission("portal_admin", "UPDATE");
+  if (!authz.ok) return actionError(authz.error);
+  const name = displayName.trim();
+  if (!name || name.length > 200) {
+    return actionError(tr("settings.portalActions.enterDisplayName"));
+  }
+  try {
+    const before = await prisma.portalAccount.findUnique({
+      where: { id },
+      select: { displayName: true },
+    });
+    if (!before) return actionError(tr("common.targetRecordNotFound"));
+    await prisma.portalAccount.update({
+      where: { id },
+      data: { displayName: name },
+      select: { id: true },
+    });
+    await recordAudit({
+      action: "UPDATE",
+      tableName: "portal_accounts",
+      recordId: id,
+      before: { displayName: before.displayName },
+      after: { displayName: name },
+    });
+    revalidatePortal();
+    return actionOk(null);
+  } catch (e) {
+    return actionError(
+      prismaErrorMessage(e, tr("settings.portalActions.updateFailed"), tr),
+    );
+  }
+}
+
+/**
+ * メールアドレスを変える — **承認が要る**（portal_admin.change_email）。
+ * 確認コードの届く先が変わる = アカウントを渡すのと同じなので、有効化と同じ重さ。
+ *
+ * 変えたら:
+ *   - そのアカウントのセッションをすべて切る（古いアドレスで入った人を残さない）
+ *   - 使われていない確認コードを捨てる（古いアドレスへ送ったコードで入らせない）
+ *   - **古いアドレスへ「変更された」と知らせる**（乗っ取りに気づけるように。
+ *     送れなくても変更は止めない — 許可リスト外の dev など）
+ * アカウントに紐づく書類リンクは新しいアドレスへ確認コードを送る（宛先を
+ * 固定して発行したリンクは、その固定したアドレスのまま）。
+ */
+export async function changePortalAccountEmail(
+  id: string,
+  newEmail: string,
+  reason: string,
+): Promise<ActionResult<{ notified: boolean }>> {
+  const tr = await getTranslations();
+  const off = featureOff(tr);
+  if (off) return actionError(off);
+  const authz = await checkPermission("portal_admin", "UPDATE");
+  if (!authz.ok) return actionError(authz.error);
+  const parsedEmail = z.string().trim().email().max(254).safeParse(newEmail);
+  if (!parsedEmail.success) {
+    return actionError(tr("settings.portalActions.invalidEmail"));
+  }
+  if (!reason.trim()) return actionError(tr("common.reasonRequired"));
+  const email = normalizePortalEmail(parsedEmail.data);
+  const current = await prisma.portalAccount.findUnique({
+    where: { id },
+    select: { email: true, displayName: true, locale: true },
+  });
+  if (!current) return actionError(tr("common.targetRecordNotFound"));
+  if (current.email === email) {
+    return actionError(tr("settings.portalActions.sameEmail"));
+  }
+  const taken = await prisma.portalAccount.findUnique({
+    where: { email },
+    select: { id: true },
+  });
+  if (taken) return actionError(tr("settings.portalActions.emailInUse"));
+
+  // 機能が無効な環境・入力の誤りで承認を消費しないよう、確かめてから使う。
+  // biome-ignore lint/correctness/useHookAtTopLevel: React フックではないため
+  const gate = await useElevation("portal_admin.change_email");
+  if (!gate.ok) return actionError(gate.error);
+  try {
+    const now = new Date();
+    await prisma.$transaction([
+      prisma.portalAccount.update({
+        where: { id },
+        data: { email, emailRef: correlationRef(email) ?? "" },
+        select: { id: true },
+      }),
+      prisma.portalSession.updateMany({
+        where: { portalAccountId: id, revokedAt: null },
+        data: { revokedAt: now },
+      }),
+      prisma.portalLoginChallenge.deleteMany({
+        where: { portalAccountId: id, consumedAt: null },
+      }),
+    ]);
+    const notified = await sendPortalEmailChangedMail({
+      to: current.email,
+      newEmailMasked: maskEmail(email),
+    });
+    await recordAudit({
+      action: "UPDATE",
+      tableName: "portal_accounts",
+      recordId: id,
+      // **アドレスの生値は監査に残さない**（マスクだけ）。
+      before: { email: maskEmail(current.email) },
+      after: {
+        email: maskEmail(email),
+        reason: reason.trim(),
+        oldAddressNotified: notified === "SENT",
+        ...elevationAuditNote(gate, "portal_admin.change_email"),
+      },
+    });
+    revalidatePortal();
+    return actionOk({ notified: notified === "SENT" });
+  } catch (e) {
+    return actionError(
+      prismaErrorMessage(e, tr("settings.portalActions.updateFailed"), tr),
     );
   }
 }
