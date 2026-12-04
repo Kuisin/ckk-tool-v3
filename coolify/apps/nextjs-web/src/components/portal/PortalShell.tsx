@@ -172,6 +172,7 @@ export function PortalShell({
           {children}
         </Container>
         <Group
+          component="footer"
           justify="center"
           mt="xl"
           pt="md"
