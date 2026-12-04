@@ -15,6 +15,17 @@
 set -euo pipefail
 
 OUT_DIR=${MANUAL_SHOT_OUT:-/out}
+# 止まった理由（進み具合の表示に出す — recorder-progress.sh）。
+FAILED_MARK=/tmp/shots-failed
+
+# 出力をログにも残す。イメージの HEALTHCHECK（tools/docs-screenshots/scripts/
+# recorder-progress.sh）がこれを読んで進み具合を 1 行にまとめ、Coolify のデプロイログの
+# 「Healthcheck logs: …」に出す — Coolify はコンテナの出力をデプロイログに流さないので、
+# これが無いと 20 分以上「(no logs)」が並ぶだけになる。
+RECORDER_LOG=/tmp/recorder.log
+[ -f /tmp/recorder-started ] || touch /tmp/recorder-started
+exec > >(tee -a "$RECORDER_LOG") 2>&1
+
 
 # 再起動で撮り直さない（失敗を 20 分かけて延々くり返さない）。次のデプロイは
 # 新しいコンテナなので、普通に撮る。
@@ -27,6 +38,7 @@ touch /tmp/shots-attempted
 
 if [ ! -d "$OUT_DIR" ] || ! touch "$OUT_DIR/.write-test" 2>/dev/null; then
   echo "!! 出力先 $OUT_DIR に書けない。Coolify の Persistent Storage（bind mount）を確認すること。" >&2
+  echo "出力先 $OUT_DIR に書けない（bind mount を確認）" > "$FAILED_MARK"
   exit 1
 fi
 rm -f "$OUT_DIR/.write-test"
@@ -108,6 +120,8 @@ pg_ctl -D "$PGDATA" -m fast stop >/dev/null 2>&1 || pkill postgres || true
 
 if [ "$CAPTURE_OK" != true ]; then
   echo "!! 撮影に失敗した画面がある。入れ替えは済んだが、デプロイは失敗として残す。" >&2
+  failed_ids=$(grep -E "^[[:space:]]*✘" "$RECORDER_LOG" | sed -E 's/.*› //; s/ \(.*//' | sort -u | tr '\n' ' ')
+  echo "撮れなかった画面: ${failed_ids:-（ログを参照 — 起動や準備の段で止まった）}。撮れた分は入れ替え済み" > "$FAILED_MARK"
   exit 1
 fi
 

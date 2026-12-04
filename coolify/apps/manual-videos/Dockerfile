@@ -104,8 +104,10 @@ RUN chmod +x /usr/local/bin/manual-videos-entrypoint
 # start-period を短くしてあるのは db-migrate と同じ理由（Coolify は start-period を
 # 丸ごと待つ）。途中で落ちたときは entrypoint が非 0 で終了するので、上限を待たずに
 # デプロイが失敗になる。
+# ヘルスチェックの出力は Coolify のデプロイログに「Healthcheck logs: …」として毎回載る。
+# そこへ進み具合（何回目・何件済み・失敗・経過）を 1 行で出す（recorder-progress.sh）。
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=160 \
-  CMD test -f /tmp/videos-ok || exit 1
+  CMD /repo/tools/docs-screenshots/scripts/recorder-progress.sh /tmp/recorder.log /tmp/videos-ok /tmp/videos-failed
 
 # ベースイメージの ENTRYPOINT（postgres を起動するもの）は使わない —
 # こちらの entrypoint が必要なときに自分で呼ぶ。

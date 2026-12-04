@@ -13,6 +13,17 @@
 set -euo pipefail
 
 OUT_DIR=${MANUAL_VIDEO_OUT:-/out}
+# 止まった理由（進み具合の表示に出す — recorder-progress.sh）。
+FAILED_MARK=/tmp/videos-failed
+
+# 出力をログにも残す。イメージの HEALTHCHECK（tools/docs-screenshots/scripts/
+# recorder-progress.sh）がこれを読んで進み具合を 1 行にまとめ、Coolify のデプロイログの
+# 「Healthcheck logs: …」に出す — Coolify はコンテナの出力をデプロイログに流さないので、
+# これが無いと 20 分以上「(no logs)」が並ぶだけになる。
+RECORDER_LOG=/tmp/recorder.log
+[ -f /tmp/recorder-started ] || touch /tmp/recorder-started
+exec > >(tee -a "$RECORDER_LOG") 2>&1
+
 
 # 再起動で録り直さない。失敗したコンテナを Docker が再起動すると、同じ失敗を
 # 10 分かけて延々くり返すことになる（コンテナのファイルは再起動をまたいで残るので、
@@ -26,6 +37,7 @@ touch /tmp/videos-attempted
 
 if [ ! -d "$OUT_DIR" ] || ! touch "$OUT_DIR/.write-test" 2>/dev/null; then
   echo "!! 出力先 $OUT_DIR に書けない。Coolify の Persistent Storage（bind mount）を確認すること。" >&2
+  echo "出力先 $OUT_DIR に書けない（bind mount を確認）" > "$FAILED_MARK"
   exit 1
 fi
 rm -f "$OUT_DIR/.write-test"
@@ -45,6 +57,8 @@ cd /repo/tools/docs-screenshots
 echo "==> 録画（シード → 起動 → 通し操作）"
 if ! pnpm exec tsx scripts/walkthroughs.ts --record --no-build --out "$OUT_DIR"; then
   echo "!! 録画に失敗した。$OUT_DIR は前回のまま。" >&2
+  failed_ids=$(grep -E "^[[:space:]]*✘" "$RECORDER_LOG" | sed -E 's/.*› //; s/ \(.*//' | sort -u | tr '\n' ' ')
+  echo "録画に失敗: ${failed_ids:-（ログを参照 — 起動や準備の段で止まった）}。動画は前回のまま" > "$FAILED_MARK"
   echo "---- postgres.log（末尾）----" >&2
   tail -n 20 /tmp/postgres.log >&2 || true
   exit 1

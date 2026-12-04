@@ -83,3 +83,16 @@ Docker を介さずに録るだけなら `cd tools/docs-screenshots && pnpm docs
 
 サーバーで `coolify/platform/add-manual-video-apps.sh`（冪等）。2 つのアプリを作り、
 bind mount を付け、`nextjs-web-*` 側の mount と `MANUAL_VIDEO_DIR` も入れる。
+
+## 進み具合を見る
+
+Coolify のデプロイ画面（Deployments → いま走っているもの）に、15 秒ごとに次のような行が出る:
+
+```
+Healthcheck logs: 1 回目: 123/285 件（失敗 1） | 直前: [shots] capturing all manifest entries (ja) | 経過 6分12秒
+```
+
+コンテナの出力はデプロイログに流れないので、イメージの HEALTHCHECK が
+`tools/docs-screenshots/scripts/recorder-progress.sh` で録画の出力（`/tmp/recorder.log`）を
+読んで 1 行にまとめている。止まったときは `失敗: …`（どの id か・どの段か）が出る。
+
