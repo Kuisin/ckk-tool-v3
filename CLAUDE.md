@@ -363,6 +363,7 @@ Enforcement is `lib/privileged-access.ts`, layered **after** `decide()` (authz-c
 | `gh-runner-dev` | `dev` | — (outbound only) | — (CI runners for PRs into `dev`) |
 | `gh-runner-main` | `main` | — (outbound only) | — (CI runners for PRs into `main`) |
 
+- **Deploy status on GitHub**: every push to `dev` / `main` runs `coolify-deploy-status.yml` on the self-hosted runner, which mirrors each Coolify deployment of that commit into GitHub Deployments (`Production – nextjs-web` etc., Vercel-style). Needs the read-only Actions secret `COOLIFY_API_TOKEN` — setup in `coolify/platform/README.md`.
 - Deploy: `coolify/platform/deploy.sh dev` (or `main`, `kiosk-dev`, `kiosk-main`) after pushing; GitHub push auto-deploy activates once Coolify is exposed via the tunnel (see README).
 - **Rollback (main)**: Coolify UI → nextjs-web-main → Deployments → redeploy a previous build, or `deploy.sh main <git-sha>`. Deployment images are kept, so rollback is fast.
 - Ingress is decoupled from deploys by **`custom_network_aliases`**: each app claims a stable name on the `coolify` network (`web` / `web-main` / `kiosk` / `kiosk-main` / `admin-dev` / `admin` / `dockge` / `open-webui` / `po-extract-*` / `ckk-db-*`), so routing never changes on redeploys or rollbacks. The socat relays that used to do this were removed on 2026-08-25 — nginx and cloudflared now attach to **one** network (`coolify`) and resolve everything by alias. Chasing per-stack compose network names is what kept breaking them on every migration.

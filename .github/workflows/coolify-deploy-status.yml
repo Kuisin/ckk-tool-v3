@@ -1,0 +1,45 @@
+# Coolify のデプロイ状態を GitHub の Deployments に写す（Vercel の「Deployed to …」と同じ見え方）。
+#
+# dev / main への push（= PR の merge）ごとに、その commit を Coolify がデプロイした
+# アプリを見張り、待ち → 進行中 → 成功 / 失敗 を GitHub の deployment status として送る。
+# commit のページ・PR の時系列（昇格 PR では dev のデプロイ）・リポジトリの
+# Environments に出る。どのアプリが建つかは Coolify の watch_paths が決める。
+#
+# - サーバーのセルフホストランナーで走る（Coolify の API は LAN の口にしか無い）。
+#   dev の push は ckk-ci-dev、main の push は ckk-ci-main。見張っている間ランナーを
+#   1 台使う（ビルドを待つだけなので軽い）。
+# - 秘密は COOLIFY_API_TOKEN 1 つ — Coolify の **read** 権限のトークン（デプロイは
+#   できない）。未設定なら注記を出して何もしない。
+# - 失敗で push を赤くしない（デプロイ自体とは無関係のため）。
+# 中身は tools/ci/coolify-deploy-status.mjs。
+
+name: Coolify deploy status
+
+on:
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: coolify-deploy-status-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Coolify デプロイの見張り
+    runs-on: [self-hosted, "ckk-ci-${{ github.ref_name == 'main' && 'main' || 'dev' }}"]
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/ci
+      - name: 見張って GitHub へ送る
+        env:
+          COOLIFY_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DEPLOY_SHA: ${{ github.sha }}
+          DEPLOY_BRANCH: ${{ github.ref_name }}
+        run: node tools/ci/coolify-deploy-status.mjs

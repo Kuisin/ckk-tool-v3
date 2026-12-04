@@ -158,6 +158,42 @@ for the nextjs-web apps;
 the admintools apps were set once via
 `PATCH /api/v1/applications/<uuid> {"watch_paths": "coolify/apps/admintools/**"}`.
 
+## GitHub のデプロイ状態（Vercel と同じ見え方）
+
+dev / main への push ごとに `.github/workflows/coolify-deploy-status.yml` が、その
+commit を Coolify がデプロイしたアプリを見張り、GitHub の **Deployments** に写す
+（commit のページ・PR の時系列・リポジトリの Environments に「Deployed to
+Production – nextjs-web」のように出る。昇格 PR には dev のデプロイが並ぶ）。
+
+- environment 名は `<Coolify の環境> – <アプリ>`（`Production – nextjs-web` /
+  `Development – nextjs-web` / `Common – metabase`）。main の環境だけ
+  production_environment
+- 状態: 待ち → 進行中 → 成功 / 失敗（取り消しは error）。Details から Coolify の
+  デプロイログへ、成功したら公開 URL へ飛べる（URL は
+  `tools/ci/coolify-deploy-status.mjs` の `APP_URLS`）
+- サーバーのセルフホストランナー（dev → `ckk-ci-dev`、main → `ckk-ci-main`）で走り、
+  LAN の口 `http://192.168.50.15:8000/api/v1` を読む。ビルドを待つ間ランナーを 1 台使う
+- 見張りが落ちても push は赤くならない（デプロイそのものとは無関係）
+- 手で流した再デプロイ（`deploy.sh`・Coolify UI）は拾わない — push が起点
+
+**要る秘密は 1 つ**: リポジトリの Actions secret `COOLIFY_API_TOKEN` に、Coolify の
+**read 権限だけ**のトークンを入れる（デプロイ・書き込みはできない。
+`.api-token` の root トークンを使い回さない）。未設定の間、ワークフローは注記を
+出して何もしない。作り方:
+
+1. Coolify UI → **Keys & Tokens** → API tokens → 名前 `github-deploy-status`、
+   権限 **read** だけにチェック → 作成
+2. Mac で `gh secret set COOLIFY_API_TOKEN --repo Kuisin/ckk-tool-v3`（値を貼る）
+
+手元で確かめる（GitHub へは送らない。トークンはサーバーから出ない）:
+
+```bash
+cat tools/ci/coolify-deploy-status.mjs | ssh 192.168.50.15 "docker run --rm -i --network host \
+  -e COOLIFY_API_TOKEN=\"\$(cat /data/coolify/source/.api-token)\" -e COOLIFY_API_URL=http://127.0.0.1:8000/api/v1 \
+  -e DEPLOY_SHA=$(git rev-parse origin/dev) -e DEPLOY_BRANCH=dev -e DRY_RUN=1 -e MIN_WAIT_SEC=0 -e SETTLE_SEC=0 \
+  node:24-slim sh -c 'cat > /tmp/s.mjs; node /tmp/s.mjs'"
+```
+
 ## Upgrades
 
 `AUTOUPDATE=false` — upgrades are deliberate: bump the pinned tags in

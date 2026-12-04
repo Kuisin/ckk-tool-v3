@@ -191,6 +191,7 @@ drift_check() {
 }
 step "CI の 1 行コマンドを全部回しているか" drift_check
 step "シェルスクリプトの変数（macOS bash 3.2）" "bash tools/ci/shell-vars-check.sh"
+step "デプロイ状態の写し方の試験" "node --test tools/ci/coolify-deploy-status.test.mjs"
 
 # ── --changed: CI と同じ判定 ──────────────────────────────────────────────
 AREA_web=true AREA_pages=true AREA_kiosk=true AREA_authz=true AREA_shared_db=true AREA_python=true AREA_walkthroughs=true
