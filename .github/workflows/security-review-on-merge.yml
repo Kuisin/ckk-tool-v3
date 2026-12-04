@@ -1,0 +1,204 @@
+# dev への merge ごとに、その merge で入った差分を Claude に脆弱性の観点で読ませ、
+# 見つかったら GitHub の issue（ラベル `security-review`）を立てる。
+#
+# - 対象は **その merge 1 回分の差分だけ**（push の before..after）。リポジトリ全体の
+#   監査ではない。PR 時の quick-review（正しさ中心・低コスト）とは別の目で、
+#   入ってしまった後にもう一度だけ脆弱性に絞って見る。
+# - 何も無ければ何もしない（issue も comment も作らない）。
+# - 同じ指摘の issue が既に開いていれば、新しく立てずにそこへ comment する。
+# - Claude に渡す道具は、差分を読む git と issue の作成・一覧・comment だけ。
+#   コードは書き換えない・push しない・PR を作らない。
+# - **依存ライブラリも毎回見る**（tools/ci/dependency-scan.sh — pnpm audit ×3 lockfile +
+#   pip-audit × requirements）。advisory は merge と無関係に日々増えるので、差分ではなく
+#   ツリー全体。全件は 1 本のまとめ issue「[依存] 既知の脆弱性の一覧」に毎回書き直し
+#   （0 件になれば閉じる）、本番に入る重いものだけを Claude がパッケージごとの issue にする。
+# - docs だけの merge でも依存は見る（コードの読み直しだけを省く）。
+# - 失敗しても dev は赤くならない（push の workflow なので PR を止めない）。
+# - 作る issue の本文に「@claude」を書かせない — 書くと claude.yml が issue の
+#   作成で起動してしまう（prompt で禁止している）。
+
+name: Security review on dev merge
+
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+concurrency:
+  # merge ごとに 1 回ずつ見る。後の merge で前の見張りを取り消さない。
+  group: security-review-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    name: 脆弱性レビュー（Claude）
+    # サーバーのセルフホストランナー（GitHub の時間を使わない）。dev の merge なので ckk-ci-dev。
+    runs-on: [self-hosted, ckk-ci-dev]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 差分の範囲とラベル
+        id: range
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # 新しいブランチの最初の push などで before が無いときは、merge の 1 つ目の親から。
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+             || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BEFORE=$(git rev-parse "${GITHUB_SHA}^1")
+          fi
+          echo "base=$BEFORE" >> "$GITHUB_OUTPUT"
+          echo "files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          # ラベルが無ければ作る（あれば何もしない）。
+          gh label create security-review --color B60205 \
+            --description "dev merge の自動脆弱性レビューが見つけたもの" 2>/dev/null || true
+          {
+            echo "### 対象"
+            echo "\`${BEFORE:0:8}..${GITHUB_SHA:0:8}\` — $(git diff --name-only "$BEFORE" "$GITHUB_SHA" | wc -l | tr -d ' ') ファイル"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 依存ライブラリの既知の脆弱性を集める
+        run: |
+          python -m venv /tmp/pip-audit
+          /tmp/pip-audit/bin/pip install --quiet pip-audit
+          PIP_AUDIT=/tmp/pip-audit/bin/pip-audit bash tools/ci/dependency-scan.sh /tmp/dep-scan
+
+      - name: まとめ issue を書き直す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="[依存] 既知の脆弱性の一覧"
+          gh label create dependencies --color 0366D6 --description "依存ライブラリ" 2>/dev/null || true
+          count=$(node -p 'require("/tmp/dep-scan/summary.json").count')
+          num=$(gh issue list --label security-review --label dependencies --state open \
+                  --search "in:title \"$title\"" --json number,title \
+                  --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          {
+            echo "dev merge ${GITHUB_SHA} 時点の依存ライブラリの既知の脆弱性（\`tools/ci/dependency-scan.sh\` が毎回書き直す）。"
+            echo "本番に入る重いものは個別の issue（ラベル \`security-review\` + \`dependencies\`）にもなっている。"
+            echo
+            # issue 本文の上限（65536 文字）に収める。行の途中・文字の途中では切らない。
+            node -e 'const t=require("fs").readFileSync("/tmp/dep-scan/summary.md","utf8");const L=t.split("\n");let o="";for(const l of L){if((o+l).length>60000){o+="\n…（以下省略 — 全件はジョブの Summary）";break}o+=l+"\n"}process.stdout.write(o)'
+          } > /tmp/dep-scan/issue.md
+          if [ "$count" -eq 0 ]; then
+            [ -n "$num" ] && gh issue close "$num" --comment "dev merge ${GITHUB_SHA} で既知の脆弱性が 0 件になった。"
+          elif [ -n "$num" ]; then
+            gh issue edit "$num" --body-file /tmp/dep-scan/issue.md
+          else
+            gh issue create --title "$title" --label security-review --label dependencies --body-file /tmp/dep-scan/issue.md
+          fi
+
+      - name: Claude で脆弱性を確認
+        uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          claude_args: >-
+            --max-turns 60
+            --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*),Bash(gh issue comment:*),Bash(gh issue close:*)"
+          prompt: |
+            You are doing a security review of ONE merge into the `dev` branch of
+            ${{ github.repository }} (a Next.js manufacturing ERP: nextjs-web, nextjs-kiosk,
+            nextjs-portal, shared-db Prisma/PostgreSQL, Python services under coolify/apps).
+
+            Scope: only the changes in this merge.
+              Commit: ${{ github.sha }}
+              Range:  ${{ steps.range.outputs.base }}..${{ github.sha }} (${{ steps.range.outputs.files }} files)
+            Start with `git log --oneline ${{ steps.range.outputs.base }}..${{ github.sha }}` and
+            `git diff ${{ steps.range.outputs.base }} ${{ github.sha }}`. Read surrounding code
+            (Read/Grep) only as needed to confirm a finding. Read CLAUDE.md for the project's
+            security invariants.
+
+            Look for real, exploitable vulnerabilities introduced or exposed by this diff, e.g.:
+            - Missing or wrong authorization: Server Actions / route handlers / API routes without
+              the permission gate, RBAC decided from a single `user_permissions` row instead of
+              `decide()`, missing row (plant/region) scope, privileged operations without
+              `useElevation`, kiosk writes without `canOperateStep`, portal DTOs leaking fields.
+            - Injection: SQL (raw queries with interpolation), command, path traversal, SSRF
+              (user-controlled URLs fetched server-side), XSS (dangerouslySetInnerHTML, unescaped
+              HTML in PDF templates or emails), unsafe expression evaluation.
+            - Secrets or tokens committed, logged, written to audit_logs, or sent to the client.
+            - Auth/session/cookie/CSRF weaknesses, insecure crypto, open redirects.
+            - New dependencies with known critical issues, or workflow changes that expose secrets
+              (pull_request_target, untrusted input in `run:`).
+
+            If the diff touches only documentation (*.md, _docs/, _specs/, manual content), skip
+            the code part and do only the dependency part below.
+
+            Bar (code findings): report only findings you are highly confident are real and reachable. No style
+            nits, no hypothetical hardening, no issues a linter already catches. If nothing meets
+            the bar, do nothing and finish with one line "No vulnerabilities found." — do NOT
+            create an issue in that case.
+
+            For each real finding:
+            1. Check for an existing open issue first:
+               `gh issue list --label security-review --state open --limit 100 --json number,title,body`.
+               If one already covers the same problem (same file and same kind of flaw), add a
+               comment there with `gh issue comment <n>` referencing commit ${{ github.sha }}
+               instead of opening a new one.
+            2. Otherwise open one issue per distinct vulnerability:
+               `gh issue create --label security-review --title "<title>" --body "<body>"`
+               - Title (Japanese): `[脆弱性][<重大度>] <短い要約>` where 重大度 is one of
+                 Critical / High / Medium / Low.
+               - Body (Japanese, Markdown) with these sections:
+                 `## 概要`, `## 該当箇所` (path:line, linked as
+                 https://github.com/${{ github.repository }}/blob/${{ github.sha }}/<path>#L<line>),
+                 `## 攻撃の流れ`（具体的な入力 → 結果）, `## 修正案`, and a final line
+                 `検出: dev merge ${{ github.sha }}（自動の脆弱性レビュー）`.
+               - Never write the string "@claude" anywhere in a title, body or comment.
+               - Never paste secret values; refer to them by name and location only.
+
+            ── Dependency (library / package) vulnerabilities ──
+            The full scan of every lockfile and requirements file is in /tmp/dep-scan/summary.json
+            (fields: ecosystem, project, package, version, severity, ids, title, url, vulnerable,
+            patched, prod, paths; `errors` lists what could not be checked). A roll-up issue
+            "[依存] 既知の脆弱性の一覧" already lists ALL of them — do not duplicate that table.
+            Your job is the individual issues for the ones that matter:
+            - Group by (ecosystem, package): one issue per package, listing all its advisory IDs
+              and every project/lockfile it appears in.
+            - Open an individual issue only when the package ships in production (`prod: true`)
+              AND either severity is critical/high, or it is moderate and you can show the
+              vulnerable code path is reachable from our usage (Grep how the package is imported
+              and used). PyPI rows have severity "unknown": open the advisory URL in your
+              judgement from the title/IDs and treat RCE / auth bypass / request smuggling /
+              path traversal as high. Dev-only and low-severity rows stay in the roll-up only.
+            - Weigh extra heavily anything this merge added or upgraded (package.json,
+              pnpm-lock.yaml, requirements*.txt in the diff).
+            - Before opening, check `gh issue list --label dependencies --state open --limit 200
+              --json number,title,body`. If an issue for the same package exists, comment only if
+              something changed (new advisory ID, new project, fix now available); otherwise
+              leave it alone.
+            - Close individual dependency issues (never the roll-up) whose package no longer
+              appears in summary.json: `gh issue close <n> --comment "dev merge ${{ github.sha }}
+              で該当の advisory が無くなった"`.
+            - Title (Japanese): `[依存][<重大度>] <package>（<ecosystem>）— <短い要約>`.
+              Labels: `--label security-review --label dependencies`.
+              Body (Japanese): `## 概要`, `## 該当するアドバイザリ` (ID, 重大度, 該当版, 修正版,
+              link), `## 影響する場所`（lockfile / requirements と、使っているコードの
+              path:line）, `## 到達可能性`（実際に脆弱な使い方をしているか、根拠付きで）,
+              `## 修正案`（版を上げる / pnpm overrides / 置き換え。CLAUDE.md の依存の方針に
+              従い、上げると壊れそうなものはそう書く）, and the final line
+              `検出: dev merge ${{ github.sha }}（自動の脆弱性レビュー）`.
+            - Same rules as above: never write "@claude", never paste secret values.
+
+            Do not modify files, commit, push, or open pull requests.
