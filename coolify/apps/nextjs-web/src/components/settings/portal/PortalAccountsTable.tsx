@@ -39,6 +39,7 @@ import {
 } from "@/app/(dashboard)/integration/portal/actions";
 import { PortalGuideButton } from "@/components/settings/portal/PortalGuideButton";
 import { PortalInviteButton } from "@/components/settings/portal/PortalInviteButton";
+import { PagedFooter, usePaged } from "@/components/ui/ClientPagination";
 import { useIsMobile } from "@/hooks/useViewport";
 import type { PortalAccountRow } from "@/lib/portal-admin";
 
@@ -185,6 +186,9 @@ export function PortalAccountsTable({
     </Group>
   );
 
+  // 1 ページ 20 件（狭い画面では行が縦に長いので 10 件）。
+  const paged = usePaged(accounts, isMobile ? 10 : 20);
+
   return (
     <Stack gap="md">
       <Group justify="flex-end">
@@ -205,7 +209,7 @@ export function PortalAccountsTable({
             </Text>
           ) : (
             <Stack gap={0}>
-              {accounts.map((a, idx) => (
+              {paged.pageRows.map((a, idx) => (
                 <Box key={a.id}>
                   {idx > 0 && <Divider />}
                   <Stack gap={6} py="sm">
@@ -276,7 +280,7 @@ export function PortalAccountsTable({
                   </Table.Td>
                 </Table.Tr>
               ) : (
-                accounts.map((a) => (
+                paged.pageRows.map((a) => (
                   <Table.Tr key={a.id}>
                     <Table.Td>
                       <Text size="sm">{a.bpName}</Text>
@@ -320,6 +324,7 @@ export function PortalAccountsTable({
           </Table>
         </Card>
       )}
+      <PagedFooter paged={paged} />
 
       <Modal
         fullScreen={isMobile}

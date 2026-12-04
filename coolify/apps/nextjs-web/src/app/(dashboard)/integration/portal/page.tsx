@@ -14,6 +14,7 @@ import { DispatchAnalyticsPanel } from "@/components/settings/portal/DispatchAna
 import { DisplaySettingsPanel } from "@/components/settings/portal/DisplaySettingsPanel";
 import { LinkTermPanel } from "@/components/settings/portal/LinkTermPanel";
 import { PortalAccountsTable } from "@/components/settings/portal/PortalAccountsTable";
+import { PortalAdminTabs } from "@/components/settings/portal/PortalAdminTabs";
 import { PortalLinksPanel } from "@/components/settings/portal/PortalLinksPanel";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { checkPermission } from "@/lib/authz";
@@ -65,36 +66,50 @@ export default async function PortalAdminPage() {
         breadcrumbs={[tr("common.system"), tr("common.partnerPortal")]}
         title={tr("common.partnerPortal")}
       />
-      <PortalAccountsTable
-        accounts={accounts}
-        bpOptions={bpOptions}
-        canActivate={elevations["portal_admin.activate_account"]?.allowed}
-        canIssueBackup={elevations["portal_admin.issue_backup_codes"]?.allowed}
-      />
-      <PortalLinksPanel
-        links={links.map((l) => ({
-          ...l,
-          expiresAt: l.expiresAt.toISOString(),
-          revokedAt: l.revokedAt?.toISOString() ?? null,
-          lastUsedAt: l.lastUsedAt?.toISOString() ?? null,
-          createdAt: l.createdAt.toISOString(),
-        }))}
-      />
-      <DispatchAnalyticsPanel />
-      <LinkTermPanel
-        byType={linkTerms.byType}
-        canEdit={canEditTerms.ok}
-        global={linkTerms.global}
-        kind="defaults"
-      />
-      <DisplaySettingsPanel
-        byType={display.byType}
-        canEdit={canEditTerms.ok}
-        global={{
-          showStatus: display.global.showStatus ?? false,
-          numberDisplay: display.global.numberDisplay ?? "INTERNAL",
+      <PortalAdminTabs
+        panels={{
+          accounts: (
+            <PortalAccountsTable
+              accounts={accounts}
+              bpOptions={bpOptions}
+              canActivate={elevations["portal_admin.activate_account"]?.allowed}
+              canIssueBackup={
+                elevations["portal_admin.issue_backup_codes"]?.allowed
+              }
+            />
+          ),
+          links: (
+            <PortalLinksPanel
+              links={links.map((l) => ({
+                ...l,
+                expiresAt: l.expiresAt.toISOString(),
+                revokedAt: l.revokedAt?.toISOString() ?? null,
+                lastUsedAt: l.lastUsedAt?.toISOString() ?? null,
+                createdAt: l.createdAt.toISOString(),
+              }))}
+            />
+          ),
+          analytics: <DispatchAnalyticsPanel />,
+          settings: (
+            <Stack gap="xl">
+              <LinkTermPanel
+                byType={linkTerms.byType}
+                canEdit={canEditTerms.ok}
+                global={linkTerms.global}
+                kind="defaults"
+              />
+              <DisplaySettingsPanel
+                byType={display.byType}
+                canEdit={canEditTerms.ok}
+                global={{
+                  showStatus: display.global.showStatus ?? false,
+                  numberDisplay: display.global.numberDisplay ?? "INTERNAL",
+                }}
+                kind="defaults"
+              />
+            </Stack>
+          ),
         }}
-        kind="defaults"
       />
     </Stack>
   );

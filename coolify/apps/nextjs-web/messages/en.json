@@ -829,7 +829,8 @@
     "workOrderAbort": "Work order close-out",
     "designProgramChange": "Machining program change",
     "portalLinkChange": "External access change",
-    "reasonRequired": "Enter a reason"
+    "reasonRequired": "Enter a reason",
+    "pageRange": "{from}–{to} of {total}"
   },
   "shell": {
     "appsLabel": "Apps",
@@ -4943,7 +4944,11 @@
       "nothingHasBeenViewedYet": "Nothing has been viewed yet.",
       "ipAddress": "IP address",
       "documentLinks": "Document links",
-      "documentLinksIntro": "Shows the latest 100 links, including those not tied to an account (issued from a document's Portal sharing or by emailing a quote)."
+      "documentLinksIntro": "Shows the latest 100 links, including those not tied to an account (issued from a document's Portal sharing or by emailing a quote).",
+      "tabAccounts": "Accounts",
+      "tabLinks": "Document links",
+      "tabAnalytics": "Sending analysis",
+      "tabSettings": "Defaults"
     },
     "privileged": {
       "approveTab": "Approve",

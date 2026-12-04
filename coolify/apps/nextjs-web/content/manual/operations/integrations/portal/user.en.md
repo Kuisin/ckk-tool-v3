@@ -27,15 +27,17 @@ Manage the entrance through which a business partner's contact person can **view
 
 ## Reading the screen
 
-The list shows, for each account, 「取引先」 (Business partner), 「担当者」 (Contact), 「メール」 (Email), 「状態」 (Status), 「最終ログイン」 (Last login) and 「操作」 (Actions).
+The screen has four tabs: 「**アカウント**」 (Accounts), 「**書類リンク**」 (Document links), 「**送付分析**」 (Sending analysis) and 「**既定の設定**」 (Defaults). At smartphone width the tabs become a drop-down. Accounts and document links show page controls below when they do not fit on one page.
+
+In the Accounts tab, the list shows, for each account, 「取引先」 (Business partner), 「担当者」 (Contact), 「メール」 (Email), 「状態」 (Status), 「最終ログイン」 (Last login) and 「操作」 (Actions).
 
 - **Email** … personal data of someone outside the company, so part of it is hidden.
 - **Status** … 「有効」 (Enabled) or 「無効」 (Disabled).
 - **Actions** … the buttons 「有効にする」 (Enable), 「無効にする」 (Disable), 「案内」 (Guide) and 「バックアップコード」 (Backup code).
 
-Below the list is 「**書類リンク**」 (Document links). It shows the issued document links, newest first, up to 100 — including links not tied to any account (those issued from a document's 「ポータル共有」 (Portal sharing) or by emailing a quote).
+The 「**書類リンク**」 (Document links) tab shows the issued document links, newest first, up to 100 — including links not tied to any account (those issued from a document's 「ポータル共有」 (Portal sharing) or by emailing a quote).
 
-![Partner portal list (accounts and document links)](../../../assets/screenshots/portal-list-01.png)
+![Partner portal list (Accounts tab)](../../../assets/screenshots/portal-list-01.png)
 
 Press the contact person's name to open their detail screen. There you can check three things: 「**共有範囲**」 (Sharing scope), 「**発行済みのリンク**」 (Issued links) and 「**閲覧記録**」 (View log).
 
@@ -146,7 +148,7 @@ Issued links are listed under 「**発行済みのリンク**」 (Issued links) 
 
 You can 「**失効**」 (revoke) a link from any of the following. A reason is required.
 
-- 「**書類リンク**」 (Document links) under the XP11 list (every link, including links not tied to an account, appears here)
+- The 「**書類リンク**」 (Document links) tab on XP11 (every link, including links not tied to an account, appears here)
 - 「**発行済みのリンク**」 (Issued links) on the 「**ポータル共有**」 (Portal sharing) tab, and the 「**送付**」 (Send) tab, of a document's detail screen
 - 「**発行済みのリンク**」 (Issued links) on a portal account's detail screen (only links tied to that person)
 
@@ -168,7 +170,7 @@ How long external recipients can open a document through a document link or emai
 | Document type | 「**社外アクセスの有効期限**」 (External access expiry) on this screen |
 | Global | 「**すべての書類（全体の既定）**」 (All documents (global default)) in the same panel |
 
-1. In 「**社外アクセスの有効期限**」 (External access expiry) under the list, press 「**編集**」 (Edit).
+1. In 「**社外アクセスの有効期限**」 (External access expiry) on the 「**既定の設定**」 (Defaults) tab, press 「**編集**」 (Edit).
 2. Enter the days for 「**すべての書類（全体の既定）**」 (All documents (global default)) — required.
 3. Enter the days for each document type. **Leave a type blank to use the global default.**
 4. Press 「**保存**」 (Save).
@@ -193,7 +195,7 @@ The defaults have the same three levels as the expiry, and **the more specific l
 | Document type | 「**ポータルでの書類の見せ方**」 (How documents appear on the portal) on this screen |
 | All | 「**すべての書類（全体の既定）**」 (All documents) in 「**ポータルでの書類の見せ方**」 on this screen |
 
-1. In 「**ポータルでの書類の見せ方**」 below the list, press 「**編集**」 (Edit).
+1. In 「**ポータルでの書類の見せ方**」 on the 「**既定の設定**」 (Defaults) tab, press 「**編集**」 (Edit).
 2. Choose the Status and Number for 「**すべての書類（全体の既定）**」.
 3. Choose them per document type. 「**上の設定に従う**」 (Use the setting above) follows the global default.
 4. Press 「**保存**」 (Save).
@@ -203,7 +205,7 @@ The defaults have the same three levels as the expiry, and **the more specific l
 
 ## Sending analysis
 
-「**送付分析**」 (Sending analysis) under the list shows how far documents sent to partners got and whether they were read. It counts **documents** (one document sent to several people counts once) and filters the period (30, 90 or 365 days) by **the date sent**. You can also filter by document type and partner.
+The 「**送付分析**」 (Sending analysis) tab shows how far documents sent to partners got and whether they were read. It counts **documents** (one document sent to several people counts once) and filters the period (30, 90 or 365 days) by **the date sent**. You can also filter by document type and partner.
 
 - Documents sent, emails sent, emails not sent, and the median time to view
 - The rates of opened (estimate), link opened, verified, viewed and PDF opened. **Opened (estimate) depends on the mail app and can be wrong**, so base decisions on “link opened” and later
