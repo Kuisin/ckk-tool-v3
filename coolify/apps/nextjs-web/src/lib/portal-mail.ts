@@ -99,3 +99,34 @@ export async function sendPortalOtpMail(input: {
   }
   return ok ? "SENT" : "FAILED";
 }
+
+/**
+ * メールアドレスが変わったことを**古いアドレス**へ知らせる。乗っ取り
+ * （誰かが付け替えた）に本人が気づけるようにするため。新しいアドレスは
+ * 伏せ字で書く。許可リストと送信口の扱いは確認コードと同じ。
+ */
+export async function sendPortalEmailChangedMail(input: {
+  to: string;
+  newEmailMasked: string;
+}): Promise<PortalMailResult> {
+  const tr = await getTranslations();
+  if (!isDevFeatureEnabled("portal")) return "BLOCKED_DEV";
+  if (!allowed(input.to)) return "BLOCKED_DEV";
+  if (!isMailerConfigured()) return "FAILED";
+  const text = [
+    tr("settings.portalMail.emailChangedBody", { email: input.newEmailMasked }),
+    "",
+    tr("settings.portalMail.emailChangedIfNotYou"),
+    "",
+    portalBaseUrl(),
+  ].join("\n");
+  const ok = await sendMail({
+    to: input.to,
+    subject: tr("settings.portalMail.emailChangedSubject"),
+    text,
+  });
+  if (!ok) {
+    console.error("[portal-mail] email-changed notice failed"); // i18n-ignore — サーバーログのみ
+  }
+  return ok ? "SENT" : "FAILED";
+}

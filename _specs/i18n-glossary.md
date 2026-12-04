@@ -302,6 +302,7 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 書類リンク | Document link | 单据链接 | 書類 1 件だけを見せるトークン URL |
 | 本人確認あり / リンクのみ | Verified / Link-only | 需验证 / 仅链接 | 書類リンクの 2 種類（VERIFY / LINK_ONLY） |
 | 共有範囲 | Sharing scope | 共享范围 | portal_grants。どの取引先の書類を見せるか |
+| 担当者名を変更 / メールアドレスを変更（ポータルアカウント） | Change contact name / Change email address | 更改联系人姓名 / 更改邮箱地址 | メールアドレスの変更は特権操作（portal_admin.change_email） |
 | 社外アクセス | External access | 外部访问 | 書類リンクで社外の人が書類を開けること |
 | 有効期限の既定（社外アクセス） | Default expiry | 默认有效期限 | portal_link_terms。全体 → 書類種別 → 取引先の 3 段 |
 | 全体の既定 / 書類種別の既定 / 取引先の設定 | Global default / Document type default / Partner setting | 全局默认 / 单据类别默认 / 业务伙伴设置 | 有効期限の既定がどの段で決まったか |

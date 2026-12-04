@@ -828,7 +828,8 @@
     "selectIssuingCompanyDesc": "多家开具公司存在相同编号的单据。请选择要打开的单据的开具公司。",
     "workOrderAbort": "工单中止",
     "designProgramChange": "加工程序变更",
-    "portalLinkChange": "外部访问的变更"
+    "portalLinkChange": "外部访问的变更",
+    "reasonRequired": "请输入理由"
   },
   "shell": {
     "appsLabel": "应用",
@@ -1814,7 +1815,7 @@
       },
       "portal_admin": {
         "label": "客户门户管理",
-        "summary": "管理外部客户查看自身单据所用的账号，以及单据链接。启用账号、发放备用码、发放免验证链接均需逐项获得批准。"
+        "summary": "管理外部客户查看自身单据所用的账号，以及单据链接。启用账号、更改邮箱地址、发放备用码、发放免验证链接均需逐项获得批准。"
       },
       "api_client": {
         "label": "外部 API 客户端管理",
@@ -1978,6 +1979,10 @@
         "mint_link_only": {
           "label": "发放免验证链接",
           "description": "创建任何持有链接者均可打开的单据链接。需验证的链接不在此列。"
+        },
+        "change_email": {
+          "label": "更改邮箱地址",
+          "description": "更改客户门户账号的邮箱地址（验证码的接收地址）。新地址的所有者将能够登录，因此需要审批。"
         }
       },
       "api_client": {
@@ -5285,7 +5290,11 @@
       "revokeFailed": "失效处理失败",
       "issueFailed": "发行失败",
       "actorNotIdentified": "无法识别操作人",
-      "documentAlreadyExpired": "此单据已过期，无法签发链接"
+      "documentAlreadyExpired": "此单据已过期，无法签发链接",
+      "updateFailed": "无法更新",
+      "invalidEmail": "邮箱地址格式不正确",
+      "sameEmail": "与当前邮箱地址相同",
+      "emailInUse": "此邮箱地址已被其他门户账号使用"
     },
     "aiProviderActions": {
       "enterModelName": "请输入模型名称",
@@ -5393,7 +5402,10 @@
       "theVerificationCodeForWhat": "{what}的验证码如下。",
       "validFor10MinutesEnterIt": "有效期为 10 分钟，请在页面中输入。",
       "ifThisIsUnexpectedDiscard": "如果您没有此请求，请忽略此邮件。",
-      "doNotShareTheCodeWith": "请勿将验证码告知他人。"
+      "doNotShareTheCodeWith": "请勿将验证码告知他人。",
+      "emailChangedSubject": "【客户门户】邮箱地址已更改",
+      "emailChangedBody": "登录客户门户的邮箱地址已更改为 {email}。今后验证码将发送至新地址，此地址将无法再登录。",
+      "emailChangedIfNotYou": "如非本人操作，请联系负责的销售人员。"
     },
     "userSuspensionCore": {
       "youCannotSuspendYourself": "无法停用本人账号，请联系其他管理员处理。",
@@ -5567,6 +5579,16 @@
       "partnerDescription": "发送给此业务伙伴的单据的有效期限。留空的单据按单据类别默认（客户门户）。分公司若无自身设置，则使用此业务伙伴的设置。",
       "daysOutOfRange": "请输入 1 至 180 的整数天数",
       "saveFailed": "无法保存默认有效期限"
+    },
+    "portalAccountEdit": {
+      "editName": "更改联系人姓名",
+      "changeEmail": "更改邮箱地址",
+      "newEmail": "新的邮箱地址",
+      "changeEmailHint": "验证码将发送至新地址。更改后，此人所有登录中的会话都将结束，并通知旧地址。需要特权访问（ZU21）的批准。",
+      "nameSaved": "已更改联系人姓名",
+      "emailChanged": "已更改邮箱地址",
+      "emailChangedNotified": "已更改邮箱地址并通知了旧地址",
+      "needsApproval": "更改邮箱地址需要特权访问（ZU21）的批准"
     }
   },
   "portal": {

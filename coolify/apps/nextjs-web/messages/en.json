@@ -828,7 +828,8 @@
     "selectIssuingCompanyDesc": "More than one issuing company has a document with this number. Select the issuing company of the document to open.",
     "workOrderAbort": "Work order close-out",
     "designProgramChange": "Machining program change",
-    "portalLinkChange": "External access change"
+    "portalLinkChange": "External access change",
+    "reasonRequired": "Enter a reason"
   },
   "shell": {
     "appsLabel": "Apps",
@@ -1814,7 +1815,7 @@
       },
       "portal_admin": {
         "label": "Partner portal administration",
-        "summary": "Manage the accounts external partners use to view their own documents, and the per-document links. Activating an account, issuing backup codes and minting link-only URLs each need approval."
+        "summary": "Manage the accounts external partners use to view their own documents, and the per-document links. Activating an account, changing its email address, issuing backup codes and minting link-only URLs each need approval."
       },
       "api_client": {
         "label": "API client administration",
@@ -1978,6 +1979,10 @@
         "mint_link_only": {
           "label": "Mint a link-only URL",
           "description": "Creates a document URL anyone holding it can open. Verified links are not gated."
+        },
+        "change_email": {
+          "label": "Change email address",
+          "description": "Changes a partner portal account's email address (where verification codes go). Whoever owns the new address can log in, so it goes through approval."
         }
       },
       "api_client": {
@@ -5285,7 +5290,11 @@
       "revokeFailed": "Could not revoke it",
       "issueFailed": "Could not issue it",
       "actorNotIdentified": "Could not identify the operator",
-      "documentAlreadyExpired": "This document has already expired, so a link cannot be issued"
+      "documentAlreadyExpired": "This document has already expired, so a link cannot be issued",
+      "updateFailed": "Could not update",
+      "invalidEmail": "The email address is not valid",
+      "sameEmail": "That is the current email address",
+      "emailInUse": "Another portal account already uses this email address"
     },
     "aiProviderActions": {
       "enterModelName": "Enter a model name",
@@ -5393,7 +5402,10 @@
       "theVerificationCodeForWhat": "The verification code for {what} is as follows.",
       "validFor10MinutesEnterIt": "This code is valid for 10 minutes. Enter it on the screen.",
       "ifThisIsUnexpectedDiscard": "If you did not request this, please discard this email.",
-      "doNotShareTheCodeWith": "Do not share this code with anyone."
+      "doNotShareTheCodeWith": "Do not share this code with anyone.",
+      "emailChangedSubject": "[Partner portal] Your email address was changed",
+      "emailChangedBody": "The email address used to log in to the partner portal was changed to {email}. From now on verification codes go to the new address, and this address can no longer log in.",
+      "emailChangedIfNotYou": "If you did not expect this, please contact your sales representative."
     },
     "userSuspensionCore": {
       "youCannotSuspendYourself": "You cannot suspend yourself. Ask another admin to do it.",
@@ -5567,6 +5579,16 @@
       "partnerDescription": "Expiry for documents sent to this partner. Blank document types use the document type default (Partner portal). A branch without its own setting uses this partner's setting.",
       "daysOutOfRange": "Enter a whole number of days from 1 to 180",
       "saveFailed": "Could not save the default expiry"
+    },
+    "portalAccountEdit": {
+      "editName": "Change contact name",
+      "changeEmail": "Change email address",
+      "newEmail": "New email address",
+      "changeEmailHint": "Verification codes will go to the new address. Changing it ends all of this person's sessions and notifies the old address. Needs privileged access (ZU21) approval.",
+      "nameSaved": "Contact name changed",
+      "emailChanged": "Email address changed",
+      "emailChangedNotified": "Email address changed and the old address notified",
+      "needsApproval": "Changing the email address needs privileged access (ZU21) approval"
     }
   },
   "portal": {
