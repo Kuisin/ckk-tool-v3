@@ -22,6 +22,12 @@ x-runner: &runner
   privileged: true # 中で dockerd を動かすため（docker.sock を渡すよりホストから遠い）
   shm_size: 2gb # Chromium
   stop_grace_period: 30s
+  # CPU を食い切らせない（2026-12-04）。CI がホストの 32 コアの半分以上を使うと、
+  # Coolify のビルドとその SSH 接続が詰まり、デプロイが exit 255 で落ちた。
+  #   cpus       … 1 台の上限（ジョブはこの中の Docker で動くので一緒に縛られる）
+  #   cpu_shares … 既定 1024 の 1/4。混んだときはデプロイと Coolify を先に通す
+  cpus: 8
+  cpu_shares: 256
 
 x-runner-env: &runner-env
   RUNNER_REPO_URL: ${RUNNER_REPO_URL:-https://github.com/Kuisin/ckk-tool-v3}
