@@ -2,7 +2,7 @@
 title: "Pending Delivery Orders — User Manual"
 description: "A work queue that shows, on one screen, the order lines whose finished products are not yet on a delivery order and the delivery orders that have not…"
 ---
-This is the **未処理出荷書** (pending delivery orders) app, where you check together "orders that are finished but do not have a delivery order yet" and "delivery orders that were made but have not gone out yet". The operation code is `DO21`.
+This is the **未処理出荷書** (pending delivery orders) app, where you check together "orders that are finished but do not have a delivery order yet" and "delivery orders that were made but have not gone out yet". The operation code is `DO31`.
 
 > ⚠️ This app is still being prepared, so it may not appear on the live system yet. If you cannot find it, please ask the person in charge at your company.
 
@@ -24,7 +24,7 @@ This is the **未処理出荷書** (pending delivery orders) app, where you chec
 
 ## How to open it
 
-Press **未処理出荷書** (Pending shipments) inside 「出荷」 (Delivery) on the home screen. Or type `DO21` into the search box at the top of the screen. You need delivery order permission to view it.
+Press **未処理出荷書** (Pending shipments) inside 「出荷」 (Delivery) on the home screen. Or type `DO31` into the search box at the top of the screen. You need delivery order permission to view it.
 
 ## How to read the screen
 

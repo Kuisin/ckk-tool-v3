@@ -307,7 +307,7 @@ This screen is for seeing "what is where right now". Recounting, moving stock by
 - [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (`IM11`) — the record of every stock movement: when, what, and how many.
 - [Stocktaking](/manual/en/operations/inventory/stock-takes/user) (`IC11`) — recount and reconcile with the book quantity.
 - [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (`IM12`) — move stock in, out, or between locations by hand.
-- [Movement Type](/manual/en/operations/inventory/movement-types/user) (`IM21`) — manage the categories chosen in manual stock movement.
+- [Movement Type](/manual/en/operations/inventory/movement-types/user) (`IM41`) — manage the categories chosen in manual stock movement.
 
 > 💡 **Every stock movement creates a [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) slip.** This screen's "Move" action is the same — every move leaves a record.
 

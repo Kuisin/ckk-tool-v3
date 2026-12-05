@@ -702,7 +702,7 @@ export interface StepLinkState {
 // `steps: true`（全列 SELECT）にすると 2 つの事故が起きる:
 //   1. 列が増えるたび、migration がまだの DB に対して P2022 で落ちる
 //      （Coolify のデプロイに migration は含まれず手動 — この窓は実際に開く。
-//      dev で branch_stock_disposition 追加時に DO21 が 500 になった）。
+//      dev で branch_stock_disposition 追加時に DO31 が 500 になった）。
 //   2. 手書きのフィールド写しが増え、branchStock のような後付け列の
 //      写し忘れで完成数の計算が黙って狂う（半製品行きの分岐終端を
 //      完成品として数える）。

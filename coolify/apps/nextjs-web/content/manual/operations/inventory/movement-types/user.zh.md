@@ -2,7 +2,7 @@
 title: "移动类型 — 操作手册"
 description: "手动出入库中选择的「移动种类」主数据。只有在此登记的种类才会出现在手动出入库的选项中。"
 ---
-[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）中所选**「移动种类」的主数据**。操作码是 `IM21`。
+[手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（IM12）中所选**「移动种类」的主数据**。操作码是 `IM41`。
 
 > ⚠️ 本应用目前 **仅在测试环境** 中可用。在正式投入使用之前，画面和操作步骤可能会有变化。
 

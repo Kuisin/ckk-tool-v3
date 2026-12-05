@@ -27,7 +27,7 @@ process-shipping
 
 | 阶段 | 做什么 | 负责人 | 使用的应用 |
 |------|--------|--------|------------|
-| （入口）确认待出货 | 确认已完成但尚未放到出货单上的订单明细 | 出货负责人 | [未处理出货](/manual/zh/operations/shipping/pending-shipment/user)（`DO21`） |
+| （入口）确认待出货 | 确认已完成但尚未放到出货单上的订单明细 | 出货负责人 | [未处理出货](/manual/zh/operations/shipping/pending-shipment/user)（`DO31`） |
 | 1. 制作出货单 | 选择订单确认书，确定要出的明细与批次 | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） |
 | 2. 确定 | 确定内容。**送货单会在这里自动生成**（如有需要审批的数量差异，先通过审批） | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） |
 | 3. 出货 | 实际发出。发货会减少库存，库存保管会作为保管库存入库 | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） |

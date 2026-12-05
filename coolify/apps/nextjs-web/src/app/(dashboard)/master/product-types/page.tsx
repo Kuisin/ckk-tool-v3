@@ -7,7 +7,7 @@ import { getProductTypes } from "@/lib/product-settings";
 
 export const dynamic = "force-dynamic";
 
-/** 製品種別（MP34）— 製品種別の一覧。system 権限。 */
+/** 製品種別（MP44）— 製品種別の一覧。system 権限。 */
 export default async function ProductTypesPage() {
   const tr = await getTranslations();
   const denied = await requireAppRead("product-types");

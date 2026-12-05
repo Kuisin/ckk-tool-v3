@@ -103,10 +103,10 @@ list that they cannot approve their own request.
 | `purchase_order` | Material purchase / purchase request | PR11 Purchase requests / PO11 Material purchase orders |
 | `material_receipt` | Material receipt | PO21 Material receipts |
 | `outsource_order` | Outsource order | PS11 Outsource orders |
-| `work_order` | Work order | WO11 Work orders / WO21 Pending work orders / WL11 Step board (also the shared device's step execution and WO scan) |
+| `work_order` | Work order | WO11 Work orders / WO31 Pending work orders / WL11 Step board (also the shared device's step execution and WO scan) |
 | `approve` | Approval | **No app** (formerly PD03). Only decides whether GT11 Pending list shows the approval-request section (GT11 itself needs no permission) |
-| `inventory` | Inventory | The 7 apps of the inventory category — IS11 Stock / IS14 Stock by location / IS21 Stock / requirements / IM11 Stock movement / IC11 Stocktaking / IM12 Goods movement / IM21 Movement types |
-| `delivery_order` | Delivery order | DO11 Delivery orders / DO21 Pending shipments |
+| `inventory` | Inventory | The 7 apps of the inventory category — IS11 Stock / IS14 Stock by location / IS21 Stock / requirements / IM11 Stock movement / IC11 Stocktaking / IM12 Goods movement / IM41 Movement types |
+| `delivery_order` | Delivery order | DO11 Delivery orders / DO31 Pending shipments |
 | `delivery_note` | Delivery note | DN11 Delivery notes |
 | `invoice` | Invoice | BI11 Invoices |
 | `billing_closing` | Billing closing | BC11 Billing closing (the accounting CSV export is E) |
@@ -114,7 +114,7 @@ list that they cannot approve their own request.
 | `form` | Forms | **The app itself needs no permission** (GF11 opens for anyone). C / U are needed to create or edit a form |
 | `internal_page` | Internal documents | GD11 Internal documents |
 | `admin_manual` | Admin manual | HM21 Admin manual (this page) |
-| `system` | System admin | CP11 Price estimate settings / MP31 Product fields / MP34 Product types / ZA11 Apps / ZK11 Links / XO11 Order intake / XI11 AI provider / CN11 Notification email / XC11 Accounting export |
+| `system` | System admin | CP11 Price estimate settings / MP41 Product fields / MP44 Product types / ZA11 Apps / ZK11 Links / XO11 Order intake / XI11 AI provider / CN11 Notification email / XC11 Accounting export |
 | `kiosk` | Shared device admin | KD11 Devices / KD14 Shared device settings |
 | `kiosk_secret` | Shared device secrets | Revealing the exit PIN, PIN history, device setup code (**privileged**) |
 | `kiosk_device` | Granting device access | Enrolling and revoking devices (**privileged**) |

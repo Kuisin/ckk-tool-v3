@@ -307,7 +307,7 @@ A. 两者查看的是同样的库存，只是方向不同。本应用按物品�
 - [入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)（`IM11`）… 库存变动的记录。可以追溯何时・什么・移动了多少。
 - [棚卸](/manual/zh/operations/inventory/stock-takes/user)（`IC11`）… 重新盘点并与账面数对齐。
 - [手動入出庫](/manual/zh/operations/inventory/goods-movement/user)（`IM12`）… 人工入库・出库・移动。
-- [移動タイプ](/manual/zh/operations/inventory/movement-types/user)（`IM21`）… 管理手动出入库中选择的分类。
+- [移動タイプ](/manual/zh/operations/inventory/movement-types/user)（`IM41`）… 管理手动出入库中选择的分类。
 
 > 💡 **库存一旦变动，就一定会生成一张[入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)。** 本画面的「移动」也是一样，每次移动都会留下记录。
 

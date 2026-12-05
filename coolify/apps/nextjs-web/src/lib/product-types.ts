@@ -279,7 +279,7 @@ export function defaultValuesFor(
 }
 
 // ── 既定値（編集可能。未設定時に使用） ───────────────────────────────────────
-// これらは admin が MP31/MP34 の画面で自由に改名・削除できる**初期値**で、
+// これらは admin が MP41/MP44 の画面で自由に改名・削除できる**初期値**で、
 // trial-pricing-lookups.ts / trial-pricing-criteria-seed.ts と同じ「編集可能な
 // 既定データ」— コードの語彙ではないので i18n-ignore（_specs/i18n-glossary.md §1）。
 export const DEFAULT_PRODUCT_ITEM_DEFS: ProductItemDef[] = [

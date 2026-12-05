@@ -10,7 +10,7 @@ description: "由人手动记录库存入库・出库・调拨的唯一入口。
 
 ## 本应用可以做什么
 
-- 从[移動タイプ](/manual/zh/operations/inventory/movement-types/user)（IM21）中选择「入库」「出库」「调拨」之一并记录。
+- 从[移動タイプ](/manual/zh/operations/inventory/movement-types/user)（IM41）中选择「入库」「出库」「调拨」之一并记录。
 - 只需输入品目・数量，当场即可生成一张[入出庫伝票](/manual/zh/operations/inventory/inventory-movements/user)（IM11）。
 - 为方便连续登记多条，上一次选择的「移动类型」「出库源」「入库目的地」会保留到下一次输入。
 
@@ -18,7 +18,7 @@ description: "由人手动记录库存入库・出库・调拨的唯一入口。
 
 ## 术语（本页出现的词语）
 
-- **移動タイプ**（移动类型）… 「这是做什么用的移动」的种类。从预先在[移動タイプ](/manual/zh/operations/inventory/movement-types/user)（IM21）中登记好的选项中选择，决定了是入库・出库・调拨中的哪一种方向。
+- **移動タイプ**（移动类型）… 「这是做什么用的移动」的种类。从预先在[移動タイプ](/manual/zh/operations/inventory/movement-types/user)（IM41）中登记好的选项中选择，决定了是入库・出库・调拨中的哪一种方向。
 - **出庫元 / 入庫先**（出库源 / 入库目的地）… 分别是「从哪里减少」和「增加到哪里」。根据移动类型的不同，可能只需其中一个、两个都需要，或都不需要。
 - **品目**（品目）… 要移动的产品或材料。
 - **所有者**（所有者）… 该库存「属于谁」。留空表示本公司所有；为再研磨而从客户处接收的刀具（**預り品**／寄存品）则填写该客户。仅当所选品目存在寄存品时，才会出现此栏。
@@ -60,7 +60,7 @@ description: "由人手动记录库存入库・出库・调拨的唯一入口。
 ## 常见问题・遇到困难时
 
 **Q. 我选择了移动类型，但出库源和入库目的地都没有出现。**
-A. 该移动类型的设置为不需要出库源和入库目的地中的任何一个。请在[移動タイプ](/manual/zh/operations/inventory/movement-types/user)（IM21）中确认或修改。
+A. 该移动类型的设置为不需要出库源和入库目的地中的任何一个。请在[移動タイプ](/manual/zh/operations/inventory/movement-types/user)（IM41）中确认或修改。
 
 **Q. 我要登记时，出现了「数量不足」的提示。**
 A. 表示出库源该品目的库存不足以移动您想要的数量。请在[在庫台帳](/manual/zh/operations/inventory/inventory-management/user)（IS11）或[保管場所別在庫](/manual/zh/operations/inventory/stock-overview/user)（IS14）中确认实际的库存数量。
@@ -69,7 +69,7 @@ A. 表示出库源该品目的库存不足以移动您想要的数量。请在[�
 A. 本应用没有修改操作。如登记有误，请登记一次反方向的操作来还原。
 
 **Q. 我想增加移动类型的选项。**
-A. 由管理员在[移動タイプ](/manual/zh/operations/inventory/movement-types/user)（IM21）中登记。
+A. 由管理员在[移動タイプ](/manual/zh/operations/inventory/movement-types/user)（IM41）中登记。
 
 **Q. 没有出现「所有者」栏。**
 A. 该品目没有任何寄存品时不会出现。请确认是否选择了为再研磨而接收的**刀具**（要研磨的产品）。刀具在外协期间也不会出现。

@@ -172,7 +172,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | PO21 | 素材入荷 | Material receipts | 材料到货 |
 | PS11 | 外注依頼 | Outsource orders | 外协委托单 |
 | WO11 | 指示書 | Work orders | 工单 |
-| WO21 | 未処理指示書 | Pending work orders | 未处理工单 |
+| WO31 | 未処理指示書 | Pending work orders | 未处理工单 |
 | WD11 | 設計依頼 | Design requests | 设计委托 |
 | WD21 | 設計図 | Drawings | 图纸 |
 | WL11 | 工程一覧 | Step board | 工序看板 |
@@ -183,21 +183,21 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | IM12 | 手動入出庫 | Manual stock movement | 手动出入库 |
 | 預け在庫 | Stock held by a partner | 寄存库存 |
 | 預け先 | Held by | 寄存方 |
-| IM21 | 移動タイプ | Movement types | 移动类型 |
+| IM41 | 移動タイプ | Movement types | 移动类型 |
 | IC11 | 棚卸 | Stocktaking | 盘点 |
 | DO11 | 出荷書 | Delivery orders | 出货单 |
-| DO21 | 未処理出荷書 | Pending shipments | 未处理出货 |
+| DO31 | 未処理出荷書 | Pending shipments | 未处理出货 |
 | DN11 | 納品書 | Delivery notes | 送货单 |
 | BI11 | 請求書 | Invoices | 请款单 |
 | BC11 | 締日処理 | Billing closing | 结算处理 |
 | MB11 | 取引先 | Business partners | 业务伙伴 |
 | MP11 | 製品 | Products | 产品 |
 | MP21 | 再研磨品目 | Regrind items | 再研磨服务 |
-| MP31 | 製品設定 | Product settings | 产品设置 |
-| MP34 | 製品種別 | Product types | 产品类别 |
+| MP41 | 製品設定 | Product settings | 产品设置 |
+| MP44 | 製品種別 | Product types | 产品类别 |
 | MM11 | 素材 | Materials | 材料 |
 | MM21 | 材種 | Material types | 材料类别 |
-| MM31 | 素材コード構成 | Material code parts | 材料编号构成 |
+| MM41 | 素材コード構成 | Material code parts | 材料编号构成 |
 | MC11 | 料金項目 | Charge items | 费用项目 |
 | MR11 | 工程マスタ | Process steps | 工序主数据 |
 | MQ11 | 検査表テンプレート | Inspection templates | 检查表模板 |
@@ -228,16 +228,16 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | HM11 | マニュアル | Manual | 操作手册 |
 | HM21 | 管理マニュアル | Admin manual | 管理手册 |
 | KT11 | 工程実行（共有端末アプリ） | Step Execution | 工序执行 |
-| KT21 | 指示書スキャン（共有端末アプリ） | Work Order Scan | 工单扫码 |
-| KT31 | 指示書一覧（共有端末アプリ） | Work order list | 工单列表 |
-| KT41 | 作業場所の工程（共有端末アプリ） | Work Location Steps | 作业场所工序 |
+| KS11 | 指示書スキャン（共有端末アプリ） | Work Order Scan | 工单扫码 |
+| KW11 | 指示書一覧（共有端末アプリ） | Work order list | 工单列表 |
+| KL11 | 作業場所の工程（共有端末アプリ） | Work Location Steps | 作业场所工序 |
 
 まとめたアプリの**タブ名**（カードの名前とは別の語になるもの — `APP_TAB_LABEL`）:
 
 | アプリ | タブ（ja） | en | zh |
 |---|---|---|---|
 | 在庫台帳 IS11 | 品目別在庫 | Stock by item | 按品目库存 |
-| 製品設定 MP31 | 製品項目 | Product fields | 产品字段 |
+| 製品設定 MP41 | 製品項目 | Product fields | 产品字段 |
 | 履歴 ZL11 | 操作履歴 | Activity log | 操作历史 |
 
 **アプリ名の決め方**（2026-12 の整理）: アプリは**扱う物の名前**で呼び、`〜マスタ` /
@@ -919,7 +919,7 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 13 | 「キオスク」は **共有端末 / Shared device / 共用终端**（en は §2.2 の sentence case により `device` は小文字） | KD14・画面文言（`nextjs-kiosk` のパス名は変えない） |
 | 14 | **設計図（WD21）と設計依頼（WD11）は別のもの**。設計図＝図面そのものの台帳、設計依頼書＝「作ってほしい」という起票。en はどちらの ja 語（図面 / 設計図）も **Drawing** で、Blueprint は使わない（同じ物に英語が 2 語できるため） | `app-list.ts` / 権限ラベル / マニュアル |
 | 15 | **決定 2（試算 → 価格試算）が効くのは「もの」を指す名詞だけ。** 動詞や複合語の中まで機械的に置き換えない — 2026-08-30 の一括置換が実際に `複製して再価格試算`・`単価を価格試算する` を作った（`再試算`・`試算する` の中の 2 文字まで置換された）。動詞側は素直な日本語にする: **複製して作り直す**（メニュー / 名前の接尾は `（作り直し）`）、**単価を算出する**（スイムレーン図）。en / zh は壊れていないので触らない（`Duplicate and re-estimate` / `复制并重新试算` のまま） | `messages/ja.json` / マニュアル 3 言語 / `tools/swimlane/diagrams/` |
-| 16 | **GT11 は「未処理一覧 / Pending list / 未处理列表」**（旧「承認・予定」）。並ぶのは承認だけではない — 作業予定・未回答のフォーム・文書のコメント・特権アクセスの決裁待ちも同じ画面に出るので、「自分がまだ処理していないもの」という 1 語にした。`未処理` は WO21 未処理指示書 / DO21 未処理出荷書 と同じ語（en `Pending` / zh `未处理`）| `app-list.ts` / `operation-codes.ts` / `messages/*.json` / マニュアル 3 言語 |
+| 16 | **GT11 は「未処理一覧 / Pending list / 未处理列表」**（旧「承認・予定」）。並ぶのは承認だけではない — 作業予定・未回答のフォーム・文書のコメント・特権アクセスの決裁待ちも同じ画面に出るので、「自分がまだ処理していないもの」という 1 語にした。`未処理` は WO31 未処理指示書 / DO31 未処理出荷書 と同じ語（en `Pending` / zh `未处理`）| `app-list.ts` / `operation-codes.ts` / `messages/*.json` / マニュアル 3 言語 |
 | 17 | **税区分はマスタ（CT11 税区分 / Tax categories / 税种）に一本化**し、製品と顧客の双方がそれを参照する。**顧客の課税区分が優先**で、顧客が未設定（null）のときだけ製品の区分が効く — その状態を画面では「**製品に従う / Follow the product / 按产品**」と呼ぶ。enum `TAX_TYPE` は `tax_categories.code` の値としてだけ残す（訳語 課税 / 非課税 / 軽減税率 は §3.4 のまま変えない）。率は DB 行で適用開始日を持ち、**引くときの基準日は注文日** | `app-list.ts` / 製品・取引先マスタ / 請求書・見積書の税表示 |
 
 | 18 | **入出庫伝票 = Stock movement / 出入库单**、**棚卸 = Stocktaking / 盘点**。既にある 在庫移動（Stock transfer / 库存调拨）と 棚卸調整（Adjustment / 盘点调整）とは**別の語**として扱う — 前者は「保管場所・拠点の間で動かす操作」、入出庫伝票は「在庫が動いた出来事の記録そのもの」で、en で Stock transfer を使い回すと 2 つが同じものに見える | `app-list.ts` / IM11・IC11 の画面 / `enum.INVENTORY_MOVEMENT_CAUSE_LABEL` |

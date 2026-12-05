@@ -3,7 +3,7 @@ title: "Numbering Setup — User Manual"
 description: "A screen where you register the parts used to build material type codes and material codes. You add to it when you start using a new maker or a new shape."
 screenshots: [master-material-numbering-01, master-material-numbering-grades-01, master-material-numbering-add-01, master-material-numbering-diameters-01]
 ---
-This is a screen where you register the "parts" used to build [Material Type](/manual/en/operations/masters/material-type/user) codes and [Material](/manual/en/operations/masters/material/user) codes. The operation code is `MM31`.
+This is a screen where you register the "parts" used to build [Material Type](/manual/en/operations/masters/material-type/user) codes and [Material](/manual/en/operations/masters/material/user) codes. The operation code is `MM41`.
 
 When you register a material type or a material, you **choose** the 「メーカー」 (Maker), the 「形状」 (Shape) and so on from a list. This screen is where those choices themselves are prepared. **When you start using material from a new maker, for example, you add it here first.**
 

@@ -222,11 +222,11 @@ Covers checking product stock for confirmed order lines, turning what must be ma
 |---|------|-----|-----|-----------------------|
 | 1 | Check stock | Sales support | [Order line](/manual/en/operations/sales/order-line/user) (`SO21`) | Only lines in Confirmed (or Draft). Once in production the work order manages quantities, so the button is disabled. Regrind lines never reserve own stock |
 | 2 | Reserve stock | System | (automatic) | All in stock → the whole quantity is reserved / partly or none → only the available quantity is reserved and the rest is shown as a shortage |
-| 3 | Review unplanned | Production control | [Pending work orders](/manual/en/operations/production/pending-work-order/user) (`WO21`) | Unplanned = ordered − planned. "Create work order" opens the form with the unplanned quantity. The "Next step" card on the order line detail leads to the same form |
+| 3 | Review unplanned | Production control | [Pending work orders](/manual/en/operations/production/pending-work-order/user) (`WO31`) | Unplanned = ordered − planned. "Create work order" opens the form with the unplanned quantity. The "Next step" card on the order line detail leads to the same form |
 | 4 | Copy previous WO | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | How = copy previous. A draft is created with the steps, execution locations, lot input and inspection sheets (branch series and cancelled steps are not copied). Copying a From stock work order requires an order line |
 | 5 | Pick product | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | How = for stock. A standalone work order with no order line; type is Manufacture only |
 | 6 | Allocate lines | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | How = new (usual). Allocatable = ordered − other work orders' allocations (cancelled ones excluded). Only lines in Confirmed, In production or Partially shipped can be allocated |
-| 7 | Plan the rest later | Production control | (waiting) | Allocation = part only (split). The rest stays under "Not planned" in `WO21` |
+| 7 | Plan the rest later | Production control | (waiting) | Allocation = part only (split). The rest stays under "Not planned" in `WO31` |
 | 8 | Merge lines | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Allocation = merged lot. Lines of another product cannot be added. From stock and Regrind take one line only |
 | 9 | Pick steps | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Type = From stock. No step list; it starts with the stock-issue step, and which other steps are allowed is set by "work order types" in the process step master. Planned quantity = allocated quantity |
 | 10 | Pick material | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Type = Manufacture. A note compares material stock with the planned quantity: enough (green) / short, receipt scheduled (yellow) / short, no receipt scheduled (red). Saving is never blocked |
@@ -251,7 +251,7 @@ Covers checking product stock for confirmed order lines, turning what must be ma
 - To split between stock and manufacturing, create one From stock and one Manufacture work order from the same line (split). From stock takes one line and planned quantity = allocated quantity.
 - A work order can be edited only in Draft. To change it while Pending approval, have it sent back, or cancel and recreate it.
 - While Pending approval the allocated lines are locked and cannot be edited on the order acceptance. Approval, send-back and cancellation all unlock them.
-- Cancelling a work order returns its quantity to "Not planned" in `WO21`. Quantity missing after a completed work order with defects also returns there.
+- Cancelling a work order returns its quantity to "Not planned" in `WO31`. Quantity missing after a completed work order with defects also returns there.
 - When a whole order acceptance is cancelled (an [Order](#order) operation) and approved, work orders not yet completed are cancelled in a chain — except merged lots that also make other lines.
 - A "preceding work order" (start from another work order's finished goods) can be linked on the work order detail before or after approval; it takes effect in [Production](#production).
 - When partly processed pieces are in stock (**WIP**), you can choose them from "usable WIP" on the work order create screen and continue from there. The steps already done are not performed and no material is used. WIP in different processing states cannot be mixed in one work order. The chosen WIP is reserved at approval.
@@ -384,7 +384,7 @@ Stock is not typed in by people: it goes up and down automatically when the surr
 | 12 | Check coverage | Production control | [Stock requirements](/manual/en/operations/inventory/stock-requirements/user) (`IS21`) | Outlook short → 13 / enough → next |
 | 13 | Hand to purchasing | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PR11`) | Continues in the [Purchasing](#purchasing) flow |
 | 14 | Transfer stock | Production control | [Inventory](/manual/en/operations/inventory/inventory-management/user) (`IS11`) | What to fix = location. Unreserved stock only; across shelves, storage locations and sites |
-| 15 | Set movement types | Administrator | [Movement type](/manual/en/operations/inventory/movement-types/user) (`IM21`) | What to fix = in / out. Skip if the choices already fit. Out / transfer types must require a source, in / transfer types a target |
+| 15 | Set movement types | Administrator | [Movement type](/manual/en/operations/inventory/movement-types/user) (`IM41`) | What to fix = in / out. Skip if the choices already fit. Out / transfer types must require a source, in / transfer types a target |
 | 16 | Post manual move | Production control | [Manual stock movement](/manual/en/operations/inventory/goods-movement/user) (`IM12`) | Source stock short → 17 / enough → 18 |
 | 17 | Cannot post | Production control | [Manual stock movement](/manual/en/operations/inventory/goods-movement/user) (`IM12`) | Fix the quantity or the source and register again |
 | 18 | Update stock | System | (automatic) | Slip with cause "Manual". A transfer records the issue first, then the receipt |
@@ -418,7 +418,7 @@ This process puts finished products on a delivery order, ships them, and deliver
 
 | # | Step | Who | App | Branches and patterns |
 |---|------|-----|-----|-----------------------|
-| 1 | Check the queue | Shipping | [Pending shipments](/manual/en/operations/shipping/pending-shipment/user) (`DO21`) | Not planned = order lines with finished minus planned quantity left (by delivery date) / the other tab = Draft and Confirmed delivery orders |
+| 1 | Check the queue | Shipping | [Pending shipments](/manual/en/operations/shipping/pending-shipment/user) (`DO31`) | Not planned = order lines with finished minus planned quantity left (by delivery date) / the other tab = Draft and Confirmed delivery orders |
 | 2 | Press New | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Entry 1: empty form; pick the order acceptance yourself |
 | 3 | Create from the order acceptance | Shipping | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Entry 2: every shippable line of that acceptance is filled in |
 | 4 | Create from the order line | Shipping | [Order line](/manual/en/operations/sales/order-line/user) (`SO21`) | Entry 3: that one order line is filled in. The button on a Pending shipments row does the same |
