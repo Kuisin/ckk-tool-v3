@@ -73,9 +73,14 @@ describe("dev-features.json", () => {
 });
 
 describe("isDevFeatureEnabled", () => {
-  it("portal は dev でだけ有効", () => {
+  it("portal は dev と main（本番公開 2026-12-05）で有効", () => {
     expect(isDevFeatureEnabled("portal", "dev")).toBe(true);
-    expect(isDevFeatureEnabled("portal", "main")).toBe(false);
+    expect(isDevFeatureEnabled("portal", "main")).toBe(true);
+  });
+
+  it("display / api はまだ dev でだけ有効", () => {
+    expect(isDevFeatureEnabled("display", "main")).toBe(false);
+    expect(isDevFeatureEnabled("api", "main")).toBe(false);
   });
 
   it("未知のキーは false（fail-closed）", () => {
@@ -91,6 +96,7 @@ describe("hiddenDevFeatureAppKeys", () => {
   });
 
   it("無効な環境ではその機能のアプリを隠す", () => {
-    expect(hiddenDevFeatureAppKeys("main")).toContain("portal-admin");
+    expect(hiddenDevFeatureAppKeys("main")).toContain("api-clients");
+    expect(hiddenDevFeatureAppKeys("main")).not.toContain("portal-admin");
   });
 });
