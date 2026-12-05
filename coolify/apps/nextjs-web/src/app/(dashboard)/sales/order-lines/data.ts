@@ -220,7 +220,7 @@ function mapOrderLine(r: OrderLineRow): OrderLine {
  * 注文明細のスコープ where 断片（PLANT = 配下指示書の工程実施拠点経由 ∪
  * OWN = 注文請書の作成者）。ALL は {} — 従来通り全件。
  *
- * 未処理キュー（WO21 / DO21）も同じ断片を使う — 注文明細の可視範囲は
+ * 未処理キュー（WO31 / DO31）も同じ断片を使う — 注文明細の可視範囲は
  * どの画面から見ても 1 つであるべきなので、キュー側で別解釈をしない。
  */
 export function orderLineScopeWhere(

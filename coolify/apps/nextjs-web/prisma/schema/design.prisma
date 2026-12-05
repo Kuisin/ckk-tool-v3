@@ -220,13 +220,13 @@ model DesignVersion {
   materialTypeId  Int?                @map("material_type_id")
   diameterMm      Decimal?            @map("diameter_mm") @db.Decimal(8, 3)
   lengthMm        Decimal?            @map("length_mm") @db.Decimal(10, 3)
-  /// 製品項目 (MP31) の値。key → 文字列の平らな JSON + 予約キー _product_type。
+  /// 製品項目 (MP41) の値。key → 文字列の平らな JSON + 予約キー _product_type。
   spec            Json?
   /// 図面の表題欄に書かれていること（品名・材質・表面処理・刃数・ネジレ・工具番号・
   /// 図面番号・作成年月日・刻印）。key → 文字列の平らな JSON。キーの集合は
   /// lib/design-files-core.ts TITLE_BLOCK_FIELDS が唯一の定義元。図脳 SXF (.sfc)
-  /// を読むとここが埋まる（lib/sxf-core.ts）。製品項目 (MP31) は管理者が決める
-  /// 属性で、こちらは図面そのものの記載 — 片方に寄せると、MP31 に項目が無い
+  /// を読むとここが埋まる（lib/sxf-core.ts）。製品項目 (MP41) は管理者が決める
+  /// 属性で、こちらは図面そのものの記載 — 片方に寄せると、MP41 に項目が無い
   /// 環境で図面から読んだ値の行き場が無くなる。
   titleBlock      Json?               @map("title_block")
   /// 図面から読み取った値（lib/design-extract-core.ts）。{ source, values, overridden }。

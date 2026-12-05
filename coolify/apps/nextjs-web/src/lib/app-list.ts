@@ -268,7 +268,7 @@ export const appList: AppEntry[] = [
     // 「次に手を動かすもの」だけを出す。作成の入口は WO12（同じフォーム）。
     key: "pending-work-orders",
     label: "未処理指示書",
-    operationCode: "WO21",
+    operationCode: "WO31",
     href: "/production/pending-work-orders",
     icon: "IconProgress",
     category: "生産",
@@ -376,7 +376,7 @@ export const appList: AppEntry[] = [
     // 移動タイプ — 手動入出庫で選ぶ番号つきの型。利用者が増やせる。
     key: "movement-types",
     label: "移動タイプ",
-    operationCode: "IM21",
+    operationCode: "IM41",
     href: "/inventory/movement-types",
     icon: "IconListNumbers",
     category: "在庫",
@@ -411,7 +411,7 @@ export const appList: AppEntry[] = [
     // いない出荷書」の作業キュー。出荷書一覧 (DO11) が台帳、こちらが待ち行列。
     key: "pending-shipments",
     label: "未処理出荷書",
-    operationCode: "DO21",
+    operationCode: "DO31",
     href: "/shipping/pending-shipments",
     icon: "IconTruckLoading",
     category: "出荷",
@@ -488,7 +488,7 @@ export const appList: AppEntry[] = [
     // 製品項目 — 入力項目の定義ライブラリ。system 権限。
     key: "product-items",
     label: "製品設定",
-    operationCode: "MP31",
+    operationCode: "MP41",
     href: "/master/product-items",
     icon: "IconListDetails",
     category: "マスタ",
@@ -498,7 +498,7 @@ export const appList: AppEntry[] = [
     // 製品種別 — 項目を割り当てるテンプレート。system 権限。
     key: "product-types",
     label: "製品種別",
-    operationCode: "MP34",
+    operationCode: "MP44",
     href: "/master/product-types",
     icon: "IconCategory",
     category: "マスタ",
@@ -528,7 +528,7 @@ export const appList: AppEntry[] = [
   {
     key: "master-material-numbering",
     label: "素材コード構成",
-    operationCode: "MM31",
+    operationCode: "MM41",
     href: "/master/material-numbering",
     icon: "IconHash",
     category: "マスタ",

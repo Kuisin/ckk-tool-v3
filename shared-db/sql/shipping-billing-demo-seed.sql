@@ -87,7 +87,7 @@ ON CONFLICT (id) DO NOTHING;
 --
 -- ★ **合計は必ず注文明細の受注数量以下にすること。** -01 は受注 150 本
 --   （production-demo-seed）なので 100 本出荷 + 残 50 本。超えると
---   未処理出荷書 DO21 から消え、指示書の「次のステップ: 出荷書の作成」と
+--   未処理出荷書 DO31 から消え、指示書の「次のステップ: 出荷書の作成」と
 --   出荷書フォームの判定が食い違う（フォームは 受注数 − 出荷済 で数える）。
 INSERT INTO app.delivery_order_items (id, delivery_order_id,
   order_line_id, item_id, lot_number, quantity, notes, sort_order)

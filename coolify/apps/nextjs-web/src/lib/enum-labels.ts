@@ -112,7 +112,7 @@ export const PROCESS_CATEGORY_COLOR: Record<string, string> = {
 
 /**
  * 指示書 種別のバッジ色。状態色（gray/blue/green/red）と衝突しない色を選ぶ。
- * 一覧・WO21・詳細が同じ表を読む（以前は component ごとの三項演算子だった —
+ * 一覧・WO31・詳細が同じ表を読む（以前は component ごとの三項演算子だった —
  * 3 つ目の種別を足したとき片方だけ色が付かない）。
  */
 export const WORK_ORDER_TYPE_COLOR: Record<string, string> = {
@@ -174,7 +174,7 @@ export const inventoryTypeLabel = (value: string, locale: Locale) =>
 export const inventoryTypeOptions = (locale: Locale) =>
   labelOptions("INVENTORY_TYPE_LABEL", locale);
 
-/** 移動タイプの向き（IN / OUT / TRANSFER — IM12/IM21）。 */
+/** 移動タイプの向き（IN / OUT / TRANSFER — IM12/IM41）。 */
 export const movementDirectionLabel = (value: string, locale: Locale) =>
   resolveLabel("MOVEMENT_DIRECTION_LABEL", value, locale);
 export const movementDirectionOptions = (locale: Locale) =>

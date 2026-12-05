@@ -210,7 +210,7 @@ export function DeliveryOrderForm({
   /** 出荷元拠点 options（サーバーロード）。value = String(内部 id)。 */
   plantOptions: Option[];
   /**
-   * 新規時に `?orderLine=` でプリセレクトする注文明細（未処理出荷書 DO21 の
+   * 新規時に `?orderLine=` でプリセレクトする注文明細（未処理出荷書 DO31 の
    * 「出荷書作成」から来たとき）。ピッカーで選んだのと同じ経路を通す。
    */
   initialOrderLine?: { id: string; label: string } | null;

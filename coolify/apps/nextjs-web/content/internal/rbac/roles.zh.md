@@ -96,10 +96,10 @@ flowchart TD
 | `purchase_order` | 材料采购・采购申请 | PR11 采购申请 / PO11 材料采购单 |
 | `material_receipt` | 材料到货 | PO21 材料到货 |
 | `outsource_order` | 外协委托 | PS11 外协委托单 |
-| `work_order` | 工单 | WO11 工单 / WO21 未处理工单 / WL11 工序看板（共用终端的工序执行・工单扫描也用此代码） |
+| `work_order` | 工单 | WO11 工单 / WO31 未处理工单 / WL11 工序看板（共用终端的工序执行・工单扫描也用此代码） |
 | `approve` | 审批 | **无对应应用**（原 PD03）。仅用于决定 GT11 未处理列表是否显示审批申请栏（GT11 本身无需权限即可打开） |
-| `inventory` | 库存 | 库存类别的 7 个应用 — IS11 库存 / IS14 按存放位置库存 / IS21 库存与需求 / IM11 出入库单 / IC11 盘点 / IM12 手动出入库 / IM21 移动类型 |
-| `delivery_order` | 出货单 | DO11 出货单 / DO21 未处理出货 |
+| `inventory` | 库存 | 库存类别的 7 个应用 — IS11 库存 / IS14 按存放位置库存 / IS21 库存与需求 / IM11 出入库单 / IC11 盘点 / IM12 手动出入库 / IM41 移动类型 |
+| `delivery_order` | 出货单 | DO11 出货单 / DO31 未处理出货 |
 | `delivery_note` | 送货单 | DN11 送货单 |
 | `invoice` | 请款单 | BI11 请款单 |
 | `billing_closing` | 结算处理 | BC11 结算处理（会计对接 CSV 导出为 E） |
@@ -107,7 +107,7 @@ flowchart TD
 | `form` | 表单 | **入口无需权限**（GF11 任何人都能打开）。创建・修改表单需要 C / U |
 | `internal_page` | 内部文档 | GD11 内部文档 |
 | `admin_manual` | 管理手册 | HM21 管理手册（本页） |
-| `system` | 系统管理 | CP11 价格试算设置 / MP31 产品字段 / MP34 产品类别 / ZA11 应用 / ZK11 链接 / XO11 订单导入 / XI11 AI 服务商 / CN11 通知邮件 / XC11 会计对接 |
+| `system` | 系统管理 | CP11 价格试算设置 / MP41 产品字段 / MP44 产品类别 / ZA11 应用 / ZK11 链接 / XO11 订单导入 / XI11 AI 服务商 / CN11 通知邮件 / XC11 会计对接 |
 | `kiosk` | 共用终端 | KD11 终端 / KD14 共用终端设置 |
 | `kiosk_secret` | 共用终端的机密 | 公开退出 PIN・PIN 历史・终端设置代码（**特权**） |
 | `kiosk_device` | 终端访问的授予 | 登记・失效终端（**特权**） |

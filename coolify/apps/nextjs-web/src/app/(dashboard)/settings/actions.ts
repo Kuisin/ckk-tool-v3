@@ -530,7 +530,7 @@ export async function deleteLookupTable(id: string): Promise<ActionResult> {
   return persistLookupTables(next, before, tr);
 }
 
-// ── 製品種別（MP34） ──────────────────────────────────────────────────────────
+// ── 製品種別（MP44） ──────────────────────────────────────────────────────────
 
 /** 種別 id / 種別内の項目キーの重複を検出。 */
 function validateItemDefs(

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PendingWorkOrderBoard — 未処理指示書 (WO21, design.md §8.1 / §14).
+ * PendingWorkOrderBoard — 未処理指示書 (WO31, design.md §8.1 / §14).
  *
  * タブ 2 枚:
  *   未手配   — 指示書がまだ足りていない確定済み注文明細。行クリックで注文明細

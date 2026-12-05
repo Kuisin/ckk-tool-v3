@@ -90,7 +90,7 @@ flowchart TD
 
 When you save, a 「**下書き**」 (draft) work order is created and its detail screen opens.
 
-> 💡 You can also make only part of an order line first (splitting). The remaining pieces stay listed under 「未手配」 (not yet arranged) on the 未処理指示書 (pending work orders) screen (operation code `WO21`), so you can make them later with another work order.
+> 💡 You can also make only part of an order line first (splitting). The remaining pieces stay listed under 「未手配」 (not yet arranged) on the 未処理指示書 (pending work orders) screen (operation code `WO31`), so you can make them later with another work order.
 
 If there is not enough material, you see a note such as 「**素材在庫が 30 不足しています**」 (material stock is short by 30). This is only a warning, so you can still save. If nothing is due to arrive, you see 「**入荷予定がありません。素材発注を検討してください**」 (nothing is due to arrive — please consider ordering material).
 

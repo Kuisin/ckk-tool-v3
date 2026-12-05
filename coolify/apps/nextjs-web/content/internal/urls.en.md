@@ -87,8 +87,8 @@ the home screen.
 | --- | --- | --- |
 | `/settings/users` | ZU11 | Users |
 | `/config/trial-pricing-engine` | CP11 | Price estimate settings |
-| `/master/product-items` | MP31 | Product fields |
-| `/master/product-types` | MP34 | Product types |
+| `/master/product-items` | MP41 | Product fields |
+| `/master/product-types` | MP44 | Product types |
 | `/settings/apps` | ZA11 | Apps |
 | `/settings/files` | ZF11 | Files |
 | `/settings/activity` | ZL11 | Activity log |

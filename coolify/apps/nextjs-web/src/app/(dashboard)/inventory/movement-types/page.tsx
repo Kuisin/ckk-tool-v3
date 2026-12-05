@@ -12,7 +12,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-/** 移動タイプ 一覧 (IM21) — 手動入出庫 (IM12) が選ぶ番号つきの型。 */
+/** 移動タイプ 一覧 (IM41) — 手動入出庫 (IM12) が選ぶ番号つきの型。 */
 export default async function MovementTypesPage() {
   const denied = await requireAppRead("movement-types");
   if (denied) return denied;

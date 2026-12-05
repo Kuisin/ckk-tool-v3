@@ -1080,7 +1080,7 @@ export const shots: Shot[] = [
       await page.getByText(anyDocNumber("INV")).first().waitFor();
     },
   },
-  // 製品項目・製品種別（MP31/MP34）は system 権限 — 管理者で撮影
+  // 製品項目・製品種別（MP41/MP44）は system 権限 — 管理者で撮影
   {
     id: "product-items-01",
     docPage: "operations/masters/product-type/settings",
@@ -1281,7 +1281,7 @@ export const shots: Shot[] = [
       await page.getByText("関東").first().waitFor();
     },
   },
-  // ── マスタ: 素材コード構成（MM31）────────────────────────────────────────────────
+  // ── マスタ: 素材コード構成（MM41）────────────────────────────────────────────────
   {
     id: "master-material-numbering-01",
     docPage: "operations/masters/material-numbering/user",
@@ -1569,7 +1569,7 @@ export const shots: Shot[] = [
       await page.getByText("適用する計算基準").first().waitFor();
     },
   },
-  // ── 設定: 製品種別（MP34, 管理者）──────────────────────────────────────────
+  // ── 設定: 製品種別（MP44, 管理者）──────────────────────────────────────────
   {
     id: "product-types-01",
     docPage: "operations/masters/product-type/settings",

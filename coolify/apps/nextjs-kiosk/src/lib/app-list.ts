@@ -42,7 +42,7 @@ export const KIOSK_APPS: KioskAppEntry[] = [
   },
   {
     key: "wo-scan",
-    operationCode: "KT21",
+    operationCode: "KS11",
     labelKey: "woScan",
     href: "/wo-scan",
     icon: IconQrcode,
@@ -52,7 +52,7 @@ export const KIOSK_APPS: KioskAppEntry[] = [
     // 指示書一覧 — QR が手元に無いとき、動いている指示書（承認済み / 進行中・
     // 端末の拠点）から選んで /wo-scan/[woNumber] へ入る。
     key: "wo-list",
-    operationCode: "KT31",
+    operationCode: "KW11",
     labelKey: "woList",
     href: "/wo-list",
     icon: IconClipboardList,
@@ -60,7 +60,7 @@ export const KIOSK_APPS: KioskAppEntry[] = [
   },
   {
     key: "work-location",
-    operationCode: "KT41",
+    operationCode: "KL11",
     labelKey: "workLocation",
     href: "/work-location",
     icon: IconMapPin,

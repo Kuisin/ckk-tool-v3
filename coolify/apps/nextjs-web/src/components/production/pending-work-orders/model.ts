@@ -1,5 +1,5 @@
 /**
- * model.ts — 未処理指示書 (WO21) の view-model 型。pure / client-safe のみ。
+ * model.ts — 未処理指示書 (WO31) の view-model 型。pure / client-safe のみ。
  *
  * 「未処理」は 2 段構えで見る:
  *   1. 未手配 (queue)   — 指示書がまだ足りていない**確定済み注文明細**。
