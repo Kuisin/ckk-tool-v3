@@ -237,7 +237,7 @@ function mapDeliveryOrder(
 /**
  * 一覧 — 新しい採番から順に。
  *
- * `extraWhere` は未処理出荷書 (DO21) の「出荷準備中」タブが未出荷だけを引く
+ * `extraWhere` は未処理出荷書 (DO31) の「出荷準備中」タブが未出荷だけを引く
  * ための追加条件。スコープ条件と AND で合成する。
  */
 export async function fetchDeliveryOrders(
@@ -281,7 +281,7 @@ export async function fetchDeliveryOrder(
  * 「次のステップ: 出荷書の作成」から来る）。
  *
  * 出荷書の明細は**注文明細**を単位に組み立てるので（フォームの
- * addSourceGroups と未処理出荷書 DO21 が同じ単位）、指示書はまず自分が
+ * addSourceGroups と未処理出荷書 DO31 が同じ単位）、指示書はまず自分が
  * 割り当てられている注文明細へ変換する。同じ注文請書の**他の**明細は
  * フォーム側が `fetchDeliveryAcceptanceSourceInfo` で引き直して
  * 「まとめて出荷しますか」と聞く — ここでは聞く相手（注文請書）だけを返す。

@@ -121,7 +121,7 @@ border-color: #475569;
 text-color: #0f172a;
 
 <APP_ST09>
-label: IM21;
+label: IM41;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;

@@ -27,7 +27,7 @@ process-shipping
 
 | 段階 | 何をするか | 担当 | 使うアプリ |
 |------|-----------|------|-----------|
-| （入口）出荷待ちを確かめる | 完成したのにまだ出荷書に載っていない注文明細を確かめる | 出荷担当 | [未処理出荷書](/manual/ja/operations/shipping/pending-shipment/user)（`DO21`） |
+| （入口）出荷待ちを確かめる | 完成したのにまだ出荷書に載っていない注文明細を確かめる | 出荷担当 | [未処理出荷書](/manual/ja/operations/shipping/pending-shipment/user)（`DO31`） |
 | 1. 出荷書を作る | 注文請書を選び、出す明細とロットを決める | 出荷担当 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`DO11`） |
 | 2. 確定する | 内容を確定する。**納品書はここで自動でできる**（承認の要る過不足があれば、先に承認を通す） | 出荷担当 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`DO11`） |
 | 3. 出荷する | 実際に送り出す。発送は在庫が減り、在庫保管は保管在庫として入る | 出荷担当 | [出荷書](/manual/ja/operations/shipping/delivery-order/user)（`DO11`） |

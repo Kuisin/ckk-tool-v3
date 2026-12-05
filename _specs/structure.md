@@ -90,7 +90,7 @@ src/
 │   │   │   │       └── steps/
 │   │   │   │           └── [stepId]/
 │   │   │   │               └── page.tsx            # 工程実行画面（現場操作・数量/不良入力）
-│   │   │   ├── pending-work-orders/                # 未処理指示書（WO21 — 作業キュー）
+│   │   │   ├── pending-work-orders/                # 未処理指示書（WO31 — 作業キュー）
 │   │   │   │   └── page.tsx                        #   未手配の注文明細 + 進行中の指示書
 │   │   │   ├── design-files/                       # 設計図（WD21 — 図面の台帳）
 │   │   │   │   │                                   #   版は (製品 × 受注元) ごと。
@@ -119,7 +119,7 @@ src/
 │   │   │   │   └── [id]/
 │   │   │   │       ├── page.tsx
 │   │   │   │       └── edit/page.tsx
-│   │   │   ├── pending-shipments/                  # 未処理出荷書（DO21 — 作業キュー）
+│   │   │   ├── pending-shipments/                  # 未処理出荷書（DO31 — 作業キュー）
 │   │   │   │   └── page.tsx                        #   未手配の注文明細 + 出荷準備中の出荷書
 │   │   │   └── delivery-notes/                     # 納品書
 │   │   │       ├── page.tsx
@@ -191,7 +191,7 @@ src/
 │   │       ├── regrind-items/                      # 再研磨品目（MP21 — 売る「役務」としての
 │   │       │                                       #   研ぎ直し。値段はここに付く。
 │   │       │                                       #   研ぐ工具は products 側の行）
-│   │       ├── material-numbering/                 # 素材コード構成（MM31 — 材種/素材コードの部品）
+│   │       ├── material-numbering/                 # 素材コード構成（MM41 — 材種/素材コードの部品）
 │   │       ├── work-locations/                     # 作業場所（OL11 — 工程の実施場所）
 │   │       ├── storage-locations/                  # 保管場所（OL21 — 棚・フロアマップのピン）
 │   │       └── approval-settings/                  # 承認設定（承認フロー・グループ・代理）

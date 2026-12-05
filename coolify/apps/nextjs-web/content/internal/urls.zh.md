@@ -81,8 +81,8 @@ description: "业务系统、共用终端、管理工具、数据库浏览器、
 | --- | --- | --- |
 | `/settings/users` | ZU11 | 用户 |
 | `/config/trial-pricing-engine` | CP11 | 价格试算设置 |
-| `/master/product-items` | MP31 | 产品字段 |
-| `/master/product-types` | MP34 | 产品类别 |
+| `/master/product-items` | MP41 | 产品字段 |
+| `/master/product-types` | MP44 | 产品类别 |
 | `/settings/apps` | ZA11 | 应用 |
 | `/settings/files` | ZF11 | 文件 |
 | `/settings/activity` | ZL11 | 操作历史 |

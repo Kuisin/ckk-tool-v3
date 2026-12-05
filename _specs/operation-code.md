@@ -15,7 +15,7 @@
 ```
 C  F  A  S
 │  │  │  └─ 数字  画面       1 一覧 / 2 新規 / 3 詳細 / 4〜9 そのアプリの別画面
-│  │  └──── 数字  アプリ     ファミリーの中で 1, 2, 3 …（業務の流れの順）
+│  │  └──── 数字  アプリ     1 主 / 2 従・派生 / 3 作業キュー / 4 設定
 │  └─────── 英字  ファミリー  同じ物を扱うアプリの組
 └────────── 英字  カテゴリ    業務の工程
 ```
@@ -25,8 +25,24 @@ C  F  A  S
 
 - **ファミリー（2 文字目）** は 1 画面ではなく**扱う物**の頭文字。同じ物を扱うアプリは
   同じ文字を共有する — `SO` = 注文 なので、注文請書は `SO1_`、注文明細は `SO2_`。
-  単独のアプリは 1 つだけのファミリーで、アプリ番号は必ず `1`（`SQ1_` 見積書）。
-- **アプリ（3 文字目）** はファミリーの中で 1 から詰めて振る。
+  単独のアプリは 1 つだけのファミリーで、アプリ番号は `1`（`SQ1_` 見積書）。
+- **アプリ（3 文字目）** は画面番号と同じく**意味を持つ**（2026-12 に揃えた）:
+
+  | 番号 | 役割 | 例 |
+  |---|---|---|
+  | `1` | 主たる書類・マスタ | `SO11` 注文請書 / `WO11` 指示書 / `MP11` 製品 |
+  | `2` | 従・派生（主から生まれる・主に付随する記録） | `SO21` 注文明細 / `PO21` 素材入荷 / `WD21` 設計図 / `MM21` 材種 |
+  | `3` | 作業キュー（未処理） | `WO31` 未処理指示書 / `DO31` 未処理出荷書 |
+  | `4` | 設定・部品マスタ | `MP41` 製品設定 / `MM41` 素材コード構成 / `IM41` 移動タイプ |
+
+  どのファミリーにも `1` がある。番号は詰めない（キューしか無ければ `1` と `3` で
+  `2` は欠番）。以前は「ファミリーの中で 1 から詰めて振る」だったので、同じ `2` が
+  明細にもキューにも設定にも使われ、番号から何の画面かが読めなかった。
+  旧コード → 新コード: `WO21`→`WO31` / `DO21`→`DO31` / `IM21`→`IM41` /
+  `MP31`→`MP41`（タブ `MP34`→`MP44`）/ `MM31`→`MM41`。共有端末アプリは
+  同じファミリーに対等なアプリが 4 つ並んでいたので、ファミリーを分けた:
+  `KT21`→`KS11`（指示書スキャン）/ `KT31`→`KW11`（指示書一覧）/
+  `KT41`→`KL11`（作業場所の工程）。
 - **画面（4 文字目）** の意味は全アプリ共通。新規画面の無いアプリには `_2` が無い —
   あとで埋める欠番ではない。
 - ランチャーのカードに出るコードは一覧画面なので、必ず `1` で終わる。
@@ -109,7 +125,7 @@ URL もカテゴリに合わせてある（`/org/*` `/config/*` `/integration/*`
 | コード | アプリ | 新規 | 詳細 | パス | en | zh |
 |---|---|---|---|---|---|---|
 | `WO11` | 指示書 | `WO12` | `WO13` | `/production/work-orders` | Work orders | 工单 |
-| `WO21` | 未処理指示書 | — | — | `/production/pending-work-orders` | Pending work orders | 未处理工单 |
+| `WO31` | 未処理指示書 | — | — | `/production/pending-work-orders` | Pending work orders | 未处理工单 |
 | `WD11` | 設計依頼 | `WD12` | `WD13` | `/production/design-requests` | Design requests | 设计委托 |
 | `WD21` | 設計図 | `WD22` | `WD23` | `/production/design-files` | Drawings | 图纸 |
 | `WL11` | 工程一覧 | — | — | `/production/work-location-board` | Step board | 工序看板 |
@@ -123,7 +139,7 @@ URL もカテゴリに合わせてある（`/org/*` `/config/*` `/integration/*`
 | `IS21` | 在庫・所要量 | — | — | `/inventory/requirements` | Stock requirements | 库存・所要量 |
 | `IM11` | 入出庫伝票 | — | `IM13` | `/inventory/movements` | Stock movements | 出入库单 |
 | `IM12` | 手動入出庫（入出庫伝票 の新規画面） | — | — | `/inventory/goods-movement` | Manual stock movement | 手动出入库 |
-| `IM21` | 移動タイプ | — | — | `/inventory/movement-types` | Movement types | 移动类型 |
+| `IM41` | 移動タイプ | — | — | `/inventory/movement-types` | Movement types | 移动类型 |
 | `IC11` | 棚卸 | `IC12` | `IC13` | `/inventory/stock-takes` | Stocktaking | 盘点 |
 
 ### `D` 出荷
@@ -131,7 +147,7 @@ URL もカテゴリに合わせてある（`/org/*` `/config/*` `/integration/*`
 | コード | アプリ | 新規 | 詳細 | パス | en | zh |
 |---|---|---|---|---|---|---|
 | `DO11` | 出荷書 | `DO12` | `DO13` | `/shipping/delivery-orders` | Delivery orders | 出货单 |
-| `DO21` | 未処理出荷書 | — | — | `/shipping/pending-shipments` | Pending shipments | 未处理出货 |
+| `DO31` | 未処理出荷書 | — | — | `/shipping/pending-shipments` | Pending shipments | 未处理出货 |
 | `DN11` | 納品書 | `DN12` | `DN13` | `/shipping/delivery-notes` | Delivery notes | 送货单 |
 
 ### `B` 請求
@@ -148,11 +164,11 @@ URL もカテゴリに合わせてある（`/org/*` `/config/*` `/integration/*`
 | `MB11` | 取引先 | `MB12` | `MB13` | `/master/business-partners` | Business partners | 业务伙伴 |
 | `MP11` | 製品 | `MP12` | `MP13` | `/master/products` | Products | 产品 |
 | `MP21` | 再研磨品目 | `MP22` | — | `/master/regrind-items` | Regrind items | 再研磨服务 |
-| `MP31` | 製品設定 | — | — | `/master/product-items` | Product settings | 产品设置 |
-| `MP34` | 製品種別（製品設定 のタブ） | — | — | `/master/product-types` | Product types | 产品类别 |
+| `MP41` | 製品設定 | — | — | `/master/product-items` | Product settings | 产品设置 |
+| `MP44` | 製品種別（製品設定 のタブ） | — | — | `/master/product-types` | Product types | 产品类别 |
 | `MM11` | 素材 | `MM12` | `MM13` | `/master/materials` | Materials | 材料 |
 | `MM21` | 材種 | `MM22` | `MM23` | `/master/material-types` | Material types | 材料类别 |
-| `MM31` | 素材コード構成 | — | — | `/master/material-numbering` | Material code parts | 材料编号构成 |
+| `MM41` | 素材コード構成 | — | — | `/master/material-numbering` | Material code parts | 材料编号构成 |
 | `MC11` | 料金項目 | `MC12` | — | `/master/charge-items` | Charge items | 费用项目 |
 | `MR11` | 工程マスタ | `MR12` | `MR13` | `/master/process-steps` | Process steps | 工序主数据 |
 | `MQ11` | 検査表テンプレート | `MQ12` | `MQ13` | `/master/inspection-templates` | Inspection templates | 检查表模板 |
@@ -194,9 +210,9 @@ URL もカテゴリに合わせてある（`/org/*` `/config/*` `/integration/*`
 | `KD14` | 共有端末設定（端末 のタブ） | — | — | `/kiosk/settings` | Shared device settings | 共用终端设置 |
 | `KC11` | QRカード | — | — | `/kiosk/cards` | QR cards | 二维码卡 |
 | `KT11` | 工程実行（共有端末アプリ） | — | — | `/steps`（nextjs-kiosk） | Step Execution | 工序执行 |
-| `KT21` | 指示書スキャン（共有端末アプリ） | — | — | `/wo-scan`（nextjs-kiosk） | Work Order Scan | 工单扫码 |
-| `KT31` | 指示書一覧（共有端末アプリ） | — | — | `/wo-list`（nextjs-kiosk） | Work order list | 工单列表 |
-| `KT41` | 作業場所の工程（共有端末アプリ） | — | — | `/work-location`（nextjs-kiosk） | Work Location Steps | 作业场所工序 |
+| `KS11` | 指示書スキャン（共有端末アプリ） | — | — | `/wo-scan`（nextjs-kiosk） | Work Order Scan | 工单扫码 |
+| `KW11` | 指示書一覧（共有端末アプリ） | — | — | `/wo-list`（nextjs-kiosk） | Work order list | 工单列表 |
+| `KL11` | 作業場所の工程（共有端末アプリ） | — | — | `/work-location`（nextjs-kiosk） | Work Location Steps | 作业场所工序 |
 
 ### `Z` システム管理
 

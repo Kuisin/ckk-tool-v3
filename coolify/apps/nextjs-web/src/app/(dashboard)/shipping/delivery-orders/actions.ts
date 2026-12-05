@@ -744,7 +744,7 @@ async function validateLineProducts(
  * その決裁は確定のときに求める。ここで止めると、決裁に出す下書きすら作れない。
  *
  * 残数を消費する出荷書の範囲は LINE_CONSUMING_DELIVERY_ORDER_WHERE（DISPATCH の
- * 下書き・確定・出荷済 — DO21 の未手配数と同じ条件）。
+ * 下書き・確定・出荷済 — DO31 の未手配数と同じ条件）。
  */
 async function validateVariance(
   customerBpId: string | null,

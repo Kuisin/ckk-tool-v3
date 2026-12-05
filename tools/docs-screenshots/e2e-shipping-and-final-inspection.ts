@@ -206,7 +206,7 @@ async function main(): Promise<void> {
   }
 
   // ── B4. 注文明細から作っても埋まる（今回の本題） ────────────────────────
-  // 出荷できる明細を確実に選ぶ — 未処理出荷書 (DO21) は「完了指示書の出来高が
+  // 出荷できる明細を確実に選ぶ — 未処理出荷書 (DO31) は「完了指示書の出来高が
   // 出荷書に載りきっていない明細」だけを並べるので、そこの先頭を使う。
   await page.goto(`${APP}/shipping/pending-shipments`, {
     waitUntil: "networkidle",

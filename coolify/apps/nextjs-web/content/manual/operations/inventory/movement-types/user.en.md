@@ -2,7 +2,7 @@
 title: "Movement Type — User Manual"
 description: "The master data for the \"kind of move\" chosen in Manual Stock Movement. Only the kinds registered here appear as choices there."
 ---
-The master data for the **"kind of move"** chosen in [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (IM12). The operation code is `IM21`.
+The master data for the **"kind of move"** chosen in [Manual Stock Movement](/manual/en/operations/inventory/goods-movement/user) (IM12). The operation code is `IM41`.
 
 > ⚠️ This app is currently available **only in the test environment**. The screens and the steps may change before it becomes available for real work.
 

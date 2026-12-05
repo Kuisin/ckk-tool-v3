@@ -141,7 +141,7 @@ export type PendingFilter = {
 
 /**
  * まだ指示書が出ていない（手配数が受注数に足りない）注文明細。
- * WO21「未処理指示書」と同じ考え方だが、壁向けに納期順の一覧だけを出す。
+ * WO31「未処理指示書」と同じ考え方だが、壁向けに納期順の一覧だけを出す。
  */
 export async function loadPendingBoard(
   filter: PendingFilter = {},

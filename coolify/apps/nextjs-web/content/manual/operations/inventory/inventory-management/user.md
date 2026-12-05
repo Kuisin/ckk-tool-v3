@@ -307,7 +307,7 @@ A. どちらも同じ在庫を見ていますが、向きが違います。こ�
 - [入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)（`IM11`）… 在庫が動いた記録です。いつ・何が・何本動いたかを追えます。
 - [棚卸](/manual/ja/operations/inventory/stock-takes/user)（`IC11`）… 数え直して帳簿と合わせます。
 - [手動入出庫](/manual/ja/operations/inventory/goods-movement/user)（`IM12`）… 人の手で入れる・出す・移します。
-- [移動タイプ](/manual/ja/operations/inventory/movement-types/user)（`IM21`）… 手動入出庫で選ぶ区分を管理します。
+- [移動タイプ](/manual/ja/operations/inventory/movement-types/user)（`IM41`）… 手動入出庫で選ぶ区分を管理します。
 
 > 💡 **在庫が動くと、必ず[入出庫伝票](/manual/ja/operations/inventory/inventory-movements/user)が 1 枚できます。** この画面の「移動」も同じで、動かすたびに記録が残ります。
 

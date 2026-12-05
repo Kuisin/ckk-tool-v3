@@ -180,7 +180,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // 在庫マニュアルの再編。product-inventory / material-inventory の
-      // 2 ページは 7 アプリ構成（IS11〜IM21）へ分割・統合し、旧 2 ページの
+      // 2 ページは 7 アプリ構成（IS11〜IM41）へ分割・統合し、旧 2 ページの
       // 内容は inventory-management (IS11) に吸収した (2026-09-20)。
       // 1. 生産→在庫カテゴリへの移設前 (operations/production/...) から。
       {

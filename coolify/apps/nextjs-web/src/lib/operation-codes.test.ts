@@ -141,18 +141,44 @@ describe("app-list の操作コード", () => {
     }
   });
 
-  it("ファミリー内のアプリ番号は 1 から詰めて振られている", () => {
+  // アプリ番号（3 文字目）は画面番号と同じく**意味を持つ**（_specs/operation-code.md）:
+  //   1 主たる書類・マスタ / 2 従・派生 / 3 作業キュー（未処理）/ 4 設定・部品マスタ
+  // 以前は「ファミリーの中で 1 から詰めて振る」だったので、同じ 2 が明細にも
+  // キューにも設定にも使われ、番号から何の画面かが読めなかった。
+  it("アプリ番号は 1〜4 で、どのファミリーにも 1（主）がある", () => {
     const byFamily = new Map<string, Set<number>>();
     for (const app of launcherApps) {
       const family = app.operationCode.slice(0, 2);
+      const n = Number(app.operationCode[2]);
+      expect([1, 2, 3, 4], app.operationCode).toContain(n);
       const set = byFamily.get(family) ?? new Set<number>();
-      set.add(Number(app.operationCode[2]));
+      set.add(n);
       byFamily.set(family, set);
     }
     for (const [family, numbers] of byFamily) {
-      const expected = Array.from({ length: numbers.size }, (_, i) => i + 1);
-      expect([...numbers].sort(), `ファミリー ${family}`).toEqual(expected);
+      expect(numbers.has(1), `ファミリー ${family} に主（1）が無い`).toBe(true);
     }
+  });
+
+  it("作業キューは 3、設定・部品マスタは 4", () => {
+    const code = (key: string) =>
+      launcherApps.find((a) => a.key === key)?.operationCode ?? "";
+    for (const key of ["pending-work-orders", "pending-shipments"]) {
+      expect(code(key)[2], key).toBe("3");
+    }
+    for (const key of [
+      "movement-types",
+      "product-items",
+      "master-material-numbering",
+    ]) {
+      expect(code(key)[2], key).toBe("4");
+    }
+    // 逆向き: 3 と 4 はその役割のアプリにしか使わない。
+    const queues = launcherApps.filter((a) => a.operationCode[2] === "3");
+    expect(queues.map((a) => a.key).sort()).toEqual([
+      "pending-shipments",
+      "pending-work-orders",
+    ]);
   });
 
   it("appList の operationCode と href はレジストリから引ける", () => {

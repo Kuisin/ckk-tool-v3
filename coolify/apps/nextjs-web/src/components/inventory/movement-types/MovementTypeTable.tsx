@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * MovementTypeTable.tsx — 移動タイプ 一覧 (IM21, design.md §8.1 / §14).
+ * MovementTypeTable.tsx — 移動タイプ 一覧 (IM41, design.md §8.1 / §14).
  *
  * 列: 番号 / 名称 / 向き / 出庫元要 / 入庫先要 / 表示順 / 状態。詳細ページを
  * 持たない小マスタのため、新規作成・編集はどちらも一覧上のモーダルで完結する

@@ -116,7 +116,7 @@ Choose a **.sfc file exported from Zunou RAPID in "SXF format"** as the 2D drawi
 
 - **Title block** … the part name, drawing No., tool No., material, surface treatment, flutes, helix angle, marking and drawn date written in the title block
 - **Diameter / length** … among the drawing's dimensions, the thickest φ dimension is read as the diameter and the longest length dimension as the length
-- **Product items** … the items in [Product items](/manual/en/operations/masters/product-type/settings) (MP31) whose name matches a word in the title block (e.g. 「図番」 ← drawing No.)
+- **Product items** … the items in [Product items](/manual/en/operations/masters/product-type/settings) (MP41) whose name matches a word in the title block (e.g. 「図番」 ← drawing No.)
 - **Ordering customer** … selected only when the title block's customer name (「お得意先名」) resolves to exactly one ordering customer. Otherwise choose it by hand
 
 **Always check the values read before saving.** Items not written on the drawing are left unchanged. The material type cannot be decided from the drawing's "material" (such as ultra-fine-grain carbide), so choose it by hand.

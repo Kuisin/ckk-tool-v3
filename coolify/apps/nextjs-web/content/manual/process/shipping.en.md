@@ -27,7 +27,7 @@ The full list of each step's branches and the app to use is in [Business Flow](/
 
 | Stage | What happens | Role | App used |
 |-------|--------------|------|----------|
-| (Entry) Check what is waiting to ship | Check the order lines that are finished but not yet on a delivery order | Shipping | [Pending shipments](/manual/en/operations/shipping/pending-shipment/user) (`DO21`) |
+| (Entry) Check what is waiting to ship | Check the order lines that are finished but not yet on a delivery order | Shipping | [Pending shipments](/manual/en/operations/shipping/pending-shipment/user) (`DO31`) |
 | 1. Make the delivery order | Choose the order acceptance, and decide the lines and lots to send | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) |
 | 2. Confirm | Confirm the content. **The delivery note is made automatically here** (if a quantity variance needs approval, get it approved first) | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) |
 | 3. Ship | Actually send it out. Dispatch reduces stock; stock storage adds it to stored stock | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) |

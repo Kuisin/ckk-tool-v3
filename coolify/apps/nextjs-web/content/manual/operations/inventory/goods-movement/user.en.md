@@ -10,7 +10,7 @@ The **one door for a person to record a stock movement by hand** — in, out, or
 
 ## What you can do in this app
 
-- Record 「入庫」(in), 「出庫」(out), or 「移動」(transfer), by choosing a [Movement Type](/manual/en/operations/inventory/movement-types/user) (IM21).
+- Record 「入庫」(in), 「出庫」(out), or 「移動」(transfer), by choosing a [Movement Type](/manual/en/operations/inventory/movement-types/user) (IM41).
 - Enter an item and quantity to create one [Stock Movement](/manual/en/operations/inventory/inventory-movements/user) (IM11) slip on the spot.
 - Keep entering several in a row — the movement type, source, and destination you last chose stay selected for the next entry.
 
@@ -18,7 +18,7 @@ The **one door for a person to record a stock movement by hand** — in, out, or
 
 ## Terms used on this page
 
-- **移動タイプ (Movement type)** … the kind of movement — "what is this move for". Choose from what has been registered in [Movement Type](/manual/en/operations/inventory/movement-types/user) (IM21) in advance. It decides which direction — in / out / transfer.
+- **移動タイプ (Movement type)** … the kind of movement — "what is this move for". Choose from what has been registered in [Movement Type](/manual/en/operations/inventory/movement-types/user) (IM41) in advance. It decides which direction — in / out / transfer.
 - **出庫元 / 入庫先 (Source / Destination)** … where it decreases from, and where it increases to. Depending on the movement type, one, both, or neither may be required.
 - **品目 (Item)** … the product or material being moved.
 - **所有者 (Owner)** … whose stock it is. Blank means it is ours; for a tool received from a customer for regrinding (**預り品**, customer-owned stock) it is that customer. This field only appears when the chosen item has customer-owned stock.
@@ -60,7 +60,7 @@ Using this app requires the inventory permission.
 ## Frequently asked questions / troubleshooting
 
 **Q. I chose a movement type, but neither source nor destination shows up.**
-A. That movement type is configured to need neither. Check or change it in [Movement Type](/manual/en/operations/inventory/movement-types/user) (IM21).
+A. That movement type is configured to need neither. Check or change it in [Movement Type](/manual/en/operations/inventory/movement-types/user) (IM41).
 
 **Q. When I try to register, it says there isn't enough.**
 A. The source doesn't have as much of that item as you want to move. Check the actual quantity in [Stock ledger](/manual/en/operations/inventory/inventory-management/user) (IS11) or [Stock Overview](/manual/en/operations/inventory/stock-overview/user) (IS14).
@@ -69,7 +69,7 @@ A. The source doesn't have as much of that item as you want to move. Check the a
 A. This app has no correction operation. If you made a mistake, register the reverse movement to undo it.
 
 **Q. I want more movement-type choices.**
-A. An administrator registers those in [Movement Type](/manual/en/operations/inventory/movement-types/user) (IM21).
+A. An administrator registers those in [Movement Type](/manual/en/operations/inventory/movement-types/user) (IM41).
 
 **Q. The 「所有者」 field doesn't appear.**
 A. It does not appear when the item has no customer-owned stock at all. Check that you chose the **tool** (the product being reground). It also stays hidden while the tool is out with a subcontractor.

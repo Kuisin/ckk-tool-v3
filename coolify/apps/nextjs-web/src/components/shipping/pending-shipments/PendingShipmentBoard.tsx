@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * PendingShipmentBoard — 未処理出荷書 (DO21, design.md §8.1 / §14).
+ * PendingShipmentBoard — 未処理出荷書 (DO31, design.md §8.1 / §14).
  *
  * タブ 2 枚:
  *   未手配     — 完成分が出荷書に載っていない注文明細。行クリックで注文明細
