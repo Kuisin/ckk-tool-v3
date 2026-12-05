@@ -23,6 +23,7 @@ import {
   PORTAL_DOCUMENT_TYPES,
 } from "@/lib/portal-documents";
 import { requirePortalView } from "@/lib/portal-page";
+import { portalProfile } from "@/lib/portal-profile";
 import {
   listPortalOrderLines,
   summarizePortalOrders,
@@ -38,13 +39,14 @@ export default async function PortalHomePage() {
   const gate = await requirePortalView();
   if (!gate.ok) return gate.view;
 
-  const [orders, documentGroups] = await Promise.all([
+  const [orders, documentGroups, profile] = await Promise.all([
     listPortalOrderLines(gate.session),
     Promise.all(
       PORTAL_DOCUMENT_TYPES.map((type) =>
         listPortalDocuments(gate.session, type),
       ),
     ),
+    portalProfile(gate.session),
   ]);
 
   const summary = summarizePortalOrders(orders);
@@ -63,9 +65,32 @@ export default async function PortalHomePage() {
     <Stack gap="lg">
       <Card padding="lg" radius="md" withBorder>
         <Stack gap="xs">
-          <Title order={3}>
+          {/* どの会社として入っているかを先に出す（担当者名だけでは、支店や
+              複数の取引先のアカウントを持つ人には区別が付かない）。 */}
+          {profile ? (
+            <Stack gap={2}>
+              {profile.parentName ? (
+                <Text c="dimmed" size="xs">
+                  {profile.parentName}
+                </Text>
+              ) : null}
+              <Title order={3}>{profile.companyName}</Title>
+            </Stack>
+          ) : null}
+          <Text fw={500} size="sm">
             {tr("portal.home.greeting", { name: gate.session.displayName })}
-          </Title>
+            {profile ? (
+              <Text
+                c="dimmed"
+                component="span"
+                ff="monospace"
+                ml="sm"
+                size="xs"
+              >
+                {profile.email}
+              </Text>
+            ) : null}
+          </Text>
           <Text c="dimmed" size="sm">
             {tr("portal.page.youCanViewDocumentsAddressedTo")}
           </Text>

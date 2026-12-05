@@ -61,6 +61,12 @@ function check(name: string, ok: boolean, detail?: unknown): void {
   if (!ok) failures.push(name);
 }
 
+/**
+ * 書類の一覧へ戻る導線。書類の詳細からは開いていた種別のタブへ戻る
+ * （`/portal/documents?tab=<種別>`）ので、素の一覧 URL と両方を数える。
+ */
+const LIST_LINK = 'main a[href="/portal/documents"], main a[href^="/portal/documents?tab="]';
+
 /** 下ごしらえ: ログイン済みのセッションと、開ける書類リンクを 1 本ずつ。 */
 function prepare(): void {
   sql(`
@@ -129,6 +135,11 @@ async function main(): Promise<void> {
   });
   await a.goto(`${PORTAL}/portal`, { waitUntil: "networkidle" });
   check("未ログインの /portal はログイン画面へ", a.url().includes("/portal/login"), a.url());
+  // ご利用方法はログイン前でも開ける（初めての人がログイン画面から読む）。
+  // 2026-12 に Server Component で `List.Item` を使って 500 になった — 開くまで分からない。
+  await open(a, "/portal/help", "ご利用方法（未ログイン）");
+  check("未ログインのご利用方法はログイン画面へ戻されない", a.url().includes("/portal/help"), a.url());
+  await a.goto(`${PORTAL}/portal/login`, { waitUntil: "networkidle" });
 
   // ── 2. ログインの試行（確認コードの依頼 — 書き込みの経路）──────────────
   const attemptsBefore = Number(sql("SELECT count(*) FROM app.login_attempts WHERE method LIKE 'PORTAL%'"));
@@ -146,6 +157,11 @@ async function main(): Promise<void> {
   const p = await ctx.newPage();
   p.on("pageerror", (e) => pageErrors.push(String(e)));
   await open(p, "/portal", "ホーム");
+  // どの会社として入っているかが出る（担当者名だけにしない）。
+  const bpName = sql(`SELECT bp.name->>'ja' FROM app.portal_accounts a JOIN app.business_partners bp ON bp.id = a.bp_id WHERE a.id = '${ACCOUNT_ID}'`);
+  const homeText = await p.locator("main").innerText();
+  check("ホームに取引先の会社名が出る", bpName !== "" && homeText.includes(bpName), bpName);
+  check("ホームにログインのメールアドレスが出る", homeText.includes(ACCOUNT_EMAIL), ACCOUNT_EMAIL);
   check("ログイン済みならログイン画面へ戻されない", !p.url().includes("/portal/login"), p.url());
   if (await open(p, "/portal/documents", "書類の一覧")) {
     const hrefs = await p.locator('a[href^="/portal/documents/"]').evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
@@ -157,11 +173,12 @@ async function main(): Promise<void> {
     check("書類の一覧に行がある", byType.size > 0, hrefs.slice(0, 5));
     for (const [type, href] of byType) await open(p, href, `書類の詳細（${type}）`);
     // アカウントでログインした人には一覧へ戻るリンクがある。
-    const back = await p.locator('main a[href="/portal/documents"]').count();
+    const back = await p.locator(LIST_LINK).count();
     check("アカウントの詳細には一覧へ戻るリンクがある", back > 0, back);
   }
   await openFirstDetail(p, "/portal/orders", "/portal/orders/", "注文");
   await openFirstDetail(p, "/portal/forms", "/portal/forms/", "フォーム");
+  await open(p, "/portal/help", "ご利用方法");
 
   // ログアウト（セッションの失効 = portal_sessions の UPDATE）
   await p.goto(`${PORTAL}/portal`, { waitUntil: "networkidle" });
@@ -186,7 +203,7 @@ async function main(): Promise<void> {
     l.url(),
   );
   // 書類リンクのセッションは 1 件だけを見せる — 一覧へ戻るリンクを出さない。
-  const listLinks = await l.locator('main a[href="/portal/documents"]').count();
+  const listLinks = await l.locator(LIST_LINK).count();
   check("書類リンクの詳細に一覧へのリンクが無い", listLinks === 0, listLinks);
   // フッターは既定の自社法人の名前（固定の文字列ではない）。
   const company = sql("SELECT name->>'ja' FROM app.own_companies WHERE is_default AND is_active LIMIT 1");

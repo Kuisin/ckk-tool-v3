@@ -3,12 +3,18 @@
 /**
  * 注文の進捗の一覧。
  *
+ * **注文請書ごとにまとめる。** 取引先にとっての単位は「自分が出した注文書」
+ * なので、明細を平らに並べず、注文請書 1 件 = 1 枚のカードにして、見出しに
+ * 注文請書の番号・貴社の注文書番号・注文日・明細数を出す。並びはサーバーが
+ * 注文請書の新しい順 → 枝番順で返す（lib/portal-progress.ts）ので、ここでは
+ * 順序を保ったまま区切るだけ。
+ *
  * 行は注文明細（`ORD-FFFF-NNNNN-NN`）1 件で、押すとその 1 件の詳細へ。
  * 枝番が採番されていない行は番号を持たない（＝確定前）ので開けない —— が、
  * サーバー側で `branch: { not: null }` に絞ってあるので通常は現れない。
  */
 
-import { Group, Stack, Text } from "@mantine/core";
+import { Card, Group, Stack, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import {
   PortalList,
@@ -23,7 +29,70 @@ function lineNumber(r: PortalOrderLineRow): string {
   return r.number ?? r.acceptanceNumber;
 }
 
+/** 並びを保ったまま注文請書ごとに区切る。 */
+function groupByAcceptance(
+  rows: readonly PortalOrderLineRow[],
+): { acceptanceId: string; rows: PortalOrderLineRow[] }[] {
+  const groups: { acceptanceId: string; rows: PortalOrderLineRow[] }[] = [];
+  const index = new Map<string, number>();
+  for (const r of rows) {
+    const at = index.get(r.acceptanceId);
+    if (at === undefined) {
+      index.set(r.acceptanceId, groups.length);
+      groups.push({ acceptanceId: r.acceptanceId, rows: [r] });
+    } else {
+      groups[at].rows.push(r);
+    }
+  }
+  return groups;
+}
+
 export function PortalOrderTable({ rows }: { rows: PortalOrderLineRow[] }) {
+  const tr = useTranslations();
+  return (
+    <Stack gap="md">
+      {groupByAcceptance(rows).map((g) => {
+        const head = g.rows[0];
+        return (
+          <Card key={g.acceptanceId} padding="md" radius="md" withBorder>
+            <Stack gap="sm">
+              <Group gap="xs" justify="space-between" wrap="wrap">
+                <Group gap="sm" style={{ minWidth: 0 }} wrap="wrap">
+                  <Text ff="monospace" fw={600} size="sm">
+                    {head.acceptanceNumber}
+                  </Text>
+                  {head.acceptanceCustomerRef ? (
+                    <Text c="dimmed" size="xs">
+                      {tr("portal.display.yourRef", {
+                        ref: head.acceptanceCustomerRef,
+                      })}
+                    </Text>
+                  ) : null}
+                </Group>
+                <Text c="dimmed" size="xs">
+                  {[
+                    head.acceptanceOrderedOn
+                      ? `${tr("common.orderDate2")} ${head.acceptanceOrderedOn}`
+                      : null,
+                    tr("portal.portalOrderTable.lineCount", {
+                      count: g.rows.length,
+                    }),
+                  ]
+                    .filter(Boolean)
+                    .join(" / ")}
+                </Text>
+              </Group>
+              <OrderLineList rows={g.rows} />
+            </Stack>
+          </Card>
+        );
+      })}
+    </Stack>
+  );
+}
+
+/** 1 件の注文請書に載っている明細。 */
+function OrderLineList({ rows }: { rows: PortalOrderLineRow[] }) {
   const tr = useTranslations();
 
   const columns: PortalListColumn<PortalOrderLineRow>[] = [

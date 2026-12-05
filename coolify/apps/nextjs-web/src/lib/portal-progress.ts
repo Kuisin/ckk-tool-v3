@@ -69,6 +69,14 @@ export interface PortalOrderLineRow extends PortalOrderLineDto {
   acceptanceNumber: string;
   /** 注文請書へのリンク用の id（`CKK~ORD-2026-00001`）。 */
   acceptanceId: string;
+  /**
+   * 取引先自身の注文書番号（注文請書の customer_order_ref）。一覧を注文請書ごとに
+   * まとめるときの見出しに出す — 取引先が「自分のどの注文か」を照合する手掛かり
+   * （詳細 DTO の customerOrderRef と同じ値。社外に出してよい）。
+   */
+  acceptanceCustomerRef: string | null;
+  /** 注文日（注文請書の order_date）。見出し用。 */
+  acceptanceOrderedOn: string | null;
 }
 
 /**
@@ -107,7 +115,9 @@ export async function listPortalOrderLines(
     // ★ 許可リスト。lot_number / is_locked / product_id は**取らない**。
     select: {
       lineRef: true,
-      acceptance: { select: { docRef: true } },
+      acceptance: {
+        select: { docRef: true, customerOrderRef: true, orderDate: true },
+      },
       branch: true,
       quantity: true,
       unitPrice: true,
@@ -151,6 +161,8 @@ export async function listPortalOrderLines(
     return {
       acceptanceNumber: docNumberOf(r.acceptance),
       acceptanceId: docIdOf(r.acceptance),
+      acceptanceCustomerRef: r.acceptance.customerOrderRef,
+      acceptanceOrderedOn: iso(r.acceptance.orderDate),
       id: orderLineIdOf(r),
       number: orderLineNumberOf(r),
       branch: r.branch,
