@@ -105,6 +105,6 @@ DNS は各ホスト名を `<tunnel-id>.cfargotunnel.com` への CNAME（proxied�
   移すのが次の一手（Coolify で 1 アプリに別の網を持たせられるかは未確認）。
 - **行の絞り込みはアプリのコード。** DB の行レベルセキュリティ（RLS）で
   二重にするのは今後。
-- **本番（main）のポータルはまだ閉じている** — `config/dev-features.json` の
-  `portal` が dev だけなので、`app-ex.ckk-tool.co.jp` は出しても全ページが 404。
-  公開するときはその旗を開ける。
+- **本番（main）のポータルは 2026-12-05 に開けた** — `config/dev-features.json` の
+  `portal` に main を足した（社内の XP11 も本番で使えるようになる）。止めたいときは
+  そこから main を外して昇格する（`app-ex.ckk-tool.co.jp` は全ページ 404 に戻る）。
