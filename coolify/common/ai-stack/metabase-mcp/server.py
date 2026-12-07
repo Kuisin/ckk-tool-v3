@@ -49,6 +49,10 @@ VIEW v_labor  -- one row per employee per day (use for most questions)
   pto_minutes / pto_hours, clock_in_count, plan_start, plan_end,
   scheduled_minutes, holiday_minutes, holiday_night_minutes,
   absence_part_minutes, absence_leave_minutes  (NULL before 2026-09 layout change)
+  unapproved_overtime_minutes / unapproved_overtime_hours (未承認残業: overtime the
+  punches show but no 時間外勤務申請 approved; overtime_minutes is APPROVED only),
+  unapproved_overtime_night_minutes, unapproved_extra_minutes, unapproved_holiday_minutes,
+  approved_overtime_raw_minutes, punched_overtime_raw_minutes  (NULL before 2026-12)
 TABLE hr_records         -- raw daily rows
 TABLE employees          -- employee_code -> username
 TABLE kot_employees      -- employee_code -> name
@@ -184,7 +188,13 @@ def query_labor_data(sql: str) -> str:
               overtime_night_minutes, night_allowance_minutes, leave_late_minutes,
               pto_minutes, pto_hours, clock_in_count, plan_start, plan_end,
               scheduled_minutes, holiday_minutes, holiday_night_minutes,
-              absence_part_minutes, absence_leave_minutes)
+              absence_part_minutes, absence_leave_minutes,
+              unapproved_overtime_minutes, unapproved_overtime_hours,
+              unapproved_overtime_night_minutes, unapproved_extra_minutes,
+              unapproved_holiday_minutes, approved_overtime_raw_minutes,
+              punched_overtime_raw_minutes)
+      -- overtime_* = APPROVED overtime only; unapproved_overtime_* = 未承認残業
+      -- (punched but not approved). NULL for days imported before 2026-12.
       -- one row per employee per day. *_minutes are minutes, *_hours are hours.
       -- Label people by employee_name. The date column is named `date`.
       -- position = 役職 (係長/課長/部長…): NULL = regular staff, non-NULL = manager/leader.

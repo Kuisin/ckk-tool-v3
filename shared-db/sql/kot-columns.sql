@@ -25,6 +25,38 @@ ALTER TABLE kot.hr_records
   ADD COLUMN IF NOT EXISTS shift_limit_start  text,     -- 勤務開始刻限
   ADD COLUMN IF NOT EXISTS shift_limit_end    text;     -- 勤務終了刻限
 
+-- 確定 / 打刻に基づく の対（出力レイアウト auto_import_v3）。KOT の雇用区分は
+-- 「退勤予定後の労働時間 [残業]: 勤怠時間として扱わない」なので、退勤予定後の
+-- 労働は時間外勤務申請が承認されて初めて「残業時間」に入る。「（打刻に基づく）」は
+-- 承認に関係なく打刻どおり。差 = 未承認残業（下の v_labor が計算する）。
+-- 2026-10-21〜12-07 の実データで 打刻 < 確定 の行は 0 件（差は常に 0 以上）。
+ALTER TABLE kot.hr_records
+  ADD COLUMN IF NOT EXISTS ot_extra                          integer,  -- 所定外時間
+  ADD COLUMN IF NOT EXISTS ot_extra_punched                  integer,  -- 所定外時間（打刻に基づく）
+  ADD COLUMN IF NOT EXISTS ot_normal                         integer,  -- 残業時間
+  ADD COLUMN IF NOT EXISTS ot_normal_punched                 integer,  -- 残業時間（打刻に基づく）
+  ADD COLUMN IF NOT EXISTS ot_night_extra                    integer,  -- 深夜所定外時間
+  ADD COLUMN IF NOT EXISTS ot_night_extra_punched            integer,  -- 深夜所定外時間（打刻に基づく）
+  ADD COLUMN IF NOT EXISTS ot_night                          integer,  -- 深夜残業時間
+  ADD COLUMN IF NOT EXISTS ot_night_punched                  integer,  -- 深夜残業時間（打刻に基づく）
+  ADD COLUMN IF NOT EXISTS ot_legal_holiday                  integer,  -- 法定休日残業時間
+  ADD COLUMN IF NOT EXISTS ot_legal_holiday_punched          integer,  -- 法定休日残業時間（打刻に基づく）
+  ADD COLUMN IF NOT EXISTS ot_legal_holiday_night            integer,  -- 法定休日深夜残業時間
+  ADD COLUMN IF NOT EXISTS ot_legal_holiday_night_punched    integer,  -- 法定休日深夜残業時間（打刻に基づく）
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday               integer,  -- 法定外休日残業時間
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_punched       integer,  -- 法定外休日残業時間（打刻に基づく）
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_night         integer,  -- 法定外休日深夜残業時間
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_night_punched integer,  -- 法定外休日深夜残業時間（打刻に基づく）
+  -- 法定外休日（土曜など）の所定・所定外。普通残業（カ）がこれも含むので対で持つ
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_sched                integer,  -- 法定外休日所定時間
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_sched_punched        integer,  -- 法定外休日所定時間（打刻に基づく）
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_extra                integer,  -- 法定外休日所定外時間
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_extra_punched        integer,  -- 法定外休日所定外時間（打刻に基づく）
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_night_sched          integer,  -- 法定外休日深夜所定時間
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_night_sched_punched  integer,  -- 法定外休日深夜所定時間（打刻に基づく）
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_night_extra          integer,  -- 法定外休日深夜所定外時間
+  ADD COLUMN IF NOT EXISTS ot_nonlegal_holiday_night_extra_punched  integer;  -- 法定外休日深夜所定外時間（打刻に基づく）
+
 -- 既存の列を先頭にそのまま残し、新しい列を末尾に足す（CREATE OR REPLACE VIEW の条件）。
 CREATE OR REPLACE VIEW kot.v_labor AS
  SELECT h.date,
@@ -55,8 +87,41 @@ CREATE OR REPLACE VIEW kot.v_labor AS
     h.absence_part AS absence_part_minutes,
     h.absence_leave AS absence_leave_minutes,
     h.shift_limit_start,
-    h.shift_limit_end
+    h.shift_limit_end,
+    -- 未承認残業（分）= 打刻に基づく − 確定（下の LATERAL d）。組み合わせは
+    -- 普通残業（カ）と同じ（残業 + 法定外休日の所定・所定外・残業）、深夜は
+    -- 深夜残業（カ）と同じ系統。auto_import_v3 より前に取り込んだ行は NULL のまま
+    -- （「無かった」と「0」を分ける）— GREATEST は NULL を無視して 0 を返すので
+    -- 使わず、`CASE WHEN x < 0 THEN 0 ELSE x END`（NULL は ELSE で NULL）にする。
+    CASE WHEN d.ot < 0 THEN 0 ELSE d.ot END AS unapproved_overtime_minutes,
+    round((CASE WHEN d.ot < 0 THEN 0 ELSE d.ot END)::numeric / 60.0, 2) AS unapproved_overtime_hours,
+    CASE WHEN d.night < 0 THEN 0 ELSE d.night END AS unapproved_overtime_night_minutes,
+    -- 参考（普通残業に入らない分）: 所定外 = 8h 未満のスケジュールで退勤予定〜8h、
+    -- 法定休日 = 休日時間（カ）側
+    CASE WHEN d.extra < 0 THEN 0 ELSE d.extra END AS unapproved_extra_minutes,
+    CASE WHEN d.legal_holiday < 0 THEN 0 ELSE d.legal_holiday END AS unapproved_holiday_minutes,
+    d.ot_approved AS approved_overtime_raw_minutes,
+    d.ot_punched AS punched_overtime_raw_minutes
    FROM kot.hr_records h
+     CROSS JOIN LATERAL (
+       SELECT
+         s.ot_punched - s.ot_approved AS ot,
+         s.ot_approved,
+         s.ot_punched,
+         (h.ot_night_punched + h.ot_nonlegal_holiday_night_sched_punched
+           + h.ot_nonlegal_holiday_night_extra_punched + h.ot_nonlegal_holiday_night_punched)
+         - (h.ot_night + h.ot_nonlegal_holiday_night_sched
+           + h.ot_nonlegal_holiday_night_extra + h.ot_nonlegal_holiday_night) AS night,
+         (h.ot_extra_punched + h.ot_night_extra_punched)
+         - (h.ot_extra + h.ot_night_extra) AS extra,
+         (h.ot_legal_holiday_punched + h.ot_legal_holiday_night_punched)
+         - (h.ot_legal_holiday + h.ot_legal_holiday_night) AS legal_holiday
+       FROM (SELECT
+         h.ot_normal + h.ot_nonlegal_holiday_sched + h.ot_nonlegal_holiday_extra
+           + h.ot_nonlegal_holiday AS ot_approved,
+         h.ot_normal_punched + h.ot_nonlegal_holiday_sched_punched
+           + h.ot_nonlegal_holiday_extra_punched + h.ot_nonlegal_holiday_punched AS ot_punched) s
+     ) d
      LEFT JOIN kot.employees e ON e.username = h.employee_username
      LEFT JOIN kot.kot_employees ke ON ke.employee_code = e.employee_code
      LEFT JOIN directory.employee_directory ed ON ed.username = h.employee_username;
