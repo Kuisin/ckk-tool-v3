@@ -282,6 +282,8 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | GitHub 連携 | GitHub integration | GitHub 集成 | GB11 のバグ報告を Issue に登録する設定 |
 | アクセストークン（GitHub） | Access token | 访问令牌 | |
 | 未登録（Issue になっていないバグ報告） | Not filed | 未登记 | |
+| 種類（バグ報告） | Type | 类型 | GitHub の `type:` ラベル |
+| 緊急度（バグ報告） | Severity | 紧急程度 | 緊急 / 高 / 中 / 低 = Critical / High / Medium / Low = 紧急 / 高 / 中 / 低。`severity:` ラベル |
 | 差分 | Diff | 差异 | |
 
 ### 3.4 取引先・組織

@@ -8,13 +8,19 @@
  * 行から Issue を開く（閲覧用の GitHub アカウントで見る想定）。
  */
 
-import { Anchor, Group, Stack, Text } from "@mantine/core";
+import { Anchor, Badge, Group, Stack, Text } from "@mantine/core";
 import { IconBrandGithub, IconBug } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import type { MyBugReport } from "@/app/(dashboard)/general/bug-reports/data";
 import { useFormat } from "@/components/layout/PreferencesProvider";
 import { type Column, DataTable } from "@/components/ui/DataTable";
 import { PageHeader } from "@/components/ui/PageHeader";
+import {
+  BUG_REPORT_LEVEL_COLOR,
+  BUG_REPORT_LEVELS,
+  bugReportCategoryLabel,
+  bugReportLevelLabel,
+} from "@/lib/bug-report-kind";
 import type { BugReportSettingsView } from "@/lib/bug-report-settings";
 import { BugReportGithubSettings } from "./BugReportGithubSettings";
 
@@ -50,6 +56,16 @@ function IssueLink({ issue }: { issue: MyBugReport["issue"] }) {
   );
 }
 
+function LevelBadge({ level }: { level: MyBugReport["level"] }) {
+  const tr = useTranslations();
+  if (!level) return <Text c="dimmed">—</Text>;
+  return (
+    <Badge color={BUG_REPORT_LEVEL_COLOR[level]} variant="light">
+      {bugReportLevelLabel(tr, level)}
+    </Badge>
+  );
+}
+
 export function BugReportsView({
   reports,
   settings,
@@ -71,6 +87,26 @@ export function BugReportsView({
       render: (r) => (
         <Text className="tabular-nums" size="sm">
           {fmt.dateTime(r.sentAt)}
+        </Text>
+      ),
+    },
+    {
+      key: "level",
+      header: tr("general.bugReports.level"),
+      width: 90,
+      sortable: true,
+      // 緊急 → 低 の順に並ぶよう、定義順の番号で比べる
+      sortValue: (r) =>
+        r.level ? BUG_REPORT_LEVELS.indexOf(r.level) : BUG_REPORT_LEVELS.length,
+      render: (r) => <LevelBadge level={r.level} />,
+    },
+    {
+      key: "category",
+      header: tr("general.bugReports.category"),
+      width: 170,
+      render: (r) => (
+        <Text size="sm">
+          {r.category ? bugReportCategoryLabel(tr, r.category) : "—"}
         </Text>
       ),
     },
@@ -120,9 +156,12 @@ export function BugReportsView({
           renderCard={(r) => (
             <Stack gap={3}>
               <Group justify="space-between" wrap="nowrap">
-                <Text c="dimmed" className="tabular-nums" size="xs">
-                  {fmt.dateTime(r.sentAt)}
-                </Text>
+                <Group gap="xs" wrap="nowrap">
+                  <LevelBadge level={r.level} />
+                  <Text c="dimmed" className="tabular-nums" size="xs">
+                    {fmt.dateTime(r.sentAt)}
+                  </Text>
+                </Group>
                 <IssueLink issue={r.issue} />
               </Group>
               <Text lineClamp={2} size="sm">

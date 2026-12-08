@@ -31,6 +31,9 @@ function input(over: Partial<BugReportIssueInput> = {}): BugReportIssueInput {
     },
     logs: [{ level: "error", at: "2026-12-08T01:00:00Z", message: "boom" }],
     auditUrl: "https://app-dev.ckk-tool.co.jp/settings/activity/42",
+    category: "not-working",
+    level: "high",
+    app: { key: "quotes", operationCode: "SQ11", label: "見積書" },
     ...over,
   };
 }
@@ -55,8 +58,14 @@ describe("fenced", () => {
 describe("buildBugReportIssue", () => {
   it("carries timestamps, reporter, environment, page and a JSON block", () => {
     const { title, body, labels } = buildBugReportIssue(input());
-    expect(title).toBe("[Bug report][dev] 保存ボタンを押しても反応しない");
-    expect(labels).toEqual(["bug-report", "env:dev"]);
+    expect(title).toBe("[high][dev][SQ11] 保存ボタンを押しても反応しない");
+    expect(labels).toEqual([
+      "bug-report",
+      "env:dev",
+      "type:not-working",
+      "severity:high",
+      "app:SQ11",
+    ]);
     for (const s of [
       "2026-12-08T01:02:03.000Z",
       "2026-12-08T01:02:02.500Z",
@@ -70,6 +79,19 @@ describe("buildBugReportIssue", () => {
     ]) {
       expect(body).toContain(s);
     }
+  });
+
+  it("omits the app label when the page belongs to no app", () => {
+    const { title, labels } = buildBugReportIssue(
+      input({ app: null, level: "low", category: "display" }),
+    );
+    expect(title.startsWith("[low][dev] ")).toBe(true);
+    expect(labels).toEqual([
+      "bug-report",
+      "env:dev",
+      "type:display",
+      "severity:low",
+    ]);
   });
 
   it("never lets user text or logs produce an @claude mention", () => {

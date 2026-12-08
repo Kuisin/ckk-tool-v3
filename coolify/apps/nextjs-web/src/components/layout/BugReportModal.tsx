@@ -14,6 +14,8 @@ import {
   Anchor,
   Code,
   Modal,
+  Select,
+  SimpleGrid,
   Stack,
   Switch,
   Text,
@@ -30,6 +32,16 @@ import {
   collectDiagnostics,
   currentPageUrl,
 } from "@/lib/bug-report";
+import {
+  BUG_REPORT_CATEGORIES,
+  BUG_REPORT_LEVELS,
+  type BugReportCategory,
+  type BugReportLevel,
+  bugReportCategoryLabel,
+  bugReportLevelHint,
+  bugReportLevelLabel,
+  DEFAULT_BUG_REPORT_LEVEL,
+} from "@/lib/bug-report-kind";
 import { submitBugReportAction } from "./bug-report-actions";
 
 export function BugReportModal({
@@ -41,6 +53,8 @@ export function BugReportModal({
 }) {
   const tr = useTranslations();
   const [description, setDescription] = useState("");
+  const [category, setCategory] = useState<BugReportCategory | null>(null);
+  const [level, setLevel] = useState<BugReportLevel>(DEFAULT_BUG_REPORT_LEVEL);
   const [includeLogs, setIncludeLogs] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -60,12 +74,18 @@ export function BugReportModal({
 
   const reset = () => {
     setDescription("");
+    setCategory(null);
+    setLevel(DEFAULT_BUG_REPORT_LEVEL);
     setIncludeLogs(true);
     setError(null);
   };
 
   const submit = () => {
     setError(null);
+    if (!category) {
+      setError(tr("layout.bugReportModal.selectCategory"));
+      return;
+    }
     if (!description.trim()) {
       setError(tr("layout.bugReportModal.describeTheProblem"));
       return;
@@ -73,6 +93,8 @@ export function BugReportModal({
     startTransition(async () => {
       const res = await submitBugReportAction({
         description,
+        category,
+        level,
         diagnostics: collectDiagnostics(),
         logs: includeLogs ? capturedLogs() : [],
       });
@@ -112,6 +134,33 @@ export function BugReportModal({
             {error}
           </Alert>
         )}
+
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+          <Select
+            allowDeselect={false}
+            data={BUG_REPORT_CATEGORIES.map((c) => ({
+              value: c,
+              label: bugReportCategoryLabel(tr, c),
+            }))}
+            label={tr("layout.bugReportModal.category")}
+            onChange={(v) => setCategory(v as BugReportCategory | null)}
+            placeholder={tr("layout.bugReportModal.selectCategory")}
+            value={category}
+            withAsterisk
+          />
+          <Select
+            allowDeselect={false}
+            data={BUG_REPORT_LEVELS.map((l) => ({
+              value: l,
+              label: bugReportLevelLabel(tr, l),
+            }))}
+            description={bugReportLevelHint(tr, level)}
+            label={tr("layout.bugReportModal.level")}
+            onChange={(v) => v && setLevel(v as BugReportLevel)}
+            value={level}
+            withAsterisk
+          />
+        </SimpleGrid>
 
         <Textarea
           autosize

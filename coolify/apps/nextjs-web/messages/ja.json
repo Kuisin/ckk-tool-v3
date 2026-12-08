@@ -2638,7 +2638,9 @@
       "settingsSaved": "GitHub 連携の設定を保存しました",
       "tokenUndecryptable": "トークンを復号できません（暗号鍵が変わった可能性があります）。入力し直してください。",
       "noEncryptionKey": "暗号鍵（{keyEnv}）が未設定のため、トークンを保存・使用できません。システム管理者へ連絡してください。",
-      "keyRotated": "暗号鍵が更新されています。トークンを入力し直して保存すると、新しい鍵で暗号化されます。"
+      "keyRotated": "暗号鍵が更新されています。トークンを入力し直して保存すると、新しい鍵で暗号化されます。",
+      "category": "種類",
+      "level": "緊急度"
     },
     "bugReportActions": {
       "invalidRepo": "リポジトリは owner/repo の形式で入力してください",
@@ -8108,7 +8110,32 @@
       "report": "報告する",
       "attachConsoleLogsWithCount": "コンソールログを添付する（直近 {count} 件）",
       "sentWithIssue": "バグ報告を送信し、管理者の課題管理（GitHub）にも登録しました。ご協力ありがとうございます",
-      "historyHint": "送信した報告は「バグ報告」（GB11）でいつでも確認できます。"
+      "historyHint": "送信した報告は「バグ報告」（GB11）でいつでも確認できます。",
+      "category": "種類",
+      "level": "緊急度",
+      "selectCategory": "種類を選択してください",
+      "selectLevel": "緊急度を選択してください",
+      "categories": {
+        "notWorking": "動かない・反応しない",
+        "error": "エラーが表示される",
+        "wrongData": "数字・内容が違う",
+        "display": "表示が崩れる・見づらい",
+        "performance": "遅い・固まる",
+        "request": "改善の要望",
+        "other": "その他"
+      },
+      "levels": {
+        "critical": "緊急",
+        "high": "高",
+        "medium": "中",
+        "low": "低"
+      },
+      "levelHints": {
+        "critical": "業務が止まっていて、代わりの方法がない",
+        "high": "業務に大きな支障がある（回避する方法はある）",
+        "medium": "不便だが、業務は続けられる",
+        "low": "見た目など軽微なもの"
+      }
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "宛先を 1 件以上選択してください",

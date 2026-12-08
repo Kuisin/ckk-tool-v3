@@ -7,8 +7,18 @@ This app shows **your own** reports sent with the bug icon (Bug report) at the t
 ## Report a bug
 
 1. Stay on the screen where the problem happened and press the **bug icon** at the top right.
-2. Under "**What the problem is**", write what you did, what happened, and what you expected.
-3. Press "**Report**".
+2. Choose a "**Type**" and a "**Severity**" (see the table below).
+3. Under "**What the problem is**", write what you did, what happened, and what you expected.
+4. Press "**Report**".
+
+| Severity | Guide |
+| --- | --- |
+| Critical | Work has stopped and there is no workaround |
+| High | Work is seriously affected (a workaround exists) |
+| Medium | Inconvenient, but work can continue (default) |
+| Low | Minor, such as appearance |
+
+Type is one of "Not working / no response", "An error is shown", "Wrong numbers or content", "Broken or hard-to-read display", "Slow or frozen", "Improvement request" and "Other".
 
 The following is attached automatically; you do not need to write it:
 
@@ -22,7 +32,7 @@ The report is recorded in the activity log and sent to administrators. If the Gi
 
 ## Review your reports
 
-Open this app to see the reports you sent, newest first. Each row shows when it was sent, the description, the page, and the number of the **issue** it was filed as. Press the number to open the GitHub issue.
+Open this app to see the reports you sent, newest first. Each row shows when it was sent, the severity, the type, the description, the page, and the number of the **issue** it was filed as. Press the number to open the GitHub issue.
 
 - **You cannot edit or delete reports here.** Progress and discussion live on the GitHub issue; keeping a copy in the app would drift. To add details, comment on the issue or send another report.
 - To view issues, sign in to GitHub with the read-only account prepared for the company. Ask an administrator for it.
@@ -43,7 +53,13 @@ A GitHub fine-grained token. Limit it to **this one repository** with only **Iss
 
 "**Test connection**" checks that the repository can be reached before you save (it does not create an issue).
 
-Issues are filed only when both the repository and the token are set. Each issue gets the label `bug-report` and `env:dev` / `env:main` for the environment it came from.
+Issues are filed only when both the repository and the token are set. Each issue gets the labels below, which you can filter by on GitHub. The title starts with the severity, environment and operation code (e.g. `[high][main][SQ11] …`).
+
+- `bug-report` … a report from the app
+- `env:dev` / `env:main` … the environment it came from
+- `type:<type>` … `not-working` / `error` / `wrong-data` / `display` / `performance` / `request` / `other`
+- `severity:<severity>` … `critical` / `high` / `medium` / `low`
+- `app:<operation code>` … the app of the reported page (e.g. `app:SQ11`; omitted for pages outside any app)
 
 <!-- permissions:start -->
 ## Permissions required

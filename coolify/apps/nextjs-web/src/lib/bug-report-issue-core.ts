@@ -20,6 +20,8 @@
 export const ISSUE_BODY_MAX = 60_000;
 const TITLE_MAX = 120;
 
+import type { BugReportCategory, BugReportLevel } from "./bug-report-kind";
+
 export interface BugReportReporter {
   id: string;
   username: string | null;
@@ -47,6 +49,10 @@ export interface BugReportIssueInput {
   logs: { level: string; at: string; message: string }[];
   /** 操作履歴（ZL11）でこの報告を開く URL（無ければ空） */
   auditUrl: string;
+  category: BugReportCategory;
+  level: BugReportLevel;
+  /** 報告したページのアプリ（操作コード。属さなければ null） */
+  app: { key: string; operationCode: string; label: string } | null;
 }
 
 export interface BugReportIssue {
@@ -94,8 +100,24 @@ function table(rows: [string, unknown][]): string {
   ].join("\n");
 }
 
-export function issueLabels(appEnv: string): string[] {
-  return ["bug-report", `env:${appEnv}`];
+/**
+ * Issue のラベル。GitHub 側の絞り込みの軸なので値は英字で固定する:
+ *   bug-report / env:<dev|main> / type:<種類> / severity:<緊急度> / app:<操作コード>
+ */
+export function issueLabels(input: {
+  appEnv: string;
+  category: BugReportCategory;
+  level: BugReportLevel;
+  app: { operationCode: string } | null;
+}): string[] {
+  const labels = [
+    "bug-report",
+    `env:${input.appEnv}`,
+    `type:${input.category}`,
+    `severity:${input.level}`,
+  ];
+  if (input.app) labels.push(`app:${input.app.operationCode}`);
+  return labels;
 }
 
 export function buildBugReportIssue(
@@ -106,7 +128,7 @@ export function buildBugReportIssue(
   const reporterName = r.displayName || r.username || r.id;
   const title = neutralizeMentions(
     oneLine(
-      `[Bug report][${input.appEnv}] ${oneLine(input.description, TITLE_MAX)}`,
+      `[${input.level}][${input.appEnv}]${input.app ? `[${input.app.operationCode}]` : ""} ${oneLine(input.description, TITLE_MAX)}`,
       TITLE_MAX,
     ),
   );
@@ -127,6 +149,9 @@ export function buildBugReportIssue(
       buildId: input.buildId || null,
       commit: input.commit || null,
     },
+    category: input.category,
+    level: input.level,
+    app: input.app,
     reporter: r,
     page: {
       url: d.url ?? null,
@@ -151,6 +176,12 @@ export function buildBugReportIssue(
     "## Report",
     "",
     table([
+      ["Type", input.category],
+      ["Severity", input.level],
+      [
+        "App",
+        input.app ? `${input.app.operationCode} ${input.app.label}` : null,
+      ],
       ["Report ID", `bug-report:${input.id}`],
       ["Received (server, UTC)", input.receivedAt],
       ["Sent (device clock)", input.clientReportedAt],
@@ -215,5 +246,5 @@ export function buildBugReportIssue(
   if (body.length > ISSUE_BODY_MAX)
     body = `${body.slice(0, ISSUE_BODY_MAX - 1)}…`;
 
-  return { title, body, labels: issueLabels(input.appEnv) };
+  return { title, body, labels: issueLabels(input) };
 }

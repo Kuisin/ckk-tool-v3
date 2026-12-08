@@ -2638,7 +2638,9 @@
       "settingsSaved": "GitHub integration settings saved",
       "tokenUndecryptable": "The token cannot be decrypted (the encryption key may have changed). Enter it again.",
       "noEncryptionKey": "The encryption key ({keyEnv}) is not set, so the token cannot be saved or used. Contact the system administrator.",
-      "keyRotated": "The encryption key was updated. Enter the token again and save to re-encrypt it with the new key."
+      "keyRotated": "The encryption key was updated. Enter the token again and save to re-encrypt it with the new key.",
+      "category": "Type",
+      "level": "Severity"
     },
     "bugReportActions": {
       "invalidRepo": "Enter the repository as owner/repo",
@@ -8108,7 +8110,32 @@
       "report": "Report",
       "attachConsoleLogsWithCount": "Attach console logs (most recent {count})",
       "sentWithIssue": "The bug report was sent and filed in the administrators' issue tracker (GitHub). Thank you",
-      "historyHint": "You can review the reports you sent in Bug reports (GB11)."
+      "historyHint": "You can review the reports you sent in Bug reports (GB11).",
+      "category": "Type",
+      "level": "Severity",
+      "selectCategory": "Select a type",
+      "selectLevel": "Select a severity",
+      "categories": {
+        "notWorking": "Not working / no response",
+        "error": "An error is shown",
+        "wrongData": "Wrong numbers or content",
+        "display": "Broken or hard-to-read display",
+        "performance": "Slow or frozen",
+        "request": "Improvement request",
+        "other": "Other"
+      },
+      "levels": {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "levelHints": {
+        "critical": "Work has stopped and there is no workaround",
+        "high": "Work is seriously affected (a workaround exists)",
+        "medium": "Inconvenient, but work can continue",
+        "low": "Minor, such as appearance"
+      }
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "Select at least one recipient",

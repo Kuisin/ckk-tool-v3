@@ -2638,7 +2638,9 @@
       "settingsSaved": "已保存 GitHub 集成设置",
       "tokenUndecryptable": "无法解密令牌（加密密钥可能已更改）。请重新输入。",
       "noEncryptionKey": "加密密钥（{keyEnv}）未设置，无法保存或使用令牌。请联系系统管理员。",
-      "keyRotated": "加密密钥已更新。重新输入令牌并保存后，将使用新密钥加密。"
+      "keyRotated": "加密密钥已更新。重新输入令牌并保存后，将使用新密钥加密。",
+      "category": "类型",
+      "level": "紧急程度"
     },
     "bugReportActions": {
       "invalidRepo": "请以 owner/repo 格式输入仓库",
@@ -8108,7 +8110,32 @@
       "report": "报告",
       "attachConsoleLogsWithCount": "附加控制台日志（最近 {count} 条）",
       "sentWithIssue": "已发送错误报告，并已登记到管理员的问题管理（GitHub）。感谢您的配合",
-      "historyHint": "发送的报告可随时在“错误报告”（GB11）中确认。"
+      "historyHint": "发送的报告可随时在“错误报告”（GB11）中确认。",
+      "category": "类型",
+      "level": "紧急程度",
+      "selectCategory": "请选择类型",
+      "selectLevel": "请选择紧急程度",
+      "categories": {
+        "notWorking": "无法运行・没有反应",
+        "error": "显示错误",
+        "wrongData": "数字・内容不对",
+        "display": "显示错乱・难以阅读",
+        "performance": "缓慢・卡住",
+        "request": "改进要求",
+        "other": "其他"
+      },
+      "levels": {
+        "critical": "紧急",
+        "high": "高",
+        "medium": "中",
+        "low": "低"
+      },
+      "levelHints": {
+        "critical": "业务已停止，且没有替代方法",
+        "high": "对业务有较大影响（有规避方法）",
+        "medium": "不方便，但业务可以继续",
+        "low": "外观等轻微问题"
+      }
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "请至少选择一个收件对象",

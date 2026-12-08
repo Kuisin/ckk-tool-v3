@@ -25,12 +25,20 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { takeActionToken } from "@/lib/action-rate-limit";
 import { currentAppEnv } from "@/lib/app-env";
+import { appForPath } from "@/lib/app-list";
 import type { BugReportDiagnostics, CapturedLog } from "@/lib/bug-report";
 import { createBugReportIssue } from "@/lib/bug-report-github";
 import {
   type BugReportReporter,
   buildBugReportIssue,
 } from "@/lib/bug-report-issue-core";
+import {
+  type BugReportCategory,
+  type BugReportLevel,
+  bugReportLevelLabel,
+  isBugReportCategory,
+  isBugReportLevel,
+} from "@/lib/bug-report-kind";
 import { prisma } from "@/lib/db";
 import { appBaseUrl } from "@/lib/mailer";
 import { notify } from "@/lib/notifications";
@@ -39,6 +47,10 @@ import { type ActionResult, actionError, actionOk } from "@/lib/server-action";
 export interface BugReportSubmitInput {
   /** 障害の説明（必須） */
   description: string;
+  /** 種類（lib/bug-report-kind.ts — GitHub の type: ラベル） */
+  category: BugReportCategory;
+  /** 緊急度（同 — severity: ラベル） */
+  level: BugReportLevel;
   diagnostics: BugReportDiagnostics;
   /** コンソールログ（ユーザーが添付を外した場合は空配列） */
   logs: CapturedLog[];
@@ -127,6 +139,14 @@ export async function submitBugReportAction(
     );
   }
 
+  if (!isBugReportCategory(input.category)) {
+    return actionError(tr("layout.bugReportModal.selectCategory"));
+  }
+  if (!isBugReportLevel(input.level)) {
+    return actionError(tr("layout.bugReportModal.selectLevel"));
+  }
+  const { category, level } = input;
+
   const d = input.diagnostics ?? ({} as BugReportDiagnostics);
   const diagnostics = {
     url: clip(d.url, FIELD_MAX),
@@ -149,6 +169,21 @@ export async function submitBugReportAction(
       at: clip(l.at, 32),
       message: clip(l.message, LOG_MESSAGE_MAX),
     }));
+
+  // どのアプリでの報告か — URL から**サーバーが**決める（GitHub の app: ラベル）
+  let appEntry: ReturnType<typeof appForPath> = null;
+  try {
+    appEntry = appForPath(new URL(diagnostics.url).pathname);
+  } catch {
+    appEntry = null;
+  }
+  const app = appEntry
+    ? {
+        key: appEntry.key,
+        operationCode: appEntry.operationCode,
+        label: appEntry.label,
+      }
+    : null;
 
   const id = crypto.randomUUID();
   const excerpt = clip(description.replace(/\s+/g, " "), 120);
@@ -178,6 +213,9 @@ export async function submitBugReportAction(
           note: tr("layout.bugReportActions.auditNote", { excerpt }),
           bugReport: {
             description,
+            category,
+            level,
+            app,
             receivedAt,
             reporter: { ...reporter },
             environment,
@@ -208,6 +246,9 @@ export async function submitBugReportAction(
       diagnostics,
       logs,
       auditUrl,
+      category,
+      level,
+      app,
     }),
   );
   if (issue) {
@@ -244,7 +285,7 @@ export async function submitBugReportAction(
         title: tr("layout.bugReportActions.notificationTitle", {
           name: su.name ?? tr("common.user"),
         }),
-        message: issue ? `#${issue.number} ${excerpt}` : excerpt,
+        message: `[${bugReportLevelLabel(tr, level)}] ${issue ? `#${issue.number} ` : ""}${excerpt}`,
         linkPath: "/settings/activity",
       });
     }
