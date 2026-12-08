@@ -2639,7 +2639,7 @@
       "tokenUndecryptable": "The token cannot be decrypted (the encryption key may have changed). Enter it again.",
       "noEncryptionKey": "The encryption key ({keyEnv}) is not set, so the token cannot be saved or used. Contact the system administrator.",
       "keyRotated": "The encryption key was updated. Enter the token again and save to re-encrypt it with the new key.",
-      "category": "Type",
+      "category": "Category",
       "level": "Severity"
     },
     "bugReportActions": {
@@ -8111,9 +8111,9 @@
       "attachConsoleLogsWithCount": "Attach console logs (most recent {count})",
       "sentWithIssue": "The bug report was sent and filed in the administrators' issue tracker (GitHub). Thank you",
       "historyHint": "You can review the reports you sent in Bug reports (GB11).",
-      "category": "What kind of problem",
+      "category": "Category",
       "level": "Severity",
-      "selectCategory": "Select what kind of problem",
+      "selectCategory": "Select a category",
       "selectLevel": "Select a severity",
       "levels": {
         "critical": "Critical",
@@ -8127,8 +8127,8 @@
         "medium": "Inconvenient, but work can continue",
         "low": "Minor, such as appearance"
       },
-      "subcategory": "More specifically",
-      "selectSubcategory": "Select the specific problem",
+      "subcategory": "Subcategory",
+      "selectSubcategory": "Select a subcategory",
       "categoryTree": {
         "operation": {
           "label": "Using a screen",

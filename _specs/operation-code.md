@@ -99,7 +99,7 @@ URL もカテゴリに合わせてある（`/org/*` `/config/*` `/integration/*`
 | `GT11` | 未処理一覧 | — | — | `/general/tasks` | Pending list | 未处理列表 |
 | `GF11` | フォーム | `GF12` | `GF13` | `/general/forms` | Forms | 表单 |
 | `GD11` | 社内文書 | `GD12` | `GD13` | `/general/documents` | Internal documents | 内部文档 |
-| `GB11` | バグ報告 | — | — | `/general/bug-reports` | Bug reports | 错误报告 |
+| `GB11` | 不具合報告 | — | — | `/general/bug-reports` | Bug reports | 错误报告 |
 
 ### `S` 販売
 

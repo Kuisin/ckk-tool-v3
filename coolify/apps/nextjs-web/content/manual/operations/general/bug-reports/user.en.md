@@ -7,7 +7,7 @@ This app shows **your own** reports sent with the bug icon (Bug report) at the t
 ## Report a bug
 
 1. Stay on the screen where the problem happened and press the **bug icon** at the top right.
-2. Choose "**What kind of problem**", then the closest option under "**More specifically**". Finally choose a "**Severity**" (see the table below).
+2. Choose a "**Category**", then the closest option under "**Subcategory**". Finally choose a "**Severity**" (see the table below).
 3. Under "**What the problem is**", write what you did, what happened, and what you expected.
 4. Press "**Report**".
 
@@ -20,7 +20,7 @@ This app shows **your own** reports sent with the bug icon (Bug report) at the t
 
 The kind of problem is chosen in two steps: first the situation, then the specific problem. If nothing fits, choose the "Other …" option at the end of each list.
 
-| What kind of problem | More specifically (examples) |
+| Category | Subcategory (examples) |
 | --- | --- |
 | Using a screen | Nothing happens when I press a button / Cannot save or register / The screen will not open / is blank / An error message appears |
 | Numbers and data | Amounts, quantities or calculations are wrong / Changes are not reflected / Data cannot be found |

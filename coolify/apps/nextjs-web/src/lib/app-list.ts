@@ -154,7 +154,7 @@ export const appList: AppEntry[] = [
     // 読むだけの画面: 状態・やり取りは GitHub の Issue が正で、アプリでは
     // 編集させない。system:UPDATE を持つ人には GitHub 連携の設定も出す。
     key: "bug-reports",
-    label: "バグ報告",
+    label: "不具合報告",
     operationCode: "GB11",
     href: "/general/bug-reports",
     icon: "IconBug",

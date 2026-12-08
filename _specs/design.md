@@ -205,7 +205,7 @@ AppShell.Header
     │   「いまどこにいるか」が読めなくなる。同じ検索は AppLauncher の中に
     │   あるので行き先は失われない。アプリ名は truncate で詰める
     │   （幅が足りなくても重ねて描かない）。
-    │   アイコンボタン（戻る・共有・バグ報告・通知）は `.header-action` で
+    │   アイコンボタン（戻る・共有・不具合報告・通知）は `.header-action` で
     │   **横だけ**細くする（縦の当たりは残す。携帯はもう一段細い）。
     └── RIGHT: Group (gap="xs")
         ├── Popover (notifications, width=320, position="bottom-end")
@@ -403,7 +403,7 @@ Stack (gap="xl", p="md", maw={1200})
 | 特権アクセス | `IconShieldCheck` |
 | 通知メール | `IconMailFast` |
 | 取引先ポータル | `IconUsersGroup` |
-| バグ報告 | `IconBug` |
+| 不具合報告 | `IconBug` |
 | マニュアル | `IconBook2` |
 
 ---
