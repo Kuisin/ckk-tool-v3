@@ -2607,6 +2607,46 @@
       "approverColumn": "Approver",
       "formCodeLine": "Form code: {code}",
       "delegateForSuffix": "{approver} (on behalf of {delegateFor})"
+    },
+    "bugReports": {
+      "title": "Bug reports",
+      "sentAt": "Sent",
+      "description": "Description",
+      "page": "Page",
+      "issue": "Issue",
+      "notFiled": "Not filed",
+      "description2": "Bug reports you have sent. Check progress and discussion on the GitHub issue (this screen cannot edit them).",
+      "empty": "You have not sent any bug reports",
+      "githubTitle": "GitHub integration",
+      "githubDescription": "Where bug reports are filed as GitHub issues. Issues are created only when both the repository and the token are set.",
+      "status": "Status",
+      "enabled": "Enabled",
+      "disabled": "Disabled (reports are kept only in the activity log and notifications)",
+      "repo": "Repository",
+      "repoHelp": "owner/repo (e.g. Kuisin/ckk-tool-v3)",
+      "token": "Access token",
+      "tokenHelp": "A fine-grained token limited to this repository (Issues: Read and write)",
+      "tokenMasked": "Set (●●●●{last4})",
+      "enterOnlyToChange": "Enter only to change",
+      "pasteToken": "Paste the token",
+      "clearToken": "Delete the saved token (stop filing issues)",
+      "testConnection": "Test connection",
+      "testOk": "Connected to {repo}",
+      "testIssuesDisabled": "Connected to {repo}, but issues are disabled",
+      "testFailed": "Could not connect (HTTP {status}). Check the repository name and the token permissions",
+      "testUnreachable": "Could not reach GitHub",
+      "settingsSaved": "GitHub integration settings saved",
+      "tokenUndecryptable": "The token cannot be decrypted (the encryption key may have changed). Enter it again.",
+      "noEncryptionKey": "The encryption key ({keyEnv}) is not set, so the token cannot be saved or used. Contact the system administrator.",
+      "keyRotated": "The encryption key was updated. Enter the token again and save to re-encrypt it with the new key.",
+      "category": "Type",
+      "level": "Severity"
+    },
+    "bugReportActions": {
+      "invalidRepo": "Enter the repository as owner/repo",
+      "noEncryptionKey": "The encryption key ({keyEnv}) is not set, so the token cannot be saved",
+      "saveFailed": "Could not save the GitHub integration settings",
+      "enterToken": "Enter the access token"
     }
   },
   "production": {
@@ -8066,9 +8106,105 @@
       "targetPageAttachedAutomatically": "Target page (attached automatically)",
       "whatTheProblemIs": "What the problem is",
       "whatWentWrongTheStepsYou": "What went wrong, the steps you took, what you expected, etc.",
-      "thePageUrlBrowserDetailsScreen": "The page URL, browser details, screen size and app version are attached automatically. The report is recorded in the activity log and administrators are notified.",
+      "thePageUrlBrowserDetailsScreen": "The page URL, browser details, screen size, app version, reporter and time are attached automatically. The report is recorded in the activity log and sent to administrators.",
       "report": "Report",
-      "attachConsoleLogsWithCount": "Attach console logs (most recent {count})"
+      "attachConsoleLogsWithCount": "Attach console logs (most recent {count})",
+      "sentWithIssue": "The bug report was sent and filed in the administrators' issue tracker (GitHub). Thank you",
+      "historyHint": "You can review the reports you sent in Bug reports (GB11).",
+      "category": "What kind of problem",
+      "level": "Severity",
+      "selectCategory": "Select what kind of problem",
+      "selectLevel": "Select a severity",
+      "levels": {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "levelHints": {
+        "critical": "Work has stopped and there is no workaround",
+        "high": "Work is seriously affected (a workaround exists)",
+        "medium": "Inconvenient, but work can continue",
+        "low": "Minor, such as appearance"
+      },
+      "subcategory": "More specifically",
+      "selectSubcategory": "Select the specific problem",
+      "categoryTree": {
+        "operation": {
+          "label": "Using a screen",
+          "hint": "Buttons not working, cannot save, screen will not open, etc.",
+          "subs": {
+            "no-response": "Nothing happens when I press a button",
+            "cannot-save": "Cannot save or register",
+            "page-wont-open": "The screen will not open / is blank",
+            "error-message": "An error message appears",
+            "other": "Other problems using a screen"
+          }
+        },
+        "data": {
+          "label": "Numbers and data",
+          "hint": "Wrong amounts or quantities, outdated or missing data, etc.",
+          "subs": {
+            "wrong-numbers": "Amounts, quantities or calculations are wrong",
+            "not-updated": "Changes are not reflected / content is outdated",
+            "missing": "Data cannot be found / has disappeared",
+            "other": "Other data problems"
+          }
+        },
+        "display": {
+          "label": "Appearance",
+          "hint": "Broken layout, hard-to-read text, etc.",
+          "subs": {
+            "layout-broken": "The layout is broken or overlaps",
+            "hard-to-read": "Text is small, cut off or hard to read",
+            "wording": "Wording or translation is wrong",
+            "other": "Other display problems"
+          }
+        },
+        "performance": {
+          "label": "Speed",
+          "hint": "Slow or frozen",
+          "subs": {
+            "slow": "Screens or processing are slow",
+            "frozen": "It freezes or stops",
+            "other": "Other speed problems"
+          }
+        },
+        "access": {
+          "label": "Login and permissions",
+          "hint": "Cannot log in, cannot see what I should, etc.",
+          "subs": {
+            "cannot-login": "Cannot log in",
+            "cannot-see": "A screen or data I should see is not shown",
+            "permission-denied": "\"You do not have permission\" is shown",
+            "other": "Other login or permission problems"
+          }
+        },
+        "output": {
+          "label": "Printing, PDF and email",
+          "hint": "Cannot create a PDF, printing is misaligned, notifications not arriving, etc.",
+          "subs": {
+            "pdf": "A PDF cannot be created, opened, or is wrong",
+            "printing": "Printing is misaligned or cut off",
+            "mail-notification": "Emails or notifications do not arrive",
+            "other": "Other output problems"
+          }
+        },
+        "request": {
+          "label": "Improvement request",
+          "hint": "Please change this / I would like a feature",
+          "subs": {
+            "new-feature": "I would like a new feature",
+            "improvement": "Please make the current screen easier to use",
+            "other": "Other requests"
+          }
+        },
+        "other": {
+          "label": "Other",
+          "hint": "None of the above",
+          "subs": {}
+        }
+      }
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "Select at least one recipient",
@@ -8111,7 +8247,8 @@
       "auditNote": "Bug report: {excerpt}",
       "descriptionTooLong": "Enter a description within {max} characters",
       "notificationTitle": "Bug report from {name}",
-      "saveFailed": "Could not save the report. Please try again later"
+      "saveFailed": "Could not save the report. Please try again later",
+      "issueNote": "Created GitHub issue #{number}"
     }
   },
   "notifications": {

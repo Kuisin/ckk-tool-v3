@@ -148,6 +148,19 @@ export const appList: AppEntry[] = [
     requiredPermission: "internal_page",
     screens: { new: true, detail: true },
   },
+  {
+    // バグ報告 — ヘッダーのバグ報告ボタンで送った**自分の**報告の記録と、
+    // 登録された GitHub Issue へのリンク。誰でも開ける（見えるのは自分の分だけ）。
+    // 読むだけの画面: 状態・やり取りは GitHub の Issue が正で、アプリでは
+    // 編集させない。system:UPDATE を持つ人には GitHub 連携の設定も出す。
+    key: "bug-reports",
+    label: "バグ報告",
+    operationCode: "GB11",
+    href: "/general/bug-reports",
+    icon: "IconBug",
+    category: "一般",
+    requiredPermission: null,
+  },
 
   // ─── 販売 ────────────────────────────────────────────────────────────────────
   {
@@ -936,6 +949,7 @@ export const APP_LABEL_I18N: Record<string, { en: string; zh: string }> = {
   "my-tasks": { en: "Pending list", zh: "未处理列表" },
   forms: { en: "Forms", zh: "表单" },
   "internal-pages": { en: "Internal documents", zh: "内部文档" },
+  "bug-reports": { en: "Bug reports", zh: "错误报告" },
   "trial-estimates": { en: "Price estimates", zh: "价格试算" },
   "price-lists": { en: "Price lists", zh: "价格表" },
   quotes: { en: "Quotes", zh: "报价单" },

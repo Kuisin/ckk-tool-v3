@@ -15,6 +15,7 @@ import {
   IconBook2,
   IconBookmarks,
   IconBoxSeam,
+  IconBug,
   IconBuilding,
   IconBuildingBank,
   IconBuildingFactory2,
@@ -81,6 +82,7 @@ export type AppIcon = ComponentType<{ size?: number; stroke?: number }>;
 /** `AppEntry.icon` name → component (design.md §7 icon map). */
 export const ICON_MAP: Record<string, AppIcon> = {
   IconAdjustments,
+  IconBug,
   IconBook2,
   IconBookmarks,
   IconCurrencyYen,

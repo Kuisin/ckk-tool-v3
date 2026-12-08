@@ -2607,6 +2607,46 @@
       "approverColumn": "承認者",
       "formCodeLine": "フォームコード: {code}",
       "delegateForSuffix": "{approver}（{delegateFor} の代理）"
+    },
+    "bugReports": {
+      "title": "バグ報告",
+      "sentAt": "送信日時",
+      "description": "内容",
+      "page": "ページ",
+      "issue": "Issue",
+      "notFiled": "未登録",
+      "description2": "自分が送ったバグ報告の記録です。対応状況とやり取りは GitHub の Issue で確認してください（この画面では編集できません）。",
+      "empty": "送ったバグ報告はありません",
+      "githubTitle": "GitHub 連携",
+      "githubDescription": "バグ報告を GitHub の Issue として登録する先です。リポジトリとトークンが揃っているときだけ登録します。",
+      "status": "状態",
+      "enabled": "有効",
+      "disabled": "無効（報告は操作履歴と通知にだけ残ります）",
+      "repo": "リポジトリ",
+      "repoHelp": "owner/repo の形式（例: Kuisin/ckk-tool-v3）",
+      "token": "アクセストークン",
+      "tokenHelp": "対象リポジトリだけに絞った fine-grained トークン（Issues: Read and write）",
+      "tokenMasked": "設定済み（●●●●{last4}）",
+      "enterOnlyToChange": "変更するときだけ入力",
+      "pasteToken": "トークンを貼り付け",
+      "clearToken": "保存済みのトークンを削除する（連携を止める）",
+      "testConnection": "接続テスト",
+      "testOk": "{repo} に接続できました",
+      "testIssuesDisabled": "{repo} に接続できましたが、Issue が無効になっています",
+      "testFailed": "接続できませんでした（HTTP {status}）。リポジトリ名とトークンの権限を確認してください",
+      "testUnreachable": "GitHub に接続できませんでした",
+      "settingsSaved": "GitHub 連携の設定を保存しました",
+      "tokenUndecryptable": "トークンを復号できません（暗号鍵が変わった可能性があります）。入力し直してください。",
+      "noEncryptionKey": "暗号鍵（{keyEnv}）が未設定のため、トークンを保存・使用できません。システム管理者へ連絡してください。",
+      "keyRotated": "暗号鍵が更新されています。トークンを入力し直して保存すると、新しい鍵で暗号化されます。",
+      "category": "種類",
+      "level": "緊急度"
+    },
+    "bugReportActions": {
+      "invalidRepo": "リポジトリは owner/repo の形式で入力してください",
+      "noEncryptionKey": "暗号鍵（{keyEnv}）が未設定のため、トークンを保存できません",
+      "saveFailed": "GitHub 連携の設定を保存できませんでした",
+      "enterToken": "アクセストークンを入力してください"
     }
   },
   "production": {
@@ -8066,9 +8106,105 @@
       "targetPageAttachedAutomatically": "対象ページ（自動添付）",
       "whatTheProblemIs": "問題の内容",
       "whatWentWrongTheStepsYou": "発生した問題・操作手順・期待した動作など",
-      "thePageUrlBrowserDetailsScreen": "ページ URL・ブラウザ情報・画面サイズ・アプリバージョンが自動で\n          添付されます。報告は操作履歴に記録され、管理者へ通知されます。",
+      "thePageUrlBrowserDetailsScreen": "ページ URL・ブラウザ情報・画面サイズ・アプリバージョン・報告者・送信日時が自動で添付されます。報告は操作履歴に記録され、管理者へ通知されます。",
       "report": "報告する",
-      "attachConsoleLogsWithCount": "コンソールログを添付する（直近 {count} 件）"
+      "attachConsoleLogsWithCount": "コンソールログを添付する（直近 {count} 件）",
+      "sentWithIssue": "バグ報告を送信し、管理者の課題管理（GitHub）にも登録しました。ご協力ありがとうございます",
+      "historyHint": "送信した報告は「バグ報告」（GB11）でいつでも確認できます。",
+      "category": "困りごとの種類",
+      "level": "緊急度",
+      "selectCategory": "困りごとの種類を選択してください",
+      "selectLevel": "緊急度を選択してください",
+      "levels": {
+        "critical": "緊急",
+        "high": "高",
+        "medium": "中",
+        "low": "低"
+      },
+      "levelHints": {
+        "critical": "業務が止まっていて、代わりの方法がない",
+        "high": "業務に大きな支障がある（回避する方法はある）",
+        "medium": "不便だが、業務は続けられる",
+        "low": "見た目など軽微なもの"
+      },
+      "subcategory": "くわしく",
+      "selectSubcategory": "くわしい内容を選択してください",
+      "categoryTree": {
+        "operation": {
+          "label": "画面の操作",
+          "hint": "ボタンが効かない・保存できない・画面が開かない など",
+          "subs": {
+            "no-response": "ボタンを押しても反応しない",
+            "cannot-save": "保存・登録できない",
+            "page-wont-open": "画面が開かない・真っ白になる",
+            "error-message": "エラーメッセージが出る",
+            "other": "その他の操作の問題"
+          }
+        },
+        "data": {
+          "label": "数字・データ",
+          "hint": "金額や数量が違う・内容が古い・見つからない など",
+          "subs": {
+            "wrong-numbers": "金額・数量・計算が違う",
+            "not-updated": "変更が反映されない・内容が古い",
+            "missing": "データが見つからない・消えた",
+            "other": "その他のデータの問題"
+          }
+        },
+        "display": {
+          "label": "見た目・表示",
+          "hint": "レイアウトが崩れる・文字が読みにくい など",
+          "subs": {
+            "layout-broken": "レイアウトが崩れる・重なる",
+            "hard-to-read": "文字が小さい・切れる・読みにくい",
+            "wording": "言葉・翻訳がおかしい",
+            "other": "その他の表示の問題"
+          }
+        },
+        "performance": {
+          "label": "速さ",
+          "hint": "表示が遅い・固まる",
+          "subs": {
+            "slow": "表示や処理が遅い",
+            "frozen": "固まる・止まる",
+            "other": "その他の速さの問題"
+          }
+        },
+        "access": {
+          "label": "ログイン・権限",
+          "hint": "ログインできない・見えるはずのものが見えない など",
+          "subs": {
+            "cannot-login": "ログインできない",
+            "cannot-see": "見えるはずの画面・データが見えない",
+            "permission-denied": "「権限がありません」と表示される",
+            "other": "その他のログイン・権限の問題"
+          }
+        },
+        "output": {
+          "label": "印刷・PDF・メール",
+          "hint": "PDF が作れない・印刷がずれる・通知が届かない など",
+          "subs": {
+            "pdf": "PDF が作れない・開けない・内容が違う",
+            "printing": "印刷がずれる・はみ出す",
+            "mail-notification": "メール・通知が届かない",
+            "other": "その他の出力の問題"
+          }
+        },
+        "request": {
+          "label": "改善の要望",
+          "hint": "こうしてほしい・こういう機能がほしい",
+          "subs": {
+            "new-feature": "新しい機能がほしい",
+            "improvement": "今の画面を使いやすくしてほしい",
+            "other": "その他の要望"
+          }
+        },
+        "other": {
+          "label": "その他",
+          "hint": "どれにも当てはまらない",
+          "subs": {}
+        }
+      }
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "宛先を 1 件以上選択してください",
@@ -8111,7 +8247,8 @@
       "auditNote": "バグ報告: {excerpt}",
       "descriptionTooLong": "説明は {max} 文字以内で入力してください",
       "notificationTitle": "{name} さんからバグ報告",
-      "saveFailed": "報告の保存に失敗しました。時間をおいて再試行してください"
+      "saveFailed": "報告の保存に失敗しました。時間をおいて再試行してください",
+      "issueNote": "GitHub Issue #{number} を作成"
     }
   },
   "notifications": {
