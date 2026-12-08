@@ -2624,7 +2624,7 @@
       "disabled": "停用（报告仅保留在操作历史和通知中）",
       "repo": "仓库",
       "repoHelp": "owner/repo 格式（例: Kuisin/ckk-tool-v3）",
-      "token": "访问令牌",
+      "token": "访问令牌（备用）",
       "tokenHelp": "仅限此仓库的 fine-grained 令牌（Issues: Read and write）",
       "tokenMasked": "已设置（●●●●{last4}）",
       "enterOnlyToChange": "仅在更改时输入",
@@ -2640,13 +2640,47 @@
       "noEncryptionKey": "加密密钥（{keyEnv}）未设置，无法保存或使用令牌。请联系系统管理员。",
       "keyRotated": "加密密钥已更新。重新输入令牌并保存后，将使用新密钥加密。",
       "category": "分类",
-      "level": "紧急程度"
+      "level": "紧急程度",
+      "method": "连接方式",
+      "methodApp": "专用机器人（{bot}）",
+      "methodToken": "访问令牌",
+      "bot": {
+        "title": "专用机器人（GitHub App）",
+        "connected": "已连接",
+        "notInstalled": "未安装",
+        "none": "未创建",
+        "noneDescription": "创建本系统专用的 GitHub 机器人，用于将错误报告登记为 Issue。Issue 以机器人名义而非个人名义创建，权限仅限于写入 Issues。无需创建或输入访问令牌。",
+        "create": "创建专用机器人",
+        "createTitle": "创建专用机器人",
+        "createIntro": "将打开已填好所需设置的 GitHub 创建页面。确认后创建，即会返回本应用，并继续选择登记目标仓库（安装）。",
+        "openGithub": "在 GitHub 上创建",
+        "name": "机器人名称",
+        "nameHelp": "名称在 GitHub 中必须唯一（34 个字符以内）。如已被使用，可在 GitHub 页面上更改。",
+        "owner": "创建位置",
+        "ownerUser": "个人账号（当前登录 GitHub 的账号）",
+        "ownerOrg": "组织",
+        "orgName": "组织名称",
+        "connectedDescription": "错误报告将以 {bot} 的名义登记为 Issue。",
+        "notInstalledDescription": "机器人已创建。安装到登记目标仓库后，集成即生效。",
+        "install": "安装到仓库",
+        "changeRepos": "更改安装位置",
+        "disconnect": "解除连接",
+        "disconnectTitle": "解除与专用机器人的连接",
+        "disconnectMessage": "将删除本应用中保存的机器人凭据。GitHub 上的机器人（GitHub App）会保留，如不再需要，请在 GitHub 设置中删除。",
+        "resultInstalled": "已连接专用机器人。今后的错误报告将以机器人名义登记为 Issue。",
+        "resultExpired": "操作已过期，或是由其他用户发起的操作。请重新从“创建专用机器人”开始。",
+        "resultDenied": "没有执行此操作的权限。",
+        "resultNoKey": "加密密钥未设置，无法保存机器人凭据。请联系系统管理员。",
+        "resultFailed": "GitHub 集成处理失败。请稍后再试。"
+      }
     },
     "bugReportActions": {
       "invalidRepo": "请以 owner/repo 格式输入仓库",
       "noEncryptionKey": "加密密钥（{keyEnv}）未设置，无法保存令牌",
       "saveFailed": "无法保存 GitHub 集成设置",
-      "enterToken": "请输入访问令牌"
+      "enterToken": "请输入访问令牌",
+      "invalidAppName": "请输入 34 个字符以内的机器人名称",
+      "invalidOrg": "组织名称不正确"
     }
   },
   "production": {

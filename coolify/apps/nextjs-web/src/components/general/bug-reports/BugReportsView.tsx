@@ -8,7 +8,7 @@
  * 行から Issue を開く（閲覧用の GitHub アカウントで見る想定）。
  */
 
-import { Anchor, Badge, Group, Stack, Text } from "@mantine/core";
+import { Alert, Anchor, Badge, Group, Stack, Text } from "@mantine/core";
 import { IconBrandGithub, IconBug } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import type { MyBugReport } from "@/app/(dashboard)/general/bug-reports/data";
@@ -56,6 +56,27 @@ function IssueLink({ issue }: { issue: MyBugReport["issue"] }) {
   );
 }
 
+/** GitHub から戻ってきたときの結果。鍵は列挙して書く（実行時に組み立てない）。 */
+function GithubResultAlert({ result }: { result: string }) {
+  const tr = useTranslations();
+  const ok = result === "installed";
+  const message =
+    result === "installed"
+      ? tr("general.bugReports.bot.resultInstalled")
+      : result === "expired"
+        ? tr("general.bugReports.bot.resultExpired")
+        : result === "denied"
+          ? tr("general.bugReports.bot.resultDenied")
+          : result === "no-key"
+            ? tr("general.bugReports.bot.resultNoKey")
+            : tr("general.bugReports.bot.resultFailed");
+  return (
+    <Alert color={ok ? "green" : "red"} variant="light">
+      {message}
+    </Alert>
+  );
+}
+
 function LevelBadge({ level }: { level: MyBugReport["level"] }) {
   const tr = useTranslations();
   if (!level) return <Text c="dimmed">—</Text>;
@@ -69,8 +90,13 @@ function LevelBadge({ level }: { level: MyBugReport["level"] }) {
 export function BugReportsView({
   reports,
   settings,
+  defaultAppName,
+  githubResult,
 }: {
   reports: MyBugReport[];
+  defaultAppName: string;
+  /** GitHub から戻ってきたときの結果（?github=…） */
+  githubResult: string | null;
   /** system:UPDATE を持つ人にだけ渡る（無ければ設定を出さない）。 */
   settings: BugReportSettingsView | null;
 }) {
@@ -141,7 +167,13 @@ export function BugReportsView({
         breadcrumbs={[tr("common.general"), tr("general.bugReports.title")]}
         title={tr("general.bugReports.title")}
       />
-      {settings && <BugReportGithubSettings initial={settings} />}
+      {settings && githubResult && <GithubResultAlert result={githubResult} />}
+      {settings && (
+        <BugReportGithubSettings
+          defaultAppName={defaultAppName}
+          initial={settings}
+        />
+      )}
       <Stack gap="xs">
         <Text c="dimmed" size="sm">
           {tr("general.bugReports.description2")}

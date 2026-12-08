@@ -281,6 +281,7 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 版・バージョン | Version | 版本 | |
 | GitHub 連携 | GitHub integration | GitHub 集成 | GB11 の不具合報告を Issue に登録する設定 |
 | アクセストークン（GitHub） | Access token | 访问令牌 | |
+| 専用ボット（GitHub App） | Dedicated bot | 专用机器人 | 不具合報告を Issue にするこのシステム専用の GitHub App。Issue は `<slug>[bot]` 名義 |
 | 未登録（Issue になっていない不具合報告） | Not filed | 未登记 | |
 | 分類（不具合報告） | Category | 分类 | GitHub の `type:<分類>` ラベル |
 | 詳細分類（不具合報告） | Subcategory | 详细分类 | `type:<分類>/<詳細分類>` ラベル |
