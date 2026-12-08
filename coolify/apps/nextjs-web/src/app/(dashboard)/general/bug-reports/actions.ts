@@ -18,8 +18,13 @@ import {
   GITHUB_REPO_RE,
   getBugReportSettings,
   githubCredentials,
+  issueGithubState,
+  removeGithubApp,
   saveBugReportSettings,
 } from "@/lib/bug-report-settings";
+import { bugReportAppManifest } from "@/lib/github-app";
+import { appBaseUrl } from "@/lib/mailer";
+import { hasEncryptionKey } from "@/lib/secret-box";
 import { type ActionResult, actionError, actionOk } from "@/lib/server-action";
 
 const BASE_PATH = "/general/bug-reports";
@@ -120,4 +125,70 @@ export async function testBugReportConnection(
   const useToken = token || (await githubCredentials())?.token || "";
   if (!useToken) return actionError(tr("general.bugReportActions.enterToken"));
   return actionOk(await probeGithubRepo(repo, useToken));
+}
+
+/** GitHub の組織名・ユーザー名に使える文字。 */
+const GITHUB_OWNER_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
+
+/**
+ * 専用ボット（GitHub App）の作成を始める。返した URL へマニフェストを
+ * POST すると、GitHub の作成画面が中身を埋めた状態で開く（名前はそこで変えられる）。
+ * 作成後は /api/github-app/callback へ戻る。
+ */
+export async function startGithubAppCreation(input: {
+  name: string;
+  /** 組織に作るときの組織名。空なら操作している人の個人アカウントに作る */
+  org: string;
+}): Promise<ActionResult<{ actionUrl: string; manifest: string }>> {
+  const tr = await getTranslations();
+  const authz = await checkPermission("system", "UPDATE");
+  if (!authz.ok) return actionError(authz.error);
+  if (!hasEncryptionKey()) {
+    const v = await getBugReportSettings();
+    return actionError(
+      tr("general.bugReportActions.noEncryptionKey", {
+        keyEnv: v.encryptionKeyEnv,
+      }),
+    );
+  }
+  const name = input.name.trim();
+  if (!name || name.length > 34) {
+    return actionError(tr("general.bugReportActions.invalidAppName"));
+  }
+  const org = input.org.trim();
+  if (org && !GITHUB_OWNER_RE.test(org)) {
+    return actionError(tr("general.bugReportActions.invalidOrg"));
+  }
+  const state = await issueGithubState(authz.userId);
+  const base = org
+    ? `https://github.com/organizations/${encodeURIComponent(org)}/settings/apps/new`
+    : "https://github.com/settings/apps/new";
+  return actionOk({
+    actionUrl: `${base}?state=${encodeURIComponent(state)}`,
+    manifest: JSON.stringify(
+      bugReportAppManifest({ name, baseUrl: appBaseUrl() }),
+    ),
+  });
+}
+
+/** ボットとの接続を解除する（GitHub 側の App の削除は GitHub の設定画面で）。 */
+export async function disconnectGithubApp(): Promise<ActionResult> {
+  const tr = await getTranslations();
+  const authz = await checkPermission("system", "UPDATE");
+  if (!authz.ok) return actionError(authz.error);
+  try {
+    const before = await getBugReportSettings();
+    await removeGithubApp();
+    await recordAudit({
+      action: "DELETE",
+      tableName: "system_settings",
+      recordId: "bug_report.github_app",
+      before: before.app ? { slug: before.app.slug, id: before.app.id } : null,
+    });
+    revalidatePath(BASE_PATH);
+    return actionOk();
+  } catch (e) {
+    console.error("disconnectGithubApp failed", e);
+    return actionError(tr("general.bugReportActions.saveFailed"));
+  }
 }

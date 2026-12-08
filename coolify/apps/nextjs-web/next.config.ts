@@ -74,7 +74,9 @@ const SECURITY_HEADERS = [
       "frame-ancestors 'self'",
       "object-src 'self'",
       "base-uri 'self'",
-      "form-action 'self'",
+      // GB11 不具合報告: 専用ボット（GitHub App）の作成は、マニフェストを
+      // GitHub の作成画面へ POST して始める（github-app.ts）
+      "form-action 'self' https://github.com",
       "worker-src 'self' blob:",
     ].join("; "),
   },

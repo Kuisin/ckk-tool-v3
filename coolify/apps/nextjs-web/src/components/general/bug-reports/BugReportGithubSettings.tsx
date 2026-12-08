@@ -35,6 +35,7 @@ import { EditablePanel } from "@/components/ui/EditablePanel";
 import { FieldValue } from "@/components/ui/FieldValue";
 import { FormActions, SummaryGrid } from "@/components/ui/shells";
 import type { BugReportSettingsView } from "@/lib/bug-report-settings";
+import { GithubBotPanel } from "./GithubBotPanel";
 
 type Tr = ReturnType<typeof useTranslations>;
 
@@ -85,6 +86,18 @@ function SettingsView({ initial }: { initial: BugReportSettingsView }) {
         <FieldValue
           label={tr("general.bugReports.repo")}
           value={initial.repo || tr("common.notSet2")}
+        />
+        <FieldValue
+          label={tr("general.bugReports.method")}
+          value={
+            initial.method === "app" && initial.app
+              ? tr("general.bugReports.methodApp", {
+                  bot: `${initial.app.slug}[bot]`,
+                })
+              : initial.method === "token"
+                ? tr("general.bugReports.methodToken")
+                : tr("common.notSet2")
+          }
         />
         <FieldValue
           label={tr("general.bugReports.token")}
@@ -229,21 +242,26 @@ function SettingsEditor({
 
 export function BugReportGithubSettings({
   initial,
+  defaultAppName,
 }: {
   initial: BugReportSettingsView;
+  defaultAppName: string;
 }) {
   const tr = useTranslations();
   return (
     <Paper p="md" radius="md" withBorder>
-      <EditablePanel
-        canEdit
-        description={tr("general.bugReports.githubDescription")}
-        edit={({ close }) => (
-          <SettingsEditor initial={initial} onDone={close} />
-        )}
-        title={tr("general.bugReports.githubTitle")}
-        view={<SettingsView initial={initial} />}
-      />
+      <Stack gap="md">
+        <EditablePanel
+          canEdit
+          description={tr("general.bugReports.githubDescription")}
+          edit={({ close }) => (
+            <SettingsEditor initial={initial} onDone={close} />
+          )}
+          title={tr("general.bugReports.githubTitle")}
+          view={<SettingsView initial={initial} />}
+        />
+        <GithubBotPanel defaultAppName={defaultAppName} initial={initial} />
+      </Stack>
     </Paper>
   );
 }

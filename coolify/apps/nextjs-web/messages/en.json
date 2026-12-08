@@ -2624,7 +2624,7 @@
       "disabled": "Disabled (reports are kept only in the activity log and notifications)",
       "repo": "Repository",
       "repoHelp": "owner/repo (e.g. Kuisin/ckk-tool-v3)",
-      "token": "Access token",
+      "token": "Access token (alternative)",
       "tokenHelp": "A fine-grained token limited to this repository (Issues: Read and write)",
       "tokenMasked": "Set (●●●●{last4})",
       "enterOnlyToChange": "Enter only to change",
@@ -2640,13 +2640,47 @@
       "noEncryptionKey": "The encryption key ({keyEnv}) is not set, so the token cannot be saved or used. Contact the system administrator.",
       "keyRotated": "The encryption key was updated. Enter the token again and save to re-encrypt it with the new key.",
       "category": "Category",
-      "level": "Severity"
+      "level": "Severity",
+      "method": "Connection",
+      "methodApp": "Dedicated bot ({bot})",
+      "methodToken": "Access token",
+      "bot": {
+        "title": "Dedicated bot (GitHub App)",
+        "connected": "Connected",
+        "notInstalled": "Not installed",
+        "none": "Not created",
+        "noneDescription": "Create a GitHub bot dedicated to this system that files bug reports as issues. Issues are opened by the bot rather than a person, and it can only write issues. No access token needs to be created or entered.",
+        "create": "Create dedicated bot",
+        "createTitle": "Create dedicated bot",
+        "createIntro": "GitHub's creation page opens with the required settings filled in. After you create it you return to this app and continue to choosing the repository (installation).",
+        "openGithub": "Create on GitHub",
+        "name": "Bot name",
+        "nameHelp": "Must be unique across GitHub (up to 34 characters). If it is taken, you can change it on the GitHub page.",
+        "owner": "Create under",
+        "ownerUser": "Personal account (the account signed in to GitHub)",
+        "ownerOrg": "Organization",
+        "orgName": "Organization name",
+        "connectedDescription": "Bug reports are filed as issues by {bot}.",
+        "notInstalledDescription": "The bot has been created. Install it on the repository to enable the integration.",
+        "install": "Install on repository",
+        "changeRepos": "Change installation",
+        "disconnect": "Disconnect",
+        "disconnectTitle": "Disconnect the dedicated bot",
+        "disconnectMessage": "The bot credentials saved in this app are deleted. The bot (GitHub App) remains on GitHub; delete it from GitHub settings if no longer needed.",
+        "resultInstalled": "The dedicated bot is connected. Bug reports will now be filed as issues by the bot.",
+        "resultExpired": "The operation expired or was started by another user. Start again from \"Create dedicated bot\".",
+        "resultDenied": "You do not have permission for this operation.",
+        "resultNoKey": "The encryption key is not set, so the bot credentials could not be saved. Contact the system administrator.",
+        "resultFailed": "The GitHub integration step failed. Please try again later."
+      }
     },
     "bugReportActions": {
       "invalidRepo": "Enter the repository as owner/repo",
       "noEncryptionKey": "The encryption key ({keyEnv}) is not set, so the token cannot be saved",
       "saveFailed": "Could not save the GitHub integration settings",
-      "enterToken": "Enter the access token"
+      "enterToken": "Enter the access token",
+      "invalidAppName": "Enter a bot name of up to 34 characters",
+      "invalidOrg": "The organization name is not valid"
     }
   },
   "production": {

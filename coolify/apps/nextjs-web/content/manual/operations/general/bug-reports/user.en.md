@@ -54,13 +54,25 @@ Open this app to see the reports you sent, newest first. Each row shows when it 
 
 People who can update system settings (`system` update) see "**GitHub integration**" at the top of the screen. Press "**Edit**" to change it.
 
+### Create a dedicated bot (recommended)
+
+Create a GitHub bot (GitHub App) dedicated to this system to file bug reports as issues. Issues are opened by the bot (e.g. `ckk-tool-bug-reporter[bot]`) rather than a person, and it can only write issues. **No access token needs to be created or entered.**
+
+1. Press "**Create dedicated bot**".
+2. Check the bot name and where to create it (personal account / organization), then press "**Create on GitHub**". GitHub's creation page opens with the required settings filled in.
+3. On GitHub, press "**Create GitHub App**". The bot's credentials are passed straight from GitHub to this app and stored encrypted.
+4. On the installation page that follows, select **only the target repository** and press "**Install**".
+5. Back in this app, "The dedicated bot is connected" means you are done. If only one repository was selected, it is also set as the target repository.
+
+Use "**Change installation**" to change the repository, or "**Disconnect**" to stop (the bot remains on GitHub; delete it in GitHub settings if no longer needed). Create a separate bot for dev and production.
+
 ### Repository [#field-repo]
 
 The repository where reports are filed as issues, written as `owner/repo` (e.g. `Kuisin/ckk-tool-v3`).
 
 ### Access token [#field-token]
 
-A GitHub fine-grained token. Limit it to **this one repository** with only **Issues: Read and write**. The token is stored encrypted and only its last 4 characters are shown after saving. Enter it only to change it; saving with the field empty keeps the current token. "Delete the saved token" stops filing issues.
+The alternative when the dedicated bot is not used: a GitHub fine-grained token, opened under the name of the person who created it. When a bot is connected, the bot is used instead. Limit it to **this one repository** with only **Issues: Read and write**. The token is stored encrypted and only its last 4 characters are shown after saving. Enter it only to change it; saving with the field empty keeps the current token. "Delete the saved token" stops filing issues.
 
 "**Test connection**" checks that the repository can be reached before you save (it does not create an issue).
 

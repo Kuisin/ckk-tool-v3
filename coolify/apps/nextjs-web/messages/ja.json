@@ -2624,7 +2624,7 @@
       "disabled": "無効（報告は操作履歴と通知にのみ記録されます）",
       "repo": "リポジトリ",
       "repoHelp": "owner/repo の形式（例: Kuisin/ckk-tool-v3）",
-      "token": "アクセストークン",
+      "token": "アクセストークン（代替）",
       "tokenHelp": "対象リポジトリだけに絞った fine-grained トークン（Issues: Read and write）",
       "tokenMasked": "設定済み（●●●●{last4}）",
       "enterOnlyToChange": "変更する場合のみ入力",
@@ -2640,13 +2640,47 @@
       "noEncryptionKey": "暗号鍵（{keyEnv}）が未設定のため、トークンを保存・使用できません。システム管理者へ連絡してください。",
       "keyRotated": "暗号鍵が更新されています。トークンを入力し直して保存すると、新しい鍵で暗号化されます。",
       "category": "分類",
-      "level": "緊急度"
+      "level": "緊急度",
+      "method": "接続方法",
+      "methodApp": "専用ボット（{bot}）",
+      "methodToken": "アクセストークン",
+      "bot": {
+        "title": "専用ボット（GitHub App）",
+        "connected": "接続済み",
+        "notInstalled": "未インストール",
+        "none": "未作成",
+        "noneDescription": "不具合報告を Issue として登録する、このシステム専用の GitHub ボットを作成します。Issue は個人ではなくボット名義で作成され、権限は Issues の書き込みのみに限定されます。アクセストークンの発行・入力は不要です。",
+        "create": "専用ボットを作成",
+        "createTitle": "専用ボットを作成",
+        "createIntro": "GitHub の作成画面が、必要な設定を入力済みの状態で開きます。内容を確認して作成すると、本アプリに戻り、続けて登録先リポジトリの選択（インストール）に進みます。",
+        "openGithub": "GitHub で作成",
+        "name": "ボット名",
+        "nameHelp": "GitHub 全体で一意の名前が必要です（34 文字以内）。使用済みの場合は GitHub の画面で変更できます。",
+        "owner": "作成先",
+        "ownerUser": "個人アカウント（現在 GitHub にログインしているアカウント）",
+        "ownerOrg": "組織",
+        "orgName": "組織名",
+        "connectedDescription": "不具合報告は {bot} として Issue に登録されます。",
+        "notInstalledDescription": "ボットは作成済みです。登録先のリポジトリにインストールすると連携が有効になります。",
+        "install": "リポジトリにインストール",
+        "changeRepos": "インストール先を変更",
+        "disconnect": "接続を解除",
+        "disconnectTitle": "専用ボットとの接続を解除",
+        "disconnectMessage": "本アプリに保存したボットの資格情報を削除します。GitHub 側のボット（GitHub App）は残るため、不要であれば GitHub の設定画面から削除してください。",
+        "resultInstalled": "専用ボットを接続しました。以後の不具合報告はボット名義で Issue に登録されます。",
+        "resultExpired": "操作の有効期限が切れたか、別の利用者が開始した操作です。もう一度「専用ボットを作成」からやり直してください。",
+        "resultDenied": "この操作を行う権限がありません。",
+        "resultNoKey": "暗号鍵が未設定のため、ボットの資格情報を保存できませんでした。システム管理者へ連絡してください。",
+        "resultFailed": "GitHub との連携処理に失敗しました。しばらくしてから再度お試しください。"
+      }
     },
     "bugReportActions": {
       "invalidRepo": "リポジトリは owner/repo の形式で入力してください",
       "noEncryptionKey": "暗号鍵（{keyEnv}）が未設定のため、トークンを保存できません",
       "saveFailed": "GitHub 連携の設定を保存できませんでした",
-      "enterToken": "アクセストークンを入力してください"
+      "enterToken": "アクセストークンを入力してください",
+      "invalidAppName": "ボット名を 34 文字以内で入力してください",
+      "invalidOrg": "組織名が正しくありません"
     }
   },
   "production": {
