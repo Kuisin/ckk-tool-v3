@@ -2607,6 +2607,44 @@
       "approverColumn": "Approver",
       "formCodeLine": "Form code: {code}",
       "delegateForSuffix": "{approver} (on behalf of {delegateFor})"
+    },
+    "bugReports": {
+      "title": "Bug reports",
+      "sentAt": "Sent",
+      "description": "Description",
+      "page": "Page",
+      "issue": "Issue",
+      "notFiled": "Not filed",
+      "description2": "Bug reports you have sent. Check progress and discussion on the GitHub issue (this screen cannot edit them).",
+      "empty": "You have not sent any bug reports",
+      "githubTitle": "GitHub integration",
+      "githubDescription": "Where bug reports are filed as GitHub issues. Issues are created only when both the repository and the token are set.",
+      "status": "Status",
+      "enabled": "Enabled",
+      "disabled": "Disabled (reports are kept only in the activity log and notifications)",
+      "repo": "Repository",
+      "repoHelp": "owner/repo (e.g. Kuisin/ckk-tool-v3)",
+      "token": "Access token",
+      "tokenHelp": "A fine-grained token limited to this repository (Issues: Read and write)",
+      "tokenMasked": "Set (●●●●{last4})",
+      "enterOnlyToChange": "Enter only to change",
+      "pasteToken": "Paste the token",
+      "clearToken": "Delete the saved token (stop filing issues)",
+      "testConnection": "Test connection",
+      "testOk": "Connected to {repo}",
+      "testIssuesDisabled": "Connected to {repo}, but issues are disabled",
+      "testFailed": "Could not connect (HTTP {status}). Check the repository name and the token permissions",
+      "testUnreachable": "Could not reach GitHub",
+      "settingsSaved": "GitHub integration settings saved",
+      "tokenUndecryptable": "The token cannot be decrypted (the encryption key may have changed). Enter it again.",
+      "noEncryptionKey": "The encryption key ({keyEnv}) is not set, so the token cannot be saved or used. Contact the system administrator.",
+      "keyRotated": "The encryption key was updated. Enter the token again and save to re-encrypt it with the new key."
+    },
+    "bugReportActions": {
+      "invalidRepo": "Enter the repository as owner/repo",
+      "noEncryptionKey": "The encryption key ({keyEnv}) is not set, so the token cannot be saved",
+      "saveFailed": "Could not save the GitHub integration settings",
+      "enterToken": "Enter the access token"
     }
   },
   "production": {
@@ -8069,7 +8107,8 @@
       "thePageUrlBrowserDetailsScreen": "The page URL, browser details, screen size, app version, reporter and time are attached automatically. The report is recorded in the activity log and sent to administrators.",
       "report": "Report",
       "attachConsoleLogsWithCount": "Attach console logs (most recent {count})",
-      "sentWithIssue": "The bug report was sent and filed in the administrators' issue tracker (GitHub). Thank you"
+      "sentWithIssue": "The bug report was sent and filed in the administrators' issue tracker (GitHub). Thank you",
+      "historyHint": "You can review the reports you sent in Bug reports (GB11)."
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "Select at least one recipient",

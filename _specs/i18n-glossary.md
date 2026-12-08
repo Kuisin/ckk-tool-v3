@@ -162,6 +162,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | GT11 | 未処理一覧 | Pending list | 未处理列表 |
 | GF11 | フォーム | Forms | 表单 |
 | GD11 | 社内文書 | Internal documents | 内部文档 |
+| GB11 | バグ報告 | Bug reports | 错误报告 |
 | SP11 | 価格試算 | Price estimates | 价格试算 |
 | SP21 | 価格表 | Price lists | 价格表 |
 | SQ11 | 見積書 | Quotes | 报价单 |
@@ -278,6 +279,9 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 備考 | Notes | 备注 | PDF に載る自由記入 |
 | 履歴 / 変更履歴 | History / Change history | 历史 / 变更历史 | |
 | 版・バージョン | Version | 版本 | |
+| GitHub 連携 | GitHub integration | GitHub 集成 | GB11 のバグ報告を Issue に登録する設定 |
+| アクセストークン（GitHub） | Access token | 访问令牌 | |
+| 未登録（Issue になっていないバグ報告） | Not filed | 未登记 | |
 | 差分 | Diff | 差异 | |
 
 ### 3.4 取引先・組織

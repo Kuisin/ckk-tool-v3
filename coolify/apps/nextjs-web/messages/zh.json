@@ -2607,6 +2607,44 @@
       "approverColumn": "审批人",
       "formCodeLine": "表单编号：{code}",
       "delegateForSuffix": "{approver}（{delegateFor} 的代理）"
+    },
+    "bugReports": {
+      "title": "错误报告",
+      "sentAt": "发送时间",
+      "description": "内容",
+      "page": "页面",
+      "issue": "Issue",
+      "notFiled": "未登记",
+      "description2": "您发送过的错误报告记录。处理状况和讨论请在 GitHub 的 Issue 中确认（本页面无法编辑）。",
+      "empty": "没有发送过的错误报告",
+      "githubTitle": "GitHub 集成",
+      "githubDescription": "将错误报告登记为 GitHub Issue 的目标。仅在仓库和令牌都已设置时登记。",
+      "status": "状态",
+      "enabled": "启用",
+      "disabled": "停用（报告仅保留在操作历史和通知中）",
+      "repo": "仓库",
+      "repoHelp": "owner/repo 格式（例: Kuisin/ckk-tool-v3）",
+      "token": "访问令牌",
+      "tokenHelp": "仅限此仓库的 fine-grained 令牌（Issues: Read and write）",
+      "tokenMasked": "已设置（●●●●{last4}）",
+      "enterOnlyToChange": "仅在更改时输入",
+      "pasteToken": "粘贴令牌",
+      "clearToken": "删除已保存的令牌（停止登记）",
+      "testConnection": "连接测试",
+      "testOk": "已连接到 {repo}",
+      "testIssuesDisabled": "已连接到 {repo}，但 Issue 已停用",
+      "testFailed": "无法连接（HTTP {status}）。请确认仓库名称和令牌权限",
+      "testUnreachable": "无法连接到 GitHub",
+      "settingsSaved": "已保存 GitHub 集成设置",
+      "tokenUndecryptable": "无法解密令牌（加密密钥可能已更改）。请重新输入。",
+      "noEncryptionKey": "加密密钥（{keyEnv}）未设置，无法保存或使用令牌。请联系系统管理员。",
+      "keyRotated": "加密密钥已更新。重新输入令牌并保存后，将使用新密钥加密。"
+    },
+    "bugReportActions": {
+      "invalidRepo": "请以 owner/repo 格式输入仓库",
+      "noEncryptionKey": "加密密钥（{keyEnv}）未设置，无法保存令牌",
+      "saveFailed": "无法保存 GitHub 集成设置",
+      "enterToken": "请输入访问令牌"
     }
   },
   "production": {
@@ -8069,7 +8107,8 @@
       "thePageUrlBrowserDetailsScreen": "页面 URL、浏览器信息、屏幕尺寸、应用版本、报告人和发送时间会自动附加。报告会记录在操作历史中，并通知管理员。",
       "report": "报告",
       "attachConsoleLogsWithCount": "附加控制台日志（最近 {count} 条）",
-      "sentWithIssue": "已发送错误报告，并已登记到管理员的问题管理（GitHub）。感谢您的配合"
+      "sentWithIssue": "已发送错误报告，并已登记到管理员的问题管理（GitHub）。感谢您的配合",
+      "historyHint": "发送的报告可随时在“错误报告”（GB11）中确认。"
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "请至少选择一个收件对象",

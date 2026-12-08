@@ -4,28 +4,30 @@
  * 報告の正本は audit_logs（bug-report-actions.ts）で、ここは**写し**を課題管理へ
  * 出すだけ。失敗しても報告そのものは成立させる（例外を投げず null を返す）。
  *
- * 環境変数（未設定なら何もしない — DEVICE_SIGNALS_SECRET と同じく「無ければ
- * 機能が黙って縮む」側。報告が DB と通知で残るので、縮んでも害は無い）:
- *   BUG_REPORT_GITHUB_TOKEN  Issues: Read and write だけを持つ fine-grained PAT
- *                            （対象リポジトリ 1 つに絞る）
- *   BUG_REPORT_GITHUB_REPO   "owner/repo"（既定 Kuisin/ckk-tool-v3）
+ * 接続先とトークンは GB11 の「GitHub 連携」で設定する（bug-report-settings.ts）。
+ * 揃っていなければ何もしない — 報告は DB と通知で残るので、縮んでも害は無い。
+ * トークンは対象リポジトリ 1 つに絞った fine-grained PAT（Issues: Read and write）。
  *
- * SDK は足さない — 呼ぶのは POST 1 本だけ。
+ * **アプリから Issue を書き換えることはしない**（作るだけ）。状態・議論・
+ * クローズは GitHub が正で、アプリ側に写しを持つと食い違う。
+ *
+ * SDK は足さない — 呼ぶのは REST 2 本（作成と接続確認）だけ。
  */
 
 import "server-only";
 import type { BugReportIssue } from "./bug-report-issue-core";
+import { githubCredentials } from "./bug-report-settings";
 
-const DEFAULT_REPO = "Kuisin/ckk-tool-v3";
 const TIMEOUT_MS = 10_000;
+const HEADERS = {
+  accept: "application/vnd.github+json",
+  "user-agent": "ckk-tool-bug-report",
+  "x-github-api-version": "2022-11-28",
+};
 
 export interface CreatedIssue {
   number: number;
   url: string;
-}
-
-export function bugReportGithubEnabled(): boolean {
-  return Boolean(process.env.BUG_REPORT_GITHUB_TOKEN);
 }
 
 async function post(
@@ -36,11 +38,9 @@ async function post(
   return fetch(`https://api.github.com/repos/${repo}/issues`, {
     method: "POST",
     headers: {
-      accept: "application/vnd.github+json",
+      ...HEADERS,
       authorization: `Bearer ${token}`,
       "content-type": "application/json",
-      "user-agent": "ckk-tool-bug-report",
-      "x-github-api-version": "2022-11-28",
     },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -50,9 +50,9 @@ async function post(
 export async function createBugReportIssue(
   issue: BugReportIssue,
 ): Promise<CreatedIssue | null> {
-  const token = process.env.BUG_REPORT_GITHUB_TOKEN;
-  if (!token) return null;
-  const repo = process.env.BUG_REPORT_GITHUB_REPO || DEFAULT_REPO;
+  const creds = await githubCredentials().catch(() => null);
+  if (!creds) return null;
+  const { repo, token } = creds;
   try {
     let res = await post(repo, token, issue);
     // ラベルを付ける権限が無い / ラベルが不正なときは 422。ラベル無しで出し直す
@@ -76,5 +76,38 @@ export async function createBugReportIssue(
   } catch (e) {
     console.error("createBugReportIssue: request failed", e);
     return null;
+  }
+}
+
+export type ProbeOutcome =
+  | { ok: true; fullName: string; hasIssues: boolean }
+  | { ok: false; status: number | null };
+
+/**
+ * 接続確認（GB11 の「接続テスト」）。トークンでリポジトリを読めるかと、
+ * Issue が有効かを見る。Issue は作らない（試しに作ると GitHub に残る）。
+ * トークンに Issues の書き込み権限があるかは、読むだけでは確かめられない。
+ */
+export async function probeGithubRepo(
+  repo: string,
+  token: string,
+): Promise<ProbeOutcome> {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}`, {
+      headers: { ...HEADERS, authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) return { ok: false, status: res.status };
+    const data = (await res.json()) as {
+      full_name?: string;
+      has_issues?: boolean;
+    };
+    return {
+      ok: true,
+      fullName: data.full_name ?? repo,
+      hasIssues: data.has_issues !== false,
+    };
+  } catch {
+    return { ok: false, status: null };
   }
 }

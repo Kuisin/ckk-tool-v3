@@ -185,6 +185,21 @@ export const MANUAL_PAGES: readonly ManualPageSource[] = [
     path: "operations/general/internal-pages/user",
     app: "internal-pages",
   },
+  {
+    path: "operations/general/bug-reports/user",
+    app: "bug-reports",
+    actionRows: [
+      {
+        code: "system",
+        action: "UPDATE",
+        what: {
+          ja: "GitHub 連携（リポジトリ・アクセストークン）を設定する",
+          en: "Set up the GitHub integration (repository and access token)",
+          zh: "设置 GitHub 集成（仓库・访问令牌）",
+        },
+      },
+    ],
+  },
   // ── マスタ ──────────────────────────────────────────────────────────────
   {
     path: "operations/masters/business-partner/user",

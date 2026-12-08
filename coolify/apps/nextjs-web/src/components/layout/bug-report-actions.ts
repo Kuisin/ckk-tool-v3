@@ -11,9 +11,11 @@
  *
  * 報告者（ユーザー名・メール・ロール・所属拠点）・受付時刻・実行環境・
  * コミットはサーバー側で埋める（クライアントの申告を信じない）。
- * BUG_REPORT_GITHUB_TOKEN が設定されていれば GitHub Issue にも写し
- * （lib/bug-report-github.ts）、Issue の URL を同じ recordId の 2 行目の
- * 監査行として残す — audit_logs はアプリから追記しかできないため。
+ * GB11 で GitHub 連携（リポジトリ + トークン）が設定されていれば Issue にも
+ * 写し（lib/bug-report-github.ts）、Issue の URL を同じ recordId の 2 行目の
+ * 監査行として残す — audit_logs はアプリから追記しかできないため。利用者は
+ * GB11 で自分の送信記録とその Issue を見る。アプリは Issue を作るだけで、
+ * 書き換えない（状態とやり取りは GitHub が正）。
  */
 
 import { readFile } from "node:fs/promises";

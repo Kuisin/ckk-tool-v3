@@ -11,6 +11,7 @@
 
 import {
   Alert,
+  Anchor,
   Code,
   Modal,
   Stack,
@@ -20,6 +21,7 @@ import {
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconBug, IconInfoCircle } from "@tabler/icons-react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
 import { CancelButton, PrimaryButton } from "@/components/ui/buttons";
@@ -132,6 +134,14 @@ export function BugReportModal({
         <Text c="dimmed" size="xs">
           {tr("layout.bugReportModal.thePageUrlBrowserDetailsScreen")}
         </Text>
+        <Anchor
+          component={Link}
+          href="/general/bug-reports"
+          onClick={onClose}
+          size="xs"
+        >
+          {tr("layout.bugReportModal.historyHint")}
+        </Anchor>
 
         <Stack gap="xs">
           <PrimaryButton

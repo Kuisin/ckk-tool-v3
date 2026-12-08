@@ -403,6 +403,7 @@ Stack (gap="xl", p="md", maw={1200})
 | 特権アクセス | `IconShieldCheck` |
 | 通知メール | `IconMailFast` |
 | 取引先ポータル | `IconUsersGroup` |
+| バグ報告 | `IconBug` |
 | マニュアル | `IconBook2` |
 
 ---
