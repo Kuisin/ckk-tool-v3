@@ -55,7 +55,7 @@ describe("fenced", () => {
 describe("buildBugReportIssue", () => {
   it("carries timestamps, reporter, environment, page and a JSON block", () => {
     const { title, body, labels } = buildBugReportIssue(input());
-    expect(title).toBe("[バグ報告][dev] 保存ボタンを押しても反応しない");
+    expect(title).toBe("[Bug report][dev] 保存ボタンを押しても反応しない");
     expect(labels).toEqual(["bug-report", "env:dev"]);
     for (const s of [
       "2026-12-08T01:02:03.000Z",
@@ -91,7 +91,7 @@ describe("buildBugReportIssue", () => {
     }));
     const { body } = buildBugReportIssue(input({ logs }));
     expect(body.length).toBeLessThanOrEqual(ISSUE_BODY_MAX);
-    expect(body).toContain("古いログを省略");
+    expect(body).toContain("older logs omitted");
     expect(body).toContain("199 xxx");
     expect(body).toContain("ckk.bug-report/v1");
   });

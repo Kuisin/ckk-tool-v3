@@ -2,6 +2,9 @@
  * bug-report-issue-core.ts — バグ報告を GitHub Issue の形（題名・本文・ラベル）に
  * する純粋関数。I/O は持たない（送信は bug-report-github.ts）。
  *
+ * 本文は英語で固定する — 閲覧者の言語で変わってはいけない（PDF と同じ考え方）
+ * うえ、読むのは開発者と AI。利用者が書いた説明だけはそのままの言語で載る。
+ *
  * 本文は 2 層:
  *   1. 人が読む節（何が起きたか / 報告者 / 環境 / コンソールログ）
  *   2. 末尾の ```json — 同じ内容を構造化したもの。AI（Claude 等）が Issue を
@@ -85,7 +88,7 @@ function cell(value: unknown): string {
 
 function table(rows: [string, unknown][]): string {
   return [
-    "| 項目 | 値 |",
+    "| Field | Value |",
     "| --- | --- |",
     ...rows.map(([k, v]) => `| ${k} | ${cell(v)} |`),
   ].join("\n");
@@ -103,7 +106,7 @@ export function buildBugReportIssue(
   const reporterName = r.displayName || r.username || r.id;
   const title = neutralizeMentions(
     oneLine(
-      `[バグ報告][${input.appEnv}] ${oneLine(input.description, TITLE_MAX)}`,
+      `[Bug report][${input.appEnv}] ${oneLine(input.description, TITLE_MAX)}`,
       TITLE_MAX,
     ),
   );
@@ -141,69 +144,69 @@ export function buildBugReportIssue(
   };
 
   const head = [
-    "## 何が起きたか",
+    "## What happened",
     "",
     neutralizeMentions(input.description),
     "",
-    "## 報告",
+    "## Report",
     "",
     table([
-      ["報告 ID", `bug-report:${input.id}`],
-      ["受付日時（サーバー, UTC）", input.receivedAt],
-      ["送信日時（端末）", input.clientReportedAt],
-      ["報告者", reporterName],
-      ["ユーザー名", r.username],
-      ["メール", r.email],
-      ["ユーザー ID", r.id],
-      ["ロール", r.roles.join(", ")],
-      ["所属拠点", r.plants.join(", ")],
-      ["操作履歴", input.auditUrl],
+      ["Report ID", `bug-report:${input.id}`],
+      ["Received (server, UTC)", input.receivedAt],
+      ["Sent (device clock)", input.clientReportedAt],
+      ["Reporter", reporterName],
+      ["Username", r.username],
+      ["Email", r.email],
+      ["User ID", r.id],
+      ["Roles", r.roles.join(", ")],
+      ["Sites", r.plants.join(", ")],
+      ["Activity log", input.auditUrl],
     ]),
     "",
-    "## 環境",
+    "## Environment",
     "",
     table([
-      ["ページ URL", d.url],
-      ["ページ題名", d.title],
-      ["直前のページ", d.referrer],
-      ["実行環境", input.appEnv],
-      ["コミット", input.commit],
-      ["ビルド ID", input.buildId],
-      ["アプリバージョン", d.appVersion],
-      ["ブラウザ", d.userAgent],
-      ["言語 / タイムゾーン", `${d.language ?? ""} / ${d.timezone ?? ""}`],
+      ["Page URL", d.url],
+      ["Page title", d.title],
+      ["Referrer", d.referrer],
+      ["App environment", input.appEnv],
+      ["Commit", input.commit],
+      ["Build ID", input.buildId],
+      ["App version", d.appVersion],
+      ["Browser", d.userAgent],
+      ["Language / time zone", `${d.language ?? ""} / ${d.timezone ?? ""}`],
       [
-        "表示領域 / 画面 / DPR",
+        "Viewport / screen / DPR",
         `${d.viewport ?? ""} / ${d.screen ?? ""} / ${d.devicePixelRatio ?? ""}`,
       ],
-      ["オンライン", d.online],
+      ["Online", d.online],
     ]),
     "",
   ].join("\n");
 
   const tail = [
     "",
-    "<details><summary>構造化データ（AI・自動処理向け）</summary>",
+    "<details><summary>Structured data (for AI / automation)</summary>",
     "",
     fenced(neutralizeMentions(JSON.stringify(structured, null, 2)), "json"),
     "",
     "</details>",
     "",
     "---",
-    "アプリのバグ報告ボタンから自動作成されました。",
+    "Created automatically from the in-app bug report button.",
   ].join("\n");
 
   // コンソールログは長くなる唯一の節。上限に収まるよう古い側から削る。
-  const logHeader = `## コンソールログ（${input.logs.length} 件）\n\n`;
+  const logHeader = `## Console logs (${input.logs.length})\n\n`;
   let logBody = "";
   if (input.logs.length === 0) {
-    logBody = "（なし / 添付されていません）\n";
+    logBody = "(none / not attached)\n";
   } else {
     const budget =
       ISSUE_BODY_MAX - head.length - tail.length - logHeader.length - 200;
     let text = neutralizeMentions(logText);
     if (text.length > budget) {
-      text = `…（古いログを省略）\n${text.slice(text.length - Math.max(0, budget))}`;
+      text = `… (older logs omitted)\n${text.slice(text.length - Math.max(0, budget))}`;
     }
     logBody = `${fenced(text)}\n`;
   }
