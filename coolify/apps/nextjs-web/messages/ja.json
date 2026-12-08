@@ -8066,9 +8066,10 @@
       "targetPageAttachedAutomatically": "対象ページ（自動添付）",
       "whatTheProblemIs": "問題の内容",
       "whatWentWrongTheStepsYou": "発生した問題・操作手順・期待した動作など",
-      "thePageUrlBrowserDetailsScreen": "ページ URL・ブラウザ情報・画面サイズ・アプリバージョンが自動で\n          添付されます。報告は操作履歴に記録され、管理者へ通知されます。",
+      "thePageUrlBrowserDetailsScreen": "ページ URL・ブラウザ情報・画面サイズ・アプリバージョン・報告者・送信日時が自動で添付されます。報告は操作履歴に記録され、管理者へ通知されます。",
       "report": "報告する",
-      "attachConsoleLogsWithCount": "コンソールログを添付する（直近 {count} 件）"
+      "attachConsoleLogsWithCount": "コンソールログを添付する（直近 {count} 件）",
+      "sentWithIssue": "バグ報告を送信し、管理者の課題管理（GitHub）にも登録しました。ご協力ありがとうございます"
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "宛先を 1 件以上選択してください",
@@ -8111,7 +8112,8 @@
       "auditNote": "バグ報告: {excerpt}",
       "descriptionTooLong": "説明は {max} 文字以内で入力してください",
       "notificationTitle": "{name} さんからバグ報告",
-      "saveFailed": "報告の保存に失敗しました。時間をおいて再試行してください"
+      "saveFailed": "報告の保存に失敗しました。時間をおいて再試行してください",
+      "issueNote": "GitHub Issue #{number} を作成"
     }
   },
   "notifications": {

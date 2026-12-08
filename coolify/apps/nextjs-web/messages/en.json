@@ -8066,9 +8066,10 @@
       "targetPageAttachedAutomatically": "Target page (attached automatically)",
       "whatTheProblemIs": "What the problem is",
       "whatWentWrongTheStepsYou": "What went wrong, the steps you took, what you expected, etc.",
-      "thePageUrlBrowserDetailsScreen": "The page URL, browser details, screen size and app version are attached automatically. The report is recorded in the activity log and administrators are notified.",
+      "thePageUrlBrowserDetailsScreen": "The page URL, browser details, screen size, app version, reporter and time are attached automatically. The report is recorded in the activity log and sent to administrators.",
       "report": "Report",
-      "attachConsoleLogsWithCount": "Attach console logs (most recent {count})"
+      "attachConsoleLogsWithCount": "Attach console logs (most recent {count})",
+      "sentWithIssue": "The bug report was sent and filed in the administrators' issue tracker (GitHub). Thank you"
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "Select at least one recipient",
@@ -8111,7 +8112,8 @@
       "auditNote": "Bug report: {excerpt}",
       "descriptionTooLong": "Enter a description within {max} characters",
       "notificationTitle": "Bug report from {name}",
-      "saveFailed": "Could not save the report. Please try again later"
+      "saveFailed": "Could not save the report. Please try again later",
+      "issueNote": "Created GitHub issue #{number}"
     }
   },
   "notifications": {

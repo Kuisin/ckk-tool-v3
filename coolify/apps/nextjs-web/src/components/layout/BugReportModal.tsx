@@ -21,9 +21,13 @@ import {
 import { notifications } from "@mantine/notifications";
 import { IconBug, IconInfoCircle } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { CancelButton, PrimaryButton } from "@/components/ui/buttons";
-import { capturedLogs, collectDiagnostics } from "@/lib/bug-report";
+import {
+  capturedLogs,
+  collectDiagnostics,
+  currentPageUrl,
+} from "@/lib/bug-report";
 import { submitBugReportAction } from "./bug-report-actions";
 
 export function BugReportModal({
@@ -39,12 +43,18 @@ export function BugReportModal({
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  // モーダルを開いた時点の件数表示用（送信時に改めて収集する）
-  const logCount = opened ? capturedLogs().length : 0;
-  const currentUrl =
-    typeof window === "undefined"
-      ? ""
-      : `${window.location.pathname}${window.location.search}`;
+  // ★ URL と件数は**開いた瞬間に state へ写す**。描画中に window.location を
+  //   直接読むと、React Compiler（reactCompiler: true）がその値を props/state に
+  //   依存しない定数としてメモ化し、ヘッダー（レイアウトで常駐）が最初に
+  //   描画したページの URL を出し続けていた。送る値は送信時に
+  //   collectDiagnostics() が改めて読むので、これは表示のためだけ。
+  const [snapshot, setSnapshot] = useState({ url: "", logCount: 0 });
+  useEffect(() => {
+    if (!opened) return;
+    setSnapshot({ url: currentPageUrl(), logCount: capturedLogs().length });
+  }, [opened]);
+  const currentUrl = snapshot.url;
+  const logCount = snapshot.logCount;
 
   const reset = () => {
     setDescription("");
@@ -67,7 +77,9 @@ export function BugReportModal({
       if (res.ok) {
         notifications.show({
           title: tr("layout.bugReportModal.reported"),
-          message: tr("layout.bugReportModal.theBugReportWasSentThank"),
+          message: res.data.issueUrl
+            ? tr("layout.bugReportModal.sentWithIssue")
+            : tr("layout.bugReportModal.theBugReportWasSentThank"),
           color: "green",
         });
         reset();

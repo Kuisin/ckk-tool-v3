@@ -8066,9 +8066,10 @@
       "targetPageAttachedAutomatically": "对象页面（自动附加）",
       "whatTheProblemIs": "问题内容",
       "whatWentWrongTheStepsYou": "发生的问题、操作步骤、期望的行为等",
-      "thePageUrlBrowserDetailsScreen": "页面 URL・浏览器信息・画面尺寸・应用版本将自动附加。报告将记录到操作历史并通知管理员。",
+      "thePageUrlBrowserDetailsScreen": "页面 URL、浏览器信息、屏幕尺寸、应用版本、报告人和发送时间会自动附加。报告会记录在操作历史中，并通知管理员。",
       "report": "报告",
-      "attachConsoleLogsWithCount": "附加控制台日志（最近 {count} 条）"
+      "attachConsoleLogsWithCount": "附加控制台日志（最近 {count} 条）",
+      "sentWithIssue": "已发送错误报告，并已登记到管理员的问题管理（GitHub）。感谢您的配合"
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "请至少选择一个收件对象",
@@ -8111,7 +8112,8 @@
       "auditNote": "错误报告：{excerpt}",
       "descriptionTooLong": "请在 {max} 字以内输入说明",
       "notificationTitle": "来自 {name} 的错误报告",
-      "saveFailed": "报告保存失败，请稍后重试"
+      "saveFailed": "报告保存失败，请稍后重试",
+      "issueNote": "已创建 GitHub Issue #{number}"
     }
   },
   "notifications": {
