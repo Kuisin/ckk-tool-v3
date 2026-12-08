@@ -26,8 +26,10 @@ import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
 import { WebSocket, WebSocketServer } from "ws";
 import { ONLINE_WINDOW_MS, WS_SWEEP_INTERVAL_MS } from "./kiosk-auth-core";
+import { shouldNudge } from "./unlock-pin-core";
 import type { KioskWsBridge } from "./ws-bridge";
 import {
+  devicesMissingCurrentPin,
   getDeviceActivity,
   insertPresenceLog,
   listPresenceDevices,
@@ -65,6 +67,8 @@ export class KioskWsServer implements KioskWsBridge {
   private readonly deviceSockets = new Map<string, Set<WebSocket>>();
   private readonly monitors = new Set<WebSocket>();
   private readonly statusCache = new Map<string, CachedStatus>();
+  /** 端末ごとに最後に PIN 同期の合図を送った時刻（叩き続けないため）。 */
+  private readonly pinNudgedAt = new Map<string, number>();
 
   constructor() {
     // 30s ごと: ping/pong 生存確認 + 接続中端末のハートビート + オンライン再計算
@@ -95,7 +99,38 @@ export class KioskWsServer implements KioskWsBridge {
     } catch {
       // DB 一時障害はスキップ（オンライン判定はソケット存在で維持される）
     }
+    await this.nudgePinSync();
     await this.sweep();
+  }
+
+  /**
+   * 現行のメンテナンス退出 PIN を受け取った確認が無い接続中端末へ、同期の合図を
+   * 送る（PIN は毎日 4:00 に pg_cron が更新する — 更新されたら 30 秒以内に届く）。
+   * 端末の Web 画面（DevicePresence）が `KioskDevice.syncUnlockPin()` を呼び、
+   * ラッパーが取得 → 保存 → ack する。ack が来るまで 5 分おきに送り直すので、
+   * 回線が戻った端末・再起動した端末もここで追いつく。旧 APK は合図を無視する
+   * （従来どおり 1 時間ごとの同期で追いつく）。
+   */
+  private async nudgePinSync(): Promise<void> {
+    let stale: string[];
+    try {
+      stale = await devicesMissingCurrentPin([...this.deviceSockets.keys()]);
+    } catch {
+      return;
+    }
+    const now = Date.now();
+    const staleSet = new Set(stale);
+    for (const id of this.pinNudgedAt.keys()) {
+      if (!staleSet.has(id)) this.pinNudgedAt.delete(id); // 確認済み → 忘れる
+    }
+    const payload = JSON.stringify({ type: "unlock_pin_sync" });
+    for (const id of stale) {
+      if (!shouldNudge(this.pinNudgedAt.get(id), now)) continue;
+      this.pinNudgedAt.set(id, now);
+      for (const ws of this.deviceSockets.get(id) ?? []) {
+        if (ws.readyState === WebSocket.OPEN) ws.send(payload);
+      }
+    }
   }
 
   handleUpgrade(

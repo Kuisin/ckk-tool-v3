@@ -22,6 +22,7 @@ import java.security.spec.ECGenParameterSpec
  *   getPublicKey():       SPKI DER base64
  *   sign(data):           SHA256withECDSA の DER 署名 base64
  *   deviceProfile(nonce): 署名済み端末プロファイル（v0.6.0+）
+ *   syncUnlockPin():      メンテナンス退出 PIN を今すぐ同期（v0.6.1+。WS の合図で呼ばれる）
  *
  * @param context 端末プロファイル（管理状態・Build 情報）の収集に使う。
  */
@@ -70,6 +71,16 @@ class KioskBridge(private val context: Context) {
             update(data.toByteArray(Charsets.UTF_8))
         }
         return Base64.encodeToString(signature.sign(), Base64.NO_WRAP)
+    }
+
+    /**
+     * メンテナンス退出 PIN を今すぐ取りに行く（v0.6.1+）。サーバーは端末が
+     * 現行 PIN を受け取った確認（ack）が無い間、WS で合図を送り、Web 画面が
+     * これを呼ぶ。取得 → 保存 → ack は PinSync が行う。戻り値なし・非同期。
+     */
+    @JavascriptInterface
+    fun syncUnlockPin() {
+        PinSync.syncNow(context)
     }
 
     /** ラッパーのバージョン（表示・デバッグ用）。 */

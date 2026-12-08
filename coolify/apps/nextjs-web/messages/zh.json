@@ -4336,6 +4336,8 @@
       "replacedAt": "被替换时间",
       "now": "当前",
       "lastCommunication": "最后通信时间",
+      "heldByThisDevice": "此终端持有",
+      "latestPinNotYetReceived": "尚未收到最新 PIN",
       "thereIsNoUsageHistoryYet": "尚无使用历史",
       "inUse": "使用中",
       "loggedIn": "登录中",
