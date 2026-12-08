@@ -1,4 +1,4 @@
 {
-  "dev":  { "versionCode": 10, "versionName": "0.6.0", "sha256": "d08050ff3d5ebf60c0b6cc48ffaaa83fd6887050ce78d259b679d576a7af5742" },
-  "prod": { "versionCode": 10, "versionName": "0.6.0", "sha256": "c5e2387bbe34a6115b33902db6185adb73fa7f4894799fddcaa19e568448133f" }
+  "dev":  { "versionCode": 11, "versionName": "0.6.1", "sha256": "bd05fceb4a71b09020d60856aa7e7998f74873981ae7b2000f236a2c8d2c144e" },
+  "prod": { "versionCode": 11, "versionName": "0.6.1", "sha256": "31675a7ac261c0e42b5bd18b950652b759c6faaa2892a625b52ddf444e28386d" }
 }
