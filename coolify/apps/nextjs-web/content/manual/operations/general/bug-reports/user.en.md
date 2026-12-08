@@ -7,7 +7,7 @@ This app shows **your own** reports sent with the bug icon (Bug report) at the t
 ## Report a bug
 
 1. Stay on the screen where the problem happened and press the **bug icon** at the top right.
-2. Choose a "**Type**" and a "**Severity**" (see the table below).
+2. Choose "**What kind of problem**", then the closest option under "**More specifically**". Finally choose a "**Severity**" (see the table below).
 3. Under "**What the problem is**", write what you did, what happened, and what you expected.
 4. Press "**Report**".
 
@@ -18,7 +18,18 @@ This app shows **your own** reports sent with the bug icon (Bug report) at the t
 | Medium | Inconvenient, but work can continue (default) |
 | Low | Minor, such as appearance |
 
-Type is one of "Not working / no response", "An error is shown", "Wrong numbers or content", "Broken or hard-to-read display", "Slow or frozen", "Improvement request" and "Other".
+The kind of problem is chosen in two steps: first the situation, then the specific problem. If nothing fits, choose the "Other …" option at the end of each list.
+
+| What kind of problem | More specifically (examples) |
+| --- | --- |
+| Using a screen | Nothing happens when I press a button / Cannot save or register / The screen will not open / is blank / An error message appears |
+| Numbers and data | Amounts, quantities or calculations are wrong / Changes are not reflected / Data cannot be found |
+| Appearance | The layout is broken or overlaps / Text is small, cut off or hard to read / Wording or translation is wrong |
+| Speed | Screens or processing are slow / It freezes or stops |
+| Login and permissions | Cannot log in / A screen or data I should see is not shown / "You do not have permission" is shown |
+| Printing, PDF and email | A PDF cannot be created, opened, or is wrong / Printing is misaligned or cut off / Emails or notifications do not arrive |
+| Improvement request | I would like a new feature / Please make the current screen easier to use |
+| Other | (no second step) |
 
 The following is attached automatically; you do not need to write it:
 
@@ -57,7 +68,8 @@ Issues are filed only when both the repository and the token are set. Each issue
 
 - `bug-report` … a report from the app
 - `env:dev` / `env:main` … the environment it came from
-- `type:<type>` … `not-working` / `error` / `wrong-data` / `display` / `performance` / `request` / `other`
+- `type:<category>` … `operation` / `data` / `display` / `performance` / `access` / `output` / `request` / `other`
+- `type:<category>/<detail>` … e.g. `type:operation/cannot-save` (not added for "Other")
 - `severity:<severity>` … `critical` / `high` / `medium` / `low`
 - `app:<operation code>` … the app of the reported page (e.g. `app:SQ11`; omitted for pages outside any app)
 

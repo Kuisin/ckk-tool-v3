@@ -8111,19 +8111,10 @@
       "attachConsoleLogsWithCount": "コンソールログを添付する（直近 {count} 件）",
       "sentWithIssue": "バグ報告を送信し、管理者の課題管理（GitHub）にも登録しました。ご協力ありがとうございます",
       "historyHint": "送信した報告は「バグ報告」（GB11）でいつでも確認できます。",
-      "category": "種類",
+      "category": "困りごとの種類",
       "level": "緊急度",
-      "selectCategory": "種類を選択してください",
+      "selectCategory": "困りごとの種類を選択してください",
       "selectLevel": "緊急度を選択してください",
-      "categories": {
-        "notWorking": "動かない・反応しない",
-        "error": "エラーが表示される",
-        "wrongData": "数字・内容が違う",
-        "display": "表示が崩れる・見づらい",
-        "performance": "遅い・固まる",
-        "request": "改善の要望",
-        "other": "その他"
-      },
       "levels": {
         "critical": "緊急",
         "high": "高",
@@ -8135,6 +8126,84 @@
         "high": "業務に大きな支障がある（回避する方法はある）",
         "medium": "不便だが、業務は続けられる",
         "low": "見た目など軽微なもの"
+      },
+      "subcategory": "くわしく",
+      "selectSubcategory": "くわしい内容を選択してください",
+      "categoryTree": {
+        "operation": {
+          "label": "画面の操作",
+          "hint": "ボタンが効かない・保存できない・画面が開かない など",
+          "subs": {
+            "no-response": "ボタンを押しても反応しない",
+            "cannot-save": "保存・登録できない",
+            "page-wont-open": "画面が開かない・真っ白になる",
+            "error-message": "エラーメッセージが出る",
+            "other": "その他の操作の問題"
+          }
+        },
+        "data": {
+          "label": "数字・データ",
+          "hint": "金額や数量が違う・内容が古い・見つからない など",
+          "subs": {
+            "wrong-numbers": "金額・数量・計算が違う",
+            "not-updated": "変更が反映されない・内容が古い",
+            "missing": "データが見つからない・消えた",
+            "other": "その他のデータの問題"
+          }
+        },
+        "display": {
+          "label": "見た目・表示",
+          "hint": "レイアウトが崩れる・文字が読みにくい など",
+          "subs": {
+            "layout-broken": "レイアウトが崩れる・重なる",
+            "hard-to-read": "文字が小さい・切れる・読みにくい",
+            "wording": "言葉・翻訳がおかしい",
+            "other": "その他の表示の問題"
+          }
+        },
+        "performance": {
+          "label": "速さ",
+          "hint": "表示が遅い・固まる",
+          "subs": {
+            "slow": "表示や処理が遅い",
+            "frozen": "固まる・止まる",
+            "other": "その他の速さの問題"
+          }
+        },
+        "access": {
+          "label": "ログイン・権限",
+          "hint": "ログインできない・見えるはずのものが見えない など",
+          "subs": {
+            "cannot-login": "ログインできない",
+            "cannot-see": "見えるはずの画面・データが見えない",
+            "permission-denied": "「権限がありません」と表示される",
+            "other": "その他のログイン・権限の問題"
+          }
+        },
+        "output": {
+          "label": "印刷・PDF・メール",
+          "hint": "PDF が作れない・印刷がずれる・通知が届かない など",
+          "subs": {
+            "pdf": "PDF が作れない・開けない・内容が違う",
+            "printing": "印刷がずれる・はみ出す",
+            "mail-notification": "メール・通知が届かない",
+            "other": "その他の出力の問題"
+          }
+        },
+        "request": {
+          "label": "改善の要望",
+          "hint": "こうしてほしい・こういう機能がほしい",
+          "subs": {
+            "new-feature": "新しい機能がほしい",
+            "improvement": "今の画面を使いやすくしてほしい",
+            "other": "その他の要望"
+          }
+        },
+        "other": {
+          "label": "その他",
+          "hint": "どれにも当てはまらない",
+          "subs": {}
+        }
       }
     },
     "sharePageModal": {

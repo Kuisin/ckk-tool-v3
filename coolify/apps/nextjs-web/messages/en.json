@@ -8111,19 +8111,10 @@
       "attachConsoleLogsWithCount": "Attach console logs (most recent {count})",
       "sentWithIssue": "The bug report was sent and filed in the administrators' issue tracker (GitHub). Thank you",
       "historyHint": "You can review the reports you sent in Bug reports (GB11).",
-      "category": "Type",
+      "category": "What kind of problem",
       "level": "Severity",
-      "selectCategory": "Select a type",
+      "selectCategory": "Select what kind of problem",
       "selectLevel": "Select a severity",
-      "categories": {
-        "notWorking": "Not working / no response",
-        "error": "An error is shown",
-        "wrongData": "Wrong numbers or content",
-        "display": "Broken or hard-to-read display",
-        "performance": "Slow or frozen",
-        "request": "Improvement request",
-        "other": "Other"
-      },
       "levels": {
         "critical": "Critical",
         "high": "High",
@@ -8135,6 +8126,84 @@
         "high": "Work is seriously affected (a workaround exists)",
         "medium": "Inconvenient, but work can continue",
         "low": "Minor, such as appearance"
+      },
+      "subcategory": "More specifically",
+      "selectSubcategory": "Select the specific problem",
+      "categoryTree": {
+        "operation": {
+          "label": "Using a screen",
+          "hint": "Buttons not working, cannot save, screen will not open, etc.",
+          "subs": {
+            "no-response": "Nothing happens when I press a button",
+            "cannot-save": "Cannot save or register",
+            "page-wont-open": "The screen will not open / is blank",
+            "error-message": "An error message appears",
+            "other": "Other problems using a screen"
+          }
+        },
+        "data": {
+          "label": "Numbers and data",
+          "hint": "Wrong amounts or quantities, outdated or missing data, etc.",
+          "subs": {
+            "wrong-numbers": "Amounts, quantities or calculations are wrong",
+            "not-updated": "Changes are not reflected / content is outdated",
+            "missing": "Data cannot be found / has disappeared",
+            "other": "Other data problems"
+          }
+        },
+        "display": {
+          "label": "Appearance",
+          "hint": "Broken layout, hard-to-read text, etc.",
+          "subs": {
+            "layout-broken": "The layout is broken or overlaps",
+            "hard-to-read": "Text is small, cut off or hard to read",
+            "wording": "Wording or translation is wrong",
+            "other": "Other display problems"
+          }
+        },
+        "performance": {
+          "label": "Speed",
+          "hint": "Slow or frozen",
+          "subs": {
+            "slow": "Screens or processing are slow",
+            "frozen": "It freezes or stops",
+            "other": "Other speed problems"
+          }
+        },
+        "access": {
+          "label": "Login and permissions",
+          "hint": "Cannot log in, cannot see what I should, etc.",
+          "subs": {
+            "cannot-login": "Cannot log in",
+            "cannot-see": "A screen or data I should see is not shown",
+            "permission-denied": "\"You do not have permission\" is shown",
+            "other": "Other login or permission problems"
+          }
+        },
+        "output": {
+          "label": "Printing, PDF and email",
+          "hint": "Cannot create a PDF, printing is misaligned, notifications not arriving, etc.",
+          "subs": {
+            "pdf": "A PDF cannot be created, opened, or is wrong",
+            "printing": "Printing is misaligned or cut off",
+            "mail-notification": "Emails or notifications do not arrive",
+            "other": "Other output problems"
+          }
+        },
+        "request": {
+          "label": "Improvement request",
+          "hint": "Please change this / I would like a feature",
+          "subs": {
+            "new-feature": "I would like a new feature",
+            "improvement": "Please make the current screen easier to use",
+            "other": "Other requests"
+          }
+        },
+        "other": {
+          "label": "Other",
+          "hint": "None of the above",
+          "subs": {}
+        }
       }
     },
     "sharePageModal": {

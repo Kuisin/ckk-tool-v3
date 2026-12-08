@@ -2,8 +2,8 @@ import "server-only";
 import {
   type BugReportCategory,
   type BugReportLevel,
-  isBugReportCategory,
   isBugReportLevel,
+  isValidBugReportKind,
 } from "@/lib/bug-report-kind";
 import { prisma } from "@/lib/db";
 
@@ -27,6 +27,7 @@ export interface MyBugReport {
   pageUrl: string;
   /** 種類・緊急度（この機能より前の報告は null） */
   category: BugReportCategory | null;
+  subcategory: string | null;
   level: BugReportLevel | null;
   issue: { number: number; url: string } | null;
 }
@@ -75,7 +76,15 @@ export async function fetchMyBugReports(
         description:
           typeof report.description === "string" ? report.description : "",
         pageUrl: typeof diag.url === "string" ? diag.url : "",
-        category: isBugReportCategory(report.category) ? report.category : null,
+        ...(isValidBugReportKind(report.category, report.subcategory)
+          ? {
+              category: report.category,
+              subcategory:
+                typeof report.subcategory === "string"
+                  ? report.subcategory
+                  : null,
+            }
+          : { category: null, subcategory: null }),
         level: isBugReportLevel(report.level) ? report.level : null,
         issue: issues.get(recordId) ?? null,
       };

@@ -8111,19 +8111,10 @@
       "attachConsoleLogsWithCount": "附加控制台日志（最近 {count} 条）",
       "sentWithIssue": "已发送错误报告，并已登记到管理员的问题管理（GitHub）。感谢您的配合",
       "historyHint": "发送的报告可随时在“错误报告”（GB11）中确认。",
-      "category": "类型",
+      "category": "问题类型",
       "level": "紧急程度",
-      "selectCategory": "请选择类型",
+      "selectCategory": "请选择问题类型",
       "selectLevel": "请选择紧急程度",
-      "categories": {
-        "notWorking": "无法运行・没有反应",
-        "error": "显示错误",
-        "wrongData": "数字・内容不对",
-        "display": "显示错乱・难以阅读",
-        "performance": "缓慢・卡住",
-        "request": "改进要求",
-        "other": "其他"
-      },
       "levels": {
         "critical": "紧急",
         "high": "高",
@@ -8135,6 +8126,84 @@
         "high": "对业务有较大影响（有规避方法）",
         "medium": "不方便，但业务可以继续",
         "low": "外观等轻微问题"
+      },
+      "subcategory": "具体内容",
+      "selectSubcategory": "请选择具体内容",
+      "categoryTree": {
+        "operation": {
+          "label": "画面操作",
+          "hint": "按钮无效・无法保存・画面打不开 等",
+          "subs": {
+            "no-response": "按下按钮没有反应",
+            "cannot-save": "无法保存・登记",
+            "page-wont-open": "画面打不开・变成空白",
+            "error-message": "出现错误信息",
+            "other": "其他操作问题"
+          }
+        },
+        "data": {
+          "label": "数字・数据",
+          "hint": "金额或数量不对・内容过旧・找不到 等",
+          "subs": {
+            "wrong-numbers": "金额・数量・计算不对",
+            "not-updated": "修改未反映・内容过旧",
+            "missing": "找不到数据・数据消失",
+            "other": "其他数据问题"
+          }
+        },
+        "display": {
+          "label": "外观・显示",
+          "hint": "布局错乱・文字难以阅读 等",
+          "subs": {
+            "layout-broken": "布局错乱・重叠",
+            "hard-to-read": "文字太小・被截断・难以阅读",
+            "wording": "用语・翻译有误",
+            "other": "其他显示问题"
+          }
+        },
+        "performance": {
+          "label": "速度",
+          "hint": "显示缓慢・卡住",
+          "subs": {
+            "slow": "显示或处理缓慢",
+            "frozen": "卡住・停止",
+            "other": "其他速度问题"
+          }
+        },
+        "access": {
+          "label": "登录・权限",
+          "hint": "无法登录・应该看到的看不到 等",
+          "subs": {
+            "cannot-login": "无法登录",
+            "cannot-see": "应该看到的画面・数据看不到",
+            "permission-denied": "显示“没有权限”",
+            "other": "其他登录・权限问题"
+          }
+        },
+        "output": {
+          "label": "打印・PDF・邮件",
+          "hint": "无法生成 PDF・打印错位・收不到通知 等",
+          "subs": {
+            "pdf": "无法生成・打开 PDF，或内容不对",
+            "printing": "打印错位・超出",
+            "mail-notification": "收不到邮件・通知",
+            "other": "其他输出问题"
+          }
+        },
+        "request": {
+          "label": "改进要求",
+          "hint": "希望这样改・希望有某个功能",
+          "subs": {
+            "new-feature": "希望有新功能",
+            "improvement": "希望现有画面更好用",
+            "other": "其他要求"
+          }
+        },
+        "other": {
+          "label": "其他",
+          "hint": "以上都不符合",
+          "subs": {}
+        }
       }
     },
     "sharePageModal": {

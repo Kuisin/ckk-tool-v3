@@ -50,6 +50,8 @@ export interface BugReportIssueInput {
   /** 操作履歴（ZL11）でこの報告を開く URL（無ければ空） */
   auditUrl: string;
   category: BugReportCategory;
+  /** 詳細（大分類「その他」だけ null） */
+  subcategory: string | null;
   level: BugReportLevel;
   /** 報告したページのアプリ（操作コード。属さなければ null） */
   app: { key: string; operationCode: string; label: string } | null;
@@ -102,11 +104,13 @@ function table(rows: [string, unknown][]): string {
 
 /**
  * Issue のラベル。GitHub 側の絞り込みの軸なので値は英字で固定する:
- *   bug-report / env:<dev|main> / type:<種類> / severity:<緊急度> / app:<操作コード>
+ *   bug-report / env:<dev|main> / type:<大分類> / type:<大分類>/<詳細> /
+ *   severity:<緊急度> / app:<操作コード>
  */
 export function issueLabels(input: {
   appEnv: string;
   category: BugReportCategory;
+  subcategory: string | null;
   level: BugReportLevel;
   app: { operationCode: string } | null;
 }): string[] {
@@ -114,8 +118,11 @@ export function issueLabels(input: {
     "bug-report",
     `env:${input.appEnv}`,
     `type:${input.category}`,
-    `severity:${input.level}`,
   ];
+  if (input.subcategory) {
+    labels.push(`type:${input.category}/${input.subcategory}`);
+  }
+  labels.push(`severity:${input.level}`);
   if (input.app) labels.push(`app:${input.app.operationCode}`);
   return labels;
 }
@@ -150,6 +157,7 @@ export function buildBugReportIssue(
       commit: input.commit || null,
     },
     category: input.category,
+    subcategory: input.subcategory,
     level: input.level,
     app: input.app,
     reporter: r,
@@ -176,7 +184,12 @@ export function buildBugReportIssue(
     "## Report",
     "",
     table([
-      ["Type", input.category],
+      [
+        "Type",
+        input.subcategory
+          ? `${input.category} / ${input.subcategory}`
+          : input.category,
+      ],
       ["Severity", input.level],
       [
         "App",

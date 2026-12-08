@@ -36,8 +36,8 @@ import {
   type BugReportCategory,
   type BugReportLevel,
   bugReportLevelLabel,
-  isBugReportCategory,
   isBugReportLevel,
+  isValidBugReportKind,
 } from "@/lib/bug-report-kind";
 import { prisma } from "@/lib/db";
 import { appBaseUrl } from "@/lib/mailer";
@@ -47,8 +47,10 @@ import { type ActionResult, actionError, actionOk } from "@/lib/server-action";
 export interface BugReportSubmitInput {
   /** 障害の説明（必須） */
   description: string;
-  /** 種類（lib/bug-report-kind.ts — GitHub の type: ラベル） */
+  /** 種類の大分類（lib/bug-report-kind.ts — GitHub の type: ラベル） */
   category: BugReportCategory;
+  /** 種類の詳細（大分類「その他」だけ null） */
+  subcategory: string | null;
   /** 緊急度（同 — severity: ラベル） */
   level: BugReportLevel;
   diagnostics: BugReportDiagnostics;
@@ -139,13 +141,18 @@ export async function submitBugReportAction(
     );
   }
 
-  if (!isBugReportCategory(input.category)) {
-    return actionError(tr("layout.bugReportModal.selectCategory"));
+  if (!isValidBugReportKind(input.category, input.subcategory)) {
+    return actionError(
+      input.category
+        ? tr("layout.bugReportModal.selectSubcategory")
+        : tr("layout.bugReportModal.selectCategory"),
+    );
   }
   if (!isBugReportLevel(input.level)) {
     return actionError(tr("layout.bugReportModal.selectLevel"));
   }
   const { category, level } = input;
+  const subcategory = input.subcategory ?? null;
 
   const d = input.diagnostics ?? ({} as BugReportDiagnostics);
   const diagnostics = {
@@ -214,6 +221,7 @@ export async function submitBugReportAction(
           bugReport: {
             description,
             category,
+            subcategory,
             level,
             app,
             receivedAt,
@@ -247,6 +255,7 @@ export async function submitBugReportAction(
       logs,
       auditUrl,
       category,
+      subcategory,
       level,
       app,
     }),

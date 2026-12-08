@@ -10,16 +10,59 @@
  * （「業務が止まっているか」「回避策があるか」）。
  */
 
-export const BUG_REPORT_CATEGORIES = [
-  "not-working", // 動かない・押しても反応しない
-  "error", // エラーが表示される
-  "wrong-data", // 数字・内容が違う
-  "display", // 表示が崩れる・見づらい
-  "performance", // 遅い・固まる
-  "request", // 改善の要望
-  "other",
-] as const;
-export type BugReportCategory = (typeof BUG_REPORT_CATEGORIES)[number];
+/**
+ * 種類は 2 段（大分類 → 詳細）。技術に詳しくない人が「何が起きたか」から
+ * 辿れるよう、大分類は**困りごとの場面**で切る（画面の操作 / 数字・データ /
+ * 見た目 / 速さ / ログイン・権限 / 印刷・PDF・メール / 要望）。詳細の最後は
+ * どれも "other" — 当てはまらない人に無理に別の項目を選ばせないため。
+ *
+ * GitHub のラベルは `type:<大分類>` と `type:<大分類>/<詳細>` の 2 本。
+ * 表示名と説明は messages の `layout.bugReportModal.categoryTree.<大分類>`
+ * （label / hint / subs.<詳細>）。網羅は bug-report-kind.test.ts が見る。
+ */
+export const BUG_REPORT_CATEGORY_TREE = {
+  operation: [
+    "no-response",
+    "cannot-save",
+    "page-wont-open",
+    "error-message",
+    "other",
+  ],
+  data: ["wrong-numbers", "not-updated", "missing", "other"],
+  display: ["layout-broken", "hard-to-read", "wording", "other"],
+  performance: ["slow", "frozen", "other"],
+  access: ["cannot-login", "cannot-see", "permission-denied", "other"],
+  output: ["pdf", "printing", "mail-notification", "other"],
+  request: ["new-feature", "improvement", "other"],
+  other: [],
+} as const satisfies Record<string, readonly string[]>;
+
+export type BugReportCategory = keyof typeof BUG_REPORT_CATEGORY_TREE;
+export const BUG_REPORT_CATEGORIES = Object.keys(
+  BUG_REPORT_CATEGORY_TREE,
+) as BugReportCategory[];
+
+/** 大分類の詳細（無ければ空配列 = 詳細を選ばない）。 */
+export function bugReportSubcategories(
+  c: BugReportCategory,
+): readonly string[] {
+  return BUG_REPORT_CATEGORY_TREE[c];
+}
+
+/**
+ * 大分類と詳細の組が正しいか。詳細を持つ大分類では詳細が必須、持たない
+ * 大分類（その他）では null でなければならない。
+ */
+export function isValidBugReportKind(
+  category: unknown,
+  subcategory: unknown,
+): category is BugReportCategory {
+  if (!isBugReportCategory(category)) return false;
+  const subs = BUG_REPORT_CATEGORY_TREE[category] as readonly string[];
+  if (subs.length === 0)
+    return subcategory === null || subcategory === undefined;
+  return typeof subcategory === "string" && subs.includes(subcategory);
+}
 
 export const BUG_REPORT_LEVELS = [
   "critical", // 業務が止まっている（回避策なし）
@@ -40,7 +83,7 @@ export const BUG_REPORT_LEVEL_COLOR: Record<BugReportLevel, string> = {
 };
 
 export function isBugReportCategory(v: unknown): v is BugReportCategory {
-  return (BUG_REPORT_CATEGORIES as readonly unknown[]).includes(v);
+  return typeof v === "string" && Object.hasOwn(BUG_REPORT_CATEGORY_TREE, v);
 }
 
 export function isBugReportLevel(v: unknown): v is BugReportLevel {
@@ -49,27 +92,35 @@ export function isBugReportLevel(v: unknown): v is BugReportLevel {
 
 type Tr = (key: string) => string;
 
-/**
- * 表示名。鍵を組み立てずに 1 つずつ書く（実行時に作った鍵は
- * i18n の鍵検査で追えないため）。
- */
+const TREE_NS = "layout.bugReportModal.categoryTree";
+
+/** 大分類の表示名。 */
 export function bugReportCategoryLabel(tr: Tr, c: BugReportCategory): string {
-  switch (c) {
-    case "not-working":
-      return tr("layout.bugReportModal.categories.notWorking");
-    case "error":
-      return tr("layout.bugReportModal.categories.error");
-    case "wrong-data":
-      return tr("layout.bugReportModal.categories.wrongData");
-    case "display":
-      return tr("layout.bugReportModal.categories.display");
-    case "performance":
-      return tr("layout.bugReportModal.categories.performance");
-    case "request":
-      return tr("layout.bugReportModal.categories.request");
-    default:
-      return tr("layout.bugReportModal.categories.other");
-  }
+  return tr(`${TREE_NS}.${c}.label`);
+}
+
+/** 大分類の説明（例: 「ボタン・保存・画面が開かない など」）。 */
+export function bugReportCategoryHint(tr: Tr, c: BugReportCategory): string {
+  return tr(`${TREE_NS}.${c}.hint`);
+}
+
+/** 詳細の表示名。 */
+export function bugReportSubcategoryLabel(
+  tr: Tr,
+  c: BugReportCategory,
+  sub: string,
+): string {
+  return tr(`${TREE_NS}.${c}.subs.${sub}`);
+}
+
+/** 一覧などに出す「大分類 › 詳細」。 */
+export function bugReportKindLabel(
+  tr: Tr,
+  c: BugReportCategory,
+  sub: string | null,
+): string {
+  const major = bugReportCategoryLabel(tr, c);
+  return sub ? `${major} › ${bugReportSubcategoryLabel(tr, c, sub)}` : major;
 }
 
 export function bugReportLevelLabel(tr: Tr, l: BugReportLevel): string {

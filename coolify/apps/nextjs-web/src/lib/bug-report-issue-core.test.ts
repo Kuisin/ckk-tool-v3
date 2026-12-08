@@ -31,7 +31,8 @@ function input(over: Partial<BugReportIssueInput> = {}): BugReportIssueInput {
     },
     logs: [{ level: "error", at: "2026-12-08T01:00:00Z", message: "boom" }],
     auditUrl: "https://app-dev.ckk-tool.co.jp/settings/activity/42",
-    category: "not-working",
+    category: "operation",
+    subcategory: "no-response",
     level: "high",
     app: { key: "quotes", operationCode: "SQ11", label: "見積書" },
     ...over,
@@ -62,7 +63,8 @@ describe("buildBugReportIssue", () => {
     expect(labels).toEqual([
       "bug-report",
       "env:dev",
-      "type:not-working",
+      "type:operation",
+      "type:operation/no-response",
       "severity:high",
       "app:SQ11",
     ]);
@@ -83,13 +85,13 @@ describe("buildBugReportIssue", () => {
 
   it("omits the app label when the page belongs to no app", () => {
     const { title, labels } = buildBugReportIssue(
-      input({ app: null, level: "low", category: "display" }),
+      input({ app: null, level: "low", category: "other", subcategory: null }),
     );
     expect(title.startsWith("[low][dev] ")).toBe(true);
     expect(labels).toEqual([
       "bug-report",
       "env:dev",
-      "type:display",
+      "type:other",
       "severity:low",
     ]);
   });

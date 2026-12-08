@@ -18,7 +18,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import {
   BUG_REPORT_LEVEL_COLOR,
   BUG_REPORT_LEVELS,
-  bugReportCategoryLabel,
+  bugReportKindLabel,
   bugReportLevelLabel,
 } from "@/lib/bug-report-kind";
 import type { BugReportSettingsView } from "@/lib/bug-report-settings";
@@ -103,10 +103,10 @@ export function BugReportsView({
     {
       key: "category",
       header: tr("general.bugReports.category"),
-      width: 170,
+      width: 240,
       render: (r) => (
         <Text size="sm">
-          {r.category ? bugReportCategoryLabel(tr, r.category) : "—"}
+          {r.category ? bugReportKindLabel(tr, r.category, r.subcategory) : "—"}
         </Text>
       ),
     },
