@@ -47,7 +47,7 @@ import java.net.URL
  *
  * デバイスオーナー時（QR プロビジョニング / adb dpm set-device-owner）は
  * KioskMode により Lock Task で端末をこのアプリに固定する。メンテナンスは
- * 画面**右上**を 5 回連続タップ → 管理者 PIN（サーバーから同期した値 — PinSync。
+ * 画面**右上**を 5 回連続タップ → 端末解除コード（サーバーから同期した値 — PinSync。
  * 未同期の間だけ BuildConfig.KIOSK_UNLOCK_PIN）。
  * ※ 左下は Web 側の隠し端末設定ジェスチャ（KioskShell のタイトル 5 タップ →
  *   /device-settings）が使うため右上にしている。
@@ -115,7 +115,7 @@ class MainActivity : ComponentActivity() {
         // 自己更新: version.json をポーリング → 新版をサイレント適用
         SelfUpdater.schedule(this)
 
-        // メンテナンス PIN の同期（毎日サーバー側で自動更新されるため）
+        // 端末解除コードの同期（毎日サーバー側で自動更新されるため）
         PinSync.schedule(this)
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -340,7 +340,7 @@ class MainActivity : ComponentActivity() {
         PinSync.syncNow(this) // 最新 PIN を取得（毎日自動更新のため）
         val input = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
-            hint = "管理者 PIN"
+            hint = "端末解除コード"
         }
         val dialog = AlertDialog.Builder(this)
             .setTitle("メンテナンス")
@@ -375,7 +375,7 @@ class MainActivity : ComponentActivity() {
         if (entered.isNotEmpty() && (entered == heldAtOpen || entered == PinSync.current(this))) {
             return true
         }
-        input.error = "PIN が違います"
+        input.error = "端末解除コードが違います"
         input.setText("")
         return false
     }

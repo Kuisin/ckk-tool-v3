@@ -11,8 +11,8 @@ android {
         applicationId = "jp.co.ckk.kiosk"
         minSdk = 29
         targetSdk = 35
-        versionCode = 11
-        versionName = "0.6.1"
+        versionCode = 12
+        versionName = "0.6.2"
 
         // メンテナンス退出 PIN（デバイスオーナー時、右上 5 タップ → PIN 入力）。
         // 既定値のまま配布しないこと — ~/.gradle/gradle.properties（コミット対象外）に

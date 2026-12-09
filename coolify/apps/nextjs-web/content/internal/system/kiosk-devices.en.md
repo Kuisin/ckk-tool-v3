@@ -9,7 +9,7 @@ Operation code **KD11**. Registers and manages the shared plant-floor tablets (k
 > The entry permission for this app is the code **`kiosk`**. Listing, details, editing names etc. and placing floor-map pins need only `kiosk`. The following are privileged operations: request them in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21) and you can perform them only during the period another person approves (system administrators pass straight through).
 >
 > - **`kiosk_device`** — creating a profile, linking, activating, **re-enabling**, unlinking, revoking (also linking / activating management displays, and unlinking / revoking / deleting them). **Disabling needs no approval** (it reduces access, so it passes straight through — a suspicious device can be stopped at once; `kiosk_device` UPDATE is still required). **Deleting** an awaiting-link profile also needs no approval (`kiosk` DELETE)
-> - **`kiosk_secret`** — revealing the exit PIN, the PIN history, the PIN a device holds and the device settings code; regenerating the settings code; resetting the device key
+> - **`kiosk_secret`** — revealing the device unlock code, the device unlock code history, the PIN a device holds and the app settings code; regenerating the app settings code; resetting the device key
 >
 >  All operations are recorded in the audit log.
 
@@ -75,15 +75,15 @@ If the code expires, have the tablet display it again and retry. Only profiles i
 - **利用者 (Current user)** … the user currently logged in on that device.
 - The value with a 🔑 under the device name is the device app's **attestation key** (fingerprint).
 - **端末区分** (Device type) … the automatic ownership judgment (Company (managed device) / Company (in-house network) / Unmanaged / Undetermined). The tooltip shows the basis. Display only — never used for access control.
-- Click a row to open the **device detail** page. Its tabs are 「PIN・設定コード」 (PIN and settings code), 「端末情報」 (Device information — ownership and its basis, key fingerprint, last IP / IP when linked, signed device profile), 「利用状況」 (Usage — recent users, usage history), and 「認証エラー」 (Authentication errors — logins rejected on this device). The row menu's **利用履歴** (Usage history) also opens the history.
+- Click a row to open the **device detail** page. Its tabs are 「設定コード・解除コード」 (Settings and unlock codes), 「端末情報」 (Device information — ownership and its basis, key fingerprint, last IP / IP when linked, signed device profile), 「利用状況」 (Usage — recent users, usage history), and 「認証エラー」 (Authentication errors — logins rejected on this device). The row menu's **利用履歴** (Usage history) also opens the history.
 - Two bands at the top show the approval status for `kiosk_secret` and `kiosk_device`.
 
-## Editing and the device settings code
+## Editing and the app settings code
 
 - **編集** (Edit) changes the name (Japanese + 「多言語」 translations), site, location, **default work location**, and **login screen language** (the language of the pre-login screens; Japanese when unset). **Changing the site removes the pin from the floor map** (maps are per site).
 - **Default work location** (optional) … the work location recorded automatically onto the work actuals from this device when a step is started or resumed. Only **work locations of the device's plant** (plus locations in groups with no plant set) can be chosen, and it is **cleared when the plant is changed**.
-- The **device settings code** (6 digits) and the **maintenance PIN** (shared by all devices, auto-rotated daily at 4:00) are shown on the **device detail page under "PIN・設定コード"**. Revealing them requires a confirmation and **is recorded in the audit log** (auto-hidden after 60 s). The settings code can also be **regenerated** there.
-- Device settings such as the default work location can also be changed from the tablet-side **device settings screen** (5 taps at the bottom left of the screen → unlock with the device settings code). When the 「**作業場所の制限**」 (restrict work location) toggle on the same screen is ON, steps whose work locations are restricted in the process-step master **can only be started / resumed when this device's default work location is among the allowed ones** (they are blocked at non-allowed locations; even when OFF, a non-allowed location is never recorded onto the actuals).
+- The **app settings code** (6 digits) and the **device unlock code** (shared by all devices, auto-rotated daily at 4:00) are shown on the **device detail page under "設定コード・解除コード"**. Revealing them requires a confirmation and **is recorded in the audit log** (auto-hidden after 60 s). The app settings code can also be **regenerated** there.
+- Device settings such as the default work location can also be changed from the tablet-side **device settings screen** (5 taps at the bottom left of the screen → unlock with the app settings code). When the 「**作業場所の制限**」 (restrict work location) toggle on the same screen is ON, steps whose work locations are restricted in the process-step master **can only be started / resumed when this device's default work location is among the allowed ones** (they are blocked at non-allowed locations; even when OFF, a non-allowed location is never recorded onto the actuals).
 
 ## Replacing or stopping a device
 

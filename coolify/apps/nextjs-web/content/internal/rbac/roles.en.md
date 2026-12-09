@@ -116,7 +116,7 @@ list that they cannot approve their own request.
 | `admin_manual` | Admin manual | HM21 Admin manual (this page) |
 | `system` | System admin | CP11 Price estimate settings / MP41 Product fields / MP44 Product types / ZA11 Apps / ZK11 Links / XO11 Order intake / XI11 AI provider / CN11 Notification email / XC11 Accounting export |
 | `kiosk` | Shared device admin | KD11 Devices / KD14 Shared device settings |
-| `kiosk_secret` | Shared device secrets | Revealing the exit PIN, PIN history, device setup code (**privileged**) |
+| `kiosk_secret` | Shared device secrets | Revealing the device unlock code, device unlock code history, app settings code (**privileged**) |
 | `kiosk_device` | Granting device access | Enrolling and revoking devices (**privileged**) |
 | `kiosk_card` | QR card issue / PIN | KC11 QR cards (**privileged**) |
 | `personal_data` | Personal data access | ZL11 Activity log / ZL14 Login history (**privileged**) |

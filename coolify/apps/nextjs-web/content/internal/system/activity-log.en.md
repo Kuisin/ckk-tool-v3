@@ -25,7 +25,7 @@ Every time business data is saved, an entry is recorded automatically with befor
 - **Delete** — a record was deleted.
 - **Seed** / **Migration** — initial data loads and migrations performed by the system.
 
-- **View** / **Export** — only some "looking" operations that involve secrets or personal data are recorded individually (revealing a shared-device PIN or settings code, opening a login-record detail, a document viewed in the partner portal = View / exporting form responses, a response PDF, a QR card sheet = Export).
+- **View** / **Export** — only some "looking" operations that involve secrets or personal data are recorded individually (revealing a shared-device PIN or app settings code, opening a login-record detail, a document viewed in the partner portal = View / exporting form responses, a response PDF, a QR card sheet = Export).
 
 Other view-only operations, such as browsing or downloading a document PDF, are not recorded.
 

@@ -16,7 +16,7 @@ So these operations are off by default. You turn one on for a short time, with a
 
 A request is made for one of the following six "permissions". Within it, you choose the operations you want one by one.
 
-- **共有端末の秘密** (Shared-device secrets) … showing or regenerating the maintenance exit PIN, PIN history and device settings code, resetting a device key, and so on ([Devices](/manual/en/operations/kiosk/kiosk-device/user)).
+- **共有端末の秘密** (Shared-device secrets) … showing or regenerating the device unlock code, device unlock code history and app settings code, resetting a device key, and so on ([Devices](/manual/en/operations/kiosk/kiosk-device/user)).
 - **端末アクセスの付与** (Granting device access) … creating, linking, enabling, stopping and revoking shared devices and displays, and so on ([Devices](/manual/en/operations/kiosk/kiosk-device/user)).
 - **QRカードの発行・PIN** (QR card issue and PIN) … issuing, assigning and revoking QR cards, resetting PINs, printing card sheets, and so on ([QR cards](/manual/en/operations/kiosk/kiosk-card/user)).
 - **個人データの閲覧** (Personal data access) … the detail of a login record, and the cross-document search and detail of the activity log ([Login History](/manual/en/operations/system/login-history/user), [Activity Log](/manual/en/operations/system/activity-log/user)).
