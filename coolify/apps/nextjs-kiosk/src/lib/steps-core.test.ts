@@ -18,11 +18,13 @@ import {
   deriveSuccessFromList,
   dispositionTotals,
   formatElapsed,
+  formatElapsedClock,
   inspectionOutcome,
   isDefectEntryComplete,
   isReasonEntryComplete,
   isReasonEntryCountable,
   missingRequiredItems,
+  plannedRatio,
   quantitiesFromList,
   quantityFormDefaults,
   type SortableStep,
@@ -477,5 +479,25 @@ describe("isDefectEntryComplete", () => {
     expect(isDefectEntryComplete({ defectTypeId: 1, description: "  " })).toBe(
       false,
     );
+  });
+});
+
+describe("formatElapsedClock", () => {
+  it("常に 時:分:秒 で出す", () => {
+    expect(formatElapsedClock(0)).toBe("0:00:00");
+    expect(formatElapsedClock(65 * 1000)).toBe("0:01:05");
+    expect(formatElapsedClock((2 * 3600 + 3 * 60 + 4) * 1000)).toBe("2:03:04");
+    expect(formatElapsedClock(-5)).toBe("0:00:00");
+  });
+});
+
+describe("plannedRatio", () => {
+  it("予定時間に対する割合。超過は 1 を超える", () => {
+    expect(plannedRatio(30 * 60 * 1000, 1)).toBeCloseTo(0.5);
+    expect(plannedRatio(90 * 60 * 1000, 1)).toBeCloseTo(1.5);
+  });
+  it("予定が無い・0 以下なら null", () => {
+    expect(plannedRatio(1000, null)).toBeNull();
+    expect(plannedRatio(1000, 0)).toBeNull();
   });
 });
