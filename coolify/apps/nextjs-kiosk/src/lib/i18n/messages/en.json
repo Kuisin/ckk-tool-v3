@@ -443,6 +443,12 @@
       "path": "Route taken",
       "pathHint": "A branch merges before this step, so the processing state is not unique. Confirm the route the parts took.",
       "recommended": "Recommended (main line)"
+    },
+    "timer": {
+      "label": "Work time",
+      "planned": "Planned {t}",
+      "over": "{t} over plan",
+      "concurrent": "{n} at once — counted at 1/{n}"
     }
   },
   "deviceError": {

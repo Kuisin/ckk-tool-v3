@@ -2156,7 +2156,7 @@ export const shots: Shot[] = [
     // ログイン後のアプリ一覧（ランチャー）
     id: "kiosk-home-01",
     // ヘッダーの時計と作業経過時間は実時刻由来 — 塗りつぶして決定的にする
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/start/user",
     app: "kiosk",
     path: "/login",
@@ -2170,7 +2170,7 @@ export const shots: Shot[] = [
     // 本日の担当工程一覧
     id: "kiosk-steps-01",
     // ヘッダーの時計と作業経過時間は実時刻由来 — 塗りつぶして決定的にする
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/steps/user",
     app: "kiosk",
     path: "/login",
@@ -2184,7 +2184,7 @@ export const shots: Shot[] = [
     // 工程の詳細（開始・一時停止・完了のボタンが出る画面）
     id: "kiosk-step-detail-01",
     // ヘッダーの時計と作業経過時間は実時刻由来 — 塗りつぶして決定的にする
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/steps/user",
     app: "kiosk",
     path: "/login",
@@ -2280,7 +2280,7 @@ export const shots: Shot[] = [
     // 作業場所パネル — 実績に記録される場所（端末既定 or QR 読み取り）。
     // #9001 段加工は demo_shot が作業中（WORKING）なので読み取りボタンが出る。
     id: "kiosk-step-location-01",
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/steps/user",
     app: "kiosk",
     path: "/login",
@@ -2864,7 +2864,7 @@ export const shots: Shot[] = [
   {
     // 共有端末: 指示書一覧（承認済み・進行中。端末の拠点で絞る）
     id: "kiosk-wo-list-01",
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/wo-list/user",
     app: "kiosk",
     path: "/login",
@@ -2877,7 +2877,7 @@ export const shots: Shot[] = [
   {
     // 共有端末: 一覧から開いた指示書の工程（左上が「指示書一覧へ」になる）
     id: "kiosk-wo-list-steps-01",
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/wo-list/user",
     app: "kiosk",
     path: "/login",
@@ -3039,7 +3039,7 @@ export const shots: Shot[] = [
   {
     // 上の帯の名前を押したメニュー（文字の大きさ・言語・ログアウト）
     id: "kiosk-header-menu-01",
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/start/user",
     app: "kiosk",
     path: "/login",
@@ -3062,7 +3062,7 @@ export const shots: Shot[] = [
   {
     // 工程の画面で「不良を記録」を開いたところ（段加工 = demo_shot が作業中）
     id: "kiosk-step-defect-01",
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/steps/user",
     app: "kiosk",
     path: "/login",
@@ -3076,7 +3076,7 @@ export const shots: Shot[] = [
   {
     // 作業場所の工程 — 端末の既定の作業場所（NC旋盤 1号機）に待っている工程
     id: "kiosk-work-location-01",
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/work-location/user",
     app: "kiosk",
     path: "/login",
@@ -3122,7 +3122,7 @@ export const shots: Shot[] = [
   // ── 共有端末: 検査承認 / 最終検査（kiosk-shot-seed の指示書 #9005）─────────
   {
     id: "kiosk-step-inspection-approval-01",
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/steps/user",
     app: "kiosk",
     path: "/login",
@@ -3134,7 +3134,7 @@ export const shots: Shot[] = [
   },
   {
     id: "kiosk-step-final-inspection-01",
-    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "[data-elapsed]"],
     docPage: "operations/kiosk/steps/user",
     app: "kiosk",
     path: "/login",

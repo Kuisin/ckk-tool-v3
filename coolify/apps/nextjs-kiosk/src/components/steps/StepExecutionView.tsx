@@ -61,7 +61,6 @@ import { REGRIND_RECEIPT_STEP_CODE } from "@/lib/workflow-core";
 import { ActivityMonitor } from "../ActivityMonitor";
 import { useI18n } from "../I18nProvider";
 import { QrScannerView } from "../QrScannerView";
-import { LiveElapsed } from "./LiveElapsed";
 import { NumberStepper } from "./NumberStepper";
 import { StepDefectForm } from "./StepDefectForm";
 import { StepFinalInspectionForm } from "./StepFinalInspectionForm";
@@ -70,6 +69,7 @@ import { StepInspectionForm } from "./StepInspectionForm";
 import { StepProgramsSection } from "./StepProgramsSection";
 import { isQuantityFormValid, StepQuantityForm } from "./StepQuantityForm";
 import { StepSeriesMemoSection } from "./StepSeriesMemoSection";
+import { StepTimerPanel } from "./StepTimerPanel";
 import {
   EMPTY_WIP_DRAFT,
   type KioskWipRecordingView,
@@ -350,19 +350,20 @@ export function StepExecutionView({
                   })}
                 </Text>
               )}
-              {(working || paused) && (
-                <Text c="dimmed" size="sm">
-                  {m.steps.card.elapsedLabel}{" "}
-                  <LiveElapsed
-                    baseMs={step.workedMs}
-                    rate={1 / step.openConcurrentCount}
-                    running={working}
-                  />
-                </Text>
-              )}
             </Group>
           </Stack>
         </Paper>
+
+        {/* 作業時間 — 作業中・一時停止中は大きく出す（離れた位置からも読めるように）。
+            以前はこのカードの中の小さな「作業 1:23」だけだった。 */}
+        {(working || paused) && (
+          <StepTimerPanel
+            concurrentCount={step.openConcurrentCount}
+            plannedWorkHours={step.plannedWorkHours}
+            running={working}
+            workedMs={step.workedMs}
+          />
+        )}
 
         {/* 加工プログラム — 指示書の図面の版から、この工程の分（機械一致が先頭） */}
         <StepProgramsSection programs={programs} stepId={step.stepId} />

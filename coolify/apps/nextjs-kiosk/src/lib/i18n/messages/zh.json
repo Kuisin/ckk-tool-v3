@@ -443,6 +443,12 @@
       "path": "经过的路径",
       "pathHint": "此工序之前有分支汇合，加工状态无法唯一确定。请确认物品经过的路径。",
       "recommended": "推荐（主线）"
+    },
+    "timer": {
+      "label": "作业时间",
+      "planned": "计划 {t}",
+      "over": "超出计划 {t}",
+      "concurrent": "同时 {n} 件，按 1/{n} 计入"
     }
   },
   "deviceError": {
