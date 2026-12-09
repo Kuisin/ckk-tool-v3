@@ -114,7 +114,7 @@ Permissions fall into four kinds. To see which you hold, open [My permissions](/
 
 | Permission | Code | What it covers |
 | --- | --- | --- |
-| Shared device secrets | `kiosk_secret` | Reveal the maintenance-exit PIN, PIN history and device settings code; regenerate codes and reset the device key. |
+| Shared device secrets | `kiosk_secret` | Reveal the device unlock code, its history and the app settings code; regenerate codes and reset the device key. |
 | Shared device enrolment | `kiosk_device` | Create, link, activate, disable and revoke device profiles. Adding a device grants access. |
 | Shared device card issuance | `kiosk_card` | See the card list. Issuing, assigning, revoking, resetting PINs and printing sheets need approval. |
 | Personal data access | `personal_data` | Open login and activity history. Details (IP, device signature) and cross-document search need approval. Per-document history tabs are not restricted by this. |

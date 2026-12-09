@@ -16,7 +16,7 @@ PIN 和卡片本身就是钥匙。能看到钥匙的人越多，就越难弄清�
 
 申请按以下 6 种「权限」分别提出，再从中逐项选择要进行的操作。
 
-- **共有端末の秘密**（共用终端的机密）… 显示或重新生成维护退出 PIN・PIN 历史・终端设置代码，重置终端密钥等（[终端](/manual/zh/operations/kiosk/kiosk-device/user)）。
+- **共有端末の秘密**（共用终端的机密）… 显示或重新生成终端解锁代码・终端解锁代码历史・应用设置代码，重置终端密钥等（[终端](/manual/zh/operations/kiosk/kiosk-device/user)）。
 - **端末アクセスの付与**（授予终端访问）… 共用终端和显示屏的创建・关联・启用・停止・撤销等（[终端](/manual/zh/operations/kiosk/kiosk-device/user)）。
 - **QRカードの発行・PIN**（二维码卡发放・PIN）… 二维码卡的发放・分配・失效、PIN 重置、台纸打印等（[二维码卡](/manual/zh/operations/kiosk/kiosk-card/user)）。
 - **個人データの閲覧**（个人数据查看）… 登录历史的明细，操作历史的跨单据检索与明细（[登录历史](/manual/zh/operations/system/login-history/user)・[操作历史](/manual/zh/operations/system/activity-log/user)）。

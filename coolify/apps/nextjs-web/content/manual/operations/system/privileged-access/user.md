@@ -16,7 +16,7 @@ PIN やカードは、それ自体が鍵です。鍵を見られる人を増や�
 
 申請は、次の 6 つの「権限」ごとに出します。その中から、行いたい操作を 1 つずつ選びます。
 
-- **共有端末の秘密** … メンテナンス退出 PIN・PIN 履歴・端末設定コードの表示や作り直し、端末の鍵のリセットなど（[端末](/manual/ja/operations/kiosk/kiosk-device/user)）。
+- **共有端末の秘密** … 端末解除コード・端末解除コードの履歴・アプリ設定コードの表示や作り直し、端末の鍵のリセットなど（[端末](/manual/ja/operations/kiosk/kiosk-device/user)）。
 - **端末アクセスの付与** … 共有端末やディスプレイの登録・リンク・有効化・停止・取り消しなど（[端末](/manual/ja/operations/kiosk/kiosk-device/user)）。
 - **QRカードの発行・PIN** … QRカードの発行・割り当て・失効・PIN のリセット・台紙の印刷など（[QRカード](/manual/ja/operations/kiosk/kiosk-card/user)）。
 - **個人データの閲覧** … ログイン履歴の詳細、操作履歴の横断検索と詳細（[ログイン履歴](/manual/ja/operations/system/login-history/user)・[操作履歴](/manual/ja/operations/system/activity-log/user)）。

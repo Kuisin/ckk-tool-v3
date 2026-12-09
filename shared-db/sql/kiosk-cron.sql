@@ -41,6 +41,12 @@ SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'kiosk_unlock_pin_ro
 -- （「この時刻に有効だった PIN」を 1 本の物差しで引けるようにするため）。
 -- 保持期間 400 日 — login_attempts の失敗行と同じ既定。1 日 1 行なので容量は
 -- 問題にならない。刈り取りはこのジョブの本体（最後の DELETE）。
+--
+-- **source = 'initial' の行は刈らない。** これは APK に組み込まれた初期コード
+-- （ビルド時の KIOSK_UNLOCK_PIN — 一度も同期できていない端末が受け付ける値）を
+-- rotated_at = 2000-01-01 で置いた 1 行で、KD11 が「初期コード」として出す。
+-- 値は秘密なのでリポジトリには入れず、DB に直接入れてある（ビルドの値を変えたら
+-- この行も直すこと）。日付で刈ると次の 4:00 に消える。
 SELECT cron.schedule('kiosk_unlock_pin_rotate', '0 19 * * *', $job$
   WITH rotated AS (
     INSERT INTO app.system_settings (key, value, description, updated_at)
@@ -59,6 +65,7 @@ SELECT cron.schedule('kiosk_unlock_pin_rotate', '0 19 * * *', $job$
   )
   DELETE FROM app.kiosk_unlock_pins
   WHERE rotated_at < now() - interval '400 days'
+    AND source <> 'initial'
 $job$);
 
 -- 位置ログの保持期間: 90 日（毎日 JST 3:30 = GMT 18:30 に削除。

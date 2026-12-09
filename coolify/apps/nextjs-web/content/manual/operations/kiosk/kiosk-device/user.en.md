@@ -145,39 +145,45 @@ Near the top you will see online, user, last activity, site, location, link date
 
 - 「**GPS 位置（最新）**」 (GPS position (latest)) … the newest position received from the tablet. Press it to open a map. When nothing has been received, it shows 「**未取得**」 (Not received).
 
-Below that are four tabs: 「**PIN・設定コード**」 (PIN and settings code), 「**端末情報**」 (Device information), 「**利用状況**」 (Usage), and 「**認証エラー**」 (Authentication errors).
+Below that are four tabs: 「**設定コード・解除コード**」 (Settings and unlock codes), 「**端末情報**」 (Device information), 「**利用状況**」 (Usage), and 「**認証エラー**」 (Authentication errors).
 
-### PIN and setting codes
+### Settings and unlock codes
 
-There are 2 numbers for operating the tablet on the floor. Both are normally hidden as "••••••"; to see one, press 「**表示**」 (Show), then press 「**表示**」 again on the confirmation screen. They hide again after 60 seconds. Seeing them needs approval.
+There are 2 numbers for operating the tablet on the floor, listed with the more frequently used one first. Both are normally hidden as "••••••"; to see one, press 「**表示**」 (Show), then press 「**表示**」 again on the confirmation screen. They hide again after 60 seconds. Seeing them needs approval.
 
-- 「**メンテナンス PIN（全端末共通・毎日 4:00 自動更新）**」 (Maintenance PIN (same for all devices, updated automatically at 4:00 every day)) … a number that temporarily removes the tablet's screen lock so it can be used freely. Use it when changing Wi-Fi settings, for example. Tap the **top right** of the device screen 5 times in a row and an input box appears.
-- 「**端末設定コード（この端末・左下 5 タップ用）**」 (Device setting code (this device only, for 5 taps at the bottom left)) … a number for that one tablet only. Tap the **bottom left** of the device screen 5 times in a row and the device settings screen opens; unlock it with this number. Use it when resetting a device or connecting it again. Press 「**再生成**」 (Regenerate) to get a new number — **the previous number then stops working**.
+#### App settings code
 
-> ⚠️ Pressing 「**表示**」 is recorded. Tell the numbers only to the staff on the floor, and do not post them on a wall or similar.
+「**アプリ設定コード**」 (App settings code) is a number for that one tablet only. Tap the **bottom left** of the device screen 5 times in a row and the app settings screen opens; unlock it with this number. Use it to change the default work location, or to reset or re-link the device. Press 「**再生成**」 (Regenerate) to get a new number — **the previous number then stops working**.
 
-#### The maintenance PIN for a tablet that has lost its connection
+#### Device unlock code
 
-The maintenance PIN changes at 4:00 every day, but **a tablet keeps the number it had the last time it could talk to the server**. A tablet with no Wi-Fi cannot receive the new number, so the number shown on this screen right now will not open it.
+「**端末解除コード**」 (Device unlock code) temporarily unlocks the tablet so you can open Android settings (Wi-Fi etc.). Tap the **top right** of the device screen 5 times in a row and an input box appears.
 
-In that case press 「**表示**」 (Show) under 「**この端末が保持している PIN**」 (The PIN this device is holding). It shows the number **last handed to that tablet**. This is the delivery record, not a guess, so it is the number to enter.
+What is shown here is **the number that actually works on this tablet**. The number is shared by all devices and changes at 4:00 every day; a connected tablet receives the new one within about 30 seconds. The server records it only after the tablet confirms it has saved it — it is a delivery record, not a guess. The badge next to the name tells you the state without revealing the number.
 
-Below it is 「**最終同期**」 (Last sync). A tablet showing 「**未同期**」 (Never synced) has not once received a number. The server then has no number for it — it is still on the one built into the app, so check the app's build settings. Reasons a tablet shows 未同期 include:
+| Badge | Meaning |
+|---|---|
+| **最新** (Latest) | It has the current shared number. Enter the number shown and it opens |
+| **最新のコードは未受信** (Latest code not received yet) | It still has the previous number (no Wi-Fi, switched off, etc.). **Enter the number shown — the one this tablet holds.** The current shared number appears smaller below it, but it will not open this tablet |
+| **未同期** (Never synced) | It has never received a number. It still uses the **initial code** built into the app. Press 「**表示**」 (Show) and it appears marked 「**初期コード**」 (Initial code) — enter that |
+
+Reasons a tablet shows 未同期 include:
 
 - The tablet is not linked, or its device period (30 days) has expired
-- The installed app is old and has no PIN fetch (before v0.5.3)
+- The installed app is old (apps before v0.6.1 may fail to receive the number once their device check has expired)
 
-Pressing 「**履歴**」 (History) still lists the past numbers with the period each was valid for. Use it for older tablets that have no per-device record.
+Press 「**解除コードの履歴**」 (Unlock code history) to list past numbers with the period each was valid for; the number this tablet holds is marked 「**この端末が保持**」 (Held by this device).
 
-- 400 days are kept. A tablet that has been off longer than that cannot be opened with a PIN — connect it to a PC over USB to release it, or set it up again from scratch.
-- Pressing 「**表示**」 and 「**履歴**」 is also recorded.
+- 400 days are kept. A tablet that has been off longer than that cannot be opened with a code — connect it to a PC over USB to release it, or set it up again from scratch.
+
+> ⚠️ Pressing 「**表示**」 and 「**解除コードの履歴**」 is recorded. Tell the numbers only to the staff on the floor, and do not post them on a wall or similar.
 
 ### Device information
 
 The tablet's identity is listed here.
 
 - 「**端末区分**」 (Device type) and 「**判定根拠**」 (Basis for the decision) … the automatic judgment of whether it is a company device, and its basis.
-- 「**鍵フィンガープリント**」 (Key fingerprint) … the mark of the per-device key used to confirm that the tablet is the genuine one. When it has not been decided yet, it shows 「**未束縛**」 (Not bound).
+- 「**鍵フィンガープリント**」 (Key fingerprint) … the mark of the per-device key used to confirm that the tablet is the genuine one. When it has not been decided yet, it shows 「**未束縛**」 (Not bound). The value is hidden by default (`••••••`); press 「**表示**」 (Show) to see it for 60 seconds. Revealing it is recorded in the activity log. The device list only shows 「🔑 鍵 束縛済み」 (Key bound).
 - 「**最終 IP（最後に観測）**」 (Last IP (most recently seen)) and 「**リンク時 IP**」 (IP when linked) … the address (IP address) the tablet connected from.
 - 「**プロファイル取得**」 (Fetch the profile) … information sent by the dedicated app (v0.6.0 or later), such as manufacturer, model, app version, and USB debugging state. If a setting needs attention, 「**この端末で気をつける点**」 (Things to watch for on this device) appears. On tablets with an older app it stays blank.
 
@@ -266,10 +272,10 @@ Where it sits inside the site. Placing a pin on the floor map also shows its pos
 The work location (machine / area) automatically recorded on work actuals when a step is **started or resumed** on this tablet. Set it to where the tablet is physically placed. Only work locations belonging to the device's site (or groups with no site) can be selected.
 
 - Changing the site clears the default work location
-- It can also be changed from the tablet's **device settings screen** (tap the bottom left 5 times → settings code). The "restrict work location" toggle on the same screen, when ON, only lets the device start/resume steps whose allowed work locations include the device's default
+- It can also be changed from the tablet's **device settings screen** (tap the bottom left 5 times → app settings code). The "restrict work location" toggle on the same screen, when ON, only lets the device start/resume steps whose allowed work locations include the device's default
 - If work actually happened elsewhere, scanning a work-location QR code on the step execution screen overrides the location on that actual record
 
-The device settings screen on the tablet looks like this (it opens after entering the settings code):
+The device settings screen on the tablet looks like this (it opens after entering the app settings code):
 
 ![The device settings screen (default work location and the restriction toggle)](../../../assets/screenshots/kiosk-device-settings-01.png)
 
@@ -324,11 +330,11 @@ Holding the permission is not enough for the operations below. You **request the
 
 | Operation | Permission | What it unlocks |
 | --- | --- | --- |
-| Reveal maintenance PIN | Shared device secrets（`kiosk_secret`）— View | Shows the shared maintenance-exit PIN in clear text. With it, anyone can leave the shared-device app for Android settings on any device. |
-| Reveal PIN history | Shared device secrets（`kiosk_secret`）— View | Lists up to 400 days of past exit PINs — needed for offline devices, but broader than the current value. |
-| Reveal the PIN a device holds | Shared device secrets（`kiosk_secret`）— View | Shows the exit PIN last delivered to that device — used to open an offline tablet. |
-| Reveal device settings code | Shared device secrets（`kiosk_secret`）— View | Shows the code that unlocks that device's hidden settings screen. |
-| Regenerate device settings code | Shared device secrets（`kiosk_secret`）— Update | Issues a new settings code; anyone holding the old one loses access. |
+| Reveal the device unlock code | Shared device secrets（`kiosk_secret`）— View | Shows the device unlock code shared by all devices in clear text. With it, anyone can leave the shared-device app for Android settings on any device. |
+| Reveal device unlock code history | Shared device secrets（`kiosk_secret`）— View | Lists up to 400 days of past device unlock codes — needed for offline devices, but broader than the current value. |
+| Reveal the device unlock code a device holds | Shared device secrets（`kiosk_secret`）— View | Shows the device unlock code last delivered to that device — used to open an offline tablet. |
+| Reveal the app settings code | Shared device secrets（`kiosk_secret`）— View | Shows the code that unlocks that device's hidden settings screen. |
+| Regenerate the app settings code | Shared device secrets（`kiosk_secret`）— Update | Issues a new app settings code; anyone holding the old one loses access. |
 | Reset device attestation key | Shared device secrets（`kiosk_secret`）— Update | Clears the attestation binding so the next device to connect is trusted (TOFU). Only for hardware replacement. |
 | Create device profile | Shared device enrolment（`kiosk_device`）— Create | Creates the slot a new tablet can be linked into. |
 | Link a device | Shared device enrolment（`kiosk_device`）— Update | Binds real hardware to a profile and issues its device token. |

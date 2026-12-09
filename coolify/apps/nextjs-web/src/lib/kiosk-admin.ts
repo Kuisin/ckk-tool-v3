@@ -263,8 +263,20 @@ export interface KioskDeviceRow {
   unlockPinSyncedAt: string | null;
   /** そのとき受け取った PIN の rotated_at（履歴の行を引くキー）。 */
   unlockPinRotatedAt: string | null;
-  /** アテステーション鍵の SHA-256（未束縛は null）。 */
-  fingerprint: string | null;
+  /**
+   * 端末が持っている PIN と全端末共通の現行 PIN の関係（値を見せずに出せる状態）。
+   *   CURRENT  — 現行 PIN の受け取りを確認済み
+   *   OUTDATED — 前の PIN のまま（端末が受け付けるのはそちら）
+   *   NEVER    — 一度も受け取っていない（ビルド時の既定 PIN のまま）
+   * 時刻はミリ秒で比べる（DB は µs・記録は ms に切り捨て — kiosk の unlock-pin-core と同じ）。
+   */
+  unlockPinStatus: "CURRENT" | "OUTDATED" | "NEVER";
+  /**
+   * アテステーション鍵が束縛済みか。**フィンガープリントそのものは画面に送らない**
+   * — 既定は伏せ、「表示」で revealDeviceFingerprint（監査ログに残る）を通して出す。
+   * 秘密ではない（公開鍵のハッシュ）が、PIN と同じ見せ方に揃える（利用者の判断）。
+   */
+  keyBound: boolean;
   /** 所有区分（自動判定。判定根拠は ownershipSource）。 */
   ownership: DeviceOwnership;
   ownershipSource: string | null;
@@ -322,7 +334,32 @@ type DeviceWithIncludes = NonNullable<
   >
 >;
 
-function toDeviceRow(r: DeviceWithIncludes, now: number): KioskDeviceRow {
+function unlockPinStatusOf(
+  heldRotatedAt: Date | null,
+  currentRotatedAt: Date | null,
+): KioskDeviceRow["unlockPinStatus"] {
+  if (!heldRotatedAt) return "NEVER";
+  return currentRotatedAt &&
+    Math.floor(heldRotatedAt.getTime()) ===
+      Math.floor(currentRotatedAt.getTime())
+    ? "CURRENT"
+    : "OUTDATED";
+}
+
+/** 全端末共通の現行 PIN がいつ有効になったか（値は読まない）。 */
+async function currentUnlockPinRotatedAt(): Promise<Date | null> {
+  const row = await prisma.systemSetting.findUnique({
+    where: { key: "kiosk.unlock_pin" },
+    select: { updatedAt: true },
+  });
+  return row?.updatedAt ?? null;
+}
+
+function toDeviceRow(
+  r: DeviceWithIncludes,
+  now: number,
+  currentPinAt: Date | null,
+): KioskDeviceRow {
   return {
     id: r.id,
     // 表示用に多言語 JSON を解決（編集は nameJa/nameEn を別途返す）。
@@ -347,7 +384,8 @@ function toDeviceRow(r: DeviceWithIncludes, now: number): KioskDeviceRow {
     lastActivityAt: r.lastActivityAt?.toISOString() ?? null,
     unlockPinSyncedAt: r.unlockPinSyncedAt?.toISOString() ?? null,
     unlockPinRotatedAt: r.unlockPinRotatedAt?.toISOString() ?? null,
-    fingerprint: r.fingerprint,
+    unlockPinStatus: unlockPinStatusOf(r.unlockPinRotatedAt, currentPinAt),
+    keyBound: r.fingerprint != null,
     ownership: r.ownership,
     ownershipSource: r.ownershipSource,
     deviceProfile: toProfileSummary(r.deviceProfile),
@@ -382,11 +420,14 @@ function toDeviceRow(r: DeviceWithIncludes, now: number): KioskDeviceRow {
 
 export async function listKioskDevices(): Promise<KioskDeviceRow[]> {
   const now = Date.now();
-  const rows = await prisma.kioskDevice.findMany({
-    orderBy: [{ createdAt: "desc" }],
-    include: deviceInclude(now),
-  });
-  return rows.map((r) => toDeviceRow(r, now));
+  const [rows, currentPinAt] = await Promise.all([
+    prisma.kioskDevice.findMany({
+      orderBy: [{ createdAt: "desc" }],
+      include: deviceInclude(now),
+    }),
+    currentUnlockPinRotatedAt(),
+  ]);
+  return rows.map((r) => toDeviceRow(r, now, currentPinAt));
 }
 
 /** 端末詳細ページ用: 1 台分（存在しなければ null）。 */
@@ -394,11 +435,14 @@ export async function getKioskDevice(
   id: string,
 ): Promise<KioskDeviceRow | null> {
   const now = Date.now();
-  const row = await prisma.kioskDevice.findUnique({
-    where: { id },
-    include: deviceInclude(now),
-  });
-  return row ? toDeviceRow(row, now) : null;
+  const [row, currentPinAt] = await Promise.all([
+    prisma.kioskDevice.findUnique({
+      where: { id },
+      include: deviceInclude(now),
+    }),
+    currentUnlockPinRotatedAt(),
+  ]);
+  return row ? toDeviceRow(row, now, currentPinAt) : null;
 }
 
 // ── 利用履歴（セッションベース — LOGIN/LOGOUT イベントの対より正確） ─────────
