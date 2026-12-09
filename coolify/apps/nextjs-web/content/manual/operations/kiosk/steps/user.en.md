@@ -1,7 +1,7 @@
 ---
 title: "Shop-floor Tablet — Recording Work"
 description: "How to check today's work on the tablet and record the start, the finish, and the number of pieces."
-screenshots: [kiosk-steps-01, kiosk-step-detail-01, kiosk-step-location-01, kiosk-step-inspection-approval-01, kiosk-step-final-inspection-01, kiosk-step-defect-01]
+screenshots: [kiosk-steps-01, kiosk-step-start-01, kiosk-step-detail-01, kiosk-step-paused-01, kiosk-step-complete-01, kiosk-step-done-01, kiosk-step-blocked-01, kiosk-working-panel-01, kiosk-step-location-01, kiosk-step-inspection-approval-01, kiosk-step-final-inspection-01, kiosk-step-defect-01]
 ---
 In 「**工程実行**」 (Run step) on the tablet, you check the work given to you and record when you start and finish it. The operation code is `KT11`.
 
@@ -58,15 +58,22 @@ flowchart TD
 ## Starting the work
 
 1. From the list, press the card for the work you want to start.
-2. Press 「**工程開始**」 (Start step) at the bottom of the screen.
-3. On the 「工程を開始」 (Start step) screen, check the **受入数** (received quantity — how many pieces came into that step). The number carried over from the previous step is already filled in.
-4. If it is different from the real number, change the number.
-5. On steps that show a 「**ロット/伝票コード**」 (lot / slip code) box, enter the material lot or slip code. On "required" steps you cannot start without it; on "optional" steps it can stay empty. The code you enter is shown on the step card as 「ロット ◯◯」 (lot ◯◯).
-6. Press 「**開始する**」 (Start).
+2. In the 「**工程を開始**」 (Start step) box, check the **受入数** (received quantity — how many pieces came into that step). The number carried over from the previous step is already filled in, and 「**前工程からの想定は ◯ 本です**」 (expected ◯ pcs from the previous step) is shown below it.
+3. If it is different from the real number, change it with the − / ＋ buttons or by typing (「想定と異なる本数です（このまま開始できます）」 — "differs from the expected count, you can still start" — is shown, and you can still start).
+4. On steps that show a 「**ロット/伝票コード**」 (lot / slip code) box, enter the material lot or slip code. On "required" steps you cannot start without it; on "optional" steps it can stay empty. The code you enter is shown on the step card as 「ロット ◯◯」 (lot ◯◯).
+5. Press 「**工程開始**」 (Start step).
 
-![Step screen](../../../assets/screenshots/kiosk-step-detail-01.png)
+![A step not started yet (received quantity and 「工程開始」)](../../../assets/screenshots/kiosk-step-start-01.png)
 
-Once you start, the status changes to 「作業中」 (in progress) and the work time starts being counted.
+Once you start, the status changes to 「**作業中**」 (in progress) and the work time starts being counted. 「**一時停止**」 (Pause) and 「**工程完了**」 (Complete step) appear at the bottom of the screen.
+
+![A step in progress](../../../assets/screenshots/kiosk-step-detail-01.png)
+
+### When you cannot start (waiting on the previous step)
+
+If you open a step whose previous step is not finished yet, 「**前工程待ち**」 (waiting on previous step) is shown at the top right, along with 「**前工程が完了していないため開始できません**」 (cannot start — a previous step is not complete) and the reason. There is no 「工程開始」 button. Open it again after the previous step is completed.
+
+![A step waiting on the previous step](../../../assets/screenshots/kiosk-step-blocked-01.png)
 
 > 💡 You can also work on several steps at the same time. While you do, the working time is **divided by the number of steps you are working on at once** and recorded on each step (for example, two at once means the time counts half for each).
 
@@ -91,7 +98,9 @@ The top part of the step screen gathers the information you need for the work.
 - To stop partway, for example for a lunch break, press 「**一時停止**」 (Pause). The work time stops being counted.
 - To carry on, press 「**再開**」 (Resume).
 
-Even if you pause, the work time so far is kept. You can stop and restart as many times as you like.
+Even if you pause, the work time so far is kept. You can stop and restart as many times as you like. A paused step shows 「**一時停止中**」 (paused) at the top right. A step with an assigned person can be resumed only by that person; a step with no assigned person can be resumed by anyone.
+
+![A paused step (「再開」 and 「工程完了」)](../../../assets/screenshots/kiosk-step-paused-01.png)
 
 ## Recording the work location
 
@@ -117,7 +126,13 @@ The step screen has a 「**作業場所**」 (work location) box: **which machin
    - **本数** (number of pieces)
    - **詳細** (details, required) … describe in words what the defect was
 4. If a row has the type 「**半製品**」 (semi-finished), a 「**在庫に置く仕掛品**」 (WIP going to stock) block appears. Enter the actual current size in 「**仕上がり径 (mm)**」 (finished diameter) and 「**仕上がり長 (mm)**」 (finished length) (see "When you put semi-finished pieces into stock" below).
-5. Press 「**完了する**」 (Complete).
+5. Press 「**完了する**」 (Complete). To back out, press 「**キャンセル**」 (Cancel) to return to the step screen (nothing is recorded).
+
+![The 「工程を完了」 box (good quantity is calculated; add defects)](../../../assets/screenshots/kiosk-step-complete-01.png)
+
+A completed step shows 「**完了**」 (completed) at the top right, and the start and complete buttons no longer appear. The recorded quantities (received, good, semi-finished, scrapped) can be checked on the step cards in the work order's step list ([Work Order Scan](/manual/en/operations/kiosk/wo-scan/user), [Work Order List](/manual/en/operations/kiosk/wo-list/user)). After completion you cannot change the numbers or undo the completion from the tablet. To fix them, contact the office (steps can be rolled back from the office screens).
+
+![A completed step (no buttons)](../../../assets/screenshots/kiosk-step-done-01.png)
 
 > ⚠️ If the defects add up to more than the received quantity, you see 「**不良の合計（n）が受入数（n）を超えています**」 (the defect total, n, is more than the received quantity, n) and you cannot finish. Please check the numbers again. Also, if a defect line is missing its type or details, you see 「**不良の各行に種類と詳細を入力してください**」 (enter a type and details on every defect line). Fill in every line before finishing.
 
@@ -220,6 +235,9 @@ Press 「**工程一覧へ**」 (Back to steps) to return to the original list.
 While you are working on more than one step, a round 「**作業中 n件**」 (n in progress) button stays in the bottom right corner of the screen. You can always check which steps you currently hold, without going back to the list.
 
 - Press it, and the steps in progress are shown as cards, with the step name, work order number, and elapsed time.
+
+![Steps in progress, opened from 「作業中 n 件」](../../../assets/screenshots/kiosk-working-panel-01.png)
+
 - Press a card to jump straight to that step's recording screen.
 - It disappears when nothing is in progress.
 

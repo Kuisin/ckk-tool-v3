@@ -139,4 +139,64 @@ FROM app.inspection_template_items i WHERE i.template_id = 9101
   AND NOT EXISTS (SELECT 1 FROM app.inspection_record_items x
                    WHERE x.inspection_record_id = 'dc016000-0000-4000-8000-000000000001'::uuid);
 
+-- ── 指示書 #9006 / #9007（共有端末の「工程の状態」ごとの撮影用）──────────────
+-- 工程実行の画面は工程の状態で出るボタンが変わる（未着手 = 開始 / 作業中 =
+-- 一時停止・完了 / 一時停止中 = 再開）。#9001 は作業中と前工程待ちしか持たず、
+-- 動かすと Web 側の撮影がずれるので、撮影専用に 2 本足す（#9005 と同じく
+-- 拠点なし・作業計画なし — 既存の一覧に出さず、/steps/<id> で直接開いて撮る）:
+--   #9006  素材出し ✓ → 切断 ○（未着手・開始できる）
+--   #9007  素材出し ✓ → 切断 ●（一時停止中 = 作業中・ロックなし）
+INSERT INTO app.work_orders (id, work_order_number, legacy_number, product_item_id, type,
+  planned_quantity, status, approval_status,
+  requested_at, requested_by, approved_at, approved_by, started_at,
+  history, created_by, created_at, updated_at)
+SELECT v.id, v.num, v.legacy, 9001, 'MANUFACTURE'::app."WORK_ORDER_TYPE", 30,
+   'IN_PROGRESS'::app."WORK_ORDER_STATUS", 'APPROVED'::app."WORK_ORDER_APPROVAL_STATUS",
+   '2026-07-18T09:00:00+09', 'a0b1c2d3-0000-4000-8000-000000005107'::uuid,
+   '2026-07-18T14:00:00+09', '00000000-0000-0000-0000-000000000000'::uuid,
+   '2026-07-19T08:30:00+09',
+   '[{"action": "CREATE", "user": "a0b1c2d3-0000-4000-8000-000000005107", "at": "2026-07-18T08:30:00+09:00"},
+     {"action": "APPROVE_FINAL", "user": "00000000-0000-0000-0000-000000000000", "at": "2026-07-18T14:00:00+09:00"},
+     {"action": "START", "user": "a0b1c2d3-0000-4000-8000-000000005107", "at": "2026-07-19T08:30:00+09:00"}]'::jsonb,
+   'a0b1c2d3-0000-4000-8000-000000005107'::uuid,
+   '2026-07-18T08:30:00+09', '2026-07-21T09:00:00+09'
+FROM (VALUES
+  ('dc000000-0000-4000-8000-000000009006'::uuid, 9006, 'WOR-202607-09006'),
+  ('dc000000-0000-4000-8000-000000009007'::uuid, 9007, 'WOR-202607-09007')
+) AS v(id, num, legacy)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO app.numbering_sequences (key, prefix, last_year_month, last_sequence, updated_at)
+VALUES ('WORK_ORDER', 'WO', NULL, 9007, '2026-07-21T09:00:00+09')
+ON CONFLICT (key) DO UPDATE
+  SET last_sequence = GREATEST(app.numbering_sequences.last_sequence, 9007);
+
+INSERT INTO app.work_order_steps (id, work_order_id, process_step_id, sort_order,
+  execution_location, status, input_quantity, output_success_quantity,
+  output_defect_semi_finished, output_defect_scrap, output_defect_rework,
+  started_at, started_by, completed_at, completed_by)
+VALUES
+  -- #9006: 素材出し ✓ → 切断 ○（未着手）
+  ('dc017000-0000-4000-8000-000000000001'::uuid, 'dc000000-0000-4000-8000-000000009006'::uuid,
+   (SELECT id FROM app.process_step_catalog WHERE code = 'MATERIAL_ISSUE'), 1,
+   'INTERNAL'::app."STEP_EXECUTION", 'COMPLETED'::app."STEP_STATUS", 30, 30, 0, 0, 0,
+   '2026-07-19T08:30:00+09', 'a0b1c2d3-0000-4000-8000-000000005107'::uuid,
+   '2026-07-19T08:45:00+09', 'a0b1c2d3-0000-4000-8000-000000005107'::uuid),
+  ('dc017000-0000-4000-8000-000000000002'::uuid, 'dc000000-0000-4000-8000-000000009006'::uuid,
+   (SELECT id FROM app.process_step_catalog WHERE code = 'CUTTING'), 2,
+   'INTERNAL'::app."STEP_EXECUTION", 'PENDING'::app."STEP_STATUS", NULL, NULL, NULL, NULL, NULL,
+   NULL, NULL, NULL, NULL),
+  -- #9007: 素材出し ✓ → 切断 ●（一時停止中 — 一時停止は状態値ではなく、作業中で
+  -- ロック（session_locked_by）が無いことで表す）
+  ('dc018000-0000-4000-8000-000000000001'::uuid, 'dc000000-0000-4000-8000-000000009007'::uuid,
+   (SELECT id FROM app.process_step_catalog WHERE code = 'MATERIAL_ISSUE'), 1,
+   'INTERNAL'::app."STEP_EXECUTION", 'COMPLETED'::app."STEP_STATUS", 30, 30, 0, 0, 0,
+   '2026-07-19T08:30:00+09', 'a0b1c2d3-0000-4000-8000-000000005107'::uuid,
+   '2026-07-19T08:45:00+09', 'a0b1c2d3-0000-4000-8000-000000005107'::uuid),
+  ('dc018000-0000-4000-8000-000000000002'::uuid, 'dc000000-0000-4000-8000-000000009007'::uuid,
+   (SELECT id FROM app.process_step_catalog WHERE code = 'CUTTING'), 2,
+   'INTERNAL'::app."STEP_EXECUTION", 'IN_PROGRESS'::app."STEP_STATUS", 30, NULL, NULL, NULL, NULL,
+   '2026-07-19T09:00:00+09', 'a0b1c2d3-0000-4000-8000-000000005107'::uuid, NULL, NULL)
+ON CONFLICT (id) DO NOTHING;
+
 COMMIT;
