@@ -11,6 +11,7 @@
 import {
   Anchor,
   Badge,
+  Divider,
   Flex,
   Group,
   Paper,
@@ -358,104 +359,16 @@ export function KioskDeviceDetailView({
         </Tabs.List>
 
         <Tabs.Panel pt="md" value="secrets">
-          {/* PIN・設定コード（表示前に確認 → 監査ログ記録。60 秒で自動非表示） */}
-          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+          {/* PIN・設定コード（表示前に確認 → 監査ログ記録。60 秒で自動非表示）。
+              上から使う頻度の順: 設定コード（現場で毎回）→ 退出 PIN。 */}
+          <Stack gap="lg">
+            {/* 端末設定コード（この端末・左下 5 タップ） */}
             <Stack gap={4}>
-              <Text c="dimmed" size="xs">
-                {tr("settings.kiosk.maintenancePinSameOnEveryDevice")}
+              <Text fw={600} size="sm">
+                {tr("settings.kiosk.settingsCodeTitle")}
               </Text>
               <Group gap="xs" wrap="nowrap">
-                <Text ff="monospace" fw={700} size="lg">
-                  {revealed.unlock ?? "••••••"}
-                </Text>
-                {!revealed.unlock && (
-                  <SecondaryButton
-                    disabled={otherBusy("unlock")}
-                    leftSection={<IconEye size={14} />}
-                    loading={loadingOf("unlock")}
-                    onClick={() => setConfirmKind("unlock")}
-                    size="xs"
-                  >
-                    {tr("common.display")}
-                  </SecondaryButton>
-                )}
-                <SecondaryButton
-                  disabled={otherBusy("history")}
-                  leftSection={<IconHistory size={14} />}
-                  loading={loadingOf("history")}
-                  onClick={() => setConfirmHistory(true)}
-                  size="xs"
-                >
-                  {tr("common.history")}
-                </SecondaryButton>
-              </Group>
-              <Text c="dimmed" size="xs">
-                {tr("settings.kiosk.fiveTapsTopRightOnThe")}
-              </Text>
-              <Text c="dimmed" size="xs">
-                {tr("settings.kiosk.anOfflineDeviceCannotSyncThe")}
-                <b>{tr("settings.kiosk.thePinAsOfTheLast")}</b>
-                {tr("settings.kiosk.isTheOnlyOneItAccepts")}
-              </Text>
-            </Stack>
-
-            {/* 端末が実際に受け取れた PIN（推測ではなく受け渡しの記録から引く） */}
-            <Stack gap={4}>
-              <Text c="dimmed" size="xs">
-                {tr("settings.kiosk.thePinThisDeviceIsHolding")}
-              </Text>
-              <Group gap="xs" wrap="nowrap">
-                <Text ff="monospace" fw={700} size="lg">
-                  {held ? (held.pin ?? "—") : "••••••"}
-                </Text>
-                {!held && device.unlockPinSyncedAt && (
-                  <SecondaryButton
-                    disabled={otherBusy("held")}
-                    leftSection={<IconEye size={14} />}
-                    loading={loadingOf("held")}
-                    onClick={() => setConfirmHeld(true)}
-                    size="xs"
-                  >
-                    {tr("common.display")}
-                  </SecondaryButton>
-                )}
-                {held?.isCurrent && (
-                  <Badge color="green" size="xs" variant="light">
-                    {tr("common.latest")}
-                  </Badge>
-                )}
-                {held?.pin && !held.isCurrent && (
-                  <Badge color="orange" size="xs" variant="light">
-                    {tr("settings.kiosk.latestPinNotYetReceived")}
-                  </Badge>
-                )}
-              </Group>
-              {device.unlockPinSyncedAt ? (
-                <Text c="dimmed" size="xs">
-                  {tr("settings.kioskDeviceDetailView.lastSyncedLabel", {
-                    date: fmt.dateTime(device.unlockPinSyncedAt),
-                  })}
-                  {held && !held.pin
-                    ? tr("settings.kiosk.thePinAtThatTimeIs")
-                    : ""}
-                </Text>
-              ) : (
-                <Text c="orange" size="xs">
-                  <b>{tr("settings.kiosk.notSynced")}</b>{" "}
-                  {tr("settings.kiosk.thisDeviceHasNeverReceivedA")}
-                </Text>
-              )}
-              <Text c="dimmed" size="xs">
-                {tr("settings.kiosk.recordedOnlyWhenItWasActually")}
-              </Text>
-            </Stack>
-
-            <Stack gap={4}>
-              <Text c="dimmed" size="xs">
-                {tr("settings.kiosk.deviceSettingsCodeForThisDevice")}
-              </Text>
-              <Group gap="xs" wrap="nowrap">
-                <Text ff="monospace" fw={700} size="lg">
+                <Text ff="monospace" fw={700} size="xl">
                   {revealed.settings ?? "••••••"}
                 </Text>
                 {!revealed.settings && (
@@ -480,10 +393,123 @@ export function KioskDeviceDetailView({
                 </SecondaryButton>
               </Group>
               <Text c="dimmed" size="xs">
-                {tr("settings.kiosk.theUnlockCodeForResettingOr")}
+                {tr("settings.kiosk.settingsCodeHelp")}
               </Text>
             </Stack>
-          </SimpleGrid>
+
+            <Divider />
+
+            {/* メンテナンス退出 PIN — **この端末で使える番号を 1 つだけ**出す。
+                全端末共通の現行 PIN と端末が持っている PIN が同じなら 1 つで済み、
+                違う（端末がまだ受け取っていない）ときだけ現行 PIN を別に出す。
+                状態は値を見せずに分かる（unlockPinStatus — サーバーで算出）。 */}
+            <Stack gap={4}>
+              <Group gap="xs">
+                <Text fw={600} size="sm">
+                  {tr("settings.kiosk.maintenancePinTitle")}
+                </Text>
+                {device.unlockPinStatus === "CURRENT" && (
+                  <Badge color="green" size="xs" variant="light">
+                    {tr("common.latest")}
+                  </Badge>
+                )}
+                {device.unlockPinStatus === "OUTDATED" && (
+                  <Badge color="orange" size="xs" variant="light">
+                    {tr("settings.kiosk.latestPinNotYetReceived")}
+                  </Badge>
+                )}
+                {device.unlockPinStatus === "NEVER" && (
+                  <Badge color="orange" size="xs" variant="light">
+                    {tr("settings.kiosk.notSynced")}
+                  </Badge>
+                )}
+              </Group>
+
+              {device.unlockPinStatus === "NEVER" ? (
+                <Text c="orange" size="sm">
+                  {tr("settings.kiosk.pinNeverNote")}
+                </Text>
+              ) : (
+                <>
+                  <Group gap="xs" wrap="nowrap">
+                    <Text ff="monospace" fw={700} size="xl">
+                      {held ? (held.pin ?? "—") : "••••••"}
+                    </Text>
+                    {!held && (
+                      <SecondaryButton
+                        disabled={otherBusy("held")}
+                        leftSection={<IconEye size={14} />}
+                        loading={loadingOf("held")}
+                        onClick={() => setConfirmHeld(true)}
+                        size="xs"
+                      >
+                        {tr("common.display")}
+                      </SecondaryButton>
+                    )}
+                  </Group>
+                  <Text
+                    c={
+                      device.unlockPinStatus === "OUTDATED"
+                        ? "orange"
+                        : "dimmed"
+                    }
+                    size="xs"
+                  >
+                    {tr(
+                      device.unlockPinStatus === "OUTDATED"
+                        ? "settings.kiosk.pinOutdatedNote"
+                        : "settings.kiosk.pinCurrentNote",
+                      {
+                        date: device.unlockPinSyncedAt
+                          ? fmt.dateTime(device.unlockPinSyncedAt)
+                          : "—",
+                      },
+                    )}
+                    {held && !held.pin
+                      ? tr("settings.kiosk.thePinAtThatTimeIs")
+                      : ""}
+                  </Text>
+                </>
+              )}
+              <Text c="dimmed" size="xs">
+                {tr("settings.kiosk.maintenancePinHelp")}
+              </Text>
+
+              {/* 共通の現行 PIN（端末がまだ受け取っていないときだけ別に要る）と履歴 */}
+              <Group gap="xs" mt={4}>
+                {device.unlockPinStatus !== "CURRENT" && (
+                  <>
+                    <Text c="dimmed" size="xs">
+                      {tr("settings.kiosk.sharedCurrentPin")}
+                    </Text>
+                    <Text ff="monospace" fw={600} size="sm">
+                      {revealed.unlock ?? "••••••"}
+                    </Text>
+                    {!revealed.unlock && (
+                      <SecondaryButton
+                        disabled={otherBusy("unlock")}
+                        leftSection={<IconEye size={14} />}
+                        loading={loadingOf("unlock")}
+                        onClick={() => setConfirmKind("unlock")}
+                        size="xs"
+                      >
+                        {tr("common.display")}
+                      </SecondaryButton>
+                    )}
+                  </>
+                )}
+                <SecondaryButton
+                  disabled={otherBusy("history")}
+                  leftSection={<IconHistory size={14} />}
+                  loading={loadingOf("history")}
+                  onClick={() => setConfirmHistory(true)}
+                  size="xs"
+                >
+                  {tr("settings.kiosk.pinHistoryButton")}
+                </SecondaryButton>
+              </Group>
+            </Stack>
+          </Stack>
         </Tabs.Panel>
 
         <Tabs.Panel keepMounted={false} pt="md" value="device">
