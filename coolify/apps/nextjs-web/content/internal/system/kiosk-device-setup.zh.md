@@ -43,7 +43,7 @@ description: "据点现场共享平板（自助终端设备）的分发与注册
 3. 在 KD11 中扫描或输入该关联码，关联到设备档案
 4. **启用**已关联的设备后，平板即可使用 QR 卡登录
 
-> 创建档案、关联、启用（以及恢复时的解除关联）属于特权操作（`kiosk_device`）。只能在[特权访问](/manual/zh/operations/system/privileged-access/user)（ZU21）中获得批准的期间内进行。请在去现场之前先申请。
+> 创建档案、关联、启用（以及恢复时的解除关联）属于特权操作（`kiosk_device`）。只能在[特权访问](/manual/zh/operations/system/privileged-access)（ZU21）中获得批准的期间内进行。请在去现场之前先申请。
 
 ## 在未锁定的平板上安装（测试用）
 

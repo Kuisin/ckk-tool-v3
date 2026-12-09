@@ -31,11 +31,11 @@ flowchart TD
 ## 目前可以与不可以
 
 - ✅ 读取 API（`/api/v1`）与出站 Webhook。
-- ❌ 尚未开放让 n8n **写入**业务数据的入口（待整理业务规则以便 API 共用后再开放）。从 n8n 投入订单 PDF 另有入口（[订单导入](/manual/zh/operations/integrations/order-intake/user)）。
+- ❌ 尚未开放让 n8n **写入**业务数据的入口（待整理业务规则以便 API 共用后再开放）。从 n8n 投入订单 PDF 另有入口（[订单导入](/manual/zh/operations/integrations/order-intake)）。
 - ⚠️ 该功能目前**仅限验证环境（dev）**使用。
 
 ## 开始的顺序
 
-1. 在 [API 客户端](/manual/zh/operations/integrations/external-api/user)（`XA11`）中为 n8n 创建客户端，分配角色并签发令牌。
+1. 在 [API 客户端](/manual/zh/operations/integrations/external-api)（`XA11`）中为 n8n 创建客户端，分配角色并签发令牌。
 2. 在同一画面的“出站 Webhook”中登记 n8n 的 Webhook URL。
 3. 按 [与 n8n 配合](/manual/zh/integration/n8n) 的步骤搭建接收端。

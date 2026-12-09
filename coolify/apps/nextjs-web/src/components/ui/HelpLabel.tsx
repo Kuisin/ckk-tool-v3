@@ -49,7 +49,7 @@ export function HelpLabel({
   /** 必須項目。ラベル直後に赤い * を表示する（? アイコンより前）。 */
   required?: boolean;
   /**
-   * マニュアルの該当箇所（`operations/sales/quote/user#field-delivery-date`）。
+   * マニュアルの該当箇所（`operations/sales/quote#field-delivery-date`）。
    * 指定すると「もっと読む」リンク付きのポップアップになる。
    */
   manual?: string;

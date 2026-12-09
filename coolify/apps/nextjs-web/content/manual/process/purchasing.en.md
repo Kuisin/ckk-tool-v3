@@ -30,12 +30,12 @@ When it is urgent or the amount is small, you can also start **directly from a p
 
 | Stage | What happens | Role | App used |
 |-------|--------------|------|----------|
-| 1. List the material needed | Write down the material, quantity and requested date wanted, and why it is needed | Production control / shop floor | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PR11`) |
-| 2. Approve the request | Judge whether it is really needed, then approve or send back | Approver | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PR11`) |
-| 3. Make the purchase order | Decide the supplier, the unit price and the expected date | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) |
-| 4–5. Approve and place the order | Check the amount and terms, approve, and place the order with the supplier | Approver → purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) |
-| 6. Record the receipt | For ordered material, press「入荷完了」(Receiving complete) or「分割入荷」(Partial receipt) on the purchase order. Only material bought without a purchase order is recorded in Material receipt | Receiving | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) / direct purchases: [Material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PO21`) |
-| (In parallel) Outsource | Send part of the machining to an outside company | Production control | [Outsource order](/manual/en/operations/purchasing/outsource-order/user) (`PS11`) |
+| 1. List the material needed | Write down the material, quantity and requested date wanted, and why it is needed | Production control / shop floor | [Purchase request](/manual/en/operations/purchasing/purchase-request) (`PR11`) |
+| 2. Approve the request | Judge whether it is really needed, then approve or send back | Approver | [Purchase request](/manual/en/operations/purchasing/purchase-request) (`PR11`) |
+| 3. Make the purchase order | Decide the supplier, the unit price and the expected date | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) |
+| 4–5. Approve and place the order | Check the amount and terms, approve, and place the order with the supplier | Approver → purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) |
+| 6. Record the receipt | For ordered material, press「入荷完了」(Receiving complete) or「分割入荷」(Partial receipt) on the purchase order. Only material bought without a purchase order is recorded in Material receipt | Receiving | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) / direct purchases: [Material receipt](/manual/en/operations/purchasing/material-receipt) (`PO21`) |
+| (In parallel) Outsource | Send part of the machining to an outside company | Production control | [Outsource order](/manual/en/operations/purchasing/outsource-order) (`PS11`) |
 
 ## What happens at each stage
 
@@ -69,7 +69,7 @@ Record the material that arrived. **Recording it increases the stock at the rece
 
 **The split-receiving branch** — when everything has arrived,「**入荷完了**」(Receiving complete) receives the rest at once. When only part has arrived,「**分割入荷**」(Partial receipt) receives just that part (receiving more than the ordered quantity is refused). When every line reaches its ordered quantity, the purchase order becomes「入荷完了」(received) automatically. When it is decided that the rest will not come,「**未入荷のまま完了**」(Close without receiving) closes the order with a reason, without receiving anything.
 
-> ⚠️ Do not record arrivals of ordered material with「新規作成」(New) or「納品書から登録」(From a delivery note) in [Material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PO21`). Those receipts are not linked to the purchase order, so its remaining quantity does not go down, and pressing「入荷完了」(Receiving complete) later puts the same material into stock a second time. The Material receipt screen is only for material bought without a purchase order (direct purchases). If the same material has an ordered purchase order still waiting for receipt, a confirmation appears before registering.
+> ⚠️ Do not record arrivals of ordered material with「新規作成」(New) or「納品書から登録」(From a delivery note) in [Material receipt](/manual/en/operations/purchasing/material-receipt) (`PO21`). Those receipts are not linked to the purchase order, so its remaining quantity does not go down, and pressing「入荷完了」(Receiving complete) later puts the same material into stock a second time. The Material receipt screen is only for material bought without a purchase order (direct purchases). If the same material has an ordered purchase order still waiting for receipt, a confirmation appears before registering.
 
 The screen below is Material receipt, used to record a direct purchase.
 
@@ -77,7 +77,7 @@ The screen below is Material receipt, used to record a direct purchase.
 
 ### About outsource orders
 
-Outsourcing does not come from a purchase request or a purchase order but from a **work order's step**. Choosing "outsourced" as the step's execution location and specifying the subcontractor makes it appear in the [Outsource order](/manual/en/operations/purchasing/outsource-order/user) list. The outsource order screen is a list for watching status; you cannot create a new outsource job from there.
+Outsourcing does not come from a purchase request or a purchase order but from a **work order's step**. Choosing "outsourced" as the step's execution location and specifying the subcontractor makes it appear in the [Outsource order](/manual/en/operations/purchasing/outsource-order) list. The outsource order screen is a list for watching status; you cannot create a new outsource job from there.
 
 ![Outsource order list screen. The subcontractor row is highlighted with a red box](../assets/screenshots/flow-outsource-order-01.png)
 
@@ -94,7 +94,7 @@ Outsourcing does not come from a purchase request or a purchase order but from a
 Check whether the reason for the request says nothing more than "because we need it". It can be judged when it states which step of which product it is for, and by when.
 
 **Approval cannot be requested**
-If 「承認を使う」 (Use approval) is on for purchase requests or material purchase orders but the approval flow has no steps, approval cannot be requested. An administrator creates the steps in [Approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`) (if you do not route them through approval, turning 「承認を使う」 off makes the approval request go straight to Approved).
+If 「承認を使う」 (Use approval) is on for purchase requests or material purchase orders but the approval flow has no steps, approval cannot be requested. An administrator creates the steps in [Approval settings](/manual/en/operations/configuration/approval-setting) (`CA11`) (if you do not route them through approval, turning 「承認を使う」 off makes the approval request go straight to Approved).
 
 **Stock does not increase**
 The receipt may not have been recorded yet. Record the quantity that arrived and the receiving site — with「入荷完了」(Receiving complete) or「分割入荷」(Partial receipt) on the purchase order for ordered material, or in Material receipt for material bought without a purchase order.
@@ -110,5 +110,5 @@ Part of the ordered quantity has not been recorded yet. When it arrives in parts
 - Following a single order from start to finish … [Standard flow](/manual/en/process/default-flow)
 - How to operate each app and what each field means … **Operations › Purchasing** on the left
 - The flow to return to … [Production flow](/manual/en/process/production) (material shortages come from there)
-- Registering the material itself … [Material master](/manual/en/operations/masters/material/user)
-- Checking stock … [Inventory](/manual/en/operations/inventory/inventory-management/user)
+- Registering the material itself … [Material master](/manual/en/operations/masters/material)
+- Checking stock … [Inventory](/manual/en/operations/inventory/inventory-management)

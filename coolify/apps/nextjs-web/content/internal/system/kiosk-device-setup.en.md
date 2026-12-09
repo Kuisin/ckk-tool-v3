@@ -43,7 +43,7 @@ Once the app starts, register the device with the system.
 3. Scan or type that code in KD11 to link it to the profile
 4. **Activate** the linked device — QR-card login is now available on the tablet
 
-> Creating the profile, linking and activating (and unlinking during recovery) are privileged operations (`kiosk_device`). They can be done only during a period approved in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21). Request it before going on site.
+> Creating the profile, linking and activating (and unlinking during recovery) are privileged operations (`kiosk_device`). They can be done only during a period approved in [Privileged access](/manual/en/operations/system/privileged-access) (ZU21). Request it before going on site.
 
 ## Installing on an unlocked tablet (for testing)
 

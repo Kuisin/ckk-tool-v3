@@ -50,8 +50,8 @@ CKK 業務管理システムへようこそ。このページは **初めて使�
 [標準フロー](/manual/ja/process/default-flow) を読んでください。
 
 - 単価を計算する … [価格試算](/manual/ja/operations/sales/trial-estimate/user)（`SP11`）
-- 顧客ごとの価格を決める … [価格表](/manual/ja/operations/sales/price-list/user)（`SP21`）
-- 見積書を出す … [見積書](/manual/ja/operations/sales/quote/user)（`SQ11`）
+- 顧客ごとの価格を決める … [価格表](/manual/ja/operations/sales/price-list)（`SP21`）
+- 見積書を出す … [見積書](/manual/ja/operations/sales/quote)（`SQ11`）
 
 各アプリの詳しい操作と入力欄の意味は、左の **操作方法** から開いてください。
 

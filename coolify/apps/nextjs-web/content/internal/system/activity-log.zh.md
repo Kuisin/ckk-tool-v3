@@ -4,7 +4,7 @@ description: "操作代码 ZL11。面向管理员的应用，可跨全系统查�
 ---
 操作代码 **ZL11**。面向管理员的应用，可跨全系统查看操作历史（审计日志）——"谁在何时、以何种方式修改了哪条数据"。
 
-> 入口权限为 **`personal_data`（个人数据查看）**（不是 `system`）。此外，跨单据搜索（列表）和单条详情分别是特权操作 `personal_data.activity_search` / `personal_data.activity_detail`，只有在 [特权访问](/manual/zh/operations/system/privileged-access/user)（ZU21）中申请并获批准的期间内才能打开。各单据的「履歴」（历史）标签不受此批准限制。历史记录 **仅供查看**，无法在此界面编辑或删除。
+> 入口权限为 **`personal_data`（个人数据查看）**（不是 `system`）。此外，跨单据搜索（列表）和单条详情分别是特权操作 `personal_data.activity_search` / `personal_data.activity_detail`，只有在 [特权访问](/manual/zh/operations/system/privileged-access)（ZU21）中申请并获批准的期间内才能打开。各单据的「履歴」（历史）标签不受此批准限制。历史记录 **仅供查看**，无法在此界面编辑或删除。
 
 ## 本应用能做什么
 
@@ -53,6 +53,6 @@ description: "操作代码 ZL11。面向管理员的应用，可跨全系统查�
 
 - **只想看某一单据的历史** … 最快的方式是打开该单据的详情页查看"历史"标签页。在本界面则可按单据编号搜索。
 - **看不到较早的记录** … 请用开始日期・结束日期指定期间，或往后翻页。
-- **没有登录或 PDF 下载的记录** … 登录记录在[登录历史](/manual/zh/operations/system/login-history/user)（ZL14）中。单据 PDF 的输出不会被记录（上述"查看 / 导出"的例外除外）。
+- **没有登录或 PDF 下载的记录** … 登录记录在[登录历史](/manual/zh/operations/system/login-history)（ZL14）中。单据 PDF 的输出不会被记录（上述"查看 / 导出"的例外除外）。
 - **对象"应用"是什么** … 指在[应用](/admin-manual/zh/system/app-management)中切换应用显示开关的记录。
 - 用户与权限的查看请参见[用户](/admin-manual/zh/system/user-management)。

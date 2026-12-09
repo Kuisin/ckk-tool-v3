@@ -2,7 +2,7 @@
 title: "Order intake by email — administration guide"
 description: "Running the automatic intake of order forms sent to order-intake@ckk-tool.co.jp (intake-gateway): creating the mailbox, checking it works, and reading it when it doesn't."
 ---
-How order forms customers send to **order-intake@ckk-tool.co.jp** become order acceptances without anyone touching them. For the end-user screens, see「[注文書取込 (XO11)](/manual/en/operations/integrations/order-intake/user)」.
+How order forms customers send to **order-intake@ckk-tool.co.jp** become order acceptances without anyone touching them. For the end-user screens, see「[注文書取込 (XO11)](/manual/en/operations/integrations/order-intake)」.
 
 > **Email intake lands in production (main).** The gateway is not per-environment — there is **exactly one, in `common`** — and it polls `order-intake@ckk-tool.co.jp` into the **production** intake folder. A mail address cannot be split by environment (there is one domain and one address), so two gateways would compete for the same mailbox.
 >

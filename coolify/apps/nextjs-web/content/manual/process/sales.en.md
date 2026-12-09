@@ -35,12 +35,12 @@ For a product with no drawing, a **design request** is raised **in parallel** wi
 | Stage | What happens | Role | App used |
 |-------|--------------|------|----------|
 | 1. Calculate the unit price | Calculate a quoted unit price for the product from material and machining costs | Sales | [Price estimate](/manual/en/operations/sales/trial-estimate/user) (`SP11`) |
-| 2. Set the price per customer | Build a price list for a customer × product combination. This is also where you set larger orders to be cheaper | Sales | [Price list](/manual/en/operations/sales/price-list/user) (`SP21`) |
-| 3. Send out a quote | Make a quote at the price list's unit price, and give the PDF to the customer | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) |
-| 4. Receive the order | Import the order document from the customer, check the content, and get approval | Sales support | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) |
+| 2. Set the price per customer | Build a price list for a customer × product combination. This is also where you set larger orders to be cheaper | Sales | [Price list](/manual/en/operations/sales/price-list) (`SP21`) |
+| 3. Send out a quote | Make a quote at the price list's unit price, and give the PDF to the customer | Sales | [Quote](/manual/en/operations/sales/quote) (`SQ11`) |
+| 4. Receive the order | Import the order document from the customer, check the content, and get approval | Sales support | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) |
 | 5. Confirm the order | Confirm the approved order acceptance and make an order line per line item | Sales support | Order lines (`SO21`) |
-| 6. Instruct manufacturing | Split into the stock portion and the manufactured portion and make a work order | Sales support | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) |
-| (In parallel) No drawing yet | Raise a design request, and once approved, production makes the drawing | Sales / sales support → production | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) |
+| 6. Instruct manufacturing | Split into the stock portion and the manufactured portion and make a work order | Sales support | [Work order](/manual/en/operations/production/work-order) (`WO11`) |
+| (In parallel) No drawing yet | Raise a design request, and once approved, production makes the drawing | Sales / sales support → production | [Design request](/manual/en/operations/production/design-request) (`WD11`) |
 
 ## What happens at each stage
 
@@ -52,11 +52,11 @@ A calculated price estimate is saved as「下書き」(draft); once the content 
 
 ### 2. Setting the price per customer (price list)
 
-One price list is built for a customer × product combination. It can hold a separate price per order type (production, test, sample, other), and the unit price can change by quantity range. Price lists are kept separately per issuing company ([own company](/manual/en/operations/organization/own-company/user)) (steps … [Standard flow §2](/manual/en/process/default-flow#stage-2)).
+One price list is built for a customer × product combination. It can hold a separate price per order type (production, test, sample, other), and the unit price can change by quantity range. Price lists are kept separately per issuing company ([own company](/manual/en/operations/organization/own-company)) (steps … [Standard flow §2](/manual/en/process/default-flow#stage-2)).
 
-A regrind (re-sharpening) service does not use a price estimate; its standard price is held on the [regrind item](/manual/en/operations/masters/regrind-item/user) (`MP21`). Make a price list only when the price differs by customer — it can also differ by which tool is reground. A regrind item with no matching price list uses its standard price.
+A regrind (re-sharpening) service does not use a price estimate; its standard price is held on the [regrind item](/manual/en/operations/masters/regrind-item) (`MP21`). Make a price list only when the price differs by customer — it can also differ by which tool is reground. A regrind item with no matching price list uses its standard price.
 
-A price list whose base unit price was entered by hand, differs from the price estimate, or has an overridden tier price goes through approval when [Approval settings](/manual/en/operations/configuration/approval-setting/user#custom-value-approval) has steps for「独自値の追加承認」(additional approval for custom values). **While that approval is pending or sent back, the price list is not used for unit prices on quotes or order acceptances.** With no such steps it can be used straight away.
+A price list whose base unit price was entered by hand, differs from the price estimate, or has an overridden tier price goes through approval when [Approval settings](/manual/en/operations/configuration/approval-setting#custom-value-approval) has steps for「独自値の追加承認」(additional approval for custom values). **While that approval is pending or sent back, the price list is not used for unit prices on quotes or order acceptances.** With no such steps it can be used straight away.
 
 ![New price list screen. The save button is highlighted with a red box](../assets/screenshots/flow-price-list-01.png)
 
@@ -64,7 +64,7 @@ A price list whose base unit price was entered by hand, differs from the price e
 
 Choosing the customer and the product fills in the unit price automatically from the price list. **A product not in the price list (or a line with no tier matching its quantity) gets no unit price, and the quote cannot be saved** — in that case first make a price estimate and a price list, or add a tier. Issuing saves the PDF and puts it in a state ready to give to the customer (steps … [Standard flow §3](/manual/en/process/default-flow#stage-3)).
 
-When two or more companies issue documents ([own companies](/manual/en/operations/organization/own-company/user)), the **issuing company** is decided when the quote is created (the field is shown only to people whose assigned sites span more than one company). Unit prices come from that company's price lists and the number from that company's sequence. A line with a discount gets a discount note, and line notes are printed as written, right under the line on the PDF.
+When two or more companies issue documents ([own companies](/manual/en/operations/organization/own-company)), the **issuing company** is decided when the quote is created (the field is shown only to people whose assigned sites span more than one company). Unit prices come from that company's price lists and the number from that company's sequence. A line with a discount gets a discount note, and line notes are printed as written, right under the line on the PDF.
 
 ![Quote issue modal. The issue button is highlighted with a red box](../assets/screenshots/flow-quote-issue-01.png)
 
@@ -74,7 +74,7 @@ Importing the order document (fax, PDF) received from the customer runs the read
 
 **The price-mismatch branch** — a line's unit price is **filled in automatically from the price list** and cannot be edited as it is. When you accept a different price — say, the customer's order document states a different unit price — enter「**単価を上書き**」(override the unit price) on that line and decide it yourself. Since this is a deliberate price, it is not treated as a price mismatch and does not hold up the approval request (the approver's screen shows it as "N overridden unit prices"). A line whose customer and product have no price list takes a freely entered unit price (this is not a price mismatch either).
 
-If even one line's unit price is not as on the price list (overridden, a mismatch accepted after confirmation, no price list, or no quantity tier), the「独自値の追加承認」(additional approval for custom values) steps in [Approval settings](/manual/en/operations/configuration/approval-setting/user#custom-value-approval) are appended after the normal approval (nothing is added when there are no such steps).
+If even one line's unit price is not as on the price list (overridden, a mismatch accepted after confirmation, no price list, or no quantity tier), the「独自値の追加承認」(additional approval for custom values) steps in [Approval settings](/manual/en/operations/configuration/approval-setting#custom-value-approval) are appended after the normal approval (nothing is added when there are no such steps).
 
 What remains a **price mismatch** is only a line that "differs from the price list without being overridden" — this comes up when, say, the price list changes after saving. A line that has a price list but no tier covering its quantity is treated the same as a mismatch. Before going on you must choose one of: go back to the quote and adjust the price, fix the price list, or accept it as an override (a confirmation is required to request approval while a mismatch remains).
 
@@ -94,7 +94,7 @@ flowchart TD
 
 ![Order acceptance detail screen showing a price mismatch. The mismatch display is highlighted with a red box](../assets/screenshots/flow-order-acceptance-diff-01.png)
 
-**The approval branch** — once the content is confirmed, request approval. It cannot be edited while the request is pending. If it is sent back, fix the content and request again. How many approval steps it goes through is decided by the conditional rules in [Approval settings](/manual/en/operations/configuration/approval-setting/user), and the steps can vary with the document's content (such as the total amount, the delivery method, or the assigned site). If「[承認を使う](/manual/en/operations/configuration/approval-setting/user#approval-policy)」(use approval) is turned off for order acceptances in Approval settings, the request makes it「承認済」(approved) at once.
+**The approval branch** — once the content is confirmed, request approval. It cannot be edited while the request is pending. If it is sent back, fix the content and request again. How many approval steps it goes through is decided by the conditional rules in [Approval settings](/manual/en/operations/configuration/approval-setting), and the steps can vary with the document's content (such as the total amount, the delivery method, or the assigned site). If「[承認を使う](/manual/en/operations/configuration/approval-setting#approval-policy)」(use approval) is turned off for order acceptances in Approval settings, the request makes it「承認済」(approved) at once.
 
 ![Order acceptance pending approval. The approve action is highlighted with a red box](../assets/screenshots/flow-order-acceptance-01.png)
 
@@ -110,11 +110,11 @@ On confirmation, a **marking number** (the serial number laser-marked on the pro
 
 ### (In parallel) Design request
 
-For a product with no drawing, a design request is raised at the quote stage, once the order is taken, or **standalone** with no link to either. **Work can only start once it has passed approval** (the steps are decided in [Approval settings](/manual/en/operations/configuration/approval-setting/user), and can vary by trigger, request kind and priority). Production makes the drawing, registers a version in [Drawings](/manual/en/operations/production/design-file/user) and completes the request. The product's latest drawing is replaced when that version is confirmed in Drawings (steps … [Standard flow (in parallel) design request](/manual/en/process/default-flow#design-request)).
+For a product with no drawing, a design request is raised at the quote stage, once the order is taken, or **standalone** with no link to either. **Work can only start once it has passed approval** (the steps are decided in [Approval settings](/manual/en/operations/configuration/approval-setting), and can vary by trigger, request kind and priority). Production makes the drawing, registers a version in [Drawings](/manual/en/operations/production/design-file) and completes the request. The product's latest drawing is replaced when that version is confirmed in Drawings (steps … [Standard flow (in parallel) design request](/manual/en/process/default-flow#design-request)).
 
 Whether it is automatically a **revision** or a **new** one is decided by whether that product × ordering customer series already has a version (it can also be switched by hand); a revision requires a reason for the change.
 
-**The drawing itself belongs to [Drawing](/manual/en/operations/production/design-file/user) (WD21).** The request is a "please make this" — the finished drawing is registered to Drawing as a version (a preview, the drawing data, and reference material bundled together into one version). Versions are counted per "product × ordering customer". A request cannot be completed until at least one deliverable has been registered.
+**The drawing itself belongs to [Drawing](/manual/en/operations/production/design-file) (WD21).** The request is a "please make this" — the finished drawing is registered to Drawing as a version (a preview, the drawing data, and reference material bundled together into one version). Versions are counted per "product × ordering customer". A request cannot be completed until at least one deliverable has been registered.
 
 ![A design request that has not been started. The start button is highlighted with a red box](../assets/screenshots/flow-design-request-01.png)
 
@@ -144,10 +144,10 @@ An order acceptance's unit prices are checked against the price list, not the qu
 Check whether the approval request has completed, or whether the approver has finished approving. If the delivery method is direct to end user but the end user is unspecified, neither the approval request nor confirmation is possible — specify the end user before going on. Once it is approved, pressing「確定」(confirm) creates the order lines, and you can move on to the work order.
 
 **The design request's "request approval" doesn't go through**
-[Approval settings](/manual/en/operations/configuration/approval-setting/user) has no step at all registered for "Design request". Register a step before raising the request, or, if you do not use approval for it, turn off「[承認を使う](/manual/en/operations/configuration/approval-setting/user#approval-policy)」(use approval) (the request then becomes「未着手」(not started) at once).
+[Approval settings](/manual/en/operations/configuration/approval-setting) has no step at all registered for "Design request". Register a step before raising the request, or, if you do not use approval for it, turn off「[承認を使う](/manual/en/operations/configuration/approval-setting#approval-policy)」(use approval) (the request then becomes「未着手」(not started) at once).
 
 **Cannot complete a design request**
-The drawing for that request is not yet registered to [Drawing](/manual/en/operations/production/design-file/user). Register it from「設計図に登録」(register to drawing) on the request screen (the product and the ordering customer are filled in from the request).
+The drawing for that request is not yet registered to [Drawing](/manual/en/operations/production/design-file). Register it from「設計図に登録」(register to drawing) on the request screen (the product and the ordering customer are filled in from the request).
 
 ## Related pages
 

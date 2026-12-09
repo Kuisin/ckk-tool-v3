@@ -28,7 +28,7 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 - **菱形** 表示分支，分支上的文字是条件。线的颜色：红 = 退回・驳回，橙 = 例外・不足，蓝 = 普通选项，紫 = 由用户选择。向上返回的线表示“修改后再来一次”的循环。
 - 方框颜色：蓝 = 操作，绿 = 审批，红 = 退回・错误，黄 = 等待，灰 = 结束（取消等），藏青 = 系统自动处理。
 - 点击图可全屏放大。
-- 表中“没有审批级就无法申请”“没有审批级则直接通过”，是指[审批设置](/manual/zh/operations/configuration/approval-setting/user)（`CA11`）中「**承認を使う**」（使用审批）开关从未操作过的单据的行为。开关一旦切换过，开启时没有审批级就无法申请，关闭时即使有审批级也不经审批直接推进（[将某类单据设为不使用审批](/manual/zh/operations/configuration/approval-setting/user#approval-policy)）。
+- 表中“没有审批级就无法申请”“没有审批级则直接通过”，是指[审批设置](/manual/zh/operations/configuration/approval-setting)（`CA11`）中「**承認を使う**」（使用审批）开关从未操作过的单据的行为。开关一旦切换过，开启时没有审批级就无法申请，关闭时即使有审批级也不经审批直接推进（[将某类单据设为不使用审批](/manual/zh/operations/configuration/approval-setting#approval-policy)）。
 
 ## 0. 全流程 [#overview]
 
@@ -71,25 +71,25 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 | 6 | 复制并重新试算 | 销售 | [价格试算](/manual/zh/operations/sales/trial-estimate/user)（`SP11`） | 任何状态都可以。名称后加「（重做）」，成为新编号的草稿 |
 | 7 | 关联产品 | 销售 | [价格试算](/manual/zh/operations/sales/trial-estimate/user)（`SP11`） | 仅未指定产品时 / 草稿・已确定状态下可更换或解除 / 已登记价格表的不能更改关联 |
 | 8 | 确定 | 销售 | [价格试算](/manual/zh/operations/sales/trial-estimate/user)（`SP11`） | 只有草稿可以确定。按确定时的设置重新计算并记录 |
-| 9 | 登记标准价格 | 管理员 | [再研磨服务](/manual/zh/operations/masters/regrind-item/user)（`MP21`） | 销售对象为再研磨（重新研磨的服务）时。标准价格不能在价格表画面修改 |
-| 10 | 创建价格表 | 销售 | [价格表](/manual/zh/operations/sales/price-list/user)（`SP21`） | 再研磨若按标准价格即可则不创建 / 产品用 量产・试制・样品・其他，再研磨服务只用再研磨（组合不对时保存报错） / 试制・样品必须有失效日 |
-| 11 | 修改现有价格表 | 销售 | [价格表](/manual/zh/operations/sales/price-list/user)（`SP21`） | 相同 客户 × 品目 已存在 → 无法保存，编辑现有价格表并添加订单类别 |
+| 9 | 登记标准价格 | 管理员 | [再研磨服务](/manual/zh/operations/masters/regrind-item)（`MP21`） | 销售对象为再研磨（重新研磨的服务）时。标准价格不能在价格表画面修改 |
+| 10 | 创建价格表 | 销售 | [价格表](/manual/zh/operations/sales/price-list)（`SP21`） | 再研磨若按标准价格即可则不创建 / 产品用 量产・试制・样品・其他，再研磨服务只用再研磨（组合不对时保存报错） / 试制・样品必须有失效日 |
+| 11 | 修改现有价格表 | 销售 | [价格表](/manual/zh/operations/sales/price-list)（`SP21`） | 相同 客户 × 品目 已存在 → 无法保存，编辑现有价格表并添加订单类别 |
 | 12 | 锁定价格试算 | 系统 | （自动） | 基准单价选用价格试算时。只能选同一产品的已确定・已登记的价格试算。首次使用的价格试算变为「已登记价格表」并被锁定 |
-| 13 | 手动输入单价 | 销售 | [价格表](/manual/zh/operations/sales/price-list/user)（`SP21`） | 勾选「使用自定义单价」手动输入基准单价（价格试算来源显示「手动」） / 也可按数量档逐行设自定义单价 |
-| 14 | 添加折扣规则 | 销售 | [价格表](/manual/zh/operations/sales/price-list/user)（`SP21`） | 可选。比率（%）或金额（¥/支）× 数量 × 期间 / 多条符合时取折扣额最大者 / 折扣不超过明细金额 |
-| 15 | 创建报价单 | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | 入口有三个：新建 / 价格表的「创建报价单」/ 复制现有报价单。单价・折扣・金额不能手动输入 |
+| 13 | 手动输入单价 | 销售 | [价格表](/manual/zh/operations/sales/price-list)（`SP21`） | 勾选「使用自定义单价」手动输入基准单价（价格试算来源显示「手动」） / 也可按数量档逐行设自定义单价 |
+| 14 | 添加折扣规则 | 销售 | [价格表](/manual/zh/operations/sales/price-list)（`SP21`） | 可选。比率（%）或金额（¥/支）× 数量 × 期间 / 多条符合时取折扣额最大者 / 折扣不超过明细金额 |
+| 15 | 创建报价单 | 销售 | [报价单](/manual/zh/operations/sales/quote)（`SQ11`） | 入口有三个：新建 / 价格表的「创建报价单」/ 复制现有报价单。单价・折扣・金额不能手动输入 |
 | 16 | 从价格表取单价 | 系统 | （自动） | 有效价格表 × 有效订单类别 × 今天在有效期内 × 符合数量的档位 → 单价（基准单价 × 系数或自定义）和折扣 / 再研磨服务没有对应价格表时采用标准价格 |
-| 17 | 修正价格表 | 销售 | [价格表](/manual/zh/operations/sales/price-list/user)（`SP21`） | 产品没有价格表、或价格表停用・期外 → 无法保存（准备价格试算和价格表） / 有价格表但没有符合数量的档位 → 无法保存（添加档位；再研磨也不会退回标准价格） |
-| 18 | 保存为草稿 | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | 单价・折扣・税额在保存时固定 / 草稿可编辑，重新保存时按当时的价格表重新取价 |
-| 19 | 发起设计委托 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 没有图纸时。从报价单菜单发起会带入该报价单 / 已过期的报价单不能发起 / 之后进入[设计委托](#design)流程 |
-| 20 | 发行 | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | 有效期限必填且为今天或以后 / 发行后不能编辑，也不能撤销 |
+| 17 | 修正价格表 | 销售 | [价格表](/manual/zh/operations/sales/price-list)（`SP21`） | 产品没有价格表、或价格表停用・期外 → 无法保存（准备价格试算和价格表） / 有价格表但没有符合数量的档位 → 无法保存（添加档位；再研磨也不会退回标准价格） |
+| 18 | 保存为草稿 | 销售 | [报价单](/manual/zh/operations/sales/quote)（`SQ11`） | 单价・折扣・税额在保存时固定 / 草稿可编辑，重新保存时按当时的价格表重新取价 |
+| 19 | 发起设计委托 | 销售 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 没有图纸时。从报价单菜单发起会带入该报价单 / 已过期的报价单不能发起 / 之后进入[设计委托](#design)流程 |
+| 20 | 发行 | 销售 | [报价单](/manual/zh/operations/sales/quote)（`SQ11`） | 有效期限必填且为今天或以后 / 发行后不能编辑，也不能撤销 |
 | 21 | 生成 PDF | 系统 | （自动） | 只有已发行的报价单才有 PDF（草稿打不开） |
-| 22 | 重新生成 PDF | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | PDF 生成失败时。发行已经完成 |
-| 23 | 向客户发送 PDF | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | 从 PDF 标签页下载后发送 / 发行画面的「邮件发送」勾选不会自动发送 |
+| 22 | 重新生成 PDF | 销售 | [报价单](/manual/zh/operations/sales/quote)（`SQ11`） | PDF 生成失败时。发行已经完成 |
+| 23 | 向客户发送 PDF | 销售 | [报价单](/manual/zh/operations/sales/quote)（`SQ11`） | 从 PDF 标签页下载后发送 / 发行画面的「邮件发送」勾选不会自动发送 |
 | 24 | 收到报价单 | 客户 | — | 没有把答复记录到报价单上的操作 |
-| 25 | 进入订单确认书 | 销售 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 客户订货时。在订单确认书中指定该报价单后，会显示在报价单的「后续单据」中。之后进入[接单](#order) |
+| 25 | 进入订单确认书 | 销售 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 客户订货时。在订单确认书中指定该报价单后，会显示在报价单的「后续单据」中。之后进入[接单](#order) |
 | 26 | 显示为已过期 | 系统 | （自动） | 被拒绝或一直没有答复而超过有效期限时。不作为状态保存，从当天起只是显示改变 |
-| 27 | 复制后重新提交 | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | 需要修改内容时。已发行的不能修改，复制后从 15 重新开始 |
+| 27 | 复制后重新提交 | 销售 | [报价单](/manual/zh/operations/sales/quote)（`SQ11`） | 需要修改内容时。已发行的不能修改，复制后从 15 重新开始 |
 
 ### 需要注意的模式
 - 价格表的**有效期和启用/停用会影响报价单单价**。期外或停用的价格表视为「没有」，产品行无法保存（再研磨服务则退回标准价格）。
@@ -116,32 +116,32 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 |---|------|------|------|------------|
 | 1 | 发送订单 | 客户 | — | 入口为文件（邮件 / 文件夹 / 优先导入）或手动。传真用复合机扫描成文件 |
 | 2 | 接收邮件 | 系统 | （自动） | 发往 order-intake@ckk-tool.co.jp 的附件（PDF、PNG、JPG、WEBP）放入导入文件夹。1 个附件 = 1 份。仅正式环境。失败的邮件不会自动重发 |
-| 3 | 放入文件夹 | 管理员 | [订单导入](/manual/zh/operations/integrations/order-intake/user)（`XO11`） | 自动扫描（默认 60 秒）或“立即扫描”。失败的文件可“重新导入”，沿用原编号只重做提取 |
-| 4 | 选择文件 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | “优先导入”可多选。不经文件夹，提取进入等待队列 |
+| 3 | 放入文件夹 | 管理员 | [订单导入](/manual/zh/operations/integrations/order-intake)（`XO11`） | 自动扫描（默认 60 秒）或“立即扫描”。失败的文件可“重新导入”，沿用原编号只重做提取 |
+| 4 | 选择文件 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | “优先导入”可多选。不经文件夹，提取进入等待队列 |
 | 5 | 编号并导入 | 系统 | （自动） | 生成带 `ORD-` 编号、状态“导入中”的订单确认书 |
 | 6 | AI 提取 | 系统 | （自动） | 暂时失败 → 7 / 无法恢复的失败或失败 3 次 → 8 / 成功 → 9 |
 | 7 | 自动重试 | 系统 | （自动） | 最多 3 次（橙色“重试中”）。仍失败 → 8 |
-| 8 | 重新提取或手动 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | “重新提取”→ 回到 6 / “切换为手动输入”→ 保留已提取的值转为“草稿” |
+| 8 | 重新提取或手动 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | “重新提取”→ 回到 6 / “切换为手动输入”→ 保留已提取的值转为“草稿” |
 | 9 | 匹配客户和产品 | 系统 | （自动） | 只填入唯一命中的结果，候选不唯一则留空。变为“草稿”，并通知受理人员（一级审批组） |
-| 10 | 手动新建 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | “手动新建”→ 创建草稿。客户必填 |
-| 11 | 确认内容 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 以只读打开，“编辑”后修改。仅“草稿”可修改 |
-| 12 | 选择客户/产品 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 客户或产品未识别时。保存后学习该写法，下次导入自动匹配 |
-| 13 | 选择要研磨的刀具 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 仅类别“再研磨”的行。品目为再研磨服务，刀具为产品（可选他社产品）。未选刀具则无法申请或确定 |
-| 14 | 覆盖单价 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 按价格表的行不能改单价。仅以不同价格接单时开启“覆盖单价” |
-| 15 | 输入单价 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | “无价格表”的行可自由输入 |
-| 16 | 申请审批 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 客户、至少 1 行明细、各行产品与单价（直送需最终用户、再研磨需刀具）齐全前不可点击 |
-| 17 | 确认差异后申请 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 仅当有价格差异（未覆盖却与价格表不同）或无对应数量档的行时。覆盖的行不会阻止申请 |
+| 10 | 手动新建 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | “手动新建”→ 创建草稿。客户必填 |
+| 11 | 确认内容 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 以只读打开，“编辑”后修改。仅“草稿”可修改 |
+| 12 | 选择客户/产品 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 客户或产品未识别时。保存后学习该写法，下次导入自动匹配 |
+| 13 | 选择要研磨的刀具 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 仅类别“再研磨”的行。品目为再研磨服务，刀具为产品（可选他社产品）。未选刀具则无法申请或确定 |
+| 14 | 覆盖单价 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 按价格表的行不能改单价。仅以不同价格接单时开启“覆盖单价” |
+| 15 | 输入单价 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | “无价格表”的行可自由输入 |
+| 16 | 申请审批 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 客户、至少 1 行明细、各行产品与单价（直送需最终用户、再研磨需刀具）齐全前不可点击 |
+| 17 | 确认差异后申请 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 仅当有价格差异（未覆盖却与价格表不同）或无对应数量档的行时。覆盖的行不会阻止申请 |
 | 18 | 确定审批流程 | 系统 | （自动） | 按条件（合计金额、配送方式、据点）选择流程。流程没有审批级则无法申请 |
-| 19 | 逐级审批 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`）/ `SO11` | 任一人 / 全员。还有下一级 → 重复 19 / 全部批准 →“已批准” |
-| 20 | 修改后重新申请 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 退回（必填理由）后回到“草稿”，从 11 重新开始 |
-| 21 | 确定订单 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | “确定”→“展开”。“已批准”→“已确定” |
+| 19 | 逐级审批 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`）/ `SO11` | 任一人 / 全员。还有下一级 → 重复 19 / 全部批准 →“已批准” |
+| 20 | 修改后重新申请 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 退回（必填理由）后回到“草稿”，从 11 重新开始 |
+| 21 | 确定订单 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | “确定”→“展开”。“已批准”→“已确定” |
 | 22 | 生成订单明细 | 系统 | （自动） | 每行编号 `ORD-…-01` …，金额固定，订单明细为“已确定” |
-| 23 | 确认订单明细 | 销售助理 | [订单明细](/manual/zh/operations/sales/order-line/user)（`SO21`） | 由此进入工单、出货单（[生产安排](#planning)）。确定后数量、单价、产品不可更改 |
-| 24 | 归档 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 可选。“已确定”→“已归档”。之后不可编辑也不可作废 |
-| 25 | 申请作废 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 以整份已确定的订单确认书为单位，必填理由。有一行已出货则不可。同时只能有 1 个进行中的申请 |
-| 26 | 批准作废 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`）/ `SO11` | 仅当“订单确认书作废”流程有审批级时。退回 → 不发生变化，申请关闭 |
+| 23 | 确认订单明细 | 销售助理 | [订单明细](/manual/zh/operations/sales/order-line)（`SO21`） | 由此进入工单、出货单（[生产安排](#planning)）。确定后数量、单价、产品不可更改 |
+| 24 | 归档 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 可选。“已确定”→“已归档”。之后不可编辑也不可作废 |
+| 25 | 申请作废 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 以整份已确定的订单确认书为单位，必填理由。有一行已出货则不可。同时只能有 1 个进行中的申请 |
+| 26 | 批准作废 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`）/ `SO11` | 仅当“订单确认书作废”流程有审批级时。退回 → 不发生变化，申请关闭 |
 | 27 | 执行作废 | 系统 | （自动） | 无审批级则申请时立即执行，否则在最终批准时执行。明细与订单确认书变为“已取消”，释放分配，连带取消未完成工单 |
-| 28 | 重新创建 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 可选。继承内容（再研磨刀具、覆盖单价、配送也包括）生成新的“草稿”，并与原单关联 |
+| 28 | 重新创建 | 销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 可选。继承内容（再研磨刀具、覆盖单价、配送也包括）生成新的“草稿”，并与原单关联 |
 
 ### 需要注意的模式
 
@@ -171,31 +171,31 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 | # | 步骤 | 负责 | 应用 | 分支・模式 |
 |---|------|------|------|------------|
 | 1 | 咨询形状 | 客户 | — | 特殊形状的咨询、新产品研讨、内部改善等需要图纸的契机 |
-| 2 | 从报价单起草 | 销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） | 触发时机 = 报价时。报价单的“⋯”→“起草设计委托”会带入该报价单 |
-| 3 | 从订单明细起草 | 销售 | [订单明细](/manual/zh/operations/sales/order-line/user)（`SO21`） | 触发时机 = 接单时。订单明细的“⋯”→“起草设计委托”会带入该订单明细 |
-| 4 | 独立起草 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 触发时机 = 独立，不关联来源单据。从产品主数据或报价的“无价格表”进入时已带入产品 |
+| 2 | 从报价单起草 | 销售 | [报价单](/manual/zh/operations/sales/quote)（`SQ11`） | 触发时机 = 报价时。报价单的“⋯”→“起草设计委托”会带入该报价单 |
+| 3 | 从订单明细起草 | 销售 | [订单明细](/manual/zh/operations/sales/order-line)（`SO21`） | 触发时机 = 接单时。订单明细的“⋯”→“起草设计委托”会带入该订单明细 |
+| 4 | 独立起草 | 销售 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 触发时机 = 独立，不关联来源单据。从产品主数据或报价的“无价格表”进入时已带入产品 |
 | 5 | 判定新增或修订 | 系统 | （自动） | 产品 × 订货方的系列已有版本则为修订，否则为新增。手动切换时显示“手动指定”。类别按创建时的值保存 |
-| 6 | 输入原图与理由 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 仅修订时。原图为空则用最新版，变更理由必填 |
-| 7 | 保存草稿 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 产品和负责人必填。分配 `DSG-` 编号，状态为“草稿”。通知负责人。触发时机和来源单据之后不能更改 |
-| 8 | 提交审批申请 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 草稿・已退回 → 审批中。审批设置中没有“设计委托单”的审批级时无法提交 |
-| 9 | 退回委托 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 理由必填。审批中 → 已退回 |
-| 10 | 修改后重新申请 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 已退回期间可修改内容。再次“审批申请”回到 8 |
-| 11 | 批准委托 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 逐级批准。中间级仍为审批中，通过最后一级后变为“未开始” |
+| 6 | 输入原图与理由 | 销售 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 仅修订时。原图为空则用最新版，变更理由必填 |
+| 7 | 保存草稿 | 销售 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 产品和负责人必填。分配 `DSG-` 编号，状态为“草稿”。通知负责人。触发时机和来源单据之后不能更改 |
+| 8 | 提交审批申请 | 销售 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 草稿・已退回 → 审批中。审批设置中没有“设计委托单”的审批级时无法提交 |
+| 9 | 退回委托 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`） | 理由必填。审批中 → 已退回 |
+| 10 | 修改后重新申请 | 销售 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 已退回期间可修改内容。再次“审批申请”回到 8 |
+| 11 | 批准委托 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`） | 逐级批准。中间级仍为审批中，通过最后一级后变为“未开始” |
 | 12 | 通知负责人开工 | 系统 | （自动） | 负责人收到“请开始”的通知 |
-| 13 | 取消委托 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 不再需要时。理由必填。完成前任何状态都可以（审批中时一并撤回审批申请）。完成后需先退回 |
-| 14 | 开始作业 | 设计 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 未开始 → 进行中。通知申请人。批准前不能开始 |
-| 15 | 添加作业文件 | 设计 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 可选，在“文件”标签。仅在未开始・进行中期间（格式不限，每个 20MB 以内） |
-| 16 | 登记到图纸 | 设计 | [图纸](/manual/zh/operations/production/design-file/user)（`WD21`） | 产品和订货方固定为委托的内容。以系列的下一个编号生成草稿版本。系列中已有未确定版本时无法登记 |
-| 17 | 完成委托 | 设计 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 本委托须至少产生 1 个版本（草稿也可）。进行中 → 已完成。通知申请人（报价时还有报价的销售负责人） |
-| 18 | 退回已完成 | 销售 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 需要重画时。已完成 → 进行中，完成日清除。不重新审批 |
-| 19 | 重画后再完成 | 设计 | [图纸](/manual/zh/operations/production/design-file/user)（`WD21`）・[设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） | 登记新版本后再次“完成”。之前的版本保留 |
-| 20 | 提交版本确定 | 设计 | [图纸](/manual/zh/operations/production/design-file/user)（`WD21`） | 仅限草稿・已退回的版本。确定前可修改规格和文件，也可删除整个版本 |
-| 21 | 退回版本 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 仅当审批设置“图纸版本”有审批级时。理由必填。版本变为“已退回” |
-| 22 | 修改后重新申请 | 设计 | [图纸](/manual/zh/operations/production/design-file/user)（`WD21`） | 修改后再次“审批申请” |
-| 23 | 批准版本 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 通过最后一级后变为“已确定” |
-| 24 | 直接确定 | 设计 | [图纸](/manual/zh/operations/production/design-file/user)（`WD21`） | 没有审批级时，点击“确定”即可（未设置 = 直接通过） |
+| 13 | 取消委托 | 销售 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 不再需要时。理由必填。完成前任何状态都可以（审批中时一并撤回审批申请）。完成后需先退回 |
+| 14 | 开始作业 | 设计 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 未开始 → 进行中。通知申请人。批准前不能开始 |
+| 15 | 添加作业文件 | 设计 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 可选，在“文件”标签。仅在未开始・进行中期间（格式不限，每个 20MB 以内） |
+| 16 | 登记到图纸 | 设计 | [图纸](/manual/zh/operations/production/design-file)（`WD21`） | 产品和订货方固定为委托的内容。以系列的下一个编号生成草稿版本。系列中已有未确定版本时无法登记 |
+| 17 | 完成委托 | 设计 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 本委托须至少产生 1 个版本（草稿也可）。进行中 → 已完成。通知申请人（报价时还有报价的销售负责人） |
+| 18 | 退回已完成 | 销售 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 需要重画时。已完成 → 进行中，完成日清除。不重新审批 |
+| 19 | 重画后再完成 | 设计 | [图纸](/manual/zh/operations/production/design-file)（`WD21`）・[设计委托单](/manual/zh/operations/production/design-request)（`WD11`） | 登记新版本后再次“完成”。之前的版本保留 |
+| 20 | 提交版本确定 | 设计 | [图纸](/manual/zh/operations/production/design-file)（`WD21`） | 仅限草稿・已退回的版本。确定前可修改规格和文件，也可删除整个版本 |
+| 21 | 退回版本 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`） | 仅当审批设置“图纸版本”有审批级时。理由必填。版本变为“已退回” |
+| 22 | 修改后重新申请 | 设计 | [图纸](/manual/zh/operations/production/design-file)（`WD21`） | 修改后再次“审批申请” |
+| 23 | 批准版本 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`） | 通过最后一级后变为“已确定” |
+| 24 | 直接确定 | 设计 | [图纸](/manual/zh/operations/production/design-file)（`WD21`） | 没有审批级时，点击“确定”即可（未设置 = 直接通过） |
 | 25 | 切换最新图纸 | 系统 | （自动） | 只有该系列的“最新”移到此版本，其他订货方的系列不变。产品规格也从这里读取 |
-| 26 | 固定使用版本 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 可选。只能选已确定的版本。被固定的版本不能再编辑或删除 |
+| 26 | 固定使用版本 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 可选。只能选已确定的版本。被固定的版本不能再编辑或删除 |
 | 27 | 每次显示最新 | 系统 | （自动） | 不固定时：订货方系列的最新 → 没有则为通用的最新。不使用其他客户的系列。客户混合的工单使用通用 |
 
 ### 需要注意的模式
@@ -220,31 +220,31 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 
 | # | 步骤 | 负责 | 应用 | 分支与模式 |
 |---|------|------|------|------------|
-| 1 | 核对库存 | 销售助理 | [订单明细](/manual/zh/operations/sales/order-line/user)（`SO21`） | 仅限状态为「已确定」（或草稿）的明细。进入生产后由工单管理数量，按钮不可用。再研磨明细不分配本公司库存 |
+| 1 | 核对库存 | 销售助理 | [订单明细](/manual/zh/operations/sales/order-line)（`SO21`） | 仅限状态为「已确定」（或草稿）的明细。进入生产后由工单管理数量，按钮不可用。再研磨明细不分配本公司库存 |
 | 2 | 分配库存 | 系统 | （自动） | 库存足够 → 全数预留 / 部分或没有 → 只预留可用数量，其余显示为「不足」 |
-| 3 | 确认未安排 | 生产管理 | [未处理工单](/manual/zh/operations/production/pending-work-order/user)（`WO31`） | 未安排 = 订货数 − 已安排。点「创建工单」打开已填入未安排数量的新建画面。订单明细详情的「下一步」卡片也可进入同一画面 |
-| 4 | 复制上次工单 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 做法 = 复制上次。生成继承工序、实施场所、批次输入、检查表的草稿（不复制分支序列和已取消的工序）。复制库存分工单时必须指定订单明细 |
-| 5 | 直接选产品 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 做法 = 备库。不分配订单明细的独立工单，类别只能是制造分 |
-| 6 | 分配明细 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 做法 = 新建（通常）。可分配余量 = 订货数 − 其他工单的分配（不含已取消）。只能分配已确定、生产中、部分出货的明细 |
+| 3 | 确认未安排 | 生产管理 | [未处理工单](/manual/zh/operations/production/pending-work-order)（`WO31`） | 未安排 = 订货数 − 已安排。点「创建工单」打开已填入未安排数量的新建画面。订单明细详情的「下一步」卡片也可进入同一画面 |
+| 4 | 复制上次工单 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 做法 = 复制上次。生成继承工序、实施场所、批次输入、检查表的草稿（不复制分支序列和已取消的工序）。复制库存分工单时必须指定订单明细 |
+| 5 | 直接选产品 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 做法 = 备库。不分配订单明细的独立工单，类别只能是制造分 |
+| 6 | 分配明细 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 做法 = 新建（通常）。可分配余量 = 订货数 − 其他工单的分配（不含已取消）。只能分配已确定、生产中、部分出货的明细 |
 | 7 | 余量稍后安排 | 生产管理 | （等待） | 分配 = 仅部分（拆分）。剩余数量留在 `WO31` 的「未安排」中 |
-| 8 | 合并明细 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 分配 = 合并批次。不能加入其他产品的明细。库存分和再研磨只能有 1 条明细 |
-| 9 | 直接选工序 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 类别 = 库存分。不用工序清单，从「产品出库（库存）」开始，其他可选工序由工序主数据的「可用工单类别」决定。计划数量 = 分配数量 |
-| 10 | 选择材料 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 类别 = 制造分。提示材料库存与计划数量的比较：足够（绿）/ 不足·有到货计划（黄）/ 不足·无到货计划（红）。任何情况都不阻止保存 |
+| 8 | 合并明细 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 分配 = 合并批次。不能加入其他产品的明细。库存分和再研磨只能有 1 条明细 |
+| 9 | 直接选工序 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 类别 = 库存分。不用工序清单，从「产品出库（库存）」开始，其他可选工序由工序主数据的「可用工单类别」决定。计划数量 = 分配数量 |
+| 10 | 选择材料 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 类别 = 制造分。提示材料库存与计划数量的比较：足够（绿）/ 不足·有到货计划（黄）/ 不足·无到货计划（红）。任何情况都不阻止保存 |
 | 11 | 确认到货日 | 生产管理 | （等待） | 材料库存 = 不足·有到货计划。显示不足数和下次预计到货日 |
-| 12 | 安排材料 | 采购 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PR11`） | 材料库存 = 不足·无到货计划。「请考虑材料采购」→ [采购](#purchasing) |
-| 13 | 选工序清单 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 准备工序清单始终用最新版本（只有 1 条时自动选择）。制造工序清单按 客户专用 → 通用 → 第一条 的顺序自动选择，也可选版本。未登记时当场新建，修改工序后以新版本保存。缺少前提工序的组合无法保存 |
-| 14 | 用再研磨清单 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 类别 = 再研磨。订单类别为「再研磨」的明细类别固定，反之再研磨明细只能分配给再研磨工单。没有材料和存放位置 |
-| 15 | 保存草稿 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 计划数量不少于分配合计（可为不良预备多加）。勾选「允许不足 / 超出交货」后，该批次可按数量差异出货。状态「草稿」，所分配明细获得批次号 |
-| 16 | 输入作业计划 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 在新建画面或创建后各工序的计划面板中输入。负责人和时间仅在工序主数据设为必填的工序需要 |
-| 17 | 申请审批 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 仅限草稿。分为下面 18〜20 之一 |
-| 18 | 补全计划 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 能否申请 = 计划不足。每个厂内工序需要至少 1 行含计划日和必填项目的计划（外协、已取消的工序除外）→ 补全后重新申请 |
-| 19 | 设置审批流程 | 管理员 | [审批设置](/manual/zh/operations/configuration/approval-setting/user)（`CA11`） | 能否申请 = 未设流程。工单审批流程一级都没有时无法申请 |
+| 12 | 安排材料 | 采购 | [采购申请](/manual/zh/operations/purchasing/purchase-request)（`PR11`） | 材料库存 = 不足·无到货计划。「请考虑材料采购」→ [采购](#purchasing) |
+| 13 | 选工序清单 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 准备工序清单始终用最新版本（只有 1 条时自动选择）。制造工序清单按 客户专用 → 通用 → 第一条 的顺序自动选择，也可选版本。未登记时当场新建，修改工序后以新版本保存。缺少前提工序的组合无法保存 |
+| 14 | 用再研磨清单 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 类别 = 再研磨。订单类别为「再研磨」的明细类别固定，反之再研磨明细只能分配给再研磨工单。没有材料和存放位置 |
+| 15 | 保存草稿 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 计划数量不少于分配合计（可为不良预备多加）。勾选「允许不足 / 超出交货」后，该批次可按数量差异出货。状态「草稿」，所分配明细获得批次号 |
+| 16 | 输入作业计划 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 在新建画面或创建后各工序的计划面板中输入。负责人和时间仅在工序主数据设为必填的工序需要 |
+| 17 | 申请审批 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 仅限草稿。分为下面 18〜20 之一 |
+| 18 | 补全计划 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 能否申请 = 计划不足。每个厂内工序需要至少 1 行含计划日和必填项目的计划（外协、已取消的工序除外）→ 补全后重新申请 |
+| 19 | 设置审批流程 | 管理员 | [审批设置](/manual/zh/operations/configuration/approval-setting)（`CA11`） | 能否申请 = 未设流程。工单审批流程一级都没有时无法申请 |
 | 20 | 确定审批流程 | 系统 | （自动） | 有条件规则（类别、计划数量）时审批级的构成会变化。状态「审批中」，所分配明细被锁定 |
-| 21 | 批准工单 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`）→ [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 只有该级审批组的成员和代理人可以批准。「全员」级需全员批准才结束 |
-| 22 | 修改后再申请 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 审批判断 = 退回（必须填写理由）。回到「草稿」并解除锁定 → 编辑后重新申请审批 |
+| 21 | 批准工单 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`）→ [工单](/manual/zh/operations/production/work-order)（`WO11`） | 只有该级审批组的成员和代理人可以批准。「全员」级需全员批准才结束 |
+| 22 | 修改后再申请 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 审批判断 = 退回（必须填写理由）。回到「草稿」并解除锁定 → 编辑后重新申请审批 |
 | 23 | 设为已批准 | 系统 | （自动） | 审批判断 = 最终批准。还有下一级时转给下一级审批人。最终级批准后状态「已批准」，所分配明细变为「生产中」 |
 | 24 | 预留材料 | 系统 | （自动） | 仅限有材料的制造分。库存分和再研磨不预留。材料不足也会预留 |
-| 25 | 作废工单 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 仅限草稿、审批中、已批准且没有任何工序开始时。释放预留；没有其他有效工单的明细回到「已确定」并变为未安排。工序开始后不能取消 |
+| 25 | 作废工单 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 仅限草稿、审批中、已批准且没有任何工序开始时。释放预留；没有其他有效工单的明细回到「已确定」并变为未安排。工序开始后不能取消 |
 
 ### 需要注意的模式
 - 库存核对不会自动执行。没有核对的明细就没有预留，创建库存分工单前请先核对。创建库存分工单时不会预留库存（在工单完成时消耗核对时取得的预留）。
@@ -267,33 +267,33 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 
 | # | 步骤 | 负责 | 应用 | 分支・模式 |
 |---|------|------|------|------------|
-| 1 | 刷二维码卡 | 制造（现场） | [现场平板 — 使用入门](/manual/zh/operations/kiosk/start/user)（平板） | 实施场所为厂内、在共用终端记录时。未登记的终端、已停用或未分配的卡无法登录 |
-| 2 | 输入 PIN | 制造（现场） | [现场平板 — 使用入门](/manual/zh/operations/kiosk/start/user)（平板） | 该终端首次使用／48 小时未使用／距上次 PIN 满 2 周 → 要求输入 PIN。都不符合时只刷卡即可登录 |
+| 1 | 刷二维码卡 | 制造（现场） | [现场平板 — 使用入门](/manual/zh/operations/kiosk/start)（平板） | 实施场所为厂内、在共用终端记录时。未登记的终端、已停用或未分配的卡无法登录 |
+| 2 | 输入 PIN | 制造（现场） | [现场平板 — 使用入门](/manual/zh/operations/kiosk/start)（平板） | 该终端首次使用／48 小时未使用／距上次 PIN 满 2 周 → 要求输入 PIN。都不符合时只刷卡即可登录 |
 | 3 | 锁定卡 | 系统 | （自动） | 连续输错 5 次 → 锁定 15 分钟。稍后重新输入，或由管理员重置 PIN |
-| 4 | 打开工序 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps/user)（平板） | “工序执行”（分配给自己的工序）或“工单扫描”（从工单二维码・编号打开全部工序） |
-| 5 | 打开工序视图 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 在电脑上记录时。批准前和完成后只能查看 |
+| 4 | 打开工序 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps)（平板） | “工序执行”（分配给自己的工序）或“工单扫描”（从工单二维码・编号打开全部工序） |
+| 5 | 打开工序视图 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 在电脑上记录时。批准前和完成后只能查看 |
 | 6 | 阻止开始 | 系统 | （自动） | 未批准／前工序・分支来源・前序工单未完成／必填的批次/单据编码未输入／其他用户正在作业／作业场所不允许 → 无法开始。条件满足后进入开始 |
-| 7 | 开始工序 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps/user)（平板） | 工序变为“进行中”；第一道工序开始时工单也变为“进行中” |
-| 8 | 暂停 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps/user)（平板） | 仅在中途停止时。解除锁定，其他人可以接手 |
-| 9 | 继续 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps/user)（平板） | 作为新的作业区段累计时间 |
-| 10 | 交给外协厂商 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`）／列表见[外协委托](/manual/zh/operations/purchasing/outsource-order/user)（`PS11`） | 实施场所为外协的工序。输入委托日后成为外协厂商的寄存库存（外协发出的出入库单） |
+| 7 | 开始工序 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps)（平板） | 工序变为“进行中”；第一道工序开始时工单也变为“进行中” |
+| 8 | 暂停 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps)（平板） | 仅在中途停止时。解除锁定，其他人可以接手 |
+| 9 | 继续 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps)（平板） | 作为新的作业区段累计时间 |
+| 10 | 交给外协厂商 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`）／列表见[外协委托](/manual/zh/operations/purchasing/outsource-order)（`PS11`） | 实施场所为外协的工序。输入委托日后成为外协厂商的寄存库存（外协发出的出入库单） |
 | 11 | 加工后送回 | 外协厂商 | — | — |
-| 12 | 记录到货日 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 输入到货日后寄存库存返回（外协返回的出入库单） |
-| 13 | 录入检查记录 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps/user)（平板） | 检查工序。合格与否自动判定，无法判定的项目手动选择。抽检时显示样本数 |
-| 14 | 批准检查记录 | 审批人 | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps/user)（平板）／[工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 检查批准工序。只能批准合格记录；设定了审批组・审批人时只有他们可以批准 |
-| 15 | 记录最终检查 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps/user)（平板） | 仅限标记为最终检查工序的工序（默认为发货前检查）。每张工单一份 |
-| 16 | 完成工序 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps/user)（平板） | 不良按区分（半成品／报废／工序分支）逐行录入。检查表未保存、不良类别或详情为空、不良超过接收数 → 无法完成 |
+| 12 | 记录到货日 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 输入到货日后寄存库存返回（外协返回的出入库单） |
+| 13 | 录入检查记录 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps)（平板） | 检查工序。合格与否自动判定，无法判定的项目手动选择。抽检时显示样本数 |
+| 14 | 批准检查记录 | 审批人 | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps)（平板）／[工单](/manual/zh/operations/production/work-order)（`WO11`） | 检查批准工序。只能批准合格记录；设定了审批组・审批人时只有他们可以批准 |
+| 15 | 记录最终检查 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps)（平板） | 仅限标记为最终检查工序的工序（默认为发货前检查）。每张工单一份 |
+| 16 | 完成工序 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps)（平板） | 不良按区分（半成品／报废／工序分支）逐行录入。检查表未保存、不良类别或详情为空、不良超过接收数 → 无法完成 |
 | 17 | 计入客户寄存品 | 系统 | （自动） | 仅在再研磨的“产品接收（再研磨）”工序完成时 |
 | 18 | 取消后续工序 | 系统 | （自动） | 全部为“退回（无法再研磨）”→ 未开始的后续工序自动取消，工单当场完成 |
-| 19 | 追加分支序列 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 有工序分支数量时。必须选择结束方式（汇合到主线／入库） |
-| 20 | 批准变更 | 审批人 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`）／[未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 已批准・进行中的工单上的“工序流程变更”为事前审批时。批准前挂起，退回则不反映直接关闭 |
+| 19 | 追加分支序列 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 有工序分支数量时。必须选择结束方式（汇合到主线／入库） |
+| 20 | 批准变更 | 审批人 | [工单](/manual/zh/operations/production/work-order)（`WO11`）／[未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`） | 已批准・进行中的工单上的“工序流程变更”为事前审批时。批准前挂起，退回则不反映直接关闭 |
 | 21 | 当场反映 | 系统 | （自动） | 事后审批时。没有审批级时不经审批直接反映 |
-| 22 | 事后批准 | 审批人 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`）／[未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 被退回 → 工序不会恢复；确认红色提示后点击“标记为已确认” |
-| 23 | 执行分支工序 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps/user)（平板） | 分支来源完成后才能开始 |
+| 22 | 事后批准 | 审批人 | [工单](/manual/zh/operations/production/work-order)（`WO11`）／[未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`） | 被退回 → 工序不会恢复；确认红色提示后点击“标记为已确认” |
+| 23 | 执行分支工序 | 制造（现场） | [现场平板 — 工序记录](/manual/zh/operations/kiosk/steps)（平板） | 分支来源完成后才能开始 |
 | 24 | 流向汇合工序 | 系统 | （自动） | 汇合主线 → 成为汇合工序的接收数／入库 → 工单完成时计入半成品或产品库存 |
-| 25 | 退回未开始 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 进行中 → 中断，已完成 → 回退（需填写理由）。后续工序已开始或已计入库存后不可 |
+| 25 | 退回未开始 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 进行中 → 中断，已完成 → 回退（需填写理由）。后续工序已开始或已计入库存后不可 |
 | 26 | 完成工单 | 系统 | （自动） | 还有剩余工序时重复 4〜25。最后一道工序完成后工单变为“已完成” |
-| 27 | 计入产品库存 | 系统 | （自动）／在[出入库单](/manual/zh/operations/inventory/inventory-movements/user)（`IM11`）中确认 | 制造分・库存分时。再研磨不计入本公司库存，并把退回数量从客户寄存品中扣除 |
+| 27 | 计入产品库存 | 系统 | （自动）／在[出入库单](/manual/zh/operations/inventory/inventory-movements)（`IM11`）中确认 | 制造分・库存分时。再研磨不计入本公司库存，并把退回数量从客户寄存品中扣除 |
 
 ### 需要掌握的模式
 - 暂停・继续只在共用终端上有。电脑的工序画面没有；其“中断”是把进行中的工序退回未开始，录入到一半的数量不保留。
@@ -322,34 +322,34 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 
 | # | 步骤 | 负责 | 应用 | 分支・模式 |
 |---|------|------|------|------------|
-| 1 | 发现材料不足 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`）/ [库存・需求量](/manual/zh/operations/inventory/stock-requirements/user)（`IS21`） | 通过采购单 → 2〜18 / 不通过采购单 → 19〜23 |
-| 2 | 创建采购申请 | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PR11`） | 起点：从采购申请 → 2 / 直接创建采购单 → 8 或 9 |
-| 3 | 申请审批 | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PR11`） | 未设置审批流程 → 无法申请 |
-| 4 | 修改后重新申请（退回） | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PR11`） | 退回 → 在「已退回」状态下修改后回到 3 |
-| 5 | 批准采购申请 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`）/ `PR11` | 多级时 → 全部批准后为「已批准」 |
-| 6 | 取消申请 | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PR11`） | 转换为采购单之前随时可取消（需填理由）→ 结束 |
-| 7 | 转换为采购单 | 采购 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PR11`） | 选择供应商 → 材料采购单（草稿・单价 0 日元）+ 申请变为「已下单」 |
-| 8 | 读取供应商单据（AI 读取） | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） | 仅直接创建时。AI 读取 / 手动输入。未确定的行以空白填入，保存时由校验拦下 |
-| 9 | 完成采购单 | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） | 由转换而来时需填写单价。仅「草稿」时可编辑 |
-| 10 | 申请审批 | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） | 未设置审批流程 → 无法申请 |
-| 11 | 修改后重新申请（退回） | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） | 退回 → 回到「草稿」，从 9 继续 |
-| 12 | 批准采购单 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`）/ `PO11` | 已批准后可添加凭证 |
-| 13 | 取消采购单 | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） | 仅草稿・审批中・已批准时（需填理由）→ 结束 |
-| 14 | 向供应商下单 | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） | 「已下单」。下单日为空则为当天。此后不能取消 |
+| 1 | 发现材料不足 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`）/ [库存・需求量](/manual/zh/operations/inventory/stock-requirements)（`IS21`） | 通过采购单 → 2〜18 / 不通过采购单 → 19〜23 |
+| 2 | 创建采购申请 | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request)（`PR11`） | 起点：从采购申请 → 2 / 直接创建采购单 → 8 或 9 |
+| 3 | 申请审批 | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request)（`PR11`） | 未设置审批流程 → 无法申请 |
+| 4 | 修改后重新申请（退回） | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request)（`PR11`） | 退回 → 在「已退回」状态下修改后回到 3 |
+| 5 | 批准采购申请 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`）/ `PR11` | 多级时 → 全部批准后为「已批准」 |
+| 6 | 取消申请 | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request)（`PR11`） | 转换为采购单之前随时可取消（需填理由）→ 结束 |
+| 7 | 转换为采购单 | 采购 | [采购申请](/manual/zh/operations/purchasing/purchase-request)（`PR11`） | 选择供应商 → 材料采购单（草稿・单价 0 日元）+ 申请变为「已下单」 |
+| 8 | 读取供应商单据（AI 读取） | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） | 仅直接创建时。AI 读取 / 手动输入。未确定的行以空白填入，保存时由校验拦下 |
+| 9 | 完成采购单 | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） | 由转换而来时需填写单价。仅「草稿」时可编辑 |
+| 10 | 申请审批 | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） | 未设置审批流程 → 无法申请 |
+| 11 | 修改后重新申请（退回） | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） | 退回 → 回到「草稿」，从 9 继续 |
+| 12 | 批准采购单 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`）/ `PO11` | 已批准后可添加凭证 |
+| 13 | 取消采购单 | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） | 仅草稿・审批中・已批准时（需填理由）→ 结束 |
+| 14 | 向供应商下单 | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） | 「已下单」。下单日为空则为当天。此后不能取消 |
 | 15 | 交付材料 | 供应商・外协厂商 | — | 到货情况：全部 → 16 / 部分 → 17 / 剩余不到 → 18 |
-| 16 | 剩余数量一并入库（到货完成） | 收货（由系统处理） | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） | 按明细生成材料到货记录，变为「已入库」；通知申请人和创建人 |
-| 17 | 记录分批到货 | 收货 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） | 每次到货重复。不能超过下单数量。累计到齐后自动「已入库」 |
-| 18 | 未到货直接完成 | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） | 缺货、剩余不会到时（需填理由）。未到数量既不入库也不留在预计到货中 |
+| 16 | 剩余数量一并入库（到货完成） | 收货（由系统处理） | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） | 按明细生成材料到货记录，变为「已入库」；通知申请人和创建人 |
+| 17 | 记录分批到货 | 收货 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） | 每次到货重复。不能超过下单数量。累计到齐后自动「已入库」 |
+| 18 | 未到货直接完成 | 采购 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） | 缺货、剩余不会到时（需填理由）。未到数量既不入库也不留在预计到货中 |
 | 19 | 交付材料（无采购单） | 供应商・外协厂商 | — | 登记方式：逐条 → 20 / 从送货单 → 21〜23 |
-| 20 | 登记到货（直接采购） | 收货 | [材料到货](/manual/zh/operations/purchasing/material-receipt/user)（`PO21`） | 单位固定为材料主数据的单位。登记后不能修改 |
-| 21 | 读取送货单 | 系统 | [材料到货](/manual/zh/operations/purchasing/material-receipt/user)（`PO21`） | 材料编号一致 → 确定 / 名称 → 分级匹配 / 无法读取 → 显示原因和下一步 |
-| 22 | 确认各行 | 收货 | [材料到货](/manual/zh/operations/purchasing/material-receipt/user)（`PO21`） | 可用「不登记此行」排除。材料未确定的行不能登记 |
-| 23 | 一并登记 | 收货 | [材料到货](/manual/zh/operations/purchasing/material-receipt/user)（`PO21`） | 一个事务 — 任一行失败则全部回滚 |
+| 20 | 登记到货（直接采购） | 收货 | [材料到货](/manual/zh/operations/purchasing/material-receipt)（`PO21`） | 单位固定为材料主数据的单位。登记后不能修改 |
+| 21 | 读取送货单 | 系统 | [材料到货](/manual/zh/operations/purchasing/material-receipt)（`PO21`） | 材料编号一致 → 确定 / 名称 → 分级匹配 / 无法读取 → 显示原因和下一步 |
+| 22 | 确认各行 | 收货 | [材料到货](/manual/zh/operations/purchasing/material-receipt)（`PO21`） | 可用「不登记此行」排除。材料未确定的行不能登记 |
+| 23 | 一并登记 | 收货 | [材料到货](/manual/zh/operations/purchasing/material-receipt)（`PO21`） | 一个事务 — 任一行失败则全部回滚 |
 | 24 | 计入材料库存 | 系统 | （自动） | 未指定到货据点 → 「无据点」库存 |
-| 25 | 添加凭证 | 收货 | [材料到货](/manual/zh/operations/purchasing/material-receipt/user)（`PO21`）/ `PO11` | 可选。采购单需已批准之后。AI 读取的原件自动添加（失败也不回滚登记） |
-| 26 | 指定外协厂商 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 没有外协工序则无 26〜28 |
-| 27 | 查看外协情况 | 生产管理 | [外协委托单](/manual/zh/operations/purchasing/outsource-order/user)（`PS11`） | 仅查看。按外协厂商・状态筛选 |
-| 28 | 填写外协日程 | 生产管理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 工序画面的「外协日程」：委托日・预计到货日・到货日・外协费用 |
+| 25 | 添加凭证 | 收货 | [材料到货](/manual/zh/operations/purchasing/material-receipt)（`PO21`）/ `PO11` | 可选。采购单需已批准之后。AI 读取的原件自动添加（失败也不回滚登记） |
+| 26 | 指定外协厂商 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 没有外协工序则无 26〜28 |
+| 27 | 查看外协情况 | 生产管理 | [外协委托单](/manual/zh/operations/purchasing/outsource-order)（`PS11`） | 仅查看。按外协厂商・状态筛选 |
+| 28 | 填写外协日程 | 生产管理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 工序画面的「外协日程」：委托日・预计到货日・到货日・外协费用 |
 
 ### 需要注意的模式
 - 采购申请被退回后状态为「已退回」，可直接修改后重新申请；材料采购单被退回后回到「草稿」——两种单据的退回去向不同。
@@ -370,30 +370,30 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 
 | # | 步骤 | 负责 | 应用 | 分支・模式 |
 |---|------|------|------|------------|
-| 1 | 材料入库 | 系统 | （自动） | 事由＝材料到货。登记（或 AI 导入）[材料到货](/manual/zh/operations/purchasing/material-receipt/user)（`PO21`），或在[材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`）上登记到货后，到货据点的材料库存增加 |
-| 2 | 预留库存 | 系统 | （自动） | 事由＝分配。[订单明细](/manual/zh/operations/sales/order-line/user)（`SO21`）的“库存核对”预留空闲产品；制造分[工单](/manual/zh/operations/production/work-order/user)（`WO11`）获批时预留材料。材料可以预留超过现有库存 |
-| 3 | 成品入库 | 系统 | （自动） | 事由＝工单完成。完成最后一道工序时（网页或[共用终端](/manual/zh/operations/kiosk/steps/user)均可），良品和半成品入库，材料预留解除，已用材料出库 |
-| 4 | 以负数出库 | 系统 | （自动） | 事由＝出货、库存不足。[出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`）的出货不会被阻止，不足部分作为“库存不足出库”以负数记账 |
+| 1 | 材料入库 | 系统 | （自动） | 事由＝材料到货。登记（或 AI 导入）[材料到货](/manual/zh/operations/purchasing/material-receipt)（`PO21`），或在[材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`）上登记到货后，到货据点的材料库存增加 |
+| 2 | 预留库存 | 系统 | （自动） | 事由＝分配。[订单明细](/manual/zh/operations/sales/order-line)（`SO21`）的“库存核对”预留空闲产品；制造分[工单](/manual/zh/operations/production/work-order)（`WO11`）获批时预留材料。材料可以预留超过现有库存 |
+| 3 | 成品入库 | 系统 | （自动） | 事由＝工单完成。完成最后一道工序时（网页或[共用终端](/manual/zh/operations/kiosk/steps)均可），良品和半成品入库，材料预留解除，已用材料出库 |
+| 4 | 以负数出库 | 系统 | （自动） | 事由＝出货、库存不足。[出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`）的出货不会被阻止，不足部分作为“库存不足出库”以负数记账 |
 | 5 | 出库并解除预留 | 系统 | （自动） | 事由＝出货、库存足够。发货类出货单出库并解除预留，库存保管类出货单入库 |
-| 6 | 退货入库 | 系统 | （自动） | 事由＝退货。在已出货（发货类）的[出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`）上登记退货后退回库存，不能超过出货数量 |
+| 6 | 退货入库 | 系统 | （自动） | 事由＝退货。在已出货（发货类）的[出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`）上登记退货后退回库存，不能超过出货数量 |
 | 7 | 解除预留 | 系统 | （自动） | 事由＝取消。取消工单（仅限开工前）、订单明细或订单确认书时，其预留被解除 |
-| 8 | 变动寄存库存 | 系统 | （自动） | 事由＝外协。在[工单](/manual/zh/operations/production/work-order/user)（`WO11`）的外协工序输入委托日即外协发出，输入到货日即外协返回 |
+| 8 | 变动寄存库存 | 系统 | （自动） | 事由＝外协。在[工单](/manual/zh/operations/production/work-order)（`WO11`）的外协工序输入委托日即外协发出，输入到货日即外协返回 |
 | 9 | 客户寄存品入库 | 系统 | （自动） | 事由＝再研磨。完成产品接收（再研磨）工序后，客户的刀具作为客户寄存品入库。本公司库存不增加 |
-| 10 | 生成出入库单 | 系统 | （自动） | 无论 1〜9 中的哪一种，每变动一次生成一张[出入库单](/manual/zh/operations/inventory/inventory-movements/user)（`IM11`）。没有新建、编辑和取消 |
-| 11 | 确认库存 | 生产管理 | [按存放位置库存](/manual/zh/operations/inventory/stock-overview/user)（`IS14`） | 按场所看 `IS14`；品目、在制品、预留和 ATP 看[库存台账](/manual/zh/operations/inventory/inventory-management/user)（`IS11`）；变动记录看[出入库单](/manual/zh/operations/inventory/inventory-movements/user)（`IM11`） |
-| 12 | 查看是否够用 | 生产管理 | [库存・所要量](/manual/zh/operations/inventory/stock-requirements/user)（`IS21`） | 预测不足 → 13 / 足够 → 下一步 |
-| 13 | 转交采购申请 | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PR11`） | 之后按[采购](#purchasing)流程进行 |
-| 14 | 库存调拨 | 生产管理 | [库存台账](/manual/zh/operations/inventory/inventory-management/user)（`IS11`） | 要修正的＝存放位置。只能移动未预留部分，可跨货架、存放位置和据点 |
-| 15 | 维护移动类型 | 管理员 | [移动类型](/manual/zh/operations/inventory/movement-types/user)（`IM41`） | 要修正的＝出入库。选项已够用则省略。方向为出库・调拨时必须要求出库方，入库・调拨时必须要求入库方 |
-| 16 | 手动出入库 | 生产管理 | [手动出入库](/manual/zh/operations/inventory/goods-movement/user)（`IM12`） | 出库方库存不足 → 17 / 足够 → 18 |
-| 17 | 无法登记 | 生产管理 | [手动出入库](/manual/zh/operations/inventory/goods-movement/user)（`IM12`） | 修改数量或出库方后重新登记 |
+| 10 | 生成出入库单 | 系统 | （自动） | 无论 1〜9 中的哪一种，每变动一次生成一张[出入库单](/manual/zh/operations/inventory/inventory-movements)（`IM11`）。没有新建、编辑和取消 |
+| 11 | 确认库存 | 生产管理 | [按存放位置库存](/manual/zh/operations/inventory/stock-overview)（`IS14`） | 按场所看 `IS14`；品目、在制品、预留和 ATP 看[库存台账](/manual/zh/operations/inventory/inventory-management)（`IS11`）；变动记录看[出入库单](/manual/zh/operations/inventory/inventory-movements)（`IM11`） |
+| 12 | 查看是否够用 | 生产管理 | [库存・所要量](/manual/zh/operations/inventory/stock-requirements)（`IS21`） | 预测不足 → 13 / 足够 → 下一步 |
+| 13 | 转交采购申请 | 生产管理 | [采购申请](/manual/zh/operations/purchasing/purchase-request)（`PR11`） | 之后按[采购](#purchasing)流程进行 |
+| 14 | 库存调拨 | 生产管理 | [库存台账](/manual/zh/operations/inventory/inventory-management)（`IS11`） | 要修正的＝存放位置。只能移动未预留部分，可跨货架、存放位置和据点 |
+| 15 | 维护移动类型 | 管理员 | [移动类型](/manual/zh/operations/inventory/movement-types)（`IM41`） | 要修正的＝出入库。选项已够用则省略。方向为出库・调拨时必须要求出库方，入库・调拨时必须要求入库方 |
+| 16 | 手动出入库 | 生产管理 | [手动出入库](/manual/zh/operations/inventory/goods-movement)（`IM12`） | 出库方库存不足 → 17 / 足够 → 18 |
+| 17 | 无法登记 | 生产管理 | [手动出入库](/manual/zh/operations/inventory/goods-movement)（`IM12`） | 修改数量或出库方后重新登记 |
 | 18 | 增减库存 | 系统 | （自动） | 事由为“手动”的单据。调拨先记出库、后记入库 |
-| 19 | 新建盘点 | 生产管理 | [盘点](/manual/zh/operations/inventory/stock-takes/user)（`IC11`） | 要修正的＝数量不符。该据点完全没有库存时无法新建。状态“草稿” |
-| 20 | 实盘并记录 | 生产管理 | [盘点](/manual/zh/operations/inventory/stock-takes/user)（`IC11`） | 第一次保存后变为“记录中”，可多次保存 |
-| 21 | 取消盘点 | 生产管理 | [盘点](/manual/zh/operations/inventory/stock-takes/user)（`IC11`） | 仅限草稿・记录中（含审批中）。审批中时申请也一并撤回。状态“已取消” |
-| 22 | 提交 | 生产管理 | [盘点](/manual/zh/operations/inventory/stock-takes/user)（`IC11`） | 至少记录 1 行。审批设置（`CA11`）的“盘点”流程有级 → 审批判断 / 无级 → 直接到 25 |
-| 23 | 重盘并再提交 | 生产管理 | [盘点](/manual/zh/operations/inventory/stock-takes/user)（`IC11`） | 退回（必须填写理由）。恢复为可记录状态，从 22 重新开始 |
-| 24 | 批准盘点 | 审批人 | [盘点](/manual/zh/operations/inventory/stock-takes/user)（`IC11`） | 申请显示在[未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`）。所有级批准后 → 25 |
+| 19 | 新建盘点 | 生产管理 | [盘点](/manual/zh/operations/inventory/stock-takes)（`IC11`） | 要修正的＝数量不符。该据点完全没有库存时无法新建。状态“草稿” |
+| 20 | 实盘并记录 | 生产管理 | [盘点](/manual/zh/operations/inventory/stock-takes)（`IC11`） | 第一次保存后变为“记录中”，可多次保存 |
+| 21 | 取消盘点 | 生产管理 | [盘点](/manual/zh/operations/inventory/stock-takes)（`IC11`） | 仅限草稿・记录中（含审批中）。审批中时申请也一并撤回。状态“已取消” |
+| 22 | 提交 | 生产管理 | [盘点](/manual/zh/operations/inventory/stock-takes)（`IC11`） | 至少记录 1 行。审批设置（`CA11`）的“盘点”流程有级 → 审批判断 / 无级 → 直接到 25 |
+| 23 | 重盘并再提交 | 生产管理 | [盘点](/manual/zh/operations/inventory/stock-takes)（`IC11`） | 退回（必须填写理由）。恢复为可记录状态，从 22 重新开始 |
+| 24 | 批准盘点 | 审批人 | [盘点](/manual/zh/operations/inventory/stock-takes)（`IC11`） | 申请显示在[未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`）。所有级批准后 → 25 |
 | 25 | 调整差异 | 系统 | （自动） | 与确定时点的库存比较，只对有差异的行生成“盘点调整”单据，没有差异则不生成。状态“已确定” |
 
 ### 需要掌握的模式
@@ -418,37 +418,37 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 
 | # | 步骤 | 负责 | 应用 | 分支与模式 |
 |---|------|------|------|------------|
-| 1 | 查看待出货 | 出货 | [未处理出货](/manual/zh/operations/shipping/pending-shipment/user)（`DO31`） | “未安排” = 完工数 − 已安排出货 仍有剩余的订单明细（按交期）/ 另一标签 = 草稿与已确定的出货单 |
-| 2 | 点击新建 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 入口 1：空白表单，自行选择订单确认书 |
-| 3 | 从订单确认书创建 | 出货 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） | 入口 2：填入该确认书所有可出货的明细 |
-| 4 | 从订单明细创建 | 出货 | [订单明细](/manual/zh/operations/sales/order-line/user)（`SO21`） | 入口 3：填入该订单明细 1 条。未处理出货行上的“创建出货单”相同 |
-| 5 | 从工单创建 | 出货 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） | 入口 4：填入该工单的订单明细。同一确认书还有其他可出货明细时，询问是否合并 |
-| 6 | 确定明细和批次 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 数量按完工数逐批次、在现有库存范围内自动填入 / 仅当客户、送货对象、配送方式、最终用户都相同时才能加入其他确认书 |
-| 7 | 选择结清和请款单价 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 仅类别“发货”；库存保管 → 无此步骤 / 请款单价 = 接单时单价（默认）或按实际交货数重新查价格表 |
-| 8 | 修改数量 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 超出订单余量 → 工单未允许数量差异时无法保存（允许时可到客户的允许范围） |
-| 9 | 确认部分出货 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 少于余量 → “部分出货确认”；超出允许范围时还提示确定时可能需要审批 / 正好 → 不确认 |
-| 10 | 保存为草稿 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 出货单为草稿；所列数量此时即占用订单余量 |
-| 11 | 取消草稿 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 放弃 → 取消（出货单被删除）。仅限草稿 |
-| 12 | 点击确定 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 确认画面预告将生成的送货单的收件方与是否记载价格 |
-| 13 | 无法确定 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 未经允许超出订货数，或未经允许在不足时结清 → 错误。修改后再次点击 |
+| 1 | 查看待出货 | 出货 | [未处理出货](/manual/zh/operations/shipping/pending-shipment)（`DO31`） | “未安排” = 完工数 − 已安排出货 仍有剩余的订单明细（按交期）/ 另一标签 = 草稿与已确定的出货单 |
+| 2 | 点击新建 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 入口 1：空白表单，自行选择订单确认书 |
+| 3 | 从订单确认书创建 | 出货 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） | 入口 2：填入该确认书所有可出货的明细 |
+| 4 | 从订单明细创建 | 出货 | [订单明细](/manual/zh/operations/sales/order-line)（`SO21`） | 入口 3：填入该订单明细 1 条。未处理出货行上的“创建出货单”相同 |
+| 5 | 从工单创建 | 出货 | [工单](/manual/zh/operations/production/work-order)（`WO11`） | 入口 4：填入该工单的订单明细。同一确认书还有其他可出货明细时，询问是否合并 |
+| 6 | 确定明细和批次 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 数量按完工数逐批次、在现有库存范围内自动填入 / 仅当客户、送货对象、配送方式、最终用户都相同时才能加入其他确认书 |
+| 7 | 选择结清和请款单价 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 仅类别“发货”；库存保管 → 无此步骤 / 请款单价 = 接单时单价（默认）或按实际交货数重新查价格表 |
+| 8 | 修改数量 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 超出订单余量 → 工单未允许数量差异时无法保存（允许时可到客户的允许范围） |
+| 9 | 确认部分出货 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 少于余量 → “部分出货确认”；超出允许范围时还提示确定时可能需要审批 / 正好 → 不确认 |
+| 10 | 保存为草稿 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 出货单为草稿；所列数量此时即占用订单余量 |
+| 11 | 取消草稿 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 放弃 → 取消（出货单被删除）。仅限草稿 |
+| 12 | 点击确定 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 确认画面预告将生成的送货单的收件方与是否记载价格 |
+| 13 | 无法确定 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 未经允许超出订货数，或未经允许在不足时结清 → 错误。修改后再次点击 |
 | 14 | 提交审批申请 | 系统 | （自动） | 客户设置要求对该差异审批 → 以审批申请代替确定，出货单仍为草稿 / 无需审批 → 跳过 15・16 到 17 |
-| 15 | 修改后重新确定 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 退回（附理由）→ 修改草稿后再次确定 → 重新提交审批申请 |
-| 16 | 批准数量差异 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 也可在出货单的审批卡片上操作。全部级别通过后为已批准 → 再次点击“确定” |
+| 15 | 修改后重新确定 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 退回（附理由）→ 修改草稿后再次确定 → 重新提交审批申请 |
+| 16 | 批准数量差异 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`） | 也可在出货单的审批卡片上操作。全部级别通过后为已批准 → 再次点击“确定” |
 | 17 | 确定并固定单价 | 系统 | （自动） | 出货单变为已确定（不可再编辑）。请款单价写入明细 |
 | 18 | 生成 1 张送货单 | 系统 | （自动） | 常规配送 → 1 张寄给客户、记载价格（已发行）/ 库存保管 → 不生成送货单 |
 | 19 | 生成 2 张送货单 | 系统 | （自动） | 直送最终用户 → 不记载价格（寄给最终用户）+ 记载价格（寄给客户）共 2 张（已发行） |
-| 20 | 打印送货单 | 出货 | [送货单](/manual/zh/operations/shipping/delivery-note/user)（`DN11`） | PDF 以收件方语言输出（未设置时为日语）。打开记载价格的直送送货单时会先确认 |
-| 21 | 点击出货 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 先清点库存（不写入数据） |
-| 22 | 保持已确定等待 | 出货 | [库存・需求量](/manual/zh/operations/inventory/stock-requirements/user)（`IS21`） | 库存不足 → 点击“取消”，不发生任何变化。可用各行的“查看库存”确认到货计划 |
-| 23 | 照样出货 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 库存不足仍可出货 → 库存为负、出现橙色提示 / 库存足够 → 直接到 24 |
+| 20 | 打印送货单 | 出货 | [送货单](/manual/zh/operations/shipping/delivery-note)（`DN11`） | PDF 以收件方语言输出（未设置时为日语）。打开记载价格的直送送货单时会先确认 |
+| 21 | 点击出货 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 先清点库存（不写入数据） |
+| 22 | 保持已确定等待 | 出货 | [库存・需求量](/manual/zh/operations/inventory/stock-requirements)（`IS21`） | 库存不足 → 点击“取消”，不发生任何变化。可用各行的“查看库存”确认到货计划 |
+| 23 | 照样出货 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 库存不足仍可出货 → 库存为负、出现橙色提示 / 库存足够 → 直接到 24 |
 | 24 | 记录出货 | 系统 | （自动） | 出货单变为已出货（出货日）。生成 1 张出入库单。通知接单负责人 |
 | 25 | 存入保管库存 | 系统 | （自动） | 库存保管 → 出货据点的库存增加。订单明细与请款不变 |
 | 26 | 设为部分出货 | 系统 | （自动） | 发货、累计未达订货数且未结清 → 订单明细为部分出货。产品库存减少 |
 | 27 | 设为已出货 | 系统 | （自动） | 发货、累计达到或超过订货数，或已结清 → 订单明细为已出货。产品库存减少 |
 | 28 | 收货 | 客户 | — | 送货单随货送达；直送时将不记载价格的一张交给最终用户 |
-| 29 | 设为已交货 | 出货 | [送货单](/manual/zh/operations/shipping/delivery-note/user)（`DN11`） | 已发行 → 已交货。出货单必须已出货。[请款](#billing)的结算不等待已交货，以已出货的发货部分为对象 |
+| 29 | 设为已交货 | 出货 | [送货单](/manual/zh/operations/shipping/delivery-note)（`DN11`） | 已发行 → 已交货。出货单必须已出货。[请款](#billing)的结算不等待已交货，以已出货的发货部分为对象 |
 | 30 | 退回货物 | 客户 | — | 有退货 → 31 / 无 → 结束 |
-| 31 | 记录退货 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） | 仅限已出货的发货单。库存退回同一批次（货架未分配）。出货单、订单明细、请款均不变 |
+| 31 | 记录退货 | 出货 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） | 仅限已出货的发货单。库存退回同一批次（货架未分配）。出货单、订单明细、请款均不变 |
 
 ### 需要掌握的模式
 - 出货单只有 草稿 → 已确定 → 已出货 三种状态。审批中或被退回时，出货单仍为“草稿”（审批状态另行保存）。
@@ -459,7 +459,7 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 - 附加费用（运费等）从工单复制而来，只能在出货单为草稿时修改。请款的是出货单上的金额。
 - 送货单一生成即为已发行，没有修改操作。要更改收件方或价格记载，请在确定前修改订单确认书的配送方式・最终用户。
 - 创建或修改出货单时，若所选批次库存不足会出现提示，但不阻止保存。未选批次的行从最早的批次开始分配。
-- 负库存通过[盘点](/manual/zh/operations/inventory/stock-takes/user)（`IC11`）或[手动出入库](/manual/zh/operations/inventory/goods-movement/user)（`IM12`）修正。
+- 负库存通过[盘点](/manual/zh/operations/inventory/stock-takes)（`IC11`）或[手动出入库](/manual/zh/operations/inventory/goods-movement)（`IM12`）修正。
 
 ## 9. 请款 — 从结算处理到收款与会计对接 [#billing]
 
@@ -471,30 +471,30 @@ description: "从价格试算到收款・会计对接，按流程划分业务，
 
 | # | 步骤 | 负责 | 应用 | 分支与模式 |
 |---|------|------|------|------------|
-| 1 | 设置会计对接 | 管理员 | [会计对接](/manual/zh/operations/integrations/accounting/user)（`XC11`） | 分录 CSV 的列顺序、字符编码、默认科目代码。最初设置一次 |
+| 1 | 设置会计对接 | 管理员 | [会计对接](/manual/zh/operations/integrations/accounting)（`XC11`） | 分录 CSV 的列顺序、字符编码、默认科目代码。最初设置一次 |
 | 2 | 每天 6 点结算 | 系统 | （自动） | 仅限起点为“定期结算”且启用了自动执行的环境。每天 JST 6 点时段执行一次 |
-| 3 | 先试算确认 | 财务 | [结算处理](/manual/zh/operations/billing/billing-closing/user)（`BC11`） | 可选。不写入任何数据。可选未来日期 |
-| 4 | 执行结算处理 | 财务 | [结算处理](/manual/zh/operations/billing/billing-closing/user)（`BC11`） | 手动结算时。对象日期最晚为今天。重复执行也不会重复请款 |
+| 3 | 先试算确认 | 财务 | [结算处理](/manual/zh/operations/billing/billing-closing)（`BC11`） | 可选。不写入任何数据。可选未来日期 |
+| 4 | 执行结算处理 | 财务 | [结算处理](/manual/zh/operations/billing/billing-closing)（`BC11`） | 手动结算时。对象日期最晚为今天。重复执行也不会重复请款 |
 | 5 | 按客户汇总 | 系统 | （自动） | 结算日按客户（未设置时为月末）。仅限未请款的“已出货”×“发货”出货单（库存保管除外）。结算行为“未处理” |
 | 6 | 生成请款单草稿 | 系统 | （自动） | 已过结算日的行直接生成请款单（草稿），结算行变为“已处理”。收件方为请款对象，付款期限和税额自动填入 |
 | 7 | 保持未处理 | 系统 | （自动） | 仅限生成失败的行（如无可请款出货） |
-| 8 | 生成请款单 | 财务 | [结算处理](/manual/zh/operations/billing/billing-closing/user)（`BC11`） | 逐条或在列表中批量重新生成未处理的行 |
-| 9 | 选出货请款 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI12`） | 起点为“临时请款”时。不等结算日，选择未请款的出货生成草稿。结算行以“手动”“已处理”保留 |
-| 10 | 确认草稿 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | 金额来自出货单，不能直接修改 |
-| 11 | 添加追加费用 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | 仅在有追加费用时。合计重新计算，审批状态回到未审批 |
-| 12 | 修改后重新申请 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | 发行前审批被退回 → 修改后再次点击“发行”申请 |
-| 13 | 批准发行 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 批准后才能发行（不会自动发行）。未设置审批级时直接通过 |
-| 14 | 发行请款单 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | 草稿 → 已发行。内容确定，可查看 PDF，并显示在客户门户中 |
-| 15 | 寄送 PDF | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | PDF 使用收件方语言。通过邮件、传真或邮寄发送（应用不发送） |
-| 16 | 标记为已寄送 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | 已发行 → 已寄送 |
+| 8 | 生成请款单 | 财务 | [结算处理](/manual/zh/operations/billing/billing-closing)（`BC11`） | 逐条或在列表中批量重新生成未处理的行 |
+| 9 | 选出货请款 | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI12`） | 起点为“临时请款”时。不等结算日，选择未请款的出货生成草稿。结算行以“手动”“已处理”保留 |
+| 10 | 确认草稿 | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | 金额来自出货单，不能直接修改 |
+| 11 | 添加追加费用 | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | 仅在有追加费用时。合计重新计算，审批状态回到未审批 |
+| 12 | 修改后重新申请 | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | 发行前审批被退回 → 修改后再次点击“发行”申请 |
+| 13 | 批准发行 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`） | 批准后才能发行（不会自动发行）。未设置审批级时直接通过 |
+| 14 | 发行请款单 | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | 草稿 → 已发行。内容确定，可查看 PDF，并显示在客户门户中 |
+| 15 | 寄送 PDF | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | PDF 使用收件方语言。通过邮件、传真或邮寄发送（应用不发送） |
+| 16 | 标记为已寄送 | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | 已发行 → 已寄送 |
 | 17 | 支付货款 | 客户 | — | 在付款期限前到账 |
-| 18 | 标记为已收款 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | 未设置收款前审批级时立即变为已付款 |
-| 19 | 批准收款 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks/user)（`GT11`） | 最终批准后直接变为已付款 |
-| 20 | 复核后重新申请 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | 收款前审批被退回 → 保持已寄送，再次点击“标记为已收款” |
-| 21 | 导出分录 CSV | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | 已发行之后随时可导出（草稿不可）。首次导出时过账并固定会计凭证，之后得到相同 CSV |
+| 18 | 标记为已收款 | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | 未设置收款前审批级时立即变为已付款 |
+| 19 | 批准收款 | 审批人 | [未处理列表](/manual/zh/operations/general/my-tasks)（`GT11`） | 最终批准后直接变为已付款 |
+| 20 | 复核后重新申请 | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | 收款前审批被退回 → 保持已寄送，再次点击“标记为已收款” |
+| 21 | 导出分录 CSV | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | 已发行之后随时可导出（草稿不可）。首次导出时过账并固定会计凭证，之后得到相同 CSV |
 | 22 | 结算改为已导出 | 系统 | （自动） | 首次过账时，来源结算行由 已处理 → 已导出 |
-| 23 | 生成冲销分录 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | 仅在需要更正时。必须填写理由。原会计凭证不会被改写，而是用借贷相反的凭证冲销 |
-| 24 | 修改后重新导出 | 财务 | [请款单](/manual/zh/operations/billing/invoice/user)（`BI11`） | 修改主数据或设置后再导出，即过账新的会计凭证 |
+| 23 | 生成冲销分录 | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | 仅在需要更正时。必须填写理由。原会计凭证不会被改写，而是用借贷相反的凭证冲销 |
+| 24 | 修改后重新导出 | 财务 | [请款单](/manual/zh/operations/billing/invoice)（`BI11`） | 修改主数据或设置后再导出，即过账新的会计凭证 |
 
 ### 需要掌握的模式
 

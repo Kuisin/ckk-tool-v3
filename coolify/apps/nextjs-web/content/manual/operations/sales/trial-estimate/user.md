@@ -12,7 +12,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 - 材料費・加工費・コート代などから、**1 本あたりの売値（見積単価）が自動で計算** されます。
 - 材料の値段は、**過去にその素材をいくらで買ったか** から自動で入ります。
 - 計算した内容に名前を付けて保存し、あとから見直せます。
-- 保存した価格試算を「確定」すると、[価格表](/manual/ja/operations/sales/price-list/user)をつくるときの値段のもとにできます。
+- 保存した価格試算を「確定」すると、[価格表](/manual/ja/operations/sales/price-list)をつくるときの値段のもとにできます。
 - 似た条件でもう一度計算したいときは、**複製して作り直せます**。
 
 新しい製品の値段を決めるとき、いちばん最初に使うアプリです。
@@ -31,7 +31,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 
 - 計算したい **材料（材種・直径・黒皮/研磨の 3 つ）** が決まっている必要があります。
 - 加工時間・コート・検査成績書の有無など、**加工の条件** を手元に用意してください。
-- 計算結果を[価格表](/manual/ja/operations/sales/price-list/user)で使う予定があるときは、先に[製品](/manual/ja/operations/masters/product/user)を登録しておいてください。価格試算に製品を指定しておかないと、価格表で選べません。
+- 計算結果を[価格表](/manual/ja/operations/sales/price-list)で使う予定があるときは、先に[製品](/manual/ja/operations/masters/product)を登録しておいてください。価格試算に製品を指定しておかないと、価格表で選べません。
 
 ## 画面の見かた
 
@@ -79,9 +79,9 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 - **見積単価（基準）** … 1 本あたりの基準の売値です。
 - **参考：数量ごとの単価** … その下の表で、見積単価（基準）に数量スケールの倍率を掛けた数量の範囲ごとの単価を確認できます。
 
-> 💡 数量が多いときの割引（1 本あたりを安くする設定）は、この画面ではなく[価格表](/manual/ja/operations/sales/price-list/user)で設定します。価格試算では 1 本あたりの基準の値段だけを出します。
+> 💡 数量が多いときの割引（1 本あたりを安くする設定）は、この画面ではなく[価格表](/manual/ja/operations/sales/price-list)で設定します。価格試算では 1 本あたりの基準の値段だけを出します。
 
-> 💡 **「発行会社」の欄が出る人もいます。** 所属拠点が 2 つ以上の[自社法人](/manual/ja/operations/organization/own-company/user)にまたがる人の新規作成の画面には「**発行会社**」が出ます。この価格試算をどの会社のものとして作るかを選んでください。番号（`EST-…`）はその会社の連番から付き、作ったあとは変えられません。1 社にしか属していない人には出ず、その会社が自動で入ります。
+> 💡 **「発行会社」の欄が出る人もいます。** 所属拠点が 2 つ以上の[自社法人](/manual/ja/operations/organization/own-company)にまたがる人の新規作成の画面には「**発行会社**」が出ます。この価格試算をどの会社のものとして作るかを選んでください。番号（`EST-…`）はその会社の連番から付き、作ったあとは変えられません。1 社にしか属していない人には出ず、その会社が自動で入ります。
 
 ## 材料の値段を変えたいとき
 
@@ -96,7 +96,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 
 手で入れ直した価格試算には、オレンジの「**カスタム**」バッジが付きます。
 
-> ⚠️ 参照単価に「**既定価格**」という黄色いバッジが出たときは、その素材の仕入れ実績がまだありません。[材種](/manual/ja/operations/masters/material-type/user)に「材種 × 直径 × 黒皮/研磨」ごとに登録された既定単価で計算されています。その組み合わせの既定単価も無いときは、[価格試算設定](/manual/ja/operations/sales/trial-estimate/settings)（CP11）の「既定材料単価」が使われます。
+> ⚠️ 参照単価に「**既定価格**」という黄色いバッジが出たときは、その素材の仕入れ実績がまだありません。[材種](/manual/ja/operations/masters/material-type)に「材種 × 直径 × 黒皮/研磨」ごとに登録された既定単価で計算されています。その組み合わせの既定単価も無いときは、[価格試算設定](/manual/ja/operations/sales/trial-estimate/settings)（CP11）の「既定材料単価」が使われます。
 
 参照単価の決まり方を図にすると次のとおりです。
 
@@ -120,7 +120,7 @@ flowchart TD
 
 ![価格試算の詳細画面とメニュー](../../../assets/screenshots/trial-estimate-detail-03.png)
 
-確定すると状態が「**確定**」に変わり、画面の上に「確定済み」という案内が出ます。これで[価格表](/manual/ja/operations/sales/price-list/user)をつくるときに、この価格試算を選べるようになります。
+確定すると状態が「**確定**」に変わり、画面の上に「確定済み」という案内が出ます。これで[価格表](/manual/ja/operations/sales/price-list)をつくるときに、この価格試算を選べるようになります。
 
 状態は次のように移り変わります。
 
@@ -300,5 +300,5 @@ A. 円筒では素材の値段を「**素材価格（手入力 ¥/本）**」に
 
 権限は役割（ロール）を通して付きます。足りないときは管理者に相談してください。
 
-権限の全体像は「[権限とロール](../../../permissions)」を参照してください。
+権限の全体像は「[権限とロール](/manual/ja/permissions)」を参照してください。
 <!-- permissions:end -->
