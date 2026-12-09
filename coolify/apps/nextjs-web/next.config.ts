@@ -281,13 +281,13 @@ const nextConfig: NextConfig = {
       // フォルダのまま — 正規表現で外す。生 Markdown（.md）も同じ形で送る。
       {
         source:
-          "/manual/:lang(ja|en|zh)/operations/:cat/:app((?!trial-estimate$)[a-z0-9-]+)/:page(user|settings).md",
+          "/manual/:lang(ja|en|zh)/operations/:cat/:app((?!trial-estimate)[a-z0-9-]+)/:page(user|settings).md",
         destination: "/manual/:lang/operations/:cat/:app.md",
         permanent: true,
       },
       {
         source:
-          "/manual/:lang(ja|en|zh)/operations/:cat/:app((?!trial-estimate$)[a-z0-9-]+)/:page(user|settings)",
+          "/manual/:lang(ja|en|zh)/operations/:cat/:app((?!trial-estimate)[a-z0-9-]+)/:page(user|settings)",
         destination: "/manual/:lang/operations/:cat/:app",
         permanent: true,
       },
