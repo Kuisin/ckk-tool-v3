@@ -165,7 +165,7 @@ What is shown here is **the number that actually works on this tablet**. The num
 |---|---|
 | **最新** (Latest) | It has the current shared number. Enter the number shown and it opens |
 | **最新の PIN は未受信** (Latest PIN not received yet) | It still has the previous number (no Wi-Fi, switched off, etc.). **Enter the number shown — the one this tablet holds.** The current shared number appears smaller below it, but it will not open this tablet |
-| **未同期** (Never synced) | It has never received a number. It still uses the default built into the app, which is not on the server and cannot be shown |
+| **未同期** (Never synced) | It has never received a number. It still uses the **initial code** built into the app. Press 「**表示**」 (Show) and it appears marked 「**初期コード**」 (Initial code) — enter that |
 
 Reasons a tablet shows 未同期 include:
 

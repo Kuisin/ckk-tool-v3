@@ -426,9 +426,38 @@ export function KioskDeviceDetailView({
               </Group>
 
               {device.unlockPinStatus === "NEVER" ? (
-                <Text c="orange" size="sm">
-                  {tr("settings.kiosk.pinNeverNote")}
-                </Text>
+                // 一度も受け取っていない端末は APK に組み込まれた初期コードのまま。
+                // 履歴に初期コードの行（2000-01-01）があればそれを出す。
+                <>
+                  <Group gap="xs" wrap="nowrap">
+                    <Text ff="monospace" fw={700} size="xl">
+                      {held ? (held.pin ?? "—") : "••••••"}
+                    </Text>
+                    {!held && (
+                      <SecondaryButton
+                        disabled={otherBusy("held")}
+                        leftSection={<IconEye size={14} />}
+                        loading={loadingOf("held")}
+                        onClick={() => setConfirmHeld(true)}
+                        size="xs"
+                      >
+                        {tr("common.display")}
+                      </SecondaryButton>
+                    )}
+                    {held?.isInitial && (
+                      <Badge color="gray" size="xs" variant="light">
+                        {tr("settings.kiosk.initialCode")}
+                      </Badge>
+                    )}
+                  </Group>
+                  <Text c="orange" size="xs">
+                    {tr(
+                      held && !held.isInitial
+                        ? "settings.kiosk.pinNeverNote"
+                        : "settings.kiosk.pinNeverInitialNote",
+                    )}
+                  </Text>
+                </>
               ) : (
                 <>
                   <Group gap="xs" wrap="nowrap">
@@ -693,7 +722,7 @@ export function KioskDeviceDetailView({
                   const heldRow = device.unlockPinRotatedAt
                     ? Date.parse(row.rotatedAt) ===
                       Date.parse(device.unlockPinRotatedAt)
-                    : false;
+                    : row.isInitial; // 一度も受け取っていない端末は初期コードのまま
                   const activeThen =
                     !device.unlockPinRotatedAt &&
                     device.unlockPinSyncedAt != null &&
@@ -713,6 +742,11 @@ export function KioskDeviceDetailView({
                               {tr("settings.kiosk.now")}
                             </Badge>
                           )}
+                          {row.isInitial && (
+                            <Badge color="gray" size="xs" variant="light">
+                              {tr("settings.kiosk.initialCode")}
+                            </Badge>
+                          )}
                           {heldRow && (
                             <Badge color="green" size="xs" variant="light">
                               {tr("settings.kiosk.heldByThisDevice")}
@@ -725,7 +759,11 @@ export function KioskDeviceDetailView({
                           )}
                         </Group>
                       </Table.Td>
-                      <Table.Td>{fmt.dateTime(row.rotatedAt)}</Table.Td>
+                      <Table.Td>
+                        {row.isInitial
+                          ? tr("settings.kiosk.initialCodeSince")
+                          : fmt.dateTime(row.rotatedAt)}
+                      </Table.Td>
                       <Table.Td>
                         {row.supersededAt
                           ? fmt.dateTime(row.supersededAt)

@@ -923,6 +923,11 @@ export type UnlockPinHistoryRow = {
   rotatedAt: string;
   /** 次の更新で置き換わった時刻。null = 現行値 */
   supersededAt: string | null;
+  /**
+   * APK に組み込まれた初期コード（source = 'initial'。rotated_at は 2000-01-01 の
+   * 目印で、実際に有効になった時刻ではない）。一度も同期できていない端末はこれを使う。
+   */
+  isInitial: boolean;
 };
 
 /**
@@ -943,11 +948,22 @@ export async function listUnlockPinHistory(): Promise<
   const gate = await useElevation("kiosk_secret.reveal_pin_history");
   if (!gate.ok) return actionError(gate.error);
   try {
-    const rows = await prisma.kioskUnlockPin.findMany({
-      orderBy: { rotatedAt: "desc" },
-      select: { pin: true, rotatedAt: true },
-      take: 400,
-    });
+    // 初期コードの行（2000-01-01）は日付で並べると必ず最後になり、take で
+    // 切られうるので別に引いて末尾に付ける。
+    const [recent, initial] = await Promise.all([
+      prisma.kioskUnlockPin.findMany({
+        where: { source: { not: "initial" } },
+        orderBy: { rotatedAt: "desc" },
+        select: { pin: true, rotatedAt: true, source: true },
+        take: 400,
+      }),
+      prisma.kioskUnlockPin.findFirst({
+        where: { source: "initial" },
+        orderBy: { rotatedAt: "desc" },
+        select: { pin: true, rotatedAt: true, source: true },
+      }),
+    ]);
+    const rows = initial ? [...recent, initial] : recent;
     await recordAudit({
       // これは kiosk_unlock_pins の行ではなく system_settings の値
       // (kiosk.unlock_pin) を見た記録 — 表名を実体に合わせる（1.5）。
@@ -969,6 +985,7 @@ export async function listUnlockPinHistory(): Promise<
         // 降順なので 1 つ前の行の rotatedAt がこの PIN の終わり
         supersededAt:
           i === 0 ? null : (rows[i - 1]?.rotatedAt.toISOString() ?? null),
+        isInitial: row.source === "initial",
       })),
     });
   } catch (e) {
@@ -995,6 +1012,11 @@ export type DeviceUnlockPinInfo = {
   rotatedAt: string | null;
   /** その PIN が現行値と同じか（= 端末は最新を持っている）。 */
   isCurrent: boolean;
+  /**
+   * 一度も受け取っていない端末について、APK に組み込まれた初期コードを返したか。
+   * 初期コードは履歴の source = 'initial' の行（無ければ pin は null のまま）。
+   */
+  isInitial: boolean;
 };
 
 /**
@@ -1039,11 +1061,19 @@ export async function revealDeviceUnlockPin(
     });
 
     if (!device.unlockPinRotatedAt) {
+      // 一度も受け取っていない端末は APK の初期コードのまま — 履歴に置いてある
+      // 初期コードの行を返す（置いていなければ分からない = null）。
+      const initial = await prisma.kioskUnlockPin.findFirst({
+        where: { source: "initial" },
+        orderBy: { rotatedAt: "desc" },
+        select: { pin: true },
+      });
       return actionOk({
-        pin: null,
+        pin: initial?.pin ?? null,
         syncedAt: device.unlockPinSyncedAt?.toISOString() ?? null,
         rotatedAt: null,
         isCurrent: false,
+        isInitial: initial != null,
       });
     }
     const [held, current] = await Promise.all([
@@ -1068,6 +1098,7 @@ export async function revealDeviceUnlockPin(
       syncedAt: device.unlockPinSyncedAt?.toISOString() ?? null,
       rotatedAt: device.unlockPinRotatedAt.toISOString(),
       isCurrent: held?.pin != null && held.pin === currentPin,
+      isInitial: false,
     });
   } catch (e) {
     return actionError(
