@@ -4352,7 +4352,7 @@
       "now": "当前",
       "lastCommunication": "最后通信时间",
       "heldByThisDevice": "此终端持有",
-      "latestPinNotYetReceived": "尚未收到最新 PIN",
+      "latestPinNotYetReceived": "尚未收到最新代码",
       "thereIsNoUsageHistoryYet": "尚无使用历史",
       "inUse": "使用中",
       "loggedIn": "登录中",
@@ -4436,7 +4436,9 @@
       "mapShort": "地图",
       "inUseBy": "{name} 正在使用",
       "lastActivityAt": "最后活动 {at}",
-      "androidApiWithPatch": "API {sdk}（补丁 {patch}）"
+      "androidApiWithPatch": "API {sdk}（补丁 {patch}）",
+      "historyIntro": "此终端可用的是标有「此终端持有」的代码（离线终端只接受最后收到的代码）。",
+      "codeColumn": "代码"
     },
     "links": {
       "links": "链接",

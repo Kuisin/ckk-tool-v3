@@ -4352,7 +4352,7 @@
       "now": "Now",
       "lastCommunication": "Last communication",
       "heldByThisDevice": "Held by this device",
-      "latestPinNotYetReceived": "Latest PIN not received yet",
+      "latestPinNotYetReceived": "Latest code not received yet",
       "thereIsNoUsageHistoryYet": "There is no usage history yet",
       "inUse": "In use",
       "loggedIn": "Logged in",
@@ -4436,7 +4436,9 @@
       "mapShort": "Map",
       "inUseBy": "In use by {name}",
       "lastActivityAt": "Last activity {at}",
-      "androidApiWithPatch": "API {sdk} (patch {patch})"
+      "androidApiWithPatch": "API {sdk} (patch {patch})",
+      "historyIntro": "The code that works on this device is the one marked “Held by this device” (an offline device accepts only the last code it received).",
+      "codeColumn": "Code"
     },
     "links": {
       "links": "Links",

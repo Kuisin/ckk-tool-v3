@@ -4352,7 +4352,7 @@
       "now": "現在",
       "lastCommunication": "最終通信時",
       "heldByThisDevice": "この端末が保持",
-      "latestPinNotYetReceived": "最新の PIN は未受信",
+      "latestPinNotYetReceived": "最新のコードは未受信",
       "thereIsNoUsageHistoryYet": "利用履歴はまだありません",
       "inUse": "利用中",
       "loggedIn": "ログイン中",
@@ -4436,7 +4436,9 @@
       "mapShort": "マップ",
       "inUseBy": "{name} が利用中",
       "lastActivityAt": "最終アクティビティ {at}",
-      "androidApiWithPatch": "API {sdk}（パッチ {patch}）"
+      "androidApiWithPatch": "API {sdk}（パッチ {patch}）",
+      "historyIntro": "この端末で使えるのは「この端末が保持」の印が付いたコード（オフラインの端末は、最後に受け取ったコードしか受け付けない）。",
+      "codeColumn": "コード"
     },
     "links": {
       "links": "リンク",

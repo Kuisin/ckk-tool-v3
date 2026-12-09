@@ -691,13 +691,7 @@ export function KioskDeviceDetailView({
         title={tr("settings.kiosk.maintenancePinHistory")}
       >
         <Text c="dimmed" size="xs">
-          {tr("settings.kioskDeviceDetailView.offlineAcceptsLastSyncedPin")}
-          {liveActivity
-            ? ` ${fmt.dateTime(liveActivity)}`
-            : tr("settings.kiosk.noRecord")}
-          {liveActivity
-            ? tr("settings.kioskDeviceDetailView.usesRowIncludingThatTime")
-            : "。"}
+          {tr("settings.kiosk.historyIntro")}
         </Text>
         {history?.length === 0 ? (
           <EmptyState
@@ -709,7 +703,7 @@ export function KioskDeviceDetailView({
             <Table highlightOnHover striped={false}>
               <Table.Thead>
                 <Table.Tr>
-                  <Table.Th>PIN</Table.Th>
+                  <Table.Th>{tr("settings.kiosk.codeColumn")}</Table.Th>
                   <Table.Th>{tr("settings.kiosk.tookEffectAt")}</Table.Th>
                   <Table.Th>{tr("settings.kiosk.replacedAt")}</Table.Th>
                 </Table.Tr>
