@@ -3,7 +3,7 @@ title: "Shop-floor Tablet — Work Location Steps"
 description: "An app for finding and recording the steps waiting at this machine or this place, rather than steps assigned to you."
 screenshots: [kiosk-work-location-01]
 ---
-In 「**作業場所の工程**」 (Work location steps) on the tablet, you find and record **the steps waiting at the machine or place you are at now**, rather than steps assigned to you.
+In 「**作業場所の工程**」 (Work location steps) on the tablet, you find and record **the steps waiting at the machine or place you are at now**, rather than steps assigned to you. The operation code is `KL11`.
 
 ## Why this app exists
 

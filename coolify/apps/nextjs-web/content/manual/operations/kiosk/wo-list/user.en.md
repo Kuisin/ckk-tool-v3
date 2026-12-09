@@ -3,7 +3,7 @@ title: "Shop-floor Tablet — Work Order List"
 description: "An app for picking a running work order from a list and opening its steps when you do not have the paper work order at hand."
 screenshots: [kiosk-wo-list-01, kiosk-wo-list-steps-01]
 ---
-In 「**指示書一覧**」 (Work order list) on the tablet, you pick **a work order that is running now** from a list and open its steps.
+In 「**指示書一覧**」 (Work order list) on the tablet, you pick **a work order that is running now** from a list and open its steps. The operation code is `KW11`.
 
 ## Why this app exists
 

@@ -2196,6 +2196,87 @@ export const shots: Shot[] = [
     },
   },
   {
+    // 工程の状態: 未着手（開始できる）— 受入数の確認と「工程開始」。#9006 切断（kiosk-shot-seed）
+    id: "kiosk-step-start-01",
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    docPage: "operations/kiosk/steps/user",
+    app: "kiosk",
+    path: "/login",
+    steps: async (page) => {
+      await kioskLogin(page);
+      await page.goto("/steps/dc017000-0000-4000-8000-000000000002", { waitUntil: "networkidle" });
+      await page.getByRole("button", { name: "工程開始" }).waitFor();
+    },
+  },
+  {
+    // 工程の状態: 一時停止中 —「再開」と「工程完了」。#9007 切断（kiosk-shot-seed）
+    id: "kiosk-step-paused-01",
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    docPage: "operations/kiosk/steps/user",
+    app: "kiosk",
+    path: "/login",
+    steps: async (page) => {
+      await kioskLogin(page);
+      await page.goto("/steps/dc018000-0000-4000-8000-000000000002", { waitUntil: "networkidle" });
+      await page.getByRole("button", { name: "再開" }).waitFor();
+    },
+  },
+  {
+    // 「工程完了」を押した後の完了の入力欄（良品数・不良）。押すだけで記録はしない（完了するは押さない）
+    id: "kiosk-step-complete-01",
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    docPage: "operations/kiosk/steps/user",
+    app: "kiosk",
+    path: "/login",
+    steps: async (page) => {
+      await kioskLogin(page);
+      await page.goto("/steps", { waitUntil: "networkidle" });
+      await page.getByText(/指示書 #/).first().click();
+      await page.getByRole("button", { name: "工程完了" }).click();
+      await page.getByText("工程を完了").first().waitFor();
+    },
+  },
+  {
+    // 工程の状態: 前工程待ち — 開始できない理由が出る。#9001 段加工検査
+    id: "kiosk-step-blocked-01",
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    docPage: "operations/kiosk/steps/user",
+    app: "kiosk",
+    path: "/login",
+    steps: async (page) => {
+      await kioskLogin(page);
+      await page.goto("/steps/dc011000-0000-4000-8000-000000000005", { waitUntil: "networkidle" });
+      await page.getByText("前工程が完了していないため開始できません").first().waitFor();
+    },
+  },
+  {
+    // 工程の状態: 完了 — 記録した本数を読むだけ。#9001 切断（半製品・廃棄あり）
+    id: "kiosk-step-done-01",
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    docPage: "operations/kiosk/steps/user",
+    app: "kiosk",
+    path: "/login",
+    steps: async (page) => {
+      await kioskLogin(page);
+      await page.goto("/steps/dc011000-0000-4000-8000-000000000002", { waitUntil: "networkidle" });
+      await page.getByText("工程一覧へ").first().waitFor();
+    },
+  },
+  {
+    // 右下の「作業中 n 件」を押して開く、作業中の工程の一覧
+    id: "kiosk-working-panel-01",
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/", "text=/^\\d+:\\d{2}$/"],
+    docPage: "operations/kiosk/steps/user",
+    app: "kiosk",
+    path: "/login",
+    steps: async (page) => {
+      await kioskLogin(page);
+      await page.goto("/steps", { waitUntil: "networkidle" });
+      await page.getByText(/^作業中 \d+ 件$/).first().click();
+      await page.getByText("作業中の工程").first().waitFor();
+    },
+  },
+  {
     // 作業場所パネル — 実績に記録される場所（端末既定 or QR 読み取り）。
     // #9001 段加工は demo_shot が作業中（WORKING）なので読み取りボタンが出る。
     id: "kiosk-step-location-01",
@@ -2750,6 +2831,34 @@ export const shots: Shot[] = [
     mask: ['[aria-label="日付"]'],
     steps: async (page) => {
       await page.getByText("NC旋盤 1号機").first().waitFor();
+    },
+  },
+  {
+    // 共有端末: 指示書スキャン（カメラと「番号で開く」）。カメラ映像は毎回変わるので
+    // video を塗りつぶす（kiosk-login-01 と同じ）。
+    id: "kiosk-wo-scan-01",
+    mask: ["video", "text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    docPage: "operations/kiosk/wo-scan/user",
+    app: "kiosk",
+    path: "/login",
+    steps: async (page) => {
+      await kioskLogin(page);
+      await page.goto("/wo-scan", { waitUntil: "networkidle" });
+      await page.getByText("指示書の QR コードをスキャンしてください").first().waitFor();
+    },
+  },
+  {
+    // 共有端末: 読み取った指示書の工程（番号で開いた形 — QR と同じ画面）。
+    // #9001 は撮影用シードの指示書（工程が複数あり、一部が進行中）。
+    id: "kiosk-wo-scan-steps-01",
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    docPage: "operations/kiosk/wo-scan/user",
+    app: "kiosk",
+    path: "/login",
+    steps: async (page) => {
+      await kioskLogin(page);
+      await page.goto("/wo-scan/9001", { waitUntil: "networkidle" });
+      await page.getByText(/完了 \d+ \/ \d+ 工程/).first().waitFor();
     },
   },
   {
