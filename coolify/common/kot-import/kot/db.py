@@ -204,6 +204,34 @@ INT_FIELDS: list[tuple[str, tuple[str, ...], bool]] = [
     ("wt_holiday_night", ("カ）休日深夜",), False),
     ("absence_part", ("欠勤(パート)時間休取得時間",), False),
     ("absence_leave", ("欠勤(産休育休)時間休取得時間",), False),
+    # 確定 vs 打刻に基づく (auto_import_v3). 退勤予定後の労働は時間外勤務申請が承認されて
+    # 初めて勤怠時間になる設定なので、KOT の「残業時間」は承認済みの分だけ、
+    # 「（打刻に基づく）」は打刻どおりの分。差 = 未承認残業（kot.v_labor が計算する）。
+    ("ot_extra", ("所定外時間",), False),
+    ("ot_extra_punched", ("所定外時間（打刻に基づく）",), False),
+    ("ot_normal", ("残業時間",), False),
+    ("ot_normal_punched", ("残業時間（打刻に基づく）",), False),
+    ("ot_night_extra", ("深夜所定外時間",), False),
+    ("ot_night_extra_punched", ("深夜所定外時間（打刻に基づく）",), False),
+    ("ot_night", ("深夜残業時間",), False),
+    ("ot_night_punched", ("深夜残業時間（打刻に基づく）",), False),
+    ("ot_legal_holiday", ("法定休日残業時間",), False),
+    ("ot_legal_holiday_punched", ("法定休日残業時間（打刻に基づく）",), False),
+    ("ot_legal_holiday_night", ("法定休日深夜残業時間",), False),
+    ("ot_legal_holiday_night_punched", ("法定休日深夜残業時間（打刻に基づく）",), False),
+    ("ot_nonlegal_holiday", ("法定外休日残業時間",), False),
+    ("ot_nonlegal_holiday_punched", ("法定外休日残業時間（打刻に基づく）",), False),
+    ("ot_nonlegal_holiday_night", ("法定外休日深夜残業時間",), False),
+    ("ot_nonlegal_holiday_night_punched", ("法定外休日深夜残業時間（打刻に基づく）",), False),
+    # 法定外休日（土曜など）の所定・所定外 — 普通残業（カ）に入っている分の対
+    ("ot_nonlegal_holiday_sched", ("法定外休日所定時間",), False),
+    ("ot_nonlegal_holiday_sched_punched", ("法定外休日所定時間（打刻に基づく）",), False),
+    ("ot_nonlegal_holiday_extra", ("法定外休日所定外時間",), False),
+    ("ot_nonlegal_holiday_extra_punched", ("法定外休日所定外時間（打刻に基づく）",), False),
+    ("ot_nonlegal_holiday_night_sched", ("法定外休日深夜所定時間",), False),
+    ("ot_nonlegal_holiday_night_sched_punched", ("法定外休日深夜所定時間（打刻に基づく）",), False),
+    ("ot_nonlegal_holiday_night_extra", ("法定外休日深夜所定外時間",), False),
+    ("ot_nonlegal_holiday_night_extra_punched", ("法定外休日深夜所定外時間（打刻に基づく）",), False),
 ]
 TEXT_FIELDS: list[tuple[str, tuple[str, ...]]] = [
     ("shift_limit_start", ("勤務開始刻限",)),

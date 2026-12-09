@@ -114,6 +114,8 @@ WITH target AS (
   ('absence_leave',           '欠勤(産休育休)時間休(分)'),
   ('shift_limit_start',       '勤務開始刻限'),
   ('shift_limit_end',         '勤務終了刻限'),
+  ('ot_normal',               '残業時間・確定(分)'),
+  ('ot_normal_punched',       '残業時間・打刻(分)'),
   -- 労務データ（v_labor — 分と時間の両方を持つ）
   ('work_minutes',            '労働時間(分)'),
   ('work_hours',              '労働時間'),
@@ -130,6 +132,13 @@ WITH target AS (
   ('holiday_night_minutes',   '休日深夜(分)'),
   ('absence_part_minutes',    '欠勤(パート)時間休(分)'),
   ('absence_leave_minutes',   '欠勤(産休育休)時間休(分)'),
+  ('unapproved_overtime_minutes',       '未承認残業(分)'),
+  ('unapproved_overtime_hours',         '未承認残業時間'),
+  ('unapproved_overtime_night_minutes', '未承認深夜残業(分)'),
+  ('unapproved_extra_minutes',          '未承認所定外(分)'),
+  ('unapproved_holiday_minutes',        '未承認法定休日残業(分)'),
+  ('approved_overtime_raw_minutes',     '残業・確定(丸め前・分)'),
+  ('punched_overtime_raw_minutes',      '残業・打刻(丸め前・分)'),
   -- インポート履歴 / LDAP同期ログ
   ('finished_at',             '完了時刻'),
   ('start_date',              '開始日'),
