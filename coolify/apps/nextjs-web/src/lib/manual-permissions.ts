@@ -296,6 +296,7 @@ export const MANUAL_PAGES: readonly ManualPageSource[] = [
     ],
   },
   { path: "operations/kiosk/steps/user", code: KIOSK_APP_PERMISSION },
+  { path: "operations/kiosk/wo-scan/user", code: KIOSK_APP_PERMISSION },
   { path: "operations/kiosk/wo-list/user", code: KIOSK_APP_PERMISSION },
   { path: "operations/kiosk/work-location/user", code: KIOSK_APP_PERMISSION },
 ];

@@ -3,7 +3,7 @@ title: "现场平板 — 工序记录"
 description: "在平板上确认今天的作业，并记录开始、完成和根数的步骤。"
 screenshots: [kiosk-steps-01, kiosk-step-detail-01, kiosk-step-location-01, kiosk-step-inspection-approval-01, kiosk-step-final-inspection-01, kiosk-step-defect-01]
 ---
-在平板的「**工程実行**」（工序执行）中，可以确认分配给自己的作业，并记录开始和完成。
+在平板的「**工程実行**」（工序执行）中，可以确认分配给自己的作业，并记录开始和完成。操作码是 `KT11`。
 
 ## 本应用能做什么
 

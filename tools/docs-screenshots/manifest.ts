@@ -2753,6 +2753,34 @@ export const shots: Shot[] = [
     },
   },
   {
+    // 共有端末: 指示書スキャン（カメラと「番号で開く」）。カメラ映像は毎回変わるので
+    // video を塗りつぶす（kiosk-login-01 と同じ）。
+    id: "kiosk-wo-scan-01",
+    mask: ["video", "text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    docPage: "operations/kiosk/wo-scan/user",
+    app: "kiosk",
+    path: "/login",
+    steps: async (page) => {
+      await kioskLogin(page);
+      await page.goto("/wo-scan", { waitUntil: "networkidle" });
+      await page.getByText("指示書の QR コードをスキャンしてください").first().waitFor();
+    },
+  },
+  {
+    // 共有端末: 読み取った指示書の工程（番号で開いた形 — QR と同じ画面）。
+    // #9001 は撮影用シードの指示書（工程が複数あり、一部が進行中）。
+    id: "kiosk-wo-scan-steps-01",
+    mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],
+    docPage: "operations/kiosk/wo-scan/user",
+    app: "kiosk",
+    path: "/login",
+    steps: async (page) => {
+      await kioskLogin(page);
+      await page.goto("/wo-scan/9001", { waitUntil: "networkidle" });
+      await page.getByText(/完了 \d+ \/ \d+ 工程/).first().waitFor();
+    },
+  },
+  {
     // 共有端末: 指示書一覧（承認済み・進行中。端末の拠点で絞る）
     id: "kiosk-wo-list-01",
     mask: ["text=/\\d+\\/\\d+\\(.\\) \\d+:\\d+/", "text=/作業 \\d+:\\d+/"],

@@ -3,7 +3,7 @@ title: "現場タブレット — 工程の記録"
 description: "タブレットで今日の作業を確認し、開始・完了と本数を記録する手順です。"
 screenshots: [kiosk-steps-01, kiosk-step-detail-01, kiosk-step-location-01, kiosk-step-inspection-approval-01, kiosk-step-final-inspection-01, kiosk-step-defect-01]
 ---
-タブレットの「**工程実行**」で、自分に割り当てられた作業を確認し、開始・完了を記録します。
+タブレットの「**工程実行**」で、自分に割り当てられた作業を確認し、開始・完了を記録します。操作コードは `KT11` です。
 
 ## このアプリでできること
 

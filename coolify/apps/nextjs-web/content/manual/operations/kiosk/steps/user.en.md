@@ -3,7 +3,7 @@ title: "Shop-floor Tablet — Recording Work"
 description: "How to check today's work on the tablet and record the start, the finish, and the number of pieces."
 screenshots: [kiosk-steps-01, kiosk-step-detail-01, kiosk-step-location-01, kiosk-step-inspection-approval-01, kiosk-step-final-inspection-01, kiosk-step-defect-01]
 ---
-In 「**工程実行**」 (Run step) on the tablet, you check the work given to you and record when you start and finish it.
+In 「**工程実行**」 (Run step) on the tablet, you check the work given to you and record when you start and finish it. The operation code is `KT11`.
 
 ## What you can do with this app
 
