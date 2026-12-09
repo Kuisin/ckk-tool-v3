@@ -157,7 +157,7 @@ describe("参照ページ「権限とロール」", () => {
     const md = buildPermissionsReferencePage("ja");
     expect(md).toContain("## 認証と認可");
     expect(md).toContain("[はじめかた](start)");
-    expect(md).toContain("[共有端末のはじめかた](operations/kiosk/start/user)");
+    expect(md).toContain("[共有端末のはじめかた](operations/kiosk/start)");
   });
 
   it("権限の種類を 4 つとも説明している", () => {
@@ -174,7 +174,7 @@ describe("参照ページ「権限とロール」", () => {
    */
   it("承認は CA11 のマニュアルへ案内するだけで、ここでは説明しない", () => {
     const md = buildPermissionsReferencePage("ja");
-    expect(md).toContain("(operations/configuration/approval-setting/user)");
+    expect(md).toContain("(operations/configuration/approval-setting)");
     // 段・グループ・代理といった CA11 側の説明を持ち込まない
     for (const word of [
       "承認グループに入っている",
@@ -225,7 +225,7 @@ describe("buildPermissionBlock", () => {
     expect(md).toContain("（`form`）— 作成 |");
     expect(md).toContain("（`form`）— 書き出し |");
     // 共有端末のログイン画面: ログインは自由、アプリは work_order
-    const kiosk = page((p) => p.path.endsWith("kiosk/start/user"));
+    const kiosk = page((p) => p.path.endsWith("kiosk/start"));
     expect(buildPermissionBlock(kiosk, "ja")).toContain("（`work_order`）");
   });
 

@@ -16,7 +16,7 @@ description: "登录（认证）与可做什么（授权）的机制，权限的
 | 从哪里使用 | 如何确认本人 | 步骤 |
 | --- | --- | --- |
 | 电脑（Web） | 公司账号登录，或用户名与密码 | [开始使用](start) |
-| 车间共享平板 | 二维码卡与 PIN | [共用终端入门](operations/kiosk/start/user) |
+| 车间共享平板 | 二维码卡与 PIN | [共用终端入门](operations/kiosk/start) |
 
 ## 授权 — 权限由三者组合而成
 
@@ -51,13 +51,13 @@ description: "登录（认证）与可做什么（授权）的机制，权限的
 
 ## 能否审批不由权限决定
 
-谁可以审批单据由**审批设置（CA11）**决定，而非权限。其机制与设置方法请参见「[审批设置](operations/configuration/approval-setting/user)」。
+谁可以审批单据由**审批设置（CA11）**决定，而非权限。其机制与设置方法请参见「[审批设置](operations/configuration/approval-setting)」。
 
 ## 特权操作 — 仅有权限还不够
 
 查看终端 PIN、发放二维码卡、打开登录记录的明细——即使拥有权限也**不能直接执行**。需在特权访问（`ZU21`）中写明理由提出申请，并只在他人批准的时间段内执行。
 
-时间不是从批准时开始，而是从**第一次执行该操作时**开始减少。详见「[特权访问](operations/system/privileged-access/user)」。
+时间不是从批准时开始，而是从**第一次执行该操作时**开始减少。详见「[特权访问](operations/system/privileged-access)」。
 
 ## 权限的种类
 

@@ -50,8 +50,8 @@ To follow the whole journey from order to invoice end to end, read
 [The standard flow](/manual/en/process/default-flow).
 
 - Work out a unit price … [Price Estimate](/manual/en/operations/sales/trial-estimate/user) (`SP11`)
-- Set the price for a customer … [Price List](/manual/en/operations/sales/price-list/user) (`SP21`)
-- Issue a quote … [Quote](/manual/en/operations/sales/quote/user) (`SQ11`)
+- Set the price for a customer … [Price List](/manual/en/operations/sales/price-list) (`SP21`)
+- Issue a quote … [Quote](/manual/en/operations/sales/quote) (`SQ11`)
 
 For detailed steps and what each input field means, open **Operations** in the sidebar.
 

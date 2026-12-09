@@ -7,7 +7,7 @@
  *   <DatePickerInput label={<HelpLabel {...fieldHelp(tr, "quote", "deliveryDate")} />} … />
  *
  * リンク先はアプリ key（= マニュアルのフォルダ名）とフィールド名から組み立てる:
- *   operations/<カテゴリ>/<アプリ>/user#field-<ケバブ化したフィールド名>
+ *   operations/<カテゴリ>/<アプリ>#field-<ケバブ化したフィールド名>
  * マニュアル側は `### 納期 [#field-delivery-date]` のように **明示 ID** を書くこと
  * （自動生成 ID は見出し文言に依存して壊れやすい）。
  *
@@ -25,39 +25,39 @@ import type { Tr } from "./i18n";
 
 /** マニュアル上のアプリ位置（operations/<カテゴリ>/<アプリ>）。 */
 const APP_MANUAL_PATH = {
-  quote: "operations/sales/quote/user",
-  priceList: "operations/sales/price-list/user",
-  orderAcceptance: "operations/sales/order-acceptance/user",
-  designRequest: "operations/production/design-request/user",
+  quote: "operations/sales/quote",
+  priceList: "operations/sales/price-list",
+  orderAcceptance: "operations/sales/order-acceptance",
+  designRequest: "operations/production/design-request",
   trialEstimate: "operations/sales/trial-estimate/user",
-  purchaseRequest: "operations/purchasing/purchase-request/user",
-  purchaseOrder: "operations/purchasing/purchase-order/user",
-  materialReceipt: "operations/purchasing/material-receipt/user",
-  workOrder: "operations/production/work-order/user",
+  purchaseRequest: "operations/purchasing/purchase-request",
+  purchaseOrder: "operations/purchasing/purchase-order",
+  materialReceipt: "operations/purchasing/material-receipt",
+  workOrder: "operations/production/work-order",
   // 在庫台帳 (IS11) — 旧「製品在庫」「素材在庫」の 2 ページを統合した先。
-  inventoryManagement: "operations/inventory/inventory-management/user",
-  approval: "operations/general/my-tasks/user",
-  deliveryOrder: "operations/shipping/delivery-order/user",
-  deliveryNote: "operations/shipping/delivery-note/user",
-  businessPartner: "operations/masters/business-partner/user",
-  product: "operations/masters/product/user",
-  materialType: "operations/masters/material-type/user",
-  material: "operations/masters/material/user",
-  processStep: "operations/masters/process-step/user",
-  inspectionTemplate: "operations/masters/inspection-template/user",
-  defectType: "operations/masters/defect-type/user",
-  regrindItem: "operations/masters/regrind-item/user",
-  approvalGroup: "operations/configuration/approval-setting/user",
-  approvalFlow: "operations/configuration/approval-setting/user",
-  plant: "operations/organization/plant/user",
-  materialNumbering: "operations/masters/material-numbering/user",
-  workLocation: "operations/organization/work-location/user",
-  storageLocation: "operations/organization/storage-location/user",
-  userManagement: "operations/system/user-management/user",
-  fileManagement: "operations/system/file-management/user",
-  kioskCard: "operations/kiosk/kiosk-card/user",
-  kioskDevice: "operations/kiosk/kiosk-device/user",
-  productType: "operations/masters/product-type/settings",
+  inventoryManagement: "operations/inventory/inventory-management",
+  approval: "operations/general/my-tasks",
+  deliveryOrder: "operations/shipping/delivery-order",
+  deliveryNote: "operations/shipping/delivery-note",
+  businessPartner: "operations/masters/business-partner",
+  product: "operations/masters/product",
+  materialType: "operations/masters/material-type",
+  material: "operations/masters/material",
+  processStep: "operations/masters/process-step",
+  inspectionTemplate: "operations/masters/inspection-template",
+  defectType: "operations/masters/defect-type",
+  regrindItem: "operations/masters/regrind-item",
+  approvalGroup: "operations/configuration/approval-setting",
+  approvalFlow: "operations/configuration/approval-setting",
+  plant: "operations/organization/plant",
+  materialNumbering: "operations/masters/material-numbering",
+  workLocation: "operations/organization/work-location",
+  storageLocation: "operations/organization/storage-location",
+  userManagement: "operations/system/user-management",
+  fileManagement: "operations/system/file-management",
+  kioskCard: "operations/kiosk/kiosk-card",
+  kioskDevice: "operations/kiosk/kiosk-device",
+  productType: "operations/masters/product-type",
 } as const satisfies Record<string, string>;
 
 export type HelpApp = keyof typeof APP_MANUAL_PATH;

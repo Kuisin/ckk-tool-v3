@@ -30,12 +30,12 @@ process-purchasing
 
 | 阶段 | 做什么 | 负责人 | 使用的应用 |
 |------|--------|--------|------------|
-| 1. 列出所需材料 | 写明想要的材料・数量・希望交期，以及需要的理由 | 生产管理・现场 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PR11`） |
-| 2. 审批申请 | 判断是否真的需要，批准或退回 | 审批人 | [采购申请](/manual/zh/operations/purchasing/purchase-request/user)（`PR11`） |
-| 3. 制作采购单 | 确定供应商・单价・预计到货日 | 采购负责人 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） |
-| 4～5. 审批并下单 | 查看金额与条件后批准，向供应商下单 | 审批人 → 采购负责人 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`） |
-| 6. 记录收货 | 订购的材料在采购单上点击「入荷完了」（到货完成）或「分割入荷」（分批到货）。只有不经采购单的材料才在材料到货中记录 | 收货负责人 | [材料采购单](/manual/zh/operations/purchasing/purchase-order/user)（`PO11`）／直接采购：[材料到货](/manual/zh/operations/purchasing/material-receipt/user)（`PO21`） |
-| （并行）外协 | 把部分加工交给外部公司 | 生产管理 | [外协委托单](/manual/zh/operations/purchasing/outsource-order/user)（`PS11`） |
+| 1. 列出所需材料 | 写明想要的材料・数量・希望交期，以及需要的理由 | 生产管理・现场 | [采购申请](/manual/zh/operations/purchasing/purchase-request)（`PR11`） |
+| 2. 审批申请 | 判断是否真的需要，批准或退回 | 审批人 | [采购申请](/manual/zh/operations/purchasing/purchase-request)（`PR11`） |
+| 3. 制作采购单 | 确定供应商・单价・预计到货日 | 采购负责人 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） |
+| 4～5. 审批并下单 | 查看金额与条件后批准，向供应商下单 | 审批人 → 采购负责人 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`） |
+| 6. 记录收货 | 订购的材料在采购单上点击「入荷完了」（到货完成）或「分割入荷」（分批到货）。只有不经采购单的材料才在材料到货中记录 | 收货负责人 | [材料采购单](/manual/zh/operations/purchasing/purchase-order)（`PO11`）／直接采购：[材料到货](/manual/zh/operations/purchasing/material-receipt)（`PO21`） |
+| （并行）外协 | 把部分加工交给外部公司 | 生产管理 | [外协委托单](/manual/zh/operations/purchasing/outsource-order)（`PS11`） |
 
 ## 各阶段发生的事
 
@@ -69,7 +69,7 @@ process-purchasing
 
 **分批到货分支** —— 全部送到时用「**入荷完了**」（到货完成）一次性接收剩余部分。只送到一部分时用「**分割入荷**」（分批到货）只接收送到的部分（不能超过订货数）。所有明细达到订货数后，采购单自动变为「入荷完了」（已入库）。确定剩余部分不会送来时，用「**未入荷のまま完了**」（未到货直接完成）填写理由，不做到货直接结束。
 
-> ⚠️ 不要在[材料到货](/manual/zh/operations/purchasing/material-receipt/user)（`PO21`）的「新規作成」（新建）或「納品書から登録」（从送货单登记）中记录订购材料的到货。那里的到货不会关联到采购单，采购单的剩余数量不会减少，之后再点击「入荷完了」（到货完成）时同样的材料会再次入库。材料到货画面仅用于不经采购单购买的材料（直接采购）。同一材料有已下单・未到货的采购单时，登记前会出现确认。
+> ⚠️ 不要在[材料到货](/manual/zh/operations/purchasing/material-receipt)（`PO21`）的「新規作成」（新建）或「納品書から登録」（从送货单登记）中记录订购材料的到货。那里的到货不会关联到采购单，采购单的剩余数量不会减少，之后再点击「入荷完了」（到货完成）时同样的材料会再次入库。材料到货画面仅用于不经采购单购买的材料（直接采购）。同一材料有已下单・未到货的采购单时，登记前会出现确认。
 
 下面是用于记录直接采购到货的材料到货画面。
 
@@ -77,7 +77,7 @@ process-purchasing
 
 ### 关于外协委托单
 
-外协不是从采购申请或采购单产生，而是从**工单的工序**产生。把工序的实施场所选为「外协」并指定外协厂商后，就会出现在[外协委托单](/manual/zh/operations/purchasing/outsource-order/user)的一览中。外协委托单画面是用于查看状况的一览，无法从那里新建外协。
+外协不是从采购申请或采购单产生，而是从**工单的工序**产生。把工序的实施场所选为「外协」并指定外协厂商后，就会出现在[外协委托单](/manual/zh/operations/purchasing/outsource-order)的一览中。外协委托单画面是用于查看状况的一览，无法从那里新建外协。
 
 ![外协委托单一览画面。外协厂商的行以红框强调](../assets/screenshots/flow-outsource-order-01.png)
 
@@ -94,7 +94,7 @@ process-purchasing
 确认申请理由是否只写了「因为需要」。写明用于哪个产品的哪道工序、何时之前需要，审批人才能判断。
 
 **无法提交审批**
-如果采购申请或材料采购单的「承認を使う」（使用审批）为开启，但审批流程中一级也没有，就无法提交审批。请管理员在[审批设置](/manual/zh/operations/configuration/approval-setting/user)（`CA11`）中创建审批级（不走审批的运用下，关闭「承認を使う」后提交审批的操作会直接变为「已批准」）。
+如果采购申请或材料采购单的「承認を使う」（使用审批）为开启，但审批流程中一级也没有，就无法提交审批。请管理员在[审批设置](/manual/zh/operations/configuration/approval-setting)（`CA11`）中创建审批级（不走审批的运用下，关闭「承認を使う」后提交审批的操作会直接变为「已批准」）。
 
 **库存没有增加**
 可能还没有记录到货。订购的材料请在采购单上用「入荷完了」（到货完成）或「分割入荷」（分批到货）记录；不经采购单的材料请在材料到货中记录到货数量与收货据点。
@@ -110,5 +110,5 @@ process-purchasing
 - 追踪一笔订单的完整流程 … [标准流程](/manual/zh/process/default-flow)
 - 各应用的操作与输入栏含义 … 左侧的 **操作方法 › 采购**
 - 返回的流程 … [生产流程](/manual/zh/process/production)（材料不足由此而来）
-- 材料本身的登记 … [材料主数据](/manual/zh/operations/masters/material/user)
-- 库存的确认 … [库存台账](/manual/zh/operations/inventory/inventory-management/user)
+- 材料本身的登记 … [材料主数据](/manual/zh/operations/masters/material)
+- 库存的确认 … [库存台账](/manual/zh/operations/inventory/inventory-management)

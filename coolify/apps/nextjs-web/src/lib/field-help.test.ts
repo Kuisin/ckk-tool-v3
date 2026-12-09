@@ -28,7 +28,7 @@ describe("field-help", () => {
     expect(fieldHelp(tr, "quote", "deliveryDate")).toEqual({
       label: "納期",
       help: expect.stringContaining("納入"),
-      manual: "operations/sales/quote/user#field-delivery-date",
+      manual: "operations/sales/quote#field-delivery-date",
     });
     expect(
       fieldHelp(tr, "quote", "customer", { required: true }).required,

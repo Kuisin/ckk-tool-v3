@@ -64,7 +64,7 @@ expect "アプリのコードは web + pages、他は回さない" dev \
 
 expect "マニュアル本文だけなら pages を飛ばす（build は回す）" dev \
   "web=true pages=false kiosk=false shared_db=false" \
-  coolify/apps/nextjs-web/content/manual/operations/sales/quotes/user.md
+  coolify/apps/nextjs-web/content/manual/operations/sales/quote.md
 
 expect "仕様書・設計メモだけなら web も pages も飛ばす" dev \
   "web=false pages=false kiosk=false authz=false shared_db=false python=false" \

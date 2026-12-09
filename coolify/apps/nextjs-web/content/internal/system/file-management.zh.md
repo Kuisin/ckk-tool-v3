@@ -86,4 +86,4 @@ flowchart TD
 - **应该存在的文件看不到** … 没有该文件夹的查看权限（文件夹权限或对应业务应用的查看权限），或者它作为残留文件被隐藏了。后者可用「システムファイル」（系统文件）开关显示。
 - **不显示上传按钮** … 对当前打开的文件夹没有写入权限。请向系统管理员申请文件夹权限（允许写入）。
 - **误删了文件** … 无法从本界面恢复。请联系系统管理员从备份中恢复。
-- 生成这些文件的单据操作请参见各应用手册，如[报价单（見積書）](/manual/zh/operations/sales/quote/user)、[请款单（請求書）](/manual/zh/operations/billing/invoice/user)。
+- 生成这些文件的单据操作请参见各应用手册，如[报价单（見積書）](/manual/zh/operations/sales/quote)、[请款单（請求書）](/manual/zh/operations/billing/invoice)。

@@ -6,7 +6,7 @@ Operation code **KD11**. Registers and manages the shared plant-floor tablets (k
 
 > This app is currently available **in the development (dev) environment only**. Screens and steps may change before the production release.
 
-> The entry permission for this app is the code **`kiosk`**. Listing, details, editing names etc. and placing floor-map pins need only `kiosk`. The following are privileged operations: request them in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21) and you can perform them only during the period another person approves (system administrators pass straight through).
+> The entry permission for this app is the code **`kiosk`**. Listing, details, editing names etc. and placing floor-map pins need only `kiosk`. The following are privileged operations: request them in [Privileged access](/manual/en/operations/system/privileged-access) (ZU21) and you can perform them only during the period another person approves (system administrators pass straight through).
 >
 > - **`kiosk_device`** — creating a profile, linking, activating, **re-enabling**, unlinking, revoking (also linking / activating management displays, and unlinking / revoking / deleting them). **Disabling needs no approval** (it reduces access, so it passes straight through — a suspicious device can be stopped at once; `kiosk_device` UPDATE is still required). **Deleting** an awaiting-link profile also needs no approval (`kiosk` DELETE)
 > - **`kiosk_secret`** — revealing the device unlock code, the device unlock code history, the PIN a device holds and the app settings code; regenerating the app settings code; resetting the device key

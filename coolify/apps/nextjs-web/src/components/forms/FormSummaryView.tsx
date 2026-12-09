@@ -456,7 +456,7 @@ export function FormSummaryView({
             )}
             <SecondaryButton
               external
-              href="/manual/ja/operations/general/forms/user#metabase"
+              href="/manual/ja/operations/general/forms#metabase"
               leftSection={<IconBook2 size={14} />}
             >
               {tr("forms.formSummaryView.readHowItIsSummarized")}

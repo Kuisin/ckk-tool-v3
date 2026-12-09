@@ -50,8 +50,8 @@ screenshots: [login-01, launcher-01, home-01]
 [标准流程](/manual/zh/process/default-flow)。
 
 - 计算单价 … [价格试算](/manual/zh/operations/sales/trial-estimate/user)（`SP11`）
-- 确定客户价格 … [价格表](/manual/zh/operations/sales/price-list/user)（`SP21`）
-- 出具报价单 … [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`）
+- 确定客户价格 … [价格表](/manual/zh/operations/sales/price-list)（`SP21`）
+- 出具报价单 … [报价单](/manual/zh/operations/sales/quote)（`SQ11`）
 
 各应用的详细操作与输入栏的含义，请从左侧的 **操作方法** 打开。
 

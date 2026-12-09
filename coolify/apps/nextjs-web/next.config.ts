@@ -275,6 +275,22 @@ const nextConfig: NextConfig = {
         destination: `/manual/:lang/operations/${section}/:path*`,
         permanent: true,
       })),
+      // 1 ページしかないフォルダを畳んだ（2026-12-09）: operations/<カテゴリ>/<アプリ>/user
+      // → operations/<カテゴリ>/<アプリ>。製品種別だけは settings だった。
+      // 価格試算（trial-estimate）はページが 2 つ（user / settings）あるので
+      // フォルダのまま — 正規表現で外す。生 Markdown（.md）も同じ形で送る。
+      {
+        source:
+          "/manual/:lang(ja|en|zh)/operations/:cat/:app((?!trial-estimate)[a-z0-9-]+)/:page(user|settings).md",
+        destination: "/manual/:lang/operations/:cat/:app.md",
+        permanent: true,
+      },
+      {
+        source:
+          "/manual/:lang(ja|en|zh)/operations/:cat/:app((?!trial-estimate)[a-z0-9-]+)/:page(user|settings)",
+        destination: "/manual/:lang/operations/:cat/:app",
+        permanent: true,
+      },
       {
         source: "/admin-manual",
         destination: "/admin-manual/ja",
