@@ -4336,6 +4336,8 @@
       "replacedAt": "置き換わった時刻",
       "now": "現在",
       "lastCommunication": "最終通信時",
+      "heldByThisDevice": "この端末が保持",
+      "latestPinNotYetReceived": "最新の PIN は未受信",
       "thereIsNoUsageHistoryYet": "利用履歴はまだありません",
       "inUse": "利用中",
       "loggedIn": "ログイン中",

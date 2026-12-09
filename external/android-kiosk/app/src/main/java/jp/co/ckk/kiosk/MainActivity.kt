@@ -47,7 +47,8 @@ import java.net.URL
  *
  * デバイスオーナー時（QR プロビジョニング / adb dpm set-device-owner）は
  * KioskMode により Lock Task で端末をこのアプリに固定する。メンテナンスは
- * 画面**右上**を 5 回連続タップ → 管理者 PIN（BuildConfig.KIOSK_UNLOCK_PIN）。
+ * 画面**右上**を 5 回連続タップ → 管理者 PIN（サーバーから同期した値 — PinSync。
+ * 未同期の間だけ BuildConfig.KIOSK_UNLOCK_PIN）。
  * ※ 左下は Web 側の隠し端末設定ジェスチャ（KioskShell のタイトル 5 タップ →
  *   /device-settings）が使うため右上にしている。
  */
@@ -332,6 +333,10 @@ class MainActivity : ComponentActivity() {
 
     private fun showMaintenanceDialog() {
         maintenanceDialogShowing = true
+        // ダイアログを開いた時点で保持していた PIN。直後の同期で新しい PIN に
+        // 入れ替わっても、管理者が KD11 で「この端末が保持している PIN」として
+        // 見た値はこのダイアログの間は通す（読んだ値が手元で古くなる事故を防ぐ）。
+        val heldAtOpen = PinSync.current(this)
         PinSync.syncNow(this) // 最新 PIN を取得（毎日自動更新のため）
         val input = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
@@ -349,14 +354,14 @@ class MainActivity : ComponentActivity() {
         dialog.show()
         // PIN 不一致時に閉じないよう、show() 後にクリックリスナーを差し替える
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-            if (!verifyPin(input)) return@setOnClickListener
+            if (!verifyPin(input, heldAtOpen)) return@setOnClickListener
             dialog.dismiss()
             stopLockTaskSafely()
             KioskMode.setStatusBarDisabled(this, false)
             startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-            if (!verifyPin(input)) return@setOnClickListener
+            if (!verifyPin(input, heldAtOpen)) return@setOnClickListener
             dialog.dismiss()
             stopLockTaskSafely()
             KioskMode.clearDeviceOwner(this)
@@ -364,8 +369,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun verifyPin(input: EditText): Boolean {
-        if (input.text.toString() == PinSync.current(this)) return true
+    /** 受け付けるのは「開いた時点の PIN」と「いま保持している PIN」の 2 つだけ。 */
+    private fun verifyPin(input: EditText, heldAtOpen: String): Boolean {
+        val entered = input.text.toString()
+        if (entered.isNotEmpty() && (entered == heldAtOpen || entered == PinSync.current(this))) {
+            return true
+        }
         input.error = "PIN が違います"
         input.setText("")
         return false

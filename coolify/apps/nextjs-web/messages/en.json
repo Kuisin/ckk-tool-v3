@@ -4336,6 +4336,8 @@
       "replacedAt": "Replaced at",
       "now": "Now",
       "lastCommunication": "Last communication",
+      "heldByThisDevice": "Held by this device",
+      "latestPinNotYetReceived": "Latest PIN not received yet",
       "thereIsNoUsageHistoryYet": "There is no usage history yet",
       "inUse": "In use",
       "loggedIn": "Logged in",

@@ -1047,8 +1047,16 @@ export async function revealDeviceUnlockPin(
       });
     }
     const [held, current] = await Promise.all([
+      // **ミリ秒の窓で引く。** 履歴の rotated_at は µs（.922799）、端末行の記録は
+      // Prisma が ms に切り捨てた値（.922）なので、等号では必ず外れる — 以前は
+      // ここが常に空で「この端末が保持している PIN」が出なかった。
       prisma.kioskUnlockPin.findFirst({
-        where: { rotatedAt: device.unlockPinRotatedAt },
+        where: {
+          rotatedAt: {
+            gte: device.unlockPinRotatedAt,
+            lt: new Date(device.unlockPinRotatedAt.getTime() + 1),
+          },
+        },
         select: { pin: true },
       }),
       prisma.systemSetting.findUnique({ where: { key: "kiosk.unlock_pin" } }),

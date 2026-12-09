@@ -424,6 +424,11 @@ export function KioskDeviceDetailView({
                     {tr("common.latest")}
                   </Badge>
                 )}
+                {held?.pin && !held.isCurrent && (
+                  <Badge color="orange" size="xs" variant="light">
+                    {tr("settings.kiosk.latestPinNotYetReceived")}
+                  </Badge>
+                )}
               </Group>
               {device.unlockPinSyncedAt ? (
                 <Text c="dimmed" size="xs">
@@ -656,9 +661,16 @@ export function KioskDeviceDetailView({
               </Table.Thead>
               <Table.Tbody>
                 {(history ?? []).map((row) => {
-                  // この端末が最後に通信できた時刻に有効だった行 = その端末が
-                  // 今も保持している PIN
+                  // この端末が**受け取りを確認した**行（ack の記録）。時刻は
+                  // どちらも ms に切り捨てた ISO なので文字列のミリ秒で比べる。
+                  // 記録が無い端末は最終通信時刻から推し量る（旧 APK 向けの目安）。
+                  const heldRow = device.unlockPinRotatedAt
+                    ? Date.parse(row.rotatedAt) ===
+                      Date.parse(device.unlockPinRotatedAt)
+                    : false;
                   const activeThen =
+                    !device.unlockPinRotatedAt &&
+                    device.unlockPinSyncedAt != null &&
                     lastSeenMs != null &&
                     Date.parse(row.rotatedAt) <= lastSeenMs &&
                     (row.supersededAt == null ||
@@ -675,8 +687,13 @@ export function KioskDeviceDetailView({
                               {tr("settings.kiosk.now")}
                             </Badge>
                           )}
-                          {activeThen && (
+                          {heldRow && (
                             <Badge color="green" size="xs" variant="light">
+                              {tr("settings.kiosk.heldByThisDevice")}
+                            </Badge>
+                          )}
+                          {activeThen && (
+                            <Badge color="gray" size="xs" variant="light">
                               {tr("settings.kiosk.lastCommunication")}
                             </Badge>
                           )}

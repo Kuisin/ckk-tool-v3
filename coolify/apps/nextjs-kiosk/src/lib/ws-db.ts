@@ -113,6 +113,28 @@ export async function touchConnectedDevices(
   );
 }
 
+/**
+ * 接続中の端末のうち、**現行のメンテナンス退出 PIN を受け取った確認が無い**もの。
+ * 確認（unlock_pin_rotated_at）は ms に切り捨てて保存される（Prisma）ので、
+ * 比較もミリ秒で揃える（lib/unlock-pin-core.ts sameMillisecond と同じ考え方）。
+ */
+export async function devicesMissingCurrentPin(
+  deviceIds: string[],
+): Promise<string[]> {
+  if (deviceIds.length === 0) return [];
+  const res = await getPool().query<{ id: string }>(
+    `SELECT d.id FROM app.kiosk_devices d
+       JOIN app.system_settings s ON s.key = 'kiosk.unlock_pin'
+     WHERE d.id = ANY($1::uuid[])
+       AND d.status = 'ACTIVE'
+       AND (d.unlock_pin_rotated_at IS NULL
+            OR date_trunc('milliseconds', d.unlock_pin_rotated_at)
+               <> date_trunc('milliseconds', s.updated_at))`,
+    [deviceIds],
+  );
+  return res.rows.map((r) => r.id);
+}
+
 /** プレゼンス対象（ACTIVE/DISABLED）の一覧（ログイン中ユーザー付き）。 */
 export async function listPresenceDevices(): Promise<PresenceDevice[]> {
   const res = await getPool().query<{
