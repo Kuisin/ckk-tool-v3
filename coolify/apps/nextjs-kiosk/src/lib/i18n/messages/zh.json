@@ -531,6 +531,7 @@
     "linkedAtLabel": "关联时间",
     "deviceTokenExpiryLabel": "终端令牌有效期",
     "attestationKeyLabel": "认证密钥",
+    "bound": "已绑定",
     "unbound": "未绑定",
     "webVersionLabel": "Web 版本",
     "dedicatedAppLabel": "专用应用",

@@ -29,6 +29,7 @@ import { FieldValue } from "@/components/ui/FieldValue";
 // クライアントバンドルが Prisma を掴んで画面が 500 になる。
 import { deviceRiskFlags } from "@/lib/device-profile-core";
 import type { KioskDeviceRow } from "@/lib/kiosk-admin";
+import { FingerprintReveal } from "./FingerprintReveal";
 
 function yesNo(
   tr: ReturnType<typeof useTranslations>,
@@ -97,13 +98,10 @@ export function DeviceProfilePanel({ device }: { device: KioskDeviceRow }) {
         <FieldValue
           label={tr("settings.kiosk.keyFingerprint")}
           value={
-            device.fingerprint ? (
-              <Text ff="monospace" size="xs" style={{ wordBreak: "break-all" }}>
-                {device.fingerprint}
-              </Text>
-            ) : (
-              tr("settings.kiosk.unbound")
-            )
+            <FingerprintReveal
+              deviceId={device.id}
+              keyBound={device.keyBound}
+            />
           }
         />
 

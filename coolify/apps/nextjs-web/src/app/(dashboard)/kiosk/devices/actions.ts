@@ -1080,6 +1080,50 @@ export async function revealDeviceUnlockPin(
   }
 }
 
+/**
+ * 端末鍵のフィンガープリントを表示する。一覧・詳細では伏せてあり、ここを通した
+ * ときだけ値を返して監査ログに 1 行残す（PIN の表示と同じ見せ方）。
+ *
+ * 秘密ではない（公開鍵の SHA-256）ので特権アクセスの承認は求めない — 鍵リセット
+ * のあとに端末と KD11 を突き合わせる場面で、毎回もう 1 人の承認を待たせない
+ * ため（利用者の判断）。入口は端末一覧と同じ kiosk:READ。
+ */
+export async function revealDeviceFingerprint(
+  deviceId: string,
+): Promise<ActionResult<{ fingerprint: string | null }>> {
+  const tr = await getTranslations();
+  const parsed = uuidSchema(tr).safeParse(deviceId);
+  if (!parsed.success)
+    return actionError(tr("settings.kioskDevicesActions.deviceNotSpecified"));
+  const authz = await checkPermission("kiosk", "READ");
+  if (!authz.ok) return actionError(authz.error);
+  try {
+    const device = await prisma.kioskDevice.findUnique({
+      where: { id: parsed.data },
+      select: { fingerprint: true },
+    });
+    if (!device)
+      return actionError(tr("settings.kioskDevicesActions.deviceNotFound"));
+    await recordAudit({
+      action: "VIEW",
+      tableName: "kiosk_devices",
+      recordId: parsed.data,
+      after: {
+        note: tr("settings.kioskDevicesActions.auditFingerprintRevealed"),
+      },
+    });
+    return actionOk({ fingerprint: device.fingerprint });
+  } catch (e) {
+    return actionError(
+      prismaErrorMessage(
+        e,
+        tr("settings.kioskDevicesActions.fingerprintFetchFailed"),
+        tr,
+      ),
+    );
+  }
+}
+
 /** アテステーション鍵をリセット（次回ラッパー接続時に再束縛 = TOFU）。 */
 export async function resetDeviceKey(id: string): Promise<ActionResult> {
   const tr = await getTranslations();

@@ -4252,6 +4252,9 @@
       "thingsToWatchForOnThis": "此终端的注意事项",
       "basisForTheDecision": "判定依据",
       "keyFingerprint": "密钥指纹",
+      "keyBound": "密钥已绑定",
+      "revealFingerprintTitle": "显示密钥指纹",
+      "revealFingerprintMessage": "将显示终端密钥指纹 60 秒。显示操作会记录在操作历史中。",
       "unbound": "未绑定",
       "lastIpMostRecentlySeen": "最后 IP（最后观测）",
       "iPWhenLinked": "关联时 IP",
@@ -5121,7 +5124,6 @@
       "liveWs": "实时 (WS)",
       "autoRefresh30S": "自动刷新（30秒）",
       "determinedFromActivityInThe": "根据最近 5 分钟的活动判断",
-      "attestationKey": "认证密钥：{fingerprint}",
       "enableThisDeviceLinked": "将启用此终端（与平板关联：{linkedAt}）。启用后平板将自动可作为共用终端使用。",
       "deviceLinkName": "终端关联 — {name}"
     },
@@ -5310,6 +5312,8 @@
       "auditUnlockPinRevealed": "已查看维护 PIN",
       "auditUnlockPinHistoryRevealed": "已查看维护 PIN 历史",
       "auditDevicePinRevealed": "已查看终端持有的 PIN",
+      "auditFingerprintRevealed": "显示终端密钥指纹",
+      "fingerprintFetchFailed": "获取指纹失败",
       "auditPlacedOnFloorMap": "已放置到平面图「{name}」（{x}%, {y}%）",
       "auditUnplacedFromFloorMap": "已从平面图解除图钉"
     },

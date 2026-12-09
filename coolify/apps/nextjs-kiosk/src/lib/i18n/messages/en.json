@@ -531,6 +531,7 @@
     "linkedAtLabel": "Linked at",
     "deviceTokenExpiryLabel": "Device token expiry",
     "attestationKeyLabel": "Attestation key",
+    "bound": "Bound",
     "unbound": "Not bound",
     "webVersionLabel": "Web version",
     "dedicatedAppLabel": "Dedicated app",

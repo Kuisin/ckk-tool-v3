@@ -4252,6 +4252,9 @@
       "thingsToWatchForOnThis": "Things to watch for on this device",
       "basisForTheDecision": "Basis for the decision",
       "keyFingerprint": "Key fingerprint",
+      "keyBound": "Key bound",
+      "revealFingerprintTitle": "Reveal key fingerprint",
+      "revealFingerprintMessage": "Shows the device key fingerprint for 60 seconds. Revealing it is recorded in the activity log.",
       "unbound": "Unbound",
       "lastIpMostRecentlySeen": "Last IP (most recently seen)",
       "iPWhenLinked": "IP when linked",
@@ -5121,7 +5124,6 @@
       "liveWs": "Live (WS)",
       "autoRefresh30S": "Auto-refresh (30s)",
       "determinedFromActivityInThe": "Determined from activity in the last 5 minutes",
-      "attestationKey": "Attestation key: {fingerprint}",
       "enableThisDeviceLinked": "This will enable the device (linked to the tablet: {linkedAt}). Once enabled, the tablet automatically becomes usable as a shared device.",
       "deviceLinkName": "Link device — {name}"
     },
@@ -5310,6 +5312,8 @@
       "auditUnlockPinRevealed": "Viewed maintenance PIN",
       "auditUnlockPinHistoryRevealed": "Viewed maintenance PIN history",
       "auditDevicePinRevealed": "Viewed PIN held by device",
+      "auditFingerprintRevealed": "Revealed the device key fingerprint",
+      "fingerprintFetchFailed": "Could not fetch the fingerprint",
       "auditPlacedOnFloorMap": "Placed on floor map \"{name}\" ({x}%, {y}%)",
       "auditUnplacedFromFloorMap": "Removed pin from floor map"
     },

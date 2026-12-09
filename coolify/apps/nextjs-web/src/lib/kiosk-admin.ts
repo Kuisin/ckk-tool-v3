@@ -263,8 +263,12 @@ export interface KioskDeviceRow {
   unlockPinSyncedAt: string | null;
   /** そのとき受け取った PIN の rotated_at（履歴の行を引くキー）。 */
   unlockPinRotatedAt: string | null;
-  /** アテステーション鍵の SHA-256（未束縛は null）。 */
-  fingerprint: string | null;
+  /**
+   * アテステーション鍵が束縛済みか。**フィンガープリントそのものは画面に送らない**
+   * — 既定は伏せ、「表示」で revealDeviceFingerprint（監査ログに残る）を通して出す。
+   * 秘密ではない（公開鍵のハッシュ）が、PIN と同じ見せ方に揃える（利用者の判断）。
+   */
+  keyBound: boolean;
   /** 所有区分（自動判定。判定根拠は ownershipSource）。 */
   ownership: DeviceOwnership;
   ownershipSource: string | null;
@@ -347,7 +351,7 @@ function toDeviceRow(r: DeviceWithIncludes, now: number): KioskDeviceRow {
     lastActivityAt: r.lastActivityAt?.toISOString() ?? null,
     unlockPinSyncedAt: r.unlockPinSyncedAt?.toISOString() ?? null,
     unlockPinRotatedAt: r.unlockPinRotatedAt?.toISOString() ?? null,
-    fingerprint: r.fingerprint,
+    keyBound: r.fingerprint != null,
     ownership: r.ownership,
     ownershipSource: r.ownershipSource,
     deviceProfile: toProfileSummary(r.deviceProfile),

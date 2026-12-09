@@ -4252,6 +4252,9 @@
       "thingsToWatchForOnThis": "この端末で気をつける点",
       "basisForTheDecision": "判定根拠",
       "keyFingerprint": "鍵フィンガープリント",
+      "keyBound": "鍵 束縛済み",
+      "revealFingerprintTitle": "鍵フィンガープリントの表示",
+      "revealFingerprintMessage": "端末鍵のフィンガープリントを 60 秒間表示します。表示したことは操作履歴に記録されます。",
       "unbound": "未束縛",
       "lastIpMostRecentlySeen": "最終 IP（最後に観測）",
       "iPWhenLinked": "リンク時 IP",
@@ -5121,7 +5124,6 @@
       "liveWs": "ライブ (WS)",
       "autoRefresh30S": "自動更新（30秒）",
       "determinedFromActivityInThe": "直近5分の活動から判定",
-      "attestationKey": "アテステーション鍵: {fingerprint}",
       "enableThisDeviceLinked": "この端末を有効化します（タブレットとのリンク: {linkedAt}）。有効化するとタブレットが自動で共有端末として使用可能になります。",
       "deviceLinkName": "端末リンク — {name}"
     },
@@ -5310,6 +5312,8 @@
       "auditUnlockPinRevealed": "メンテナンス PIN を表示",
       "auditUnlockPinHistoryRevealed": "メンテナンス PIN の履歴を表示",
       "auditDevicePinRevealed": "端末が保持しているメンテナンス PIN を表示",
+      "auditFingerprintRevealed": "端末鍵のフィンガープリントを表示",
+      "fingerprintFetchFailed": "フィンガープリントの取得に失敗しました",
       "auditPlacedOnFloorMap": "フロアマップ「{name}」に配置（{x}%, {y}%）",
       "auditUnplacedFromFloorMap": "フロアマップのピンを解除"
     },

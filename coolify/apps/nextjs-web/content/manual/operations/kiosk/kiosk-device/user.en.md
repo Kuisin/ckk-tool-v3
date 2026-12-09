@@ -177,7 +177,7 @@ Pressing 「**履歴**」 (History) still lists the past numbers with the period
 The tablet's identity is listed here.
 
 - 「**端末区分**」 (Device type) and 「**判定根拠**」 (Basis for the decision) … the automatic judgment of whether it is a company device, and its basis.
-- 「**鍵フィンガープリント**」 (Key fingerprint) … the mark of the per-device key used to confirm that the tablet is the genuine one. When it has not been decided yet, it shows 「**未束縛**」 (Not bound).
+- 「**鍵フィンガープリント**」 (Key fingerprint) … the mark of the per-device key used to confirm that the tablet is the genuine one. When it has not been decided yet, it shows 「**未束縛**」 (Not bound). The value is hidden by default (`••••••`); press 「**表示**」 (Show) to see it for 60 seconds. Revealing it is recorded in the activity log. The device list only shows 「🔑 鍵 束縛済み」 (Key bound).
 - 「**最終 IP（最後に観測）**」 (Last IP (most recently seen)) and 「**リンク時 IP**」 (IP when linked) … the address (IP address) the tablet connected from.
 - 「**プロファイル取得**」 (Fetch the profile) … information sent by the dedicated app (v0.6.0 or later), such as manufacturer, model, app version, and USB debugging state. If a setting needs attention, 「**この端末で気をつける点**」 (Things to watch for on this device) appears. On tablets with an older app it stays blank.
 
