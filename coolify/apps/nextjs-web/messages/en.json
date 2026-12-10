@@ -1796,7 +1796,7 @@
       },
       "kiosk_secret": {
         "label": "Shared device secrets",
-        "summary": "Reveal the maintenance-exit PIN, PIN history and device settings code; regenerate codes and reset the device key."
+        "summary": "Reveal the device unlock code, its history and the app settings code; regenerate codes and reset the device key."
       },
       "kiosk_device": {
         "label": "Shared device enrolment",
@@ -1862,24 +1862,24 @@
     "PRIVILEGED_OPERATIONS": {
       "kiosk_secret": {
         "reveal_unlock_pin": {
-          "label": "Reveal maintenance PIN",
-          "description": "Shows the shared maintenance-exit PIN in clear text. With it, anyone can leave the shared-device app for Android settings on any device."
+          "label": "Reveal the device unlock code",
+          "description": "Shows the device unlock code shared by all devices in clear text. With it, anyone can leave the shared-device app for Android settings on any device."
         },
         "reveal_pin_history": {
-          "label": "Reveal PIN history",
-          "description": "Lists up to 400 days of past exit PINs — needed for offline devices, but broader than the current value."
+          "label": "Reveal device unlock code history",
+          "description": "Lists up to 400 days of past device unlock codes — needed for offline devices, but broader than the current value."
         },
         "reveal_device_pin": {
-          "label": "Reveal the PIN a device holds",
-          "description": "Shows the exit PIN last delivered to that device — used to open an offline tablet."
+          "label": "Reveal the device unlock code a device holds",
+          "description": "Shows the device unlock code last delivered to that device — used to open an offline tablet."
         },
         "reveal_settings_code": {
-          "label": "Reveal device settings code",
+          "label": "Reveal the app settings code",
           "description": "Shows the code that unlocks that device's hidden settings screen."
         },
         "regenerate_settings_code": {
-          "label": "Regenerate device settings code",
-          "description": "Issues a new settings code; anyone holding the old one loses access."
+          "label": "Regenerate the app settings code",
+          "description": "Issues a new app settings code; anyone holding the old one loses access."
         },
         "reset_device_key": {
           "label": "Reset device attestation key",
@@ -2607,6 +2607,80 @@
       "approverColumn": "Approver",
       "formCodeLine": "Form code: {code}",
       "delegateForSuffix": "{approver} (on behalf of {delegateFor})"
+    },
+    "bugReports": {
+      "title": "Bug reports",
+      "sentAt": "Sent",
+      "description": "Description",
+      "page": "Page",
+      "issue": "Issue",
+      "notFiled": "Not filed",
+      "description2": "Bug reports you have sent. Check progress and discussion on the GitHub issue (this screen cannot edit them).",
+      "empty": "You have not sent any bug reports",
+      "githubTitle": "GitHub integration",
+      "githubDescription": "Where bug reports are filed as GitHub issues. Issues are created only when both the repository and the token are set.",
+      "status": "Status",
+      "enabled": "Enabled",
+      "disabled": "Disabled (reports are kept only in the activity log and notifications)",
+      "repo": "Repository",
+      "repoHelp": "owner/repo (e.g. Kuisin/ckk-tool-v3)",
+      "token": "Access token (alternative)",
+      "tokenHelp": "A fine-grained token limited to this repository (Issues: Read and write)",
+      "tokenMasked": "Set (●●●●{last4})",
+      "enterOnlyToChange": "Enter only to change",
+      "pasteToken": "Paste the token",
+      "clearToken": "Delete the saved token (stop filing issues)",
+      "testConnection": "Test connection",
+      "testOk": "Connected to {repo}",
+      "testIssuesDisabled": "Connected to {repo}, but issues are disabled",
+      "testFailed": "Could not connect (HTTP {status}). Check the repository name and the token permissions",
+      "testUnreachable": "Could not reach GitHub",
+      "settingsSaved": "GitHub integration settings saved",
+      "tokenUndecryptable": "The token cannot be decrypted (the encryption key may have changed). Enter it again.",
+      "noEncryptionKey": "The encryption key ({keyEnv}) is not set, so the token cannot be saved or used. Contact the system administrator.",
+      "keyRotated": "The encryption key was updated. Enter the token again and save to re-encrypt it with the new key.",
+      "category": "Category",
+      "level": "Severity",
+      "method": "Connection",
+      "methodApp": "Dedicated bot ({bot})",
+      "methodToken": "Access token",
+      "bot": {
+        "title": "Dedicated bot (GitHub App)",
+        "connected": "Connected",
+        "notInstalled": "Not installed",
+        "none": "Not created",
+        "noneDescription": "Create a GitHub bot dedicated to this system that files bug reports as issues. Issues are opened by the bot rather than a person, and it can only write issues. No access token needs to be created or entered.",
+        "create": "Create dedicated bot",
+        "createTitle": "Create dedicated bot",
+        "createIntro": "GitHub's creation page opens with the required settings filled in. After you create it you return to this app and continue to choosing the repository (installation).",
+        "openGithub": "Create on GitHub",
+        "name": "Bot name",
+        "nameHelp": "Must be unique across GitHub (up to 34 characters). If it is taken, you can change it on the GitHub page.",
+        "owner": "Create under",
+        "ownerUser": "Personal account (the account signed in to GitHub)",
+        "ownerOrg": "Organization",
+        "orgName": "Organization name",
+        "connectedDescription": "Bug reports are filed as issues by {bot}.",
+        "notInstalledDescription": "The bot has been created. Install it on the repository to enable the integration.",
+        "install": "Install on repository",
+        "changeRepos": "Change installation",
+        "disconnect": "Disconnect",
+        "disconnectTitle": "Disconnect the dedicated bot",
+        "disconnectMessage": "The bot credentials saved in this app are deleted. The bot (GitHub App) remains on GitHub; delete it from GitHub settings if no longer needed.",
+        "resultInstalled": "The dedicated bot is connected. Bug reports will now be filed as issues by the bot.",
+        "resultExpired": "The operation expired or was started by another user. Start again from \"Create dedicated bot\".",
+        "resultDenied": "You do not have permission for this operation.",
+        "resultNoKey": "The encryption key is not set, so the bot credentials could not be saved. Contact the system administrator.",
+        "resultFailed": "The GitHub integration step failed. Please try again later."
+      }
+    },
+    "bugReportActions": {
+      "invalidRepo": "Enter the repository as owner/repo",
+      "noEncryptionKey": "The encryption key ({keyEnv}) is not set, so the token cannot be saved",
+      "saveFailed": "Could not save the GitHub integration settings",
+      "enterToken": "Enter the access token",
+      "invalidAppName": "Enter a bot name of up to 34 characters",
+      "invalidOrg": "The organization name is not valid"
     }
   },
   "production": {
@@ -4178,6 +4252,9 @@
       "thingsToWatchForOnThis": "Things to watch for on this device",
       "basisForTheDecision": "Basis for the decision",
       "keyFingerprint": "Key fingerprint",
+      "keyBound": "Key bound",
+      "revealFingerprintTitle": "Reveal key fingerprint",
+      "revealFingerprintMessage": "Shows the device key fingerprint for 60 seconds. Revealing it is recorded in the activity log.",
       "unbound": "Unbound",
       "lastIpMostRecentlySeen": "Last IP (most recently seen)",
       "iPWhenLinked": "IP when linked",
@@ -4224,44 +4301,58 @@
       "issueQrCards": "Issue QR cards",
       "issuesUnassignedCardsInABatch": "Issues unassigned cards in a batch. Afterwards, assign them to users and print the QR cards from the PDF.",
       "aUserCanHoldOnlyOne": "A user can hold only one card.",
-      "showingTheNewSettingsCode": "Showing the new settings code",
+      "showingTheNewSettingsCode": "Showing the new app settings code",
       "deviceDetails": "Device details",
       "linkedAt": "Linked at",
       "gPSPositionLatest": "GPS position (latest)",
       "notFetched": "Not fetched",
-      "pINAndSettingsCode": "PIN and settings code",
+      "pINAndSettingsCode": "Settings and unlock codes",
+      "settingsCodeTitle": "App settings code",
+      "settingsCodeHelp": "Tap the bottom-left of the device screen 5 times, then enter this code to open the app settings (reset, re-link, default work location). Give it to the floor staff member who needs it",
+      "maintenancePinTitle": "Device unlock code",
+      "maintenancePinHelp": "Tap the top-right of the device screen 5 times, then enter this code to unlock temporarily and open Android settings (Wi-Fi etc.)",
+      "pinCurrentNote": "The code that works on this device (same as the current code shared by all devices; received {date})",
+      "pinOutdatedNote": "This device has not received the new code yet. The code that works on it is the one above (received {date}). Once it is connected, it switches to the new code within about 30 seconds",
+      "pinNeverNote": "This device has never received a code. It still uses the default code built into the app (not stored on the server, so it cannot be shown)",
+      "initialCode": "Initial code",
+      "initialCodeSince": "App default",
+      "pinNeverInitialNote": "This device has never received a code. It still uses the initial code built into the app (the code above opens it). Once it is connected, it switches to the current code within about 30 seconds",
+      "sharedCurrentPin": "Current code shared by all devices (changes daily at 4:00)",
+      "pinHistoryButton": "Unlock code history",
       "usage": "Usage",
       "authenticationError": "Authentication error",
-      "maintenancePinSameOnEveryDevice": "Maintenance PIN (same on every device, rotated daily at 4:00)",
+      "maintenancePinSameOnEveryDevice": "Device unlock code (same on every device, rotated daily at 4:00)",
       "fiveTapsTopRightOnThe": "Five taps top-right on the device → this PIN temporarily releases the device lock (to change Wi-Fi, etc.)",
       "anOfflineDeviceCannotSyncThe": "An offline device cannot sync the PIN, so",
       "thePinAsOfTheLast": "The PIN as of the last successful sync",
       "isTheOnlyOneItAccepts": "is the only one it accepts. To unlock it, use \"the PIN this device is holding\" on the right",
-      "thePinThisDeviceIsHolding": "The PIN this device is holding",
+      "thePinThisDeviceIsHolding": "The device unlock code this device is holding",
       "thePinAtThatTimeIs": "(the PIN at that time is not kept in the history)",
       "notSynced": "Not synced",
-      "thisDeviceHasNeverReceivedA": "— this device has never received a PIN. It still holds the build-time default (which exists only in the APK's build settings, not on the server)",
+      "thisDeviceHasNeverReceivedA": "— this device has never received a code. It still holds the build-time default (which exists only in the APK's build settings, not on the server)",
       "recordedOnlyWhenItWasActually": "Recorded only when it was actually received. Even with connectivity, it does not arrive on unlinked devices, expired tokens (401), or APKs older than PinSync",
-      "deviceSettingsCodeForThisDevice": "Device settings code (for this device, five taps bottom-left)",
+      "deviceSettingsCodeForThisDevice": "App settings code (for this device, five taps bottom-left)",
       "theUnlockCodeForResettingOr": "The unlock code for resetting or re-linking a device. Give it to the floor staff",
       "recentUsers": "Recent users",
       "itHasNotBeenUsedOn": "It has not been used on this device yet",
       "noAuthenticationWasRejectedOnThis": "No authentication was rejected on this device",
       "showsThePinDoingSoIs": "Shows the PIN. Doing so is recorded in the audit log.",
       "showThePin": "Show the PIN",
-      "regeneratesTheDeviceSettingsCodeThe": "Regenerates the device settings code. The previous one stops working.",
-      "regenerateTheSettingsCode": "Regenerate the settings code",
-      "showsTheMaintenancePinLastHanded": "Shows the maintenance PIN last handed to this device. Doing so is recorded in the audit log.",
-      "revealThePinADeviceHolds": "Reveal the PIN a device holds",
-      "showsPastMaintenancePinsDoingSo": "Shows past maintenance PINs. Doing so is recorded in the audit log.",
-      "revealPinHistory": "Reveal PIN history",
-      "maintenancePinHistory": "Maintenance PIN history",
+      "regeneratesTheDeviceSettingsCodeThe": "Regenerates the app settings code. The previous one stops working.",
+      "regenerateTheSettingsCode": "Regenerate the app settings code",
+      "showsTheMaintenancePinLastHanded": "Shows the device unlock code last handed to this device. Doing so is recorded in the audit log.",
+      "revealThePinADeviceHolds": "Reveal the device unlock code this device holds",
+      "showsPastMaintenancePinsDoingSo": "Shows past device unlock codes. Doing so is recorded in the audit log.",
+      "revealPinHistory": "Reveal device unlock code history",
+      "maintenancePinHistory": "Device unlock code history",
       "noRecord": "(no record)",
       "thereIsNoHistoryYetRecording": "There is no history yet (recording starts at the next auto-refresh)",
       "tookEffectAt": "Took effect at",
       "replacedAt": "Replaced at",
       "now": "Now",
       "lastCommunication": "Last communication",
+      "heldByThisDevice": "Held by this device",
+      "latestPinNotYetReceived": "Latest code not received yet",
       "thereIsNoUsageHistoryYet": "There is no usage history yet",
       "inUse": "In use",
       "loggedIn": "Logged in",
@@ -4345,7 +4436,9 @@
       "mapShort": "Map",
       "inUseBy": "In use by {name}",
       "lastActivityAt": "Last activity {at}",
-      "androidApiWithPatch": "API {sdk} (patch {patch})"
+      "androidApiWithPatch": "API {sdk} (patch {patch})",
+      "historyIntro": "The code that works on this device is the one marked “Held by this device” (an offline device accepts only the last code it received).",
+      "codeColumn": "Code"
     },
     "links": {
       "links": "Links",
@@ -5045,7 +5138,6 @@
       "liveWs": "Live (WS)",
       "autoRefresh30S": "Auto-refresh (30s)",
       "determinedFromActivityInThe": "Determined from activity in the last 5 minutes",
-      "attestationKey": "Attestation key: {fingerprint}",
       "enableThisDeviceLinked": "This will enable the device (linked to the tablet: {linkedAt}). Once enabled, the tablet automatically becomes usable as a shared device.",
       "deviceLinkName": "Link device — {name}"
     },
@@ -5212,11 +5304,11 @@
       "transitionFailed": "Could not {action} the device",
       "revokeFailed": "Could not revoke the device",
       "alreadyRevoked": "This device has already been revoked",
-      "regenerateSettingsCodeFailed": "Could not regenerate the settings code",
+      "regenerateSettingsCodeFailed": "Could not regenerate the app settings code",
       "deviceNotSpecified": "No device specified",
-      "maintenancePinNotSet": "The maintenance PIN is not set",
+      "maintenancePinNotSet": "The device unlock code is not set",
       "pinFetchFailed": "Could not fetch the PIN",
-      "pinHistoryFetchFailed": "Could not fetch the PIN history",
+      "pinHistoryFetchFailed": "Could not fetch the device unlock code history",
       "resetKeyFailed": "Could not reset the key",
       "floorMapNotFound": "Floor map not found",
       "floorMapPlantMismatch": "The device's site does not match the floor map's site",
@@ -5229,11 +5321,13 @@
       "floorMapHasStorageLocationsCannotDelete": "Cannot delete a floor map with storage locations placed on it. Remove the pins first.",
       "auditLinkedTablet": "Linked with tablet",
       "auditUnlinked": "Unlinked",
-      "auditSettingsCodeRegenerated": "Regenerated device settings code",
-      "auditSettingsCodeRevealed": "Viewed device settings code",
-      "auditUnlockPinRevealed": "Viewed maintenance PIN",
-      "auditUnlockPinHistoryRevealed": "Viewed maintenance PIN history",
-      "auditDevicePinRevealed": "Viewed PIN held by device",
+      "auditSettingsCodeRegenerated": "Regenerated the app settings code",
+      "auditSettingsCodeRevealed": "Viewed the app settings code",
+      "auditUnlockPinRevealed": "Viewed the device unlock code",
+      "auditUnlockPinHistoryRevealed": "Viewed the device unlock code history",
+      "auditDevicePinRevealed": "Viewed the device unlock code held by the device",
+      "auditFingerprintRevealed": "Revealed the device key fingerprint",
+      "fingerprintFetchFailed": "Could not fetch the fingerprint",
       "auditPlacedOnFloorMap": "Placed on floor map \"{name}\" ({x}%, {y}%)",
       "auditUnplacedFromFloorMap": "Removed pin from floor map"
     },
@@ -6420,9 +6514,9 @@
       "newProduct": "New product",
       "formatPrdYyyymmNnnnNumberedAutomatically": "Format: PRD-YYYYMM-NNNN (numbered automatically)",
       "theMaterialAProductNeedsIs": "The material a product needs is given as type + diameter + length. Material of the same type and diameter is cut to length (it is not tied to a specific material code).",
-      "choosingATypeUnfoldsTheInput": "Choosing a type unfolds the input fields it defines (edited under Product fields, MP31).",
+      "choosingATypeUnfoldsTheInput": "Choosing a type unfolds the input fields it defines (edited under Product fields, MP41).",
       "selectATypeOptional": "Select a type (optional)",
-      "onlyFieldsDefinedUnderProductItems": "Only fields defined under Product fields (MP31) can be added. Arbitrary keys are not allowed.",
+      "onlyFieldsDefinedUnderProductItems": "Only fields defined under Product fields (MP41) can be added. Arbitrary keys are not allowed.",
       "extraFields": "Extra fields",
       "removeThisField": "Remove this field",
       "thereAreNoFieldsLeftTo": "There are no fields left to add",
@@ -8066,9 +8160,105 @@
       "targetPageAttachedAutomatically": "Target page (attached automatically)",
       "whatTheProblemIs": "What the problem is",
       "whatWentWrongTheStepsYou": "What went wrong, the steps you took, what you expected, etc.",
-      "thePageUrlBrowserDetailsScreen": "The page URL, browser details, screen size and app version are attached automatically. The report is recorded in the activity log and administrators are notified.",
+      "thePageUrlBrowserDetailsScreen": "The page URL, browser details, screen size, app version, reporter and time are attached automatically. The report is recorded in the activity log and sent to administrators.",
       "report": "Report",
-      "attachConsoleLogsWithCount": "Attach console logs (most recent {count})"
+      "attachConsoleLogsWithCount": "Attach console logs (most recent {count})",
+      "sentWithIssue": "The bug report was sent and filed in the administrators' issue tracker (GitHub). Thank you",
+      "historyHint": "You can review the reports you sent in Bug reports (GB11).",
+      "category": "Category",
+      "level": "Severity",
+      "selectCategory": "Select a category",
+      "selectLevel": "Select a severity",
+      "levels": {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "levelHints": {
+        "critical": "Work has stopped and there is no workaround",
+        "high": "Work is seriously affected (a workaround exists)",
+        "medium": "Inconvenient, but work can continue",
+        "low": "Minor, such as appearance"
+      },
+      "subcategory": "Subcategory",
+      "selectSubcategory": "Select a subcategory",
+      "categoryTree": {
+        "operation": {
+          "label": "Using a screen",
+          "hint": "Buttons not working, cannot save, screen will not open, etc.",
+          "subs": {
+            "no-response": "Nothing happens when I press a button",
+            "cannot-save": "Cannot save or register",
+            "page-wont-open": "The screen will not open / is blank",
+            "error-message": "An error message appears",
+            "other": "Other problems using a screen"
+          }
+        },
+        "data": {
+          "label": "Numbers and data",
+          "hint": "Wrong amounts or quantities, outdated or missing data, etc.",
+          "subs": {
+            "wrong-numbers": "Amounts, quantities or calculations are wrong",
+            "not-updated": "Changes are not reflected / content is outdated",
+            "missing": "Data cannot be found / has disappeared",
+            "other": "Other data problems"
+          }
+        },
+        "display": {
+          "label": "Appearance",
+          "hint": "Broken layout, hard-to-read text, etc.",
+          "subs": {
+            "layout-broken": "The layout is broken or overlaps",
+            "hard-to-read": "Text is small, cut off or hard to read",
+            "wording": "Wording or translation is wrong",
+            "other": "Other display problems"
+          }
+        },
+        "performance": {
+          "label": "Speed",
+          "hint": "Slow or frozen",
+          "subs": {
+            "slow": "Screens or processing are slow",
+            "frozen": "It freezes or stops",
+            "other": "Other speed problems"
+          }
+        },
+        "access": {
+          "label": "Login and permissions",
+          "hint": "Cannot log in, cannot see what I should, etc.",
+          "subs": {
+            "cannot-login": "Cannot log in",
+            "cannot-see": "A screen or data I should see is not shown",
+            "permission-denied": "\"You do not have permission\" is shown",
+            "other": "Other login or permission problems"
+          }
+        },
+        "output": {
+          "label": "Printing, PDF and email",
+          "hint": "Cannot create a PDF, printing is misaligned, notifications not arriving, etc.",
+          "subs": {
+            "pdf": "A PDF cannot be created, opened, or is wrong",
+            "printing": "Printing is misaligned or cut off",
+            "mail-notification": "Emails or notifications do not arrive",
+            "other": "Other output problems"
+          }
+        },
+        "request": {
+          "label": "Improvement request",
+          "hint": "Please change this / I would like a feature",
+          "subs": {
+            "new-feature": "I would like a new feature",
+            "improvement": "Please make the current screen easier to use",
+            "other": "Other requests"
+          }
+        },
+        "other": {
+          "label": "Other",
+          "hint": "None of the above",
+          "subs": {}
+        }
+      }
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "Select at least one recipient",
@@ -8111,7 +8301,8 @@
       "auditNote": "Bug report: {excerpt}",
       "descriptionTooLong": "Enter a description within {max} characters",
       "notificationTitle": "Bug report from {name}",
-      "saveFailed": "Could not save the report. Please try again later"
+      "saveFailed": "Could not save the report. Please try again later",
+      "issueNote": "Created GitHub issue #{number}"
     }
   },
   "notifications": {
@@ -10085,7 +10276,7 @@
       "QR_PIN": "QR card + PIN",
       "PIN_SETUP": "Initial PIN setup",
       "ATTEST": "Device attestation",
-      "DEVICE_SETTINGS": "Device setup code",
+      "DEVICE_SETTINGS": "App settings code",
       "DEVICE_LINK": "Device link",
       "PORTAL_OTP": "Partner portal (verification code)",
       "PORTAL_BACKUP": "Partner portal (backup code)",
@@ -10127,13 +10318,13 @@
       "ATTEST_BAD_PROFILE": "Invalid device profile",
       "SETTINGS_NO_DEVICE": "Device settings: unknown device",
       "SETTINGS_LOCKED": "Device settings: locked",
-      "SETTINGS_CODE_INVALID": "Device setup code mismatch",
+      "SETTINGS_CODE_INVALID": "App settings code mismatch",
       "REACTIVATE_PROOF_REQUIRED": "Device reissue: no proof",
       "REACTIVATE_BAD_SIGNATURE": "Device reissue: invalid signature",
-      "REACTIVATE_CODE_INVALID": "Device reissue: setup code mismatch",
+      "REACTIVATE_CODE_INVALID": "Device reissue: app settings code mismatch",
       "REACTIVATE_LOCKED": "Device reissue: locked",
       "REACTIVATE_TOKEN_LIVE": "Device reissue: token still valid",
-      "UNLOCK_PIN_NOT_ATTESTED": "Exit PIN: device not attested",
+      "UNLOCK_PIN_NOT_ATTESTED": "Device unlock code: device not attested",
       "PORTAL_UNKNOWN_EMAIL": "Portal: unregistered address",
       "PORTAL_ACCOUNT_INACTIVE": "Portal: account is inactive",
       "PORTAL_CODE_EXPIRED": "Portal: verification code expired",
@@ -10275,8 +10466,8 @@
     "defectsRecorded": "Added defect record ({count})",
     "inspectionRecordedPass": "Saved inspection record (Pass / {count} items)",
     "inspectionRecordedFail": "Saved inspection record (Fail / {count} items)",
-    "deviceUnlinkedFromDevice": "Unlinked from the device itself (device settings code)",
-    "deviceWorkLocationChangedFromDevice": "Changed the default work location from the device itself (device settings code)",
+    "deviceUnlinkedFromDevice": "Unlinked from the device itself (app settings code)",
+    "deviceWorkLocationChangedFromDevice": "Changed the default work location from the device itself (app settings code)",
     "inspectionConfirmed": "Recorded the inspection sheet check",
     "finalInspectionDrawingLabel": "Final inspection: drawing, label, coating thickness, dimensions → {mark}",
     "finalInspectionProtectiveCap": "Final inspection: protective cap → {mark}",
@@ -11322,7 +11513,7 @@
       },
       "defaultWorkLocation": {
         "label": "Default work location",
-        "summary": "The work location automatically recorded in the work record when a step is started or resumed on this device. Set it to the machine or area where the device is placed. It can also be changed from the device settings screen on the tablet itself (authenticated with the setup code)."
+        "summary": "The work location automatically recorded in the work record when a step is started or resumed on this device. Set it to the machine or area where the device is placed. It can also be changed from the device settings screen on the tablet itself (authenticated with the app settings code)."
       },
       "linkCode": {
         "label": "Link code",

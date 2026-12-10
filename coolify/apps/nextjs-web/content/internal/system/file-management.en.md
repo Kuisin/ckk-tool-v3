@@ -86,4 +86,4 @@ flowchart TD
 - **A file that should exist is not visible** — you lack read access to its folder (a folder grant or the matching business-app read permission), or it is hidden as a leftover file. The latter can be shown with the "システムファイル" (system files) switch.
 - **The Upload button does not appear** — you have no write permission on the folder you have open. Ask a system administrator for a folder grant with write allowed.
 - **I deleted a file by mistake** — it cannot be restored from this screen. Ask your system administrator about restoring from backup.
-- For the documents that generate these files, see their app manuals, e.g. [Quote (見積書)](/manual/en/operations/sales/quote/user) and [Invoice (請求書)](/manual/en/operations/billing/invoice/user).
+- For the documents that generate these files, see their app manuals, e.g. [Quote (見積書)](/manual/en/operations/sales/quote) and [Invoice (請求書)](/manual/en/operations/billing/invoice).

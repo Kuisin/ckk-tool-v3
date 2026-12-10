@@ -43,7 +43,7 @@ Once the app starts, register the device with the system.
 3. Scan or type that code in KD11 to link it to the profile
 4. **Activate** the linked device — QR-card login is now available on the tablet
 
-> Creating the profile, linking and activating (and unlinking during recovery) are privileged operations (`kiosk_device`). They can be done only during a period approved in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21). Request it before going on site.
+> Creating the profile, linking and activating (and unlinking during recovery) are privileged operations (`kiosk_device`). They can be done only during a period approved in [Privileged access](/manual/en/operations/system/privileged-access) (ZU21). Request it before going on site.
 
 ## Installing on an unlocked tablet (for testing)
 
@@ -79,37 +79,37 @@ The kiosk runs full-screen with the OS status bar hidden, so the app header alwa
 Even while kiosk-locked, an administrator can temporarily lift the lock to open Android Settings:
 
 1. **Tap the top-right corner 5 times within 3 seconds** (the maintenance dialog opens)
-2. Enter the **admin PIN** and tap **設定を開く** (Open Settings) — the PIN is **shared by all devices and auto-rotates daily at 4:00**; check it on the device detail page in Devices (KD11) under "PIN・設定コード" (revealing is audit-logged)
+2. Enter the **device unlock code** and tap **設定を開く** (Open Settings) — the code is **shared by all devices and auto-rotates daily at 4:00**; check it on the device detail page in Devices (KD11) under "設定コード・解除コード" (revealing is audit-logged)
 3. Android Settings opens — **change the Wi-Fi**
 4. Return to the app (back button etc.) and it **re-locks automatically**
 
-> The BOTTOM-LEFT 5-tap is a different feature (device settings, unlocked with the 6-digit settings code). Network changes use the **top right**.
+> The BOTTOM-LEFT 5-tap is a different feature (device settings, unlocked with the 6-digit app settings code). Network changes use the **top right**.
 
-## Recovering a device the PIN no longer opens
+## Recovering a device the unlock code no longer opens
 
-On a device that has lost Wi-Fi, the procedure above can stop working. **The device keeps the PIN locally and cannot receive a new one while offline**, so the current PIN shown in KD11 will not open it. Work down this list — each step costs more than the one above it.
+On a device that has lost Wi-Fi, the procedure above can stop working. **The device keeps the unlock code locally and cannot receive a new one while offline**, so the current unlock code shown in KD11 will not open it. Work down this list — each step costs more than the one above it.
 
 The order to try things in, as a diagram:
 
 ```mermaid
 flowchart TD
-  s["The current PIN does not open it"] --> p1["1. Enter the PIN that<br/>device is holding"]
+  s["The current unlock code does not open it"] --> p1["1. Enter the unlock code that<br/>device is holding"]
   p1 -->|"Opens"| ok["Open Settings and fix the Wi-Fi"]
   p1 -->|"Does not open"| p2["2. Connect over USB and<br/>fix the Wi-Fi with adb"]
-  p2 -->|"Connected"| ok2["The device heals itself<br/>PIN updates on the next sync"]
+  p2 -->|"Connected"| ok2["The device heals itself<br/>unlock code updates on the next sync"]
   p2 -->|"Not listed by adb /<br/>cannot authorize"| q{"Are all the conditions<br/>for a reset met?"}
   q -->|"No"| wait["Do not reset yet<br/>try the 'do this first' items"]
   q -->|"Yes"| p3["3. Force a factory reset<br/>(last resort)"]
   p3 --> p4["4. Re-register<br/>QR provisioning → unlink<br/>→ link → activate"]
 ```
 
-### 1. Look up the PIN that device is holding
+### 1. Look up the unlock code that device is holding
 
-KD11 → device detail → "PIN・設定コード" → 「**この端末が保持している PIN**」 → 表示 (Show). It shows the number **last handed to that device**. Enter that.
+KD11 → device detail → "設定コード・解除コード" → 「**端末解除コード**」 → 表示 (Show). It shows the number **last handed to that device**. Enter that.
 
-If 「**最終同期**」 reads 「**未同期**」 (never synced), the device has never received a number. The server has none for it — it is still on the PIN **built into the APK**. Check `KIOSK_UNLOCK_PIN` in `~/.gradle/gradle.properties` on the build Mac (`246810` if unset).
+If 「**最終同期**」 reads 「**未同期**」 (never synced), the device has never received a number. The server has none for it — it is still on the unlock code **built into the APK**. Check `KIOSK_UNLOCK_PIN` in `~/.gradle/gradle.properties` on the build Mac (`246810` if unset).
 
-### 2. Connect over USB and fix the Wi-Fi (no PIN needed)
+### 2. Connect over USB and fix the Wi-Fi (no unlock code needed)
 
 Kiosk lock only pins the **screen** (Lock Task); it does not close USB debugging — the app sets no user restrictions such as `DISALLOW_DEBUGGING_FEATURES`. If USB debugging was enabled at provisioning, it is still enabled.
 
@@ -121,7 +121,7 @@ Kiosk lock only pins the **screen** (Lock Task); it does not close USB debugging
 - `unauthorized` — on the tablet, accept "Allow USB debugging?" (tick *Always allow from this computer*). If no dialog appears, unplug and replug — it only fires on connect
 - nothing at all — most likely a **charge-only cable**. Swap for one that carries data
 
-Once connected you can fix the Wi-Fi without any PIN:
+Once connected you can fix the Wi-Fi without any unlock code:
 
 ```bash
 ~/Library/Android/sdk/platform-tools/adb shell svc wifi enable
@@ -129,9 +129,9 @@ Once connected you can fix the Wi-Fi without any PIN:
 ~/Library/Android/sdk/platform-tools/adb shell cmd wifi status
 ```
 
-Use `open` instead of `wpa2 "PASSWORD"` for an open network. Once it associates the device heals itself — the PIN updates on the next sync.
+Use `open` instead of `wpa2 "PASSWORD"` for an open network. Once it associates the device heals itself — the unlock code updates on the next sync.
 
-On a debug build you can also read the PIN it is holding:
+On a debug build you can also read the unlock code it is holding:
 
 ```bash
 ~/Library/Android/sdk/platform-tools/adb shell run-as jp.co.ckk.kiosk.dev \
@@ -142,13 +142,13 @@ Look for `<string name="unlock_pin">`. `not debuggable` / `unknown package` mean
 
 ### 3. Force a factory reset (last resort)
 
-> ⚠️ **This is the last resort. Do not rush it.** A reset cannot be undone, and with re-provisioning (QR + unlink/re-link in KD11) it is half a day of work. **Always try 1 and 2 first** — swapping the cable or trying three PINs fixes this more often than not.
+> ⚠️ **This is the last resort. Do not rush it.** A reset cannot be undone, and with re-provisioning (QR + unlink/re-link in KD11) it is half a day of work. **Always try 1 and 2 first** — swapping the cable or trying three unlock codes fixes this more often than not.
 
 #### When a reset is justified
 
 Reset **only when all of these hold**:
 
-- The PIN from 「この端末が保持している PIN」 does not open it (and if 未同期, the build-time PIN failed too)
+- The unlock code from 「端末解除コード」 does not open it (and if 未同期, the build-time unlock code failed too)
 - **Even with a known-good data cable**, `adb devices` shows nothing, or stays `unauthorized` with no consent dialog appearing on the tablet
 - There is no prospect of getting the device back on Wi-Fi (no way to recreate the old SSID, e.g. via a hotspot)
 
@@ -158,15 +158,15 @@ Reset **only when all of these hold**:
 |---|---|
 | `adb devices` shows `unauthorized` | Accept the dialog on the tablet (replug to re-show it). USB debugging is alive |
 | `adb devices` shows nothing | **Suspect a charge-only cable.** Swap it |
-| Device is still online, or can be | Recreate the old SSID so it auto-joins. Once online the PIN updates itself |
+| Device is still online, or can be | Recreate the old SSID so it auto-joins. Once online the unlock code updates itself |
 | Google account status unknown | **Check first.** See FRP below |
-| You just don't know the PIN | Use 「この端末が保持している PIN」 / 「履歴」 in KD11 |
+| You just don't know the unlock code | Use 「端末解除コード」 / 「履歴」 in KD11 |
 
 #### Check before you commit
 
 **Was a Google account ever added to this device?** If so, Factory Reset Protection demands that account after the wipe, and **the device is unusable** if nobody knows it. Device-owner provisioning requires no accounts, so normally there is none — but confirm rather than assume.
 
-You lose only the device token, the attestation key, and the PIN cached on the device. Sessions, activity history and audit logs live on the server and survive.
+You lose only the device token, the attestation key, and the unlock code cached on the device. Sessions, activity history and audit logs live on the server and survive.
 
 1. **Unplug the USB cable** (charging sends it to a charge screen instead)
 2. Power off (long-press → power off; the power menu works even in kiosk mode)
@@ -212,8 +212,8 @@ The screen shows a 12-character link code and a QR. It **expires after 10 minute
 
 **5. Verify.** On the KD11 device detail page:
 
-- 「**最終同期**」 is populated — this device is now receiving PINs (if it stays 未同期, you will end up here again)
-- 「**この端末が保持している PIN**」 matches the current PIN
+- 「**最終同期**」 is populated — this device is now receiving unlock codes (if it stays 未同期, you will end up here again)
+- 「**端末解除コード**」 (Device unlock code) shows the 「**最新**」 (Latest) badge
 
 If you rebuild the APK, set `KIOSK_UNLOCK_PIN` in `~/.gradle/gradle.properties` to an intended value now (never ship the default).
 
@@ -229,7 +229,7 @@ The app auto-updates (checks roughly hourly, applies at night), so first check w
 
 ### Camera permission
 
-As device owner the app **grants itself camera permission**, so normally nothing is asked. If it did ask and 「Don't allow」 was chosen, go through maintenance (5 taps top-right → PIN → 「設定を開く」) to Android Settings → Apps → Permissions → Camera and set it back to Allow.
+As device owner the app **grants itself camera permission**, so normally nothing is asked. If it did ask and 「Don't allow」 was chosen, go through maintenance (5 taps top-right → unlock code → 「設定を開く」) to Android Settings → Apps → Permissions → Camera and set it back to Allow.
 
 ### Is it served over HTTPS?
 

@@ -228,7 +228,7 @@
     "back2": "戻る",
     "backToThePreviousPage": "前のページへ戻る",
     "shareThisPage": "ページを共有",
-    "reportABug": "バグを報告",
+    "reportABug": "不具合を報告",
     "approvalGroup": "承認グループ",
     "selectAGroup": "グループを選択",
     "commentOptional": "コメント（任意）",
@@ -1796,7 +1796,7 @@
       },
       "kiosk_secret": {
         "label": "共有端末の秘密",
-        "summary": "メンテナンス退出 PIN・PIN 履歴・端末設定コードの開示と再生成、端末鍵のリセット。"
+        "summary": "端末解除コード・その履歴・アプリ設定コードの開示と再生成、端末鍵のリセット。"
       },
       "kiosk_device": {
         "label": "端末アクセスの付与",
@@ -1862,24 +1862,24 @@
     "PRIVILEGED_OPERATIONS": {
       "kiosk_secret": {
         "reveal_unlock_pin": {
-          "label": "メンテナンス退出 PIN の表示",
-          "description": "全端末共通の退出 PIN を平文で表示する。これを知っている人はどの端末でも共有端末から抜けて Android 設定へ入れる"
+          "label": "端末解除コードの表示",
+          "description": "全端末共通の端末解除コードを平文で表示する。これを知っている人はどの端末でも共有端末から抜けて Android 設定へ入れる"
         },
         "reveal_pin_history": {
-          "label": "PIN 履歴の表示",
-          "description": "過去 400 日ぶんの退出 PIN を一覧で表示する。オフラインの端末は古い PIN を保持しているため必要になるが、範囲は現行値より広い"
+          "label": "端末解除コードの履歴の表示",
+          "description": "過去 400 日ぶんの端末解除コードを一覧で表示する。オフラインの端末は古いコードを保持しているため必要になるが、範囲は現行値より広い"
         },
         "reveal_device_pin": {
-          "label": "端末が保持している PIN の表示",
-          "description": "その端末に最後に渡した退出 PIN を表示する。オフラインの端末を開けるときに使う"
+          "label": "この端末で使える端末解除コードの表示",
+          "description": "その端末に最後に渡した端末解除コードを表示する。オフラインの端末を開けるときに使う"
         },
         "reveal_settings_code": {
-          "label": "端末設定コードの表示",
+          "label": "アプリ設定コードの表示",
           "description": "その端末の設定画面（左下 5 タップ）を解錠するコードを表示する"
         },
         "regenerate_settings_code": {
-          "label": "端末設定コードの再生成",
-          "description": "設定コードを作り直す。現地に居る人が古いコードで入れなくなる"
+          "label": "アプリ設定コードの再生成",
+          "description": "アプリ設定コードを作り直す。現地に居る人が古いコードで入れなくなる"
         },
         "reset_device_key": {
           "label": "端末鍵のリセット",
@@ -2607,6 +2607,80 @@
       "approverColumn": "承認者",
       "formCodeLine": "フォームコード: {code}",
       "delegateForSuffix": "{approver}（{delegateFor} の代理）"
+    },
+    "bugReports": {
+      "title": "不具合報告",
+      "sentAt": "送信日時",
+      "description": "内容",
+      "page": "ページ",
+      "issue": "Issue",
+      "notFiled": "未登録",
+      "description2": "ご自身が送信した不具合報告の記録です。対応状況および経過は GitHub の Issue でご確認ください（本画面では編集できません）。",
+      "empty": "送信済みの不具合報告はありません",
+      "githubTitle": "GitHub 連携",
+      "githubDescription": "不具合報告を GitHub の Issue として登録する連携先です。リポジトリとトークンの両方が設定されている場合のみ登録します。",
+      "status": "状態",
+      "enabled": "有効",
+      "disabled": "無効（報告は操作履歴と通知にのみ記録されます）",
+      "repo": "リポジトリ",
+      "repoHelp": "owner/repo の形式（例: Kuisin/ckk-tool-v3）",
+      "token": "アクセストークン（代替）",
+      "tokenHelp": "対象リポジトリだけに絞った fine-grained トークン（Issues: Read and write）",
+      "tokenMasked": "設定済み（●●●●{last4}）",
+      "enterOnlyToChange": "変更する場合のみ入力",
+      "pasteToken": "トークンを貼り付け",
+      "clearToken": "保存済みのトークンを削除する（連携を停止する）",
+      "testConnection": "接続テスト",
+      "testOk": "{repo} に接続できました",
+      "testIssuesDisabled": "{repo} に接続できましたが、Issue が無効になっています",
+      "testFailed": "接続できませんでした（HTTP {status}）。リポジトリ名とトークンの権限を確認してください",
+      "testUnreachable": "GitHub に接続できませんでした",
+      "settingsSaved": "GitHub 連携の設定を保存しました",
+      "tokenUndecryptable": "トークンを復号できません（暗号鍵が変わった可能性があります）。入力し直してください。",
+      "noEncryptionKey": "暗号鍵（{keyEnv}）が未設定のため、トークンを保存・使用できません。システム管理者へ連絡してください。",
+      "keyRotated": "暗号鍵が更新されています。トークンを入力し直して保存すると、新しい鍵で暗号化されます。",
+      "category": "分類",
+      "level": "緊急度",
+      "method": "接続方法",
+      "methodApp": "専用ボット（{bot}）",
+      "methodToken": "アクセストークン",
+      "bot": {
+        "title": "専用ボット（GitHub App）",
+        "connected": "接続済み",
+        "notInstalled": "未インストール",
+        "none": "未作成",
+        "noneDescription": "不具合報告を Issue として登録する、このシステム専用の GitHub ボットを作成します。Issue は個人ではなくボット名義で作成され、権限は Issues の書き込みのみに限定されます。アクセストークンの発行・入力は不要です。",
+        "create": "専用ボットを作成",
+        "createTitle": "専用ボットを作成",
+        "createIntro": "GitHub の作成画面が、必要な設定を入力済みの状態で開きます。内容を確認して作成すると、本アプリに戻り、続けて登録先リポジトリの選択（インストール）に進みます。",
+        "openGithub": "GitHub で作成",
+        "name": "ボット名",
+        "nameHelp": "GitHub 全体で一意の名前が必要です（34 文字以内）。使用済みの場合は GitHub の画面で変更できます。",
+        "owner": "作成先",
+        "ownerUser": "個人アカウント（現在 GitHub にログインしているアカウント）",
+        "ownerOrg": "組織",
+        "orgName": "組織名",
+        "connectedDescription": "不具合報告は {bot} として Issue に登録されます。",
+        "notInstalledDescription": "ボットは作成済みです。登録先のリポジトリにインストールすると連携が有効になります。",
+        "install": "リポジトリにインストール",
+        "changeRepos": "インストール先を変更",
+        "disconnect": "接続を解除",
+        "disconnectTitle": "専用ボットとの接続を解除",
+        "disconnectMessage": "本アプリに保存したボットの資格情報を削除します。GitHub 側のボット（GitHub App）は残るため、不要であれば GitHub の設定画面から削除してください。",
+        "resultInstalled": "専用ボットを接続しました。以後の不具合報告はボット名義で Issue に登録されます。",
+        "resultExpired": "操作の有効期限が切れたか、別の利用者が開始した操作です。もう一度「専用ボットを作成」からやり直してください。",
+        "resultDenied": "この操作を行う権限がありません。",
+        "resultNoKey": "暗号鍵が未設定のため、ボットの資格情報を保存できませんでした。システム管理者へ連絡してください。",
+        "resultFailed": "GitHub との連携処理に失敗しました。しばらくしてから再度お試しください。"
+      }
+    },
+    "bugReportActions": {
+      "invalidRepo": "リポジトリは owner/repo の形式で入力してください",
+      "noEncryptionKey": "暗号鍵（{keyEnv}）が未設定のため、トークンを保存できません",
+      "saveFailed": "GitHub 連携の設定を保存できませんでした",
+      "enterToken": "アクセストークンを入力してください",
+      "invalidAppName": "ボット名を 34 文字以内で入力してください",
+      "invalidOrg": "組織名が正しくありません"
     }
   },
   "production": {
@@ -4178,6 +4252,9 @@
       "thingsToWatchForOnThis": "この端末で気をつける点",
       "basisForTheDecision": "判定根拠",
       "keyFingerprint": "鍵フィンガープリント",
+      "keyBound": "鍵 束縛済み",
+      "revealFingerprintTitle": "鍵フィンガープリントの表示",
+      "revealFingerprintMessage": "端末鍵のフィンガープリントを 60 秒間表示します。表示したことは操作履歴に記録されます。",
       "unbound": "未束縛",
       "lastIpMostRecentlySeen": "最終 IP（最後に観測）",
       "iPWhenLinked": "リンク時 IP",
@@ -4224,44 +4301,58 @@
       "issueQrCards": "QRカードの発行",
       "issuesUnassignedCardsInABatch": "未割当のカードをまとめて発行します。発行後にユーザーへ割り当て、\n            印刷 PDF から QR カードを印刷してください。",
       "aUserCanHoldOnlyOne": "1 ユーザーに割当できるカードは 1 枚です。",
-      "showingTheNewSettingsCode": "新しい設定コードを表示しています",
+      "showingTheNewSettingsCode": "新しいアプリ設定コードを表示しています",
       "deviceDetails": "端末詳細",
       "linkedAt": "リンク日時",
       "gPSPositionLatest": "GPS 位置（最新）",
       "notFetched": "未取得",
-      "pINAndSettingsCode": "PIN・設定コード",
+      "pINAndSettingsCode": "設定コード・解除コード",
+      "settingsCodeTitle": "アプリ設定コード",
+      "settingsCodeHelp": "端末画面の左下を 5 回タップ → このコードでアプリの設定を開く（リセット・再リンク・既定の作業場所）。フロア担当者に伝えて使う",
+      "maintenancePinTitle": "端末解除コード",
+      "maintenancePinHelp": "端末画面の右上を 5 回タップ → このコードでロックを一時解除し、Android の設定（Wi-Fi など）を開く",
+      "pinCurrentNote": "この端末で使えるコード（全端末共通の現行コードと同じ。{date} に受け取り）",
+      "pinOutdatedNote": "この端末はまだ新しいコードを受け取っていない。この端末で使えるのは上のコード（{date} に受け取ったもの）。つながれば 30 秒ほどで新しいコードに入れ替わる",
+      "pinNeverNote": "この端末はまだ一度もコードを受け取っていない。アプリに組み込まれた既定のコードのまま（サーバーには無いので表示できない）",
+      "initialCode": "初期コード",
+      "initialCodeSince": "アプリの初期値",
+      "pinNeverInitialNote": "この端末はまだ一度もコードを受け取っていない。アプリに組み込まれた初期コードのまま（上のコードで開く）。つながれば 30 秒ほどで現行のコードに入れ替わる",
+      "sharedCurrentPin": "全端末共通の現行コード（毎日 4:00 更新）",
+      "pinHistoryButton": "解除コードの履歴",
       "usage": "利用状況",
       "authenticationError": "認証エラー",
-      "maintenancePinSameOnEveryDevice": "メンテナンス PIN（全端末共通・毎日 4:00 自動更新）",
+      "maintenancePinSameOnEveryDevice": "端末解除コード（全端末共通・毎日 4:00 自動更新）",
       "fiveTapsTopRightOnThe": "端末画面の右上 5 タップ → この PIN で端末のロックを一時解除\n                （Wi-Fi 変更等）",
       "anOfflineDeviceCannotSyncThe": "オフラインの端末は PIN を同期できないため、",
       "thePinAsOfTheLast": "最後に受け取れた時点の PIN",
       "isTheOnlyOneItAccepts": "しか受け付けない。開けたいときは右の「この端末が保持している\n                PIN」を使う",
-      "thePinThisDeviceIsHolding": "この端末が保持している PIN",
+      "thePinThisDeviceIsHolding": "この端末が保持している端末解除コード",
       "thePinAtThatTimeIs": "（当時の PIN は履歴に残っていない）",
       "notSynced": "未同期",
-      "thisDeviceHasNeverReceivedA": "— この端末はまだ一度も PIN\n                  を受け取っていない。端末はビルド時の既定 PIN（APK\n                  のビルド設定にのみ存在。サーバーには無い）のまま",
+      "thisDeviceHasNeverReceivedA": "— この端末はまだ一度もコードを受け取っていない。アプリに組み込まれた既定のコード（APK のビルド設定にのみ存在。サーバーには無い）のまま",
       "recordedOnlyWhenItWasActually": "受け取れたときだけ記録する。通信できていても未リンク・トークン切れ\n                （401）や PinSync 以前の APK では届いていない",
-      "deviceSettingsCodeForThisDevice": "端末設定コード（この端末・左下 5 タップ用）",
+      "deviceSettingsCodeForThisDevice": "アプリ設定コード（この端末・左下 5 タップ用）",
       "theUnlockCodeForResettingOr": "端末リセット・再リンク用の解錠コード。フロア担当者に伝えて使用",
       "recentUsers": "最近の利用者",
       "itHasNotBeenUsedOn": "この端末での利用はまだありません",
       "noAuthenticationWasRejectedOnThis": "この端末で弾かれた認証はありません",
       "showsThePinDoingSoIs": "PIN を表示します。表示した操作は監査ログに記録されます。",
       "showThePin": "PIN の表示",
-      "regeneratesTheDeviceSettingsCodeThe": "端末設定コードを再生成します。以前のコードは使えなくなります。",
-      "regenerateTheSettingsCode": "設定コードの再生成",
-      "showsTheMaintenancePinLastHanded": "この端末に最後に渡したメンテナンス PIN を表示します。表示した操作は監査ログに記録されます。",
-      "revealThePinADeviceHolds": "端末が保持している PIN の表示",
-      "showsPastMaintenancePinsDoingSo": "過去のメンテナンス PIN を表示します。表示した操作は監査ログに記録されます。",
-      "revealPinHistory": "PIN 履歴の表示",
-      "maintenancePinHistory": "メンテナンス PIN の履歴",
+      "regeneratesTheDeviceSettingsCodeThe": "アプリ設定コードを再生成します。以前のコードは使えなくなります。",
+      "regenerateTheSettingsCode": "アプリ設定コードの再生成",
+      "showsTheMaintenancePinLastHanded": "この端末に最後に渡した端末解除コードを表示します。表示した操作は監査ログに記録されます。",
+      "revealThePinADeviceHolds": "この端末で使える端末解除コードの表示",
+      "showsPastMaintenancePinsDoingSo": "過去の端末解除コードを表示します。表示した操作は監査ログに記録されます。",
+      "revealPinHistory": "端末解除コードの履歴の表示",
+      "maintenancePinHistory": "端末解除コードの履歴",
       "noRecord": "（記録なし）",
       "thereIsNoHistoryYetRecording": "履歴がまだありません（次の自動更新から記録されます）",
       "tookEffectAt": "有効になった時刻",
       "replacedAt": "置き換わった時刻",
       "now": "現在",
       "lastCommunication": "最終通信時",
+      "heldByThisDevice": "この端末が保持",
+      "latestPinNotYetReceived": "最新のコードは未受信",
       "thereIsNoUsageHistoryYet": "利用履歴はまだありません",
       "inUse": "利用中",
       "loggedIn": "ログイン中",
@@ -4345,7 +4436,9 @@
       "mapShort": "マップ",
       "inUseBy": "{name} が利用中",
       "lastActivityAt": "最終アクティビティ {at}",
-      "androidApiWithPatch": "API {sdk}（パッチ {patch}）"
+      "androidApiWithPatch": "API {sdk}（パッチ {patch}）",
+      "historyIntro": "この端末で使えるのは「この端末が保持」の印が付いたコード（オフラインの端末は、最後に受け取ったコードしか受け付けない）。",
+      "codeColumn": "コード"
     },
     "links": {
       "links": "リンク",
@@ -5045,7 +5138,6 @@
       "liveWs": "ライブ (WS)",
       "autoRefresh30S": "自動更新（30秒）",
       "determinedFromActivityInThe": "直近5分の活動から判定",
-      "attestationKey": "アテステーション鍵: {fingerprint}",
       "enableThisDeviceLinked": "この端末を有効化します（タブレットとのリンク: {linkedAt}）。有効化するとタブレットが自動で共有端末として使用可能になります。",
       "deviceLinkName": "端末リンク — {name}"
     },
@@ -5212,11 +5304,11 @@
       "transitionFailed": "端末の{action}に失敗しました",
       "revokeFailed": "端末の取り消しに失敗しました",
       "alreadyRevoked": "この端末は既に取り消し済みです",
-      "regenerateSettingsCodeFailed": "設定コードの再生成に失敗しました",
+      "regenerateSettingsCodeFailed": "アプリ設定コードの再生成に失敗しました",
       "deviceNotSpecified": "端末が指定されていません",
-      "maintenancePinNotSet": "メンテナンス PIN が未設定です",
+      "maintenancePinNotSet": "端末解除コードが未設定です",
       "pinFetchFailed": "PIN の取得に失敗しました",
-      "pinHistoryFetchFailed": "PIN 履歴の取得に失敗しました",
+      "pinHistoryFetchFailed": "端末解除コードの履歴の取得に失敗しました",
       "resetKeyFailed": "鍵のリセットに失敗しました",
       "floorMapNotFound": "対象のフロアマップが見つかりません",
       "floorMapPlantMismatch": "端末の所属拠点とフロアマップの拠点が一致しません",
@@ -5229,11 +5321,13 @@
       "floorMapHasStorageLocationsCannotDelete": "保管場所が配置されているフロアマップは削除できません。先にピンを解除してください",
       "auditLinkedTablet": "タブレットとリンク",
       "auditUnlinked": "リンク解除",
-      "auditSettingsCodeRegenerated": "端末設定コードを再生成",
-      "auditSettingsCodeRevealed": "端末設定コードを表示",
-      "auditUnlockPinRevealed": "メンテナンス PIN を表示",
-      "auditUnlockPinHistoryRevealed": "メンテナンス PIN の履歴を表示",
-      "auditDevicePinRevealed": "端末が保持しているメンテナンス PIN を表示",
+      "auditSettingsCodeRegenerated": "アプリ設定コードを再生成",
+      "auditSettingsCodeRevealed": "アプリ設定コードを表示",
+      "auditUnlockPinRevealed": "端末解除コードを表示",
+      "auditUnlockPinHistoryRevealed": "端末解除コードの履歴を表示",
+      "auditDevicePinRevealed": "端末が保持している端末解除コードを表示",
+      "auditFingerprintRevealed": "端末鍵のフィンガープリントを表示",
+      "fingerprintFetchFailed": "フィンガープリントの取得に失敗しました",
       "auditPlacedOnFloorMap": "フロアマップ「{name}」に配置（{x}%, {y}%）",
       "auditUnplacedFromFloorMap": "フロアマップのピンを解除"
     },
@@ -6420,9 +6514,9 @@
       "newProduct": "製品 新規作成",
       "formatPrdYyyymmNnnnNumberedAutomatically": "形式: PRD-YYYYMM-NNNN（自動採番）",
       "theMaterialAProductNeedsIs": "製品が要求する素材を「材種 + 直径 + 全長」で指定します。同一材種・直径の素材を全長に合わせて切断して使用します（特定の素材コードには紐付けません）。",
-      "choosingATypeUnfoldsTheInput": "種別を選ぶと、その種別が予め定義した入力項目が展開されます（製品項目 MP31 で編集）。",
+      "choosingATypeUnfoldsTheInput": "種別を選ぶと、その種別が予め定義した入力項目が展開されます（製品項目 MP41 で編集）。",
       "selectATypeOptional": "種別を選択（任意）",
-      "onlyFieldsDefinedUnderProductItems": "製品項目（MP31）で定義された項目のみ追加できます。自由なキーは使えません。",
+      "onlyFieldsDefinedUnderProductItems": "製品項目（MP41）で定義された項目のみ追加できます。自由なキーは使えません。",
       "extraFields": "追加項目",
       "removeThisField": "この項目を外す",
       "thereAreNoFieldsLeftTo": "追加できる項目がありません",
@@ -8060,15 +8154,111 @@
       "common": "共通"
     },
     "bugReportModal": {
-      "describeTheProblem": "問題の内容を入力してください",
+      "describeTheProblem": "事象の内容を入力してください",
       "reported": "報告しました",
-      "theBugReportWasSentThank": "バグ報告を送信しました。ご協力ありがとうございます",
+      "theBugReportWasSentThank": "不具合報告を送信しました。ご協力ありがとうございます",
       "targetPageAttachedAutomatically": "対象ページ（自動添付）",
-      "whatTheProblemIs": "問題の内容",
-      "whatWentWrongTheStepsYou": "発生した問題・操作手順・期待した動作など",
-      "thePageUrlBrowserDetailsScreen": "ページ URL・ブラウザ情報・画面サイズ・アプリバージョンが自動で\n          添付されます。報告は操作履歴に記録され、管理者へ通知されます。",
+      "whatTheProblemIs": "事象の内容",
+      "whatWentWrongTheStepsYou": "発生した事象、操作手順、本来期待される動作を記入してください",
+      "thePageUrlBrowserDetailsScreen": "ページ URL、ブラウザ情報、画面サイズ、アプリのバージョン、報告者、送信日時は自動で添付されます。報告内容は操作履歴に記録され、管理者へ通知されます。",
       "report": "報告する",
-      "attachConsoleLogsWithCount": "コンソールログを添付する（直近 {count} 件）"
+      "attachConsoleLogsWithCount": "コンソールログを添付する（直近 {count} 件）",
+      "sentWithIssue": "不具合報告を送信し、課題管理（GitHub）に登録しました。ご協力ありがとうございます",
+      "historyHint": "送信済みの報告は「不具合報告」（GB11）で確認できます。",
+      "category": "分類",
+      "level": "緊急度",
+      "selectCategory": "分類を選択してください",
+      "selectLevel": "緊急度を選択してください",
+      "levels": {
+        "critical": "緊急",
+        "high": "高",
+        "medium": "中",
+        "low": "低"
+      },
+      "levelHints": {
+        "critical": "業務が停止しており、代替手段がない",
+        "high": "業務に重大な支障がある（代替手段あり）",
+        "medium": "業務の継続は可能だが、支障がある",
+        "low": "表示上の軽微な不具合など、業務への影響が小さい"
+      },
+      "subcategory": "詳細分類",
+      "selectSubcategory": "詳細分類を選択してください",
+      "categoryTree": {
+        "operation": {
+          "label": "画面操作",
+          "hint": "ボタン操作、保存・登録、画面表示に関する不具合",
+          "subs": {
+            "no-response": "操作に応答しない",
+            "cannot-save": "保存・登録ができない",
+            "page-wont-open": "画面が表示されない（空白になる）",
+            "error-message": "エラーメッセージが表示される",
+            "other": "その他（画面操作）"
+          }
+        },
+        "data": {
+          "label": "データ・数値",
+          "hint": "金額・数量の誤り、データの未反映・欠落",
+          "subs": {
+            "wrong-numbers": "金額・数量・計算結果に誤りがある",
+            "not-updated": "変更内容が反映されない",
+            "missing": "データが見当たらない（欠落・消失）",
+            "other": "その他（データ・数値）"
+          }
+        },
+        "display": {
+          "label": "表示・レイアウト",
+          "hint": "レイアウトの崩れ、文字の判読性、文言・翻訳の誤り",
+          "subs": {
+            "layout-broken": "レイアウトが崩れる（表示の重なり）",
+            "hard-to-read": "文字が判読しにくい（サイズ・欠け）",
+            "wording": "文言・翻訳に誤りがある",
+            "other": "その他（表示・レイアウト）"
+          }
+        },
+        "performance": {
+          "label": "処理速度",
+          "hint": "表示・処理の遅延、応答停止",
+          "subs": {
+            "slow": "表示・処理に時間がかかる",
+            "frozen": "応答が停止する（フリーズ）",
+            "other": "その他（処理速度）"
+          }
+        },
+        "access": {
+          "label": "ログイン・アクセス権限",
+          "hint": "ログインの不具合、閲覧・操作権限に関する問題",
+          "subs": {
+            "cannot-login": "ログインできない",
+            "cannot-see": "閲覧できるはずの画面・データが表示されない",
+            "permission-denied": "権限エラーが表示される",
+            "other": "その他（ログイン・アクセス権限）"
+          }
+        },
+        "output": {
+          "label": "帳票・印刷・通知",
+          "hint": "PDF 帳票の作成・内容、印刷、メール・通知の不達",
+          "subs": {
+            "pdf": "PDF 帳票の作成・表示・内容に不備がある",
+            "printing": "印刷位置のずれ・はみ出しがある",
+            "mail-notification": "メール・通知が届かない",
+            "other": "その他（帳票・印刷・通知）"
+          }
+        },
+        "request": {
+          "label": "改善要望",
+          "hint": "機能追加・操作性改善のご要望",
+          "subs": {
+            "new-feature": "新機能の追加",
+            "improvement": "既存画面の操作性改善",
+            "other": "その他（改善要望）"
+          }
+        },
+        "other": {
+          "label": "その他",
+          "hint": "上記のいずれにも該当しない",
+          "subs": {}
+        }
+      }
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "宛先を 1 件以上選択してください",
@@ -8108,10 +8298,11 @@
       "sharedNotificationTitle": "{name} さんが「{label}」を共有しました"
     },
     "bugReportActions": {
-      "auditNote": "バグ報告: {excerpt}",
+      "auditNote": "不具合報告: {excerpt}",
       "descriptionTooLong": "説明は {max} 文字以内で入力してください",
-      "notificationTitle": "{name} さんからバグ報告",
-      "saveFailed": "報告の保存に失敗しました。時間をおいて再試行してください"
+      "notificationTitle": "{name} さんから不具合報告",
+      "saveFailed": "報告を保存できませんでした。しばらくしてから再度お試しください",
+      "issueNote": "GitHub Issue #{number} を作成"
     }
   },
   "notifications": {
@@ -10085,7 +10276,7 @@
       "QR_PIN": "QRカード + PIN",
       "PIN_SETUP": "PIN 初回設定",
       "ATTEST": "端末アテステーション",
-      "DEVICE_SETTINGS": "端末設定コード",
+      "DEVICE_SETTINGS": "アプリ設定コード",
       "DEVICE_LINK": "端末リンク",
       "PORTAL_OTP": "取引先ポータル（確認コード）",
       "PORTAL_BACKUP": "取引先ポータル（バックアップコード）",
@@ -10127,13 +10318,13 @@
       "ATTEST_BAD_PROFILE": "端末プロファイル不正",
       "SETTINGS_NO_DEVICE": "端末設定: 端末不明",
       "SETTINGS_LOCKED": "端末設定: ロック中",
-      "SETTINGS_CODE_INVALID": "端末設定コード不一致",
+      "SETTINGS_CODE_INVALID": "アプリ設定コード不一致",
       "REACTIVATE_PROOF_REQUIRED": "端末再発行: 証明なし",
       "REACTIVATE_BAD_SIGNATURE": "端末再発行: 署名不正",
-      "REACTIVATE_CODE_INVALID": "端末再発行: 設定コード不一致",
+      "REACTIVATE_CODE_INVALID": "端末再発行: アプリ設定コード不一致",
       "REACTIVATE_LOCKED": "端末再発行: ロック中",
       "REACTIVATE_TOKEN_LIVE": "端末再発行: トークン有効中",
-      "UNLOCK_PIN_NOT_ATTESTED": "退出 PIN: 未アテステーション端末",
+      "UNLOCK_PIN_NOT_ATTESTED": "端末解除コード: 未アテステーション端末",
       "PORTAL_UNKNOWN_EMAIL": "ポータル: 未登録のアドレス",
       "PORTAL_ACCOUNT_INACTIVE": "ポータル: アカウントが無効",
       "PORTAL_CODE_EXPIRED": "ポータル: 確認コード期限切れ",
@@ -10275,8 +10466,8 @@
     "defectsRecorded": "不良記録を追加（{count} 件）",
     "inspectionRecordedPass": "検査記録を保存（合格 / {count} 項目）",
     "inspectionRecordedFail": "検査記録を保存（不合格 / {count} 項目）",
-    "deviceUnlinkedFromDevice": "端末側からリンク解除（設定コード認証）",
-    "deviceWorkLocationChangedFromDevice": "端末側から作業場所設定を変更（設定コード認証）",
+    "deviceUnlinkedFromDevice": "端末側からリンク解除（アプリ設定コード認証）",
+    "deviceWorkLocationChangedFromDevice": "端末側から作業場所設定を変更（アプリ設定コード認証）",
     "inspectionConfirmed": "検査表確認を記録",
     "finalInspectionDrawingLabel": "最終検査: 図面・ラベル・膜厚・寸法 → {mark}",
     "finalInspectionProtectiveCap": "最終検査: 保護キャップ → {mark}",
@@ -11322,7 +11513,7 @@
       },
       "defaultWorkLocation": {
         "label": "既定の作業場所",
-        "summary": "この端末で工程を開始・再開したときに、作業実績へ自動で記録される作業場所です。端末を置いている機械・エリアを設定してください。タブレット側の端末設定画面（設定コード認証）からも変更できます。"
+        "summary": "この端末で工程を開始・再開したときに、作業実績へ自動で記録される作業場所です。端末を置いている機械・エリアを設定してください。タブレット側の端末設定画面（アプリ設定コード認証）からも変更できます。"
       },
       "linkCode": {
         "label": "リンクコード",

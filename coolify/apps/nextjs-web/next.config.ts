@@ -74,7 +74,9 @@ const SECURITY_HEADERS = [
       "frame-ancestors 'self'",
       "object-src 'self'",
       "base-uri 'self'",
-      "form-action 'self'",
+      // GB11 不具合報告: 専用ボット（GitHub App）の作成は、マニフェストを
+      // GitHub の作成画面へ POST して始める（github-app.ts）
+      "form-action 'self' https://github.com",
       "worker-src 'self' blob:",
     ].join("; "),
   },
@@ -180,7 +182,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // 在庫マニュアルの再編。product-inventory / material-inventory の
-      // 2 ページは 7 アプリ構成（IS11〜IM21）へ分割・統合し、旧 2 ページの
+      // 2 ページは 7 アプリ構成（IS11〜IM41）へ分割・統合し、旧 2 ページの
       // 内容は inventory-management (IS11) に吸収した (2026-09-20)。
       // 1. 生産→在庫カテゴリへの移設前 (operations/production/...) から。
       {
@@ -273,6 +275,22 @@ const nextConfig: NextConfig = {
         destination: `/manual/:lang/operations/${section}/:path*`,
         permanent: true,
       })),
+      // 1 ページしかないフォルダを畳んだ（2026-12-09）: operations/<カテゴリ>/<アプリ>/user
+      // → operations/<カテゴリ>/<アプリ>。製品種別だけは settings だった。
+      // 価格試算（trial-estimate）はページが 2 つ（user / settings）あるので
+      // フォルダのまま — 正規表現で外す。生 Markdown（.md）も同じ形で送る。
+      {
+        source:
+          "/manual/:lang(ja|en|zh)/operations/:cat/:app((?!trial-estimate)[a-z0-9-]+)/:page(user|settings).md",
+        destination: "/manual/:lang/operations/:cat/:app.md",
+        permanent: true,
+      },
+      {
+        source:
+          "/manual/:lang(ja|en|zh)/operations/:cat/:app((?!trial-estimate)[a-z0-9-]+)/:page(user|settings)",
+        destination: "/manual/:lang/operations/:cat/:app",
+        permanent: true,
+      },
       {
         source: "/admin-manual",
         destination: "/admin-manual/ja",

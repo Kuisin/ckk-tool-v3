@@ -84,7 +84,7 @@ icon: #circle-x;
 /prop/
 
 <APP_SH03>
-label: DO21;
+label: DO31;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;

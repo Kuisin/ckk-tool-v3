@@ -12,7 +12,7 @@ Enter the material cost and the machining conditions, and this app works out for
 - From the material cost, machining cost, coating cost and so on, **the selling price per piece (the quoted unit price) is worked out for you**.
 - The material price is filled in automatically from **how much that material was bought for in the past**.
 - You can give the calculation a name, save it, and look at it again later.
-- When you set a saved estimate to 確定 (confirmed), you can use it as the base price when you make a [price list](/manual/en/operations/sales/price-list/user).
+- When you set a saved estimate to 確定 (confirmed), you can use it as the base price when you make a [price list](/manual/en/operations/sales/price-list).
 - If you want to calculate again with similar conditions, you can **copy it and redo it**.
 
 This is the first app you use when you decide the price of a new product.
@@ -31,7 +31,7 @@ This is the first app you use when you decide the price of a new product.
 
 - The **material you want to calculate with (材種 material type, 直径 diameter, and 黒皮/研磨 surface finish — three items)** must already be decided.
 - Have the **machining conditions** at hand: machining time, coating, whether an inspection certificate is needed, and so on.
-- If you plan to use the result in a [price list](/manual/en/operations/sales/price-list/user), register the [product](/manual/en/operations/masters/product/user) first. If no product is set on the estimate, you cannot choose it in the price list.
+- If you plan to use the result in a [price list](/manual/en/operations/sales/price-list), register the [product](/manual/en/operations/masters/product) first. If no product is set on the estimate, you cannot choose it in the price list.
 
 ## Reading the screen
 
@@ -79,9 +79,9 @@ Every time you enter something,「**価格試算結果**」(estimate result) nea
 - **見積単価（基準）(quoted unit price, base)** … the base selling price per piece.
 - **参考：数量ごとの単価 (reference: unit price by quantity)** … the table below it shows the base price times each quantity-scale multiplier, per quantity range.
 
-> 💡 **Some people also see a 「発行会社」 (issuing company) field.** For people whose assigned sites span two or more [own companies](/manual/en/operations/organization/own-company/user), 「**発行会社**」 appears on the create screen. Choose which company this price estimate belongs to. Its number (`EST-…`) is taken from that company's sequence and cannot be changed afterwards. People who belong to one company do not see the field; that company is filled in automatically.
+> 💡 **Some people also see a 「発行会社」 (issuing company) field.** For people whose assigned sites span two or more [own companies](/manual/en/operations/organization/own-company), 「**発行会社**」 appears on the create screen. Choose which company this price estimate belongs to. Its number (`EST-…`) is taken from that company's sequence and cannot be changed afterwards. People who belong to one company do not see the field; that company is filled in automatically.
 
-> 💡 The discount for large quantities (the setting that makes each piece cheaper) is not made on this screen. It is made in the [price list](/manual/en/operations/sales/price-list/user). A price estimate only gives the base price for one piece.
+> 💡 The discount for large quantities (the setting that makes each piece cheaper) is not made on this screen. It is made in the [price list](/manual/en/operations/sales/price-list). A price estimate only gives the base price for one piece.
 
 ## When you want to change the material price
 
@@ -96,7 +96,7 @@ Open the「**素材価格推移**」(material price history) tab to see, as a gr
 
 An estimate typed in by hand gets an orange「**カスタム**」(custom) badge.
 
-> ⚠️ If a yellow「**既定価格**」(default price) badge appears on the reference unit price, there are no purchase records for that material yet. The calculation uses the default price registered on the [material type](/manual/en/operations/masters/material-type/user) for that material type × diameter × surface finish. If that combination has no default price either, the 「既定材料単価」(default material unit price) in the [Price estimate settings](/manual/en/operations/sales/trial-estimate/settings) (CP11) is used.
+> ⚠️ If a yellow「**既定価格**」(default price) badge appears on the reference unit price, there are no purchase records for that material yet. The calculation uses the default price registered on the [material type](/manual/en/operations/masters/material-type) for that material type × diameter × surface finish. If that combination has no default price either, the 「既定材料単価」(default material unit price) in the [Price estimate settings](/manual/en/operations/sales/trial-estimate/settings) (CP11) is used.
 
 How the reference unit price is decided, as a diagram:
 
@@ -120,7 +120,7 @@ To make it usable in a price list, do the following.
 
 ![Price estimate detail screen with the menu open](../../../assets/screenshots/trial-estimate-detail-03.png)
 
-After confirming, the status changes to「**確定**」(confirmed) and a note saying 「確定済み」(confirmed) appears at the top of the screen. You can now choose this estimate when you make a [price list](/manual/en/operations/sales/price-list/user).
+After confirming, the status changes to「**確定**」(confirmed) and a note saying 「確定済み」(confirmed) appears at the top of the screen. You can now choose this estimate when you make a [price list](/manual/en/operations/sales/price-list).
 
 The status moves as follows.
 
@@ -300,5 +300,5 @@ Viewing only needs *View*. Where a screen offers adding, changing or deleting, e
 
 Permissions come through roles. If something is missing, ask an administrator.
 
-For the whole picture see [Permissions and roles](../../../permissions).
+For the whole picture see [Permissions and roles](/manual/en/permissions).
 <!-- permissions:end -->

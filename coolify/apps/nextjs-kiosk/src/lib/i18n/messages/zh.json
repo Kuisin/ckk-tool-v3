@@ -443,6 +443,12 @@
       "path": "经过的路径",
       "pathHint": "此工序之前有分支汇合，加工状态无法唯一确定。请确认物品经过的路径。",
       "recommended": "推荐（主线）"
+    },
+    "timer": {
+      "label": "作业时间",
+      "planned": "计划 {t}",
+      "over": "超出计划 {t}",
+      "concurrent": "同时 {n} 件，按 1/{n} 计入"
     }
   },
   "deviceError": {
@@ -494,8 +500,8 @@
     "couldNotIssueCode": "无法发放代码",
     "couldNotConnect": "无法连接到服务器",
     "lockedMessage": "已达到尝试次数上限。请稍候再输入。",
-    "reactivateSubtitle": "此操作将恢复该终端的注册。请输入管理员可在“设置 → 终端管理”中确认的 6 位终端设置代码。",
-    "deviceSettingsCodeTitle": "终端设置代码",
+    "reactivateSubtitle": "此操作将恢复该终端的注册。请输入管理员可在终端（KD11）中确认的 6 位应用设置代码。",
+    "deviceSettingsCodeTitle": "应用设置代码",
     "dontKnowCodeText": "如果不知道代码，请发放关联代码，让管理员重新关联终端。",
     "issueLinkCode": "发放关联代码",
     "linkedWithName": "已关联：{name}。管理员将此配置文件",
@@ -515,7 +521,7 @@
     "operationExpired": "操作已过期。请重新输入代码",
     "locationSaved": "已保存作业场所设置",
     "locationInvalid": "无法选择该作业场所（可能已停用或所属据点不同）",
-    "gateSubtitle": "请输入该终端的 6 位设置代码。管理员可在终端管理中确认此代码。",
+    "gateSubtitle": "请输入该终端的 6 位应用设置代码。管理员可在终端（KD11）中确认此代码。",
     "lockedTitle": "锁定中",
     "lockedAlertText": "由于连续输入代码错误，已被临时锁定。",
     "lockedUntil": " 预计解锁时间：{time}",
@@ -531,6 +537,7 @@
     "linkedAtLabel": "关联时间",
     "deviceTokenExpiryLabel": "终端令牌有效期",
     "attestationKeyLabel": "认证密钥",
+    "bound": "已绑定",
     "unbound": "未绑定",
     "webVersionLabel": "Web 版本",
     "dedicatedAppLabel": "专用应用",

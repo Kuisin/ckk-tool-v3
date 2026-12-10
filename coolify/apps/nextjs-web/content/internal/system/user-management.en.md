@@ -6,7 +6,7 @@ Operation code **ZU11**. Lists every user registered in the system, shows each u
 
 > The entry (viewing) permission is **`user_admin`** (READ), not `system:READ`. Users cannot be created or deleted here, and names and e-mail addresses cannot be edited (they come in through AD sync).
 >
-> Changing **role assignments** and **assigned sites**, and **suspending / restoring** a user, are privileged operations that need the permission code **`user_admin`** (UPDATE). They go through a "change request" (method B): only system administrators (`system:ADMIN`) pass straight through and apply the change directly. Everyone else writes a reason and submits a request, and **another person's approval applies the change** ([Privileged access](/manual/en/operations/system/privileged-access/user), ZU21). Either way it is recorded in the audit log.
+> Changing **role assignments** and **assigned sites**, and **suspending / restoring** a user, are privileged operations that need the permission code **`user_admin`** (UPDATE). They go through a "change request" (method B): only system administrators (`system:ADMIN`) pass straight through and apply the change directly. Everyone else writes a reason and submits a request, and **another person's approval applies the change** ([Privileged access](/manual/en/operations/system/privileged-access), ZU21). Either way it is recorded in the audit log.
 
 How a change gets applied, as a diagram:
 

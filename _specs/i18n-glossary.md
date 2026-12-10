@@ -162,6 +162,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | GT11 | 未処理一覧 | Pending list | 未处理列表 |
 | GF11 | フォーム | Forms | 表单 |
 | GD11 | 社内文書 | Internal documents | 内部文档 |
+| GB11 | 不具合報告 | Bug reports | 错误报告 |
 | SP11 | 価格試算 | Price estimates | 价格试算 |
 | SP21 | 価格表 | Price lists | 价格表 |
 | SQ11 | 見積書 | Quotes | 报价单 |
@@ -172,7 +173,7 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | PO21 | 素材入荷 | Material receipts | 材料到货 |
 | PS11 | 外注依頼 | Outsource orders | 外协委托单 |
 | WO11 | 指示書 | Work orders | 工单 |
-| WO21 | 未処理指示書 | Pending work orders | 未处理工单 |
+| WO31 | 未処理指示書 | Pending work orders | 未处理工单 |
 | WD11 | 設計依頼 | Design requests | 设计委托 |
 | WD21 | 設計図 | Drawings | 图纸 |
 | WL11 | 工程一覧 | Step board | 工序看板 |
@@ -183,21 +184,21 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | IM12 | 手動入出庫 | Manual stock movement | 手动出入库 |
 | 預け在庫 | Stock held by a partner | 寄存库存 |
 | 預け先 | Held by | 寄存方 |
-| IM21 | 移動タイプ | Movement types | 移动类型 |
+| IM41 | 移動タイプ | Movement types | 移动类型 |
 | IC11 | 棚卸 | Stocktaking | 盘点 |
 | DO11 | 出荷書 | Delivery orders | 出货单 |
-| DO21 | 未処理出荷書 | Pending shipments | 未处理出货 |
+| DO31 | 未処理出荷書 | Pending shipments | 未处理出货 |
 | DN11 | 納品書 | Delivery notes | 送货单 |
 | BI11 | 請求書 | Invoices | 请款单 |
 | BC11 | 締日処理 | Billing closing | 结算处理 |
 | MB11 | 取引先 | Business partners | 业务伙伴 |
 | MP11 | 製品 | Products | 产品 |
 | MP21 | 再研磨品目 | Regrind items | 再研磨服务 |
-| MP31 | 製品設定 | Product settings | 产品设置 |
-| MP34 | 製品種別 | Product types | 产品类别 |
+| MP41 | 製品設定 | Product settings | 产品设置 |
+| MP44 | 製品種別 | Product types | 产品类别 |
 | MM11 | 素材 | Materials | 材料 |
 | MM21 | 材種 | Material types | 材料类别 |
-| MM31 | 素材コード構成 | Material code parts | 材料编号构成 |
+| MM41 | 素材コード構成 | Material code parts | 材料编号构成 |
 | MC11 | 料金項目 | Charge items | 费用项目 |
 | MR11 | 工程マスタ | Process steps | 工序主数据 |
 | MQ11 | 検査表テンプレート | Inspection templates | 检查表模板 |
@@ -228,16 +229,16 @@ DB データは**訳す対象ではないが、入れ物の作り方は決めて
 | HM11 | マニュアル | Manual | 操作手册 |
 | HM21 | 管理マニュアル | Admin manual | 管理手册 |
 | KT11 | 工程実行（共有端末アプリ） | Step Execution | 工序执行 |
-| KT21 | 指示書スキャン（共有端末アプリ） | Work Order Scan | 工单扫码 |
-| KT31 | 指示書一覧（共有端末アプリ） | Work order list | 工单列表 |
-| KT41 | 作業場所の工程（共有端末アプリ） | Work Location Steps | 作业场所工序 |
+| KS11 | 指示書スキャン（共有端末アプリ） | Work Order Scan | 工单扫码 |
+| KW11 | 指示書一覧（共有端末アプリ） | Work order list | 工单列表 |
+| KL11 | 作業場所の工程（共有端末アプリ） | Work Location Steps | 作业场所工序 |
 
 まとめたアプリの**タブ名**（カードの名前とは別の語になるもの — `APP_TAB_LABEL`）:
 
 | アプリ | タブ（ja） | en | zh |
 |---|---|---|---|
 | 在庫台帳 IS11 | 品目別在庫 | Stock by item | 按品目库存 |
-| 製品設定 MP31 | 製品項目 | Product fields | 产品字段 |
+| 製品設定 MP41 | 製品項目 | Product fields | 产品字段 |
 | 履歴 ZL11 | 操作履歴 | Activity log | 操作历史 |
 
 **アプリ名の決め方**（2026-12 の整理）: アプリは**扱う物の名前**で呼び、`〜マスタ` /
@@ -278,6 +279,14 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 備考 | Notes | 备注 | PDF に載る自由記入 |
 | 履歴 / 変更履歴 | History / Change history | 历史 / 变更历史 | |
 | 版・バージョン | Version | 版本 | |
+| GitHub 連携 | GitHub integration | GitHub 集成 | GB11 の不具合報告を Issue に登録する設定 |
+| アクセストークン（GitHub） | Access token | 访问令牌 | |
+| 専用ボット（GitHub App） | Dedicated bot | 专用机器人 | 不具合報告を Issue にするこのシステム専用の GitHub App。Issue は `<slug>[bot]` 名義 |
+| 未登録（Issue になっていない不具合報告） | Not filed | 未登记 | |
+| 分類（不具合報告） | Category | 分类 | GitHub の `type:<分類>` ラベル |
+| 詳細分類（不具合報告） | Subcategory | 详细分类 | `type:<分類>/<詳細分類>` ラベル |
+| 事象の内容（不具合報告の本文） | What the problem is | 问题内容 | |
+| 緊急度（不具合報告） | Severity | 紧急程度 | 緊急 / 高 / 中 / 低 = Critical / High / Medium / Low = 紧急 / 高 / 中 / 低。`severity:` ラベル |
 | 差分 | Diff | 差异 | |
 
 ### 3.4 取引先・組織
@@ -733,6 +742,8 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 端末 / 端末区分 | Device / Device type | 终端 / 终端类别 |
 | QRカード | QR card | 二维码卡 |
 | PIN | PIN | PIN |
+| アプリ設定コード | App settings code | 应用设置代码 |
+| 端末解除コード | Device unlock code | 终端解锁代码 |
 | フロアマップ | Floor map | 平面图 |
 | 指示書一覧（共有端末アプリ /wo-list） | Work order list | 工单列表 |
 | 有効化 / 無効化 | Enable / Disable | 启用 / 停用 |
@@ -919,7 +930,7 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 13 | 「キオスク」は **共有端末 / Shared device / 共用终端**（en は §2.2 の sentence case により `device` は小文字） | KD14・画面文言（`nextjs-kiosk` のパス名は変えない） |
 | 14 | **設計図（WD21）と設計依頼（WD11）は別のもの**。設計図＝図面そのものの台帳、設計依頼書＝「作ってほしい」という起票。en はどちらの ja 語（図面 / 設計図）も **Drawing** で、Blueprint は使わない（同じ物に英語が 2 語できるため） | `app-list.ts` / 権限ラベル / マニュアル |
 | 15 | **決定 2（試算 → 価格試算）が効くのは「もの」を指す名詞だけ。** 動詞や複合語の中まで機械的に置き換えない — 2026-08-30 の一括置換が実際に `複製して再価格試算`・`単価を価格試算する` を作った（`再試算`・`試算する` の中の 2 文字まで置換された）。動詞側は素直な日本語にする: **複製して作り直す**（メニュー / 名前の接尾は `（作り直し）`）、**単価を算出する**（スイムレーン図）。en / zh は壊れていないので触らない（`Duplicate and re-estimate` / `复制并重新试算` のまま） | `messages/ja.json` / マニュアル 3 言語 / `tools/swimlane/diagrams/` |
-| 16 | **GT11 は「未処理一覧 / Pending list / 未处理列表」**（旧「承認・予定」）。並ぶのは承認だけではない — 作業予定・未回答のフォーム・文書のコメント・特権アクセスの決裁待ちも同じ画面に出るので、「自分がまだ処理していないもの」という 1 語にした。`未処理` は WO21 未処理指示書 / DO21 未処理出荷書 と同じ語（en `Pending` / zh `未处理`）| `app-list.ts` / `operation-codes.ts` / `messages/*.json` / マニュアル 3 言語 |
+| 16 | **GT11 は「未処理一覧 / Pending list / 未处理列表」**（旧「承認・予定」）。並ぶのは承認だけではない — 作業予定・未回答のフォーム・文書のコメント・特権アクセスの決裁待ちも同じ画面に出るので、「自分がまだ処理していないもの」という 1 語にした。`未処理` は WO31 未処理指示書 / DO31 未処理出荷書 と同じ語（en `Pending` / zh `未处理`）| `app-list.ts` / `operation-codes.ts` / `messages/*.json` / マニュアル 3 言語 |
 | 17 | **税区分はマスタ（CT11 税区分 / Tax categories / 税种）に一本化**し、製品と顧客の双方がそれを参照する。**顧客の課税区分が優先**で、顧客が未設定（null）のときだけ製品の区分が効く — その状態を画面では「**製品に従う / Follow the product / 按产品**」と呼ぶ。enum `TAX_TYPE` は `tax_categories.code` の値としてだけ残す（訳語 課税 / 非課税 / 軽減税率 は §3.4 のまま変えない）。率は DB 行で適用開始日を持ち、**引くときの基準日は注文日** | `app-list.ts` / 製品・取引先マスタ / 請求書・見積書の税表示 |
 
 | 18 | **入出庫伝票 = Stock movement / 出入库单**、**棚卸 = Stocktaking / 盘点**。既にある 在庫移動（Stock transfer / 库存调拨）と 棚卸調整（Adjustment / 盘点调整）とは**別の語**として扱う — 前者は「保管場所・拠点の間で動かす操作」、入出庫伝票は「在庫が動いた出来事の記録そのもの」で、en で Stock transfer を使い回すと 2 つが同じものに見える | `app-list.ts` / IM11・IC11 の画面 / `enum.INVENTORY_MOVEMENT_CAUSE_LABEL` |
@@ -930,7 +941,7 @@ en は数えられる物なら複数形。同じ名前のカテゴリとアプ�
 | 23 | **書類の発行元は「自社法人」（OC11 / Own companies / 本公司法人）が持つ**（2026-11-26）。CKK と TSP のように同じグループの別法人が書類を出すため。**拠点が 1 つの法人に属し、書類の法人は拠点から決まる** — 書類ごとに法人を選ばせない。拠点の分からない書類は**既定の法人 / Default company / 默认法人**。zh を「自社」の字面（自社法人）にせず 本公司法人 にしているのは、自社 は中国語で通じないため。発行元 = Issuer / 开具方 | `lib/own-company-core.ts` / 見積書・納品書・請求書の PDF |
 | 24 | **拠点を持たない書類（見積書・価格試算・価格表）は作成フォームの「発行会社 / Issuing company / 开具公司」で法人を決める**（2026-11-25、決定 23 の補足）。拠点から法人が決まらない書類だけの欄で、初期値は作成者の所属拠点の法人が 1 つならそれ、そうでなければ既定の法人。**所属拠点が 2 つ以上の法人にまたがる人にだけ出す**。作成後は変えられない。「発行元 / Issuer」は帳票に刷る側の語、「発行会社」は入力欄の語 — 同じ自社法人を指すが場面で使い分ける | `components/ui/IssuingCompanySelect.tsx` / `lib/doc-company-core.ts` |
 | 25 | **操作コードは「英字 2 + 数字 2」（カテゴリ・ファミリー・アプリ番号・画面）に振り直し、マスタ / システムを 6 カテゴリ（マスタ・組織・業務設定・連携・共有端末・システム管理）に分けた**（2026-12）。合わせてアプリ名を整理した — 設計依頼書 → **設計依頼**、作業場所一覧 → **工程一覧**（Step board / 工序看板。マスタの「作業場所」と紛れるため。`工程リスト` = Step list とは別の語）、在庫管理 → **在庫台帳**（カテゴリ名「在庫」と同じ名前にしない）、在庫一覧 → **保管場所別在庫**（在庫台帳のタブ）、採番構成 → **素材コード構成**、料金マスタ → **料金項目**、価格試算計算 → **価格試算設定**、〜管理（ユーザー / アプリ / ファイル / リンク / 端末 / QRカード）は〜管理を外す。製品項目 + 製品種別 = **製品設定**、操作履歴 + ログイン履歴 = **履歴** は 1 枚のカードにまとめ、元の名前はタブ名として残る。カテゴリ「ドキュメント」は **ヘルプ**（社内文書も「文書」のため）、出荷の en は **Delivery**（書類が Delivery order / note のため。生産の en は Production のまま — Work orders にするとアプリ名と同じになる）。書類そのものの名前（PDF の題・承認の対象としての「設計依頼」など）と DB のテーブル名は変えていない | `lib/app-list.ts` / `_specs/operation-code.md` / `messages/*.json` |
-
+| 26 | **共有端末の 2 つの番号は「アプリ設定コード」「端末解除コード」と呼ぶ**（2026-12-09）。旧「端末設定コード」（左下 5 タップ・端末 1 台ずつ・アプリの設定画面を開く）→ **アプリ設定コード / App settings code / 应用设置代码**、旧「メンテナンス（退出）PIN」（右上 5 タップ・全端末共通・毎日 4:00 更新・Android の設定を開く）→ **端末解除コード / Device unlock code / 终端解锁代码**。「PIN」はカードでログインするときの個人の暗証番号（QR + PIN）にだけ使い、端末の番号には使わない — 同じ語が 2 つの別の番号を指していて、現場で取り違えられたため。DB・API・コードの識別子（`kiosk.unlock_pin`、`settings_code` など）は変えない | KD11・共有端末アプリ・Android ラッパーのダイアログ・マニュアル 3 言語 |
 
 ## 5. 未決
 

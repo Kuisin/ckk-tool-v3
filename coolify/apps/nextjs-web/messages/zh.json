@@ -1796,7 +1796,7 @@
       },
       "kiosk_secret": {
         "label": "共用终端机密",
-        "summary": "查看维护退出 PIN、PIN 历史与终端设置码，重新生成设置码并重置终端密钥。"
+        "summary": "查看终端解锁代码及其历史与应用设置代码，重新生成代码并重置终端密钥。"
       },
       "kiosk_device": {
         "label": "终端访问授予",
@@ -1862,24 +1862,24 @@
     "PRIVILEGED_OPERATIONS": {
       "kiosk_secret": {
         "reveal_unlock_pin": {
-          "label": "查看维护退出 PIN",
-          "description": "以明文显示全终端通用的退出 PIN。知道它的人可以在任何终端退出共用终端应用进入 Android 设置。"
+          "label": "查看终端解锁代码",
+          "description": "以明文显示全终端通用的终端解锁代码。知道它的人可以在任何终端退出共用终端应用进入 Android 设置。"
         },
         "reveal_pin_history": {
-          "label": "查看 PIN 历史",
-          "description": "列出过去 400 天的退出 PIN。离线终端持有旧 PIN 时需要，但范围比当前值更广。"
+          "label": "查看终端解锁代码历史",
+          "description": "列出过去 400 天的终端解锁代码。离线终端持有旧代码时需要，但范围比当前值更广。"
         },
         "reveal_device_pin": {
-          "label": "查看终端持有的 PIN",
-          "description": "显示最后一次下发给该终端的退出 PIN，用于打开离线的终端。"
+          "label": "查看终端持有的终端解锁代码",
+          "description": "显示最后一次下发给该终端的终端解锁代码，用于打开离线的终端。"
         },
         "reveal_settings_code": {
-          "label": "查看终端设置码",
+          "label": "查看应用设置代码",
           "description": "显示解锁该终端设置画面（左下连点 5 次）的代码。"
         },
         "regenerate_settings_code": {
-          "label": "重新生成终端设置码",
-          "description": "重新生成设置码。持有旧代码的现场人员将无法进入。"
+          "label": "重新生成应用设置代码",
+          "description": "重新生成应用设置代码。持有旧代码的现场人员将无法进入。"
         },
         "reset_device_key": {
           "label": "重置终端密钥",
@@ -2607,6 +2607,80 @@
       "approverColumn": "审批人",
       "formCodeLine": "表单编号：{code}",
       "delegateForSuffix": "{approver}（{delegateFor} 的代理）"
+    },
+    "bugReports": {
+      "title": "错误报告",
+      "sentAt": "发送时间",
+      "description": "内容",
+      "page": "页面",
+      "issue": "Issue",
+      "notFiled": "未登记",
+      "description2": "您发送过的错误报告记录。处理状况和讨论请在 GitHub 的 Issue 中确认（本页面无法编辑）。",
+      "empty": "没有发送过的错误报告",
+      "githubTitle": "GitHub 集成",
+      "githubDescription": "将错误报告登记为 GitHub Issue 的目标。仅在仓库和令牌都已设置时登记。",
+      "status": "状态",
+      "enabled": "启用",
+      "disabled": "停用（报告仅保留在操作历史和通知中）",
+      "repo": "仓库",
+      "repoHelp": "owner/repo 格式（例: Kuisin/ckk-tool-v3）",
+      "token": "访问令牌（备用）",
+      "tokenHelp": "仅限此仓库的 fine-grained 令牌（Issues: Read and write）",
+      "tokenMasked": "已设置（●●●●{last4}）",
+      "enterOnlyToChange": "仅在更改时输入",
+      "pasteToken": "粘贴令牌",
+      "clearToken": "删除已保存的令牌（停止登记）",
+      "testConnection": "连接测试",
+      "testOk": "已连接到 {repo}",
+      "testIssuesDisabled": "已连接到 {repo}，但 Issue 已停用",
+      "testFailed": "无法连接（HTTP {status}）。请确认仓库名称和令牌权限",
+      "testUnreachable": "无法连接到 GitHub",
+      "settingsSaved": "已保存 GitHub 集成设置",
+      "tokenUndecryptable": "无法解密令牌（加密密钥可能已更改）。请重新输入。",
+      "noEncryptionKey": "加密密钥（{keyEnv}）未设置，无法保存或使用令牌。请联系系统管理员。",
+      "keyRotated": "加密密钥已更新。重新输入令牌并保存后，将使用新密钥加密。",
+      "category": "分类",
+      "level": "紧急程度",
+      "method": "连接方式",
+      "methodApp": "专用机器人（{bot}）",
+      "methodToken": "访问令牌",
+      "bot": {
+        "title": "专用机器人（GitHub App）",
+        "connected": "已连接",
+        "notInstalled": "未安装",
+        "none": "未创建",
+        "noneDescription": "创建本系统专用的 GitHub 机器人，用于将错误报告登记为 Issue。Issue 以机器人名义而非个人名义创建，权限仅限于写入 Issues。无需创建或输入访问令牌。",
+        "create": "创建专用机器人",
+        "createTitle": "创建专用机器人",
+        "createIntro": "将打开已填好所需设置的 GitHub 创建页面。确认后创建，即会返回本应用，并继续选择登记目标仓库（安装）。",
+        "openGithub": "在 GitHub 上创建",
+        "name": "机器人名称",
+        "nameHelp": "名称在 GitHub 中必须唯一（34 个字符以内）。如已被使用，可在 GitHub 页面上更改。",
+        "owner": "创建位置",
+        "ownerUser": "个人账号（当前登录 GitHub 的账号）",
+        "ownerOrg": "组织",
+        "orgName": "组织名称",
+        "connectedDescription": "错误报告将以 {bot} 的名义登记为 Issue。",
+        "notInstalledDescription": "机器人已创建。安装到登记目标仓库后，集成即生效。",
+        "install": "安装到仓库",
+        "changeRepos": "更改安装位置",
+        "disconnect": "解除连接",
+        "disconnectTitle": "解除与专用机器人的连接",
+        "disconnectMessage": "将删除本应用中保存的机器人凭据。GitHub 上的机器人（GitHub App）会保留，如不再需要，请在 GitHub 设置中删除。",
+        "resultInstalled": "已连接专用机器人。今后的错误报告将以机器人名义登记为 Issue。",
+        "resultExpired": "操作已过期，或是由其他用户发起的操作。请重新从“创建专用机器人”开始。",
+        "resultDenied": "没有执行此操作的权限。",
+        "resultNoKey": "加密密钥未设置，无法保存机器人凭据。请联系系统管理员。",
+        "resultFailed": "GitHub 集成处理失败。请稍后再试。"
+      }
+    },
+    "bugReportActions": {
+      "invalidRepo": "请以 owner/repo 格式输入仓库",
+      "noEncryptionKey": "加密密钥（{keyEnv}）未设置，无法保存令牌",
+      "saveFailed": "无法保存 GitHub 集成设置",
+      "enterToken": "请输入访问令牌",
+      "invalidAppName": "请输入 34 个字符以内的机器人名称",
+      "invalidOrg": "组织名称不正确"
     }
   },
   "production": {
@@ -4178,6 +4252,9 @@
       "thingsToWatchForOnThis": "此终端的注意事项",
       "basisForTheDecision": "判定依据",
       "keyFingerprint": "密钥指纹",
+      "keyBound": "密钥已绑定",
+      "revealFingerprintTitle": "显示密钥指纹",
+      "revealFingerprintMessage": "将显示终端密钥指纹 60 秒。显示操作会记录在操作历史中。",
       "unbound": "未绑定",
       "lastIpMostRecentlySeen": "最后 IP（最后观测）",
       "iPWhenLinked": "关联时 IP",
@@ -4224,44 +4301,58 @@
       "issueQrCards": "发行二维码卡",
       "issuesUnassignedCardsInABatch": "批量发行未分配的卡。发行后请分配给用户，并从打印 PDF 中打印二维码卡。",
       "aUserCanHoldOnlyOne": "每位用户仅可分配 1 张卡。",
-      "showingTheNewSettingsCode": "正在显示新的设置代码",
+      "showingTheNewSettingsCode": "正在显示新的应用设置代码",
       "deviceDetails": "终端详情",
       "linkedAt": "关联时间",
       "gPSPositionLatest": "GPS 位置（最新）",
       "notFetched": "未获取",
-      "pINAndSettingsCode": "PIN 与设置代码",
+      "pINAndSettingsCode": "设置代码・解锁代码",
+      "settingsCodeTitle": "应用设置代码",
+      "settingsCodeHelp": "在终端画面左下角点按 5 次 → 输入此代码打开应用设置（重置・重新关联・默认作业场所）。告知需要的现场负责人使用",
+      "maintenancePinTitle": "终端解锁代码",
+      "maintenancePinHelp": "在终端画面右上角点按 5 次 → 用此代码临时解锁并打开 Android 设置（Wi-Fi 等）",
+      "pinCurrentNote": "此终端可用的代码（与所有终端共用的当前代码相同；{date} 收到）",
+      "pinOutdatedNote": "此终端尚未收到新的代码。此终端可用的是上面的代码（{date} 收到）。连接后约 30 秒内会换成新的代码",
+      "pinNeverNote": "此终端从未收到过代码，仍使用应用内置的默认代码（服务器上没有，无法显示）",
+      "initialCode": "初始代码",
+      "initialCodeSince": "应用初始值",
+      "pinNeverInitialNote": "此终端从未收到过代码，仍使用应用内置的初始代码（用上面的代码即可打开）。连接后约 30 秒内会换成当前的代码",
+      "sharedCurrentPin": "所有终端共用的当前代码（每天 4:00 更新）",
+      "pinHistoryButton": "解锁代码历史",
       "usage": "使用状况",
       "authenticationError": "认证错误",
-      "maintenancePinSameOnEveryDevice": "维护 PIN（全终端通用・每日 4:00 自动更新）",
+      "maintenancePinSameOnEveryDevice": "终端解锁代码（全终端通用・每日 4:00 自动更新）",
       "fiveTapsTopRightOnThe": "终端画面右上五连击 → 用此 PIN 临时解除终端锁定（更改 Wi-Fi 等）",
       "anOfflineDeviceCannotSyncThe": "离线终端无法同步 PIN，因此",
       "thePinAsOfTheLast": "最后成功同步时的 PIN",
       "isTheOnlyOneItAccepts": "只接受此值。需要解锁时请使用右侧的「此终端持有的 PIN」",
-      "thePinThisDeviceIsHolding": "此终端持有的 PIN",
+      "thePinThisDeviceIsHolding": "此终端持有的终端解锁代码",
       "thePinAtThatTimeIs": "（当时的 PIN 未保留在历史中）",
       "notSynced": "未同步",
-      "thisDeviceHasNeverReceivedA": "— 此终端尚未收到过 PIN。终端仍保持构建时的默认 PIN（仅存在于 APK 的构建设置中，服务器上没有）",
+      "thisDeviceHasNeverReceivedA": "— 此终端尚未收到过代码。终端仍保持构建时的默认代码（仅存在于 APK 的构建设置中，服务器上没有）",
       "recordedOnlyWhenItWasActually": "仅在实际收到时记录。即使能通信，未关联・令牌过期（401）或 PinSync 之前的 APK 也不会收到",
-      "deviceSettingsCodeForThisDevice": "终端设置代码（此终端・左下五连击用）",
+      "deviceSettingsCodeForThisDevice": "应用设置代码（此终端・左下五连击用）",
       "theUnlockCodeForResettingOr": "用于终端重置・重新关联的解锁代码。请告知现场负责人使用",
       "recentUsers": "最近使用者",
       "itHasNotBeenUsedOn": "尚未在此终端使用",
       "noAuthenticationWasRejectedOnThis": "此终端没有被拒绝的认证",
       "showsThePinDoingSoIs": "将显示 PIN。此操作会记录到审计日志。",
       "showThePin": "显示 PIN",
-      "regeneratesTheDeviceSettingsCodeThe": "将重新生成终端设置代码。之前的代码将失效。",
-      "regenerateTheSettingsCode": "重新生成设置代码",
-      "showsTheMaintenancePinLastHanded": "显示最后交付给此终端的维护 PIN。此操作会记录到审计日志。",
-      "revealThePinADeviceHolds": "查看终端持有的 PIN",
-      "showsPastMaintenancePinsDoingSo": "显示过去的维护 PIN。此操作会记录到审计日志。",
-      "revealPinHistory": "查看 PIN 历史",
-      "maintenancePinHistory": "维护 PIN 历史",
+      "regeneratesTheDeviceSettingsCodeThe": "将重新生成应用设置代码。之前的代码将失效。",
+      "regenerateTheSettingsCode": "重新生成应用设置代码",
+      "showsTheMaintenancePinLastHanded": "显示最后交付给此终端的终端解锁代码。此操作会记录到审计日志。",
+      "revealThePinADeviceHolds": "查看此终端持有的终端解锁代码",
+      "showsPastMaintenancePinsDoingSo": "显示过去的终端解锁代码。此操作会记录到审计日志。",
+      "revealPinHistory": "查看终端解锁代码历史",
+      "maintenancePinHistory": "终端解锁代码历史",
       "noRecord": "（无记录）",
       "thereIsNoHistoryYetRecording": "尚无历史（将从下次自动更新开始记录）",
       "tookEffectAt": "生效时间",
       "replacedAt": "被替换时间",
       "now": "当前",
       "lastCommunication": "最后通信时间",
+      "heldByThisDevice": "此终端持有",
+      "latestPinNotYetReceived": "尚未收到最新代码",
       "thereIsNoUsageHistoryYet": "尚无使用历史",
       "inUse": "使用中",
       "loggedIn": "登录中",
@@ -4345,7 +4436,9 @@
       "mapShort": "地图",
       "inUseBy": "{name} 正在使用",
       "lastActivityAt": "最后活动 {at}",
-      "androidApiWithPatch": "API {sdk}（补丁 {patch}）"
+      "androidApiWithPatch": "API {sdk}（补丁 {patch}）",
+      "historyIntro": "此终端可用的是标有「此终端持有」的代码（离线终端只接受最后收到的代码）。",
+      "codeColumn": "代码"
     },
     "links": {
       "links": "链接",
@@ -5045,7 +5138,6 @@
       "liveWs": "实时 (WS)",
       "autoRefresh30S": "自动刷新（30秒）",
       "determinedFromActivityInThe": "根据最近 5 分钟的活动判断",
-      "attestationKey": "认证密钥：{fingerprint}",
       "enableThisDeviceLinked": "将启用此终端（与平板关联：{linkedAt}）。启用后平板将自动可作为共用终端使用。",
       "deviceLinkName": "终端关联 — {name}"
     },
@@ -5212,11 +5304,11 @@
       "transitionFailed": "终端{action}失败",
       "revokeFailed": "终端撤销失败",
       "alreadyRevoked": "该终端已被撤销",
-      "regenerateSettingsCodeFailed": "设置代码重新生成失败",
+      "regenerateSettingsCodeFailed": "应用设置代码重新生成失败",
       "deviceNotSpecified": "未指定终端",
-      "maintenancePinNotSet": "维护 PIN 尚未设置",
+      "maintenancePinNotSet": "终端解锁代码尚未设置",
       "pinFetchFailed": "PIN 获取失败",
-      "pinHistoryFetchFailed": "PIN 历史获取失败",
+      "pinHistoryFetchFailed": "终端解锁代码历史获取失败",
       "resetKeyFailed": "密钥重置失败",
       "floorMapNotFound": "未找到该平面图",
       "floorMapPlantMismatch": "终端所属据点与平面图所属据点不一致",
@@ -5229,11 +5321,13 @@
       "floorMapHasStorageLocationsCannotDelete": "已放置存放位置的平面图无法删除。请先移除图钉。",
       "auditLinkedTablet": "已与平板关联",
       "auditUnlinked": "已解除关联",
-      "auditSettingsCodeRegenerated": "已重新生成终端设置代码",
-      "auditSettingsCodeRevealed": "已查看终端设置代码",
-      "auditUnlockPinRevealed": "已查看维护 PIN",
-      "auditUnlockPinHistoryRevealed": "已查看维护 PIN 历史",
-      "auditDevicePinRevealed": "已查看终端持有的 PIN",
+      "auditSettingsCodeRegenerated": "已重新生成应用设置代码",
+      "auditSettingsCodeRevealed": "已查看应用设置代码",
+      "auditUnlockPinRevealed": "已查看终端解锁代码",
+      "auditUnlockPinHistoryRevealed": "已查看终端解锁代码历史",
+      "auditDevicePinRevealed": "已查看终端持有的终端解锁代码",
+      "auditFingerprintRevealed": "显示终端密钥指纹",
+      "fingerprintFetchFailed": "获取指纹失败",
       "auditPlacedOnFloorMap": "已放置到平面图「{name}」（{x}%, {y}%）",
       "auditUnplacedFromFloorMap": "已从平面图解除图钉"
     },
@@ -6420,9 +6514,9 @@
       "newProduct": "新建产品",
       "formatPrdYyyymmNnnnNumberedAutomatically": "格式：PRD-YYYYMM-NNNN（自动编号）",
       "theMaterialAProductNeedsIs": "产品所需的材料以「材料类别 + 直径 + 全长」指定。将相同材料类别・直径的材料按全长切断使用（不关联特定材料编号）。",
-      "choosingATypeUnfoldsTheInput": "选择类别后将展开该类别预先定义的输入项目（在产品字段 MP31 中编辑）。",
+      "choosingATypeUnfoldsTheInput": "选择类别后将展开该类别预先定义的输入项目（在产品字段 MP41 中编辑）。",
       "selectATypeOptional": "选择类别（可选）",
-      "onlyFieldsDefinedUnderProductItems": "仅可添加在产品字段 (MP31) 中定义的项目。不可使用任意键。",
+      "onlyFieldsDefinedUnderProductItems": "仅可添加在产品字段 (MP41) 中定义的项目。不可使用任意键。",
       "extraFields": "追加项目",
       "removeThisField": "移除此项目",
       "thereAreNoFieldsLeftTo": "没有可添加的项目",
@@ -8066,9 +8160,105 @@
       "targetPageAttachedAutomatically": "对象页面（自动附加）",
       "whatTheProblemIs": "问题内容",
       "whatWentWrongTheStepsYou": "发生的问题、操作步骤、期望的行为等",
-      "thePageUrlBrowserDetailsScreen": "页面 URL・浏览器信息・画面尺寸・应用版本将自动附加。报告将记录到操作历史并通知管理员。",
+      "thePageUrlBrowserDetailsScreen": "页面 URL、浏览器信息、屏幕尺寸、应用版本、报告人和发送时间会自动附加。报告会记录在操作历史中，并通知管理员。",
       "report": "报告",
-      "attachConsoleLogsWithCount": "附加控制台日志（最近 {count} 条）"
+      "attachConsoleLogsWithCount": "附加控制台日志（最近 {count} 条）",
+      "sentWithIssue": "已发送错误报告，并已登记到管理员的问题管理（GitHub）。感谢您的配合",
+      "historyHint": "发送的报告可随时在“错误报告”（GB11）中确认。",
+      "category": "分类",
+      "level": "紧急程度",
+      "selectCategory": "请选择分类",
+      "selectLevel": "请选择紧急程度",
+      "levels": {
+        "critical": "紧急",
+        "high": "高",
+        "medium": "中",
+        "low": "低"
+      },
+      "levelHints": {
+        "critical": "业务已停止，且没有替代方法",
+        "high": "对业务有较大影响（有规避方法）",
+        "medium": "不方便，但业务可以继续",
+        "low": "外观等轻微问题"
+      },
+      "subcategory": "详细分类",
+      "selectSubcategory": "请选择详细分类",
+      "categoryTree": {
+        "operation": {
+          "label": "画面操作",
+          "hint": "按钮无效・无法保存・画面打不开 等",
+          "subs": {
+            "no-response": "按下按钮没有反应",
+            "cannot-save": "无法保存・登记",
+            "page-wont-open": "画面打不开・变成空白",
+            "error-message": "出现错误信息",
+            "other": "其他操作问题"
+          }
+        },
+        "data": {
+          "label": "数字・数据",
+          "hint": "金额或数量不对・内容过旧・找不到 等",
+          "subs": {
+            "wrong-numbers": "金额・数量・计算不对",
+            "not-updated": "修改未反映・内容过旧",
+            "missing": "找不到数据・数据消失",
+            "other": "其他数据问题"
+          }
+        },
+        "display": {
+          "label": "外观・显示",
+          "hint": "布局错乱・文字难以阅读 等",
+          "subs": {
+            "layout-broken": "布局错乱・重叠",
+            "hard-to-read": "文字太小・被截断・难以阅读",
+            "wording": "用语・翻译有误",
+            "other": "其他显示问题"
+          }
+        },
+        "performance": {
+          "label": "速度",
+          "hint": "显示缓慢・卡住",
+          "subs": {
+            "slow": "显示或处理缓慢",
+            "frozen": "卡住・停止",
+            "other": "其他速度问题"
+          }
+        },
+        "access": {
+          "label": "登录・权限",
+          "hint": "无法登录・应该看到的看不到 等",
+          "subs": {
+            "cannot-login": "无法登录",
+            "cannot-see": "应该看到的画面・数据看不到",
+            "permission-denied": "显示“没有权限”",
+            "other": "其他登录・权限问题"
+          }
+        },
+        "output": {
+          "label": "打印・PDF・邮件",
+          "hint": "无法生成 PDF・打印错位・收不到通知 等",
+          "subs": {
+            "pdf": "无法生成・打开 PDF，或内容不对",
+            "printing": "打印错位・超出",
+            "mail-notification": "收不到邮件・通知",
+            "other": "其他输出问题"
+          }
+        },
+        "request": {
+          "label": "改进要求",
+          "hint": "希望这样改・希望有某个功能",
+          "subs": {
+            "new-feature": "希望有新功能",
+            "improvement": "希望现有画面更好用",
+            "other": "其他要求"
+          }
+        },
+        "other": {
+          "label": "其他",
+          "hint": "以上都不符合",
+          "subs": {}
+        }
+      }
     },
     "sharePageModal": {
       "selectAtLeastOneRecipient": "请至少选择一个收件对象",
@@ -8111,7 +8301,8 @@
       "auditNote": "错误报告：{excerpt}",
       "descriptionTooLong": "请在 {max} 字以内输入说明",
       "notificationTitle": "来自 {name} 的错误报告",
-      "saveFailed": "报告保存失败，请稍后重试"
+      "saveFailed": "报告保存失败，请稍后重试",
+      "issueNote": "已创建 GitHub Issue #{number}"
     }
   },
   "notifications": {
@@ -10085,7 +10276,7 @@
       "QR_PIN": "二维码卡 + PIN",
       "PIN_SETUP": "首次设置 PIN",
       "ATTEST": "终端认证",
-      "DEVICE_SETTINGS": "终端设置代码",
+      "DEVICE_SETTINGS": "应用设置代码",
       "DEVICE_LINK": "终端关联",
       "PORTAL_OTP": "客户门户（验证码）",
       "PORTAL_BACKUP": "客户门户（备用码）",
@@ -10127,13 +10318,13 @@
       "ATTEST_BAD_PROFILE": "终端配置文件无效",
       "SETTINGS_NO_DEVICE": "终端设置：终端未知",
       "SETTINGS_LOCKED": "终端设置：锁定中",
-      "SETTINGS_CODE_INVALID": "终端设置代码不匹配",
+      "SETTINGS_CODE_INVALID": "应用设置代码不匹配",
       "REACTIVATE_PROOF_REQUIRED": "终端重新发放：无证明",
       "REACTIVATE_BAD_SIGNATURE": "终端重新发放：签名无效",
-      "REACTIVATE_CODE_INVALID": "终端重新发放：设置代码不匹配",
+      "REACTIVATE_CODE_INVALID": "终端重新发放：应用设置代码不匹配",
       "REACTIVATE_LOCKED": "终端重新发放：锁定中",
       "REACTIVATE_TOKEN_LIVE": "终端重新发放：令牌仍然有效",
-      "UNLOCK_PIN_NOT_ATTESTED": "退出 PIN：终端未认证",
+      "UNLOCK_PIN_NOT_ATTESTED": "终端解锁代码：终端未认证",
       "PORTAL_UNKNOWN_EMAIL": "门户：未注册的地址",
       "PORTAL_ACCOUNT_INACTIVE": "门户：账号已停用",
       "PORTAL_CODE_EXPIRED": "门户：验证码已过期",
@@ -10275,8 +10466,8 @@
     "defectsRecorded": "已添加不良记录（{count} 件）",
     "inspectionRecordedPass": "已保存检查记录（合格 / {count} 项）",
     "inspectionRecordedFail": "已保存检查记录（不合格 / {count} 项）",
-    "deviceUnlinkedFromDevice": "已从终端本身解除关联（设备设置码）",
-    "deviceWorkLocationChangedFromDevice": "已从终端本身变更作业场所设置（设备设置码）",
+    "deviceUnlinkedFromDevice": "已从终端本身解除关联（应用设置代码）",
+    "deviceWorkLocationChangedFromDevice": "已从终端本身变更作业场所设置（应用设置代码）",
     "inspectionConfirmed": "已记录检查表确认",
     "finalInspectionDrawingLabel": "最终检查：图纸、标签、膜厚、尺寸 → {mark}",
     "finalInspectionProtectiveCap": "最终检查：保护帽 → {mark}",
@@ -11322,7 +11513,7 @@
       },
       "defaultWorkLocation": {
         "label": "默认作业场所",
-        "summary": "在该终端开始或恢复工序时，自动记录到作业实绩中的作业场所。请设置为该终端所在的机器或区域。也可以在平板电脑端的终端设置画面（通过设置代码验证）中修改。"
+        "summary": "在该终端开始或恢复工序时，自动记录到作业实绩中的作业场所。请设置为该终端所在的机器或区域。也可以在平板电脑端的终端设置画面（通过应用设置代码验证）中修改。"
       },
       "linkCode": {
         "label": "关联代码",

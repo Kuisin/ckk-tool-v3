@@ -16,7 +16,7 @@ Signing in successfully and still not being able to open a screen is the normal 
 | Where you use it | How you are identified | Steps |
 | --- | --- | --- |
 | Desktop (web) | Company account sign-in, or username and password | [Getting started](start) |
-| Shop-floor tablet | QR card and PIN | [Getting started on the shared device](operations/kiosk/start/user) |
+| Shop-floor tablet | QR card and PIN | [Getting started on the shared device](operations/kiosk/start) |
 
 ## Authorisation — a permission is three things together
 
@@ -51,13 +51,13 @@ The same *View* shows different amounts depending on scope. Limited to a plant, 
 
 ## Permissions do not decide who may approve
 
-Who may approve a document is decided by **承認設定 (CA11)**, not by permissions. How it works and how to set it up is covered in [Approval settings](operations/configuration/approval-setting/user).
+Who may approve a document is decided by **承認設定 (CA11)**, not by permissions. How it works and how to set it up is covered in [Approval settings](operations/configuration/approval-setting).
 
 ## Privileged operations — permission alone is not enough
 
 Revealing a device PIN, issuing a QR card, opening the details of a login record: holding the permission **does not let you do these**. You request them in Privileged Access (`ZU21`) with a reason, and may act only for the window someone else approves.
 
-The clock starts when you **first perform the operation**, not when it is approved. See [Privileged Access](operations/system/privileged-access/user).
+The clock starts when you **first perform the operation**, not when it is approved. See [Privileged Access](operations/system/privileged-access).
 
 ## Kinds of permission
 
@@ -114,7 +114,7 @@ Permissions fall into four kinds. To see which you hold, open [My permissions](/
 
 | Permission | Code | What it covers |
 | --- | --- | --- |
-| Shared device secrets | `kiosk_secret` | Reveal the maintenance-exit PIN, PIN history and device settings code; regenerate codes and reset the device key. |
+| Shared device secrets | `kiosk_secret` | Reveal the device unlock code, its history and the app settings code; regenerate codes and reset the device key. |
 | Shared device enrolment | `kiosk_device` | Create, link, activate, disable and revoke device profiles. Adding a device grants access. |
 | Shared device card issuance | `kiosk_card` | See the card list. Issuing, assigning, revoking, resetting PINs and printing sheets need approval. |
 | Personal data access | `personal_data` | Open login and activity history. Details (IP, device signature) and cross-document search need approval. Per-document history tabs are not restricted by this. |

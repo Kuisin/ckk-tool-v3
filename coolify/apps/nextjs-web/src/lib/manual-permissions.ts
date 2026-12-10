@@ -82,74 +82,74 @@ export const KIOSK_APP_PERMISSION = "work_order";
 export const MANUAL_PAGES: readonly ManualPageSource[] = [
   // ── 販売 ────────────────────────────────────────────────────────────────
   { path: "operations/sales/trial-estimate/user", app: "trial-estimates" },
-  { path: "operations/sales/price-list/user", app: "price-lists" },
-  { path: "operations/sales/quote/user", app: "quotes" },
-  { path: "operations/sales/order-acceptance/user", app: "order-acceptances" },
-  { path: "operations/sales/order-line/user", app: "order-lines" },
-  { path: "operations/production/design-request/user", app: "design-requests" },
+  { path: "operations/sales/price-list", app: "price-lists" },
+  { path: "operations/sales/quote", app: "quotes" },
+  { path: "operations/sales/order-acceptance", app: "order-acceptances" },
+  { path: "operations/sales/order-line", app: "order-lines" },
+  { path: "operations/production/design-request", app: "design-requests" },
   // ── 購買 ────────────────────────────────────────────────────────────────
   {
-    path: "operations/purchasing/purchase-request/user",
+    path: "operations/purchasing/purchase-request",
     app: "purchase-requests",
   },
-  { path: "operations/purchasing/purchase-order/user", app: "purchase-orders" },
+  { path: "operations/purchasing/purchase-order", app: "purchase-orders" },
   {
-    path: "operations/purchasing/material-receipt/user",
+    path: "operations/purchasing/material-receipt",
     app: "material-receipts",
   },
   {
-    path: "operations/purchasing/outsource-order/user",
+    path: "operations/purchasing/outsource-order",
     app: "outsource-orders",
   },
   // ── 生産 ────────────────────────────────────────────────────────────────
-  { path: "operations/production/work-order/user", app: "work-orders" },
+  { path: "operations/production/work-order", app: "work-orders" },
   {
-    path: "operations/production/pending-work-order/user",
+    path: "operations/production/pending-work-order",
     app: "pending-work-orders",
   },
-  { path: "operations/production/design-file/user", app: "design-files" },
+  { path: "operations/production/design-file", app: "design-files" },
   {
-    path: "operations/production/work-location-board/user",
+    path: "operations/production/work-location-board",
     app: "work-location-board",
   },
   // ── 在庫 ────────────────────────────────────────────────────────────────
   {
-    path: "operations/inventory/inventory-management/user",
+    path: "operations/inventory/inventory-management",
     app: "inventory",
   },
   {
-    path: "operations/inventory/stock-overview/user",
+    path: "operations/inventory/stock-overview",
     app: "stock-overview",
   },
   {
-    path: "operations/inventory/stock-requirements/user",
+    path: "operations/inventory/stock-requirements",
     app: "stock-requirements",
   },
   {
-    path: "operations/inventory/inventory-movements/user",
+    path: "operations/inventory/inventory-movements",
     app: "inventory-movements",
   },
-  { path: "operations/inventory/stock-takes/user", app: "stock-takes" },
-  { path: "operations/inventory/goods-movement/user", app: "goods-movement" },
-  { path: "operations/inventory/movement-types/user", app: "movement-types" },
+  { path: "operations/inventory/stock-takes", app: "stock-takes" },
+  { path: "operations/inventory/goods-movement", app: "goods-movement" },
+  { path: "operations/inventory/movement-types", app: "movement-types" },
   // 旧 承認管理（PD03）は 一般カテゴリの 未処理一覧（GT11）へ移設した。画面自体は
   // ログインだけで開くが、承認依頼中の一覧が出るかは approve:READ で決まる。
   // ── 出荷 ────────────────────────────────────────────────────────────────
-  { path: "operations/shipping/delivery-order/user", app: "delivery-orders" },
-  { path: "operations/shipping/delivery-note/user", app: "delivery-notes" },
+  { path: "operations/shipping/delivery-order", app: "delivery-orders" },
+  { path: "operations/shipping/delivery-note", app: "delivery-notes" },
   {
-    path: "operations/shipping/pending-shipment/user",
+    path: "operations/shipping/pending-shipment",
     app: "pending-shipments",
   },
   // ── 請求 ────────────────────────────────────────────────────────────────
-  { path: "operations/billing/invoice/user", app: "invoices" },
-  { path: "operations/billing/billing-closing/user", app: "billing-closings" },
+  { path: "operations/billing/invoice", app: "invoices" },
+  { path: "operations/billing/billing-closing", app: "billing-closings" },
   // ── 一般 ────────────────────────────────────────────────────────────────
   // 旧 承認管理 (PD03) はここへ統合 — my-tasks 自体は無権限で開けるが、
   // 承認依頼中タブは approve 権限がある人にだけ出る（ページ側の判定）。
-  { path: "operations/general/my-tasks/user", app: "my-tasks" },
+  { path: "operations/general/my-tasks", app: "my-tasks" },
   {
-    path: "operations/general/forms/user",
+    path: "operations/general/forms",
     app: "forms",
     actionRows: [
       {
@@ -182,91 +182,106 @@ export const MANUAL_PAGES: readonly ManualPageSource[] = [
     ],
   },
   {
-    path: "operations/general/internal-pages/user",
+    path: "operations/general/internal-pages",
     app: "internal-pages",
+  },
+  {
+    path: "operations/general/bug-reports",
+    app: "bug-reports",
+    actionRows: [
+      {
+        code: "system",
+        action: "UPDATE",
+        what: {
+          ja: "GitHub 連携（リポジトリ・アクセストークン）を設定する",
+          en: "Set up the GitHub integration (repository and access token)",
+          zh: "设置 GitHub 集成（仓库・访问令牌）",
+        },
+      },
+    ],
   },
   // ── マスタ ──────────────────────────────────────────────────────────────
   {
-    path: "operations/masters/business-partner/user",
+    path: "operations/masters/business-partner",
     app: "master-business-partners",
   },
-  { path: "operations/masters/product/user", app: "master-products" },
+  { path: "operations/masters/product", app: "master-products" },
   {
-    path: "operations/configuration/tax-category/user",
+    path: "operations/configuration/tax-category",
     app: "master-tax-categories",
   },
   {
-    path: "operations/masters/material-type/user",
+    path: "operations/masters/material-type",
     app: "master-material-types",
   },
-  { path: "operations/masters/material/user", app: "master-materials" },
+  { path: "operations/masters/material", app: "master-materials" },
   {
-    path: "operations/masters/material-numbering/user",
+    path: "operations/masters/material-numbering",
     app: "master-material-numbering",
   },
-  { path: "operations/masters/process-step/user", app: "master-process-steps" },
+  { path: "operations/masters/process-step", app: "master-process-steps" },
   {
-    path: "operations/masters/inspection-template/user",
+    path: "operations/masters/inspection-template",
     app: "master-inspection-templates",
   },
-  { path: "operations/masters/defect-type/user", app: "master-defect-types" },
+  { path: "operations/masters/defect-type", app: "master-defect-types" },
   {
-    path: "operations/configuration/approval-setting/user",
+    path: "operations/configuration/approval-setting",
     app: "master-approval-groups",
   },
-  { path: "operations/organization/plant/user", app: "master-plants" },
+  { path: "operations/organization/plant", app: "master-plants" },
   {
-    path: "operations/organization/work-location/user",
+    path: "operations/organization/work-location",
     app: "master-work-locations",
   },
   {
-    path: "operations/organization/storage-location/user",
+    path: "operations/organization/storage-location",
     app: "master-storage-locations",
   },
   {
-    path: "operations/masters/charge-item/user",
+    path: "operations/masters/charge-item",
     app: "master-charge-items",
   },
   {
-    path: "operations/masters/regrind-item/user",
+    path: "operations/masters/regrind-item",
     app: "master-regrind-items",
   },
   {
-    path: "operations/organization/own-company/user",
+    path: "operations/organization/own-company",
     app: "master-own-companies",
   },
   // ── システム ────────────────────────────────────────────────────────────
-  { path: "operations/system/user-management/user", app: "user-management" },
-  { path: "operations/system/app-management/user", app: "app-management" },
-  { path: "operations/system/file-management/user", app: "file-management" },
-  { path: "operations/system/activity-log/user", app: "activity-log" },
-  { path: "operations/system/login-history/user", app: "login-history" },
-  { path: "operations/kiosk/kiosk-card/user", app: "kiosk-cards" },
-  { path: "operations/kiosk/kiosk-device/user", app: "kiosk-devices" },
-  { path: "operations/kiosk/kiosk-settings/user", app: "kiosk-settings" },
-  { path: "operations/system/link-management/user", app: "links" },
-  { path: "operations/integrations/order-intake/user", app: "order-intake" },
+  { path: "operations/system/user-management", app: "user-management" },
+  { path: "operations/system/app-management", app: "app-management" },
+  { path: "operations/system/file-management", app: "file-management" },
+  { path: "operations/system/activity-log", app: "activity-log" },
+  { path: "operations/system/login-history", app: "login-history" },
+  { path: "operations/kiosk/kiosk-card", app: "kiosk-cards" },
+  { path: "operations/kiosk/kiosk-device", app: "kiosk-devices" },
+  { path: "operations/kiosk/kiosk-settings", app: "kiosk-settings" },
+  { path: "operations/system/link-management", app: "links" },
+  { path: "operations/integrations/order-intake", app: "order-intake" },
   {
-    path: "operations/system/privileged-access/user",
+    path: "operations/system/privileged-access",
     app: "privileged-access",
   },
-  { path: "operations/integrations/external-api/user", app: "api-clients" },
-  { path: "operations/integrations/accounting/user", app: "accounting" },
+  { path: "operations/integrations/external-api", app: "api-clients" },
+  { path: "operations/integrations/accounting", app: "accounting" },
   {
-    path: "operations/integrations/ai-provider/user",
+    path: "operations/integrations/ai-provider",
     app: "ai-provider",
   },
   {
-    path: "operations/configuration/notification-email/user",
+    path: "operations/configuration/notification-email",
     app: "notification-email",
   },
-  { path: "operations/integrations/portal/user", app: "portal-admin" },
+  { path: "operations/integrations/portal", app: "portal-admin" },
   // ── キオスク（現場のタブレット。nextjs-web のアプリ一覧には無い）───────────
   // ログイン画面。QRカードと PIN があれば入れる — 権限の話ではない。
   // ただしログインしたあとに並ぶアプリはどれも指示書（work_order）の権限が要る
   // — 権限が無いと、ログインできてもアプリが 1 つも出ない。
   {
-    path: "operations/kiosk/start/user",
+    path: "operations/kiosk/start",
     code: null,
     actionRows: [
       {
@@ -280,9 +295,10 @@ export const MANUAL_PAGES: readonly ManualPageSource[] = [
       },
     ],
   },
-  { path: "operations/kiosk/steps/user", code: KIOSK_APP_PERMISSION },
-  { path: "operations/kiosk/wo-list/user", code: KIOSK_APP_PERMISSION },
-  { path: "operations/kiosk/work-location/user", code: KIOSK_APP_PERMISSION },
+  { path: "operations/kiosk/steps", code: KIOSK_APP_PERMISSION },
+  { path: "operations/kiosk/wo-scan", code: KIOSK_APP_PERMISSION },
+  { path: "operations/kiosk/wo-list", code: KIOSK_APP_PERMISSION },
+  { path: "operations/kiosk/work-location", code: KIOSK_APP_PERMISSION },
 ];
 
 /** そのページが要求する権限コード（null = ログインのみ）。 */
@@ -344,7 +360,7 @@ const PHRASES: Record<Locale, Phrases> = {
       "| 操作 | 必要な権限 | 何ができるようになるか |\n| --- | --- | --- |",
     roleNote:
       "権限は役割（ロール）を通して付きます。足りないときは管理者に相談してください。",
-    more: "権限の全体像は「[権限とロール](../../../permissions)」を参照してください。",
+    more: "権限の全体像は「[権限とロール](/manual/ja/permissions)」を参照してください。",
   },
   en: {
     heading: "## Permissions required",
@@ -369,7 +385,7 @@ const PHRASES: Record<Locale, Phrases> = {
       "| Operation | Permission | What it unlocks |\n| --- | --- | --- |",
     roleNote:
       "Permissions come through roles. If something is missing, ask an administrator.",
-    more: "For the whole picture see [Permissions and roles](../../../permissions).",
+    more: "For the whole picture see [Permissions and roles](/manual/en/permissions).",
   },
   zh: {
     heading: "## 所需权限",
@@ -388,7 +404,7 @@ const PHRASES: Record<Locale, Phrases> = {
       "下列操作仅有权限还不够。需**在特权访问（ZU21）中提出申请，并只在他人批准的时间段内执行**。",
     approvalTableHead: "| 操作 | 所需权限 | 可以做什么 |\n| --- | --- | --- |",
     roleNote: "权限通过角色授予。若不足，请与管理员联系。",
-    more: "权限的整体说明请参见「[权限与角色](../../../permissions)」。",
+    more: "权限的整体说明请参见「[权限与角色](/manual/zh/permissions)」。",
   },
 };
 
@@ -511,7 +527,7 @@ const REFERENCE: Record<Locale, ReferencePhrases> = {
     authBody:
       "システムは 2 つの段階を踏みます。\n\n1. **認証（にんしょう）** … あなたが誰なのかを確かめる段階です。いわゆるログインで、ここを通ると「誰として使っているか」が決まります。\n2. **認可（にんか）** … その人に何を許すかを決める段階です。ここで使うのが**権限**です。\n\nログインできたのに画面が開けないことがあるのは、この 2 つが別だからです。認証は通っている（あなたが誰かは分かっている）けれど、認可で足りていない（その操作は許されていない）という状態です。",
     authTable:
-      "| どこから使うか | 本人確認のしかた | 手順 |\n| --- | --- | --- |\n| パソコン（Web） | 社内アカウントでのサインイン、またはユーザー名とパスワード | [はじめかた](start) |\n| 現場の共有タブレット | QRカードと PIN | [共有端末のはじめかた](operations/kiosk/start/user) |",
+      "| どこから使うか | 本人確認のしかた | 手順 |\n| --- | --- | --- |\n| パソコン（Web） | 社内アカウントでのサインイン、またはユーザー名とパスワード | [はじめかた](start) |\n| 現場の共有タブレット | QRカードと PIN | [共有端末のはじめかた](operations/kiosk/start) |",
     authzHeading: "## 認可 — 権限は 3 つの組み合わせで決まります",
     shapeIntro:
       "「見積書を、自分の担当ぶんだけ、見られる」のように、3 つが揃って 1 つの権限になります。",
@@ -528,10 +544,10 @@ const REFERENCE: Record<Locale, ReferencePhrases> = {
       "権限は性格ごとに 4 つに分かれます。どれを持っているかは「[自分の権限](/profile/permissions)」で確かめられます。",
     approvalHeading: "## 承認できるかどうかは、権限では決まりません",
     approvalBody:
-      "書類を承認できる人は、権限ではなく**承認設定（CA11）**で決まります。仕組みと設定のしかたは「[承認設定](operations/configuration/approval-setting/user)」にまとまっているので、そちらを見てください。",
+      "書類を承認できる人は、権限ではなく**承認設定（CA11）**で決まります。仕組みと設定のしかたは「[承認設定](operations/configuration/approval-setting)」にまとまっているので、そちらを見てください。",
     privilegedHeading: "## 特権操作 — 権限だけでは行えないもの",
     privilegedBody:
-      "端末の PIN を見る、QR カードを発行する、ログイン履歴の中身を開く——こうした操作は、権限を持っていても**そのままでは行えません**。特権アクセス（`ZU21`）で理由を書いて申請し、別の人の承認を受けた期間だけ行えます。\n\n持ち時間は承認された時点ではなく、**最初にその操作をした時点から**減りはじめます。詳しくは「[特権アクセス](operations/system/privileged-access/user)」を参照してください。",
+      "端末の PIN を見る、QR カードを発行する、ログイン履歴の中身を開く——こうした操作は、権限を持っていても**そのままでは行えません**。特権アクセス（`ZU21`）で理由を書いて申請し、別の人の承認を受けた期間だけ行えます。\n\n持ち時間は承認された時点ではなく、**最初にその操作をした時点から**減りはじめます。詳しくは「[特権アクセス](operations/system/privileged-access)」を参照してください。",
     listHeading: "## 権限の一覧",
     listTableHead: "| 権限 | コード | できること |\n| --- | --- | --- |",
   },
@@ -545,7 +561,7 @@ const REFERENCE: Record<Locale, ReferencePhrases> = {
     authBody:
       "The system works in two stages.\n\n1. **Authentication** — establishing who you are. This is signing in; afterwards the system knows which person is using it.\n2. **Authorisation** — deciding what that person may do. This is where permissions come in.\n\nSigning in successfully and still not being able to open a screen is the normal consequence of these being separate: authentication passed, authorisation did not.",
     authTable:
-      "| Where you use it | How you are identified | Steps |\n| --- | --- | --- |\n| Desktop (web) | Company account sign-in, or username and password | [Getting started](start) |\n| Shop-floor tablet | QR card and PIN | [Getting started on the shared device](operations/kiosk/start/user) |",
+      "| Where you use it | How you are identified | Steps |\n| --- | --- | --- |\n| Desktop (web) | Company account sign-in, or username and password | [Getting started](start) |\n| Shop-floor tablet | QR card and PIN | [Getting started on the shared device](operations/kiosk/start) |",
     authzHeading: "## Authorisation — a permission is three things together",
     shapeIntro:
       'Like "view quotes, but only my own", three parts combine into one permission.',
@@ -562,11 +578,11 @@ const REFERENCE: Record<Locale, ReferencePhrases> = {
       "Permissions fall into four kinds. To see which you hold, open [My permissions](/profile/permissions).",
     approvalHeading: "## Permissions do not decide who may approve",
     approvalBody:
-      "Who may approve a document is decided by **承認設定 (CA11)**, not by permissions. How it works and how to set it up is covered in [Approval settings](operations/configuration/approval-setting/user).",
+      "Who may approve a document is decided by **承認設定 (CA11)**, not by permissions. How it works and how to set it up is covered in [Approval settings](operations/configuration/approval-setting).",
     privilegedHeading:
       "## Privileged operations — permission alone is not enough",
     privilegedBody:
-      "Revealing a device PIN, issuing a QR card, opening the details of a login record: holding the permission **does not let you do these**. You request them in Privileged Access (`ZU21`) with a reason, and may act only for the window someone else approves.\n\nThe clock starts when you **first perform the operation**, not when it is approved. See [Privileged Access](operations/system/privileged-access/user).",
+      "Revealing a device PIN, issuing a QR card, opening the details of a login record: holding the permission **does not let you do these**. You request them in Privileged Access (`ZU21`) with a reason, and may act only for the window someone else approves.\n\nThe clock starts when you **first perform the operation**, not when it is approved. See [Privileged Access](operations/system/privileged-access).",
     listHeading: "## All permissions",
     listTableHead:
       "| Permission | Code | What it covers |\n| --- | --- | --- |",
@@ -581,7 +597,7 @@ const REFERENCE: Record<Locale, ReferencePhrases> = {
     authBody:
       "系统分两个阶段。\n\n1. **认证** … 确认你是谁的阶段，也就是登录。通过之后，系统便知道是谁在使用。\n2. **授权** … 决定允许这个人做什么的阶段，这里用到的就是**权限**。\n\n已经登录却打不开画面，正是因为两者是分开的：认证通过了，但授权不足。",
     authTable:
-      "| 从哪里使用 | 如何确认本人 | 步骤 |\n| --- | --- | --- |\n| 电脑（Web） | 公司账号登录，或用户名与密码 | [开始使用](start) |\n| 车间共享平板 | 二维码卡与 PIN | [共用终端入门](operations/kiosk/start/user) |",
+      "| 从哪里使用 | 如何确认本人 | 步骤 |\n| --- | --- | --- |\n| 电脑（Web） | 公司账号登录，或用户名与密码 | [开始使用](start) |\n| 车间共享平板 | 二维码卡与 PIN | [共用终端入门](operations/kiosk/start) |",
     authzHeading: "## 授权 — 权限由三者组合而成",
     shapeIntro: "如「只能查看本人负责的报价单」，三个部分合起来构成一项权限。",
     shapeTable:
@@ -597,10 +613,10 @@ const REFERENCE: Record<Locale, ReferencePhrases> = {
       "权限按性质分为四类。想确认自己持有哪些，请打开「[我的权限](/profile/permissions)」。",
     approvalHeading: "## 能否审批不由权限决定",
     approvalBody:
-      "谁可以审批单据由**审批设置（CA11）**决定，而非权限。其机制与设置方法请参见「[审批设置](operations/configuration/approval-setting/user)」。",
+      "谁可以审批单据由**审批设置（CA11）**决定，而非权限。其机制与设置方法请参见「[审批设置](operations/configuration/approval-setting)」。",
     privilegedHeading: "## 特权操作 — 仅有权限还不够",
     privilegedBody:
-      "查看终端 PIN、发放二维码卡、打开登录记录的明细——即使拥有权限也**不能直接执行**。需在特权访问（`ZU21`）中写明理由提出申请，并只在他人批准的时间段内执行。\n\n时间不是从批准时开始，而是从**第一次执行该操作时**开始减少。详见「[特权访问](operations/system/privileged-access/user)」。",
+      "查看终端 PIN、发放二维码卡、打开登录记录的明细——即使拥有权限也**不能直接执行**。需在特权访问（`ZU21`）中写明理由提出申请，并只在他人批准的时间段内执行。\n\n时间不是从批准时开始，而是从**第一次执行该操作时**开始减少。详见「[特权访问](operations/system/privileged-access)」。",
     listHeading: "## 权限一览",
     listTableHead: "| 权限 | 代码 | 可以做什么 |\n| --- | --- | --- |",
   },

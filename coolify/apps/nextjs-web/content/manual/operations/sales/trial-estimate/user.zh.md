@@ -12,7 +12,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 - 根据材料费、加工费、涂层费等，**自动算出每支的售价（试算单价）**。
 - 材料的价格会根据 **过去买这个材料花了多少钱** 自动带入。
 - 可以给算好的内容起个名字保存起来，以后再查看。
-- 把保存的价格试算设为「確定」（确定）后，就可以作为制作[价格表](/manual/zh/operations/sales/price-list/user)时的价格来源。
+- 把保存的价格试算设为「確定」（确定）后，就可以作为制作[价格表](/manual/zh/operations/sales/price-list)时的价格来源。
 - 想用相似的条件再算一次时，可以 **复制后重新计算**。
 
 决定新产品价格时，这是最先使用的应用。
@@ -31,7 +31,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 
 - 需要先定好要计算的 **材料（材種、直径、黒皮/研磨 这 3 项）**。
 - 请事先准备好 **加工条件**，例如加工时间、涂层、是否需要检查成绩书等。
-- 如果打算把计算结果用在[价格表](/manual/zh/operations/sales/price-list/user)里，请先登记好[产品](/manual/zh/operations/masters/product/user)。价格试算里没有指定产品的话，在价格表中就选不到。
+- 如果打算把计算结果用在[价格表](/manual/zh/operations/sales/price-list)里，请先登记好[产品](/manual/zh/operations/masters/product)。价格试算里没有指定产品的话，在价格表中就选不到。
 
 ## 界面怎么看
 
@@ -79,9 +79,9 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 - **「見積単価（基準）」（试算单价·基准）** … 每支的基准售价。
 - **「参考：数量ごとの単価」（参考：按数量的单价）** … 下方的表格按数量范围列出基准单价乘以数量阶梯系数后的单价。
 
-> 💡 数量多时的折扣（让每支更便宜的设定）不在这个画面设置，而是在[价格表](/manual/zh/operations/sales/price-list/user)里设置。价格试算只给出每支的基准价格。
+> 💡 数量多时的折扣（让每支更便宜的设定）不在这个画面设置，而是在[价格表](/manual/zh/operations/sales/price-list)里设置。价格试算只给出每支的基准价格。
 
-> 💡 **有些人还会看到「発行会社」（开具公司）栏。** 所属据点跨 2 个以上[本公司法人](/manual/zh/operations/organization/own-company/user)的人，新建画面上会出现「**発行会社**」。请选择这份价格试算属于哪家公司。编号（`EST-…`）取自该公司的流水号，创建后不能更改。只属于 1 家的人看不到该栏，系统会自动填入该公司。
+> 💡 **有些人还会看到「発行会社」（开具公司）栏。** 所属据点跨 2 个以上[本公司法人](/manual/zh/operations/organization/own-company)的人，新建画面上会出现「**発行会社**」。请选择这份价格试算属于哪家公司。编号（`EST-…`）取自该公司的流水号，创建后不能更改。只属于 1 家的人看不到该栏，系统会自动填入该公司。
 
 ## 想改材料价格时
 
@@ -96,7 +96,7 @@ screenshots: [trial-estimate-list-01, trial-estimate-new-01, trial-estimate-new-
 
 手动重新输入过的价格试算，会带上橙色的「**カスタム**」（自定义）徽章。
 
-> ⚠️ 参考单价上出现黄色的「**既定価格**」（默认价格）徽章时，表示该材料还没有采购实绩，计算时使用的是[材料类别](/manual/zh/operations/masters/material-type/user)中按「材料类别 × 直径 × 表面处理」登记的默认单价。该组合也没有默认单价时，使用[价格试算设置](/manual/zh/operations/sales/trial-estimate/settings)（CP11）的「既定材料単価」（默认材料单价）。
+> ⚠️ 参考单价上出现黄色的「**既定価格**」（默认价格）徽章时，表示该材料还没有采购实绩，计算时使用的是[材料类别](/manual/zh/operations/masters/material-type)中按「材料类别 × 直径 × 表面处理」登记的默认单价。该组合也没有默认单价时，使用[价格试算设置](/manual/zh/operations/sales/trial-estimate/settings)（CP11）的「既定材料単価」（默认材料单价）。
 
 参考单价的决定方式用图表示如下。
 
@@ -120,7 +120,7 @@ flowchart TD
 
 ![价格试算详细画面与菜单](../../../assets/screenshots/trial-estimate-detail-03.png)
 
-确定后状态会变成「**確定**」（确定），画面上方会出现「確定済み」（已确定）的提示。这样在制作[价格表](/manual/zh/operations/sales/price-list/user)时就能选到这份价格试算了。
+确定后状态会变成「**確定**」（确定），画面上方会出现「確定済み」（已确定）的提示。这样在制作[价格表](/manual/zh/operations/sales/price-list)时就能选到这份价格试算了。
 
 状态按以下方式变化。
 
@@ -300,5 +300,5 @@ A. 圆筒的规则是由自己在「**素材価格（手入力 ¥/本）**」（
 
 权限通过角色授予。若不足，请与管理员联系。
 
-权限的整体说明请参见「[权限与角色](../../../permissions)」。
+权限的整体说明请参见「[权限与角色](/manual/zh/permissions)」。
 <!-- permissions:end -->

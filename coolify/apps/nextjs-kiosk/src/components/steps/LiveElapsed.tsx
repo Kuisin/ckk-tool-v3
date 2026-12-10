@@ -14,7 +14,12 @@ import { formatElapsed } from "@/lib/steps-core";
 
 type Props = { baseMs: number; running: boolean; rate?: number };
 
-export function LiveElapsed({ baseMs, running, rate = 1 }: Props) {
+/** 累計作業時間（ms）を毎秒進める。大きなタイマー（StepTimerPanel）と共用。 */
+export function useLiveElapsed(
+  baseMs: number,
+  running: boolean,
+  rate = 1,
+): number {
   const [ms, setMs] = useState(baseMs);
 
   useEffect(() => {
@@ -28,5 +33,9 @@ export function LiveElapsed({ baseMs, running, rate = 1 }: Props) {
     return () => clearInterval(id);
   }, [baseMs, running, rate]);
 
-  return <>{formatElapsed(ms)}</>;
+  return ms;
+}
+
+export function LiveElapsed({ baseMs, running, rate = 1 }: Props) {
+  return <>{formatElapsed(useLiveElapsed(baseMs, running, rate))}</>;
 }

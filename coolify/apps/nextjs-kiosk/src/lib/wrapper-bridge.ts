@@ -23,7 +23,22 @@ export type KioskBridge = {
    * 署名対象は `nonce\nprofileJson`（サーバー側 attestPayload と同一）。
    */
   deviceProfile?: (nonce: string) => string;
+  /**
+   * メンテナンス退出 PIN を今すぐ取りに行かせる（v0.6.1+）。WS の合図
+   * （unlock_pin_sync）で呼ぶ。取得 → 保存 → ack はラッパー側（PinSync）。
+   */
+  syncUnlockPin?: () => void;
 };
+
+/** WS の合図を受けて PIN 同期を頼む。旧 APK・ブラウザでは何もしない。 */
+export function requestUnlockPinSync(): void {
+  const bridge = getBridge();
+  try {
+    bridge?.syncUnlockPin?.();
+  } catch {
+    // 次の合図（5 分後）か 1 時間ごとの同期で追いつく
+  }
+}
 
 export function getBridge(): KioskBridge | null {
   if (typeof window === "undefined") return null;

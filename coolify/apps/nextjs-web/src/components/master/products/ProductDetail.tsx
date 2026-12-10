@@ -122,9 +122,9 @@ export function ProductDetail({
   itemDefs = [],
 }: {
   record: ProductDetailData;
-  /** 製品種別 (MP34) — 仕様の表示に使う。 */
+  /** 製品種別 (MP44) — 仕様の表示に使う。 */
   productTypes?: ResolvedProductType[];
-  /** 製品項目 (MP31) — 仕様の表示に使う。 */
+  /** 製品項目 (MP41) — 仕様の表示に使う。 */
   itemDefs?: ProductItemDef[];
   auditEntries: AuditEntry[];
   /** 顧客専用の製品コード（顧客品番タブ）。 */

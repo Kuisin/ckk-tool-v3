@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ProductTypesListPanel — 製品種別（MP34）の一覧。
+ * ProductTypesListPanel — 製品種別（MP44）の一覧。
  *
  * 一覧は SettingsReorderableList（有効切替・並び替え・削除・追加）。
  * 各種別（項目の割り当て）の編集は行クリックで /master/product-types/[id] へ。

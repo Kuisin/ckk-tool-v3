@@ -10,9 +10,14 @@
  *
  * `next dev`（カスタムサーバーなし）では接続に失敗し続けるため、
  * 再接続はサイレントに指数バックオフ（5s → 最大 30s）。
+ *
+ * サーバーからは `{ type: "unlock_pin_sync" }` が届くことがある — 現行の
+ * メンテナンス退出 PIN を端末が受け取った確認が無いときの合図で、ラッパーの
+ * PinSync に取りに行かせる。
  */
 
 import { useEffect, useRef } from "react";
+import { requestUnlockPinSync } from "@/lib/wrapper-bridge";
 
 const INITIAL_RETRY_MS = 5_000;
 const MAX_RETRY_MS = 30_000;
@@ -70,6 +75,16 @@ export function DevicePresence() {
       };
       ws.onerror = () => {
         ws.close();
+      };
+      // サーバーからの合図: 現行のメンテナンス退出 PIN を受け取った確認が
+      // 無い → ラッパーに取りに行かせる（ws-server nudgePinSync）
+      ws.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(String(event.data)) as { type?: string };
+          if (msg.type === "unlock_pin_sync") requestUnlockPinSync();
+        } catch {
+          // 知らない形式は無視
+        }
       };
     };
 

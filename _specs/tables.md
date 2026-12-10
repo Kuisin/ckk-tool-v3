@@ -2325,7 +2325,7 @@ Table design_versions {
   material_type_id  int [ref: > material_types.id]             // Restrict
   diameter_mm       numeric(8,3)
   length_mm         numeric(10,3)
-  spec              json      // 製品項目 (MP31) の値 + 予約キー _product_type
+  spec              json      // 製品項目 (MP41) の値 + 予約キー _product_type
   title_block       json      // 図面情報（品名・図面番号・工具番号・材質・表面処理・
                               // 刃数・ネジレ・刻印・作成年月日。キーは TITLE_BLOCK_FIELDS）
   requested_at      timestamp

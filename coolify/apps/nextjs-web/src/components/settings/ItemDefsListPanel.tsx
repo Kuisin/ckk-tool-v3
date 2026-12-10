@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ItemDefsListPanel — 製品項目（MP31）の項目定義一覧。
+ * ItemDefsListPanel — 製品項目（MP41）の項目定義一覧。
  *
  * 一覧は SettingsReorderableList（有効切替・並び替え・削除・追加）。
  * 各項目の編集は行クリックで /master/product-items/[key] へ。

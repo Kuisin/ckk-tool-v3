@@ -27,12 +27,12 @@ process-shipping
 
 | 阶段 | 做什么 | 负责人 | 使用的应用 |
 |------|--------|--------|------------|
-| （入口）确认待出货 | 确认已完成但尚未放到出货单上的订单明细 | 出货负责人 | [未处理出货](/manual/zh/operations/shipping/pending-shipment/user)（`DO21`） |
-| 1. 制作出货单 | 选择订单确认书，确定要出的明细与批次 | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） |
-| 2. 确定 | 确定内容。**送货单会在这里自动生成**（如有需要审批的数量差异，先通过审批） | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） |
-| 3. 出货 | 实际发出。发货会减少库存，库存保管会作为保管库存入库 | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order/user)（`DO11`） |
-| 4. 确认送货单 | 确认自动生成的送货单内容（收货地・是否记载价格）。生成的那一刻就已发行，没有修改的操作 | 出货负责人 | [送货单](/manual/zh/operations/shipping/delivery-note/user)（`DN11`） |
-| 5. 交货 | 打印 PDF 随货附上，送达后设为已交货 | 出货负责人 | [送货单](/manual/zh/operations/shipping/delivery-note/user)（`DN11`） |
+| （入口）确认待出货 | 确认已完成但尚未放到出货单上的订单明细 | 出货负责人 | [未处理出货](/manual/zh/operations/shipping/pending-shipment)（`DO31`） |
+| 1. 制作出货单 | 选择订单确认书，确定要出的明细与批次 | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） |
+| 2. 确定 | 确定内容。**送货单会在这里自动生成**（如有需要审批的数量差异，先通过审批） | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） |
+| 3. 出货 | 实际发出。发货会减少库存，库存保管会作为保管库存入库 | 出货负责人 | [出货单](/manual/zh/operations/shipping/delivery-order)（`DO11`） |
+| 4. 确认送货单 | 确认自动生成的送货单内容（收货地・是否记载价格）。生成的那一刻就已发行，没有修改的操作 | 出货负责人 | [送货单](/manual/zh/operations/shipping/delivery-note)（`DN11`） |
+| 5. 交货 | 打印 PDF 随货附上，送达后设为已交货 | 出货负责人 | [送货单](/manual/zh/operations/shipping/delivery-note)（`DN11`） |
 
 ## 各阶段发生的事
 
@@ -102,7 +102,7 @@ flowchart TD
 能合并到 1 张出货单的，只有同一客户・同一出货地・同一配送方式的订单明细。不符合条件的部分，请另外制作出货单。
 
 **无法选择想出的批次**
-能选择的只有与该订单明细关联的**已完成工单**的批次中，有实物库存的部分（在制品和寄放在外协厂商的部分除外）。想使用为其他订单制作的批次时，先用库存分的工单把它关联到此订单明细。库存所在位置请在[库存台账](/manual/zh/operations/inventory/inventory-management/user)中查找。
+能选择的只有与该订单明细关联的**已完成工单**的批次中，有实物库存的部分（在制品和寄放在外协厂商的部分除外）。想使用为其他订单制作的批次时，先用库存分的工单把它关联到此订单明细。库存所在位置请在[库存台账](/manual/zh/operations/inventory/inventory-management)中查找。
 
 **库存没有减少**
 确认出货单是否停在「確定」（确定）。库存会在记录出货时减少。

@@ -35,12 +35,12 @@ process-sales
 | 阶段 | 做什么 | 负责人 | 使用的应用 |
 |------|--------|--------|------------|
 | 1. 计算单价 | 根据材料费、加工费计算该产品的报价单价 | 内部销售 | [价格试算](/manual/zh/operations/sales/trial-estimate/user)（`SP11`） |
-| 2. 按客户确定价格 | 按客户与产品的组合制作价格表。数量越多越便宜的设定也在这里确定 | 内部销售 | [价格表](/manual/zh/operations/sales/price-list/user)（`SP21`） |
-| 3. 出具报价单 | 按价格表的单价制作报价单，将 PDF 提交给客户 | 内部销售 | [报价单](/manual/zh/operations/sales/quote/user)（`SQ11`） |
-| 4. 接收订单 | 导入客户发来的订单文件，确认内容并获得审批 | 内部销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance/user)（`SO11`） |
+| 2. 按客户确定价格 | 按客户与产品的组合制作价格表。数量越多越便宜的设定也在这里确定 | 内部销售 | [价格表](/manual/zh/operations/sales/price-list)（`SP21`） |
+| 3. 出具报价单 | 按价格表的单价制作报价单，将 PDF 提交给客户 | 内部销售 | [报价单](/manual/zh/operations/sales/quote)（`SQ11`） |
+| 4. 接收订单 | 导入客户发来的订单文件，确认内容并获得审批 | 内部销售助理 | [订单确认书](/manual/zh/operations/sales/order-acceptance)（`SO11`） |
 | 5. 确定接单 | 确定已批准的订单确认书，按明细生成订单明细 | 内部销售助理 | 订单明细（`SO21`） |
-| 6. 下达制造指示 | 分为库存分与制造分制作工单 | 内部销售助理 | [工单](/manual/zh/operations/production/work-order/user)（`WO11`） |
-| （并行）没有图纸时 | 起草设计委托单，经审批后由制造制作图纸 | 内部销售 / 内部销售助理 → 制造 | [设计委托单](/manual/zh/operations/production/design-request/user)（`WD11`） |
+| 6. 下达制造指示 | 分为库存分与制造分制作工单 | 内部销售助理 | [工单](/manual/zh/operations/production/work-order)（`WO11`） |
+| （并行）没有图纸时 | 起草设计委托单，经审批后由制造制作图纸 | 内部销售 / 内部销售助理 → 制造 | [设计委托单](/manual/zh/operations/production/design-request)（`WD11`） |
 
 ## 各阶段发生的事
 
@@ -52,11 +52,11 @@ process-sales
 
 ### 2. 按客户确定价格（价格表）
 
-按客户与产品的组合制作 1 张价格表。可以按订单类别（正式・测试・样品・其他）分别设定价格，也可以按数量区间改变单价。价格表按发行公司（[本公司法人](/manual/zh/operations/organization/own-company/user)）分别持有（操作步骤……[标准流程 §2](/manual/zh/process/default-flow#stage-2)）。
+按客户与产品的组合制作 1 张价格表。可以按订单类别（正式・测试・样品・其他）分别设定价格，也可以按数量区间改变单价。价格表按发行公司（[本公司法人](/manual/zh/operations/organization/own-company)）分别持有（操作步骤……[标准流程 §2](/manual/zh/process/default-flow#stage-2)）。
 
-重磨（再研磨）服务不使用价格试算，而是在[再研磨品目](/manual/zh/operations/masters/regrind-item/user)（`MP21`）中持有标准价格。只有需要按客户改变价格时才制作价格表，也可以按重磨哪种刀具分别定价。没有匹配价格表的再研磨品目使用标准价格。
+重磨（再研磨）服务不使用价格试算，而是在[再研磨品目](/manual/zh/operations/masters/regrind-item)（`MP21`）中持有标准价格。只有需要按客户改变价格时才制作价格表，也可以按重磨哪种刀具分别定价。没有匹配价格表的再研磨品目使用标准价格。
 
-手动填写基准单价、单价与价格试算不同、或覆盖了数量档单价的价格表，若[审批设置](/manual/zh/operations/configuration/approval-setting/user#custom-value-approval)中设有「独自値の追加承認」（自定义值追加审批）的级别，就要经过审批。**审批中・被退回期间，该价格表不会用于报价单・订单确认书的单价。** 若没有这些级别，则可直接使用。
+手动填写基准单价、单价与价格试算不同、或覆盖了数量档单价的价格表，若[审批设置](/manual/zh/operations/configuration/approval-setting#custom-value-approval)中设有「独自値の追加承認」（自定义值追加审批）的级别，就要经过审批。**审批中・被退回期间，该价格表不会用于报价单・订单确认书的单价。** 若没有这些级别，则可直接使用。
 
 ![价格表新建画面。保存按钮以红框强调](../assets/screenshots/flow-price-list-01.png)
 
@@ -64,7 +64,7 @@ process-sales
 
 选择客户与产品后，会自动从价格表带入单价。**不在价格表中的产品（或没有与数量匹配的数量档的明细）无法带入单价，报价单无法保存** —— 此时需要先制作价格试算和价格表，或补充数量档。发行后会保存 PDF，变为可以提交给客户的状态（操作步骤……[标准流程 §3](/manual/zh/process/default-flow#stage-3)）。
 
-开具单据的公司（[本公司法人](/manual/zh/operations/organization/own-company/user)）有 2 家以上时，在创建报价单时决定**开具公司**（只对所属据点跨多家公司的人显示该栏）。单价取自该公司的价格表，编号也取自该公司的流水号。有折扣的明细会印上折扣说明，明细的备注会原样印在 PDF 中该明细的正下方。
+开具单据的公司（[本公司法人](/manual/zh/operations/organization/own-company)）有 2 家以上时，在创建报价单时决定**开具公司**（只对所属据点跨多家公司的人显示该栏）。单价取自该公司的价格表，编号也取自该公司的流水号。有折扣的明细会印上折扣说明，明细的备注会原样印在 PDF 中该明细的正下方。
 
 ![报价单发行弹窗。发行按钮以红框强调](../assets/screenshots/flow-quote-issue-01.png)
 
@@ -74,7 +74,7 @@ process-sales
 
 **价格差异分支** —— 明细的单价会**自动从价格表带入**，无法直接编辑。若客户订单文件上写的是别的单价等原因，需要以不同的单价接单时，在该行填入「**単価を上書き**」（单价上覆）自行决定 —— 这是有意为之的单价，因此不算价格差异，也不会卡住审批申请（审批人画面会显示为「单价上覆 N 处」）。该客户・产品没有价格表的明细，可以自由填写单价（这也不算价格差异）。
 
-只要有 1 行单价不是按价格表来的（上覆・确认后放行的差异・无价格表・无数量档），[审批设置](/manual/zh/operations/configuration/approval-setting/user#custom-value-approval)的「独自値の追加承認」（自定义值追加审批）级别就会追加在常规审批之后（没有该级别则不追加）。
+只要有 1 行单价不是按价格表来的（上覆・确认后放行的差异・无价格表・无数量档），[审批设置](/manual/zh/operations/configuration/approval-setting#custom-value-approval)的「独自値の追加承認」（自定义值追加审批）级别就会追加在常规审批之后（没有该级别则不追加）。
 
 剩下的**价格差异**只是「未上覆却与价格表不一致」的行，多出现在保存后价格表发生变化等情况。有价格表但没有覆盖该数量的数量档的行，也按差异处理。需要先在「回到报价单调整价格 / 修改价格表 / 作为上覆接受」三者中选择一项，才能继续（带着差异申请审批需要一次确认）。
 
@@ -94,7 +94,7 @@ flowchart TD
 
 ![显示价格差异的订单确认书详情画面。差异显示以红框强调](../assets/screenshots/flow-order-acceptance-diff-01.png)
 
-**审批分支** —— 内容确定后申请审批。申请中无法编辑。若被退回，需要修改内容后重新申请。要经过几级审批，由[审批设置](/manual/zh/operations/configuration/approval-setting/user)的条件规则决定，级数的构成可能因单据内容（合计金额・配送方式・负责据点等）而变化。若在审批设置中关闭了订单确认书的「[承認を使う](/manual/zh/operations/configuration/approval-setting/user#approval-policy)」（使用审批），申请后会立即变为「承認済」（已批准）。
+**审批分支** —— 内容确定后申请审批。申请中无法编辑。若被退回，需要修改内容后重新申请。要经过几级审批，由[审批设置](/manual/zh/operations/configuration/approval-setting)的条件规则决定，级数的构成可能因单据内容（合计金额・配送方式・负责据点等）而变化。若在审批设置中关闭了订单确认书的「[承認を使う](/manual/zh/operations/configuration/approval-setting#approval-policy)」（使用审批），申请后会立即变为「承認済」（已批准）。
 
 ![审批中的订单确认书。批准操作以红框强调](../assets/screenshots/flow-order-acceptance-01.png)
 
@@ -110,11 +110,11 @@ flowchart TD
 
 ### （并行）设计委托
 
-对于没有图纸的产品，会在报价阶段、接单之后其中之一，或不关联任何单据**单独**起草设计委托单。**只有通过审批才能开工**（级数的构成由[审批设置](/manual/zh/operations/configuration/approval-setting/user)决定，可按触发方式・委托区分・优先级而变化）。由制造制作图纸，在[图纸](/manual/zh/operations/production/design-file/user)中登记版本并完成委托。产品的最新图纸在图纸中确定该版本时才会替换（操作步骤……[标准流程（并行）设计委托](/manual/zh/process/default-flow#design-request)）。
+对于没有图纸的产品，会在报价阶段、接单之后其中之一，或不关联任何单据**单独**起草设计委托单。**只有通过审批才能开工**（级数的构成由[审批设置](/manual/zh/operations/configuration/approval-setting)决定，可按触发方式・委托区分・优先级而变化）。由制造制作图纸，在[图纸](/manual/zh/operations/production/design-file)中登记版本并完成委托。产品的最新图纸在图纸中确定该版本时才会替换（操作步骤……[标准流程（并行）设计委托](/manual/zh/process/default-flow#design-request)）。
 
 该产品 × 订货客户的系列中已有版本时会自动判定为**修订**，没有则判定为**新规**（新增）（也可以手动切换），修订时需要填写变更理由。
 
-**图纸本身由[图纸](/manual/zh/operations/production/design-file/user)（WD21）负责。** 委托是「请做这个」的起草，做好的图纸会作为版本登记到图纸中（预览用・图纸数据・参考资料汇总为 1 个版本）。版本按「产品 × 订货客户」分别计数。委托要等成果物登记 1 件以上后才能完成。
+**图纸本身由[图纸](/manual/zh/operations/production/design-file)（WD21）负责。** 委托是「请做这个」的起草，做好的图纸会作为版本登记到图纸中（预览用・图纸数据・参考资料汇总为 1 个版本）。版本按「产品 × 订货客户」分别计数。委托要等成果物登记 1 件以上后才能完成。
 
 ![尚未开工的设计委托。开工按钮以红框强调](../assets/screenshots/flow-design-request-01.png)
 
@@ -144,10 +144,10 @@ flowchart TD
 确认审批申请是否已完成，或审批人是否已完成审批。配送方式为直送最终用户却未指定最终用户时，也无法申请审批・无法确定 —— 请先指定最终用户再继续。批准后按「確定」（确定）即会生成订单明细，即可进入工单。
 
 **设计委托的「申请审批」无法通过**
-[审批设置](/manual/zh/operations/configuration/approval-setting/user)中一个「设计委托单」的审批级都没有登记。请先登记级数再发起申请；若不对其使用审批，请关闭「[承認を使う](/manual/zh/operations/configuration/approval-setting/user#approval-policy)」（使用审批）（关闭后，申请时会立即变为「未着手」（未开始））。
+[审批设置](/manual/zh/operations/configuration/approval-setting)中一个「设计委托单」的审批级都没有登记。请先登记级数再发起申请；若不对其使用审批，请关闭「[承認を使う](/manual/zh/operations/configuration/approval-setting#approval-policy)」（使用审批）（关闭后，申请时会立即变为「未着手」（未开始））。
 
 **无法完成设计委托**
-该委托的图纸还没有登记到[图纸](/manual/zh/operations/production/design-file/user)。请从委托画面上的「設計図に登録」（登记到图纸）进行登记（产品・订货客户会带入委托的信息）。
+该委托的图纸还没有登记到[图纸](/manual/zh/operations/production/design-file)。请从委托画面上的「設計図に登録」（登记到图纸）进行登记（产品・订货客户会带入委托的信息）。
 
 ## 相关页面
 

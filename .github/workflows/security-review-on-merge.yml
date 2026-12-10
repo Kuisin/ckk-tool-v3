@@ -1,7 +1,7 @@
 # dev への merge ごとに、その merge で入った差分を Claude に脆弱性の観点で読ませ、
 # 見つかったら GitHub の issue（ラベル `security-review`）を立てる。
 #
-# - 対象は **その merge 1 回分の差分だけ**（push の before..after）。リポジトリ全体の
+# - 対象は **その merge 1 回分の差分だけ**（merge コミットの 1 つ目の親..merge コミット）。リポジトリ全体の
 #   監査ではない。PR 時の quick-review（正しさ中心・低コスト）とは別の目で、
 #   入ってしまった後にもう一度だけ脆弱性に絞って見る。
 # - 何も無ければ何もしない（issue も comment も作らない）。
@@ -13,14 +13,18 @@
 #   ツリー全体。全件は 1 本のまとめ issue「[依存] 既知の脆弱性の一覧」に毎回書き直し
 #   （0 件になれば閉じる）、本番に入る重いものだけを Claude がパッケージごとの issue にする。
 # - docs だけの merge でも依存は見る（コードの読み直しだけを省く）。
-# - 失敗しても dev は赤くならない（push の workflow なので PR を止めない）。
+# - 失敗しても PR は止まらない（merge 後に走る workflow なので）。
 # - 作る issue の本文に「@claude」を書かせない — 書くと claude.yml が issue の
 #   作成で起動してしまう（prompt で禁止している）。
 
 name: Security review on dev merge
 
+# push では起動しない — claude-code-action は push イベントを受け付けず
+# （"Unsupported event type: push"）、push 起動の頃は 1 回も動いていなかった。
+# dev へ入るものはすべて PR 経由なので、「dev 向け PR が merge された」で起動する。
 on:
-  push:
+  pull_request:
+    types: [closed]
     branches: [dev]
 
 permissions:
@@ -30,7 +34,7 @@ permissions:
 
 concurrency:
   # merge ごとに 1 回ずつ見る。後の merge で前の見張りを取り消さない。
-  group: security-review-${{ github.sha }}
+  group: security-review-${{ github.event.pull_request.merge_commit_sha }}
   cancel-in-progress: false
 
 jobs:
@@ -39,9 +43,16 @@ jobs:
     # サーバーのセルフホストランナー（GitHub の時間を使わない）。dev の merge なので ckk-ci-dev。
     runs-on: [self-hosted, ckk-ci-dev]
     timeout-minutes: 30
+    # 閉じただけの PR（merge されていない）は見ない。
+    if: github.event.pull_request.merged == true
+    env:
+      # merge で dev に入ったコミット。pull_request イベントの GITHUB_SHA は
+      # refs/pull/N/merge を指すので使わない。
+      MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
           fetch-depth: 0
 
       # セルフホストランナーのイメージに gh が入る前（または古いイメージ）でも動くように。
@@ -61,21 +72,17 @@ jobs:
         id: range
         env:
           GH_TOKEN: ${{ github.token }}
-          BEFORE: ${{ github.event.before }}
         run: |
-          # 新しいブランチの最初の push などで before が無いときは、merge の 1 つ目の親から。
-          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
-             || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-            BEFORE=$(git rev-parse "${GITHUB_SHA}^1")
-          fi
+          # merge コミットの 1 つ目の親 = merge 直前の dev。
+          BEFORE=$(git rev-parse "${MERGE_SHA}^1")
           echo "base=$BEFORE" >> "$GITHUB_OUTPUT"
-          echo "files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          echo "files=$(git diff --name-only "$BEFORE" "$MERGE_SHA" | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
           # ラベルが無ければ作る（あれば何もしない）。
           gh label create security-review --color B60205 \
             --description "dev merge の自動脆弱性レビューが見つけたもの" 2>/dev/null || true
           {
             echo "### 対象"
-            echo "\`${BEFORE:0:8}..${GITHUB_SHA:0:8}\` — $(git diff --name-only "$BEFORE" "$GITHUB_SHA" | wc -l | tr -d ' ') ファイル"
+            echo "\`${BEFORE:0:8}..${MERGE_SHA:0:8}\` — $(git diff --name-only "$BEFORE" "$MERGE_SHA" | wc -l | tr -d ' ') ファイル"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: pnpm/action-setup@v4
@@ -105,14 +112,14 @@ jobs:
                   --search "in:title \"$title\"" --json number,title \
                   --jq ".[] | select(.title == \"$title\") | .number" | head -1)
           {
-            echo "dev merge ${GITHUB_SHA} 時点の依存ライブラリの既知の脆弱性（\`tools/ci/dependency-scan.sh\` が毎回書き直す）。"
+            echo "dev merge ${MERGE_SHA} 時点の依存ライブラリの既知の脆弱性（\`tools/ci/dependency-scan.sh\` が毎回書き直す）。"
             echo "本番に入る重いものは個別の issue（ラベル \`security-review\` + \`dependencies\`）にもなっている。"
             echo
             # issue 本文の上限（65536 文字）に収める。行の途中・文字の途中では切らない。
             node -e 'const t=require("fs").readFileSync("/tmp/dep-scan/summary.md","utf8");const L=t.split("\n");let o="";for(const l of L){if((o+l).length>60000){o+="\n…（以下省略 — 全件はジョブの Summary）";break}o+=l+"\n"}process.stdout.write(o)'
           } > /tmp/dep-scan/issue.md
           if [ "$count" -eq 0 ]; then
-            [ -n "$num" ] && gh issue close "$num" --comment "dev merge ${GITHUB_SHA} で既知の脆弱性が 0 件になった。"
+            [ -n "$num" ] && gh issue close "$num" --comment "dev merge ${MERGE_SHA} で既知の脆弱性が 0 件になった。"
           elif [ -n "$num" ]; then
             gh issue edit "$num" --body-file /tmp/dep-scan/issue.md
           else
@@ -135,10 +142,10 @@ jobs:
             nextjs-portal, shared-db Prisma/PostgreSQL, Python services under coolify/apps).
 
             Scope: only the changes in this merge.
-              Commit: ${{ github.sha }}
-              Range:  ${{ steps.range.outputs.base }}..${{ github.sha }} (${{ steps.range.outputs.files }} files)
-            Start with `git log --oneline ${{ steps.range.outputs.base }}..${{ github.sha }}` and
-            `git diff ${{ steps.range.outputs.base }} ${{ github.sha }}`. Read surrounding code
+              Commit: ${{ github.event.pull_request.merge_commit_sha }}
+              Range:  ${{ steps.range.outputs.base }}..${{ github.event.pull_request.merge_commit_sha }} (${{ steps.range.outputs.files }} files)
+            Start with `git log --oneline ${{ steps.range.outputs.base }}..${{ github.event.pull_request.merge_commit_sha }}` and
+            `git diff ${{ steps.range.outputs.base }} ${{ github.event.pull_request.merge_commit_sha }}`. Read surrounding code
             (Read/Grep) only as needed to confirm a finding. Read CLAUDE.md for the project's
             security invariants.
 
@@ -167,7 +174,7 @@ jobs:
             1. Check for an existing open issue first:
                `gh issue list --label security-review --state open --limit 100 --json number,title,body`.
                If one already covers the same problem (same file and same kind of flaw), add a
-               comment there with `gh issue comment <n>` referencing commit ${{ github.sha }}
+               comment there with `gh issue comment <n>` referencing commit ${{ github.event.pull_request.merge_commit_sha }}
                instead of opening a new one.
             2. Otherwise open one issue per distinct vulnerability:
                `gh issue create --label security-review --title "<title>" --body "<body>"`
@@ -175,9 +182,9 @@ jobs:
                  Critical / High / Medium / Low.
                - Body (Japanese, Markdown) with these sections:
                  `## 概要`, `## 該当箇所` (path:line, linked as
-                 https://github.com/${{ github.repository }}/blob/${{ github.sha }}/<path>#L<line>),
+                 https://github.com/${{ github.repository }}/blob/${{ github.event.pull_request.merge_commit_sha }}/<path>#L<line>),
                  `## 攻撃の流れ`（具体的な入力 → 結果）, `## 修正案`, and a final line
-                 `検出: dev merge ${{ github.sha }}（自動の脆弱性レビュー）`.
+                 `検出: dev merge ${{ github.event.pull_request.merge_commit_sha }}（自動の脆弱性レビュー）`.
                - Never write the string "@claude" anywhere in a title, body or comment.
                - Never paste secret values; refer to them by name and location only.
 
@@ -202,7 +209,7 @@ jobs:
               something changed (new advisory ID, new project, fix now available); otherwise
               leave it alone.
             - Close individual dependency issues (never the roll-up) whose package no longer
-              appears in summary.json: `gh issue close <n> --comment "dev merge ${{ github.sha }}
+              appears in summary.json: `gh issue close <n> --comment "dev merge ${{ github.event.pull_request.merge_commit_sha }}
               で該当の advisory が無くなった"`.
             - Title (Japanese): `[依存][<重大度>] <package>（<ecosystem>）— <短い要約>`.
               Labels: `--label security-review --label dependencies`.
@@ -211,7 +218,7 @@ jobs:
               path:line）, `## 到達可能性`（実際に脆弱な使い方をしているか、根拠付きで）,
               `## 修正案`（版を上げる / pnpm overrides / 置き換え。CLAUDE.md の依存の方針に
               従い、上げると壊れそうなものはそう書く）, and the final line
-              `検出: dev merge ${{ github.sha }}（自動の脆弱性レビュー）`.
+              `検出: dev merge ${{ github.event.pull_request.merge_commit_sha }}（自動の脆弱性レビュー）`.
             - Same rules as above: never write "@claude", never paste secret values.
 
             Do not modify files, commit, push, or open pull requests.

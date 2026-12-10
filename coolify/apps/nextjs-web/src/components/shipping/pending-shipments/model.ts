@@ -1,5 +1,5 @@
 /**
- * model.ts — 未処理出荷書 (DO21) の view-model 型。pure / client-safe のみ。
+ * model.ts — 未処理出荷書 (DO31) の view-model 型。pure / client-safe のみ。
  *
  * 「未処理」は 2 段構えで見る:
  *   1. 未手配 (queue)     — 完成したのに出荷書に載っていない注文明細。

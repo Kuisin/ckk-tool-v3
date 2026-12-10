@@ -51,7 +51,7 @@ type DeviceInfo = {
   status: "PENDING" | "LINKED" | "ACTIVE" | "DISABLED" | "REVOKED";
   linkedAt: string | null;
   deviceTokenExpiresAt: string | null;
-  fingerprint: string | null;
+  keyBound: boolean;
   /** 既定の作業場所（開始/再開時に実績へ自動記録。未設定は null）。 */
   defaultWorkLocationId: number | null;
   defaultWorkLocationLabel: string | null;
@@ -396,8 +396,8 @@ export function DeviceSettingsView({ hasDevice }: { hasDevice: boolean }) {
                   {m.deviceSettings.attestationKeyLabel}
                 </Text>
                 <Text ff="monospace" size="xs">
-                  {state.device.fingerprint
-                    ? `${state.device.fingerprint.slice(0, 16)}…`
+                  {state.device.keyBound
+                    ? m.deviceSettings.bound
                     : m.deviceSettings.unbound}
                 </Text>
               </Group>

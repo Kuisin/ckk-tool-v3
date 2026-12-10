@@ -70,8 +70,8 @@
 |---|---|
 | `admin/permissions` | 権限と表示制御: ロール → 権限コード × アクション（READ/CREATE/…/ADMIN）→ user_permissions 集約、アプリ表示との関係（requiredPermission）、環境別アプリ公開（feature flags, dev/main）。ロール一覧と代表的な割当例（admin/staff/部門ロール） |
 | `admin/approval-flows` | 承認の全体像: 承認グループ 3 種（第一/第二/ワークフロー変更）、メンバーと期間限定代理、どの伝票がどの承認を通るか（指示書 2 段階・素材発注・ワークフロー変更）、差し戻しの動き。APPROVE 権限とグループ所属の二重ゲート |
-| `admin/numbering` | 文書番号の体系: EST/PRC/QOT/ORD/PO/DRN/INV（月次リセット）と指示書/ロットの通し番号、素材コードの素材コード構成（MM31 との関係）、番号は変更不可であることの説明 |
-| `admin/app-settings` | アプリ設定の全体像: CP11 価格試算設定（計算基準・工具種・カスタム入力・後処理フック — 変更しても確定済み価格試算は再計算されない）、MP31 製品項目 / MP34 製品種別、system_settings ストアの考え方（設定は即時反映・履歴は操作履歴 ZL11 で追える） |
+| `admin/numbering` | 文書番号の体系: EST/PRC/QOT/ORD/PO/DRN/INV（月次リセット）と指示書/ロットの通し番号、素材コードの素材コード構成（MM41 との関係）、番号は変更不可であることの説明 |
+| `admin/app-settings` | アプリ設定の全体像: CP11 価格試算設定（計算基準・工具種・カスタム入力・後処理フック — 変更しても確定済み価格試算は再計算されない）、MP41 製品項目 / MP44 製品種別、system_settings ストアの考え方（設定は即時反映・履歴は操作履歴 ZL11 で追える） |
 
 - `admin/meta.json`: 上記 4 ページ順。タイトル ja「管理・設定ガイド」/
   en "Administration Guide" / zh「管理与设置指南」。

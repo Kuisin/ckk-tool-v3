@@ -30,6 +30,8 @@ export interface BugReportDiagnostics {
   devicePixelRatio: number;
   online: boolean;
   appVersion: string;
+  /** 送信を押した時刻（端末の時計・ISO 8601）。受付時刻はサーバーが別に持つ */
+  reportedAt: string;
 }
 
 const BUFFER_MAX = 200;
@@ -93,6 +95,13 @@ export function installBugReportCapture(): void {
   });
 }
 
+/** 今のページの URL（パス + クエリ + ハッシュ）。表示用。 */
+export function currentPageUrl(): string {
+  if (typeof window === "undefined") return "";
+  const { pathname, search, hash } = window.location;
+  return `${pathname}${search}${hash}`;
+}
+
 /** 送信時点のページ・環境スナップショット。 */
 export function collectDiagnostics(): BugReportDiagnostics {
   return {
@@ -107,5 +116,6 @@ export function collectDiagnostics(): BugReportDiagnostics {
     devicePixelRatio: window.devicePixelRatio,
     online: navigator.onLine,
     appVersion: process.env.NEXT_PUBLIC_APP_VERSION ?? "",
+    reportedAt: new Date().toISOString(),
   };
 }

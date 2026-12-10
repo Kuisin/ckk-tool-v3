@@ -284,7 +284,7 @@ inside the Server Action / route handler, not only in the UI.
   `app.system_settings` (key→JSON) via `lib/app-config.ts`
   (`readConfigNamespace`/`writeConfigValues`) — **no schema change per setting**.
   Each app has a typed adapter: `lib/system-settings.ts` (価格試算/CP11),
-  `lib/product-settings.ts` (製品項目/種別 MP31/MP34). Namespaces are
+  `lib/product-settings.ts` (製品項目/種別 MP41/MP44). Namespaces are
   `"<ns>.<field>"`.
 - **App on/off**: `feature_flags` table via `lib/app-flags.ts`. On `main`, an app
   shows only with an explicit `app:<key>:main` = true row
@@ -300,12 +300,16 @@ Two content trees, both fumadocs-mdx collections (`source.config.ts`):
 
 - `content/manual/` — public user manual, served at `/manual/<lang>/<slug>`
   (**no login** — `manual` + `llms-manual` are excluded in `src/proxy.ts`).
-  Two top-level sections: **`operations/<category>/<app>/user.md`** (操作方法 —
+  Two top-level sections: **`operations/<category>/<app>.md`** (操作方法 —
   how to work each screen, grouped by the same categories as `lib/app-list.ts`)
   and **`process/<domain>.md`** (プロセス — the business flow and which app is
   used at each step). Old `apps|masters|system|kiosk/...` URLs 308-redirect
   (`MANUAL_APP_CATEGORY` in `next.config.ts`) — keep that map in sync when an
-  app page moves. Note pages sit 3 deep, so images are `../../../assets/…`.
+  app page moves. **One app = one page file, no folder** — a folder only when an
+  app has several pages (today only `sales/trial-estimate/` = user + settings).
+  Pages used to be `<app>/user.md`, one page per folder; those were flattened
+  on 2026-12-09 and the old `/…/<app>/user` URLs 308-redirect (`next.config.ts`).
+  App pages sit 2 deep, so images are `../../assets/…`.
 - `content/internal/` — internal docs (kiosk setup, admin) at
   `/admin-manual/<lang>/<slug>` — proxy-gated AND `auth()`-checked in the layout.
 

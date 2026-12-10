@@ -110,7 +110,9 @@ export async function POST(req: Request) {
       status: device.status,
       linkedAt: device.linkedAt,
       deviceTokenExpiresAt: device.deviceTokenExpiresAt,
-      fingerprint: device.fingerprint,
+      // 鍵のフィンガープリントそのものは端末へ送らない — 共有の画面に出す
+      // 理由が無い（照合は管理画面 KD11 の「表示」で、監査ログ付き）。束縛済みかだけ。
+      keyBound: device.fingerprint != null,
       defaultWorkLocationId: device.defaultWorkLocationId,
       defaultWorkLocationLabel: current ? locationLabel(current) : null,
       enforceWorkLocation: device.enforceWorkLocation,

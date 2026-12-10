@@ -58,8 +58,8 @@ do the full UI-driven RBAC test below.
 | 4.x | Settings/general/manual page sweep (22 URLs) as demo1 | 200 + heading, no console/page errors | All 22 returned 200 with a non-empty heading; `pageErrors={}`, `consoleErrors={}` across the whole sweep | PASS | `/tmp/dbv-system/results-settings-sweep.json` |
 | 4.y | Manual pages: 税区分 (`masters/tax-category`), 会計連携 (`system/accounting`) in ja/en/zh | 200 + heading | All 6 (2 pages × 3 langs) returned 200 with correctly localized `<h1>` (e.g. "税区分 — 操作マニュアル" / "Tax categories — user guide" / "税种 — 操作手册") | PASS | script output |
 | 4.z | Manual pages: 在庫 (`inventory/product-inventory`, `inventory/material-inventory`) in ja/en/zh | 200 + heading | Headings correct in all 3 langs, **but** see Bug #1 below — these 6 pages trigger an infinite client-side request loop | PASS (content) / **BUG** (loop) | see Bugs |
-| 4.w | Manual page for 料金マスタ (MS0G) | — | **404** in all 3 languages (`operations/masters/charge-item/user` does not exist) | GAP (not a regression from my 3 PRs — MS0G has simply never had a manual page written) | script output |
-| 4.v | Manual content for 顧客品番 | — | No standalone manual page/slug exists for "顧客品番" (it's a panel inside the 製品 MS04 detail page, `CustomerProductCodesPanel.tsx`); `operations/masters/product/user` itself returns 200 in all 3 langs but I did not verify it specifically documents 顧客品番 | NOT FULLY VERIFIED | — |
+| 4.w | Manual page for 料金マスタ (MS0G) | — | **404** in all 3 languages (`operations/masters/charge-item` does not exist) | GAP (not a regression from my 3 PRs — MS0G has simply never had a manual page written) | script output |
+| 4.v | Manual content for 顧客品番 | — | No standalone manual page/slug exists for "顧客品番" (it's a panel inside the 製品 MS04 detail page, `CustomerProductCodesPanel.tsx`); `operations/masters/product` itself returns 200 in all 3 langs but I did not verify it specifically documents 顧客品番 | NOT FULLY VERIFIED | — |
 | 4.u | `/settings/users/<demo1 id>` | 200 + heading | My row-click did not navigate (stayed on `/settings/users`, `heading="ユーザー管理"`) — likely a script timing/selector issue on my end (DataTable click needs a different wait), not confirmed as a real bug; ran low on time to re-verify | INCONCLUSIVE | script output |
 | 5.1 | Language switch demo1 → English, load `/`, `/inventory/stock`, `/billing/invoices`, `/settings/accounting`, `/master/charge-items` | No `MISSING_MESSAGE` | 0 hits across all 5 pages, save toast correctly shown as "Saved" | PASS | `/tmp/dbv-system/80-lang-en-prefs.png` |
 | 5.2 | Same, → 中文 | No `MISSING_MESSAGE` | 0 hits across all 5 pages, toast "已保存" | PASS | `/tmp/dbv-system/81-lang-zh-prefs.png` |
@@ -191,7 +191,7 @@ loader calls `prisma.businessPartner.findUnique({ where: { id } })` without vali
   out of time to determine whether this is a script/selector issue (most likely, since every other DataTable-row-click
   in my other scripts worked fine) or a real bug. Flagging as inconclusive rather than a bug.
 - **顧客品番 (customer product codes) manual content**: confirmed there is no standalone manual page for this concept
-  (it lives as a panel inside 製品 MS04's detail page); `operations/masters/product/user` returns 200 in all 3
+  (it lives as a panel inside 製品 MS04's detail page); `operations/masters/product` returns 200 in all 3
   languages but I did not specifically verify it documents the 顧客品番 panel.
 - **料金マスタ (MS0G) manual page**: confirmed missing (404) in all 3 languages — a documentation gap, not something
   introduced by my 3 assigned PRs (MS0G predates this batch per `app-list.ts`, though #890 does touch adjacent

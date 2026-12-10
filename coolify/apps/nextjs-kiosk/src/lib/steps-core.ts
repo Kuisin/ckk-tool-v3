@@ -105,6 +105,30 @@ export function formatElapsed(ms: number): string {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
+/**
+ * 大きな作業タイマー用の表示（常に時:分:秒 — 秒が動くことで「計測中」が見て
+ * 分かるようにする）。`formatElapsed` は一覧・カード用の短い形のまま。
+ */
+export function formatElapsedClock(ms: number): string {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+/**
+ * 予定作業時間に対する進み具合（0〜1 に丸めない — 1 を超えたら超過）。
+ * 予定が無い・0 以下なら null。
+ */
+export function plannedRatio(
+  workedMs: number,
+  plannedHours: number | null | undefined,
+): number | null {
+  if (plannedHours == null || !(plannedHours > 0)) return null;
+  return workedMs / (plannedHours * 3600 * 1000);
+}
+
 /** 一覧のセクション分け。 */
 export type StepBucket = "OVERDUE" | "TODAY" | "UPCOMING";
 

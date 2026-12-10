@@ -357,7 +357,7 @@ export function sxfTitleBlock(reading: SxfDrawingReading): TitleBlock {
   return out;
 }
 
-/** 製品項目 (MP31) の定義のうち、当てはめに要る部分。 */
+/** 製品項目 (MP41) の定義のうち、当てはめに要る部分。 */
 export interface SpecFieldDefLike {
   key: string;
   label: { ja?: string; en?: string };
@@ -366,9 +366,9 @@ export interface SpecFieldDefLike {
 }
 
 /**
- * 表題欄の項目 → 製品項目のキーの既定対応（MP31 の初期定義に合わせたもの）。
+ * 表題欄の項目 → 製品項目のキーの既定対応（MP41 の初期定義に合わせたもの）。
  * これに加えて、製品項目の**名称（ja）が表題欄のラベルと同じ**なら当てる —
- * 管理者が MP31 に「刃数」「ネジレ」を足せば、その図面から自動で入る。
+ * 管理者が MP41 に「刃数」「ネジレ」を足せば、その図面から自動で入る。
  */
 const FIELD_KEY_ALIASES: Partial<Record<SxfTitleField, readonly string[]>> = {
   drawingNumber: ["drawingNo"],

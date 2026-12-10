@@ -205,7 +205,7 @@ AppShell.Header
     │   「いまどこにいるか」が読めなくなる。同じ検索は AppLauncher の中に
     │   あるので行き先は失われない。アプリ名は truncate で詰める
     │   （幅が足りなくても重ねて描かない）。
-    │   アイコンボタン（戻る・共有・バグ報告・通知）は `.header-action` で
+    │   アイコンボタン（戻る・共有・不具合報告・通知）は `.header-action` で
     │   **横だけ**細くする（縦の当たりは残す。携帯はもう一段細い）。
     └── RIGHT: Group (gap="xs")
         ├── Popover (notifications, width=320, position="bottom-end")
@@ -403,6 +403,7 @@ Stack (gap="xl", p="md", maw={1200})
 | 特権アクセス | `IconShieldCheck` |
 | 通知メール | `IconMailFast` |
 | 取引先ポータル | `IconUsersGroup` |
+| 不具合報告 | `IconBug` |
 | マニュアル | `IconBook2` |
 
 ---
@@ -1082,7 +1083,7 @@ Paper (withBorder, p="md", radius="md")
 | 再研磨 REGRIND | `orange` |
 
 指示書の **種別バッジ**（`WORK_ORDER_TYPE_COLOR`, `lib/enum-labels.ts`）も同じ表の隣で決める:
-製造分 `violet` / 在庫分 `teal` / 再研磨 `orange`。一覧（WO11）・未処理指示書（WO21）・
+製造分 `violet` / 在庫分 `teal` / 再研磨 `orange`。一覧（WO11）・未処理指示書（WO31）・
 詳細の 3 か所が同じ表を読む（以前はコンポーネントごとの三項演算子で、種別を足すと
 片方だけ色が付かなかった）。
 
@@ -1520,8 +1521,8 @@ Row click navigates to detail page.
 | ProductStock（在庫台帳 IS11 製品タブ） | 製品 / 拠点 / 保管場所 / ロット / 在庫数 / 利用可能 / 使える仕掛品 / 更新日 |
 | WipStock（在庫台帳 IS11 仕掛品タブ — **材種 / 径 / 長 → 加工状態 でまとめる**） | 加工状態 / 仕上がり寸法 / 数量 / 予約 / 利用可能 / 拠点・保管場所 / ロット / 目標製品 / 発生工程 / 経過日数 |
 | InProcess（在庫台帳 IS11 工程内タブ — 製品でまとめる） | 指示書番号 / 工程 / 仕掛数 |
-| UnplannedOrderLine (WO21 未手配) | 注文明細番号 / 顧客 / 製品 / 受注数 / 手配済 / 未手配 / 在庫引当 / 納期 / 状態 |
-| UnshippedOrderLine (DO21 未手配) | 注文明細番号 / 顧客 / 製品 / 完了ロット / 完成数 / 出荷手配済 / 未手配 / 納期 / 状態 |
+| UnplannedOrderLine (WO31 未手配) | 注文明細番号 / 顧客 / 製品 / 受注数 / 手配済 / 未手配 / 在庫引当 / 納期 / 状態 |
+| UnshippedOrderLine (DO31 未手配) | 注文明細番号 / 顧客 / 製品 / 完了ロット / 完成数 / 出荷手配済 / 未手配 / 納期 / 状態 |
 | DeliveryNote | 納品番号 / 出荷書番号 / 納品先 / 方法 / 状態 / 納品日 |
 | Invoice | 請求番号 / 顧客 / 請求期間 / 合計金額 / 状態（承認依頼中バッジ込み） / 発行日 |
 | BillingClosing | 顧客 / 締日 / 実行区分（定期/手動） / 合計金額 / 状態 / 処理日 |

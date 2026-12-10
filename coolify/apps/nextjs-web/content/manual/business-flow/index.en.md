@@ -28,7 +28,7 @@ Start with **0. The whole flow** to get the big picture, then open the section f
 - **Diamonds** are decisions; the text on each branch is the condition. Line colours: red = send back / reject, orange = exception / shortage, blue = normal alternative, purple = the user chooses. A line going back up is a "fix and try again" loop.
 - Box colours: blue = action, green = approval, red = send-back / error, yellow = waiting, grey = end (cancelled etc.), indigo = automatic system processing.
 - Click a diagram to open it full-screen and zoom in.
-- Where a table says a request cannot be raised without steps, or that a document passes straight through without steps, that is how a document behaves while its「**承認を使う**」(Use approval) switch in [Approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`) has never been touched. Once the switch is changed, On means a request is refused without steps, and Off means the document proceeds without approval even if steps exist ([Turning approval off for a document type](/manual/en/operations/configuration/approval-setting/user#approval-policy)).
+- Where a table says a request cannot be raised without steps, or that a document passes straight through without steps, that is how a document behaves while its「**承認を使う**」(Use approval) switch in [Approval settings](/manual/en/operations/configuration/approval-setting) (`CA11`) has never been touched. Once the switch is changed, On means a request is refused without steps, and Off means the document proceeds without approval even if steps exist ([Turning approval off for a document type](/manual/en/operations/configuration/approval-setting#approval-policy)).
 
 ## 0. The whole flow [#overview]
 
@@ -71,25 +71,25 @@ This process sets the unit price of what we sell, registers it in a per-customer
 | 6 | Duplicate & redo | Sales | [Price estimate](/manual/en/operations/sales/trial-estimate/user) (`SP11`) | Possible from any status. "(redo)" is added to the name and it becomes a draft with a new number |
 | 7 | Link a product | Sales | [Price estimate](/manual/en/operations/sales/trial-estimate/user) (`SP11`) | Only when no product is set / can be changed or removed while Draft or Confirmed / a Registered estimate's link cannot change |
 | 8 | Confirm | Sales | [Price estimate](/manual/en/operations/sales/trial-estimate/user) (`SP11`) | Only a Draft can be confirmed. It is recalculated with the settings at that moment and recorded |
-| 9 | Set standard price | Admin | [Regrind items](/manual/en/operations/masters/regrind-item/user) (`MP21`) | When selling regrinding (the regrind service). The standard price cannot be changed from the price list screen |
-| 10 | Create price list | Sales | [Price list](/manual/en/operations/sales/price-list/user) (`SP21`) | Skipped for regrinding if the standard price is enough / products take Production, Test, Sample, Other; regrind items only Regrind (a wrong pair is rejected on save) / Test and Sample need an end date |
-| 11 | Edit existing price list | Sales | [Price list](/manual/en/operations/sales/price-list/user) (`SP21`) | Same customer × item already exists → cannot be saved; edit the existing price list and add the order type |
+| 9 | Set standard price | Admin | [Regrind items](/manual/en/operations/masters/regrind-item) (`MP21`) | When selling regrinding (the regrind service). The standard price cannot be changed from the price list screen |
+| 10 | Create price list | Sales | [Price list](/manual/en/operations/sales/price-list) (`SP21`) | Skipped for regrinding if the standard price is enough / products take Production, Test, Sample, Other; regrind items only Regrind (a wrong pair is rejected on save) / Test and Sample need an end date |
+| 11 | Edit existing price list | Sales | [Price list](/manual/en/operations/sales/price-list) (`SP21`) | Same customer × item already exists → cannot be saved; edit the existing price list and add the order type |
 | 12 | Lock the estimate | System | (automatic) | When an estimate is chosen as the base price. Only confirmed or registered estimates of the same product can be chosen. An estimate used for the first time becomes "Registered" and is locked |
-| 13 | Enter base price | Sales | [Price list](/manual/en/operations/sales/price-list/user) (`SP21`) | "Use custom price" to enter the base price by hand (source shows "Manual") / custom prices per tier row are also possible |
-| 14 | Add discount rule | Sales | [Price list](/manual/en/operations/sales/price-list/user) (`SP21`) | Optional. Rate (%) or amount (¥/pc) × quantity × period / the largest discount wins if several match / a discount never exceeds the line amount |
-| 15 | Create quote | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | Three entry points: New / "Create quote" on a price list / duplicating a quote. Unit price, discount and amount cannot be entered by hand |
+| 13 | Enter base price | Sales | [Price list](/manual/en/operations/sales/price-list) (`SP21`) | "Use custom price" to enter the base price by hand (source shows "Manual") / custom prices per tier row are also possible |
+| 14 | Add discount rule | Sales | [Price list](/manual/en/operations/sales/price-list) (`SP21`) | Optional. Rate (%) or amount (¥/pc) × quantity × period / the largest discount wins if several match / a discount never exceeds the line amount |
+| 15 | Create quote | Sales | [Quote](/manual/en/operations/sales/quote) (`SQ11`) | Three entry points: New / "Create quote" on a price list / duplicating a quote. Unit price, discount and amount cannot be entered by hand |
 | 16 | Look up the price | System | (automatic) | Active price list × active order type × today within the valid period × tier matching the quantity → unit price (base price × multiplier, or custom) and discount / a regrind item with no matching price list uses its standard price |
-| 17 | Fix the price list | Sales | [Price list](/manual/en/operations/sales/price-list/user) (`SP21`) | Product with no price list, or one that is inactive or out of period → cannot be saved (prepare estimate and price list) / price list exists but no tier for the quantity → cannot be saved (add a tier; regrinding does not fall back to the standard price either) |
-| 18 | Save as draft | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | Unit price, discount and tax are frozen at save time / a draft can be edited, and saving again re-reads the current price list |
-| 19 | Raise design request | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | When there is no drawing. Raising it from the quote menu carries the quote over / not possible from an expired quote / continues in the [design request](#design) flow |
-| 20 | Issue | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | Valid-until date required, today or later / after issue it can be neither edited nor un-issued |
+| 17 | Fix the price list | Sales | [Price list](/manual/en/operations/sales/price-list) (`SP21`) | Product with no price list, or one that is inactive or out of period → cannot be saved (prepare estimate and price list) / price list exists but no tier for the quantity → cannot be saved (add a tier; regrinding does not fall back to the standard price either) |
+| 18 | Save as draft | Sales | [Quote](/manual/en/operations/sales/quote) (`SQ11`) | Unit price, discount and tax are frozen at save time / a draft can be edited, and saving again re-reads the current price list |
+| 19 | Raise design request | Sales | [Design request](/manual/en/operations/production/design-request) (`WD11`) | When there is no drawing. Raising it from the quote menu carries the quote over / not possible from an expired quote / continues in the [design request](#design) flow |
+| 20 | Issue | Sales | [Quote](/manual/en/operations/sales/quote) (`SQ11`) | Valid-until date required, today or later / after issue it can be neither edited nor un-issued |
 | 21 | Generate PDF | System | (automatic) | Only issued quotes have a PDF (it cannot be opened for a draft) |
-| 22 | Regenerate PDF | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | When PDF generation failed. The quote is already issued |
-| 23 | Send PDF to customer | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | Download from the PDF tab and send it / the "email to customer" checkbox in the issue dialog does not send anything automatically |
+| 22 | Regenerate PDF | Sales | [Quote](/manual/en/operations/sales/quote) (`SQ11`) | When PDF generation failed. The quote is already issued |
+| 23 | Send PDF to customer | Sales | [Quote](/manual/en/operations/sales/quote) (`SQ11`) | Download from the PDF tab and send it / the "email to customer" checkbox in the issue dialog does not send anything automatically |
 | 24 | Receive the quote | Customer | — | There is no operation to record the reply on the quote |
-| 25 | Go to order acceptance | Sales | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | When an order comes. Naming this quote on the order acceptance lists it under "To" on the quote. Continues in [Order](#order) |
+| 25 | Go to order acceptance | Sales | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | When an order comes. Naming this quote on the order acceptance lists it under "To" on the quote. Continues in [Order](#order) |
 | 26 | Show as expired | System | (automatic) | Declined, or no reply until the valid-until date passes. Not stored as a status; only the display changes from that day |
-| 27 | Duplicate and reissue | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | When the content must change. An issued quote cannot be changed, so duplicate it and restart from 15 |
+| 27 | Duplicate and reissue | Sales | [Quote](/manual/en/operations/sales/quote) (`SQ11`) | When the content must change. An issued quote cannot be changed, so duplicate it and restart from 15 |
 
 ### Patterns to keep in mind
 - A price list's **valid period and active flag do affect quote prices**. An out-of-period or inactive price list counts as "none": product lines cannot be saved (regrind items fall back to the standard price).
@@ -116,32 +116,32 @@ This process imports a customer's order as an order acceptance, checks its conte
 |---|------|-----|-----|---------------------|
 | 1 | Send the order | Customer | — | Entry is a file (email / folder / priority intake) or by hand. A fax is scanned on the copier into a file |
 | 2 | Receive the email | System | (automatic) | Attachments (PDF, PNG, JPG, WEBP) sent to order-intake@ckk-tool.co.jp go into the intake folder. One attachment = one order acceptance. Production only. A failed email is not retried automatically |
-| 3 | Drop into folder | Administrator | [Order intake](/manual/en/operations/integrations/order-intake/user) (`XO11`) | Automatic scan (default every 60 s) or Scan now. A failed file can be re-imported; it keeps its number and only extraction is redone |
-| 4 | Pick files | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Priority intake takes several files. They skip the folder; extraction is queued |
+| 3 | Drop into folder | Administrator | [Order intake](/manual/en/operations/integrations/order-intake) (`XO11`) | Automatic scan (default every 60 s) or Scan now. A failed file can be re-imported; it keeps its number and only extraction is redone |
+| 4 | Pick files | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Priority intake takes several files. They skip the folder; extraction is queued |
 | 5 | Number and import | System | (automatic) | An order acceptance with an `ORD-` number is created in status Importing |
 | 6 | AI extracts | System | (automatic) | Temporary failure → 7 / permanent failure or 3 failures → 8 / success → 9 |
 | 7 | Auto retry | System | (automatic) | Up to 3 times (orange Retrying). If it still fails → 8 |
-| 8 | Retry or type in | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Re-extract → back to 6 / Switch to manual entry → Draft, keeping whatever was already extracted |
+| 8 | Retry or type in | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Re-extract → back to 6 / Switch to manual entry → Draft, keeping whatever was already extracted |
 | 9 | Match masters | System | (automatic) | Only a single hit is filled in; ambiguous ones stay empty. Status becomes Draft and the intake group (first approval group) is notified |
-| 10 | Create by hand | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Create by hand → create the draft. Customer is required |
-| 11 | Check the content | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Opens read-only; Edit to change. Only a Draft can be edited |
-| 12 | Pick customer/item | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | When the customer or item is not identified. Saving learns the spelling, so the next import matches automatically |
-| 13 | Pick regrind tool | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Regrind lines only. Item = regrind item, tool = product (external products allowed). Without a tool the line cannot be submitted or confirmed |
-| 14 | Override the price | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Lines on the price list cannot be edited. Turn on Override the unit price only to sell at a different price |
-| 15 | Enter the price | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Lines with No price list take any price |
-| 16 | Request approval | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Disabled until customer, at least one line, every item and price (end user for direct delivery, tool for regrind) are set |
-| 17 | Accept & submit | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Only when a line has a price mismatch (differs from the list without override) or no quantity tier. Overridden lines do not stop the request |
+| 10 | Create by hand | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Create by hand → create the draft. Customer is required |
+| 11 | Check the content | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Opens read-only; Edit to change. Only a Draft can be edited |
+| 12 | Pick customer/item | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | When the customer or item is not identified. Saving learns the spelling, so the next import matches automatically |
+| 13 | Pick regrind tool | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Regrind lines only. Item = regrind item, tool = product (external products allowed). Without a tool the line cannot be submitted or confirmed |
+| 14 | Override the price | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Lines on the price list cannot be edited. Turn on Override the unit price only to sell at a different price |
+| 15 | Enter the price | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Lines with No price list take any price |
+| 16 | Request approval | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Disabled until customer, at least one line, every item and price (end user for direct delivery, tool for regrind) are set |
+| 17 | Accept & submit | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Only when a line has a price mismatch (differs from the list without override) or no quantity tier. Overridden lines do not stop the request |
 | 18 | Pick approval flow | System | (automatic) | Picks the conditional flow (total, delivery method, site). No approval steps configured → the request is refused |
-| 19 | Approve each step | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) / `SO11` | Any one member / all members. Next step → repeat 19 / all approved → Approved |
-| 20 | Fix and resubmit | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Send back (reason required) returns it to Draft; start again from 11 |
-| 21 | Confirm the order | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Confirm → Expand. Approved → Confirmed |
+| 19 | Approve each step | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) / `SO11` | Any one member / all members. Next step → repeat 19 / all approved → Approved |
+| 20 | Fix and resubmit | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Send back (reason required) returns it to Draft; start again from 11 |
+| 21 | Confirm the order | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Confirm → Expand. Approved → Confirmed |
 | 22 | Create order lines | System | (automatic) | Each line gets `ORD-…-01` …, its amount is frozen and the order line is Confirmed |
-| 23 | Check order lines | Sales assistant | [Order line](/manual/en/operations/sales/order-line/user) (`SO21`) | Work orders and delivery orders start here ([Production planning](#planning)). Quantity, price and item can no longer change |
-| 24 | Archive | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Optional. Confirmed → Archived. No more edits or cancellation |
-| 25 | Request cancel | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Whole confirmed order acceptance, reason required. Not possible once any line is shipped. Only one open request at a time |
-| 26 | Approve the cancel | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) / `SO11` | Only when the order acceptance cancellation flow has steps. Send back → nothing changes and the request closes |
+| 23 | Check order lines | Sales assistant | [Order line](/manual/en/operations/sales/order-line) (`SO21`) | Work orders and delivery orders start here ([Production planning](#planning)). Quantity, price and item can no longer change |
+| 24 | Archive | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Optional. Confirmed → Archived. No more edits or cancellation |
+| 25 | Request cancel | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Whole confirmed order acceptance, reason required. Not possible once any line is shipped. Only one open request at a time |
+| 26 | Approve the cancel | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) / `SO11` | Only when the order acceptance cancellation flow has steps. Send back → nothing changes and the request closes |
 | 27 | Apply the cancel | System | (automatic) | Immediately when there are no steps, otherwise on final approval. Lines and acceptance become Cancelled, reservations are released, open work orders are cancelled |
-| 28 | Recreate it | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Optional. A new Draft carrying over the content (regrind tools, overridden prices, delivery too), linked to the original |
+| 28 | Recreate it | Sales assistant | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Optional. A new Draft carrying over the content (regrind tools, overridden prices, delivery too), linked to the original |
 
 ### Patterns to know
 
@@ -171,31 +171,31 @@ Covers raising a design request when a drawing is needed, through approval, star
 | # | Step | Who | App | Branches / patterns |
 |---|------|-----|-----|---------------------|
 | 1 | Ask about a shape | Customer | — | A special shape, a new product study or an in-house improvement — whatever makes a drawing necessary |
-| 2 | From a quote | Sales | [Quote](/manual/en/operations/sales/quote/user) (`SQ11`) | Trigger = at quote. ⋯ → "Raise design request" on the quote fills in that quote |
-| 3 | From order line | Sales | [Order line](/manual/en/operations/sales/order-line/user) (`SO21`) | Trigger = at order. ⋯ → "Raise design request" on the order line fills in that line |
-| 4 | Raise standalone | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Trigger = standalone, no source document. Coming from the product master or "No price list" on a quote opens it with the product filled in |
+| 2 | From a quote | Sales | [Quote](/manual/en/operations/sales/quote) (`SQ11`) | Trigger = at quote. ⋯ → "Raise design request" on the quote fills in that quote |
+| 3 | From order line | Sales | [Order line](/manual/en/operations/sales/order-line) (`SO21`) | Trigger = at order. ⋯ → "Raise design request" on the order line fills in that line |
+| 4 | Raise standalone | Sales | [Design request](/manual/en/operations/production/design-request) (`WD11`) | Trigger = standalone, no source document. Coming from the product master or "No price list" on a quote opens it with the product filled in |
 | 5 | New or revision? | System | (automatic) | Revision if the product × ordering-customer series has a version, otherwise New. Switching by hand shows "set manually". The kind is stored as it was at creation |
-| 6 | Base and reason | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Revision only. Base drawing empty = latest version; reason for change is required |
-| 7 | Save draft | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Product and assignee are required. Gets a `DSG-` number and becomes Draft. The assignee is notified. Trigger and source document cannot be changed later |
-| 8 | Request approval | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Draft / Sent back → Pending approval. Refused if Approval settings has no steps for "Design request" |
-| 9 | Send back | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | Reason required. Pending approval → Sent back |
-| 10 | Fix and resubmit | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Content can be edited while Sent back. Request approval again → back to 8 |
-| 11 | Approve request | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | Step by step. Intermediate steps stay Pending approval; the last step makes it Not started |
+| 6 | Base and reason | Sales | [Design request](/manual/en/operations/production/design-request) (`WD11`) | Revision only. Base drawing empty = latest version; reason for change is required |
+| 7 | Save draft | Sales | [Design request](/manual/en/operations/production/design-request) (`WD11`) | Product and assignee are required. Gets a `DSG-` number and becomes Draft. The assignee is notified. Trigger and source document cannot be changed later |
+| 8 | Request approval | Sales | [Design request](/manual/en/operations/production/design-request) (`WD11`) | Draft / Sent back → Pending approval. Refused if Approval settings has no steps for "Design request" |
+| 9 | Send back | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) | Reason required. Pending approval → Sent back |
+| 10 | Fix and resubmit | Sales | [Design request](/manual/en/operations/production/design-request) (`WD11`) | Content can be edited while Sent back. Request approval again → back to 8 |
+| 11 | Approve request | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) | Step by step. Intermediate steps stay Pending approval; the last step makes it Not started |
 | 12 | Notify assignee | System | (automatic) | The assignee receives a "please start" notification |
-| 13 | Cancel request | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | When no longer needed. Reason required. Possible from any status before Completed (a pending approval request is withdrawn). After completion, reopen first |
-| 14 | Start work | Design | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Not started → In progress. The requester is notified. Not possible before approval |
-| 15 | Attach work files | Design | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Optional, on the Files tab. Only while Not started or In progress (any format, up to 20 MB each) |
-| 16 | Register drawing | Design | [Drawing](/manual/en/operations/production/design-file/user) (`WD21`) | Product and ordering customer are fixed to the request. A draft version with the series' next number. Refused if the series already has an unconfirmed version |
-| 17 | Complete request | Design | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Needs at least one version from this request (a draft counts). In progress → Completed. The requester (and, at quote, the quote's sales rep) is notified |
-| 18 | Reopen request | Sales | [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | When a redraw is needed. Completed → In progress, completion date cleared. Approval is not taken again |
-| 19 | Redraw, complete | Design | [Drawing](/manual/en/operations/production/design-file/user) (`WD21`), [Design request](/manual/en/operations/production/design-request/user) (`WD11`) | Register a new version and complete again. The earlier version stays |
-| 20 | Submit version | Design | [Drawing](/manual/en/operations/production/design-file/user) (`WD21`) | Draft or Sent-back versions only. Until confirmed, spec and files can be edited and the version can be deleted |
-| 21 | Send back | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | Only when Approval settings has steps for "Drawing version". Reason required. The version becomes Sent back |
-| 22 | Fix and resubmit | Design | [Drawing](/manual/en/operations/production/design-file/user) (`WD21`) | Fix and request approval again |
-| 23 | Approve version | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | After the last step it becomes Confirmed |
-| 24 | Confirm directly | Design | [Drawing](/manual/en/operations/production/design-file/user) (`WD21`) | When no steps are set up: one press of Confirm (not set up = passes straight through) |
+| 13 | Cancel request | Sales | [Design request](/manual/en/operations/production/design-request) (`WD11`) | When no longer needed. Reason required. Possible from any status before Completed (a pending approval request is withdrawn). After completion, reopen first |
+| 14 | Start work | Design | [Design request](/manual/en/operations/production/design-request) (`WD11`) | Not started → In progress. The requester is notified. Not possible before approval |
+| 15 | Attach work files | Design | [Design request](/manual/en/operations/production/design-request) (`WD11`) | Optional, on the Files tab. Only while Not started or In progress (any format, up to 20 MB each) |
+| 16 | Register drawing | Design | [Drawing](/manual/en/operations/production/design-file) (`WD21`) | Product and ordering customer are fixed to the request. A draft version with the series' next number. Refused if the series already has an unconfirmed version |
+| 17 | Complete request | Design | [Design request](/manual/en/operations/production/design-request) (`WD11`) | Needs at least one version from this request (a draft counts). In progress → Completed. The requester (and, at quote, the quote's sales rep) is notified |
+| 18 | Reopen request | Sales | [Design request](/manual/en/operations/production/design-request) (`WD11`) | When a redraw is needed. Completed → In progress, completion date cleared. Approval is not taken again |
+| 19 | Redraw, complete | Design | [Drawing](/manual/en/operations/production/design-file) (`WD21`), [Design request](/manual/en/operations/production/design-request) (`WD11`) | Register a new version and complete again. The earlier version stays |
+| 20 | Submit version | Design | [Drawing](/manual/en/operations/production/design-file) (`WD21`) | Draft or Sent-back versions only. Until confirmed, spec and files can be edited and the version can be deleted |
+| 21 | Send back | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) | Only when Approval settings has steps for "Drawing version". Reason required. The version becomes Sent back |
+| 22 | Fix and resubmit | Design | [Drawing](/manual/en/operations/production/design-file) (`WD21`) | Fix and request approval again |
+| 23 | Approve version | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) | After the last step it becomes Confirmed |
+| 24 | Confirm directly | Design | [Drawing](/manual/en/operations/production/design-file) (`WD21`) | When no steps are set up: one press of Confirm (not set up = passes straight through) |
 | 25 | Switch latest | System | (automatic) | Only that series' "latest" moves to this version; other customers' series stay. The product's spec is read from here |
-| 26 | Pin a version | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Optional. Only confirmed versions. A pinned version can no longer be edited or deleted |
+| 26 | Pin a version | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Optional. Only confirmed versions. A pinned version can no longer be edited or deleted |
 | 27 | Show the latest | System | (automatic) | When not pinned: latest of the ordering customer's series, otherwise latest generic. Another customer's series is never used. A work order mixing customers uses generic |
 
 ### Patterns to know
@@ -220,38 +220,38 @@ Covers checking product stock for confirmed order lines, turning what must be ma
 
 | # | Step | Who | App | Branches and patterns |
 |---|------|-----|-----|-----------------------|
-| 1 | Check stock | Sales support | [Order line](/manual/en/operations/sales/order-line/user) (`SO21`) | Only lines in Confirmed (or Draft). Once in production the work order manages quantities, so the button is disabled. Regrind lines never reserve own stock |
+| 1 | Check stock | Sales support | [Order line](/manual/en/operations/sales/order-line) (`SO21`) | Only lines in Confirmed (or Draft). Once in production the work order manages quantities, so the button is disabled. Regrind lines never reserve own stock |
 | 2 | Reserve stock | System | (automatic) | All in stock → the whole quantity is reserved / partly or none → only the available quantity is reserved and the rest is shown as a shortage |
-| 3 | Review unplanned | Production control | [Pending work orders](/manual/en/operations/production/pending-work-order/user) (`WO21`) | Unplanned = ordered − planned. "Create work order" opens the form with the unplanned quantity. The "Next step" card on the order line detail leads to the same form |
-| 4 | Copy previous WO | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | How = copy previous. A draft is created with the steps, execution locations, lot input and inspection sheets (branch series and cancelled steps are not copied). Copying a From stock work order requires an order line |
-| 5 | Pick product | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | How = for stock. A standalone work order with no order line; type is Manufacture only |
-| 6 | Allocate lines | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | How = new (usual). Allocatable = ordered − other work orders' allocations (cancelled ones excluded). Only lines in Confirmed, In production or Partially shipped can be allocated |
-| 7 | Plan the rest later | Production control | (waiting) | Allocation = part only (split). The rest stays under "Not planned" in `WO21` |
-| 8 | Merge lines | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Allocation = merged lot. Lines of another product cannot be added. From stock and Regrind take one line only |
-| 9 | Pick steps | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Type = From stock. No step list; it starts with the stock-issue step, and which other steps are allowed is set by "work order types" in the process step master. Planned quantity = allocated quantity |
-| 10 | Pick material | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Type = Manufacture. A note compares material stock with the planned quantity: enough (green) / short, receipt scheduled (yellow) / short, no receipt scheduled (red). Saving is never blocked |
+| 3 | Review unplanned | Production control | [Pending work orders](/manual/en/operations/production/pending-work-order) (`WO31`) | Unplanned = ordered − planned. "Create work order" opens the form with the unplanned quantity. The "Next step" card on the order line detail leads to the same form |
+| 4 | Copy previous WO | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | How = copy previous. A draft is created with the steps, execution locations, lot input and inspection sheets (branch series and cancelled steps are not copied). Copying a From stock work order requires an order line |
+| 5 | Pick product | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | How = for stock. A standalone work order with no order line; type is Manufacture only |
+| 6 | Allocate lines | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | How = new (usual). Allocatable = ordered − other work orders' allocations (cancelled ones excluded). Only lines in Confirmed, In production or Partially shipped can be allocated |
+| 7 | Plan the rest later | Production control | (waiting) | Allocation = part only (split). The rest stays under "Not planned" in `WO31` |
+| 8 | Merge lines | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Allocation = merged lot. Lines of another product cannot be added. From stock and Regrind take one line only |
+| 9 | Pick steps | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Type = From stock. No step list; it starts with the stock-issue step, and which other steps are allowed is set by "work order types" in the process step master. Planned quantity = allocated quantity |
+| 10 | Pick material | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Type = Manufacture. A note compares material stock with the planned quantity: enough (green) / short, receipt scheduled (yellow) / short, no receipt scheduled (red). Saving is never blocked |
 | 11 | Check receipt date | Production control | (waiting) | Material = short, receipt scheduled. The shortage and next receipt date are shown |
-| 12 | Arrange material | Purchasing | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PR11`) | Material = short, no receipt scheduled. "Consider ordering material" → [Purchasing](#purchasing) |
-| 13 | Pick step lists | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | The preparation step list is always the latest version (auto-selected if there is only one). The manufacturing step list is auto-selected customer-specific → generic → first, and a version can be chosen. If none exists it is created here; changing the steps saves a new version. Combinations missing a prerequisite step cannot be saved |
-| 14 | Use regrind list | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Type = Regrind. Lines with order type Regrind fix the type, and regrind lines can only go to a regrind work order. No material or storage location |
-| 15 | Save draft | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Planned quantity ≥ allocated total (extra for defects is allowed). "Allow short / over delivery" lets this lot ship with a quantity variance. Status Draft; the allocated lines get the lot number |
-| 16 | Enter work plan | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | On the create form or later in each step's plan panel. Assignee and time are needed only where the process step master requires them |
-| 17 | Request approval | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Only in Draft. Branches into one of 18–20 below |
-| 18 | Complete plan | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Can request = plan missing. Every in-house step needs at least one plan row with a date and its required fields (outsourced and cancelled steps are exempt) → fill in and request again |
-| 19 | Set up flow | Administrator | [Approval settings](/manual/en/operations/configuration/approval-setting/user) (`CA11`) | Can request = no flow. Without any step in the work order approval flow, no request can be sent |
+| 12 | Arrange material | Purchasing | [Purchase request](/manual/en/operations/purchasing/purchase-request) (`PR11`) | Material = short, no receipt scheduled. "Consider ordering material" → [Purchasing](#purchasing) |
+| 13 | Pick step lists | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | The preparation step list is always the latest version (auto-selected if there is only one). The manufacturing step list is auto-selected customer-specific → generic → first, and a version can be chosen. If none exists it is created here; changing the steps saves a new version. Combinations missing a prerequisite step cannot be saved |
+| 14 | Use regrind list | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Type = Regrind. Lines with order type Regrind fix the type, and regrind lines can only go to a regrind work order. No material or storage location |
+| 15 | Save draft | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Planned quantity ≥ allocated total (extra for defects is allowed). "Allow short / over delivery" lets this lot ship with a quantity variance. Status Draft; the allocated lines get the lot number |
+| 16 | Enter work plan | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | On the create form or later in each step's plan panel. Assignee and time are needed only where the process step master requires them |
+| 17 | Request approval | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Only in Draft. Branches into one of 18–20 below |
+| 18 | Complete plan | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Can request = plan missing. Every in-house step needs at least one plan row with a date and its required fields (outsourced and cancelled steps are exempt) → fill in and request again |
+| 19 | Set up flow | Administrator | [Approval settings](/manual/en/operations/configuration/approval-setting) (`CA11`) | Can request = no flow. Without any step in the work order approval flow, no request can be sent |
 | 20 | Pick approval flow | System | (automatic) | Conditional rules (type, planned quantity) can change the steps. Status Pending approval; the allocated lines are locked |
-| 21 | Approve WO | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) → [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Only members of the step's approval group and their delegates. An "All members" step closes when everyone has approved |
-| 22 | Fix and resubmit | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Decision = send back (reason required). Back to Draft and unlocked → edit and request approval again |
+| 21 | Approve WO | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) → [Work order](/manual/en/operations/production/work-order) (`WO11`) | Only members of the step's approval group and their delegates. An "All members" step closes when everyone has approved |
+| 22 | Fix and resubmit | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Decision = send back (reason required). Back to Draft and unlocked → edit and request approval again |
 | 23 | Mark approved | System | (automatic) | Decision = final approval. With another step left, it goes to the next step's approvers. On the final step: status Approved, allocated lines In production |
 | 24 | Reserve material | System | (automatic) | Only for Manufacture with a material. From stock and Regrind reserve nothing. The reservation is made even when material is short |
-| 25 | Cancel WO | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Only in Draft, Pending approval, or Approved with no step started. Reservations are released; lines with no other live work order go back to Confirmed and become unplanned. Once a step has started it cannot be cancelled |
+| 25 | Cancel WO | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Only in Draft, Pending approval, or Approved with no step started. Reservations are released; lines with no other live work order go back to Confirmed and become unplanned. Once a step has started it cannot be cancelled |
 
 ### Patterns to keep in mind
 - The stock check never runs by itself. A line you did not check has no reservation, so check before creating a From stock work order. Creating a From stock work order does not reserve stock (it consumes the reservation from the check when the work order completes).
 - To split between stock and manufacturing, create one From stock and one Manufacture work order from the same line (split). From stock takes one line and planned quantity = allocated quantity.
 - A work order can be edited only in Draft. To change it while Pending approval, have it sent back, or cancel and recreate it.
 - While Pending approval the allocated lines are locked and cannot be edited on the order acceptance. Approval, send-back and cancellation all unlock them.
-- Cancelling a work order returns its quantity to "Not planned" in `WO21`. Quantity missing after a completed work order with defects also returns there.
+- Cancelling a work order returns its quantity to "Not planned" in `WO31`. Quantity missing after a completed work order with defects also returns there.
 - When a whole order acceptance is cancelled (an [Order](#order) operation) and approved, work orders not yet completed are cancelled in a chain — except merged lots that also make other lines.
 - A "preceding work order" (start from another work order's finished goods) can be linked on the work order detail before or after approval; it takes effect in [Production](#production).
 - When partly processed pieces are in stock (**WIP**), you can choose them from "usable WIP" on the work order create screen and continue from there. The steps already done are not performed and no material is used. WIP in different processing states cannot be mixed in one work order. The chosen WIP is reserved at approval.
@@ -267,33 +267,33 @@ How the steps of an approved work order are started and completed on the shop-fl
 
 | # | Step | Who | App | Branches / patterns |
 |---|------|-----|-----|---------------------|
-| 1 | Scan QR card | Manufacturing (floor) | [Shop-floor Tablet — Getting Started](/manual/en/operations/kiosk/start/user) (Tablet) | For in-house steps recorded on the shared device. Unregistered devices and suspended or unassigned cards are refused |
-| 2 | Enter PIN | Manufacturing (floor) | [Shop-floor Tablet — Getting Started](/manual/en/operations/kiosk/start/user) (Tablet) | First use of that device / 48 hours unused / 2 weeks since the last PIN → PIN is asked. Otherwise the card alone logs in |
+| 1 | Scan QR card | Manufacturing (floor) | [Shop-floor Tablet — Getting Started](/manual/en/operations/kiosk/start) (Tablet) | For in-house steps recorded on the shared device. Unregistered devices and suspended or unassigned cards are refused |
+| 2 | Enter PIN | Manufacturing (floor) | [Shop-floor Tablet — Getting Started](/manual/en/operations/kiosk/start) (Tablet) | First use of that device / 48 hours unused / 2 weeks since the last PIN → PIN is asked. Otherwise the card alone logs in |
 | 3 | Lock the card | System | (automatic) | 5 wrong PINs in a row → 15-minute lock. Try again later, or an admin resets the PIN |
-| 4 | Open the step | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps/user) (Tablet) | "Steps" (steps planned for you) or "Work order scan" (every step from the work order's QR or number) |
-| 5 | Open step view | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | When recording on a PC. View-only before approval and after completion |
+| 4 | Open the step | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps) (Tablet) | "Steps" (steps planned for you) or "Work order scan" (every step from the work order's QR or number) |
+| 5 | Open step view | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | When recording on a PC. View-only before approval and after completion |
 | 6 | Block the start | System | (automatic) | Not approved / previous step, branch source or preceding work order not completed / required lot/slip code empty / another user holds the session / work location not allowed → cannot start. Once met, go on to start |
-| 7 | Start the step | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps/user) (Tablet) | The step becomes In progress; the first step also puts the work order In progress |
-| 8 | Pause | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps/user) (Tablet) | Only when interrupting. The lock is released so someone else can take over |
-| 9 | Resume | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps/user) (Tablet) | Time is added as a new work segment |
-| 10 | Send out | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`); list in [Outsource order](/manual/en/operations/purchasing/outsource-order/user) (`PS11`) | Outsourced steps. The requested date moves the quantity to stock held by the subcontractor (stock movement "Issued to subcontractor") |
+| 7 | Start the step | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps) (Tablet) | The step becomes In progress; the first step also puts the work order In progress |
+| 8 | Pause | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps) (Tablet) | Only when interrupting. The lock is released so someone else can take over |
+| 9 | Resume | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps) (Tablet) | Time is added as a new work segment |
+| 10 | Send out | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`); list in [Outsource order](/manual/en/operations/purchasing/outsource-order) (`PS11`) | Outsourced steps. The requested date moves the quantity to stock held by the subcontractor (stock movement "Issued to subcontractor") |
 | 11 | Process and return | Subcontractor | — | — |
-| 12 | Log received date | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | The received date returns the held stock (stock movement "Returned from subcontractor") |
-| 13 | Enter inspection | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps/user) (Tablet) | Inspection steps. Pass/fail is automatic; items that cannot be judged are set by hand. Sampling shows the sample size |
-| 14 | Approve inspection | Approver | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps/user) (Tablet) / [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Inspection approval steps. Passed records only; only the sheet's approval group / approvers if set |
-| 15 | Record final insp. | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps/user) (Tablet) | Only on the step marked as final inspection step (pre-shipment inspection by default). One per work order |
-| 16 | Complete the step | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps/user) (Tablet) | Defects one row each by type (semi-finished / scrapped / process branch). Unsaved inspection sheet, missing defect type or details, or defects above the received quantity → cannot complete |
+| 12 | Log received date | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | The received date returns the held stock (stock movement "Returned from subcontractor") |
+| 13 | Enter inspection | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps) (Tablet) | Inspection steps. Pass/fail is automatic; items that cannot be judged are set by hand. Sampling shows the sample size |
+| 14 | Approve inspection | Approver | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps) (Tablet) / [Work order](/manual/en/operations/production/work-order) (`WO11`) | Inspection approval steps. Passed records only; only the sheet's approval group / approvers if set |
+| 15 | Record final insp. | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps) (Tablet) | Only on the step marked as final inspection step (pre-shipment inspection by default). One per work order |
+| 16 | Complete the step | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps) (Tablet) | Defects one row each by type (semi-finished / scrapped / process branch). Unsaved inspection sheet, missing defect type or details, or defects above the received quantity → cannot complete |
 | 17 | Customer stock in | System | (automatic) | Only when the regrind step "Tool receipt (regrind)" completes |
 | 18 | Cancel later steps | System | (automatic) | Everything "Returned as-is (not regrindable)" → not-started later steps are cancelled and the work order completes at once |
-| 19 | Add branch series | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | When there is a process-branch quantity. How it ends (merge into main line / to stock) is required |
-| 20 | Approve the change | Approver | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) / [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | Flow change on an approved or in-progress work order with pre-approval. Held until approved; sending back closes it unapplied |
+| 19 | Add branch series | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | When there is a process-branch quantity. How it ends (merge into main line / to stock) is required |
+| 20 | Approve the change | Approver | [Work order](/manual/en/operations/production/work-order) (`WO11`) / [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) | Flow change on an approved or in-progress work order with pre-approval. Held until approved; sending back closes it unapplied |
 | 21 | Apply at once | System | (automatic) | With post-approval. With no approval steps set, applied without approval |
-| 22 | Approve afterwards | Approver | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) / [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | Sent back → the steps are not reverted; check the red notice and "Mark as checked" |
-| 23 | Run branch steps | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps/user) (Tablet) | Can start once the branch source is completed |
+| 22 | Approve afterwards | Approver | [Work order](/manual/en/operations/production/work-order) (`WO11`) / [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) | Sent back → the steps are not reverted; check the red notice and "Mark as checked" |
+| 23 | Run branch steps | Manufacturing (floor) | [Shop-floor Tablet — Recording Work](/manual/en/operations/kiosk/steps) (Tablet) | Can start once the branch source is completed |
 | 24 | Flow to merge step | System | (automatic) | Merge → becomes the received quantity of the merge step / To stock → semi-finished or product stock when the work order completes |
-| 25 | Reset step | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | In progress → abort, completed → roll back (reason required). Not possible once a later step started or stock was posted |
+| 25 | Reset step | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | In progress → abort, completed → roll back (reason required). Not possible once a later step started or stock was posted |
 | 26 | Complete WO | System | (automatic) | While steps remain, repeat 4–25. The last step's completion makes the work order Completed |
-| 27 | Post product stock | System | (automatic); check in [Stock movement](/manual/en/operations/inventory/inventory-movements/user) (`IM11`) | Manufacture / From stock. Regrind adds nothing to our stock and removes the returned quantity from customer-owned stock |
+| 27 | Post product stock | System | (automatic); check in [Stock movement](/manual/en/operations/inventory/inventory-movements) (`IM11`) | Manufacture / From stock. Regrind adds nothing to our stock and removes the returned quantity from customer-owned stock |
 
 ### Patterns to know
 - Pause and resume exist only on the shared device. The PC step screen has none; its "Abort" returns an in-progress step to not started and keeps no half-entered quantities.
@@ -322,34 +322,34 @@ Covers everything from finding that material is short to ordering it, receiving 
 
 | # | Step | Who | App | Branches and patterns |
 |---|------|-----|-----|-----------------------|
-| 1 | Spot a shortage | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) / [Stock & requirements](/manual/en/operations/inventory/stock-requirements/user) (`IS21`) | With a PO → 2–18 / without a PO → 19–23 |
-| 2 | Create a purchase request | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PR11`) | Start: from a request → 2 / create the PO directly → 8 or 9 |
-| 3 | Request approval | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PR11`) | No approval flow configured → the request cannot be sent |
-| 4 | Fix and resubmit (sent back) | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PR11`) | Sent back → fix it in Sent back and go back to 3 |
-| 5 | Approve the request | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) / `PR11` | Several steps → Approved only after all of them |
-| 6 | Cancel the request | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PR11`) | Any time before conversion (reason required) → ends |
-| 7 | Convert to a PO | Purchasing | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PR11`) | Pick a supplier → material purchase order (Draft, unit prices 0) + request becomes Ordered |
-| 8 | Read the supplier document (AI read) | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) | Only when creating directly. AI read / by hand. Unresolved lines are applied empty and stopped by the form's validation |
-| 9 | Complete the PO | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) | After conversion, enter the unit prices. Editable only while Draft |
-| 10 | Request approval | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) | No approval flow configured → the request cannot be sent |
-| 11 | Fix and resubmit (sent back) | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) | Sent back → returns to Draft, continue from 9 |
-| 12 | Approve the PO | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) / `PO11` | From Approved on, supporting documents can be attached |
-| 13 | Cancel the PO | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) | Only in Draft, Pending approval or Approved (reason required) → ends |
-| 14 | Place the order | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) | Ordered. An empty order date becomes today. No cancelling afterwards |
+| 1 | Spot a shortage | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) / [Stock & requirements](/manual/en/operations/inventory/stock-requirements) (`IS21`) | With a PO → 2–18 / without a PO → 19–23 |
+| 2 | Create a purchase request | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request) (`PR11`) | Start: from a request → 2 / create the PO directly → 8 or 9 |
+| 3 | Request approval | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request) (`PR11`) | No approval flow configured → the request cannot be sent |
+| 4 | Fix and resubmit (sent back) | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request) (`PR11`) | Sent back → fix it in Sent back and go back to 3 |
+| 5 | Approve the request | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) / `PR11` | Several steps → Approved only after all of them |
+| 6 | Cancel the request | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request) (`PR11`) | Any time before conversion (reason required) → ends |
+| 7 | Convert to a PO | Purchasing | [Purchase request](/manual/en/operations/purchasing/purchase-request) (`PR11`) | Pick a supplier → material purchase order (Draft, unit prices 0) + request becomes Ordered |
+| 8 | Read the supplier document (AI read) | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) | Only when creating directly. AI read / by hand. Unresolved lines are applied empty and stopped by the form's validation |
+| 9 | Complete the PO | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) | After conversion, enter the unit prices. Editable only while Draft |
+| 10 | Request approval | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) | No approval flow configured → the request cannot be sent |
+| 11 | Fix and resubmit (sent back) | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) | Sent back → returns to Draft, continue from 9 |
+| 12 | Approve the PO | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) / `PO11` | From Approved on, supporting documents can be attached |
+| 13 | Cancel the PO | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) | Only in Draft, Pending approval or Approved (reason required) → ends |
+| 14 | Place the order | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) | Ordered. An empty order date becomes today. No cancelling afterwards |
 | 15 | Deliver material | Supplier / subcontractor | — | Arrival: all → 16 / part → 17 / rest not coming → 18 |
-| 16 | Receive the rest (Received) | Receiving (processed by the system) | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) | A material receipt per line, PO becomes Received; requester and creator are notified |
-| 17 | Record a partial receipt | Receiving | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) | Repeat for each arrival. More than ordered is refused. Received automatically once complete |
-| 18 | Close without receiving | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`) | When the rest will not come (reason required). The missing quantity stays out of stock and out of incoming |
+| 16 | Receive the rest (Received) | Receiving (processed by the system) | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) | A material receipt per line, PO becomes Received; requester and creator are notified |
+| 17 | Record a partial receipt | Receiving | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) | Repeat for each arrival. More than ordered is refused. Received automatically once complete |
+| 18 | Close without receiving | Purchasing | [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`) | When the rest will not come (reason required). The missing quantity stays out of stock and out of incoming |
 | 19 | Deliver material (no PO) | Supplier / subcontractor | — | Entry: one by one → 20 / from the delivery note → 21–23 |
-| 20 | Register the receipt (direct purchase) | Receiving | [Material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PO21`) | The unit is fixed to the material master's unit. Cannot be edited afterwards |
-| 21 | Read the delivery note | System | [Material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PO21`) | Material code matches → settled / names → matched step by step / unreadable → cause and next step are shown |
-| 22 | Check the lines | Receiving | [Material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PO21`) | Exclude with "Do not register this line". A line without a material cannot be registered |
-| 23 | Register all | Receiving | [Material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PO21`) | One transaction — if one line fails, all are rolled back |
+| 20 | Register the receipt (direct purchase) | Receiving | [Material receipt](/manual/en/operations/purchasing/material-receipt) (`PO21`) | The unit is fixed to the material master's unit. Cannot be edited afterwards |
+| 21 | Read the delivery note | System | [Material receipt](/manual/en/operations/purchasing/material-receipt) (`PO21`) | Material code matches → settled / names → matched step by step / unreadable → cause and next step are shown |
+| 22 | Check the lines | Receiving | [Material receipt](/manual/en/operations/purchasing/material-receipt) (`PO21`) | Exclude with "Do not register this line". A line without a material cannot be registered |
+| 23 | Register all | Receiving | [Material receipt](/manual/en/operations/purchasing/material-receipt) (`PO21`) | One transaction — if one line fails, all are rolled back |
 | 24 | Put into material stock | System | (automatic) | No receiving site → "no site" stock |
-| 25 | Attach documents | Receiving | [Material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PO21`) / `PO11` | Optional. On a PO only from Approved on. The AI-read original is attached automatically (a failure does not undo the registration) |
-| 26 | Set the subcontractor | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | No outsourced step → 26–28 do not occur |
-| 27 | Check outsourcing | Production control | [Outsource order](/manual/en/operations/purchasing/outsource-order/user) (`PS11`) | View only. Filter by subcontractor and status |
-| 28 | Enter outsource dates | Production control | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | "Outsource schedule" on the step screen: requested, expected and received dates, cost |
+| 25 | Attach documents | Receiving | [Material receipt](/manual/en/operations/purchasing/material-receipt) (`PO21`) / `PO11` | Optional. On a PO only from Approved on. The AI-read original is attached automatically (a failure does not undo the registration) |
+| 26 | Set the subcontractor | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | No outsourced step → 26–28 do not occur |
+| 27 | Check outsourcing | Production control | [Outsource order](/manual/en/operations/purchasing/outsource-order) (`PS11`) | View only. Filter by subcontractor and status |
+| 28 | Enter outsource dates | Production control | [Work order](/manual/en/operations/production/work-order) (`WO11`) | "Outsource schedule" on the step screen: requested, expected and received dates, cost |
 
 ### Patterns to keep in mind
 - A sent-back purchase request stays in Sent back and can be fixed and resubmitted; a sent-back material purchase order returns to Draft — the two documents go back to different places.
@@ -370,30 +370,30 @@ Stock is not typed in by people: it goes up and down automatically when the surr
 
 | # | Step | Who | App | Branches / patterns |
 |---|------|-----|-----|---------------------|
-| 1 | Receive material | System | (automatic) | Cause = receipt. Registering (or AI-importing) a [Material receipt](/manual/en/operations/purchasing/material-receipt/user) (`PO21`), or a receipt on a [Material purchase order](/manual/en/operations/purchasing/purchase-order/user) (`PO11`), adds material stock at the receiving site |
-| 2 | Reserve stock | System | (automatic) | Cause = allocation. A stock check on an [Order line](/manual/en/operations/sales/order-line/user) (`SO21`) reserves free product stock; approving a manufacture [Work order](/manual/en/operations/production/work-order/user) (`WO11`) reserves its material. Material may be reserved beyond what is on hand |
-| 3 | Put away output | System | (automatic) | Cause = work order completed. When the last step is completed (on the web or on the [shared device](/manual/en/operations/kiosk/steps/user)), good and semi-finished pieces go into stock, material reservations are released and the used material is issued |
-| 4 | Ship into minus | System | (automatic) | Cause = shipment, stock short. Shipping a [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) is not blocked; the shortfall is issued as "shipped without stock" and stock goes negative |
+| 1 | Receive material | System | (automatic) | Cause = receipt. Registering (or AI-importing) a [Material receipt](/manual/en/operations/purchasing/material-receipt) (`PO21`), or a receipt on a [Material purchase order](/manual/en/operations/purchasing/purchase-order) (`PO11`), adds material stock at the receiving site |
+| 2 | Reserve stock | System | (automatic) | Cause = allocation. A stock check on an [Order line](/manual/en/operations/sales/order-line) (`SO21`) reserves free product stock; approving a manufacture [Work order](/manual/en/operations/production/work-order) (`WO11`) reserves its material. Material may be reserved beyond what is on hand |
+| 3 | Put away output | System | (automatic) | Cause = work order completed. When the last step is completed (on the web or on the [shared device](/manual/en/operations/kiosk/steps)), good and semi-finished pieces go into stock, material reservations are released and the used material is issued |
+| 4 | Ship into minus | System | (automatic) | Cause = shipment, stock short. Shipping a [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) is not blocked; the shortfall is issued as "shipped without stock" and stock goes negative |
 | 5 | Issue & release | System | (automatic) | Cause = shipment, stock enough. A dispatch delivery order issues stock and releases reservations; a stock-storage delivery order puts stock in |
-| 6 | Book the return | System | (automatic) | Cause = return. Recording a return on a shipped (dispatch) [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) puts stock back; never more than was shipped |
+| 6 | Book the return | System | (automatic) | Cause = return. Recording a return on a shipped (dispatch) [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) puts stock back; never more than was shipped |
 | 7 | Drop reservation | System | (automatic) | Cause = cancellation. Cancelling a work order (only before it starts), an order line or an order acceptance releases its reservations |
-| 8 | Move partner stock | System | (automatic) | Cause = outsourcing. Entering the request date on an outsourced step of a [Work order](/manual/en/operations/production/work-order/user) (`WO11`) issues to the subcontractor; entering the received date returns it |
+| 8 | Move partner stock | System | (automatic) | Cause = outsourcing. Entering the request date on an outsourced step of a [Work order](/manual/en/operations/production/work-order) (`WO11`) issues to the subcontractor; entering the received date returns it |
 | 9 | Receive tools | System | (automatic) | Cause = regrind. Completing the regrind product receipt step books the customer's tools as customer-owned stock; own stock does not change |
-| 10 | Record movement | System | (automatic) | Whichever of 1–9 happened, each movement creates one [Stock movement](/manual/en/operations/inventory/inventory-movements/user) (`IM11`) slip. There is no create, edit or cancel |
-| 11 | Check stock | Production control | [Stock by location](/manual/en/operations/inventory/stock-overview/user) (`IS14`) | By place in `IS14`; items, WIP, reservations and ATP in [Inventory](/manual/en/operations/inventory/inventory-management/user) (`IS11`); what moved in [Stock movement](/manual/en/operations/inventory/inventory-movements/user) (`IM11`) |
-| 12 | Check coverage | Production control | [Stock requirements](/manual/en/operations/inventory/stock-requirements/user) (`IS21`) | Outlook short → 13 / enough → next |
-| 13 | Hand to purchasing | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request/user) (`PR11`) | Continues in the [Purchasing](#purchasing) flow |
-| 14 | Transfer stock | Production control | [Inventory](/manual/en/operations/inventory/inventory-management/user) (`IS11`) | What to fix = location. Unreserved stock only; across shelves, storage locations and sites |
-| 15 | Set movement types | Administrator | [Movement type](/manual/en/operations/inventory/movement-types/user) (`IM21`) | What to fix = in / out. Skip if the choices already fit. Out / transfer types must require a source, in / transfer types a target |
-| 16 | Post manual move | Production control | [Manual stock movement](/manual/en/operations/inventory/goods-movement/user) (`IM12`) | Source stock short → 17 / enough → 18 |
-| 17 | Cannot post | Production control | [Manual stock movement](/manual/en/operations/inventory/goods-movement/user) (`IM12`) | Fix the quantity or the source and register again |
+| 10 | Record movement | System | (automatic) | Whichever of 1–9 happened, each movement creates one [Stock movement](/manual/en/operations/inventory/inventory-movements) (`IM11`) slip. There is no create, edit or cancel |
+| 11 | Check stock | Production control | [Stock by location](/manual/en/operations/inventory/stock-overview) (`IS14`) | By place in `IS14`; items, WIP, reservations and ATP in [Inventory](/manual/en/operations/inventory/inventory-management) (`IS11`); what moved in [Stock movement](/manual/en/operations/inventory/inventory-movements) (`IM11`) |
+| 12 | Check coverage | Production control | [Stock requirements](/manual/en/operations/inventory/stock-requirements) (`IS21`) | Outlook short → 13 / enough → next |
+| 13 | Hand to purchasing | Production control | [Purchase request](/manual/en/operations/purchasing/purchase-request) (`PR11`) | Continues in the [Purchasing](#purchasing) flow |
+| 14 | Transfer stock | Production control | [Inventory](/manual/en/operations/inventory/inventory-management) (`IS11`) | What to fix = location. Unreserved stock only; across shelves, storage locations and sites |
+| 15 | Set movement types | Administrator | [Movement type](/manual/en/operations/inventory/movement-types) (`IM41`) | What to fix = in / out. Skip if the choices already fit. Out / transfer types must require a source, in / transfer types a target |
+| 16 | Post manual move | Production control | [Manual stock movement](/manual/en/operations/inventory/goods-movement) (`IM12`) | Source stock short → 17 / enough → 18 |
+| 17 | Cannot post | Production control | [Manual stock movement](/manual/en/operations/inventory/goods-movement) (`IM12`) | Fix the quantity or the source and register again |
 | 18 | Update stock | System | (automatic) | Slip with cause "Manual". A transfer records the issue first, then the receipt |
-| 19 | Create stocktake | Production control | [Stocktaking](/manual/en/operations/inventory/stock-takes/user) (`IC11`) | What to fix = count wrong. Cannot be created if the site holds no stock at all. Status: Draft |
-| 20 | Count and record | Production control | [Stocktaking](/manual/en/operations/inventory/stock-takes/user) (`IC11`) | The first save moves it to Counting; save as often as needed |
-| 21 | Cancel stocktake | Production control | [Stocktaking](/manual/en/operations/inventory/stock-takes/user) (`IC11`) | Only while Draft or Counting (incl. pending approval). A pending request is withdrawn too. Status: Cancelled |
-| 22 | Submit | Production control | [Stocktaking](/manual/en/operations/inventory/stock-takes/user) (`IC11`) | Needs at least one counted line. The "Stocktaking" flow in approval settings (`CA11`) has steps → decision / no steps → straight to 25 |
-| 23 | Recount, resubmit | Production control | [Stocktaking](/manual/en/operations/inventory/stock-takes/user) (`IC11`) | Sent back (reason required). Counts become editable again; start over from 22 |
-| 24 | Approve stocktake | Approver | [Stocktaking](/manual/en/operations/inventory/stock-takes/user) (`IC11`) | The request appears in the [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`). Once every step approves → 25 |
+| 19 | Create stocktake | Production control | [Stocktaking](/manual/en/operations/inventory/stock-takes) (`IC11`) | What to fix = count wrong. Cannot be created if the site holds no stock at all. Status: Draft |
+| 20 | Count and record | Production control | [Stocktaking](/manual/en/operations/inventory/stock-takes) (`IC11`) | The first save moves it to Counting; save as often as needed |
+| 21 | Cancel stocktake | Production control | [Stocktaking](/manual/en/operations/inventory/stock-takes) (`IC11`) | Only while Draft or Counting (incl. pending approval). A pending request is withdrawn too. Status: Cancelled |
+| 22 | Submit | Production control | [Stocktaking](/manual/en/operations/inventory/stock-takes) (`IC11`) | Needs at least one counted line. The "Stocktaking" flow in approval settings (`CA11`) has steps → decision / no steps → straight to 25 |
+| 23 | Recount, resubmit | Production control | [Stocktaking](/manual/en/operations/inventory/stock-takes) (`IC11`) | Sent back (reason required). Counts become editable again; start over from 22 |
+| 24 | Approve stocktake | Approver | [Stocktaking](/manual/en/operations/inventory/stock-takes) (`IC11`) | The request appears in the [Pending list](/manual/en/operations/general/my-tasks) (`GT11`). Once every step approves → 25 |
 | 25 | Post differences | System | (automatic) | Compared with stock at confirmation; an "Adjustment" slip for differing lines only, no slip if nothing differs. Status: Confirmed |
 
 ### Patterns to keep in mind
@@ -418,37 +418,37 @@ This process puts finished products on a delivery order, ships them, and deliver
 
 | # | Step | Who | App | Branches and patterns |
 |---|------|-----|-----|-----------------------|
-| 1 | Check the queue | Shipping | [Pending shipments](/manual/en/operations/shipping/pending-shipment/user) (`DO21`) | Not planned = order lines with finished minus planned quantity left (by delivery date) / the other tab = Draft and Confirmed delivery orders |
-| 2 | Press New | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Entry 1: empty form; pick the order acceptance yourself |
-| 3 | Create from the order acceptance | Shipping | [Order acceptance](/manual/en/operations/sales/order-acceptance/user) (`SO11`) | Entry 2: every shippable line of that acceptance is filled in |
-| 4 | Create from the order line | Shipping | [Order line](/manual/en/operations/sales/order-line/user) (`SO21`) | Entry 3: that one order line is filled in. The button on a Pending shipments row does the same |
-| 5 | Create from the work order | Shipping | [Work order](/manual/en/operations/production/work-order/user) (`WO11`) | Entry 4: that work order's order lines are filled in. If the same acceptance has more shippable lines, it asks whether to combine them |
-| 6 | Set lines and lots | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Quantities fill in from the finished quantity, lot by lot, within stock on hand / another acceptance can be added only for the same customer, ship-to, delivery method and end user |
-| 7 | Choose closing and billing price | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Type Dispatch only; Stock storage → no such step / billing unit price = order price (default) or re-read the price list for the delivered quantity |
-| 8 | Fix the quantity | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Over the remaining quantity → cannot be saved unless a work order allows variance (then up to the customer's tolerance) |
-| 9 | Confirm a partial shipment | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Short of the remaining quantity → partial-shipment confirmation; outside tolerance it also warns that approval may be needed / exact → no confirmation |
-| 10 | Save as draft | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | The delivery order is Draft; its quantity already holds the remaining order quantity |
-| 11 | Cancel the draft | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Drop it → cancel (the delivery order is deleted). Draft only |
-| 12 | Press Confirm | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | The dialog previews the delivery notes' recipients and whether prices are printed |
-| 13 | Cannot confirm | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Over the ordered quantity, or closing short, without permission → error. Fix and press again |
+| 1 | Check the queue | Shipping | [Pending shipments](/manual/en/operations/shipping/pending-shipment) (`DO31`) | Not planned = order lines with finished minus planned quantity left (by delivery date) / the other tab = Draft and Confirmed delivery orders |
+| 2 | Press New | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Entry 1: empty form; pick the order acceptance yourself |
+| 3 | Create from the order acceptance | Shipping | [Order acceptance](/manual/en/operations/sales/order-acceptance) (`SO11`) | Entry 2: every shippable line of that acceptance is filled in |
+| 4 | Create from the order line | Shipping | [Order line](/manual/en/operations/sales/order-line) (`SO21`) | Entry 3: that one order line is filled in. The button on a Pending shipments row does the same |
+| 5 | Create from the work order | Shipping | [Work order](/manual/en/operations/production/work-order) (`WO11`) | Entry 4: that work order's order lines are filled in. If the same acceptance has more shippable lines, it asks whether to combine them |
+| 6 | Set lines and lots | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Quantities fill in from the finished quantity, lot by lot, within stock on hand / another acceptance can be added only for the same customer, ship-to, delivery method and end user |
+| 7 | Choose closing and billing price | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Type Dispatch only; Stock storage → no such step / billing unit price = order price (default) or re-read the price list for the delivered quantity |
+| 8 | Fix the quantity | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Over the remaining quantity → cannot be saved unless a work order allows variance (then up to the customer's tolerance) |
+| 9 | Confirm a partial shipment | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Short of the remaining quantity → partial-shipment confirmation; outside tolerance it also warns that approval may be needed / exact → no confirmation |
+| 10 | Save as draft | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | The delivery order is Draft; its quantity already holds the remaining order quantity |
+| 11 | Cancel the draft | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Drop it → cancel (the delivery order is deleted). Draft only |
+| 12 | Press Confirm | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | The dialog previews the delivery notes' recipients and whether prices are printed |
+| 13 | Cannot confirm | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Over the ordered quantity, or closing short, without permission → error. Fix and press again |
 | 14 | Request approval | System | (automatic) | The customer's settings require approval for the variance → an approval request instead of confirming; the order stays Draft / no approval → skip 15–16 to 17 |
-| 15 | Fix and re-confirm | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Sent back (with a reason) → fix the draft and confirm again → a new approval request |
-| 16 | Approve the variance | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | Also from the card on the delivery order. After the last step it is Approved → press Confirm again |
+| 15 | Fix and re-confirm | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Sent back (with a reason) → fix the draft and confirm again → a new approval request |
+| 16 | Approve the variance | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) | Also from the card on the delivery order. After the last step it is Approved → press Confirm again |
 | 17 | Confirm and lock prices | System | (automatic) | The delivery order is Confirmed (no more editing). Billing unit prices are written into the lines |
 | 18 | Create 1 delivery note | System | (automatic) | Standard delivery → one note to the customer with prices (Issued) / Stock storage → no delivery note |
 | 19 | Create 2 delivery notes | System | (automatic) | Direct to end user → without prices to the end user + with prices to the customer (both Issued) |
-| 20 | Print the delivery notes | Shipping | [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`DN11`) | PDF in the recipient's language (Japanese if unset). Opening the priced direct-delivery note asks for confirmation |
-| 21 | Press Ship | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Stock is counted first (nothing written) |
-| 22 | Wait as confirmed | Shipping | [Stock & requirements](/manual/en/operations/inventory/stock-requirements/user) (`IS21`) | Stock short → Cancel; nothing happens. Each row's link shows incoming stock |
-| 23 | Ship anyway | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Stock short but the shipment goes through → negative stock, orange notice / enough stock → straight to 24 |
+| 20 | Print the delivery notes | Shipping | [Delivery note](/manual/en/operations/shipping/delivery-note) (`DN11`) | PDF in the recipient's language (Japanese if unset). Opening the priced direct-delivery note asks for confirmation |
+| 21 | Press Ship | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Stock is counted first (nothing written) |
+| 22 | Wait as confirmed | Shipping | [Stock & requirements](/manual/en/operations/inventory/stock-requirements) (`IS21`) | Stock short → Cancel; nothing happens. Each row's link shows incoming stock |
+| 23 | Ship anyway | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Stock short but the shipment goes through → negative stock, orange notice / enough stock → straight to 24 |
 | 24 | Record the shipment | System | (automatic) | The delivery order is Shipped (shipped date). One inventory movement. The order's owner is notified |
 | 25 | Put into storage | System | (automatic) | Stock storage → stock increases at the from site. Order lines and billing do not change |
 | 26 | Mark partially shipped | System | (automatic) | Dispatch, total below the ordered quantity, not closed → order line Partially shipped. Product stock goes down |
 | 27 | Mark shipped | System | (automatic) | Dispatch, total at or above the ordered quantity, or closed → order line Shipped. Product stock goes down |
 | 28 | Receive the goods | Customer | — | The delivery note travels with the goods; for direct delivery the unpriced one goes to the end user |
-| 29 | Mark delivered | Shipping | [Delivery note](/manual/en/operations/shipping/delivery-note/user) (`DN11`) | Issued → Delivered. Only once the delivery order is Shipped. Closing in [Billing](#billing) does not wait for Delivered — it takes shipped dispatches |
+| 29 | Mark delivered | Shipping | [Delivery note](/manual/en/operations/shipping/delivery-note) (`DN11`) | Issued → Delivered. Only once the delivery order is Shipped. Closing in [Billing](#billing) does not wait for Delivered — it takes shipped dispatches |
 | 30 | Return the goods | Customer | — | Return → 31 / none → end |
-| 31 | Record the return | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order/user) (`DO11`) | Shipped dispatches only. Stock goes back to the same lot (no shelf). The delivery order, order lines and billing do not change |
+| 31 | Record the return | Shipping | [Delivery order](/manual/en/operations/shipping/delivery-order) (`DO11`) | Shipped dispatches only. Stock goes back to the same lot (no shelf). The delivery order, order lines and billing do not change |
 
 ### Patterns to know
 - A delivery order has only three statuses — Draft → Confirmed → Shipped. While an approval is pending or after a send-back it stays Draft (the approval status is kept separately).
@@ -459,7 +459,7 @@ This process puts finished products on a delivery order, ships them, and deliver
 - Extra charges (shipping fees etc.) are copied from the work order and can be changed only while the delivery order is Draft. The delivery order's amount is what gets invoiced.
 - A delivery note is Issued as soon as it exists and cannot be edited. To change recipients or price printing, fix the delivery method / end user on the order acceptance before confirming.
 - When creating or editing a delivery order, a shortage on the chosen lot shows a notice but does not block saving. Lines without a lot are allocated from the oldest lot.
-- Fix negative stock with a [Stock take](/manual/en/operations/inventory/stock-takes/user) (`IC11`) or a [Manual goods movement](/manual/en/operations/inventory/goods-movement/user) (`IM12`).
+- Fix negative stock with a [Stock take](/manual/en/operations/inventory/stock-takes) (`IC11`) or a [Manual goods movement](/manual/en/operations/inventory/goods-movement) (`IM12`).
 
 ## 9. Billing — from billing closing to payment and accounting export [#billing]
 
@@ -471,30 +471,30 @@ Covers closing the Shipped dispatch deliveries on each customer's closing day, i
 
 | # | Step | Who | App | Branches and patterns |
 |---|------|-----|-----|-----------------------|
-| 1 | Set up the export | Admin | [Accounting export](/manual/en/operations/integrations/accounting/user) (`XC11`) | Journal CSV column order, encoding and default account codes. Once, up front |
+| 1 | Set up the export | Admin | [Accounting export](/manual/en/operations/integrations/accounting) (`XC11`) | Journal CSV column order, encoding and default account codes. Once, up front |
 | 2 | Close daily at 6:00 | System | (automatic) | Only for a scheduled closing where auto-run is enabled. Once a day between 6:00 and 7:00 JST |
-| 3 | Simulate first | Accounting | [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BC11`) | Optional. Writes nothing. Future dates allowed |
-| 4 | Run the closing | Accounting | [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BC11`) | When closing by hand. Date is today at the latest. Running again never double-bills |
+| 3 | Simulate first | Accounting | [Billing closing](/manual/en/operations/billing/billing-closing) (`BC11`) | Optional. Writes nothing. Future dates allowed |
+| 4 | Run the closing | Accounting | [Billing closing](/manual/en/operations/billing/billing-closing) (`BC11`) | When closing by hand. Date is today at the latest. Running again never double-bills |
 | 5 | Total per customer | System | (automatic) | Closing day per customer (month-end if not set). Only unbilled Shipped × Dispatch delivery orders (stock storage excluded). Closing row is Unprocessed |
 | 6 | Draft the invoice | System | (automatic) | Rows past their closing day become a Draft invoice at once; the closing row turns Processed. Addressed to the bill-to; due date and tax are automatic |
 | 7 | Stays unprocessed | System | (automatic) | Only rows whose generation failed (e.g. no billable shipments) |
-| 8 | Generate invoice | Accounting | [Billing closing](/manual/en/operations/billing/billing-closing/user) (`BC11`) | Regenerate Unprocessed rows one by one or several at once from the list |
-| 9 | Invoice shipments | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI12`) | Ad hoc billing. Without waiting for the closing day, pick unbilled shipments and create a draft. A Manual closing row is kept as Processed |
-| 10 | Check the draft | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | Amounts come from the delivery orders and cannot be edited directly |
-| 11 | Add charges | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | Only when extra charges are added. Totals are recalculated and the approval resets |
-| 12 | Fix and resubmit | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | Issue approval sent back → fix and press Issue again to resubmit |
-| 13 | Approve issuing | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | Approval only unlocks issuing (it does not issue). No steps configured → passes straight through |
-| 14 | Issue the invoice | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | Draft → Issued. Content is fixed; PDF and partner portal become available |
-| 15 | Send the PDF | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | PDF in the recipient's language. Sent by email, fax or post (the app sends nothing) |
-| 16 | Mark as sent | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | Issued → Sent |
+| 8 | Generate invoice | Accounting | [Billing closing](/manual/en/operations/billing/billing-closing) (`BC11`) | Regenerate Unprocessed rows one by one or several at once from the list |
+| 9 | Invoice shipments | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI12`) | Ad hoc billing. Without waiting for the closing day, pick unbilled shipments and create a draft. A Manual closing row is kept as Processed |
+| 10 | Check the draft | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | Amounts come from the delivery orders and cannot be edited directly |
+| 11 | Add charges | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | Only when extra charges are added. Totals are recalculated and the approval resets |
+| 12 | Fix and resubmit | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | Issue approval sent back → fix and press Issue again to resubmit |
+| 13 | Approve issuing | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) | Approval only unlocks issuing (it does not issue). No steps configured → passes straight through |
+| 14 | Issue the invoice | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | Draft → Issued. Content is fixed; PDF and partner portal become available |
+| 15 | Send the PDF | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | PDF in the recipient's language. Sent by email, fax or post (the app sends nothing) |
+| 16 | Mark as sent | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | Issued → Sent |
 | 17 | Pay | Customer | — | Payment by the due date |
-| 18 | Mark as paid | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | With no payment-approval steps it becomes Paid immediately |
-| 19 | Approve payment | Approver | [Pending list](/manual/en/operations/general/my-tasks/user) (`GT11`) | The final approval turns it Paid |
-| 20 | Recheck, resubmit | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | Payment approval sent back → stays Sent; press Mark as paid again |
-| 21 | Export journal CSV | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | Any time from Issued on (not for drafts). The first export posts and freezes an accounting document; later exports return the same CSV |
+| 18 | Mark as paid | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | With no payment-approval steps it becomes Paid immediately |
+| 19 | Approve payment | Approver | [Pending list](/manual/en/operations/general/my-tasks) (`GT11`) | The final approval turns it Paid |
+| 20 | Recheck, resubmit | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | Payment approval sent back → stays Sent; press Mark as paid again |
+| 21 | Export journal CSV | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | Any time from Issued on (not for drafts). The first export posts and freezes an accounting document; later exports return the same CSV |
 | 22 | Closing → Exported | System | (automatic) | With the first posting the source closing row moves Processed → Exported |
-| 23 | Create reversal | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | Only when a correction is needed. A reason is required. The original accounting document is not rewritten but cancelled by a debit/credit-swapped one |
-| 24 | Fix and re-export | Accounting | [Invoice](/manual/en/operations/billing/invoice/user) (`BI11`) | After fixing masters or settings, exporting posts a new accounting document |
+| 23 | Create reversal | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | Only when a correction is needed. A reason is required. The original accounting document is not rewritten but cancelled by a debit/credit-swapped one |
+| 24 | Fix and re-export | Accounting | [Invoice](/manual/en/operations/billing/invoice) (`BI11`) | After fixing masters or settings, exporting posts a new accounting document |
 
 ### Patterns to know
 

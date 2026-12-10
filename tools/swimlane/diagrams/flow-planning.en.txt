@@ -100,7 +100,7 @@ border-color: #475569;
 text-color: #0f172a;
 
 <APP_PD05>
-label: WO21;
+label: WO31;
 side: left;
 background-color: #f1f5f9;
 border-color: #475569;

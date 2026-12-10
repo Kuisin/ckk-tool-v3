@@ -4,7 +4,7 @@ description: "Operation code KC11. Issues and manages the QR cards employees use
 ---
 Operation code **KC11**. Issues and manages the **QR cards** employees use to log in to shared plant-floor tablets (kiosk devices).
 
-> The entry permission for this app is the code **`kiosk_card`** (not `kiosk`). Listing and details need only `kiosk_card`. **Suspend / resume need no approval, but they check `kiosk` (Shared device admin) UPDATE rather than `kiosk_card`** (`transitionCard`). **issuing, assigning to a user, revoking, resetting / unlocking the PIN, changing the validity period, changing the concurrent-login limit and printing cards** are privileged operations (`kiosk_card.*`): request them in [Privileged access](/manual/en/operations/system/privileged-access/user) (ZU21) and you can perform them only during the period another person approves (system administrators pass straight through). All operations are recorded in the audit log.
+> The entry permission for this app is the code **`kiosk_card`** (not `kiosk`). Listing and details need only `kiosk_card`. **Suspend / resume need no approval, but they check `kiosk` (Shared device admin) UPDATE rather than `kiosk_card`** (`transitionCard`). **issuing, assigning to a user, revoking, resetting / unlocking the PIN, changing the validity period, changing the concurrent-login limit and printing cards** are privileged operations (`kiosk_card.*`): request them in [Privileged access](/manual/en/operations/system/privileged-access) (ZU21) and you can perform them only during the period another person approves (system administrators pass straight through). All operations are recorded in the audit log.
 
 ## What you can do here
 

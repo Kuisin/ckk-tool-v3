@@ -389,17 +389,11 @@ export function KioskDevicesTable({
               {tr("common.notSet")}
             </Text>
           )}
-          {r.fingerprint && (
-            <Tooltip
-              label={tr("settings.kioskDevicesTable.attestationKey", {
-                fingerprint: r.fingerprint,
-              })}
-              withinPortal
-            >
-              <Text c="dimmed" ff="monospace" size="xs">
-                🔑 {r.fingerprint.slice(0, 12)}…
-              </Text>
-            </Tooltip>
+          {/* フィンガープリントは一覧に出さない（詳細の「表示」でだけ — 監査ログに残る） */}
+          {r.keyBound && (
+            <Text c="dimmed" size="xs">
+              🔑 {tr("settings.kiosk.keyBound")}
+            </Text>
           )}
         </div>
       ),
@@ -585,7 +579,7 @@ export function KioskDevicesTable({
           ),
       });
     }
-    if (r.fingerprint) {
+    if (r.keyBound) {
       actions.push({
         label: tr("settings.kiosk.resetTheKey"),
         color: "orange",
