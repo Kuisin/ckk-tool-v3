@@ -414,8 +414,11 @@ def group_member_add(gid: int, username: str = Form(...)):
     username = username.strip()
     with SessionLocal() as s:
         g = s.get(MailAccount, gid)
-        if not g or g.type != "grp":
-            raise HTTPException(400, "not a group")
+        # 画面は user 以外（app / grp / other）すべてに「メンバー」を出す。ここも同じ条件にする。
+        if not g:
+            raise HTTPException(404, "アカウントが見つかりません")
+        if g.type == "user":
+            raise HTTPException(400, "個人のメールボックスにはメンバーを割り当てられません")
         if username and not s.query(GroupMember).filter_by(group_id=gid, username=username).first():
             s.add(GroupMember(group_id=gid, username=username))
             s.commit()
