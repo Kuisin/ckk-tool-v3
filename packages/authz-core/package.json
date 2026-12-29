@@ -19,6 +19,6 @@
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
     "typescript": "^5",
-    "vitest": "4.1.9"
+    "vitest": "4.1.12"
   }
 }

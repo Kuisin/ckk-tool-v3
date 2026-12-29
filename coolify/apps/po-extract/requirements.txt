@@ -1,6 +1,7 @@
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-python-multipart==0.0.20
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
 httpx==0.28.1
 PyMuPDF==1.25.1
 # OCR: PaddleOCR's PP-OCR models on ONNXRuntime (RapidOCR). PaddlePaddle's native

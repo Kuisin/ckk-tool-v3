@@ -225,9 +225,18 @@ else skip "依存の脆弱性監査" "--only"; fi
 # ── python ───────────────────────────────────────────────────────────────
 section "python"
 if want python; then
-  if command -v python3 >/dev/null; then
-    VENV="${TMPDIR:-/tmp}/ckk-local-check-venv"
-    [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
+  # macOS 付属の python3 は 3.9 で、いまの依存（pillow 13 など）は 3.11 以上が要る。
+  # イメージ・CI と同じ 3.12 を優先し、無ければ 3.11 以上のものを探す。
+  PY_BIN=""
+  for c in python3.12 python3.13 python3.11 python3; do
+    if command -v "$c" >/dev/null && "$c" -c 'import sys; sys.exit(sys.version_info < (3, 11))'; then
+      PY_BIN="$c"; break
+    fi
+  done
+  if [ -n "$PY_BIN" ]; then
+    # 名前に版を入れる — 古い python で作った venv を使い回さない
+    VENV="${TMPDIR:-/tmp}/ckk-local-check-venv-$("$PY_BIN" -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
+    [ -x "$VENV/bin/python" ] || "$PY_BIN" -m venv "$VENV"
     # CI と同じく素の `python` で呼ぶ（venv を PATH の先頭へ）
     PY_PATH="$VENV/bin:$PATH"
     step "構文（coolify/ 配下の全 .py）" "PATH='$PY_PATH' python tools/ci/python-syntax.py"
@@ -236,7 +245,7 @@ if want python; then
     step "admintools — unittest" \
       "cd coolify/apps/admintools && PATH='$PY_PATH' python -m unittest discover -s tests -t ."
   else
-    skip "python" "python3 が無い"
+    skip "python" "python 3.11 以上が無い"
   fi
 else skip "python" "変更なし / --only"; fi
 
