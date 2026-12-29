@@ -110,7 +110,7 @@ def set_sakura_credentials(sakura_id: str, sakura_pw: str) -> None:
 
 
 class GroupMember(Base):
-    """Members assigned to a grp-* group email (LDAP usernames). Display/management
+    """Members assigned to a shared mailbox — app / grp / other (LDAP usernames). Display/management
     only — not synced to Sakura."""
 
     __tablename__ = "group_members"

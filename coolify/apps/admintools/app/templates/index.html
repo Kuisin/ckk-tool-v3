@@ -334,7 +334,7 @@
   <div class="modal-bg" id="mem-modal">
     <div class="modal">
       <h3 id="mem-title"></h3>
-      <p class="muted">このグループに割り当てる AD ユーザー（表示のみ・同期なし）。</p>
+      <p class="muted">このメールボックスに割り当てる AD ユーザー（表示のみ・同期なし）。</p>
       <div style="position:relative;margin-bottom:12px">
         <input type="text" id="mem-input" autocomplete="off" placeholder="AD ユーザーを検索して追加">
         <div class="ac" id="mem-ac"></div>
@@ -576,7 +576,7 @@
       memGid = gid;
       document.getElementById('mem-title').textContent = 'メンバー: ' + name;
       await loadLdap();
-      await refreshMembers();
+      if (!(await refreshMembers())) return;
       document.getElementById('mem-modal').style.display = 'flex';
     }
     function renderMembers(members) {
@@ -584,16 +584,31 @@
         `<div class="mem-row"><span><b>${u}</b> <span style="color:#6b7280">${dispName(u)}</span></span><button type="button" class="btn-danger" onclick="removeMember('${u}')">削除</button></div>`).join('')
         : '<div class="muted">メンバーなし</div>';
     }
-    async function refreshMembers() {
-      const d = await (await fetch('/groups/' + memGid + '/members')).json();
-      renderMembers(d.members || []);
+    // 失敗の応答を「メンバーなし」として描かない（一覧が消えたように見えるため）。
+    async function fetchMembers(path, opts) {
+      try {
+        const r = await fetch(path, opts);
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !Array.isArray(d.members)) {
+          throw new Error(typeof d.detail === 'string' ? d.detail : 'HTTP ' + r.status);
+        }
+        renderMembers(d.members);
+        return true;
+      } catch (e) {
+        alert('メンバーの取得・更新に失敗しました: ' + e.message);
+        return false;
+      }
     }
-    async function postMember(path, u) {
+    function refreshMembers() { return fetchMembers('/groups/' + memGid + '/members'); }
+    function postMember(path, u) {
       const f = new FormData(); f.append('username', u);
-      const d = await (await fetch(path, { method: 'POST', body: f })).json();
-      renderMembers(d.members || []);
+      return fetchMembers(path, { method: 'POST', body: f });
     }
-    function addMember(u) { document.getElementById('mem-input').value = ''; postMember('/groups/' + memGid + '/members', u); }
+    function addMember(u) {
+      document.getElementById('mem-input').value = '';
+      document.getElementById('mem-ac').style.display = 'none';
+      return postMember('/groups/' + memGid + '/members', u);
+    }
     function removeMember(u) { postMember('/groups/' + memGid + '/members/remove', u); }
     function closeMembers() { document.getElementById('mem-modal').style.display = 'none'; location.reload(); }
     setupAc(document.getElementById('mem-input'), document.getElementById('mem-ac'), u => addMember(u));
