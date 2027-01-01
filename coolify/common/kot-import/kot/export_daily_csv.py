@@ -30,8 +30,10 @@ DATE_RANGE_BUTTON_ID = "action_02"  # 日付指定
 EXPORT_SUBMIT_BUTTON_ID = "button_01"  # データ出力
 PAGE_TITLE_DAILY_EXPORT = "日別データ出力"
 # 「2. 出力レイアウトを選択」. auto_import = legacy, auto_import_v2 = adds the カ） columns,
-# 休日/所定内時間, 欠勤時間休 and 勤務開始/終了刻限. Overridable without a redeploy.
-EXPORT_LAYOUT = os.environ.get("KOT_EXPORT_LAYOUT", "auto_import_v2").strip()
+# 休日/所定内時間, 欠勤時間休 and 勤務開始/終了刻限, auto_import_v3 = v2 + the 確定 /
+# 「（打刻に基づく）」 pairs of 所定外・残業・深夜・休日 (→ 未承認残業 in kot.v_labor).
+# Overridable without a redeploy (KOT_EXPORT_LAYOUT=auto_import_v2 to go back).
+EXPORT_LAYOUT = os.environ.get("KOT_EXPORT_LAYOUT", "auto_import_v3").strip()
 DOWNLOADS_DIR = SCRIPT_DIR / "downloads"
 
 

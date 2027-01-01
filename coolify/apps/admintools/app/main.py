@@ -241,8 +241,7 @@ def _render_index(request: Request, active_app: str, **extra):
     with SessionLocal() as s:
         accounts = s.query(MailAccount).order_by(MailAccount.username).all()
         counts = dict(s.query(GroupMember.group_id, func.count()).group_by(GroupMember.group_id).all())
-    return templates.TemplateResponse("index.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "index.html", {
         "active_app": active_app,           # 'home' | 'email' | 'kot' — drives which view shows
         "shared": [a for a in accounts if a.kind != "user"],
         "user": [a for a in accounts if a.kind == "user"],
@@ -300,8 +299,7 @@ def app_kot(request: Request):
 # ---------------------------------------------------------------------------
 @app.get("/mail-monitor", response_class=HTMLResponse)
 def app_mail_monitor(request: Request):
-    return templates.TemplateResponse("mail_monitor.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "mail_monitor.html", {
         "domain": DEFAULT_DOMAIN,
         "deploy_env": DEPLOY_ENV,
         "imap_host": mail_monitor.IMAP_HOST,
@@ -351,8 +349,7 @@ def api_mail_monitor():
 # ---------------------------------------------------------------------------
 @app.get("/backup", response_class=HTMLResponse)
 def app_backup(request: Request):
-    return templates.TemplateResponse("backup.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "backup.html", {
         "domain": DEFAULT_DOMAIN,
         "health": restore_client.health(),
         "enabled": restore_client.enabled(),
@@ -414,8 +411,11 @@ def group_member_add(gid: int, username: str = Form(...)):
     username = username.strip()
     with SessionLocal() as s:
         g = s.get(MailAccount, gid)
-        if not g or g.type != "grp":
-            raise HTTPException(400, "not a group")
+        # 画面は user 以外（app / grp / other）すべてに「メンバー」を出す。ここも同じ条件にする。
+        if not g:
+            raise HTTPException(404, "アカウントが見つかりません")
+        if g.type == "user":
+            raise HTTPException(400, "個人のメールボックスにはメンバーを割り当てられません")
         if username and not s.query(GroupMember).filter_by(group_id=gid, username=username).first():
             s.add(GroupMember(group_id=gid, username=username))
             s.commit()

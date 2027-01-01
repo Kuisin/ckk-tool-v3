@@ -5,4 +5,4 @@
 # 残る 2 つは TIFF → PDF の変換だけのため（FAX→メールサービス対応。詳細は convert.py）。
 # バージョンは完全固定（Docker ビルドの再現性）。
 img2pdf==0.6.1
-pillow==11.3.0
+pillow==13.0.0
