@@ -47,8 +47,9 @@ adminTools request history and the import log.
 
 ## Export layout & columns
 
-The export uses KOT's **出力レイアウト `auto_import_v2`** (`KOT_EXPORT_LAYOUT`, default
-`auto_import_v2`; the legacy layout is `auto_import`). Every CSV field is read **by
+The export uses KOT's **出力レイアウト `auto_import_v3`** (`KOT_EXPORT_LAYOUT`, default
+`auto_import_v3`; `auto_import_v2` and the legacy `auto_import` still exist in KOT and
+still import — the v3-only columns are then NULL). Every CSV field is read **by
 header name** (`INT_FIELDS` / `TEXT_FIELDS` in `kot/db.py`), never by position, and each
 lists the legacy header as a fallback. A layout missing a required header is rejected
 *before* the date range is deleted (a wrong layout used to parse as all-zero rows and
@@ -62,6 +63,30 @@ migrator, its INSERT fails and the run is recorded as failed — the delete is r
 so nothing is lost; the next run after the migrator succeeds. New columns are NULL for rows imported with the old
 layout (NULL = the layout had no such field, 0 = it did and the value was 0). They are
 also exposed in `kot.v_labor`; Metabase needs a schema re-sync to see them.
+
+## 未承認残業 (unapproved overtime)
+
+Every 雇用区分 in KOT is set to 「退勤予定後の労働時間の取り扱い [残業]: 勤怠時間として扱わない」,
+so work after the scheduled end only becomes 勤怠時間 once a **時間外勤務申請 is approved**.
+KOT therefore has two numbers for the same day:
+
+| KOT item | meaning |
+|---|---|
+| 残業時間 / 所定外時間 / 法定外休日… | **確定** — approved only (what 普通残業（カ） is built from) |
+| 〃（打刻に基づく） | what the punches show, approved or not |
+
+`auto_import_v3` exports both for 所定外 / 残業 / 深夜 / 法定・法定外休日 (`ot_*` and
+`ot_*_punched` in `hr_records`), and `kot.v_labor` computes
+**`unapproved_overtime_minutes` = 打刻 − 確定** over the same items as 普通残業
+(残業 + 法定外休日の所定・所定外・残業), plus `unapproved_overtime_night_minutes`,
+`unapproved_extra_minutes` (所定外: short schedules, 退勤予定〜8h) and
+`unapproved_holiday_minutes` (法定休日). `approved_overtime_raw_minutes` equals 普通残業
+on every row (checked on 2,312 real rows, 2026-10-21〜12-07: 1,088.0h both; 未承認 354.5h;
+no row with 打刻 < 確定). Rows imported before v3 have NULL there, not 0.
+
+The v3 layout was made in KOT (エクスポート → 日別データ 出力レイアウト作成 → v2 を
+「別名で登録」) — editing it there changes what the importer gets; keep the item names
+in `INT_FIELDS` in step.
 
 ## Employee mapping (required for rows to land)
 
